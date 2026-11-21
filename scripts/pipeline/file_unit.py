@@ -3,7 +3,7 @@
 "why aren't you putting the routes in the dag"). The steps are unit 33's (work_unit33/), generalised:
 
   /usr/bin/python3 scripts/pipeline/file_unit.py <spec.json> stage     config, layout, compile, Stage 1/2, closure -> bundles
-  /usr/bin/python3 scripts/pipeline/file_unit.py <spec.json> freeze    stubs_plan.py + vendor.py, roots, lock (needs `stage`)
+  /usr/bin/python3 scripts/pipeline/file_unit.py <spec.json> freeze    stubs_plan.py + vendor.py, roots (needs `stage`)
   /usr/bin/python3 scripts/pipeline/file_unit.py <spec.json> record    registry, ledger, blueprint chapter, backlog (after the build)
 
 <spec.json> (scripts/pipeline/units/<unit>.spec.json):
@@ -250,7 +250,7 @@ elif STEP == 'freeze':
     print(sh('/usr/bin/python3', 'scripts/pipeline/stubs_plan.py', f'{W}/run', '.', '--units', U).count('+'), 'files written by stubs_plan')
     print(sh('/usr/bin/python3', 'scripts/pipeline/vendor.py', U, W).strip().split('\n')[-1])
     lint_docstrings(cfg)
-    sh('sh', 'scripts/mk_roots.sh'); print(sh('sh', 'scripts/lock-update.sh').strip())
+    sh('sh', 'scripts/mk_roots.sh')
 elif STEP == 'record':
     cfg = json.load(open(CFGP)); T = triage(); MOD = {m['module']: m for m in cfg['modules']}; tom = SPEC['tom']
     def q(s): return s.replace('\\', '\\\\').replace('"', '\\"')

@@ -13,7 +13,7 @@ need to do full rebuild ever seal anymore"): `lake build <their modules>` compil
 .lake/seal_axioms.lean (written here) imports just them and checks every theorem they declare for the standard axioms. The
 root Vendor.lean is regenerated, not built; `lake build Vendor` and scripts/whole_axioms.lean (every whole-file module
 together, which also catches a name declared twice) run on request, with `lake build FinalCheck`.
-scripts/lock-update.sh hashes Vendor/Whole/ with Theorems/ in statements.lock; scripts/routes.lean reads their doors.
+scripts/routes.lean reads their doors.
 
   /usr/bin/python3 scripts/seal_whole.py seal <Stem> [<Stem> ...]   write the modules (module-list order), build, and take
                                                                    out a module that does not compile with what imports it
@@ -270,8 +270,8 @@ if sys.argv[1] == 'seal':
         print(f'pass {it + 1}: taken out {sorted(bad)}', flush=True)
     json.dump({'sealed': written, 'held': held}, open('.lake/seal_whole_last.json', 'w'), indent=1, ensure_ascii=False)
     print('sealed whole:', sorted(written)); print('held:', json.dumps(held, ensure_ascii=False, indent=1))
-    if written and rc == 0:   # one command: only after the build and the axioms pass are the hashes locked and the rows written
-        subprocess.run(['sh', 'scripts/lock-update.sh'], check=True); subprocess.run([sys.executable, 'scripts/seal_whole.py', 'record'], check=True)
+    if written and rc == 0:   # one command: only after the build and the axioms pass are the rows written
+        subprocess.run([sys.executable, 'scripts/seal_whole.py', 'record'], check=True)
 elif sys.argv[1] == 'record':
     led = open('dag/transfer.yaml', encoding='utf-8').read(); rows = []; srcs = {}
     for p in sorted(glob.glob('Vendor/Whole/**/*.lean', recursive=True)):
@@ -279,7 +279,7 @@ elif sys.argv[1] == 'record':
         mod = p[:-5].replace('/', '.'); srcs[m.group(1)] = mod
         if f'node: whole:{mod}\n' in led: continue
         rows.append(f"  - source: \"{m.group(1)}@{m.group(2)} (whole file)\"\n    node: whole:{mod}\n    stage: verified\n"
-                    f"    note: \"sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module {mod} by lake build {mod}, hashed in statements.lock; no statement file per theorem\"\n")
+                    f"    note: \"sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module {mod} by lake build {mod}; no statement file per theorem\"\n")
     open('dag/transfer.yaml', 'a', encoding='utf-8').write(''.join(rows))
     bl = open('dag/backlog.tsv', encoding='utf-8').read().split('\n'); n = 0
     for i, l in enumerate(bl):

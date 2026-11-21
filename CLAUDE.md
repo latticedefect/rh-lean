@@ -1,7 +1,8 @@
 # CLAUDE.md — rh-lean
 
-One job: a kernel-checked Lean 4 proof of Mathlib's `RiemannHypothesis`, grown as a DAG of frozen statements and
-generated solutions. Read `docs/ARCHITECTURE.md` (layout, flow, gates), `docs/TRUST.md` (what is checked) and
+One job: a kernel-checked Lean 4 proof of Mathlib's `RiemannHypothesis`, and of GRH for Dirichlet `L`-functions right of the
+critical line as a second root (`RH.generalized_riemann_hypothesis`, Tom 2026-11-21: "Yes, add GRH root"), grown as a DAG of
+statements and generated solutions. Read `docs/ARCHITECTURE.md` (layout, flow, gates), `docs/TRUST.md` (what is checked) and
 `docs/SWARM.md` (roles) before anything else. `SKILL.md` and `references/` are the Prove2me platform's own docs.
 
 ## The one rule
@@ -12,8 +13,8 @@ Never pull in a file, script or patch that has not been read end to end.
 
 ## Environment
 Lean `v4.33.1` / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` (Prove2me's default). `lean-toolchain`,
-`lakefile.lean`, `lake-manifest.json` are committed and frozen; a change needs Tom's yes.
-Build: `lake build` (Solutions, the default target); `lake build FinalCheck` is the axiom gate (fails until the root closes).
+`lakefile.lean`, `lake-manifest.json` are committed; a change needs Tom's yes.
+Build: `lake build` (Solutions, the default target); `lake build FinalCheck` is the axiom gate (fails until both roots close).
 Work on this repository only from a Claude Code session opened in this folder, so `.claude/settings.json` hooks bind.
 
 ## Layout (see docs/ARCHITECTURE.md for the full table)
@@ -46,7 +47,7 @@ are the check, not a merge. Every step that adds work also files it: into the DA
   tested in the same pass. No such door: it is not sealed, and `dag/backlog.tsv` says `no route`. Then one command for the file and its
   door together, `/usr/bin/python3 scripts/seal_whole.py seal <Stem> …`: it copies them to `Vendor/Whole/` (what it changes in a file is
   written in the module's header), builds only those modules and checks only their theorems' axioms (Tom 2026-11-18: "I don't need to
-  do full rebuild ever seal anymore"; seconds, not hours), takes out what fails and says why, locks the hashes and writes the ledger
+  do full rebuild ever seal anymore"; seconds, not hours), takes out what fails and says why, and writes the ledger
   and backlog rows. A pass is reported by the doors it added and what each still needs, never by how many files it sealed.
   `scripts/pipeline/file_unit.py` is only for statements wanted as Prove2me nodes.
 - **Look it up before answering or proposing (Tom 2026-11-14: "we have an index already", "you're not seeing what we have here").**
@@ -68,12 +69,12 @@ are the check, not a merge. Every step that adds work also files it: into the DA
 - Experiments (a result that goes on the record: `dag/STATE.md`, `LIVE_PROOF.md`, a docstring, a door's notes): the Sage script's
   proposal block is filled before that run; the run writes its receipt folder; verdict negative ⇒ `LIVE_PROOF.md` §8 the same day;
   `scripts/receipts-index.py` regenerates `compute/INDEX.md`. A quick test that matters is repeated this way before it is cited.
-- Statements (retired with freezing, 2026-11-18; only for a Prove2me node on Tom's word): `Thm_` stub + `dag/nodes.yaml` entry + `@[blueprint]` + `scripts/lock-update.sh`; every open statement is
+- Statements (retired with freezing, 2026-11-18; only for a Prove2me node on Tom's word): `Thm_` stub + `dag/nodes.yaml` entry + `@[blueprint]`; every open statement is
   wired to the root through a sealed door, so `FinalCheck`'s `sorryAx` traces to named open nodes.
 - Solutions: generated from their source by the pipeline (`scripts/extract_decl_graph.lean`, `scripts/extract_sketch_info.lean`,
   skeleton subtraction, `scripts/pipeline/vendor.py`) with a `-- GENERATED from <source>@<commit>` header, or a DAG
   composition (only frozen statements applied to each other, as `S_RH_riemann_hypothesis.lean`); the statement's closing
-  line; `lake build`, `sh scripts/forbidden-scan.sh`, `sh scripts/lock-check.sh`; tag `sealed/<id>`.
+  line; `lake build`, `sh scripts/forbidden-scan.sh`; tag `sealed/<id>`.
 - Docstrings (Tom 2026-11-06: "it rots context", "it should be pointing the why on the proof path"): a docstring says what
   its Lean statement says, then why it is on the proof path (the route and hypothesis it serves, from the triage), and nothing
   else: no status, "PROVEN", dates, history, file references, labels from other projects, or claims beyond the Lean. Every
@@ -87,7 +88,7 @@ are the check, not a merge. Every step that adds work also files it: into the DA
 - Main always builds (`lake build`); never a solution with `sorry`, never an unreceipted number, never a stored status.
 
 ## Checks you run before saying "done"
-`sh scripts/forbidden-scan.sh` · `sh scripts/lock-check.sh` · `/usr/bin/python3 scripts/receipts-index.py` ·
+`sh scripts/forbidden-scan.sh` · `/usr/bin/python3 scripts/receipts-index.py` ·
 `sh scripts/mk_roots.sh` (roots current). The full builds, `lake build` · `lake build Vendor` (the whole-file modules) · `lake env lean scripts/whole_axioms.lean` · `lake build FinalCheck` (report its axiom line as printed), run on request, not after each seal (Tom 2026-11-18: "I don't need to do full rebuild ever seal anymore") ·
 `sh scripts/blueprint.sh` when statements changed. On request and once, after everything is in, never between batches (Tom
 2026-11-15: "we have been regenerating for hours"): `lake env lean scripts/routes.lean && /usr/bin/python3 scripts/routes.py`

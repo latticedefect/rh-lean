@@ -118,8 +118,8 @@ RECEIPTS12 = [
 
 
 # ---- 2026-11-13 to 11-17: where the proof stands ----
-# Statements named in the section: the first source file (in order) that declares the name. A Vendor/Whole file counts only
-# once statements.lock lists it; an intake file brings the axiom line of its recorded `lake env lean` output when one is stored
+# Statements named in the section: the first source file (in order) that declares the name. A Vendor/Whole file counts when
+# it exists; an intake file brings the axiom line of its recorded `lake env lean` output when one is stored
 # next to it. A name already in dag/routes.jsonl takes its status from there (NOW_SEALED).
 I16, I17 = 'intake/raw/plans_2026-11-16', 'intake/raw/plans_2026-11-17'
 NOW_FILES = {
@@ -168,8 +168,6 @@ QI6, NOW_REC = f'{RC}/2026-11-16_qi_six_budget', ['2026-11-16_golden_low_levels'
 
 
 def locate_now(R):
-    with open(P('statements.lock'), encoding='utf-8') as f:
-        locked = {l.split()[-1] for l in f if l.strip()}
     loc = {}
     for n in NOW_NAMES:
         if n in R:
@@ -178,7 +176,7 @@ def locate_now(R):
         files = next(v for k, v in sorted(NOW_FILES.items(), key=lambda kv: -len(kv[0])) if ns == k or ns.startswith(k + '.'))
         pat = re.compile(r'^\s*(?:private\s+|protected\s+|noncomputable\s+)*(?:theorem|lemma|def|abbrev)\s+' + re.escape(short) + r'\b', re.M)
         for fp in files:
-            if not os.path.exists(P(fp)) or (fp.startswith('Vendor/Whole/') and fp not in locked):
+            if not os.path.exists(P(fp)):
                 continue
             with open(P(fp), encoding='utf-8') as f:
                 if not pat.search(f.read()):

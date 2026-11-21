@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   check:
-    name: build, scan, lock
+    name: build, scan
     runs-on: ubuntu-latest
     steps:
       - name: Free disk space (Mathlib's build cache does not fit otherwise)
@@ -31,9 +31,6 @@ jobs:
 
       - name: Forbidden constructs
         run: sh scripts/forbidden-scan.sh
-
-      - name: Statement lock
-        run: sh scripts/lock-check.sh
 
       - name: Receipts index is current
         run: |

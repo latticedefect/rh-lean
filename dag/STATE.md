@@ -34,11 +34,18 @@ RiemannHypothesis (Mathlib)
     └ RH.Stitch.riemannHypothesis_of_widen_core        the widening step at every n ≥ 2 gives RH
        ├ n = 2  RH.Stitch.TransferStep.widen_core_two   from level 3
        └ n ≥ 3  RH.Stitch.TransferStep.widen_core_ge_three   OPEN, the one statement the root reaches
+
+GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the comparator's GRH_for_comparator)
+ └ RH.generalized_riemann_hypothesis   OPEN (by sorry), the second root (Tom 2026-11-21)
+    → RiemannHypothesis by the sealed RH.AlpoClose.riemannHypothesis_of_everyCharacter (EveryCharacter is this statement, rfl)
+    → the strip forms GRH_zeros_for_comparator, GRH_primitive_zeros_for_comparator by GRHStrip.zeros_of_grh
+      (verification/comparator/Solution.lean, standard axioms)
 ```
 
 `lake build FinalCheck` (run 2026-11-13; `lake build` passes, 16689 jobs):
 `'RH.riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]`; every `sorryAx` comes from
-`widen_core_ge_three`.
+`widen_core_ge_three`. FinalCheck gates both roots (2026-11-21); `lake env lean FinalCheck.lean` prints the second as
+`'RH.generalized_riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]` (its own `sorry`).
 
 ## 2. What is proved (no hypotheses, standard axioms)
 

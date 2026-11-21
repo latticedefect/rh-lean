@@ -66,7 +66,7 @@ INTAKE = {
 }
 
 # statements named on the Wilson-loop and prolate sections: the first source file (in order) that declares the name. A Vendor/Whole
-# file counts only once statements.lock lists it (the seal script writes the lock); an intake file brings the axiom line of its
+# file counts when it exists; an intake file brings the axiom line of its
 # recorded `lake env lean` output when one is stored next to it. A name already in dag/routes.jsonl takes its status from there.
 STEP3 = ['Vendor/Whole/Nov16/StepThree.lean', 'intake/raw/plans_2026-11-16/modular_bootstrap/StepThree.lean']
 KERR = ['Vendor/Whole/Nov16/Bootstrap.lean']
@@ -107,14 +107,12 @@ LOCATE = {
 
 
 def locate_all(R):
-    with open(P('statements.lock'), encoding='utf-8') as f:
-        locked = {l.split()[-1] for l in f if l.strip()}
     loc = {}
     for n, files in LOCATE.items():
         short = n.rsplit('.', 1)[1]
         pat = re.compile(r'^\s*(?:private\s+|protected\s+|noncomputable\s+)*(?:theorem|lemma|def|abbrev)\s+' + re.escape(short) + r'\b', re.M)
         for fp in files:
-            if not os.path.exists(P(fp)) or (fp.startswith('Vendor/Whole/') and fp not in locked):
+            if not os.path.exists(P(fp)):
                 continue
             with open(P(fp), encoding='utf-8') as f:
                 if not pat.search(f.read()):
@@ -3043,7 +3041,7 @@ function renderHPFacts(){
     <div>${lref('RH.HawkingPage.yRung_eq_tanh_touch', 1)} y<sub>D</sub> = tanh(½ · ½ log(r₊/r₋)), half the rung's touch angle; ${lref('RH.HawkingPage.yRung_four', 1)} y₄ = y<sub>H</sub>; ${lref('RH.HawkingPage.hagedorn_iff_photon_rung', 1)} z(y<sub>D</sub>) = 1 iff D = 4; ${lref('RH.HawkingPage.hagedorn_eq_rung_ratio', 1)} ((1 + y<sub>H</sub>)/(1 − y<sub>H</sub>))² = κ₋/κ₊ of the photon rung, which is 3.</div>
     <div>${lref('RH.HawkingPage.polyakovMass_rung', 1)} 1 − z(y<sub>D</sub>) = √(D − 1)(4 − D)/2; ${lref('RH.HawkingPage.confined_iff', 1)} z(y<sub>D</sub>) ≤ 1 iff D ≤ 4; ${lref('RH.HawkingPage.confined_iff_temp', 1)} the same as the inner horizon's temperature κ₋/2π being at most the photon rung's; ${lref('RH.HawkingPage.hagedorn_rung_definite', 1)} the Hagedorn rung itself is definite.</div>
     <div>Doors: ${lref('RH.HawkingPage.rh_iff_confined_rungs', 1)} RH iff every confined rung is definite; ${lref('RH.HawkingPage.riemannHypothesis_of_confined_rungs', 1)}; both on the sealed <span class="mono">RH.KerrComplexTime.rh_iff_corner</span>. Open input: <span class="mono">RungDefinite D</span> for 2 &lt; D &lt; 4.</div>`;
-  $('hp-note').innerHTML = ((D.loc || {})['RH.HawkingPage.rh_iff_confined_rungs'] ? `HawkingPage is a whole-file module (<span class="mono">Vendor/Whole/Nov16/HawkingPage.lean</span>, in statements.lock), sealed after dag/routes.jsonl was last generated, so its statements carry no status from it yet. ` : '') + `Pictures of the definitions z and y<sub>D</sub> evaluated in the browser. y<sub>H</sub> = 2 − √3 is also 1/(2 + √3), the unit <span class="mono">ladderS 12</span> of the intake file TwelveFold (the mode count of the square and hexagonal lattices together). It is the same number; no Lean statement joins the two readings.`; }
+  $('hp-note').innerHTML = ((D.loc || {})['RH.HawkingPage.rh_iff_confined_rungs'] ? `HawkingPage is a whole-file module (<span class="mono">Vendor/Whole/Nov16/HawkingPage.lean</span>), sealed after dag/routes.jsonl was last generated, so its statements carry no status from it yet. ` : '') + `Pictures of the definitions z and y<sub>D</sub> evaluated in the browser. y<sub>H</sub> = 2 − √3 is also 1/(2 + √3), the unit <span class="mono">ladderS 12</span> of the intake file TwelveFold (the mode count of the square and hexagonal lattices together). It is the same number; no Lean statement joins the two readings.`; }
 function renderHP(){ const d = HPD, y = hpY(d), z = hpZ(y), m2 = Math.sqrt(d - 1) * (4 - d) / 2, hag = Math.abs(d - 4) < 0.005, conf = d < 4 && !hag;
   const col = conf ? 'var(--c1)' : hag ? 'var(--accent)' : 'var(--c2)';
   $('hpd').value = d; $('hpdv').textContent = d.toFixed(2);

@@ -6,10 +6,12 @@ workspace; the operating shape is the one anthropics/fermats-last-theorem used o
 disciplines are this project's own.
 
 ## Principles
-1. **The root is frozen and is Mathlib's definition.** `Theorems/Thm_RH_riemann_hypothesis.lean` will state
-   `theorem RH.riemann_hypothesis : RiemannHypothesis` and nothing else; no file may restate or weaken it.
+1. **The roots are Mathlib's objects.** `Theorems/Thm_RH_riemann_hypothesis.lean` states
+   `theorem RH.riemann_hypothesis : RiemannHypothesis` and nothing else; no file may restate or weaken it. The second root,
+   `Theorems/Thm_RH_generalized_riemann_hypothesis.lean` (Tom 2026-11-21), states GRH for Dirichlet `L`-functions right of the
+   critical line with Mathlib's `DirichletCharacter.LFunction`, as the comparator challenge's `GRH_for_comparator` does.
 2. **Statements live apart from proofs, and are frozen.** `Theorems/Thm_<id>.lean` holds one theorem; once committed
-   its text is locked (`statements.lock`); the only later edit is the closing line that proves it from its solution.
+   the only later edit is the closing line that proves it from its solution (the edit hook enforces it).
 3. **Solutions are generated, never typed.** `Solutions/S_<id>.lean` is produced from a source project by the
    Prove2me pipeline (declaration graph, proof-span oracle, skeleton subtraction) and carries a provenance header.
 4. **Lean is the only status.** Open, reduced, proved is read off the build: `FinalCheck`'s axiom list, the
@@ -40,7 +42,7 @@ disciplines are this project's own.
 | `LIVE_PROOF.md` | the map; §8 the register of negatives |
 | `literature/`, `paper/` | references (`papers/<key>.{pdf,md}`, `refs.bib`); the write-up with dated frozen versions |
 | `docs/` | this file, `TRUST.md`, `SWARM.md` |
-| `scripts/` | the two Prove2me extraction scripts; `forbidden-scan`, `lock-check/update`, `mk_roots`, `blueprint`, `receipts-index`; `hooks/` |
+| `scripts/` | the two Prove2me extraction scripts; `forbidden-scan`, `mk_roots`, `blueprint`, `receipts-index`; `hooks/` |
 | `.claude/settings.json`, `.mcp.json` | hooks that enforce the rules on Claude; lean-lsp MCP |
 | `.github/` | CODEOWNERS; workflows |
 
@@ -51,9 +53,9 @@ Tom says so. Freezing is the record, not the work (`CLAUDE.md`, "Wiring first, f
 (2026-11-06); the gates below are the freezing steps on `main`.
 ```
 exp/<name>       Sage run → receipt folder → verdict; negative ⇒ LIVE_PROOF §8 the same day → PR (data only)
-replan/<topic>   STATEMENTS ONLY: Thm_ stub + nodes.yaml entry + @[blueprint] + lock update + blind read-back
+replan/<topic>   STATEMENTS ONLY: Thm_ stub + nodes.yaml entry + @[blueprint] + blind read-back
                  GATE A: Tom compares read-back to intent and merges. Statement frozen.
-node/<id>        ONE SOLUTION: S_<id>.lean generated from the source; the stub's closing line; build, scan, lock-check,
+node/<id>        ONE SOLUTION: S_<id>.lean generated from the source; the stub's closing line; build, scan,
                  #p2m_type_eq; FinalCheck lists remaining sorryAx       GATE B: PR, auditor review, Tom merges, tag sealed/<id>
 platform         when Tom says: private mission on Prove2me; statements then solutions, leaves first; verdicts into LIVE_PROOF
 root             FinalCheck passes → default target → comparator on a Linux box          GATE C

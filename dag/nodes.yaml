@@ -11,6 +11,20 @@ nodes:
     source: Mathlib.NumberTheory.LSeries.RiemannZeta, `RiemannHypothesis` (0df444a)
     receipts: []
     blueprint: thm:rh
+  - id: RH_generalized_riemann_hypothesis
+    name: RH.generalized_riemann_hypothesis
+    tier: Theorem
+    statement: >-
+      The second root: GRH for Dirichlet $L$-functions right of the critical line, in Mathlib's objects. For every
+      modulus $N\neq 0$, every Dirichlet character $\chi$ mod $N$ and every complex $s$ with $\operatorname{Re} s>1/2$,
+      $L(\chi,s)\neq 0$, except the pole of the trivial character at $s=1$. Here $L$ is Mathlib's
+      `DirichletCharacter.LFunction`. It is the comparator's `GRH_for_comparator`; the strip forms follow from it
+      (`GRHStrip.zeros_of_grh`), and through the trivial character of modulus 1 it gives `RiemannHypothesis`.
+    source: >-
+      the alpo.ge tree's `DirichletLNonvanishingRightOfHalf` (`Statements.lean`), inlined with Mathlib 0df444a objects; equal by
+      `rfl` to the sealed `RH.AlpoClose.EveryCharacter`
+    receipts: []
+    blueprint: thm:grh
   - id: RH_riemann_hypothesis_of_zeta_ne_zero
     name: RH.riemann_hypothesis_of_zeta_ne_zero
     tier: Theorem
