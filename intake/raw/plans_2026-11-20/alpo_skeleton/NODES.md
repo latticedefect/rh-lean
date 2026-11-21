@@ -1,4 +1,6 @@
-# alpo_skeleton: the outside tree's chain on our objects, with a fill pass from our record (2026-11-20)
+# alpo_skeleton: the outside tree's chain on our objects, with two fill passes from our record (2026-11-20)
+
+Second pass: `FILL2.md` (what was searched, every candidate, the Brandt-side coin doors).
 
 `Skeleton.lean` (namespace `RH.AlpoSkeleton`) is the alpo.ge tree's chain from Mathlib's `RiemannHypothesis` down to the
 first statement no proof in our repository covers. It uses Mathlib's objects and ours (`RH.GzDoor.Gz`, `RH.AlpoClose.EveryCharacter`,
@@ -6,7 +8,7 @@ first statement no proof in our repository covers. It uses Mathlib's objects and
 was read as text only; its file:line references say what each node is. The fills come from our repository.
 
 Build (repository root): `sh intake/raw/plans_2026-11-20/alpo_skeleton/build.sh` (Skeleton only, 5–7 s) or `... build.sh deps`
-(first compiles UpperLandau, FamilyDoor, FamilyUpper, StepanovWindows into `.lake/alpo_skeleton_scratch/`, 30 s total).
+(first compiles UpperLandau, FamilyDoor, FamilyUpper, StepanovWindows, HeckeTwoTrace, FamilyJoin into `.lake/alpo_skeleton_scratch/`, 49 s total).
 Output: `Skeleton.out`. Diagnostics: three `declaration uses sorry` warnings and nothing else. `#print axioms`: N0, N1, N0′, N2, N4
 show `sorryAx`; every door listed as proved shows `[propext, Classical.choice, Quot.sound]`.
 
@@ -35,10 +37,10 @@ show `sorryAx`; every door listed as proved shows `[propext, Classical.choice, Q
 | N1 | `everyCharacter` | proved from N2 by N1b | `UpperTheory.EveryCharacter` (`CharacterBoxes/EveryCharacter.lean:13`) | all | `RH.AlpoClose.EveryCharacter` (the same `Prop`) | exact |
 | N1b | `imprimitive` | **proved here** (Mathlib: `LFunction_changeLevel`, Euler factors) | `UpperTheory.Top.imprimitive` (`CharacterBoxes/Imprimitive.lean:5`) | 11 | none needed; Mathlib | exact |
 | N2 | `zeroFreeAll` | proved from N3, N4 by `zeroFreeAll_of_windows` | `ZeroFreeAll`, `zeroFreeAll_of_topG` (`CharacterBoxes/ZeroFreeAllOfTopG.lean:26`), `level_of_tiedWin` (`TotientGaloisClasses/TopWin.lean:68`) | 754 | also `zeroFreeAll_of_allLarge` (below) | exact |
-| N3 | `formB_cyc` | **`sorry`** | `UpperTheory.Comparison₂.formB` (`PrimitiveCosets/Imports.lean:8`), `Deduction.zeroFree_of_rpow_window` (`LandauTheorems/ZeroFreeOfRpowWindow.lean:11`), `lemmaL` | 132 (30 for `ZeroFreeOfRpowWindow`) | none proves a windowed Landau step. Closest: `RH.FamilyUpper.ne_zero_of_coeff_upper`, `RH.UpperLandau.ne_zero_of_upper` (Landau from above, bound at all large `x`) | coarser: their `∀ Λ, ∀ la > 1, Λ.FormBAt la` specialised to `Level.cyc ψ` and `la = 3/2` |
+| N3 | `formB_strip_cyc` | **`sorry`** (pass 2: reduced to the strip) | `UpperTheory.Comparison₂.formB` (`PrimitiveCosets/Imports.lean:8`), `Deduction.zeroFree_of_rpow_window` (`LandauTheorems/ZeroFreeOfRpowWindow.lean:11`), `lemmaL` | 132 (30 for `ZeroFreeOfRpowWindow`) | none proves a windowed Landau step (FILL2 §2). Their statement kept as `FormBCyc`; `FormBAt.strip` gives our `FormBStrip` (`½ < θ < 1`, zeros only on `θ < Re s < 1`); `Re s ≥ 1` by `PChar.ne_zero_of_one_le_re` (Mathlib) | smaller than theirs: their `θ ≤ ½` part (an Ω-statement) and `Re s ≥ 1` dropped |
 | N4 | `windowBound` | proved from N4s by `windowBound_of_stepanov` | `level_gm_le_on_family_scales` (`PrimitiveCosets/LevelGmLeOnFamilyScales.lean:28`) + the windows from `TopG`, `supplyChi` (`ZeroFreeAllOfTopG.lean:12,26`) | 407 + 1,330 + 16,991 | `RH.StepanovWindows.size_bound` (their `proposition_size_bound`) | coarser: their `∃ eD eL ε₁, ∀ ε < ε₁, ∃ Fm, … windows of {Gm ≤ x^{1/2+(eD+eL+7)ε}}` with the families quantified away; equivalent to the `∀ θ > ½` form stated |
-| N4s | `stepanov_on_windows` | **`sorry`** | the inequality `core_gm` (`PrimitiveCosets/CoreGm.lean:12`) feeds `proposition_size_bound` inside `Deduction.ch_core` (`LandauTheorems/ChCore.lean:426–443`: `G = GmA − SigA`), with `gmA_eq` (`PrimitiveCosets/GmAEq.lean:61`: `GmA = Λ.Gm`) and `sigA_le` (`PrimitiveCosets/SigALe.lean:38`: `SigA ≤ 4o x^{1/2+ε}`); supplied on windows by `ChainTied`/`TopG` | 115 (`core_gm`) + 16,991 (`TopShape`, the data) | `RH.StepanovWindows.SizeWindows` (the size windows, lifted verbatim); `RH.StepanovM5.Auxiliary` and `RH.GzAuxiliary.GzAuxM` are the same shape (count against size) for `Gz`/the Weil form, not for the level's `Gm` | coarser: their chain gives, at each window point, the hypotheses of `proposition_size_bound` for `G = Gm − SigA`; the node keeps only that inequality, the size windows and `SigA ≤ 4o x^{1/2+ε}`, with `S` for `SigA` and `C` for `ch_core`'s first argument `max(eD+eL,0)+3` (I did not read how `ch_core` builds its `SizeWindows` hypothesis `hW`, so that this `C` is exactly the one there is unverified) |
-| N4b | `pairEx` | **`sorry`**, no door applies it here | `UpperTheory.Top.PairEx` (`CharacterBoxes/PairGood.lean:28`), `QH.pairEx` (`MeanSquareBounds/pairEx.lean:112`) | 293 | nothing of ours (no mean square over quadratic twists). Candidate input in `new-physics`: `PublishedComplexZeroDensity` (`openai-math-theta48000/lean/OAI/NumberTheory/Ostmann/ZeroDensity/PublishedComplexZeroDensity.lean:57`), a stated `Prop` there, not a proof; it would bear on `PairGood.boxes` only | exact |
+| N4s | `stepanov_on_windows` | **`sorry`** for general `ψ`; equivalent to N4 (`windowBound_iff_stepanov`); at `χ₋₄`, `χ₋₃` proved from `GzOnWindows`, `BrandtCountLower`, `CoinTailsUpper` (other coin) | the inequality `core_gm` (`PrimitiveCosets/CoreGm.lean:12`) feeds `proposition_size_bound` inside `Deduction.ch_core` (`LandauTheorems/ChCore.lean:426–443`: `G = GmA − SigA`), with `gmA_eq` (`PrimitiveCosets/GmAEq.lean:61`: `GmA = Λ.Gm`) and `sigA_le` (`PrimitiveCosets/SigALe.lean:38`: `SigA ≤ 4o x^{1/2+ε}`); supplied on windows by `ChainTied`/`TopG` | 115 (`core_gm`) + 16,991 (`TopShape`, the data) | `RH.StepanovWindows.SizeWindows` (the size windows, lifted verbatim); `RH.StepanovM5.Auxiliary` and `RH.GzAuxiliary.GzAuxM` are the same shape (count against size) for `Gz`/the Weil form, not for the level's `Gm` | coarser: their chain gives, at each window point, the hypotheses of `proposition_size_bound` for `G = Gm − SigA`; the node keeps only that inequality, the size windows and `SigA ≤ 4o x^{1/2+ε}`, with `S` for `SigA` and `C` for `ch_core`'s first argument `max(eD+eL,0)+3` (I did not read how `ch_core` builds its `SizeWindows` hypothesis `hW`, so that this `C` is exactly the one there is unverified) |
+| N4b | `pairEx` | **`sorry`**, no door applies it here | `UpperTheory.Top.PairEx` (`CharacterBoxes/PairGood.lean:28`), `QH.pairEx` (`MeanSquareBounds/pairEx.lean:112`) | 293 | nothing of ours (no mean square over quadratic twists). Candidate input in `new-physics`: `publishedComplexZeroDensity` (`openai-math-theta48000/lean/OAI/NumberTheory/Ostmann/ZeroDensity/ComplexDensityProof.lean:28`), **proved** there (pass 2; the first pass read only the `Prop` at `PublishedComplexZeroDensity.lean:57`), and `publishedSiegelBound`; they bear on `PairGood.boxes` only, not on `bounds` | exact |
 
 Proved doors added from our record (no `sorry`):
 - `zeroFreeAll_of_allLarge : AllLargeBound → ZeroFreeAll`, by `RH.FamilyUpper.riemannHypothesis_of_Gm_upper` on
@@ -49,6 +51,18 @@ Proved doors added from our record (no `sorry`):
 - `windowBound_of_allLarge : AllLargeBound → WindowBound` (the all-`x` bound is stronger than N4).
 - `le_of_stepanovAt`, `windowBound_of_stepanov`: N4s ⇒ N4, through `RH.StepanovWindows.size_bound`.
 - `imprimitive` (N1b), `zeroFreeAll_of_windows` (N3 ∧ N4 ⇒ N2).
+
+Proved doors added in the second pass (no `sorry`; FILL2 for each):
+- `stepanovAt_of_le_mult` (explicit witnesses, any `m` with `MultWindow ε x m`, the hook for a constructed multiplicity),
+  `exists_multWindow`, `stepanovAt_of_le`, `stepanovOnWindows_of_le`, `stepanov_on_windows_of_windowBound`, `windowBound_iff_stepanov`.
+- `Level.cyc_of_sq`, `Level.Gm_cyc_of_sq` (`Gm = Gz + (1/7) Re gChi` at a real coin), `Level.Gm_cyc_coin`
+  (`Gm = (8/7)Gz − (1/7)tails = (6/7)Gz + (1/7)heads`), `stepanovOnWindows_coin`.
+- `χ4D_isPrimitive`, `χ3D_isPrimitive`, `coin4`, `coin3`, `levelFluct_eq_tails` (`levelFluct = ¼ tails₄ + ⅓ tails₃`),
+  `levelFluct_ge_main` (nonnegativity of `dim − mass`: the lower side, at size `x log x`), `stepanovOnWindows_coin4`,
+  `stepanovOnWindows_coin3`, `stepanovOnWindows_coin4_of_nodes`, `stepanovOnWindows_coin3_of_nodes`,
+  `zeroFree_coins_of_gz_brandt` (all large `x`: `Gz` from above and the Brandt count from below give RH and `L(χ₋₄)`, `L(χ₋₃)` zero-free).
+- `levelCount`, `levelMain`, `LevelAuxM`, `Gm_le_of_levelAuxM`, `windowBound_of_levelAux` (auxiliary integers at the level on windows give N4).
+- `FormBCyc`, `Level.FormBStrip`, `FormBAt.strip`, `formBStrip_of_formBCyc`, `PChar.ne_zero_of_one_le_re`.
 
 Where today's other intake pieces sit, against these nodes (checked against their Lean, not composed here):
 - `RH.FamilyUpper.everyCharacter_of_char_upper` / `RH.FamilyDoor.everyCharacter_of_char_bounds`: N1 from a bound at all large `x`
@@ -61,15 +75,16 @@ Where today's other intake pieces sit, against these nodes (checked against thei
   `Gz − Gchi χ` of real characters; a lower bound, the other side from N4, so it does not discharge N4/N4s.
 - `RH.GzAuxiliary.riemannHypothesis_of_gzAuxM`, sealed `RH.StepanovM5.riemannHypothesis_of_auxiliaries`: the multiplicity / count
   door for `Gz` and for the Weil form; they are N4s's shape at the trivial character, not at the level.
-- `level_join/FamilyJoin.lean` (tails of `χ₋₄`, `χ₋₃` as Brandt counts), `HeckeTwoTrace`, `FirstRung`, `LatchClose`, the Ramanujan
-  doors, `golden_rungs/GoldenRungs.lean`: not read in this pass; their statements are about the tails of two coins or Weil
-  positivity at fixed levels, not about the cyclic level's `Gm` on windows, so none of them was applied.
+- `level_join/` (`FamilyJoin`, `LevelJoin`, `HeckeTwoTrace`) is used in the second pass for the coin doors at `χ₋₄`, `χ₋₃`; `FirstRung`,
+  `LatchClose`, `LevinsonEnergy`, `Phi4Cert`, `IcosianJoin` and `golden_rungs/GoldenRungs.lean` are on the Weil-form side (test-function
+  windows, levels `≤ 7/2`), not the cyclic level's `Gm`; none applied (FILL2 §3).
 
 ## Counts and what each remaining `sorry` needs
-Before the fill pass: 3 (`formB_cyc` N3, the bound on windows N4, `pairEx` N4b). After: 3 (`formB_cyc`, `stepanov_on_windows`,
-`pairEx`). N4 was reduced to N4s by our `size_bound`; N1b was proved here from Mathlib (it was never a `sorry`).
+Before the first fill pass: 3 (`formB_cyc` N3, the bound on windows N4, `pairEx` N4b). After it: 3 (`formB_cyc`,
+`stepanov_on_windows`, `pairEx`). After the second: 3 (`formB_strip_cyc`, strictly smaller than `formB_cyc`; `stepanov_on_windows`,
+equivalent to N4 and filled at `χ₋₄`, `χ₋₃` from three smaller nodes; `pairEx`, off the path). N4 was reduced to N4s by our `size_bound`; N1b was proved here from Mathlib (it was never a `sorry`).
 
-1. `formB_cyc` (N3): what our record lacks is a Landau step that uses the bound only on windows `[Y, Y^{3/2}]`. Ours
+1. `formB_strip_cyc` (N3): what our record lacks is a Landau step that uses the bound only on windows `[Y, Y^{3/2}]`. Ours
    (`FamilyUpper`, `UpperLandau`) uses the bound at all large `x`. Discharged either by a windowed version of
    `ne_zero_of_coeff_upper` (their `zeroFree_of_rpow_window`, cone 30, is the reference), or bypassed by proving `AllLargeBound`
    instead of N4s (then `zeroFreeAll_of_allLarge` closes N2 with no N3).

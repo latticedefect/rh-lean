@@ -1,17 +1,22 @@
 import FamilyUpper
 import StepanovWindows
 import Vendor.Whole.Nov20.AlpoClose
+import Vendor.Whole.Nov20.StepanovM5
+import FamilyJoin
 import Mathlib.NumberTheory.LSeries.Dirichlet
 
 /-!
 # AlpoSkeleton — the outside tree's chain from `RiemannHypothesis` down, on Mathlib's objects and ours
 
 Top down: `riemannHypothesis` (N0) from `everyCharacter` (N1) by the sealed `AlpoClose` door; N1 from `zeroFreeAll` (N2,
-every primitive character zero-free right of ½) by `imprimitive` (N1b, proved here); N2 from the windowed Landau step at
-the cyclic level of a primitive character (N3) and the bound on windows (N4); N4 from the Stepanov-type count at the level
-(N4s) by `RH.StepanovWindows.size_bound`. The nodes proved by `sorry` are `formB_cyc` (N3), `stepanov_on_windows`
-(N4s) and `pairEx` (N4b, the twists' square-root bound, which no door here applies). A second derivation of N2 from a
-bound at all large `x` goes through our `RH.FamilyUpper` door and needs no windowed Landau step.
+every primitive character zero-free right of ½) by `imprimitive` (N1b, proved here); N2 from the windowed Landau step on
+the strip `½ < θ < Re s < 1` at the cyclic level of a primitive character (N3, `formB_strip_cyc`; the outside tree's
+statement `FormBCyc` contains it) and the bound on windows (N4); N4 from the Stepanov-type count at the level (N4s) by
+`RH.StepanovWindows.size_bound`, and N4s from N4 by explicit witnesses (`windowBound_iff_stepanov`). The nodes proved by
+`sorry` are `formB_strip_cyc` (N3), `stepanov_on_windows` (N4s) and `pairEx` (N4b, the twists' square-root bound, which no
+door here applies). Doors from our record: N2 from a bound at all large `x` (`RH.FamilyUpper`, no windowed step); N4 from
+auxiliary integers at the level (`windowBound_of_levelAux`); N4s at the real coins `χ₋₄`, `χ₋₃` from `Gz`, the Brandt level
+count and the other coin's tails (`stepanovOnWindows_coin4_of_nodes`, `stepanovOnWindows_coin3_of_nodes`).
 -/
 
 set_option autoImplicit false
@@ -226,10 +231,51 @@ theorem imprimitive (h : ZeroFreeAll) : RH.AlpoClose.EveryCharacter := by
   exact mul_ne_zero hL (Finset.prod_ne_zero_iff.mpr fun p hp =>
     euler_factor_ne_zero _ (by linarith) (Nat.prime_of_mem_primeFactors hp))
 
-/-- **N3.** Windowed Landau at the cyclic level of a primitive character, windows `[Y, Y^{3/2}]`: for
-`0 < θ < 1`, if `{x | Gm x ≤ x^θ}` has such windows, every character of the level is zero-free above `θ`. On the proof
-path it turns the bound on windows into zero-freeness. -/
-theorem formB_cyc (ψ : PChar) : (Level.cyc ψ).FormBAt (3 / 2) := sorry
+/-- **N3 as the outside tree states it.** Windowed Landau at the cyclic level of every primitive character, windows
+`[Y, Y^{3/2}]`, for every `0 < θ < 1`. For `θ < ½` its conclusion fails at the trivial character, so there it asserts
+that `{x | Gm x ≤ x^θ}` has no windows. On the proof path only its strip part `FormBStrip` is used. -/
+def FormBCyc : Prop := ∀ ψ : PChar, (Level.cyc ψ).FormBAt (3 / 2)
+
+namespace Level
+
+variable (Λ : Level)
+
+/-- Windowed Landau on the strip: for `½ < θ < 1`, if `{x | Gm x ≤ x^θ}` has windows `[Y, Y^la]`, no character of the
+level vanishes on `θ < Re s < 1`. On the proof path it is the part of the windowed Landau step that `zeroFreeAll_of_windows`
+uses; `Re s ≥ 1` is Mathlib's nonvanishing. -/
+def FormBStrip (la : ℝ) : Prop :=
+  ∀ θ : ℝ, 1 / 2 < θ → θ < 1 → HasWindows {x | Λ.Gm x ≤ x ^ θ} la →
+    ∀ ψ ∈ Λ.KEPT, ∀ s : ℂ, θ < s.re → s.re < 1 → DirichletCharacter.LFunction ψ.χ s ≠ 0
+
+variable {Λ}
+
+/-- The outside tree's windowed Landau step contains the strip statement. -/
+theorem FormBAt.strip {la : ℝ} (h : Λ.FormBAt la) : Λ.FormBStrip la :=
+  fun θ h1 h2 hW ψ hψ s hs _ => h θ (by linarith) h2 hW ψ hψ s hs
+
+end Level
+
+/-- `FormBCyc` gives the strip statement at every cyclic level. -/
+theorem formBStrip_of_formBCyc (h : FormBCyc) (ψ : PChar) : (Level.cyc ψ).FormBStrip (3 / 2) := (h ψ).strip
+
+/-- A primitive character's `L`-function has no zero on `Re s ≥ 1` (Mathlib), the pole of `ζ` included, since
+`ζ(1)` is Mathlib's finite value `≠ 0`. -/
+theorem PChar.ne_zero_of_one_le_re (ψ : PChar) {s : ℂ} (hs : 1 ≤ s.re) :
+    DirichletCharacter.LFunction ψ.χ s ≠ 0 := by
+  by_cases h1 : ψ = PChar.one
+  · subst h1
+    show DirichletCharacter.LFunction (1 : DirichletCharacter ℂ 1) s ≠ 0
+    by_cases hs1 : s = 1
+    · subst hs1
+      rw [DirichletCharacter.LFunction_modOne_eq]
+      exact riemannZeta_one_ne_zero
+    · exact DirichletCharacter.LFunction_ne_zero_of_one_le_re _ (Or.inr hs1) hs
+  · exact DirichletCharacter.LFunction_ne_zero_of_one_le_re _ (Or.inl (PChar.chi_ne_one h1)) hs
+
+/-- **N3 (strip).** Windowed Landau on the strip at the cyclic level of a primitive character, windows `[Y, Y^{3/2}]`:
+for `½ < θ < 1`, if `{x | Gm x ≤ x^θ}` has such windows, no character of the level vanishes on `θ < Re s < 1`. On the
+proof path it turns the bound on windows into zero-freeness. -/
+theorem formB_strip_cyc (ψ : PChar) : (Level.cyc ψ).FormBStrip (3 / 2) := sorry
 
 /-- The bound on windows: at the cyclic level of every primitive character and for every `θ > ½`, `{x | Gm x ≤ x^θ}` has
 windows `[Y, Y^{3/2}]`. On the proof path it is the input of the windowed Landau step. -/
@@ -238,14 +284,16 @@ def WindowBound : Prop :=
 
 /-- **N2 from N3 and N4.** At `Re s > ½` take `θ = ½ + min(Re s − ½, ½)/2`; the windows at `θ` and the windowed Landau
 step give `L(ψ, s) ≠ 0`. On the proof path it is the outside tree's `level_of_tiedWin` at the cyclic level. -/
-theorem zeroFreeAll_of_windows (hB : ∀ ψ : PChar, (Level.cyc ψ).FormBAt (3 / 2)) (hW : WindowBound) :
+theorem zeroFreeAll_of_windows (hB : ∀ ψ : PChar, (Level.cyc ψ).FormBStrip (3 / 2)) (hW : WindowBound) :
     ZeroFreeAll := by
   intro ψ s hs
+  rcases le_or_gt 1 s.re with h1 | h1
+  · exact ψ.ne_zero_of_one_le_re h1
   have hm1 : min (s.re - 1 / 2) (1 / 2) ≤ s.re - 1 / 2 := min_le_left _ _
   have hm2 : min (s.re - 1 / 2) (1 / 2) ≤ 1 / 2 := min_le_right _ _
   have hm0 : 0 < min (s.re - 1 / 2) (1 / 2) := lt_min (by linarith) (by norm_num)
   exact hB ψ (1 / 2 + min (s.re - 1 / 2) (1 / 2) / 2) (by linarith) (by linarith)
-    (hW ψ _ (by linarith)) ψ (Level.mem_cyc ψ) s (by linarith)
+    (hW ψ _ (by linarith)) ψ (Level.mem_cyc ψ) s (by linarith) h1
 
 /-! ## N4 from the Stepanov count (N4s) -/
 
@@ -307,7 +355,7 @@ theorem windowBound_of_stepanov (h : ∀ ψ : PChar, ∃ C ε₁ : ℝ, 0 < ε�
 theorem windowBound : WindowBound := windowBound_of_stepanov stepanov_on_windows
 
 /-- **N2.** Every primitive character is zero-free right of ½. -/
-theorem zeroFreeAll : ZeroFreeAll := zeroFreeAll_of_windows formB_cyc windowBound
+theorem zeroFreeAll : ZeroFreeAll := zeroFreeAll_of_windows formB_strip_cyc windowBound
 
 /-- **N1.** `EveryCharacter`. -/
 theorem everyCharacter : RH.AlpoClose.EveryCharacter := imprimitive zeroFreeAll
@@ -460,6 +508,411 @@ theorem windowBound_of_allLarge (h : AllLargeBound) : WindowBound := by
     _ ≤ max C 0 * x ^ (1 / 2 + (θ - 1 / 2) / 2) := mul_le_mul_of_nonneg_right (le_max_left _ _) hp
     _ ≤ _ := mul_le_mul_of_nonneg_right (hx3 x hx3') hp
 
+/-! ## N4s: the Stepanov count is the bound (explicit witnesses, with a hook for the multiplicity) -/
+
+/-- The multiplicity window of the size windows, `x^{1/2−ε} ≤ m ≤ x^{1/2+ε/2}`. On the proof path it is the hook where a
+constructed multiplicity (a cyclic code's, an auxiliary's) is plugged into `stepanovAt_of_le_mult`. -/
+def MultWindow (ε x : ℝ) (m : ℕ) : Prop := x ^ ((1 : ℝ) / 2 - ε) ≤ m ∧ (m : ℝ) ≤ x ^ ((1 : ℝ) / 2 + ε / 2)
+
+/-- **The Stepanov count from the bound, at a given multiplicity.** For any `m` in the multiplicity window, the witnesses
+`n = nT = nT2 = ⌈x m⌉`, `b = 1`, `k = x m`, `aE = Err = 0`, `S = 4 o x^{1/2+ε}` satisfy the size windows, and the count
+inequality is then `G ≤ 4(o + 1) x^{1/2+ε} + 4/x`; so `G ≤ 4(o + 1) x^{1/2+ε}` gives `StepanovAt`. On the proof path it shows
+that the count carries no content beyond the bound on `G`: N4s is N4 (`windowBound_iff_stepanov`). -/
+theorem stepanovAt_of_le_mult {o : ℕ} {C ε x G : ℝ} (m : ℕ) (hm : MultWindow ε x m) (hC : 0 ≤ C) (hε : 0 < ε)
+    (hε2 : ε ≤ 1 / 2) (hx : 3 ≤ x) (hbig : 26 ≤ x ^ (3 * ε / 8))
+    (hG : G ≤ 4 * o * x ^ ((1 : ℝ) / 2 + ε) + 4 * x ^ ((1 : ℝ) / 2 + ε)) : StepanovAt o C ε x G := by
+  obtain ⟨hm1, hm2⟩ := hm
+  have hx0 : 0 < x := by linarith
+  have hx1 : 1 ≤ x := by linarith
+  have hu1 : 1 ≤ x ^ ((1 : ℝ) / 2 - ε) := Real.one_le_rpow hx1 (by linarith)
+  have hmR : (1 : ℝ) ≤ m := hu1.trans hm1
+  set n : ℕ := ⌈x * m⌉₊ with hn
+  have hn1 : x * m ≤ n := Nat.le_ceil _
+  have hnR : (1 : ℝ) ≤ n := by nlinarith
+  have hn0 : 0 < n := by exact_mod_cast (show (0 : ℝ) < n by linarith)
+  have hX : 0 ≤ x ^ ((1 : ℝ) / 2 + ε) := (Real.rpow_pos_of_pos hx0 _).le
+  refine ⟨n, n, n, m, 1, x * m, 0, 0, 4 * o * x ^ ((1 : ℝ) / 2 + ε),
+    ⟨hx, hε, hC, hn0, one_pos, le_rfl, by positivity, ?_, ?_, le_rfl, hm1, hm2, le_rfl, ?_, ?_, hbig⟩, le_rfl, ?_⟩
+  · have : x ^ (-(ε / 8)) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hx1 (by linarith)
+    nlinarith
+  · rw [div_self (by positivity)]
+    exact Real.rpow_le_one_of_one_le_of_nonpos hx1 (by linarith)
+  · nlinarith
+  · positivity
+  · rw [div_self (by positivity)]
+    have hA : G - 4 * o * x ^ ((1 : ℝ) / 2 + ε) - 4 * x ^ ((1 : ℝ) / 2 + ε) ≤ 0 := by linarith
+    have h1 : (n : ℝ) * m * 1 * (1 / 2) * (G - 4 * o * x ^ ((1 : ℝ) / 2 + ε) - 4 * x ^ ((1 : ℝ) / 2 + ε)) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (by positivity) hA
+    have h2 : 0 ≤ 2 * (n : ℝ) * m * 1 / x := by positivity
+    linarith
+
+/-- A multiplicity in the window exists once `x^{3ε/8} ≥ 26`, `ε ≤ ½`, `x ≥ 1`: `m = ⌈x^{1/2−ε}⌉`. -/
+theorem exists_multWindow {ε x : ℝ} (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hx1 : 1 ≤ x) (hbig : 26 ≤ x ^ (3 * ε / 8)) :
+    ∃ m : ℕ, MultWindow ε x m := by
+  have hx0 : 0 < x := by linarith
+  have hu1 : 1 ≤ x ^ ((1 : ℝ) / 2 - ε) := Real.one_le_rpow hx1 (by linarith)
+  refine ⟨⌈x ^ ((1 : ℝ) / 2 - ε)⌉₊, Nat.le_ceil _, ?_⟩
+  have hlt := Nat.ceil_lt_add_one (show 0 ≤ x ^ ((1 : ℝ) / 2 - ε) by linarith)
+  have h32 : 26 ≤ x ^ (3 * ε / 2) := hbig.trans (Real.rpow_le_rpow_of_exponent_le hx1 (by linarith))
+  have hs : x ^ ((1 : ℝ) / 2 + ε / 2) = x ^ ((1 : ℝ) / 2 - ε) * x ^ (3 * ε / 2) := by
+    rw [← Real.rpow_add hx0]; ring_nf
+  rw [hs]
+  nlinarith
+
+/-- `stepanovAt_of_le_mult` with the multiplicity `⌈x^{1/2−ε}⌉`. -/
+theorem stepanovAt_of_le {o : ℕ} {C ε x G : ℝ} (hC : 0 ≤ C) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hx : 3 ≤ x)
+    (hbig : 26 ≤ x ^ (3 * ε / 8))
+    (hG : G ≤ 4 * o * x ^ ((1 : ℝ) / 2 + ε) + 4 * x ^ ((1 : ℝ) / 2 + ε)) : StepanovAt o C ε x G := by
+  obtain ⟨m, hm⟩ := exists_multWindow hε hε2 (by linarith) hbig
+  exact stepanovAt_of_le_mult m hm hC hε hε2 hx hbig hG
+
+/-- The statement of N4s at one primitive character. -/
+def StepanovOnWindows (ψ : PChar) : Prop :=
+  ∃ C ε₁ : ℝ, 0 < ε₁ ∧ ∀ ε : ℝ, 0 < ε → ε < ε₁ →
+    HasWindows {x | StepanovAt (Level.cyc ψ).o C ε x ((Level.cyc ψ).Gm x)} (3 / 2)
+
+/-- **N4s at `ψ` from a bound on windows at `ψ`.** If for every small `ε > 0` the points with
+`Gm x ≤ 4(o + 1) x^{1/2+ε}` have windows `[Y, Y^{3/2}]`, the Stepanov count holds on windows (`C = 0`, `ε₁ = ½`). -/
+theorem stepanovOnWindows_of_le (ψ : PChar) (h : ∀ ε : ℝ, 0 < ε → ε < 1 / 2 →
+    HasWindows {x | (Level.cyc ψ).Gm x ≤ 4 * (Level.cyc ψ).o * x ^ ((1 : ℝ) / 2 + ε)
+      + 4 * x ^ ((1 : ℝ) / 2 + ε)} (3 / 2)) : StepanovOnWindows ψ := by
+  refine ⟨0, 1 / 2, by norm_num, fun ε hε hε1 => ?_⟩
+  obtain ⟨x3, hx3⟩ := Filter.eventually_atTop.1
+    ((tendsto_rpow_atTop (by positivity : (0 : ℝ) < 3 * ε / 8)).eventually_ge_atTop 26)
+  refine (h ε hε hε1).mono (x0 := max x3 3) fun x hx hS => ?_
+  exact stepanovAt_of_le le_rfl hε hε1.le (le_of_max_le_right hx) (hx3 x (le_of_max_le_left hx)) hS
+
+/-- **N4s from N4.** The bound on windows gives the Stepanov count on windows. -/
+theorem stepanov_on_windows_of_windowBound (h : WindowBound) (ψ : PChar) : StepanovOnWindows ψ :=
+  stepanovOnWindows_of_le ψ fun ε hε _ => (h ψ (1 / 2 + ε) (by linarith)).mono (x0 := 0) fun x hx hS => by
+    have hX : 0 ≤ x ^ ((1 : ℝ) / 2 + ε) := Real.rpow_nonneg hx _
+    have ho : (0 : ℝ) ≤ (Level.cyc ψ).o := Nat.cast_nonneg _
+    have : (Level.cyc ψ).Gm x ≤ x ^ ((1 : ℝ) / 2 + ε) := hS
+    show (Level.cyc ψ).Gm x ≤ _
+    nlinarith
+
+/-- **N4s is N4.** -/
+theorem windowBound_iff_stepanov : WindowBound ↔ ∀ ψ : PChar, StepanovOnWindows ψ :=
+  ⟨stepanov_on_windows_of_windowBound, windowBound_of_stepanov⟩
+
+/-! ## N4s at a real coin, from the Brandt side -/
+
+/-- A Dirichlet character with values `0, ±1` at the naturals has square `1`. -/
+theorem sq_eq_one_of_values {M : ℕ} [NeZero M] (χ : DirichletCharacter ℂ M) (c : ℕ → ℝ)
+    (hc : ∀ n : ℕ, χ n = (c n : ℂ)) (h3 : ∀ n, c n = 0 ∨ c n = 1 ∨ c n = -1) : χ ^ 2 = 1 := by
+  refine MulChar.ext fun u => ?_
+  rw [MulChar.pow_apply' χ two_ne_zero, MulChar.one_apply_coe]
+  have hu : (u : ZMod M) = ((u : ZMod M).val : ℕ) := (ZMod.natCast_zmod_val _).symm
+  have hne : χ u ≠ 0 := MulChar.apply_ne_zero_iff.2 u.isUnit
+  rw [hu] at hne ⊢
+  rw [hc] at hne ⊢
+  rcases h3 ((u : ZMod M).val) with h | h | h <;> rw [h] at hne ⊢ <;> simp_all
+
+/-- At a real coin (`ψ² = 1`, `ψ` not the trivial character) the cyclic level is `{1, ψ}` and `o = 2`. -/
+theorem Level.cyc_of_sq (ψ : PChar) (hsq : ψ.χ ^ 2 = 1) (h1 : ψ ≠ PChar.one) :
+    (Level.cyc ψ).Nt = {ψ} ∧ (Level.cyc ψ).o = 2 := by
+  classical
+  have hne : ψ.χ ≠ 1 := PChar.chi_ne_one h1
+  have hord : orderOf ψ.χ = 2 := orderOf_eq_prime hsq hne
+  refine ⟨?_, ?_⟩
+  · ext φ
+    simp only [Level.Nt, Level.cyc, Level.ofSub, Finset.mem_erase, Finset.mem_image, Finset.mem_filter,
+      Finset.mem_univ, true_and, Finset.mem_singleton]
+    constructor
+    · rintro ⟨hφ1, χ, hχ, rfl⟩
+      rw [mem_zpowers_iff_mem_range_orderOf, hord] at hχ
+      simp only [Finset.mem_image, Finset.mem_range] at hχ
+      obtain ⟨k, hk, rfl⟩ := hχ
+      interval_cases k
+      · exact absurd (by rw [pow_zero, PChar.of_one]) hφ1
+      · rw [pow_one, PChar.of_self]
+    · intro hφ
+      rw [hφ]
+      exact ⟨h1, ψ.χ, Subgroup.mem_zpowers _, ψ.of_self⟩
+  · show Nat.card (Subgroup.zpowers ψ.χ) = 2
+    rw [Nat.card_zpowers, hord]
+
+/-- **The cyclic level of a real coin.** `Gm x = Gz x + (1/7) Re gChi(ψ, x)`. -/
+theorem Level.Gm_cyc_of_sq (ψ : PChar) (hsq : ψ.χ ^ 2 = 1) (h1 : ψ ≠ PChar.one) (x : ℝ) :
+    (Level.cyc ψ).Gm x = RH.GzDoor.Gz x + (1 / 7) * (gChiL ψ.χ x).re := by
+  obtain ⟨hNt, ho⟩ := Level.cyc_of_sq ψ hsq h1
+  unfold Level.Gm
+  rw [hNt, Finset.sum_singleton, Level.wt_cyc, ho]
+  norm_num
+
+/-- The coin's tails `Gz − Re gChi(ψ)` (the Riesz sum of `Λ(n)(1 − ψ(n)) ≥ 0` less its main terms) and heads
+`Gz + Re gChi(ψ)`. -/
+def tailsF (ψ : PChar) (x : ℝ) : ℝ := RH.GzDoor.Gz x - (gChiL ψ.χ x).re
+
+/-- The coin's heads `Gz + Re gChi(ψ)`. -/
+def headsF (ψ : PChar) (x : ℝ) : ℝ := RH.GzDoor.Gz x + (gChiL ψ.χ x).re
+
+/-- **The real coin's level in tails and heads.** `Gm = (8/7) Gz − (1/7) tails = (6/7) Gz + (1/7) heads`; tails and heads
+add up to `2 Gz`. On the proof path: an upper bound on `Gm` is an upper bound on `Gz` together with a lower bound on the
+tails. -/
+theorem Level.Gm_cyc_coin (ψ : PChar) (hsq : ψ.χ ^ 2 = 1) (h1 : ψ ≠ PChar.one) (x : ℝ) :
+    (Level.cyc ψ).Gm x = (8 / 7) * RH.GzDoor.Gz x - (1 / 7) * tailsF ψ x ∧
+    (Level.cyc ψ).Gm x = (6 / 7) * RH.GzDoor.Gz x + (1 / 7) * headsF ψ x ∧
+    tailsF ψ x + headsF ψ x = 2 * RH.GzDoor.Gz x := by
+  rw [Level.Gm_cyc_of_sq ψ hsq h1]
+  unfold tailsF headsF
+  refine ⟨by ring, by ring, by ring⟩
+
+/-- **Door at a real coin: `Gz` from above and the tails from below.** If for small `ε` the points with
+`Gz ≤ 7 x^{1/2+ε}` and `tails ≥ −28 x^{1/2+ε}` have windows, the coin's cyclic level has the Stepanov count on windows. -/
+theorem stepanovOnWindows_coin (ψ : PChar) (hsq : ψ.χ ^ 2 = 1) (h1 : ψ ≠ PChar.one)
+    (h : ∀ ε : ℝ, 0 < ε → ε < 1 / 2 → HasWindows {x | RH.GzDoor.Gz x ≤ 7 * x ^ ((1 : ℝ) / 2 + ε) ∧
+      -(28 * x ^ ((1 : ℝ) / 2 + ε)) ≤ tailsF ψ x} (3 / 2)) : StepanovOnWindows ψ := by
+  refine stepanovOnWindows_of_le ψ fun ε hε hε1 => (h ε hε hε1).mono (x0 := 0) fun x hx ⟨hg, ht⟩ => ?_
+  obtain ⟨hGm, -⟩ := Level.Gm_cyc_coin ψ hsq h1 x
+  have ho : (Level.cyc ψ).o = 2 := (Level.cyc_of_sq ψ hsq h1).2
+  have hX : 0 ≤ x ^ ((1 : ℝ) / 2 + ε) := Real.rpow_nonneg hx _
+  show (Level.cyc ψ).Gm x ≤ _
+  rw [hGm, ho]
+  push_cast
+  nlinarith
+
+/-! ### N4s from an auxiliary integer at the level (the count against size) -/
+
+/-- The level's Riesz count `Σ_{n≤x} Λ(n) c(n)(x/n − 1)`, `c(n) = (6o + 2) + Σ_{χ ≠ 1 in the level} 2 Re χ(n)`, i.e.
+`2(3o + 1)` times the arithmetic part of `Gm`. -/
+noncomputable def levelCount (ψ : PChar) (x : ℝ) : ℝ :=
+  RH.FamilyDoor.SC (RH.FamilyDoor.cfam (N := fun i : (Level.cyc ψ).Nt => i.1.N) (fun i => i.1.χ)
+    (6 * (Level.cyc ψ).o + 2) (fun _ => 1)) x
+
+/-- The level's main term `(6o + 2) x log x − A x`, `A = (6o + 2)(1 + γ) + Σ 2 Re L′/L(1, χ)`. -/
+noncomputable def levelMain (ψ : PChar) (x : ℝ) : ℝ :=
+  ((6 * (Level.cyc ψ).o + 2 : ℕ) : ℝ) * x * Real.log x
+    - RH.FamilyDoor.Afam (N := fun i : (Level.cyc ψ).Nt => i.1.N) (fun i => i.1.χ) (6 * (Level.cyc ψ).o + 2)
+      (fun _ => 1) * x
+
+/-- **An auxiliary integer at the cyclic level, of multiplicity `m`.** A nonzero integer divisible by `p^{mult p}` for the
+primes of `S`, whose divisibility dominates `m` times the level count and whose size is `m` times the main term plus `E`.
+On the proof path it is the Stepanov count for the level's `Gm` (as `RH.GzAuxiliary.GzAuxM` is for `Gz`). -/
+structure LevelAuxM (ψ : PChar) (x : ℝ) (m : ℕ) (E : ℝ) where
+  S : Finset ℕ
+  prime : ∀ p ∈ S, p.Prime
+  mult : ℕ → ℕ
+  Z : ℤ
+  ne_zero : Z ≠ 0
+  dvd : ∀ p ∈ S, ((p ^ mult p : ℕ) : ℤ) ∣ Z
+  count : (m : ℝ) * levelCount ψ x ≤ ∑ p ∈ S, (mult p : ℝ) * Real.log p
+  size : Real.log |(Z : ℝ)| ≤ (m : ℝ) * levelMain ψ x + E
+
+/-- An auxiliary of multiplicity `m > 0` gives `Gm x ≤ E / (m (6o + 2))`. -/
+theorem Gm_le_of_levelAuxM {ψ : PChar} {x E : ℝ} {m : ℕ} (hx : 0 ≤ x) (hm : 0 < m) (A : LevelAuxM ψ x m E) :
+    (Level.cyc ψ).Gm x ≤ E / (m * (6 * (Level.cyc ψ).o + 2)) := by
+  have h := RH.StepanovM5.sum_mult_log_le_log_abs A.prime A.mult A.ne_zero A.dvd
+  have h1 := A.count
+  have h2 := A.size
+  have hE := RH.FamilyDoor.Gm_eq (N := fun i : (Level.cyc ψ).Nt => i.1.N) (fun i => i.1.χ)
+    (6 * (Level.cyc ψ).o + 2) (fun _ => 1) x
+  rw [famGm_eq ψ hx] at hE
+  have hmR : (0 : ℝ) < m := by exact_mod_cast hm
+  have hc : (0 : ℝ) < 6 * (Level.cyc ψ).o + 2 := by positivity
+  have key : (m : ℝ) * ((6 * ((Level.cyc ψ).o : ℝ) + 2) * (Level.cyc ψ).Gm x) ≤ E := by
+    rw [hE]; unfold levelCount at h1; unfold levelMain at h2; push_cast at h2 ⊢; nlinarith
+  rw [le_div_iff₀ (by positivity)]
+  nlinarith
+
+/-- **Door: auxiliaries on windows give N4s.** If at every primitive `ψ` and `ε > 0` the points carrying an auxiliary of
+some multiplicity `m > 0` with excess `E = m x^{1/2+ε}` have windows, the bound on windows holds, so (by
+`stepanov_on_windows_of_windowBound`) the Stepanov count does. On the proof path it moves N4s to the existence of the
+auxiliary integers. -/
+theorem windowBound_of_levelAux (h : ∀ ψ : PChar, ∀ ε : ℝ, 0 < ε →
+    HasWindows {x | ∃ m : ℕ, 0 < m ∧ Nonempty (LevelAuxM ψ x m (m * x ^ ((1 : ℝ) / 2 + ε)))} (3 / 2)) :
+    WindowBound := by
+  intro ψ θ hθ
+  refine (h ψ (θ - 1 / 2) (by linarith)).mono (x0 := 0) fun x hx ⟨m, hm, ⟨A⟩⟩ => ?_
+  have hb := Gm_le_of_levelAuxM hx hm A
+  have hmR : (0 : ℝ) < m := by exact_mod_cast hm
+  have hc : (1 : ℝ) ≤ 6 * (Level.cyc ψ).o + 2 := by have := (Nat.cast_nonneg (α := ℝ) (Level.cyc ψ).o); linarith
+  have hX : 0 ≤ x ^ ((1 : ℝ) / 2 + (θ - 1 / 2)) := Real.rpow_nonneg hx _
+  have e : (1 : ℝ) / 2 + (θ - 1 / 2) = θ := by ring
+  rw [e] at hX hb
+  show (Level.cyc ψ).Gm x ≤ x ^ θ
+  refine hb.trans ?_
+  rw [div_le_iff₀ (by positivity)]
+  have := mul_le_mul_of_nonneg_left hc (mul_nonneg hX hmR.le)
+  nlinarith
+
+/-! ### The two Brandt coins `χ₋₄`, `χ₋₃` -/
+
+section Brandt
+
+open RH.LevelJoin.Family RH.LevelJoin.HeckeTwo
+
+theorem chi4R_cases (n : ℕ) : chi4R n = 0 ∨ chi4R n = 1 ∨ chi4R n = -1 := by
+  unfold chi4R chi4Z; split_ifs <;> norm_num
+
+theorem chi3R_cases (n : ℕ) : chi3R n = 0 ∨ chi3R n = 1 ∨ chi3R n = -1 := by
+  unfold chi3R chi3Z; split_ifs <;> norm_num
+
+/-- `χ₋₄` is primitive: its conductor divides `4`, is not `1` (`χ₋₄ ≠ 1`) and not `2` (`χ₋₄(3) = −1`, while a character
+through `ZMod 2` is `1` at `3`). -/
+theorem χ4D_isPrimitive : χ4D.IsPrimitive := by
+  have hd : χ4D.conductor ∣ 4 := χ4D.conductor_dvd_level
+  have h1 : χ4D.conductor ≠ 1 := fun h => χ4D_ne_one ((DirichletCharacter.eq_one_iff_conductor_eq_one).2 h)
+  have h2 : χ4D.conductor ≠ 2 := by
+    intro h
+    have hm := χ4D.conductor_mem_conductorSet
+    rw [h] at hm
+    obtain ⟨hdvd, χ₀, hχ₀⟩ := hm
+    have h3 := DFunLike.congr_fun hχ₀ ((3 : ℤ) : ZMod 4)
+    rw [DirichletCharacter.changeLevel_eq_cast_of_dvd' χ₀ hdvd ⟨-1, 1, by norm_num⟩] at h3
+    have e2 : ((3 : ℤ) : ZMod 2) = 1 := by decide
+    rw [e2, map_one] at h3
+    have h4 := χ4D_apply 3
+    have e4 : ((3 : ℤ) : ZMod 4) = ((3 : ℕ) : ZMod 4) := by decide
+    rw [e4, h4] at h3
+    have : chi4R 3 = -1 := by unfold chi4R chi4Z; norm_num
+    rw [this] at h3
+    norm_num at h3
+  have hmem : χ4D.conductor ∈ Nat.divisors 4 := Nat.mem_divisors.2 ⟨hd, by norm_num⟩
+  have hdiv : Nat.divisors 4 = {1, 2, 4} := by decide
+  rw [hdiv] at hmem
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+  rcases hmem with h | h | h
+  · exact absurd h h1
+  · exact absurd h h2
+  · exact h
+
+/-- `χ₋₃` is primitive: its conductor divides the prime `3` and is not `1`. -/
+theorem χ3D_isPrimitive : χ3D.IsPrimitive := by
+  rcases (Nat.dvd_prime Nat.prime_three).1 χ3D.conductor_dvd_level with h | h
+  · exact absurd ((DirichletCharacter.eq_one_iff_conductor_eq_one).2 h) χ3D_ne_one
+  · exact h
+
+/-- The coin `χ₋₄` as a primitive character. -/
+def coin4 : PChar := ⟨4, χ4D, χ4D_isPrimitive⟩
+
+/-- The coin `χ₋₃` as a primitive character. -/
+def coin3 : PChar := ⟨3, χ3D, χ3D_isPrimitive⟩
+
+theorem coin4_sq : coin4.χ ^ 2 = 1 := sq_eq_one_of_values χ4D chi4R χ4D_apply chi4R_cases
+theorem coin3_sq : coin3.χ ^ 2 = 1 := sq_eq_one_of_values χ3D chi3R χ3D_apply chi3R_cases
+
+theorem coin4_ne_one : coin4 ≠ PChar.one := fun h => by
+  have h4 : (4 : ℕ) = 1 := congrArg PChar.N h
+  omega
+theorem coin3_ne_one : coin3 ≠ PChar.one := fun h => by
+  have h3 : (3 : ℕ) = 1 := congrArg PChar.N h
+  omega
+
+/-- The two coins' tails in the family door's `gChi`. -/
+theorem tailsF_coin4 {x : ℝ} (hx : 0 ≤ x) : tailsF coin4 x = RH.GzDoor.Gz x - (RH.FamilyDoor.gChi χ4D x).re := by
+  show RH.GzDoor.Gz x - (gChiL χ4D x).re = _
+  rw [gChiL_eq _ χ4D_ne_one hx]
+theorem tailsF_coin3 {x : ℝ} (hx : 0 ≤ x) : tailsF coin3 x = RH.GzDoor.Gz x - (RH.FamilyDoor.gChi χ3D x).re := by
+  show RH.GzDoor.Gz x - (gChiL χ3D x).re = _
+  rw [gChiL_eq _ χ3D_ne_one hx]
+
+/-- **The Brandt count is the two coins' tails.** `levelFluct = ¼ tails(χ₋₄) + ⅓ tails(χ₋₃)`, where `levelFluct` is the
+Riesz-weighted sum over the prime levels `p ≤ x` of `dim − mass` of the Brandt module, plus the proper prime powers, less
+its main terms (`RH.LevelJoin.Family.levelFluct_eq`). On the proof path it is how the level count enters each coin's level. -/
+theorem levelFluct_eq_tails {x : ℝ} (hx : 0 ≤ x) :
+    levelFluct x = (1 / 4) * tailsF coin4 x + (1 / 3) * tailsF coin3 x := by
+  have h1 := Gm_eq_level 0 x
+  have h2 := Gm_chi2 0 x
+  rw [tailsF_coin4 hx, tailsF_coin3 hx]
+  push_cast at h1 h2
+  linarith
+
+/-- **What nonnegativity gives.** Every term of the level count is `≥ 0` (`dim − mass ∈ {0, ¼, ⅓, 7/12}` at the primes, and
+`(1 − χ₋₄)/4 + (1 − χ₋₃)/3 ≥ 0` at every `n`), so the fluctuation is at least minus its main terms: a lower bound of size
+`(7/12) x log x`, the side the coins' levels need but not the size `x^{1/2+ε}`. -/
+theorem levelFluct_ge_main {x : ℝ} (hx : 0 ≤ x) :
+    -((7 / 12) * (x * Real.log x - (1 + Real.eulerMascheroniConstant) * x)) - (ell χ4D / 4 + ell χ3D / 3) * x
+      ≤ levelFluct x := by
+  have h : 0 ≤ levelTails x := by
+    rw [levelTails_eq_sum]
+    refine Finset.sum_nonneg fun n hn => ?_
+    have hn1 : 1 ≤ n := (Finset.mem_Icc.1 hn).1
+    have hnx : (n : ℝ) ≤ x := (Nat.cast_le.2 (Finset.mem_Icc.1 hn).2).trans (Nat.floor_le hx)
+    have hn0 : (0 : ℝ) < n := by exact_mod_cast hn1
+    have h1 : 0 ≤ x / n - 1 := sub_nonneg.2 ((one_le_div hn0).2 hnx)
+    have h2 : 0 ≤ (1 - chi4R n) / 4 + (1 - chi3R n) / 3 := by
+      rcases chi4R_cases n with a | a | a <;> rcases chi3R_cases n with b | b | b <;> rw [a, b] <;> norm_num
+    have h3 : (0 : ℝ) ≤ (ArithmeticFunction.vonMangoldt n : ℝ) := ArithmeticFunction.vonMangoldt_nonneg
+    positivity
+  unfold levelFluct
+  linarith
+
+/-- **Door at `χ₋₄` from the Brandt side.** If for small `ε` the points with `Gz ≤ x^{1/2+ε}` (the trivial level from
+above), `levelFluct ≥ −x^{1/2+ε}` (the Brandt level count from below) and `tails(χ₋₃) ≤ x^{1/2+ε}` (the other coin's tails
+from above) have windows, the cyclic level of `χ₋₄` has the Stepanov count on windows. On the proof path it fills N4s at
+`χ₋₄` from the level count; `tails(χ₋₄) = 4 levelFluct − (4/3) tails(χ₋₃)`. -/
+theorem stepanovOnWindows_coin4 (h : ∀ ε : ℝ, 0 < ε → ε < 1 / 2 → HasWindows {x |
+    RH.GzDoor.Gz x ≤ x ^ ((1 : ℝ) / 2 + ε) ∧ -x ^ ((1 : ℝ) / 2 + ε) ≤ levelFluct x ∧
+      tailsF coin3 x ≤ x ^ ((1 : ℝ) / 2 + ε)} (3 / 2)) : StepanovOnWindows coin4 :=
+  stepanovOnWindows_coin coin4 coin4_sq coin4_ne_one fun ε hε hε1 =>
+    (h ε hε hε1).mono (x0 := 0) fun x hx ⟨hg, hl, ht⟩ => by
+      have hX : 0 ≤ x ^ ((1 : ℝ) / 2 + ε) := Real.rpow_nonneg hx _
+      have he := levelFluct_eq_tails hx
+      exact ⟨by linarith, by linarith⟩
+
+/-- **Door at `χ₋₃` from the Brandt side**, with `tails(χ₋₃) = 3 levelFluct − (3/4) tails(χ₋₄)`. -/
+theorem stepanovOnWindows_coin3 (h : ∀ ε : ℝ, 0 < ε → ε < 1 / 2 → HasWindows {x |
+    RH.GzDoor.Gz x ≤ x ^ ((1 : ℝ) / 2 + ε) ∧ -x ^ ((1 : ℝ) / 2 + ε) ≤ levelFluct x ∧
+      tailsF coin4 x ≤ x ^ ((1 : ℝ) / 2 + ε)} (3 / 2)) : StepanovOnWindows coin3 :=
+  stepanovOnWindows_coin coin3 coin3_sq coin3_ne_one fun ε hε hε1 =>
+    (h ε hε hε1).mono (x0 := 0) fun x hx ⟨hg, hl, ht⟩ => by
+      have hX : 0 ≤ x ^ ((1 : ℝ) / 2 + ε) := Real.rpow_nonneg hx _
+      have he := levelFluct_eq_tails hx
+      exact ⟨by linarith, by linarith⟩
+
+/-- **Node: the trivial level from above on windows.** For every small `ε`, `{x | Gz x ≤ x^{1/2+ε}}` has windows
+`[Y, Y^{3/2}]`. On the proof path it is the `Gz` part of N4s at a coin; `RH.GzAuxiliary.Gz_le_factorial` gives
+`Gz x ≤ γ x + log x + 1` at every `x`, exponent `1`. -/
+def GzOnWindows : Prop :=
+  ∀ ε : ℝ, 0 < ε → ε < 1 / 2 → HasWindows {x | RH.GzDoor.Gz x ≤ x ^ ((1 : ℝ) / 2 + ε)} (3 / 2)
+
+/-- **Node: the Brandt level count from below.** For every `ε > 0`, at all large `x`,
+`levelFluct x ≥ −x^{1/2+ε}`: the Riesz-weighted sum over the prime levels `p ≤ x` of the Brandt module's dimension minus
+mass (plus the proper prime powers) is at least its main terms `(7/12)(x log x − (1 + γ)x) + (ℓ₄/4 + ℓ₃/3)x` less
+`x^{1/2+ε}`. On the proof path it is the level count's part of N4s at `χ₋₄` and `χ₋₃`; `levelFluct_ge_main` is the same side
+at size `x log x`. -/
+def BrandtCountLower : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℝ in Filter.atTop, -x ^ ((1 : ℝ) / 2 + ε) ≤ levelFluct x
+
+/-- **Node: a coin's tails from above.** For every `ε > 0`, at all large `x`, `tails(ψ) x ≤ x^{1/2+ε}`. On the proof path
+it separates one coin from the Brandt count, which holds both. -/
+def CoinTailsUpper (ψ : PChar) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℝ in Filter.atTop, tailsF ψ x ≤ x ^ ((1 : ℝ) / 2 + ε)
+
+/-- **N4s at `χ₋₄` from three smaller nodes.** -/
+theorem stepanovOnWindows_coin4_of_nodes (hG : GzOnWindows) (hB : BrandtCountLower) (hT : CoinTailsUpper coin3) :
+    StepanovOnWindows coin4 :=
+  stepanovOnWindows_coin4 fun ε hε hε1 => by
+    obtain ⟨x1, h1⟩ := Filter.eventually_atTop.1 ((hB ε hε).and (hT ε hε))
+    exact (hG ε hε hε1).mono (x0 := x1) fun x hx hS => ⟨hS, (h1 x hx).1, (h1 x hx).2⟩
+
+/-- **N4s at `χ₋₃` from three smaller nodes.** -/
+theorem stepanovOnWindows_coin3_of_nodes (hG : GzOnWindows) (hB : BrandtCountLower) (hT : CoinTailsUpper coin4) :
+    StepanovOnWindows coin3 :=
+  stepanovOnWindows_coin3 fun ε hε hε1 => by
+    obtain ⟨x1, h1⟩ := Filter.eventually_atTop.1 ((hB ε hε).and (hT ε hε))
+    exact (hG ε hε hε1).mono (x0 := x1) fun x hx hS => ⟨hS, (h1 x hx).1, (h1 x hx).2⟩
+
+/-- **Door: `Gz` from above and the Brandt count from below, at all large `x`, give RH and both coins zero-free.**
+`15 Gz − 24 levelFluct` is the family sum of `χ₋₄`, `χ₋₃` with `a₀ = 1` (`RH.LevelJoin.Family.Gm_eq_level`), so the sealed-side
+family door `RH.LevelJoin.Family.zeroFree_of_level_bound` applies; no third node and no cyclic level are needed when the two
+bounds hold at all large `x`. -/
+theorem zeroFree_coins_of_gz_brandt
+    (hG : ∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℝ in Filter.atTop, RH.GzDoor.Gz x ≤ x ^ ((1 : ℝ) / 2 + ε))
+    (hB : BrandtCountLower) :
+    RiemannHypothesis ∧ (∀ s : ℂ, 1 / 2 < s.re → DirichletCharacter.LFunction χ4D s ≠ 0)
+      ∧ (∀ s : ℂ, 1 / 2 < s.re → DirichletCharacter.LFunction χ3D s ≠ 0) :=
+  zeroFree_of_level_bound 1 le_rfl 1 (Or.inl rfl) fun ε hε => by
+    obtain ⟨x1, h1⟩ := Filter.eventually_atTop.1 ((hG ε hε).and (hB ε hε))
+    refine ⟨39, max x1 0, fun x hx => ?_⟩
+    obtain ⟨ha, hb⟩ := h1 x (le_of_max_le_left hx)
+    push_cast
+    linarith
+
+end Brandt
+
+
 end
 
 end RH.AlpoSkeleton
@@ -478,3 +931,22 @@ end RH.AlpoSkeleton
 #print axioms RH.AlpoSkeleton.windowBound_of_allLarge
 #print axioms RH.AlpoSkeleton.Level.mem_cyc
 #print axioms RH.AlpoSkeleton.PChar.of_inv
+#print axioms RH.AlpoSkeleton.formBStrip_of_formBCyc
+#print axioms RH.AlpoSkeleton.PChar.ne_zero_of_one_le_re
+#print axioms RH.AlpoSkeleton.stepanovAt_of_le_mult
+#print axioms RH.AlpoSkeleton.stepanov_on_windows_of_windowBound
+#print axioms RH.AlpoSkeleton.windowBound_iff_stepanov
+#print axioms RH.AlpoSkeleton.Level.Gm_cyc_of_sq
+#print axioms RH.AlpoSkeleton.Level.Gm_cyc_coin
+#print axioms RH.AlpoSkeleton.stepanovOnWindows_coin
+#print axioms RH.AlpoSkeleton.χ4D_isPrimitive
+#print axioms RH.AlpoSkeleton.χ3D_isPrimitive
+#print axioms RH.AlpoSkeleton.levelFluct_eq_tails
+#print axioms RH.AlpoSkeleton.levelFluct_ge_main
+#print axioms RH.AlpoSkeleton.stepanovOnWindows_coin4
+#print axioms RH.AlpoSkeleton.stepanovOnWindows_coin3
+#print axioms RH.AlpoSkeleton.stepanovOnWindows_coin4_of_nodes
+#print axioms RH.AlpoSkeleton.stepanovOnWindows_coin3_of_nodes
+#print axioms RH.AlpoSkeleton.zeroFree_coins_of_gz_brandt
+#print axioms RH.AlpoSkeleton.Gm_le_of_levelAuxM
+#print axioms RH.AlpoSkeleton.windowBound_of_levelAux
