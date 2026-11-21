@@ -1,0 +1,31 @@
+.lake/hconv_scratch/HconvIwasawaAxioms.lean:154:81: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+.lake/hconv_scratch/HconvIwasawaAxioms.lean:154:83: warning: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+.lake/hconv_scratch/HconvIwasawaAxioms.lean:155:8: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+.lake/hconv_scratch/HconvIwasawaAxioms.lean:155:10: warning: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'RH.IwasawaHconv.gram_avg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IwasawaHconv.ngram_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IwasawaHconv.ngram_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IwasawaHconv.avg_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IwasawaHconv.ngram_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IwasawaHconv.tendsto_weilForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IwasawaHconv.riemannHypothesis_of_iwasawa' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -73,6 +73,10 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       of positive pencil per page meets it with Φ a multiple of that vector); hconv on the levels' own maps (Realisation: linear,
       Hecke-intertwining, mass-zero, Gram forms → W) gives the deficit doors' convergence (deficitLimit_of_realisation) and RH,
       but RH already follows from the Gram forms alone (riemannHypothesis_of_gram): the pages' Ramanujan is never used
+      (on the Iwasawa tower the convergence is free, intake RH.IwasawaHconv, standard axioms: averaging down a layer does not
+      raise the Gram form, gram_avg_le, so along a family compatible with the degeneracy maps the Gram forms normalised by N𝔭ⁿ
+      increase, ngram_mono, and converge when bounded; an old form's stays flat, ngram_pullback; riemannHypothesis_of_iwasawa:
+      linear compatible maps whose normalised Gram forms reach the Weil form in the supremum give RH; OPEN that identification)
     ← RH.SpiralTime.riemannHypothesis_of_spiralTransport (intake, standard axioms): an external golden-spiral time field (the
       Kerr time flow at rate log φ, turn n: w ↦ g(φⁿw) at level x^{φ^{−n}}) takes every window to the proved base (turned_nonneg);
       the door's input, the spiral carrying positivity back, is equivalent to RH (spiralTransport_iff_rh); asked one half step

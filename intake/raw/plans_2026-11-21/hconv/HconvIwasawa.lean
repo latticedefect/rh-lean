@@ -1,0 +1,157 @@
+import TowerDoors
+
+/-!
+# HconvIwasawa: `hconv` on the Iwasawa tower, where the convergence is free
+
+Tom, 2026-11-21: "we should use isosawra towers now" (after "change it something is wrong", `HconvLevels.lean`).
+
+The icosian Iwasawa tower (`RH.TowerDoors.IcosianIwasawa`) has what a general tower lacks: the degeneracy maps `down n`
+from page `n + 1` to page `n`, with the masses over each class adding up to `N𝔭` times its mass (`mass_down`). That makes the
+tower a filtration: the fiber average `avg` takes a vector on page `n + 1` to page `n`.
+
+* `gram_avg_le`: averaging down a layer does not raise the Gram form, `Gram_n(avg u) ≤ Gram_{n+1}(u)/N𝔭` (Sedrakyan on each
+  fiber). With the normalised Gram `ngram n = Gram_n / N𝔭ⁿ` (the pages' mass grows as `N𝔭ⁿ`, `totalMass_eq`):
+* `ngram_mono`: along a family compatible with the tower (`IsMartingale`: each page the fiber average of the next) the
+  normalised Gram forms increase; `ngram_converges`: bounded, they converge, to their supremum. The convergence of `hconv`
+  comes free on the Iwasawa tower.
+* `avg_pullback`, `ngram_pullback`: a vector pulled back from a lower page (an old form) is a martingale with constant
+  normalised Gram: the growth along a martingale is what each new layer adds.
+* `IwasawaRealisation`: `hconv` on the Iwasawa tower: linear maps from windows to the pages, compatible with the tower,
+  intertwining `T_q`, mass-zero on pole-free windows, whose normalised Gram forms stay below the Weil form and reach it in the
+  supremum. `riemannHypothesis_of_iwasawa`: RH. What it asks is no longer a convergence but an identification: the
+  supremum up the tower is the Weil form.
+-/
+
+set_option autoImplicit false
+noncomputable section
+
+namespace RH.IwasawaHconv
+
+open Filter Topology RH.Thesis RH.TowerDoors Finset
+open Classical
+
+variable {q : ℕ} (T : IcosianIwasawa q)
+
+/-- The Gram form of page `n`: `Σ mᵢ uᵢ²`. -/
+def gram (n : ℕ) (u : T.ι n → ℝ) : ℝ := ∑ i, (T.page n).mass i * u i ^ 2
+
+/-- The Gram form normalised by the tower's growth: `Gram_n / N𝔭ⁿ`. -/
+def ngram (n : ℕ) (u : T.ι n → ℝ) : ℝ := gram T n u / (T.normP : ℝ) ^ n
+
+/-- The fiber average down one layer: `(avg u)ᵢ = Σ_{j ↦ i} mⱼ uⱼ / (N𝔭 · mᵢ)`. -/
+def avg (n : ℕ) (u : T.ι (n + 1) → ℝ) : T.ι n → ℝ := fun i =>
+  (∑ j ∈ univ.filter (fun j => T.down n j = i), (T.page (n + 1)).mass j * u j) / ((T.normP : ℝ) * (T.page n).mass i)
+
+lemma normP_pos : (0 : ℝ) < T.normP := by exact_mod_cast lt_trans zero_lt_one T.normP_gt
+
+theorem gram_nonneg (n : ℕ) (u : T.ι n → ℝ) : 0 ≤ gram T n u :=
+  Finset.sum_nonneg fun i _ => mul_nonneg ((T.page n).mass_pos i).le (sq_nonneg _)
+
+theorem ngram_nonneg (n : ℕ) (u : T.ι n → ℝ) : 0 ≤ ngram T n u :=
+  div_nonneg (gram_nonneg T n u) (pow_nonneg (normP_pos T).le n)
+
+/-- **Averaging down a layer does not raise the Gram form**: `Gram_n(avg u) ≤ Gram_{n+1}(u) / N𝔭`. -/
+theorem gram_avg_le (n : ℕ) (u : T.ι (n + 1) → ℝ) : gram T n (avg T n u) ≤ gram T (n + 1) u / T.normP := by
+  have hN := normP_pos T
+  have key : ∀ i, (T.page n).mass i * avg T n u i ^ 2 ≤
+      (∑ j ∈ univ.filter (fun j => T.down n j = i), (T.page (n + 1)).mass j * u j ^ 2) / T.normP := by
+    intro i
+    have hm : 0 < (T.page n).mass i := (T.page n).mass_pos i
+    have hsed := Finset.sq_sum_div_le_sum_sq_div (univ.filter (fun j => T.down n j = i))
+      (fun j => (T.page (n + 1)).mass j * u j) (g := fun j => (T.page (n + 1)).mass j)
+      (fun j _ => (T.page (n + 1)).mass_pos j)
+    have hsimp : ∀ j ∈ univ.filter (fun j => T.down n j = i),
+        ((T.page (n + 1)).mass j * u j) ^ 2 / (T.page (n + 1)).mass j = (T.page (n + 1)).mass j * u j ^ 2 := by
+      intro j _
+      have := (T.page (n + 1)).mass_pos j
+      field_simp
+    rw [Finset.sum_congr rfl hsimp, T.mass_down n i] at hsed
+    set A := ∑ j ∈ univ.filter (fun j => T.down n j = i), (T.page (n + 1)).mass j * u j
+    have e : (T.page n).mass i * (A / ((T.normP : ℝ) * (T.page n).mass i)) ^ 2 =
+        A ^ 2 / ((T.normP : ℝ) * (T.page n).mass i) / T.normP := by
+      field_simp
+    show (T.page n).mass i * (A / ((T.normP : ℝ) * (T.page n).mass i)) ^ 2 ≤ _
+    rw [e]
+    exact div_le_div_of_nonneg_right hsed hN.le
+  calc gram T n (avg T n u) = ∑ i, (T.page n).mass i * avg T n u i ^ 2 := rfl
+    _ ≤ ∑ i, (∑ j ∈ univ.filter (fun j => T.down n j = i), (T.page (n + 1)).mass j * u j ^ 2) / T.normP :=
+        Finset.sum_le_sum fun i _ => key i
+    _ = gram T (n + 1) u / T.normP := by
+        rw [← Finset.sum_div]
+        congr 1
+        exact Finset.sum_fiberwise_of_maps_to (g := T.down n) (fun j _ => Finset.mem_univ _) _
+
+/-- A family on the tower compatible with the degeneracy maps: each page is the fiber average of the next. -/
+def IsMartingale (u : ∀ n, T.ι n → ℝ) : Prop := ∀ n, u n = avg T n (u (n + 1))
+
+/-- **Along a martingale the normalised Gram forms increase.** -/
+theorem ngram_mono {u : ∀ n, T.ι n → ℝ} (hu : IsMartingale T u) : Monotone fun n => ngram T n (u n) := by
+  refine monotone_nat_of_le_succ fun n => ?_
+  have hN := normP_pos T
+  have h := gram_avg_le T n (u (n + 1))
+  rw [← hu n] at h
+  show gram T n (u n) / (T.normP : ℝ) ^ n ≤ gram T (n + 1) (u (n + 1)) / (T.normP : ℝ) ^ (n + 1)
+  rw [pow_succ, show gram T (n + 1) (u (n + 1)) / ((T.normP : ℝ) ^ n * T.normP) =
+    (gram T (n + 1) (u (n + 1)) / T.normP) / (T.normP : ℝ) ^ n by ring]
+  exact div_le_div_of_nonneg_right h (pow_nonneg hN.le n)
+
+/-- **Bounded, they converge**: to their supremum. -/
+theorem ngram_converges {u : ∀ n, T.ι n → ℝ} (hu : IsMartingale T u)
+    (hb : BddAbove (Set.range fun n => ngram T n (u n))) :
+    Tendsto (fun n => ngram T n (u n)) atTop (𝓝 (⨆ n, ngram T n (u n))) :=
+  tendsto_atTop_ciSup (ngram_mono T hu) hb
+
+/-- **An old form is a martingale**: the fiber average of a pulled-back vector is the vector. -/
+theorem avg_pullback (n : ℕ) (u : T.ι n → ℝ) : avg T n (fun j => u (T.down n j)) = u := by
+  funext i
+  have hm : 0 < (T.page n).mass i := (T.page n).mass_pos i
+  have hN := normP_pos T
+  unfold avg
+  have h1 : ∑ j ∈ univ.filter (fun j => T.down n j = i), (T.page (n + 1)).mass j * u (T.down n j) =
+      (∑ j ∈ univ.filter (fun j => T.down n j = i), (T.page (n + 1)).mass j) * u i := by
+    rw [Finset.sum_mul]
+    exact Finset.sum_congr rfl fun j hj => by rw [(Finset.mem_filter.mp hj).2]
+  rw [h1, T.mass_down n i]
+  field_simp
+
+/-- **An old form's normalised Gram does not grow.** -/
+theorem ngram_pullback (n : ℕ) (u : T.ι n → ℝ) : ngram T (n + 1) (fun j => u (T.down n j)) = ngram T n u := by
+  have hN := normP_pos T
+  have hg : gram T (n + 1) (fun j => u (T.down n j)) = T.normP * gram T n u := by
+    unfold gram
+    rw [← Finset.sum_fiberwise_of_maps_to (g := T.down n) (fun j _ => Finset.mem_univ _), Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have h1 : ∑ j ∈ univ.filter (fun j => T.down n j = i), (T.page (n + 1)).mass j * u (T.down n j) ^ 2 =
+        (∑ j ∈ univ.filter (fun j => T.down n j = i), (T.page (n + 1)).mass j) * u i ^ 2 := by
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun j hj => by rw [(Finset.mem_filter.mp hj).2]
+    rw [h1, T.mass_down n i]
+    ring
+  unfold ngram
+  rw [hg, pow_succ]
+  field_simp
+
+/-- **`hconv` on the Iwasawa tower.** Linear maps from windows to the pages, compatible with the tower, intertwining `T_q`
+with the pages' Hecke matrices, mass-zero on pole-free windows, whose normalised Gram forms stay below the Weil form and reach
+it in the supremum. -/
+structure IwasawaRealisation where
+  Φ : ∀ n, ℝ → (ℝ → ℝ) →ₗ[ℝ] (T.ι n → ℝ)
+  martingale : ∀ y v, IsMartingale T fun n => Φ n y v
+  hecke : ∀ n y v i, Φ n y (RH.NaturalHodge.heckeW q v) i = ∑ j, ((T.page n).count i j : ℝ) * Φ n y v j
+  cusp : ∀ n y v, 1 < y → IsWindow y v → poleMoment v = 0 → ∑ i, (T.page n).mass i * Φ n y v i = 0
+  below : ∀ y v, 1 < y → IsWindow y v → ∀ n, ngram T n (Φ n y v) ≤ weilForm y v
+  reach : ∀ y v, 1 < y → IsWindow y v → ⨆ n, ngram T n (Φ n y v) = weilForm y v
+
+/-- On an Iwasawa realisation the normalised Gram forms converge to the Weil form, by the tower alone. -/
+theorem tendsto_weilForm (R : IwasawaRealisation T) {y : ℝ} (hy : 1 < y) {v : ℝ → ℝ} (hv : IsWindow y v) :
+    Tendsto (fun n => ngram T n (R.Φ n y v)) atTop (𝓝 (weilForm y v)) := by
+  have h := ngram_converges T (R.martingale y v) ⟨weilForm y v, by
+    rintro _ ⟨n, rfl⟩; exact R.below y v hy hv n⟩
+  rwa [R.reach y v hy hv] at h
+
+/-- **Door: `hconv` on the Iwasawa tower gives RH.** -/
+theorem riemannHypothesis_of_iwasawa (R : IwasawaRealisation T) : _root_.RiemannHypothesis :=
+  RH.HconvCore.intertwining_hconv_rh (fun n y v => ngram T n (R.Φ n y v)) (fun n y v => ngram_nonneg T n _)
+    fun y v hy hv => tendsto_weilForm T R hy hv
+
+end RH.IwasawaHconv

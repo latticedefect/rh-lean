@@ -35,3 +35,26 @@ over `ζ`'s deficit 0.61, 0.015, 1.06, … on the battery windows), not to `ζ`'
 
 Where the geometry does work is per level, in the levels' own clock sums (`RH.GeometricClock.level_deepRH`); that the passage
 to `ζ` cannot be a single Frobenius is `RH.GeometricClock.no_single_frobenius`.
+
+## On the Iwasawa tower (Tom: "we should use isosawra towers now")
+
+`HconvIwasawa.lean` (`RH.IwasawaHconv`, `build_iwasawa.sh`, against `TowerDoors` and `HconvCore`): `HconvIwasawa.out`, 7
+theorems, no `sorry`, standard axioms. On `RH.TowerDoors.IcosianIwasawa` (pages the icosian levels `𝔭ⁿ⁺¹`, the degeneracy maps
+`down n`, `mass_down`: the masses over a class add up to `N𝔭` times its mass), as a structure: no instance of it is built in
+Lean here.
+
+- `gram_avg_le`: the fiber average down one layer does not raise the Gram form, `Gram_n(avg u) ≤ Gram_{n+1}(u) / N𝔭`
+  (Sedrakyan, Mathlib's `Finset.sq_sum_div_le_sum_sq_div`, on each fiber).
+- `ngram_mono`: along a family compatible with the tower (`IsMartingale`: each page the fiber average of the next) the Gram
+  forms normalised by `N𝔭ⁿ` increase; `ngram_converges`: bounded, they converge to their supremum.
+- `avg_pullback`, `ngram_pullback`: a vector pulled back from a lower page (an old form) is a martingale whose normalised Gram
+  stays the same: what a martingale gains up the tower is what each new layer adds.
+- `IwasawaRealisation`: linear maps from windows to the pages, compatible with the tower, intertwining `T_q`, mass-zero on
+  pole-free windows, whose normalised Gram forms stay below the Weil form and reach it in the supremum. `tendsto_weilForm`:
+  the convergence then holds by the tower alone; `riemannHypothesis_of_iwasawa`: RH.
+
+Reading. On a general tower `hconv` is a convergence, and it says nothing about the tower (`tower_door_says_nothing`). On the
+Iwasawa tower the convergence is free for every compatible family, so the input is an identification: the supremum of the
+normalised Gram forms up the tower is the Weil form. It is still at least RH (the door), its converse from RH is not known,
+and the linearity matters: without it a single old form, scaled, would meet the conditions under RH (`ngram_pullback`). The
+intertwining and the pages' Ramanujan are carried but not used by the door, as in `riemannHypothesis_of_gram`.
