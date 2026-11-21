@@ -69,6 +69,12 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       the recursion the levels' eigenvalue runs; rh_iff_tower_pairsWithin: RH ⇔ every ξ-zero within 4N at every layer, OPEN
       (as strong as RH); rh_iff_secondDiff_layer: the window door at each layer's dilation 2·5ⁿ log 2; level_within_layer: the
       levels' side, proved from λ² ≤ 8
+    ← RH.ThetaLifts.theta_bound_every_level (intake, standard axioms, the FLT statements as hypotheses): the equal-rank theta
+      lift of every level family (Brandt theta coefficients θ_q(v, w) = Σ mᵢ vᵢ (Bw)ᵢ; Siegel–Weil at q, thetaCoeff_one) has the
+      bound of Ramanujan (ramanujan_iff_theta), the form fltPencil takes; the outside tree's TLiftK (unitary lifts to rank
+      d ≥ d₀) is not on our objects (our Brandt planes over ℚ(√−3) are ⟨1, p⟩, outside its X.J = 1; no forms on U(d), d > 2);
+      its split-place string ℓ^{(r−1)/2−j} is never tempered (one_lt_stringParam_zero); rh_iff_exponent_in_half_lattice: RH ⇔
+      every ξ-zero's exponent Re ρ − ½ in ½ℤ, OPEN (as strong as RH)
 ```
 
 `lake build FinalCheck` (run 2026-11-13; `lake build` passes, 16689 jobs):
