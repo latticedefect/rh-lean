@@ -67,3 +67,20 @@ knowledge of the primes, and the count condition holds. Size from the constructi
   not `x^{1/2+ε}`. The excess is the variance of the residue-class sums `Σ_q Λ(q) · ½ Σ_c (K_c − K/q)²`, which no shape on an
   interval removes at the moduli `q` comparable to `x`. A construction that fills (c) needs points or values whose classes
   modulo every prime power up to `x` balance beyond what an interval allows.
+
+## Quick test: Gaussian points (Tom: "Yes, Gaussian points"; scratch, not a receipt)
+`Z_k = Π_{z<w} N(w − z)^{k_z k_w}` on Gaussian integers `z` in a disc of radius `R`, integer radial weights `k_z`. Over the ideals
+of `ℤ[i]`, `Σ_{N𝔞 = n} Λ_K(𝔞) = Λ(n)(1 + χ₋₄(n))`, so `log Z = Σ_𝔮 Λ_K(𝔮) D_𝔮` counts for `ζ_{ℚ(i)} = ζ · L(χ₋₄)`, and for
+every ideal `D_𝔮 = m(X/N𝔮 − 1) + ½ Σ_c (K_c − K/N𝔮)²` (`m = Σk²/2`, `X = (Σk)²/Σk²`): valid for any weights, with
+`Gz_K(X) = Gz(X) + gChi(χ₋₄, X) ≤ E/m := log Z/m − (X log X − (1 + γ + L′/L(1, χ₋₄)) X)`, `L′/L(1, χ₋₄) = 0.245610`. In
+`RH.FamilyDoor.Gm` this is `a₀ = 2`, `a = 1` (`2 Gz_K`), not the cyclic level's weights.
+- `scratch/gaussian_vandermonde.py`, `.out` (`R = 10 … 40`, up to 5,013 points, `K0 = 1000`): `(E/m)/X` tends to `0.1786` (flat
+  disc), `0.0886` (Gaussian weight, `s = R/3`), `0.0502` (`(1 − r²)²`), `0.0498` (`(1 − r²)`); the true `Gz_K(X)` stays between
+  `0.1` and `5.6`.
+- Continuum: `c_K(μ) = F₂(μ) + 1 + γ + L′/L(1, χ₋₄)`, `F₂(μ) = ∫∫ log|u − v|² dμ dμ + log ∫ μ²` over planar densities (flat disc
+  `−½ − log π`, `c = 0.1781`; Gaussian `−γ − log π`, `c = 0.1009`). The prime ideal theorem for `ℚ(i)` forces
+  `F₂ ≥ −(1 + γ + ℓ) = −1.822825`. `scratch/min_shape_2d.py`, `.out` (radial, by Jensen's formula `log max(r², s²)`, `M = 50 … 800`
+  annuli): `inf F₂ = −1.776069` over radial shapes, converged, so `c_K* = 0.04676 > 0` (`(1 − r²)`: `0.04911`); the optimal
+  density is about `0.74, 0.49, 0.29, 0.13` at `r² = 0, ¼, ½, ¾`.
+- Reading: the lattice structure of `ℤ[i]` does not balance the residue classes better than an interval; the best Gaussian
+  coefficient `0.0468` is about six times the integer points' `0.0083`, still linear. Non-radial shapes not tried.
