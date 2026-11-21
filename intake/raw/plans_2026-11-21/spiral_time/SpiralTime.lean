@@ -83,4 +83,81 @@ theorem spiralTransport_iff_rh : SpiralTransport ↔ _root_.RiemannHypothesis :=
   have hst := RH.Thesis.TheSwing.stability_iff_rh.2 (RH.Connections.thesisRH_iff_rh.2 hRH)
   exact fun x hx g hg _ _ _ => hst x hx g hg
 
+/-! ## In half steps
+
+Tom, 2026-11-21: "yep but only in half steps". A half step of the spiral rescales by `φ^{1/2}` (the Kerr time flow at rate
+`log φ / 2`, unit time): `w ↦ g(φ^{1/2} w)` at level `x^{φ^{−1/2}}`. The transport is asked only one half step at a time. -/
+
+/-- The rate of a half step: `log φ / 2`. -/
+def kh : ℝ := Real.log Real.goldenRatio / 2
+
+/-- `j` half steps on a window: `w ↦ g(e^{j log φ / 2} w) = g(φ^{j/2} w)`. -/
+def hstep (j : ℕ) (g : ℝ → ℝ) : ℝ → ℝ := fun w => g (Real.exp (kh * j) * w)
+
+/-- The level after `j` half steps: `x^{φ^{−j/2}}`. -/
+def hlevel (j : ℕ) (x : ℝ) : ℝ := x ^ Real.exp (-(kh * j))
+
+theorem kh_pos : 0 < kh := div_pos (Real.log_pos Real.one_lt_goldenRatio) two_pos
+
+theorem hstep_succ (j : ℕ) (g : ℝ → ℝ) : hstep 1 (hstep j g) = hstep (j + 1) g := by
+  funext w
+  simp only [hstep, Nat.cast_succ]
+  congr 1
+  rw [← mul_assoc, ← Real.exp_add]
+  ring_nf
+
+theorem hlevel_succ {x : ℝ} (hx : 0 < x) (j : ℕ) : hlevel 1 (hlevel j x) = hlevel (j + 1) x := by
+  simp only [hlevel, Nat.cast_succ]
+  rw [← Real.rpow_mul hx.le, ← Real.exp_add]
+  ring_nf
+
+theorem hlevel_gt_one {x : ℝ} (hx : 1 < x) (j : ℕ) : 1 < hlevel j x :=
+  Real.one_lt_rpow hx (Real.exp_pos _)
+
+theorem hstep_window {x : ℝ} (hx : 0 < x) (j : ℕ) {g : ℝ → ℝ} (hg : IsWindow x g) : IsWindow (hlevel j x) (hstep j g) :=
+  compress_window hx kh j hg
+
+/-- **The assumption, one half step at a time.** For every window of every level, if its half-stepped window is nonnegative at
+its level, so is the window at its own. -/
+def HalfStepTransport : Prop :=
+  ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → 0 ≤ weilForm (hlevel 1 x) (hstep 1 g) → 0 ≤ weilForm x g
+
+/-- Half steps chain: from `j + m` half steps back to `j`. -/
+theorem halfStep_chain (h : HalfStepTransport) {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (m : ℕ) :
+    ∀ j : ℕ, 0 ≤ weilForm (hlevel (j + m) x) (hstep (j + m) g) → 0 ≤ weilForm (hlevel j x) (hstep j g) := by
+  induction m with
+  | zero => intro j hj; simpa using hj
+  | succ m ih =>
+    intro j hj
+    have hj1 : 0 ≤ weilForm (hlevel (j + 1) x) (hstep (j + 1) g) := by
+      apply ih (j + 1)
+      rwa [show j + 1 + m = j + (m + 1) by ring]
+    have hx0 : 0 < x := by linarith
+    have := h (hlevel j x) (hlevel_gt_one hx j) (hstep j g) (hstep_window hx0 j hg)
+    rw [hstep_succ, hlevel_succ hx0] at this
+    exact this hj1
+
+/-- Enough half steps reach the base. -/
+theorem hstep_base {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) :
+    ∃ m : ℕ, 0 ≤ weilForm (hlevel m x) (hstep m g) := by
+  obtain ⟨m, hm⟩ := exists_nat_ge (Real.log (Real.log x / Real.log 2) / kh)
+  refine ⟨m, ?_⟩
+  obtain ⟨h1, h2⟩ := compress_level hx kh_pos hm
+  exact RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves h1 (by linarith) _ (hstep_window (by linarith) m hg)
+
+/-- **Door: the spiral in half steps gives RH.** One half step at a time, from the base back up to every window. -/
+theorem riemannHypothesis_of_halfStepTransport (h : HalfStepTransport) : _root_.RiemannHypothesis := by
+  refine RH.Connections.thesisRH_iff_rh.1 (RH.Thesis.TheSwing.stability_iff_rh.1 fun x hx g hg => ?_)
+  obtain ⟨m, hm⟩ := hstep_base hx hg
+  have h0 : hlevel 0 x = x := by simp [hlevel]
+  have g0 : hstep 0 g = g := by funext w; simp [hstep]
+  have := halfStep_chain h hx hg m 0 (by simpa using hm)
+  rwa [h0, g0] at this
+
+/-- **In half steps, still exactly RH.** -/
+theorem halfStepTransport_iff_rh : HalfStepTransport ↔ _root_.RiemannHypothesis := by
+  refine ⟨riemannHypothesis_of_halfStepTransport, fun hRH => ?_⟩
+  have hst := RH.Thesis.TheSwing.stability_iff_rh.2 (RH.Connections.thesisRH_iff_rh.2 hRH)
+  exact fun x hx g hg _ => hst x hx g hg
+
 end RH.SpiralTime

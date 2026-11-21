@@ -59,7 +59,8 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       along the tower); tower_input_iff_rh: the input is a DeficitLimit q, as strong as RH and no stronger
     ← RH.SpiralTime.riemannHypothesis_of_spiralTransport (intake, standard axioms): an external golden-spiral time field (the
       Kerr time flow at rate log φ, turn n: w ↦ g(φⁿw) at level x^{φ^{−n}}) takes every window to the proved base (turned_nonneg);
-      the door's input, the spiral carrying positivity back, is equivalent to RH (spiralTransport_iff_rh)
+      the door's input, the spiral carrying positivity back, is equivalent to RH (spiralTransport_iff_rh); asked one half step
+      (rate log φ / 2) at a time it chains to the base and is still equivalent to RH (halfStepTransport_iff_rh)
     ← RH.DRHDoors.riemannHypothesis_of_deepRHZeta (intake, standard axioms): the deep RH for ζ in the record's form (the
       pole-corrected Euler products converge locally uniformly on Re s > ½, the comparator's DRH_zeta_for_comparator) gives
       RH through the sealed RH.DeepRH.zeta_pole_corrected_door; with the deep RH for characters on the critical line
