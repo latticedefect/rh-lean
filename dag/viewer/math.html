@@ -170,6 +170,13 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   photon-free window of level x. A level-x window lives on |w| ≤ ½ log x, so raising the level widens the window. The prime
   sum reads the window's autocorrelation at log n for n ≤ x. Hover over the ladder for the Lean statement behind each piece;
   click a rung to open that level in the explorer.</p>
+  <div class="card"><b>The same in φ exponents.</b> A zero pair of ζ with real part β has the ratio x<sup>2β−1</sup> at the scale x;
+  write it φ<sup>2m</sup>, so m = (2β − 1) log x / (2 log φ) is its rung on the golden ladder, and squaring the scale doubles m
+  (intake <span class="mono">RH.ChessboardRungs.OnRung</span>, <span class="mono">onRung_double</span>, no <span class="mono">sorry</span>,
+  standard axioms). Rung 0 is the critical line: for x &gt; 1 a pair is on rung 0 exactly when β = ½
+  (<span class="mono">onRung_zero_iff</span>). So RH says every zero pair of ζ sits on rung 0 at every scale; the photon (β = 1) sits on
+  rung log x / (2 log φ) and climbs with the scale, and a zero off the line would climb with it. Drawn on
+  <a href="new.html#phi">New in Lean → φ exponents</a>.</div>
 </section>
 
 <section id="defs-s">
