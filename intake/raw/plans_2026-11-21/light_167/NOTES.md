@@ -111,3 +111,39 @@ The table below is computed from the class numbers above:
 - Where it meets our roots: how big the residue is, `L(1, χ_{−p}) ≫ 1/log p`, is the exceptional-zero question for `χ_{−p}`.
   It is part of GRH right of `½`, the second root `RH.generalized_riemann_hypothesis`. Unconditionally there is only Siegel's
   `L(1, χ_{−p}) ≫_ε p^{−ε}`, which is ineffective. The test reads the residue level by level; it bounds nothing.
+
+## The −1/12: the share is 1 − 6h(−p)/p (Tom: "h(-p) is 11, rememebr remiain -1/12 there you go")
+
+The photon side of the CM vector is normalised by Eichler's mass, `Σ 1/w_i = (p − 1)/12 = −(p − 1)·ζ(−1)`, with
+`ζ(−1) = −1/12`. The photon takes `h(−p)²/((p−1)/12)` of a total of about `2h(−p)`. The share left after the photon cancels is
+therefore about
+
+  `1 − 6h(−p)/p = 1 − 6 L(1, χ_{−p})/(π √p)`.
+
+The `6 = ½ · 12` is the mass `−1/12`. `h/p = L(1, χ_{−p})/(π√p)` is the residue over the square root.
+
+Quick test `scratch/mass_law.py` (output `scratch/mass_law.out`), on all 41 levels of `gross_points.out` and
+`golden_share.out`:
+- From `p = 100` on, the measured share equals `1 − 6h(−p)/p` to within 0.011. The gap falls like `1/p`, to 0.0009 at
+  1459 and 1471.
+- At 167: `1 − 66/167 = 0.605` against 0.611 measured. At 163: `1 − 6/163 = 0.963` against 0.963. At 1319:
+  `1 − 270/1319 = 0.795` against 0.796.
+- So the photon's part of the light is `6h(−p)/p`, which decays like `1/√p` times the residue. That is the square-root
+  cancellation, here as a theorem (class number formula and mass formula), level by level.
+
+## Even and odd (Tom: "its all even odd")
+
+Quick test `scratch/fricke_parity.sage` (output `scratch/fricke_parity.out`), at the ten levels 103 to 311:
+- The CM vector of discriminant `−p` is fixed by the Fricke involution `B(p)` (the Brandt matrix at the ramified prime) at
+  every level: `r·B(p) = r` and `B(p)·r = r`.
+- The light lives entirely in the even sector. The photon (`B(p)·1 = 1`) is there too, and on newforms `B(p)` acts as `a_p`,
+  equal to the root number. The odd sector, the forms with root number `−1` whose `L(f, ½)` vanishes by the sign, gets
+  nothing. At 167 the sectors are 13 even and 2 odd.
+- This is what Gross's formula requires: the CM vector pairs only with forms with `L(f, ½)·L(f ⊗ χ_{−p}, ½) ≠ 0`, so with
+  root number `+1`.
+- It matches the record's `2026-10-26_sector_split`, which split the CM row at the record's levels into the same two
+  root-number sectors.
+
+What it says: the CM light is even. It sees the photon and the forms with root number `+1`, and the `√p` it carries is the
+residue `L(1, χ_{−p})` over the mass `−ζ(−1) = 1/12`. These are theorems at each level. None of them bounds ζ's zeros or
+reaches the chain (`widen_iff_moved`).
