@@ -79,3 +79,39 @@ Tom: "Yes, build it". `FlowedPrimes.lean` (same namespace) imports `WidenRicci` 
 What it says: the flow from the flowed primes (positive by the level below) to the rigid primes (the step) is a Ricci flow
 that the door accepts, and `hscale` is free. The whole content sits at the end of the flow, at `k → ∞`, where the primes are
 rigid. The door moves no part of the step to the start; it is a restatement.
+
+## ZeroScaling.lean: relative to the window, the flow moves every zero about the middle ½
+
+Tom: "but alwasy moves towards time... even antimatter moves towards time the nut is just flipped", "compress that time spial
+down the frieke involution, the swap the middle is 1/2", "the orbits get schurnk the the pole is just left", "yes", "relatively".
+
+`ZeroScaling.lean` (same namespace) imports `WidenRicci`, the record's explicit formula on windows
+(`Vendor.Whole.Nov05.EFBridge`: `weilForm_eq_onLine_add_offLine`, `offLineSum_eq`, `coshPart`, `sinhPart`) and
+`Definitions.Def_RH_Thesis_Hadamard` (`XiZeros`, `xiDivisor`; EFBridge's private copies have the same bodies and are matched by
+definitional equality). It has eight theorems, none with a `sorry`, each on `[propext, Classical.choice, Quot.sound]`
+(`ZeroScaling.out`).
+
+- **The move.** `scaleAbout λ ρ = ½ + λ(ρ − ½)`.
+  - `scaleAbout_re_sub`, `scaleAbout_im`: `δ ↦ λδ`, `γ ↦ λγ`.
+  - `scaleAbout_re_eq_half_iff`: on-line zeros stay on the line, off-line zeros stay off.
+  - `scaleAbout_swap`: the move commutes with the swap `ρ ↦ 1 − ρ` (functional equation, Fricke), whose fixed line is the
+    middle. A zero and its mirror move together, the sign of `δ` flipped.
+  - `scaleAbout_mul`: moves compose.
+  - `scaleAbout_zero`: compressed all the way, every zero is at `½`, the orbits shrunk.
+  - `scaleAbout_one`: the pole `1` moves to `½ + λ/2`, the photon at the flowed rate (as in `moment_compress_eq_zero`).
+- **The transforms.** `cosTransform_dilate`, `coshPart_dilate`, `sinhPart_dilate`: the dilated window's transforms at `ρ` are
+  `λ` times the window's at `scaleAbout λ ρ`. `isWindow_dilate`: `h(·/λ)` is a window at level `x^λ`.
+- **The zero side.** `weilForm_dilate_zeros`: the level-`x^λ` form of `h(·/λ)` is `λ²` times the zero side of `h` with every
+  zero `ρ` moved to `scaleAbout λ ρ`. `weilForm_succ_eq_moved` (with `rpow_stepDilation`: `n^{λ_n} = n + 1`): the level-`(n+1)`
+  form of a level-`(n+1)` window `g` is `λ_n²` times the zero side of the level-`n` window `g(λ_n ·)` with every zero moved out
+  from the middle by `λ_n`.
+
+Relatively: the zeros of `ζ` do not move; the window dilates, and in the window's frame every zero moves about `½`. On-line
+zeros only speed up (heights `λγ`). Each off-line pair is pushed outward in both partners (`½ ± λδ`), and its payment
+`A² − B²` picks up `B = ∫ h sinh(λδ t) sin(λγ t)`, which grows with `λ` for either sign of `δ`. Read this way the widening step
+asks whether the zero side of a level-`n` window stays nonnegative when every zero is moved out from the middle by `λ_n > 1`.
+That is open; it is the live path's input.
+
+`weilForm_succ_eq_moved` is the level-`(n+1)` form; `widen_core_ge_three` asks about `weilForm n g` on level-`(n+1)` windows.
+The two differ by the comb term at `m = n + 1`, `Λ(n+1)/√(n+1) · A_g(log(n+1))`, at the edge of the window's support. That
+term is not handled here.

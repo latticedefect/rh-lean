@@ -42,6 +42,9 @@ RiemannHypothesis (Mathlib)
                   (RH.Thesis.BanachWiden.riemannHypothesis_of_ricciScaling_approx) on the flow from the flowed primes
                   (flowedStart ≥ 0 by the level below) to the rigid ones: hscale free, hpos exactly the step;
                   widen_of_ricciScaling: for any family the door's hypotheses force the step
+                ≡ RH.WidenRicci.weilForm_succ_eq_moved (intake, standard axioms, on the explicit formula RH.EFBridge): the
+                  level-(n+1) form of g is λ_n² times the zero side of g(λ_n ·) with every zero moved to ½ + λ_n(ρ − ½): on
+                  the line they only speed up, each off-line pair is pushed out in both partners (scaleAbout_swap)
 
 GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the comparator's GRH_for_comparator)
  └ RH.generalized_riemann_hypothesis   OPEN (by sorry), the second root (Tom 2026-11-21)
