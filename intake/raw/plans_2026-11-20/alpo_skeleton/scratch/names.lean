@@ -1,0 +1,14 @@
+import Mathlib
+#check @DirichletCharacter.isPrimitive_one_level_one
+#check @DirichletCharacter.conductor_inv
+#check @DirichletCharacter.LFunction_changeLevel
+#check @DirichletCharacter.changeLevel_self
+#check @DirichletCharacter.changeLevel_injective
+#check @DirichletCharacter.changeLevel_primitiveCharacter
+#check @DirichletCharacter.conductor_one
+#check @DirichletCharacter.norm_le_one
+#check @DirichletCharacter.level_one
+#check @DirichletCharacter.changeLevel_one
+#check @Finset.sum_coe_sort
+#check @DirichletCharacter.LFunction_modOne_eq
+#check @DirichletCharacter.conductor_changeLevel
