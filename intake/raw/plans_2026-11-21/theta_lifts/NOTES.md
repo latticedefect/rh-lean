@@ -110,7 +110,10 @@ field; the record does not reach those.
   - the outside tree's `Base`/`Chr` data on our fields;
   - the `GU(2)`/`U(2)` passage.
 
-  None of these is in the record, and the proof's fourteen tools are unread.
+  None of these is in the record, and the proof's fourteen tools are unread. Their size, quick test `scratch/cone.py`
+  (`scratch/cone_tliftk.out`): the import cone of `UpperTheory.TP.K.tLiftK` alone is 20,486 modules of the outside tree (8,890 of
+  them under `Development/AbelianVarietyTheory`), over Lean and Mathlib only; the tree's text has no `axiom` or `sorry` in its
+  175,187 files. Not read further (Tom: "we're proving our route not his", "the whole point is that his is massive").
 - The equal-rank lift on our levels is in place at every level. It is the levels' side, already proved. ζ's side is the
   open input of the pencil doors (`hconv`), or the string-lattice statement above, both as strong as RH.
 - No door turns a lift of growing rank into a bound on ζ. In the outside tree the lifts enter only through `Row0b`, the
