@@ -1,0 +1,22 @@
+
+/-!
+# The Kerr mechanism: the part of the Kerr package that needs no hypothesis
+
+`KerrMechanism` bundles the identities of the record's Kerr / spacetime dictionary that hold whether or not the
+Riemann hypothesis does: the Kerr black hole of a rung and its ergospheres touching, the Hecke pair of a zero as
+heat against rotation and its light cone, the ladder of eigenvalue pairs, the lattices behind the rungs, the golden
+ladder, and the coin. Each field of each sub-structure is exactly the statement of a named theorem, and
+`kerrMechanism : KerrMechanism` is proved with no hypothesis.
+
+`RH.KerrOfRH.KerrPicture`, in `KerrOfRH.lean` beside this file, is the part of the same dictionary that is
+equivalent to the Riemann hypothesis.
+-/
+
+-- The fields keep the source theorems' hypothesis names, which a `∀` statement does not reference.
+set_option linter.unusedVariables false
+-- `RH.KerrMechanism.KerrMechanism` repeats the namespace by the name it was asked for.
+set_option linter.dupNamespace false
+
+noncomputable section
+
+namespace RH.KerrMechanism

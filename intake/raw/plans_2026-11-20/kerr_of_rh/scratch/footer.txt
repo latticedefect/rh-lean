@@ -1,0 +1,22 @@
+/-- The Kerr mechanism: the six groups of unconditional identities of the Kerr dictionary. On the proof path it is
+the part of the Kerr package that holds with no hypothesis, beside `RH.KerrOfRH.KerrPicture`, the part equivalent to
+the Riemann hypothesis. -/
+structure KerrMechanism : Prop where
+  /-- The Kerr black hole of a rung, its ergospheres touching, its temperature window. -/
+  kerrRung : KerrRung
+  /-- The Hecke pair of a zero: heat against rotation, and the light cone. -/
+  zeroPairKinematics : ZeroPairKinematics
+  /-- The ladder: lattice half-steps rotate, a boost is past the edge. -/
+  ladder : Ladder
+  /-- The lattices `ℤ⁴`, `D₄`, `E₈` behind the rungs, and the letters of `S³`. -/
+  rungLattices : RungLattices
+  /-- The golden ladder: contraction by `φ⁻¹`, gap `2 log φ`, the step by `φ`, the arithmetic of `ℚ(√5)`. -/
+  goldenLadder : GoldenLadder
+  /-- The coin: the completed zeta function on the critical line. -/
+  coin : Coin
+
+/-- The Kerr mechanism holds, with no hypothesis. -/
+theorem kerrMechanism : KerrMechanism :=
+  ⟨kerrRung_holds, zeroPairKinematics_holds, ladder_holds, rungLattices_holds, goldenLadder_holds, coin_holds⟩
+
+end RH.KerrMechanism
