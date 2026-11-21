@@ -1,0 +1,11 @@
+intake/raw/plans_2026-11-21/dag_pass/scratch/SearchHole.lean:13:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+intake/raw/plans_2026-11-21/dag_pass/scratch/SearchHole.lean:17:2: error: Tactic `aesop` failed, made no progress
+Initial goal:
+  n : ℕ
+  hn : 3 ≤ n
+  h : Transfer.PFLevel ↑n
+  g : ℝ → ℝ
+  hg : IsWindow (↑n + 1) g
+  hM : poleMoment g = 0
+  ⊢ 0 ≤ weilForm (↑n) g
+timeout 900 lake env lean $D/SearchHole.lean  24.07s user 12.03s system 345% cpu 10.438 total

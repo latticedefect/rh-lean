@@ -121,3 +121,15 @@ So, from the kernel: to close RH, prove `widen_core_ge_three`
 (`∀ n ≥ 3, PFLevel n → ∀ g, IsWindow (n+1) g → poleMoment g = 0 → 0 ≤ weilForm n g`) and nothing else. To close GRH, give the
 root a proof; the intake routes to `EveryCharacter` (`alpo_skeleton`, `windowed_landau`, `iwasawa_node`) end at their own named
 open inputs and are not wired into it.
+
+## Can Lean back out a solution? (Tom: "and can it back out a solution?")
+
+The kernel checks proofs; it does not search for them. Lean's automatic search was tried on the one hole in
+`scratch/SearchHole.lean` (output `scratch/search_hole.out`, 10 s): `widen_core_ge_three`, stated over the same
+definitions with Mathlib imported.
+- `exact?` could not close the goal.
+- `aesop` made no progress on
+  `n : ℕ, 3 ≤ n, PFLevel n, g : ℝ → ℝ, IsWindow (n+1) g, poleMoment g = 0 ⊢ 0 ≤ weilForm n g`.
+
+A search can only assemble a proof out of statements that already exist. The goal is as strong as RH and no proved statement
+gives it, so no search over the library can find it. What Lean can back out is the hole itself and its exact goal, above.
