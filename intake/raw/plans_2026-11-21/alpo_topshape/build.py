@@ -1,0 +1,101 @@
+"""Builds the copied outside-tree cone in src/ (module names = paths under src/) into .lake/alpo_topshape_scratch/,
+module by module with `lean -o`, in import order, N at a time, against this repository's Mathlib (same Lean v4.33.1 and
+Mathlib 0df444a as the outside tree's lake-manifest.json). Options are the outside tree's lakefile.toml: --tstack=400000,
+autoImplicit=false, relaxedAutoImplicit=false, maxSynthPendingDepth=3, pp.unicode.fun=true, maxHeartbeats=4000000, and
+synthInstance.maxHeartbeats=400000 for GroundTheory.LocalFields.* / GroundTheory.GlobalFields.*.
+Restartable: a module whose .olean is newer than its source and than its imports' .oleans is skipped.
+Writes build_status.txt (progress), build_times.tsv (seconds per module), build_failures.log (first 60 lines of each failure).
+Usage (repository root): lake env /usr/bin/python3 -I intake/raw/plans_2026-11-21/alpo_topshape/build.py [jobs]"""
+import os, re, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor, FIRST_COMPLETED, wait
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
+SRC = os.path.join(HERE, 'src')
+OUT = os.path.join(ROOT, '.lake', 'alpo_topshape_scratch')
+JOBS = int(sys.argv[1]) if len(sys.argv) > 1 else 12
+IMP = re.compile(r'^\s*import\s+(\S+)')
+BASE = ['--tstack=400000', '-DautoImplicit=false', '-DrelaxedAutoImplicit=false', '-DmaxSynthPendingDepth=3',
+        '-Dpp.unicode.fun=true', '-DmaxHeartbeats=4000000']
+mods = {}
+for d, _, fs in os.walk(SRC):
+    for f in fs:
+        if f.endswith('.lean'):
+            rel = os.path.relpath(os.path.join(d, f), SRC)[:-5]
+            mods[rel.replace(os.sep, '.')] = os.path.join(d, f)
+deps = {}
+for m, p in mods.items():
+    ds = []
+    with open(p, encoding='utf-8', errors='replace') as fh:
+        for l in fh:
+            s = l.strip()
+            if not s or s.startswith('--'): continue
+            mm = IMP.match(l)
+            if mm:
+                if mm.group(1) in mods: ds.append(mm.group(1))
+                continue
+            if s.startswith('/-') or s.startswith('module') or s.startswith('prelude'): continue
+            break
+    deps[m] = ds
+def olean(m): return os.path.join(OUT, *m.split('.')) + '.olean'
+rdeps = {m: [] for m in mods}
+for m, ds in deps.items():
+    for d in ds: rdeps[d].append(m)
+env = dict(os.environ)
+env['LEAN_PATH'] = OUT + os.pathsep + env.get('LEAN_PATH', '')
+st = open(os.path.join(HERE, 'build_status.txt'), 'w')
+tm = open(os.path.join(HERE, 'build_times.tsv'), 'a')
+fl = open(os.path.join(HERE, 'build_failures.log'), 'a')
+def fresh(m):
+    o = olean(m)
+    if not os.path.exists(o): return False
+    t = os.path.getmtime(o)
+    return t >= os.path.getmtime(mods[m]) and all(os.path.exists(olean(d)) and os.path.getmtime(olean(d)) <= t for d in deps[m])
+def compile_one(m):
+    o = olean(m); os.makedirs(os.path.dirname(o), exist_ok=True)
+    args = ['lean'] + BASE
+    if m.startswith('GroundTheory.LocalFields.') or m.startswith('GroundTheory.GlobalFields.'):
+        args.append('-DsynthInstance.maxHeartbeats=400000')
+    args += ['--root=' + SRC, '-o', o, '-i', o[:-6] + '.ilean', mods[m]]
+    t0 = time.time()
+    r = subprocess.run(args, env=env, capture_output=True, text=True)
+    return m, r.returncode, time.time() - t0, (r.stdout + r.stderr)
+pending = {m: len(deps[m]) for m in mods}
+ready = [m for m in mods if pending[m] == 0]
+done = failed = blocked = skipped = 0
+dead = set()
+t_start = time.time()
+def status(final=False):
+    st.seek(0); st.truncate()
+    st.write(f"{'FINAL' if final else 'running'}: {done + skipped}/{len(mods)} built ({skipped} already fresh), {failed} failed, "
+             f"{blocked} blocked by a failure, {time.time() - t_start:.0f} s, jobs {JOBS}\n"); st.flush()
+def release(m, ok):
+    global blocked
+    for r in rdeps[m]:
+        if not ok:
+            if r not in dead:
+                dead.add(r); blocked += 1; release(r, False)
+        else:
+            pending[r] -= 1
+            if pending[r] == 0 and r not in dead: ready.append(r)
+with ThreadPoolExecutor(JOBS) as ex:
+    running = set()
+    while ready or running:
+        while ready and len(running) < JOBS:
+            m = ready.pop()
+            if fresh(m):
+                skipped += 1; release(m, True); continue
+            running.add(ex.submit(compile_one, m))
+        if not running: continue
+        fin, running = wait(running, return_when=FIRST_COMPLETED)
+        for f in fin:
+            m, rc, dt, out = f.result()
+            tm.write(f"{m}\t{dt:.1f}\t{rc}\n"); tm.flush()
+            if rc == 0:
+                done += 1; release(m, True)
+            else:
+                failed += 1; dead.add(m)
+                fl.write(f"== {m} (exit {rc}, {dt:.0f} s)\n" + '\n'.join(out.splitlines()[:60]) + '\n'); fl.flush()
+                release(m, False)
+        if (done + failed) % 25 == 0: status()
+status(final=True)
+print(open(os.path.join(HERE, 'build_status.txt')).read())

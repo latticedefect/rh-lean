@@ -1,0 +1,100 @@
+# alpo_topshape (2026-11-21): the outside tree's `TopShape` copied in and compiled here
+
+Tom: "can't you just copy a chunk over?", then "copy and past it.. their construction (TopShape)", then "just bring in
+topshape I think all we need is G".
+
+## What was copied, and from where
+
+`src/` holds 17,293 Lean files of the outside tree, Alpöge's archive at `.lake/alpo/x/lean/src`, copied unchanged with their
+paths, so their module names stand. Each file's SHA-256 is in `MANIFEST.sha256`. `src/` itself is gitignored (`.gitignore`
+in this folder), following the repository's precedent for bulk third-party copies (`/intake/raw/axiommath_stacks/` in the
+root `.gitignore`). It is re-copyable from the archive and checkable against the manifest.
+
+What the 17,293 files are:
+- **16,991:** the import cone of `TopShape`
+  (`Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopShape.lean`);
+- **285 more:** the rest of `TopPlug`'s cone (`ThirdPlaceSeries/TopPlug.lean`, 17,276 modules in all), the theorem that
+  applies `TopShape`;
+- **17 more:** what Green's classification needs: `GreenBridge.green_of_regular`
+  (`Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/SumRangeEqRoots.lean:225`) and
+  `GlobalTheory.greenRegularCharacters_holds` (`…/GreenCuspidalCharsByRegularCharsProof.lean:137`).
+
+The cones were computed from import lines only (`plans_2026-11-20/alpo_links/scratch/cone.py`). Their files use plain
+`import` throughout (no `module`, no `public import`), so the count is exact as an import cone. It is an upper bound on
+the constants the proofs use.
+
+CLAUDE.md asks that a file be read end to end before it is pulled in. These files were not read; Tom asked for the copy
+("copy and past it"). In place of reading, every one of the 17,293 files was scanned for:
+- `#eval`, `run_cmd`, `run_elab`, `run_meta`, `initialize`, `unsafe`, `@[extern`, `implemented_by`;
+- `axiom`, `native_decide`, `skipKernelTC`, `sorry`, `partial def`, `opaque`;
+- `elab`, `syntax`, `elab_rules`, `macro_rules`, `import Lean`.
+
+None occurs. The hits on `IO.` are their namespace `IntegralLatticeDensity.IO`, and those on `System.` are
+`FormalGroupSystem`. The eight `macro` lines are tactic abbreviations (`macro "ones" : tactic => …`). No licence file is in
+the archive.
+
+## How it is built
+
+`build.py` compiles each module with `lean -o` into `.lake/alpo_topshape_scratch/`, in import order, 12 at a time:
+- It uses this repository's Mathlib. The archive's `lean/lake-manifest.json` pins the same Mathlib `0df444a`, and its
+  `lean-toolchain` is the same `v4.33.1`.
+- Options are the archive's `lean/lakefile.toml`: `--tstack=400000`, `autoImplicit=false`, `relaxedAutoImplicit=false`,
+  `maxSynthPendingDepth=3`, `pp.unicode.fun=true`, `maxHeartbeats=4000000`, and `synthInstance.maxHeartbeats=400000` for
+  `GroundTheory.LocalFields`/`GlobalFields` (none in this cone).
+- It is restartable, and writes `build_status.txt`, `build_times.tsv` and `build_failures.log`.
+
+Run: `lake env /usr/bin/python3 -I intake/raw/plans_2026-11-21/alpo_topshape/build.py 12`. One module took 27 s cold and
+4 s warm. The first run, over the 16,991 modules enumerated when it started, did about 1.4 modules per second on 12 jobs.
+
+## The door (`TopDoor.lean`, `build_door.sh`)
+
+- `everyCharacter_eq`: their `UpperTheory.EveryCharacter` is our `RH.AlpoClose.EveryCharacter`, by `rfl`. The two
+  definitions are word for word the same (`Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean:13`,
+  `Vendor/Whole/Nov20/AlpoClose.lean:25`).
+- `green`: `GlobalTheory.GLq.Green`, from their proof of Green's classification.
+- `everyCharacter_of_vWin_hyps`, `riemannHypothesis_of_vWin_hyps`: `VWin` and `Nonempty (HypsAlt …)` give
+  `EveryCharacter` and RH, through their `every_character_of_green_v_win`.
+
+## What `TopShape` proves, and what it leaves
+
+- `TopShape.lean:33`: `shape_closed_link_n_of_green : Green → TopShapeAlt True True (…) TopG`.
+- `TopShapeAlt V NR N G` (`ThirdPlaceSeries/TopShapeAlt.lean:24`) is `∀ 𝒜 cT hEx sel hduty selS …` (about 60 fields), `G`.
+  Its `G` is the conclusion slot, filled with `TopG`.
+- `TopPlug.lean`: `every_character_of_green_v_win (hG : Green) (hV : VWin) (h : Nonempty (HypsAlt …)) : EveryCharacter`.
+
+So once `TopShape` and Green are in, two inputs remain. Their sources in the outside tree:
+
+| input | supplied in the outside tree by | its import cone |
+|---|---|---|
+| `VWin` (`CharacterBoxes/ExistsPageN.lean:49`: `∀ ψ, VWinAt ψ 401`) | `vwin_of_row` from `Row0b` (Galois representations from theta lifts, `tLiftK`) | 157,604 modules, 949 MB |
+| `Nonempty (HypsAlt …)` (`ThirdPlaceSeries/Hyps.lean:22`) | `nonempty_hyps_definite_side_of_closed_bound` (`ThirdPlaceSeries/SiegelEisensteinSecondTermHypotheses.lean`) | 112,385 modules, 722 MB |
+
+## Where the construction's three inputs come from inside `TopShape`
+
+This is an Opus agent's read of their Lean, statements only, within six hops of each input. Inferences are marked as the
+agent marked them.
+
+- **Near-orthogonality (`LinkS`).**
+  - The lifted vectors are Poincaré series `Pu u : Cu u → HH`, with `HH` of dimension `Dall`.
+  - In the realisation carried by `STies.hI`, `HH` is the discrete-series part of `L²` of an adelic unitary quotient.
+  - The Gram form is `KD = (c₀ c₀′)^{−1/2} Pu† Pu′` (`RelevantZeroGramTerms.lean:509`).
+  - The degenerate part vanishes (`KppOffC_holds`, proved). The rest is bounded by `TheoremSSelected` (`ThmSOwn.lean:669`),
+    the carried field `sO`. That field is discharged from `SiegelWeilUnitaryConvergent`
+    (`Formalism/UnipotentAdelicQuotients/SiegelWeilUnitaryConvergent.lean`: the mean of a theta series over the vectors of
+    Gram `T` is a product of local densities), and that is a stated input (`P.siegelWeilUnitaryConvergent`).
+- **Depth at the inert places (`LinkG`'s `LocLe`).**
+  - Proved from `NuServedDef` (`Formalism/LocalRingCardinality/DataLatDefs.lean:42`) by a descent lemma.
+  - `NuServedDef` is a record field (`Extra.lat.served`, through `FamP.ex`, `Formalism/SharpRestriction/ParConsts.lean:77`).
+    It defines the kernel lattice's localisation as the preimage of a lattice already inside `p^{⌈τ⌉} M`.
+  - No automorphic object appears within six hops; the agent infers that the depth is built into the definition.
+- **Height (`LinkDIV`).**
+  - `htMap(Bk) ≤ h` follows by proved lemmas from `Bk = col.B`, a factorisation `Pt = PtL ∘ (chain of Kj)`, and
+    submultiplicativity.
+  - The two real inputs, the bounds `nP` on `PtL` and `nKcb` on the `Kj`
+    (`Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEight.lean:26`), are carried hypotheses.
+  - `h = hExpl6` is a record field (`FamP.h_eq`).
+
+## Status
+
+Build running (first pass: the 16,991 `TopShape` modules). Then a second pass builds the 302 added after it started, and
+`build_door.sh` elaborates the door.
