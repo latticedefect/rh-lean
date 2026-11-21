@@ -60,9 +60,9 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
     ← RH.DRHDoors.riemannHypothesis_of_deepRHZeta (intake, standard axioms): the deep RH for ζ in the record's form (the
       pole-corrected Euler products converge locally uniformly on Re s > ½, the comparator's DRH_zeta_for_comparator) gives
       RH through the sealed RH.DeepRH.zeta_pole_corrected_door; with the deep RH for characters on the critical line
-      (DRH_for_comparator) everyCharacter_of_deepRH gives the GRH root's statement, OPEN (the deep forms, and one node,
-      exists_ne_zero_limit: the products' limit is nonzero at some point of the line, which DRH_for_comparator allows to be 0;
-      Conrad's step from such a point, primeSeriesRight_of_ne_zero_limit, and lFunction_ne_zero_of_primeSeriesRight are proved;
+      (DRH_for_comparator: convergence, to a nonzero limit wherever L(½ + it, χ) ≠ 0) everyCharacter_of_deepRH gives the GRH
+      root's statement, proved with no sorry, OPEN only the two deep forms (Conrad's step primeSeriesRight_of_ne_zero_limit,
+      lFunction_ne_zero_of_primeSeriesRight, and exists_LFunction_ne_zero_on_line: a non-principal L is not zero on the whole line;
       each Euler factor on the line is its prime's Kerr hole and never vanishes, intake RH.KerrFactor.euler_factor_normSq,
       euler_factor_ge, which does not decide the limit of the infinite product)
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;

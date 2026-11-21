@@ -24,21 +24,22 @@ Tom, 2026-11-21: "can we solve the deep rh", "like can we make that the challeng
 * `riemannHypothesis_of_deepRHZeta`: it gives Mathlib's `RiemannHypothesis` (the sealed door, then the sealed
   `RH.riemann_hypothesis_of_zeta_ne_zero`). Proved.
 * `DeepRHChar`: the challenge's `DRH_for_comparator`, verbatim: for every non-principal `χ` and real `t` the partial Euler
-  products `∏_{p ≤ x} (1 − χ(p) p^{−(½+it)})⁻¹` converge.
+  products `∏_{p ≤ x} (1 − χ(p) p^{−(½+it)})⁻¹` converge, to a nonzero limit wherever `L(½ + it, χ) ≠ 0` (Tom 2026-11-21: "yup
+  DEEEP RH boosh"; the convergence form alone left the limit free to be `0`).
 * `PrimeSeriesRight`, and the two nodes of Conrad's argument: `primeSeriesRight_of_deepRHChar` (convergence of the
   products on the line gives the prime series `Σ_p χ(p) p^{−s}` locally uniformly convergent on `Re s > ½`) and
   `lFunction_ne_zero_of_primeSeriesRight` (that series gives `L(s, χ) ≠ 0` there: the character form of the record's
   `RH.DeepRH.zeta_ne_zero_of_primeSum`). The second is proved. The first is proved from
   `primeSeriesRight_of_ne_zero_limit` (Conrad's step from one point `½ + it` where the products tend to a nonzero limit:
   logarithms, summation by parts, the prime-power corrections absolutely convergent; proved, no prime number theorem) and
-  one named node, `exists_ne_zero_limit` (convergence at every point of the line gives a nonzero limit at some point;
-  `sorry`: `DeepRHChar` allows the limit `0`, which is the expected limit at a zero of `L(s, χ)` on the line).
+  `exists_ne_zero_limit` (a nonzero limit at some point, proved: `exists_LFunction_ne_zero_on_line`, a non-principal
+  `L(s, χ)` is entire and nonzero at `2`, so it does not vanish on the whole line).
 * `trivChar_ne_zero_of_deepRHZeta`: for the trivial character mod `N`, `L(s, 1) = ∏_{p ∣ N} (1 − p^{−s}) · ζ(s) ≠ 0` on
   `Re s > ½`, `s ≠ 1`, from `DeepRHZeta` (Mathlib's `LFunctionTrivChar_eq_mul_riemannZeta`). Proved.
 * `everyCharacter_of_deepRH`: the two deep forms give the GRH root's statement `RH.AlpoClose.EveryCharacter`.
 
 On the proof path: the challenge's deep forms as doors to the roots; open inputs the deep forms themselves (the `ζ` form is
-equivalent to RH, von Koch), and `exists_ne_zero_limit` for the character form.
+equivalent to RH, von Koch), and nothing else: `everyCharacter_of_deepRH` has no `sorry` of its own.
 -/
 
 set_option autoImplicit false
@@ -64,7 +65,8 @@ theorem riemannHypothesis_of_deepRHZeta (h : DeepRHZeta) : RiemannHypothesis := 
 def DeepRHChar : Prop :=
   ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 → ∀ t : ℝ,
     ∃ L : ℂ, Filter.Tendsto (fun x : ℕ => ∏ p ∈ Finset.filter Nat.Prime (Finset.range (x + 1)),
-      (1 - χ (p : ZMod N) * (p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I)))⁻¹) Filter.atTop (nhds L)
+      (1 - χ (p : ZMod N) * (p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I)))⁻¹) Filter.atTop (nhds L) ∧
+      (DirichletCharacter.LFunction χ ((1 / 2 : ℂ) + (t : ℂ) * Complex.I) ≠ 0 → L ≠ 0)
 
 /-- The prime series of `χ` converges locally uniformly right of the critical line. -/
 def PrimeSeriesRight (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) : Prop :=
@@ -131,14 +133,49 @@ lemma one_sub_char_mul_cpow_mem_slitPlane {N : ℕ} (χ : DirichletCharacter ℂ
 /-- The half plane `Re s > ½` is open. -/
 lemma isOpen_re_gt_half : IsOpen {s : ℂ | 1 / 2 < s.re} := isOpen_lt continuous_const Complex.continuous_re
 
-/-- **Node (a nonzero limit on the line).** If the partial Euler products of a non-principal `χ` converge at every point
-`½ + it` of the critical line, then at some point their limit is nonzero. On the proof path: the input of Conrad's step
-`primeSeriesRight_of_ne_zero_limit` that `DeepRHChar` does not state, since its limits may be `0`. -/
+open Filter Topology in
+/-- **A non-principal `L(s, χ)` does not vanish on the whole critical line.** It is entire, not zero at `s = 2`, so by the
+identity theorem its zeros cannot accumulate at `½`. On the proof path: the point of the line where the deep RH's limit is
+nonzero. -/
+theorem exists_LFunction_ne_zero_on_line {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
+    ∃ t : ℝ, DirichletCharacter.LFunction χ ((1 / 2 : ℂ) + (t : ℂ) * Complex.I) ≠ 0 := by
+  by_contra hcon
+  push Not at hcon
+  have hd : Differentiable ℂ (DirichletCharacter.LFunction χ) := DirichletCharacter.differentiable_LFunction hχ
+  have han : AnalyticOnNhd ℂ (DirichletCharacter.LFunction χ) Set.univ := fun z _ => hd.analyticAt z
+  set u : ℕ → ℂ := fun n => (1 / 2 : ℂ) + ((1 / ((n : ℝ) + 1) : ℝ) : ℂ) * Complex.I
+  have hu : Tendsto u atTop (𝓝[≠] (1 / 2 : ℂ)) := by
+    rw [tendsto_nhdsWithin_iff]
+    refine ⟨?_, Eventually.of_forall fun n => ?_⟩
+    · have h0 : Tendsto (fun n : ℕ => (1 / ((n : ℝ) + 1) : ℝ)) atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+      have h1 : Tendsto (fun n : ℕ => (((1 / ((n : ℝ) + 1) : ℝ)) : ℂ) * Complex.I) atTop (𝓝 ((0 : ℝ) * Complex.I)) :=
+        ((Complex.continuous_ofReal.tendsto 0).comp h0).mul_const _
+      simpa [u] using (tendsto_const_nhds (x := (1 / 2 : ℂ))).add h1
+    · simp only [u, Set.mem_compl_iff, Set.mem_singleton_iff, add_eq_left]
+      intro h
+      rcases mul_eq_zero.mp h with h1 | h1
+      · have hpos : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
+        exact hpos.ne' (Complex.ofReal_eq_zero.mp h1)
+      · exact Complex.I_ne_zero h1
+  have hfreq : ∃ᶠ z in 𝓝[≠] (1 / 2 : ℂ), DirichletCharacter.LFunction χ z = 0 :=
+    hu.frequently (Frequently.of_forall fun n => hcon _)
+  have hzero := han.eqOn_zero_of_preconnected_of_frequently_eq_zero isPreconnected_univ (Set.mem_univ _) hfreq
+  have h2 : DirichletCharacter.LFunction χ 2 ≠ 0 :=
+    DirichletCharacter.LFunction_ne_zero_of_one_le_re χ (Or.inl hχ) (by norm_num)
+  exact h2 (hzero (Set.mem_univ 2))
+
+/-- **A nonzero limit on the line.** If the partial Euler products of a non-principal `χ` converge at every point `½ + it`,
+to a nonzero limit wherever `L(½ + it, χ) ≠ 0`, then at some point their limit is nonzero. On the proof path: the input of
+Conrad's step `primeSeriesRight_of_ne_zero_limit`, from the deep RH of the challenge. -/
 theorem exists_ne_zero_limit (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1)
     (h : ∀ t : ℝ, ∃ L : ℂ, Filter.Tendsto (fun x : ℕ => ∏ p ∈ Finset.filter Nat.Prime (Finset.range (x + 1)),
-      (1 - χ (p : ZMod N) * (p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I)))⁻¹) Filter.atTop (nhds L)) :
+      (1 - χ (p : ZMod N) * (p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I)))⁻¹) Filter.atTop (nhds L) ∧
+      (DirichletCharacter.LFunction χ ((1 / 2 : ℂ) + (t : ℂ) * Complex.I) ≠ 0 → L ≠ 0)) :
     ∃ (t : ℝ) (L : ℂ), L ≠ 0 ∧ Filter.Tendsto (fun x : ℕ => ∏ p ∈ Finset.filter Nat.Prime (Finset.range (x + 1)),
-      (1 - χ (p : ZMod N) * (p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I)))⁻¹) Filter.atTop (nhds L) := sorry
+      (1 - χ (p : ZMod N) * (p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I)))⁻¹) Filter.atTop (nhds L) := by
+  obtain ⟨t, ht⟩ := exists_LFunction_ne_zero_on_line χ hχ
+  obtain ⟨L, hT, hnz⟩ := h t
+  exact ⟨t, L, hnz ht, hT⟩
 
 /-- If `exp(A_x) → L ≠ 0` and `A_{x+1} − A_x → 0`, then `A_x` converges: the logarithms of the partial Euler products
 converge when the products tend to a nonzero limit. -/
