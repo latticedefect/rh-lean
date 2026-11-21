@@ -56,3 +56,21 @@ no error, no `sorry`; `ExponentLadder.out`: 15 printed theorems on `[propext, Cl
 | `traces_167`, `hecke_traces_167`, `power_sums_167`, `point_counts_167` | on the frozen certificate `c167`, by the kernel: `tr B₂, B₂², B₂³ = 4, 50, 34`; `tr B₂, B₄, B₈ = 4, 20, 18`; the power sums over the 15 curves `4, −10, 10`; the points of `X₀(167)` over `𝔽₂, 𝔽₄, 𝔽₈`: `2, 20, 8` |
 
 The kernel's numbers at 167 are the PARI numbers of the table above for `k = 1, 2, 3`.
+
+## Every certified level: `ExponentLevels.lean` (namespace `RH.ExponentLevels`, generated)
+
+Tom: "exactly for all primes". The law itself (`RH.ExponentLadder.pw_double_norm`) is stated for any pair `a, b`, so it
+holds for every Hecke prime and every level. The counts, which were at 167 only, are here in closed form for all 58
+certified prime levels (`11 ≤ q ≤ 293`), from the frozen trace identities, with no new kernel check
+(`scratch/gen_exponent_levels.py`; compiled with `lake env lean` against the scratch `HeckeTwoTrace`, 6 s; no error, no
+warning, no `sorry`; `ExponentLevels.out`: standard axioms):
+
+| statement | what it says |
+|---|---|
+| `pointsF2_eq` | for any certificate with the trace identity `2 tr B₂ = traceTwoZ q`: `2·#X₀(q)(𝔽₂) = 8 + χ₋₈(q) + 2χ₋₇(q) + χ₋₄(q)` |
+| `pointsF4_eq` | for any certificate with `12 tr B₂² = traceSqZ q n`: `12·#X₀(q)(𝔽₄) = 120 + 24n − (q − 1) − 9(1 − χ₋₄) − 24(1 − χ₋₁₅) − 16(1 − χ₋₃) − 12(1 − χ₋₇)` |
+| `pointsF2_q`, `pointsF4_q` | both at each of the 58 certified levels |
+
+For every prime level the two general lemmas reduce the count to the level's trace identity; that identity for every
+prime is Eichler's formula, in the record as certificates (58 levels) and as quick tests (LMFDB, 1,224 levels; PARI, 667
+levels), not as a theorem.
