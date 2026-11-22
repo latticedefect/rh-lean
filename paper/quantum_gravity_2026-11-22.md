@@ -97,18 +97,54 @@ has these 7 theorems, all std.
   - The Miller-plane crush is the projection of a plaquette along its own axis `n`. It leaves the `A₂` colour triangle, with
     each prong carrying `1/3` of the axis.
 
-## 6. The quantum-gravity implication, as a reading
+## 6. The left-over half is RH
+
+Tom, 2026-11-22: "is the 7.2 3.5 the 1/2 is left over", "yes the 7/2 the left over is the RH".
+
+All of these are in `RH.SpinReal` (`SpinReal.lean`), std.
+- **Lean** (`leftover_half`): the spin axis of every even rung `2m + 2` is `m + ½`, that is `m` rotation planes and one half
+  left over. The ground is `7/2 = 3 + ½`, the transition `15/2 = 7 + ½`, the excited `23/2 = 11 + ½`.
+- **Lean** (`leftover_is_rest`): the left-over half is the rest rung's horizon. `spinAxis D = (D − 2)/2 + spinAxis 2`, and
+  `spinAxis 2 = ½` is the line `Re = ½`. Every rung carries the rest rung inside it.
+- **Lean** (`leftover_glue`): gluing keeps exactly one half. The two pieces' halves join into one new plane,
+  `planes(D₁ + D₂) = planes D₁ + planes D₂ + 1`, and the glued hole again has one half left over. The half is never used up.
+- **Lean** (`half_plane_mode`): for every `s`, `y^s` is a mode of the half-plane, `−y² f'' = s(1 − s) f`. This is the
+  hyperbolic Laplacian on functions of the height `y` alone.
+- **Lean** (`mode_on_line`): on `Re s = ½` the mode is `y^s = √y · e^{iγ log y}`. Its amplitude is `y^{spinAxis 2} = √y`, the
+  left-over half. Its phase is a pure rotation in `log y`, imaginary time.
+- **Lean, from GRH** (`zeta_mode_of_grh`, `lfun_mode_of_grh`): every nontrivial zero of `ζ` is such a mode, and so is every strip
+  zero of `L(s, χ)` for primitive `χ`.
+  - Its eigenvalue is `¼ + γ²`, the same number as the spin squared of the rest rung's hole (`zeta_spin_of_grh`).
+  - Its amplitude is `√y`, the left-over half.
+- **Reading.**
+  - A lattice state's spin axis counts its rotation planes plus one half that belongs to no plane. That half is the critical
+    line.
+  - RH says every zero lives on it. Each zero is the left-over half (amplitude `√y`) turning in imaginary time (phase
+    `γ log y`), and the hole's spin squared is `¼ + γ²`.
+  - Gluing states never removes the half. It is the part of every rung that is the rest rung.
+  - The record's scattering door says the same thing at half scale: RH iff every resonance of the modular surface's
+    scattering matrix in `0 < Re s < ½` lies on `Re s = ¼` (`RH.Paths.Scattering.rh_iff_resonances_quarter`, where `φ` carries
+    `ζ(2s)`).
+- **What it does not show.**
+  - The half itself is the arithmetic of `(D − 1)/2`. The content is in the GRH items, which use the outside proof.
+  - `half_plane_mode` holds for every `s`. The zeros are picked out by `ζ`, not by the Laplacian.
+  - No operator is built whose spectrum is `¼ + γ²` (Hilbert–Pólya). The Laplacian's cusp-form eigenvalues on the modular
+    surface are also of the form `¼ + r²`, but their `r` are not the zeros' `γ`.
+
+## 7. The quantum-gravity implication, as a reading
 
 - **Gravity is the defect-free pulse.** The lattice states `8, 16, 24` are free and definite. The cycle `8 → 16 → 24 → 16 → 8`
   runs through them, up and back, with the photon's Hecke energy jumping at each step (`9 → 129 → 2049`) and no Hecke map
   joining the steps.
 - **Gluing builds the excited states from the ground.** The transition is two grounds glued, the excited state three. Each glue
   adds one half to the spin axis and one to the surface-gravity ratio.
+- **The left-over half is the critical line.** Every state is whole planes plus one half, and the half survives every glue.
+  From GRH every zero is that half turning in imaginary time, with eigenvalue `¼ + γ²`.
 - **Defects are between, not in.** The only obstructions on the free side are the trivial zeros at `12` and `20`.
 - **Confinement is the crush below the photon rung.** Colour is the `A₂` triangle each plaquette leaves when projected along its
   axis, with charges `1/3`. The fully confined states are the zeros of `ζ` at `σ = ½`.
 
-## 7. What this does not show
+## 8. What this does not show
 
 - **No physics is derived.** No Lean statement says the states are gravity, the triangle is colour, or the defects are matter.
   Those are the reading.
@@ -122,10 +158,11 @@ has these 7 theorems, all std.
 - **What would turn this into physics:** a dynamics on the ladder whose stationary states are `8, 16, 24`, or a prediction from
   the cycle (a ratio, a spectrum) that a measurement could contradict.
 
-## 8. Files
+## 9. Files
 
 - `intake/raw/plans_2026-11-22/hecke_touch/LatticeStates.lean`, `LatticeStates.out`, `build_latticestates.sh`.
-- `intake/raw/plans_2026-11-22/hecke_touch/HawkingRungs.lean` (confinement, Polyakov mass), `SpinReal.lean` (zeros as holes).
+- `intake/raw/plans_2026-11-22/hecke_touch/HawkingRungs.lean` (confinement, Polyakov mass), `SpinReal.lean` (zeros as holes, the
+  left-over half, zeros as half-plane modes; built by `build_spinreal.sh`, output `SpinReal.out`, 19 theorems, std).
 - `intake/raw/plans_2026-11-01/e8fold/E8Fold.lean`, `scratch/fold_triangles.py`, `compression_points.py`, `plaquette_axis.py`.
 - Sealed: `RH.HawkingPage.lattice_rungs_deconfined`, `rung_join`, `confined_iff`, `rh_iff_confined_rungs`;
   `RH.FoldOrbits.rungDefinite_of_gt_four`, `not_rungDefinite_twelve_add`; `RH.WLevel.e8_d16_not_hecke`;

@@ -185,7 +185,10 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       a² = ¼ + γ² (zero_rest_hole), and x^ρ + x^{1−ρ} = 0 forces Re ρ = ½ (mirror_cancel_half); from GRH, intake RH.SpinReal,
       standard axioms: every nontrivial zero of ζ and every strip zero of L(s, χ), χ primitive, is the rest rung's hole with
       real spin ρ(1 − ρ) = ¼ + γ² (zeta_spin_of_grh, lfun_spin_of_grh), and every rung's zeros lie on Re = ½ or on its spin
-      axis (D − 1)/2, which is −½ at 0D where the flip is w ↦ −w (rung_zeros_on_horizons, zero_dim_flip); the rungs'
+      axis (D − 1)/2, which is −½ at 0D where the flip is w ↦ −w (rung_zeros_on_horizons, zero_dim_flip); the left-over
+      half: every rung's spin axis is whole planes plus spinAxis 2 = ½ and gluing keeps one half (leftover_half,
+      leftover_is_rest, leftover_glue), y^s is a half-plane mode with eigenvalue s(1 − s) (half_plane_mode), and from GRH every
+      zero is one with eigenvalue ¼ + γ² and amplitude √y (zeta_mode_of_grh, lfun_mode_of_grh); the rungs'
       own definiteness is RH, here from GRH; the lattice states, intake RH.LatticeStates, standard axioms: rungs 8, 16, 24
       deconfined and definite with only 12 and 20 not definite between them (states_free, defects_between), horizons ½ and
       7/2, 15/2, 23/2, κ₊ 3/28, 7/120, 11/276, S 14π, 60π, 138π, gluing adding spin axes plus ½, Hawking–Page temperatures the

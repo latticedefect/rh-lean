@@ -11,6 +11,11 @@ exactly when the zero is on the line, and then it is `¼ + γ²`, past extremal 
 From GRH (`RH.AlpoClose.EveryCharacter`): every nontrivial zero of `ζ` and every zero in the strip of `L(s, χ)` for primitive
 `χ` is this hole with real spin `a² = ¼ + γ²`. In this repository GRH is reached from the outside proof's two inputs
 (`RH.AlpoTopShape.everyCharacter_of_vWin_hyps`).
+
+The left-over half: every rung's spin axis is whole planes plus `spinAxis 2 = ½`, the rest rung's line, and gluing keeps exactly
+one half (`leftover_half`, `leftover_is_rest`, `leftover_glue`). `y^s` is a mode of the half-plane with eigenvalue `s(1 − s)`
+(`half_plane_mode`); from GRH every zero is such a mode with eigenvalue `¼ + γ²` and amplitude `y^{spinAxis 2} = √y`
+(`zeta_mode_of_grh`, `lfun_mode_of_grh`).
 -/
 
 set_option autoImplicit false
@@ -124,5 +129,86 @@ theorem rung_zeros_on_horizons (h : RH.AlpoClose.EveryCharacter) (D : ℝ) (w : 
     have hre : (w - (D : ℂ) / 2 + 1).re = w.re - D / 2 + 1 := by simp
     rw [hre] at this
     unfold RH.FoldOrbits.spinAxis; linarith
+
+/-! ## The left-over half: the rest rung inside every rung, and the zero as a mode of the half-plane -/
+
+/-- **The left-over half on every even rung**: the spin axis of the rung `2m + 2` is `m + ½`, `m` rotation planes and one half
+left over; `E₈` (`m = 3`) is `3 + ½`. -/
+theorem leftover_half (m : ℕ) : RH.FoldOrbits.spinAxis (2 * m + 2) = m + 1 / 2 := by
+  unfold RH.FoldOrbits.spinAxis; ring
+
+/-- **The left-over half is the rest rung's line**: every rung's spin axis is its planes `(D − 2)/2` plus `spinAxis 2 = ½`, the
+rest rung's horizon, the line `Re = ½`. -/
+theorem leftover_is_rest (D : ℝ) :
+    RH.FoldOrbits.spinAxis D = (D - 2) / 2 + RH.FoldOrbits.spinAxis 2 ∧ RH.FoldOrbits.spinAxis 2 = 1 / 2 := by
+  unfold RH.FoldOrbits.spinAxis; constructor <;> ring
+
+/-- **Gluing keeps exactly one half**: `spinAxis (D₁ + D₂) = spinAxis D₁ + spinAxis D₂ + ½`; in planes, the two pieces' halves
+join into one new plane and the glued hole again has one half left over:
+`planes(D₁ + D₂) = planes D₁ + planes D₂ + 1` with `planes D = spinAxis D − ½`. -/
+theorem leftover_glue (D₁ D₂ : ℝ) :
+    RH.FoldOrbits.spinAxis (D₁ + D₂) = RH.FoldOrbits.spinAxis D₁ + RH.FoldOrbits.spinAxis D₂ + 1 / 2 ∧
+      RH.FoldOrbits.spinAxis (D₁ + D₂) - 1 / 2 =
+        (RH.FoldOrbits.spinAxis D₁ - 1 / 2) + (RH.FoldOrbits.spinAxis D₂ - 1 / 2) + 1 := by
+  unfold RH.FoldOrbits.spinAxis; constructor <;> ring
+
+/-- `y ↦ y^s` has derivative `s y^{s−1}` at every `y > 0`. -/
+theorem hasDerivAt_cpow_real {s : ℂ} {y : ℝ} (hy : 0 < y) :
+    HasDerivAt (fun u : ℝ => (u : ℂ) ^ s) (s * (y : ℂ) ^ (s - 1)) y := by
+  have h := ((hasDerivAt_id (y : ℂ)).cpow_const (c := s) (Complex.ofReal_mem_slitPlane.2 hy)).comp_ofReal
+  simpa using h
+
+/-- **`y^s` is a mode of the half-plane with eigenvalue `s(1 − s)`**: `−y² (y^s)'' = s(1 − s) y^s` at every `y > 0`, the
+hyperbolic Laplacian on functions of the height `y` alone. -/
+theorem half_plane_mode (s : ℂ) {y : ℝ} (hy : 0 < y) :
+    -((y : ℂ) ^ 2) * deriv (deriv fun u : ℝ => (u : ℂ) ^ s) y = s * (1 - s) * (y : ℂ) ^ s := by
+  have h1 : deriv (fun u : ℝ => (u : ℂ) ^ s) =ᶠ[𝓝 y] fun u => s * (u : ℂ) ^ (s - 1) := by
+    filter_upwards [Ioi_mem_nhds hy] with u hu
+    exact (hasDerivAt_cpow_real hu).deriv
+  rw [h1.deriv_eq, ((hasDerivAt_cpow_real (s := s - 1) hy).const_mul s).deriv]
+  have hy0 : (y : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy.ne'
+  rw [Complex.cpow_sub _ _ hy0, Complex.cpow_sub _ _ hy0, Complex.cpow_one]
+  field_simp
+  ring
+
+/-- **On the line the mode is the left-over half times imaginary time**: if `Re s = ½` then `‖y^s‖ = y^{spinAxis 2} = √y` and
+`y^s = √y · e^{i γ log y}` with `γ = Im s`. -/
+theorem mode_on_line {s : ℂ} (h : s.re = 1 / 2) {y : ℝ} (hy : 0 < y) :
+    ‖(y : ℂ) ^ s‖ = y ^ RH.FoldOrbits.spinAxis 2 ∧ ‖(y : ℂ) ^ s‖ = Real.sqrt y ∧
+      (y : ℂ) ^ s = (Real.sqrt y : ℂ) * Complex.exp (((s.im * Real.log y : ℝ) : ℂ) * Complex.I) := by
+  have hy0 : (y : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy.ne'
+  have hsq : Real.sqrt y = Real.exp (Real.log y / 2) := by
+    rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hy]; ring_nf
+  have hn : ‖(y : ℂ) ^ s‖ = y ^ RH.FoldOrbits.spinAxis 2 := by
+    rw [Complex.norm_cpow_eq_rpow_re_of_pos hy, h, (leftover_is_rest 2).2]
+  refine ⟨hn, by rw [hn, (leftover_is_rest 2).2, Real.sqrt_eq_rpow], ?_⟩
+  rw [Complex.cpow_def_of_ne_zero hy0, ← Complex.ofReal_log hy.le, hsq, Complex.ofReal_exp, ← Complex.exp_add]
+  congr 1
+  conv_lhs => rw [← Complex.re_add_im s, h]
+  push_cast; ring
+
+/-- **GRH: every nontrivial zero of `ζ` is a mode of the half-plane with eigenvalue `¼ + γ²`**: from `EveryCharacter`, for a
+zero `s` of `ζ` that is not trivial and not `1`, `y ↦ y^s` satisfies `−y² f'' = (¼ + (Im s)²) f`, the eigenvalue is the spin
+squared `s(1 − s)` of the rest rung's hole (`zeta_spin_of_grh`), its amplitude is `y^{spinAxis 2} = √y` (the left-over half) and
+its phase `e^{i γ log y}`. On the proof path: the GRH root statement read as the spectrum of the rest rung. -/
+theorem zeta_mode_of_grh (h : RH.AlpoClose.EveryCharacter) (s : ℂ) (hz : riemannZeta s = 0)
+    (htriv : ¬∃ n : ℕ, s = -2 * (n + 1)) (h1 : s ≠ 1) {y : ℝ} (hy : 0 < y) :
+    -((y : ℂ) ^ 2) * deriv (deriv fun u : ℝ => (u : ℂ) ^ s) y = ((1 / 4 + s.im ^ 2 : ℝ) : ℂ) * (y : ℂ) ^ s ∧
+      ‖(y : ℂ) ^ s‖ = y ^ RH.FoldOrbits.spinAxis 2 ∧ ‖(y : ℂ) ^ s‖ = Real.sqrt y ∧
+      (y : ℂ) ^ s = (Real.sqrt y : ℂ) * Complex.exp (((s.im * Real.log y : ℝ) : ℂ) * Complex.I) := by
+  have hre : s.re = 1 / 2 := RH.AlpoClose.riemannHypothesis_of_everyCharacter h s hz htriv h1
+  refine ⟨?_, mode_on_line hre hy⟩
+  rw [half_plane_mode s hy, (zeta_spin_of_grh h s hz htriv h1).1]
+
+/-- **GRH: every zero in the strip of `L(s, χ)`, `χ` primitive, is a mode of the half-plane with eigenvalue `¼ + γ²`**, amplitude
+`√y`. -/
+theorem lfun_mode_of_grh (h : RH.AlpoClose.EveryCharacter) {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+    (hχ : χ.IsPrimitive) (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re < 1) (hz : DirichletCharacter.LFunction χ ρ = 0) {y : ℝ}
+    (hy : 0 < y) :
+    -((y : ℂ) ^ 2) * deriv (deriv fun u : ℝ => (u : ℂ) ^ ρ) y = ((1 / 4 + ρ.im ^ 2 : ℝ) : ℂ) * (y : ℂ) ^ ρ ∧
+      ‖(y : ℂ) ^ ρ‖ = Real.sqrt y := by
+  have hre := RH.GRHWire.grhChi_of_everyCharacter h χ hχ ρ h0 h1 hz
+  refine ⟨?_, (mode_on_line hre hy).2.1⟩
+  rw [half_plane_mode ρ hy, (spin_of_half hre).1]
 
 end RH.SpinReal

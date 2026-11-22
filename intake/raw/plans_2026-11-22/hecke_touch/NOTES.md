@@ -1325,6 +1325,21 @@ Reading (not in Lean).
 - **What the spin results are.** These are statements from GRH, which this repository reaches from the outside proof. They are
   not a new proof of it.
 
+## The left-over half; every zero is a half-plane mode (`SpinReal.lean`, second part; Tom: "is the 7.2 3.5 the 1/2 is left over", "yes the 7/2 the left over is the RH")
+
+Added to `SpinReal.lean`; `SpinReal.out` now has 19 printed theorems, all on `[propext, Classical.choice, Quot.sound]`.
+- `leftover_half`: `spinAxis (2m + 2) = m + ½`, `m` planes and a half left over.
+- `leftover_is_rest`: `spinAxis D = (D − 2)/2 + spinAxis 2`, with `spinAxis 2 = ½`.
+- `leftover_glue`: `spinAxis (D₁ + D₂) = spinAxis D₁ + spinAxis D₂ + ½`; in planes, `planes(D₁ + D₂) = planes D₁ + planes D₂ + 1`.
+- `hasDerivAt_cpow_real`, `half_plane_mode`: `−y² (y^s)'' = s(1 − s) y^s` for every `s` and `y > 0`.
+- `mode_on_line`: on `Re s = ½`, `‖y^s‖ = y^{spinAxis 2} = √y` and `y^s = √y · e^{iγ log y}`.
+- **From GRH**: `zeta_mode_of_grh`, `lfun_mode_of_grh`: every nontrivial zero of `ζ`, and every strip zero of `L(s, χ)` for
+  primitive `χ`, is a mode with eigenvalue `¼ + γ²` (the rest-rung hole's spin squared) and amplitude `√y`.
+
+Reading, written up in `paper/quantum_gravity_2026-11-22.md` §6: the half that belongs to no rotation plane is the critical
+line, and each zero is it turning in imaginary time. Not shown: an operator whose spectrum is `¼ + γ²`; `half_plane_mode` holds
+for every `s`, so the zeros are picked out by `ζ`, not by the Laplacian.
+
 ## The lattice states: ground `8`, transition `16`, excited `24` (`LatticeStates.lean`; Tom: "call 8 the ground state. 16 the transition and 24 the excited", "write that up please as quantum gravity implication and see what you can prove from what we have")
 
 `LatticeStates.lean` (namespace `RH.LatticeStates`) is built by `build_latticestates.sh`, about 5 s, against `ErgoTemp` and the
