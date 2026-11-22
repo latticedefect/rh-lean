@@ -116,7 +116,7 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       RH through the sealed RH.DeepRH.zeta_pole_corrected_door; with the deep RH for characters on the critical line
       (DRH_for_comparator: convergence, to a nonzero limit wherever L(½ + it, χ) ≠ 0) everyCharacter_of_deepRH gives the GRH
       root's statement, proved with no sorry, OPEN only the two deep forms (Conrad's step primeSeriesRight_of_ne_zero_limit,
-      lFunction_ne_zero_of_primeSeriesRight, and exists_LFunction_ne_zero_on_line: a non-principal L is not zero on the whole line;
+      lFunction_ne_zero_of_primeSeriesRight, and exists_LFunction_ne_zero_on_line: a non-principal L is not zero on the whole line, now proved for primitive χ by intake RH.DeepEquiv.exists_ne_zero_on_line from the outside tree's finiteness of the zeros in a window;
       each Euler factor on the line is its prime's Kerr hole and never vanishes, intake RH.KerrFactor.euler_factor_normSq,
       euler_factor_ge, which does not decide the limit of the infinite product)
       (one point of the line per character is enough, intake RH.ClockSum.everyCharacter_of_clockSums, standard axioms: if the
@@ -156,7 +156,11 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       when L(½ + it, χ) ≠ 0 (Jint_tendsto: windows of the outside explicit formula, each zero one oscillating integral at most
       (4|s| + 4)/(|γ − t| log X), summed by zsumR_recip_dist_le), the boundary term averaged over the front tends to 0, so the
       front-averaged Euler log converges at every non-zero point of the line (avgEulerLog_tendsto, ..._of_vWin_hyps); the sharp
-      Euler log converges iff ψ₀(x)/(√x log x) → 0, deep RH proper, the one open term)
+      Euler log converges iff ψ₀(x)/(√x log x) → 0, deep RH proper, the one open term; the door, intake RH.DeepEquiv, standard
+      axioms: sharpEuler_iff_psiLittleO (at every non-zero point of the line the sharp Euler product converges iff
+      PsiLittleO χ), sharpEuler_height_independent, exists_ne_zero_on_line, deepRH_iff and deepRH_iff_of_vWin_hyps: deep RH in
+      Euler product form everywhere on the line for every primitive character is the single open statement DeepRHPrimitive,
+      ψ₀(x, χ) = o(√x log x) for every primitive χ)
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)

@@ -874,3 +874,42 @@ What is not here:
 - The limit's value. `J + c` is not identified with `log L(½ + it, χ)` here.
 
 Not on a route.
+
+## The equivalence door: deep RH is one statement per character (`DeepEquiv.lean`; Tom: "yeah write the equilivence door now")
+
+`DeepEquiv.lean` (namespace `RH.DeepEquiv`) is built by `build_deepequiv.sh`. The script runs `build_euler.sh` unless given
+`--skip-chain`, compiles `EulerLog.lean` to `RH_EulerLog.olean`, then elaborates this file. `DeepEquiv.out`: no errors, no
+`sorry`, all 7 printed theorems on `[propext, Classical.choice, Quot.sound]`.
+
+Definitions:
+- `SharpEuler χ t`: the sharp Euler log at `½ + it`, truncated at the prime powers `n ≤ x`, converges.
+- `DeepRHPrimitive`: `PsiLittleO χ` (`ψ₀(x, χ) = o(√x log x)`) for every primitive `χ`.
+
+Theorems:
+- `boundary_norm`, `tendsto_boundary_iff`: the boundary term `ψ₀(x) x^{−s}/log x` has size `|ψ₀(x)|/(√x log x)` at every
+  height, and it tends to 0 iff `PsiLittleO χ`.
+- `sharpEuler_iff_psiLittleO`: for a primitive `χ` with GRH and `L(½ + it, χ) ≠ 0`, `SharpEuler χ t ↔ PsiLittleO χ`.
+  - Forward: the boundary term converges because `J` does (`Jint_tendsto`). Its front average then has the same limit
+    (`avg_tendsto_of_tendsto`), and that average tends to 0 (`avg_boundary_tendsto`), so the limit is 0.
+  - Backward: the boundary term tends to 0, so the Euler log converges to `J + c`.
+- `exists_ne_zero_on_line`: every primitive `χ` has `L(½ + it, χ) ≠ 0` for some `t ∈ [0, 1]`. The zeros with `|Im ρ| ≤ 1` are
+  finitely many (outside `zfin`) and `t ↦ ½ + it` is injective on an infinite set. This proves, for primitive `χ`, the record's
+  open `exists_LFunction_ne_zero_on_line`.
+- `sharpEuler_height_independent`: under GRH, deep RH at one non-zero point of the line is deep RH at every other.
+- `deepRH_iff`: under `EveryCharacter`, the sharp Euler product converges at every non-zero point of the line for every
+  primitive character iff `DeepRHPrimitive`.
+- `deepRH_iff_of_vWin_hyps`: the same from the outside construction's two inputs.
+
+So deep RH, in Euler product form, everywhere on the critical line and for every primitive Dirichlet character (`ζ` included),
+is now in Lean the single statement `DeepRHPrimitive`. Everything else is proved from the same inputs as RH.
+
+On "E₈ mapped onto the towers, crushing it further", from the tests already run:
+- Crushing up the tower (pages 3 to 5) made the clocks add more, not cancel: errors grew like `h^0.64` to `h^0.93`
+  (`drh_pages`).
+- A crush per step leaves the line, where convergence is RH, not deep RH (`drh_crush`). Shrinking it to zero is worse than
+  none (`drh_vanish`).
+- The exact crush at the level prime kills matter rather than making it cancel (`fricke_level`, `U₃` nilpotent).
+- For `ζ` (no level prime) a crush that cancels the zeros' clocks would have to come with a map from `ζ`'s zeros into the tower
+  (the tower route's open `reach`), which does not exist here.
+
+`DeepRHPrimitive` asks the zeros' clocks `Σ_γ x^{iγ}/ρ` to be `o(log x)` at every `x`. That is beyond GRH and open.
