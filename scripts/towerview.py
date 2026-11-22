@@ -127,6 +127,18 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
     touch, so it never changes. What is left above or below the even glow is <b>matter</b>. It fades by a factor of at most
     2√q/(q + 1) = 1/cosh(touch) = 0.8 per step (RH.TowerTouch.tower_contraction). The total light is conserved.</p>
   </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin:0 0 6px;font-size:15px">The ergosphere of the probe prime (2), with this page's matter on it</h3>
+    <canvas id="ergo" style="width:100%;display:block;cursor:grab"></canvas>
+    <div class="legend"><span><i class="sw" style="background:#555"></i>horizon r₊ = 2</span>
+    <span><i class="sw" style="background:var(--hi)"></i>outer ergosurface M + √(M² − a² cos²θ); dashed: inner</span>
+    <span><i class="sw" style="background:var(--matter)"></i>a matter frequency λ, as the latitude circle θ = arccos(λ/4) on the outer ergosurface</span>
+    <span><i class="sw" style="background:var(--photon)"></i>r = M = 5/4, where the ergosurfaces close at the photon (imaginary angle i·touch)</span></div>
+    <p class="note">For q = 4 the hole has M = 5/4, a = 1, r₊ = 2, r₋ = ½, touch = log 2. Every matter frequency of the page lies on the outer
+    ergosurface, outside the horizon (RH.ErgoTemp.ergo_outside_iff_ramanujan). The edge values λ = ±4 sit at the poles, where the
+    ergosurface meets the horizon. λ = 0 sits on the equator, where the ergoregion is widest. The photon is not on the real surface at all:
+    it is where the two ergosurfaces close, at the imaginary angle. Drag to turn.</p>
+  </div>
   <div class="row" style="margin-top:14px">
     <div class="card grow">
       <h3 style="margin:0 0 6px;font-size:15px">The light cone</h3>
@@ -321,7 +333,32 @@ function drawDecay() {
   el('polyline', {points: hist.map((v, s) => v / hist[0] > FLOOR ? X(s) + ',' + Y(Math.log10(v / hist[0])) : '').join(' '), fill: 'none', stroke: css('--matter'), 'stroke-width': 2}, g);
   const tx = el('text', {x: (L + W) / 2, y: H - 6, 'text-anchor': 'middle', fill: css('--muted'), 'font-size': 11}, g); tx.textContent = 'step';
 }
-function drawAll() { drawLattice(); drawCone(); readout(); drawDecay(); }
+let eyaw = 0.5, epitch = 0.35, edrag = null;
+function drawErgo() {
+  const cv = document.getElementById('ergo'), [ctx, W, H] = canvasSize(cv, 0.6), Mh = 5 / 4, ah = 1, S = (Math.min(W, H) / 2 - 14) / (2 * Mh);
+  ctx.clearRect(0, 0, W, H);
+  const cyw = Math.cos(eyaw), syw = Math.sin(eyaw), cp = Math.cos(epitch), sp = Math.sin(epitch);
+  const P = (r, th, ph) => { const x = r * Math.sin(th) * Math.cos(ph), y = r * Math.sin(th) * Math.sin(ph), z = r * Math.cos(th);
+    const x1 = x * cyw + y * syw, y1 = -x * syw + y * cyw, zz = z * cp - y1 * sp; return [W / 2 + S * x1, H / 2 - S * zz]; };
+  const rOut = th => Mh + Math.sqrt(Math.max(0, Mh * Mh - ah * ah * Math.cos(th) ** 2)), rIn = th => Mh - Math.sqrt(Math.max(0, Mh * Mh - ah * ah * Math.cos(th) ** 2));
+  const surf = (rf, color, dash, width) => { ctx.strokeStyle = color; ctx.setLineDash(dash); ctx.lineWidth = width;
+    for (let k = 0; k < 12; k++) { const ph = k * Math.PI / 6; ctx.beginPath(); for (let j = 0; j <= 60; j++) { const th = j * Math.PI / 60, q2 = P(rf(th), th, ph); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
+    for (let j = 1; j < 6; j++) { const th = j * Math.PI / 6; ctx.beginPath(); for (let k = 0; k <= 72; k++) { const q2 = P(rf(th), th, k * Math.PI / 36); k ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
+    ctx.setLineDash([]); };
+  ctx.globalAlpha = 0.35; surf(() => 2, '#555', [], 1); surf(() => Mh, css('--photon'), [4, 4], 1); surf(rIn, css('--hi'), [3, 3], 1);
+  ctx.globalAlpha = 0.6; surf(rOut, css('--hi'), [], 1.2); ctx.globalAlpha = 1;
+  const lam = pg.spectrum; ctx.strokeStyle = css('--matter'); ctx.lineWidth = lam.length > 40 ? 0.7 : 1.8; ctx.globalAlpha = lam.length > 40 ? 0.45 : 0.95;
+  for (const l of lam) { const th = Math.acos(Math.max(-1, Math.min(1, l / 4))); ctx.beginPath();
+    for (let k = 0; k <= 72; k++) { const q2 = P(rOut(th), th, k * Math.PI / 36); k ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
+  ctx.globalAlpha = 1; ctx.fillStyle = css('--muted'); ctx.font = '12px sans-serif';
+  ctx.fillText('page ' + pg.page + ': ' + lam.length + ' matter frequenc' + (lam.length === 1 ? 'y' : 'ies'), 10, 18);
+  const top = P(2.6, 0, 0); ctx.fillText('spin axis', top[0] + 4, Math.max(12, top[1]));
+}
+function drawAll() { drawLattice(); drawCone(); readout(); drawDecay(); drawErgo(); }
+(() => { const cv = document.getElementById('ergo');
+  cv.addEventListener('pointerdown', ev => { edrag = [ev.clientX, ev.clientY]; });
+  window.addEventListener('pointermove', ev => { if (!edrag) return; eyaw += (ev.clientX - edrag[0]) * 0.01; epitch = Math.max(-1.4, Math.min(1.4, epitch + (ev.clientY - edrag[1]) * 0.01)); edrag = [ev.clientX, ev.clientY]; drawErgo(); });
+  window.addEventListener('pointerup', () => { edrag = null; }); })();
 let timer = null;
 function tick() {
   if (!playing) return;
