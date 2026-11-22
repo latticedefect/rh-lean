@@ -80,7 +80,7 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
 <body>
 <header>
   <h1>The tower</h1>
-  <nav class="sec"><a href="#lattice">The lattice</a><a href="#light">Send light</a><a href="#spectrum">Spectra</a><a href="#up">Up the tower</a><a href="#sources">Sources</a></nav>
+  <nav class="sec"><a href="#lattice">Light on the lattice</a><a href="#spectrum">Spectra</a><a href="#up">Up the tower</a><a href="#sources">Sources</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <main>
@@ -102,39 +102,42 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
 </section>
 
 <section id="lattice">
-  <h2>The lattice, page by page</h2>
+  <h2>Light travelling through the lattice</h2>
   <div class="card">
     <div class="row" style="align-items:center;margin-bottom:8px">
       <label>Page <select id="page"></select></label>
-      <span id="pageinfo" class="muted"></span>
+      <button id="play">Play</button><button id="step">Step</button><button id="reset">Reset</button>
+      <label class="muted" style="font-size:13px">speed <input id="speed" type="range" min="250" max="2000" value="900" style="vertical-align:middle;width:90px"></label>
+      <span id="tcount" class="mono"></span>
     </div>
-    <svg id="graph" viewBox="0 0 640 460" role="img" aria-label="lattice classes and their neighbours"></svg>
-    <div class="legend"><span><i class="sw" style="background:var(--edge)"></i>neighbour at (2); thicker = several</span>
-    <span>node area ∝ mass</span><span>colour: light above the photon level (red) or below it (blue)</span>
-    <span>click a class to send a pulse from it</span></div>
+    <canvas id="lat" style="width:100%;display:block;border-radius:8px;background:var(--bg);cursor:pointer"></canvas>
+    <div class="legend">
+      <span>rings: distance from the source, in neighbour steps</span>
+      <span><i class="sw" style="background:#111"></i>no light yet</span>
+      <span><i class="sw" style="background:var(--photon)"></i>the even glow (the photon level)</span>
+      <span><i class="sw" style="background:#fff3c4;border:1px solid var(--line)"></i>more than even</span>
+      <span>dots on the edges: packets of light in flight, sized by amount</span>
+      <span>click a class to make it the source</span>
+    </div>
+    <p class="note">Each step, every class splits its light evenly into its 5 neighbours (<span class="mono">p ↦ p T<sub>q</sub>/(q + 1)</span>),
+    so the front moves out one ring per step: the light cone. Paths that meet add their light. Some light also comes back toward the
+    source. After a few steps every class glows evenly, and that even glow is the <b>photon</b>: its Hecke value is q + 1, at the
+    touch, so it never changes. What is left above or below the even glow is <b>matter</b>. It fades by a factor of at most
+    2√q/(q + 1) = 1/cosh(touch) = 0.8 per step (RH.TowerTouch.tower_contraction). The total light is conserved.</p>
   </div>
-</section>
-
-<section id="light">
-  <h2>Send light through it</h2>
-  <div class="row">
+  <div class="row" style="margin-top:14px">
     <div class="card grow">
-      <div class="row" style="align-items:center;margin-bottom:8px">
-        <button id="step">Step</button><button id="play">Play</button><button id="reset">Reset</button>
-        <span id="tcount" class="mono"></span>
-      </div>
-      <div class="kv" id="readout"></div>
-      <p class="note">A pulse is light put on one class. It is mostly matter at first. Each step spreads it over the neighbours. The
-      photon part, the even level the pulse will settle at, never changes; the matter part dies away, by a factor of at most 0.8 per
-      step from any start. It settles at the largest |λ|/5 among the matter modes the pulse touches. Pages 3 and 4 have matter
-      values exactly at the edge |λ| = 4, so a pulse that touches them settles at 0.8, the bound. For example, class 7 on page 3 and
-      class 22 on page 4 settle at 0.79985 after 60 steps; other pulses settle lower. The run stops when the matter part reaches
-      floating-point precision.</p>
+      <h3 style="margin:0 0 6px;font-size:15px">The light cone</h3>
+      <canvas id="cone" style="width:100%;display:block"></canvas>
+      <p class="note">Rows are rings around the source, columns are steps. Each cell is the ring's average light against the even glow.
+      The front climbs one ring per step, then every ring settles to the photon level.</p>
     </div>
     <div class="card grow">
-      <svg id="decay" viewBox="0 0 420 260" role="img" aria-label="matter norm against the bound"></svg>
-      <div class="legend"><span><i class="sw" style="background:var(--matter)"></i>matter part ‖f − photon‖ (mass norm)</span>
-      <span><i class="sw" style="background:var(--photon)"></i>the bound 0.8<sup>t</sup> ‖matter at 0‖</span></div>
+      <h3 style="margin:0 0 6px;font-size:15px">Photon and matter</h3>
+      <div class="kv" id="readout"></div>
+      <svg id="decay" viewBox="0 0 420 220" role="img" aria-label="matter part against the bound" style="margin-top:8px"></svg>
+      <div class="legend"><span><i class="sw" style="background:var(--matter)"></i>matter left (mass norm of light minus the even glow)</span>
+      <span><i class="sw" style="background:var(--photon)"></i>the bound 0.8<sup>t</sup></span></div>
     </div>
   </div>
 </section>
@@ -176,123 +179,172 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
 </main>
 <script>
 const DATA = __DATA__;
-const q = DATA.q, S = Math.sqrt(q), RATE = 2 * S / (q + 1);
+const q = DATA.q, RATE = 2 * Math.sqrt(q) / (q + 1), FLOOR = 1e-12;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const svgNS = 'http://www.w3.org/2000/svg';
 const el = (t, a, p) => { const e = document.createElementNS(svgNS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-let cur = null, f = null, c0 = null, t = 0, hist = [], timer = null, pos = null;
+const hex = h => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)); };
+const lerp = (a, b, s) => a.map((x, k) => Math.round(x + (b[k] - x) * s));
+const rgb = c => 'rgb(' + c.join(',') + ')';
+let pg, m, M, src = 0, dist, depth, pos, rad, p, t, hist, cone, flows, playing = false, phase = 0, last = 0;
 
-function layout(pg) {
-  const h = pg.classes, W = 640, H = 460, P = [];
-  for (let i = 0; i < h; i++) { const a = 2 * Math.PI * i / h; P.push([W / 2 + 170 * Math.cos(a), H / 2 + 170 * Math.sin(a)]); }
-  if (h <= 2) return h === 1 ? [[W / 2, H / 2]] : [[W / 2 - 120, H / 2], [W / 2 + 120, H / 2]];
-  const k = Math.sqrt(W * H / h) * 0.6;
-  for (let it = 0; it < 400; it++) {
-    const D = P.map(() => [0, 0]), temp = 30 * (1 - it / 400) + 0.5;
-    for (let i = 0; i < h; i++) for (let j = i + 1; j < h; j++) {
-      let dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], d = Math.hypot(dx, dy) + 0.01, r = k * k / d;
-      D[i][0] += dx / d * r; D[i][1] += dy / d * r; D[j][0] -= dx / d * r; D[j][1] -= dy / d * r;
-      const w = pg.B[i][j] + pg.B[j][i];
-      if (w) { const a = d * d / k * w * 0.5; D[i][0] -= dx / d * a; D[i][1] -= dy / d * a; D[j][0] += dx / d * a; D[j][1] += dy / d * a; }
-    }
-    for (let i = 0; i < h; i++) { const d = Math.hypot(D[i][0], D[i][1]) + 0.01, s = Math.min(d, temp);
-      P[i][0] = Math.min(W - 20, Math.max(20, P[i][0] + D[i][0] / d * s)); P[i][1] = Math.min(H - 20, Math.max(20, P[i][1] + D[i][1] / d * s)); }
+// light level g = density / photon level: 0 dark, 1 the even glow, above 1 hotter
+function glow(g) {
+  const dark = [17, 17, 17], ph = hex(css('--photon') || '#b7791f'), hot = [255, 243, 196];
+  if (!(g > 0)) return rgb(dark);
+  if (g <= 1) return rgb(lerp(dark, ph, Math.pow(g, 0.6)));
+  return rgb(lerp(ph, hot, Math.min(1, Math.log(g) / Math.log(30))));
+}
+function bfs(s) {
+  const h = pg.classes, d = Array(h).fill(-1); d[s] = 0; const Q = [s];
+  while (Q.length) { const i = Q.shift(); for (let j = 0; j < h; j++) if ((pg.B[i][j] || pg.B[j][i]) && d[j] < 0) { d[j] = d[i] + 1; Q.push(j); } }
+  return d;
+}
+function layout() {
+  const h = pg.classes; dist = bfs(src); depth = Math.max(...dist);
+  const ang = Array(h).fill(0), rings = [];
+  for (let r = 0; r <= depth; r++) rings.push([...Array(h).keys()].filter(i => dist[i] === r));
+  for (let r = 1; r <= depth; r++) {
+    const key = i => { let x = 0, y = 0; for (let j = 0; j < h; j++) if (dist[j] === r - 1 && (pg.B[i][j] || pg.B[j][i])) { x += Math.cos(ang[j]); y += Math.sin(ang[j]); } return Math.atan2(y, x); };
+    const ks = rings[r].map(i => [i, r === 1 ? 0 : key(i)]).sort((a, b) => a[1] - b[1]);
+    ks.forEach(([i], k) => { ang[i] = 2 * Math.PI * (k + 0.5) / ks.length + (r % 2 ? 0 : Math.PI / ks.length); });
   }
-  return P;
+  pos = [...Array(h).keys()].map(i => [ang[i], dist[i]]);
+  // ring radii by area: ring r sits at the middle of an annulus whose area is proportional to its number of classes
+  let cum = 0; rad = rings.map(rg => { const r = Math.sqrt((cum + rg.length / 2) / h); cum += rg.length; return r; }); rad[0] = 0;
 }
-const mass = pg => pg.units.map(u => 1 / u);
-function photonLevel(pg, v) { const m = mass(pg); let a = 0, b = 0; v.forEach((x, i) => { a += m[i] * x; b += m[i]; }); return a / b; }
-function matterNorm(pg, v) { const m = mass(pg), c = photonLevel(pg, v); return Math.sqrt(v.reduce((s, x, i) => s + m[i] * (x - c) ** 2, 0)); }
-function stepField(pg, v) { return pg.B.map(row => row.reduce((s, b, j) => s + b * v[j], 0) / (q + 1)); }
-
-function drawGraph() {
-  const g = document.getElementById('graph'); g.innerHTML = '';
-  const pg = cur, m = mass(pg), mmax = Math.max(...m), h = pg.classes;
-  for (let i = 0; i < h; i++) for (let j = i; j < h; j++) {
-    const w = Math.max(pg.B[i][j], pg.B[j][i]); if (!w) continue;
-    if (i === j) { el('circle', {cx: pos[i][0] + 9, cy: pos[i][1] - 9, r: 7, fill: 'none', stroke: css('--edge'), 'stroke-width': w}, g); continue; }
-    el('line', {x1: pos[i][0], y1: pos[i][1], x2: pos[j][0], y2: pos[j][1], stroke: css('--edge'), 'stroke-width': Math.min(4, 0.8 * w)}, g);
+function reset() {
+  m = pg.units.map(u => 1 / u); M = m.reduce((a, b) => a + b, 0);
+  p = pg.units.map((_, i) => i === src ? 1 : 0); t = 0; phase = 0; hist = [matter()]; cone = [ringLight()]; computeFlows();
+  drawAll();
+}
+function dens(i) { return p[i] / m[i]; }
+function matter() { const c = 1 / M; return Math.sqrt(p.reduce((s, x, i) => s + m[i] * (x / m[i] - c) ** 2, 0)); }
+function ringLight() { const c = 1 / M, out = []; for (let r = 0; r <= depth; r++) { let a = 0, b = 0; for (let i = 0; i < pg.classes; i++) if (dist[i] === r) { a += p[i]; b += m[i]; } out.push((a / b) / c); } return out; }
+function computeFlows() { flows = []; for (let i = 0; i < pg.classes; i++) if (p[i] > 0) for (let j = 0; j < pg.classes; j++) if (pg.B[i][j]) flows.push([i, j, p[i] * pg.B[i][j] / (q + 1)]); }
+function advance() {
+  const h = pg.classes, np = Array(h).fill(0);
+  for (let i = 0; i < h; i++) for (let j = 0; j < h; j++) np[j] += p[i] * pg.B[i][j] / (q + 1);
+  p = np; t++; hist.push(matter()); cone.push(ringLight()); computeFlows();
+}
+function canvasSize(cv, hFrac) { const w = cv.clientWidth, dpr = window.devicePixelRatio || 1, h = Math.round(w * hFrac);
+  if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px'; }
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return [ctx, w, h]; }
+function xy(i, W, H) { const R = Math.min(W, H) / 2 - 22, rr = depth ? R * rad[pos[i][1]] / rad[depth] : 0; return [W / 2 + rr * Math.cos(pos[i][0]), H / 2 + rr * Math.sin(pos[i][0])]; }
+function drawLattice() {
+  const cv = document.getElementById('lat'), [ctx, W, H] = canvasSize(cv, 0.72);
+  ctx.clearRect(0, 0, W, H);
+  if (pg.classes === 1) { ctx.fillStyle = css('--muted'); ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('One class: all its light is already the even glow, the photon.', W / 2, H / 2 - 40);
+    ctx.beginPath(); ctx.arc(W / 2, H / 2 + 10, 26, 0, 7); ctx.fillStyle = glow(1); ctx.fill(); return; }
+  ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1;
+  const R = Math.min(W, H) / 2 - 22;
+  for (let r = 1; r <= depth; r++) { ctx.beginPath(); ctx.arc(W / 2, H / 2, R * rad[r] / rad[depth], 0, 7); ctx.stroke(); }
+  ctx.strokeStyle = css('--edge'); ctx.globalAlpha = pg.classes > 40 ? 0.22 : 0.5;
+  for (let i = 0; i < pg.classes; i++) for (let j = i + 1; j < pg.classes; j++) if (pg.B[i][j] || pg.B[j][i]) {
+    const a = xy(i, W, H), b = xy(j, W, H); ctx.lineWidth = Math.min(3, 0.6 * Math.max(pg.B[i][j], pg.B[j][i])); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  // packets in flight
+  const fmax = Math.max(1e-300, ...flows.map(f => f[2])), ease = phase * phase * (3 - 2 * phase);
+  for (const [i, j, a] of flows) {
+    const s = Math.sqrt(a / fmax); if (s < 0.03) continue;
+    const A = xy(i, W, H), B = xy(j, W, H); let x, y;
+    if (i === j) { const th = 2 * Math.PI * ease; x = A[0] + 9 * Math.cos(th) - 9; y = A[1] + 9 * Math.sin(th); }
+    else { x = A[0] + (B[0] - A[0]) * ease; y = A[1] + (B[1] - A[1]) * ease; }
+    ctx.beginPath(); ctx.arc(x, y, 2 + 5 * s, 0, 7); ctx.fillStyle = '#ffcf5a'; ctx.globalAlpha = 0.45 + 0.55 * s; ctx.fill();
   }
-  const c = f ? photonLevel(pg, f) : 0, spread = f ? Math.max(1e-12, ...f.map(x => Math.abs(x - c))) : 1;
-  for (let i = 0; i < h; i++) {
-    const r = Math.max(4, (h > 30 ? 9 : 22) * Math.sqrt(m[i] / mmax));
-    let fill = css('--mid');
-    if (f) { const s = (f[i] - c) / spread; fill = s > 0 ? mix(css('--mid'), css('--hi'), s) : mix(css('--mid'), css('--lo'), -s); }
-    const n = el('circle', {cx: pos[i][0], cy: pos[i][1], r, fill, stroke: css('--ink'), 'stroke-width': 0.6, style: 'cursor:pointer'}, g);
-    el('title', {}, n).textContent = 'class ' + (i + 1) + ', mass 1/' + pg.units[i];
-    n.addEventListener('click', () => pulse(i));
+  ctx.globalAlpha = 1;
+  const c = 1 / M, rmax = pg.classes > 40 ? 6.5 : 12, mmax = Math.max(...m);
+  for (let i = 0; i < pg.classes; i++) {
+    const [x, y] = xy(i, W, H), r = Math.max(3.5, rmax * Math.sqrt(m[i] / mmax)), g = dens(i) / c;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = glow(g); ctx.fill();
+    ctx.lineWidth = i === src ? 2.5 : 0.8; ctx.strokeStyle = i === src ? css('--accent') : css('--line'); ctx.stroke();
   }
 }
-function mix(a, b, s) {
-  const p = x => { const v = x.replace('#', ''); return [0, 2, 4].map(k => parseInt(v.slice(k, k + 2), 16)); };
-  try { const A = p(a), B = p(b); return 'rgb(' + A.map((x, k) => Math.round(x + (B[k] - x) * Math.min(1, s))).join(',') + ')'; } catch (e) { return b; }
+function drawCone() {
+  const cv = document.getElementById('cone'), [ctx, W, H] = canvasSize(cv, 0.55), T = Math.max(16, cone.length);
+  ctx.clearRect(0, 0, W, H); if (pg.classes === 1) return;
+  const L = 52, B = 22, cw = (W - L - 6) / T, ch = (H - B - 6) / (depth + 1);
+  ctx.font = '11px sans-serif'; ctx.fillStyle = css('--muted'); ctx.textAlign = 'right';
+  for (let r = 0; r <= depth; r++) ctx.fillText('ring ' + r, L - 4, 6 + ch * (r + 0.65));
+  ctx.textAlign = 'center'; for (let s = 0; s < T; s += Math.ceil(T / 8)) ctx.fillText(s, L + cw * (s + 0.5), H - 6);
+  cone.forEach((row, s) => row.forEach((g, r) => { ctx.fillStyle = glow(g); ctx.fillRect(L + cw * s + 0.5, 6 + ch * r + 0.5, cw - 1, ch - 1); }));
 }
-function pulse(i) {
-  const m = mass(cur); f = cur.units.map((_, k) => k === i ? 1 / m[i] : 0); t = 0; hist = [matterNorm(cur, f)]; c0 = photonLevel(cur, f);
-  stop(); drawGraph(); readout(); drawDecay();
-}
-const FLOOR = 1e-12;
-function atFloor() { return hist.length > 0 && hist[hist.length - 1] <= FLOOR * hist[0]; }
-function step() { if (!f) pulse(0); if (!hist[0] || atFloor()) { stop(); readout(); return; }
-  f = stepField(cur, f); t++; hist.push(matterNorm(cur, f)); drawGraph(); readout(); drawDecay(); if (atFloor()) stop(); }
-function stop() { if (timer) { clearInterval(timer); timer = null; document.getElementById('play').textContent = 'Play'; } }
 function readout() {
-  const r = document.getElementById('readout');
-  if (!f) { r.innerHTML = '<span class="muted">Click a class to send a pulse.</span><span></span>'; document.getElementById('tcount').textContent = ''; return; }
-  const n = hist[hist.length - 1], ratio = hist.length > 1 && !atFloor() ? n / hist[hist.length - 2] : NaN;
+  const n = hist[hist.length - 1], fl = n <= FLOOR * hist[0], ratio = t > 0 && !fl ? n / hist[hist.length - 2] : NaN;
+  const lit = p.filter((x, i) => x / m[i] > 0.01 / M).length, tot = p.reduce((a, b) => a + b, 0);
   document.getElementById('tcount').textContent = 'step ' + t;
-  r.innerHTML = '<b>photon level</b><span class="mono">' + photonLevel(cur, f).toFixed(6) + ' (unchanged: ' + c0.toFixed(6) + ')</span>' +
-    '<b>matter ‖f − photon‖</b><span class="mono">' + n.toExponential(3) + '</span>' +
-    '<b>last step ratio</b><span class="mono">' + (atFloor() ? 'at floating-point precision: stopped' : (isNaN(ratio) ? '—' : ratio.toFixed(4) + ' ≤ ' + RATE.toFixed(4))) + '</span>';
+  document.getElementById('readout').innerHTML =
+    '<b>classes lit</b><span class="mono">' + lit + ' of ' + pg.classes + '</span>' +
+    '<b>total light</b><span class="mono">' + tot.toFixed(12) + ' (conserved)</span>' +
+    '<b>matter left</b><span class="mono">' + (hist[0] ? (n / hist[0]).toExponential(2) + ' of the start' : 'none: one class') + '</span>' +
+    '<b>this step</b><span class="mono">' + (fl ? 'at floating-point precision' : isNaN(ratio) ? '—' : '× ' + ratio.toFixed(4) + '  (bound × ' + RATE.toFixed(4) + ')') + '</span>';
 }
 function drawDecay() {
   const g = document.getElementById('decay'); g.innerHTML = '';
-  const W = 420, H = 260, L = 46, R = 10, T = 10, B = 30, n = Math.max(20, hist.length - 1);
-  el('rect', {x: L, y: T, width: W - L - R, height: H - T - B, fill: 'none', stroke: css('--line')}, g);
-  if (!hist.length || hist[0] === 0) { const tx = el('text', {x: W / 2, y: H / 2, 'text-anchor': 'middle', fill: css('--muted'), 'font-size': 12}, g); tx.textContent = cur && cur.classes === 1 ? 'one class: the pulse is already all photon' : 'send a pulse'; return; }
-  const lo = Math.min(Math.log10(hist[0]) + n * Math.log10(RATE), ...hist.filter(x => x > 0).map(Math.log10)) - 0.5, hi = Math.log10(hist[0]) + 0.3;
-  const X = s => L + (W - L - R) * s / n, Y = v => T + (H - T - B) * (hi - v) / (hi - lo);
-  for (let e = Math.ceil(lo); e <= Math.floor(hi); e++) { el('line', {x1: L, x2: W - R, y1: Y(e), y2: Y(e), stroke: css('--grid')}, g);
+  const W = 420, H = 220, L = 44, R = 8, T = 8, Bm = 26, n = Math.max(20, hist.length - 1);
+  el('rect', {x: L, y: T, width: W - L - R, height: H - T - Bm, fill: 'none', stroke: css('--line')}, g);
+  if (!hist[0]) return;
+  const vals = hist.map(v => v / hist[0]).filter(v => v > FLOOR), lo = Math.min(n * Math.log10(RATE), ...vals.map(Math.log10)) - 0.3, hi = 0.15;
+  const X = s => L + (W - L - R) * s / n, Y = v => T + (H - T - Bm) * (hi - v) / (hi - lo);
+  for (let e = Math.ceil(lo); e <= 0; e++) { el('line', {x1: L, x2: W - R, y1: Y(e), y2: Y(e), stroke: css('--grid')}, g);
     const tx = el('text', {x: L - 4, y: Y(e) + 4, 'text-anchor': 'end', fill: css('--muted'), 'font-size': 10}, g); tx.textContent = '1e' + e; }
-  const tx = el('text', {x: W / 2, y: H - 8, 'text-anchor': 'middle', fill: css('--muted'), 'font-size': 11}, g); tx.textContent = 'step t';
-  el('polyline', {points: [0, n].map(s => X(s) + ',' + Y(Math.log10(hist[0]) + s * Math.log10(RATE))).join(' '), fill: 'none', stroke: css('--photon'), 'stroke-width': 2, 'stroke-dasharray': '5 4'}, g);
-  el('polyline', {points: hist.map((v, s) => v > 0 ? X(s) + ',' + Y(Math.log10(v)) : '').join(' '), fill: 'none', stroke: css('--matter'), 'stroke-width': 2}, g);
+  el('polyline', {points: [0, n].map(s => X(s) + ',' + Y(s * Math.log10(RATE))).join(' '), fill: 'none', stroke: css('--photon'), 'stroke-width': 2, 'stroke-dasharray': '5 4'}, g);
+  el('polyline', {points: hist.map((v, s) => v / hist[0] > FLOOR ? X(s) + ',' + Y(Math.log10(v / hist[0])) : '').join(' '), fill: 'none', stroke: css('--matter'), 'stroke-width': 2}, g);
+  const tx = el('text', {x: (L + W) / 2, y: H - 6, 'text-anchor': 'middle', fill: css('--muted'), 'font-size': 11}, g); tx.textContent = 'step';
 }
+function drawAll() { drawLattice(); drawCone(); readout(); drawDecay(); }
+let timer = null;
+function tick() {
+  if (!playing) return;
+  const now = performance.now(), dt = Math.min(1000, now - (last || now)); last = now;
+  phase += dt / +document.getElementById('speed').value;
+  if (phase >= 1) { phase = 0; advance(); drawCone(); readout(); drawDecay();
+    if (t >= 40 || hist[hist.length - 1] <= FLOOR * hist[0]) { setPlay(false); } }
+  drawLattice();
+}
+function setPlay(v) {
+  playing = v; document.getElementById('play').textContent = v ? 'Pause' : 'Play';
+  if (timer) { clearInterval(timer); timer = null; }
+  if (v) { last = 0; timer = setInterval(tick, 30); }
+}
+function setPage(k) { pg = DATA.pages[k]; src = 0; setPlay(false); layout(); reset(); }
+document.getElementById('lat').addEventListener('click', ev => {
+  if (pg.classes === 1) return; const cv = ev.currentTarget, rect = cv.getBoundingClientRect(), W = rect.width, H = rect.height;
+  let best = -1, bd = 1e9; for (let i = 0; i < pg.classes; i++) { const [x, y] = xy(i, W, H), d = Math.hypot(x - (ev.clientX - rect.left), y - (ev.clientY - rect.top)); if (d < bd) { bd = d; best = i; } }
+  if (bd < 24) { src = best; setPlay(false); layout(); reset(); }
+});
+const sel = document.getElementById('page');
+DATA.pages.forEach((pp, k) => { const o = document.createElement('option'); o.value = k; o.textContent = pp.page + ' (' + pp.classes + ' class' + (pp.classes > 1 ? 'es' : '') + ')'; sel.appendChild(o); });
+sel.value = 3; sel.addEventListener('change', () => setPage(+sel.value));
+document.getElementById('play').onclick = () => setPlay(!playing);
+document.getElementById('step').onclick = () => { setPlay(false); if (hist[hist.length - 1] > FLOOR * hist[0]) advance(); phase = 0; drawAll(); };
+document.getElementById('reset').onclick = () => { setPlay(false); reset(); };
+window.addEventListener('resize', drawAll);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawAll(); drawSpec(); });
+
 function drawSpec() {
   const g = document.getElementById('spec'); g.innerHTML = '';
-  const specs = DATA.pages.map(p => [p.page, p.spectrum]).concat([[5, DATA.page5_spectrum]]);
+  const specs = DATA.pages.map(pp => [pp.page, pp.spectrum]).concat([[5, DATA.page5_spectrum]]);
   const W = 640, L = 70, R = 20, rowH = 40, X = v => L + (W - L - R) * (v + 5.5) / 11;
   el('rect', {x: X(4), y: 4, width: X(5) - X(4), height: rowH * specs.length, fill: css('--band')}, g);
   [-4, 0, 4, 5].forEach(v => { el('line', {x1: X(v), x2: X(v), y1: 4, y2: 4 + rowH * specs.length, stroke: css('--grid')}, g);
     const tx = el('text', {x: X(v), y: 18 + rowH * specs.length, 'text-anchor': 'middle', fill: css('--muted'), 'font-size': 11}, g); tx.textContent = v; });
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   specs.forEach(([n, xs], r) => {
     const y = 4 + rowH * r + rowH / 2;
     const tl = el('text', {x: 6, y: y + 4, fill: css('--ink'), 'font-size': 12}, g); tl.textContent = 'page ' + n;
-    xs.forEach(v => el('circle', {cx: X(v), cy: y + (Math.random() - 0.5) * 14, r: xs.length > 200 ? 1.4 : 3, fill: css('--matter'), 'fill-opacity': 0.75}, g));
+    xs.forEach(v => el('circle', {cx: X(v), cy: y + (rnd() - 0.5) * 14, r: xs.length > 200 ? 1.4 : 3, fill: css('--matter'), 'fill-opacity': 0.75}, g));
     el('circle', {cx: X(5), cy: y, r: 5, fill: css('--photon')}, g);
   });
 }
 function drawTower() {
   const rows = [['page', 'level', 'classes', 'matter values', 'photon']];
-  DATA.pages.forEach(p => rows.push([p.page, '3^' + p.page + ' = ' + p.level, p.classes, p.spectrum.length, 1]));
+  DATA.pages.forEach(pp => rows.push([pp.page, '3^' + pp.page + ' = ' + pp.level, pp.classes, pp.spectrum.length, 1]));
   rows.push([5, '3^5 = 243', DATA.page5_spectrum.length + 1, DATA.page5_spectrum.length, 1]);
   document.getElementById('tower').innerHTML = rows.map((r, i) => '<tr>' + r.map(x => i ? '<td>' + x + '</td>' : '<th>' + x + '</th>').join('') + '</tr>').join('');
 }
-function setPage(k) {
-  cur = DATA.pages[k]; pos = layout(cur); f = null; hist = []; t = 0; stop();
-  document.getElementById('pageinfo').textContent = 'level 3^' + cur.page + ' = ' + cur.level + ': ' + cur.classes + ' class' + (cur.classes > 1 ? 'es' : '') +
-    ', ' + cur.spectrum.length + ' matter value' + (cur.spectrum.length === 1 ? '' : 's');
-  drawGraph(); readout(); drawDecay();
-}
-const sel = document.getElementById('page');
-DATA.pages.forEach((p, k) => { const o = document.createElement('option'); o.value = k; o.textContent = p.page + ' (' + p.classes + ' class' + (p.classes > 1 ? 'es' : '') + ')'; sel.appendChild(o); });
-sel.value = 2; sel.addEventListener('change', () => setPage(+sel.value));
-document.getElementById('step').onclick = () => { stop(); step(); };
-document.getElementById('play').onclick = () => { if (timer) { stop(); return; } document.getElementById('play').textContent = 'Pause';
-  timer = setInterval(() => { step(); if (t >= 60) stop(); }, 250); };
-document.getElementById('reset').onclick = () => { stop(); f = null; hist = []; t = 0; drawGraph(); readout(); drawDecay(); };
-setPage(2); drawSpec(); drawTower();
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawGraph(); drawDecay(); drawSpec(); });
+setPage(3); drawSpec(); drawTower();
 </script>
 </body>
 </html>

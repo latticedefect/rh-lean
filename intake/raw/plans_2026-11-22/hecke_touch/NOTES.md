@@ -315,3 +315,25 @@ Added 2026-11-22 (Tom: "is this the deep RH hypothesis", "also can you write tha
 `clock_radius`, `‖p^{−(½ + it)}‖ = e^{−touch (p + 1)}` (std; `RungsTouch.out` now prints 14 theorems, all std). On the critical
 line each prime's clock in the deep RH reading (`RH.ClockSum`) sits one touch inside the unit circle. Written up with the rest in
 `paper/touch_2026-11-22.md` §10–§14.
+
+### The light section rebuilt (Tom: "the viewwe pag you made is pretty bad in terms of vissulizaing how light travels on the lattice", "yeah and the flow")
+
+The force-laid-out graph with recoloured nodes is replaced by:
+- **Rings around the source.** The classes are laid out by graph distance from the clicked source, with area-preserving ring
+  radii (each ring's annulus area is proportional to its number of classes), so light visibly moves outward.
+- **The flow.** Each step, every class's light flies along its edges as packets sized by `p_i B_ij/(q + 1)`. Loops circle back
+  to the class, and light also flows back toward the source.
+- **Brightness.** Each class shows its light against the even glow (the photon level): dark, then amber at even, then pale when
+  above even.
+- **A light-cone map.** Rings by steps, each cell the ring's average light against the even glow.
+- **A photon/matter panel.** Classes lit, the conserved total, the matter left, each step's factor against 0.8, and the decay
+  chart.
+- **The clock.** The animation runs on a timer, so views that throttle animation frames still advance.
+
+Checked in the browser pane, page 4 (122 classes), source class 1:
+- the rings hold 1, 4, 15, 41, 55, 6 classes;
+- light first reaches ring `r` at step `r`;
+- the total light stays `1.000000000000`;
+- the largest step factor is 0.738;
+- after 12 steps every class is lit and the matter is `8.5e−3` of its start;
+- no console errors.
