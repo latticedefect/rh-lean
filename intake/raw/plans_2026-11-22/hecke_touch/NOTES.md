@@ -188,3 +188,43 @@ Reading (not in Lean):
   the two horizons `r₋ = ½` and `r₊ = (D − 1)/2` of the fold rung `D = 8` (`kerr_of_rh/FRAMING.md`). Each strip around a
   horizon is a copy of the band of `ErgoBand.strip_iff_inside_touch`. The doors are equivalent to RH; nothing here changes
   that.
+
+## Every rung of the ladder: `D = 2, 4, 8, 16, 24, 32` (`RungsTouch.lean`; Tom: "what about 16 and 24 32 and lower on the holds")
+
+`RungsTouch.lean` (namespace `RH.RungsTouch`), built by `build.sh`. `RungsTouch.out`: no errors, and all 13 printed theorems
+are on `[propext, Classical.choice, Quot.sound]`.
+
+Rung `D` carries a theta series of weight `D/2`, Eisenstein part plus cusp part, and a Kerr hole with `M = D/4`,
+`a = √(D − 1)/2`, `r₊ = (D − 1)/2`, `r₋ = ½`.
+- `sigma_prime`: `σ_k(p) = 1 + p^k`.
+- `eisenstein_photon_at_touch`, `eisenstein_touches`: the Eisenstein value is the photon at the touch of the rung of `p^k`,
+  and that touch is `k` touches of `p`.
+- `rung_horizon_gap`: `r₊ − r₋ = D/2 − 1`.
+- `photon_touches_eq_gap`: for `D = 2m + 2` the weight-`D/2` photon sits `m` touches out, and `m` is the rung's horizon gap.
+- Instances: `rung_photon_4` (`ℤ⁴`, `D₄`: 1 touch, the families' photon), `rung_photon_8` (`E₈`: 3), `rung_photon_16`
+  (`E₈²`, `D₁₆⁺`: 7), `rung_photon_24` (Leech: 11), `rung_photon_32` (15).
+- `horizons_meet_two`, `touch_two`: at `D = 2` the horizons meet (`r₊ = r₋ = ½`) and the touch is `0`. This is the extremal
+  hole, where the real angles and the touch coincide and there is no band.
+- `cusp_gap_weight`: a cusp value with Deligne's bound `|a| ≤ 2√(p^k)` (a hypothesis) stays below the photon `σ_k(p)` by at
+  least `(√(p^k) − 1)²`.
+
+Which rungs have cusp frequencies (classical, not in Lean): the spaces of cusp forms of weights 4 and 8 are zero.
+- **Rungs 8 and 16** are all photon (`Θ_{E₈} = E₄`, `Θ_{E₈²} = Θ_{D₁₆⁺} = E₈`).
+- **Rung 24** has the cusp form `Δ`: `Θ_Λ = E₁₂ − (65520/691) Δ`.
+- **Rung 32** has the cusp form `Δ E₄`: `dim S₁₆ = 1`.
+- **Rungs 2 and 4** carry Eisenstein series with character at level 4 (`r₂`, `r₄`).
+
+Quick test (`scratch/rungs_touch.py`, `.out`; scratch, not a receipt). `τ(p)` comes from `q Π(1 − qⁿ)²⁴`, and the weight-16
+eigenform's `a_p` from `Δ E₄`, up to `p < 1000` (168 primes).
+- Deligne's bound holds exactly in integers (`a_p² ≤ 4p^k`) at every prime, at both rungs.
+- The closest approach to the edge is `|a_p|/(2p^{k/2}) = 0.9594` at `p = 103` (Leech) and `0.9520` at `p = 349` (rung 32). So the
+  gap to the photon exceeds `(p^{k/2} − 1)²` by at least `0.0406` and `0.0480` times `2p^{k/2}`.
+- At these weights the ratio `gap/(p^{k/2} − 1)²` is `1 + O(p^{−k/2})`, so it is not the informative number here (it was at
+  weight 2, `touch_11a.py`).
+- The Leech shells `r(2p) = (65520/691)(σ₁₁(p) − τ(p))`, the photon minus the cusp, are integers at every prime: `r(4) = 196560`,
+  then 16773120, 4629381120, 187489935360, 27052945920000, 169931095326720 at `p = 3, 5, 7, 11, 13`.
+
+Reading. Down the ladder, the number of touches between the cusp frequencies and the photon is the rung's horizon gap
+`D/2 − 1`. At `D = 2` the gap closes, the touch is `0`, and there is nothing between the real angles and the photon. Rungs 8
+and 16 have only the photon. From rung 24 on there are cusp frequencies at real angles, kept below the photon by Deligne's
+bound, a theorem not in Lean. For weight 2 our record has it at every prime level on the eight FLT inputs.

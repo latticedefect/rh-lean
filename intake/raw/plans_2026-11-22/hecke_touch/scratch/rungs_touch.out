@@ -1,0 +1,4 @@
+rung 24 (Leech, Delta): 168 primes < 1000: |a_p| <= 2 p^(k/2) at every prime (exact, a_p^2 <= 4 p^k in integers); closest |a_p|/(2 p^(k/2)) = 0.9594 at p = 103, so the gap exceeds (p^(k/2) - 1)^2 by 2 p^(k/2) - |a_p| >= 0.0406 * 2 p^(k/2) (the ratio gap/(p^(k/2) - 1)^2 is 1 + O(p^(-k/2)) at these weights: 1.000000000000 at p = 911)
+rung 32 (Delta*E4): 168 primes < 1000: |a_p| <= 2 p^(k/2) at every prime (exact, a_p^2 <= 4 p^k in integers); closest |a_p|/(2 p^(k/2)) = 0.9520 at p = 349, so the gap exceeds (p^(k/2) - 1)^2 by 2 p^(k/2) - |a_p| >= 0.0480 * 2 p^(k/2) (the ratio gap/(p^(k/2) - 1)^2 is 1 + O(p^(-k/2)) at these weights: 1.000000000000 at p = 179)
+Leech shells r(2p) = (65520/691)(sigma_11(p) - tau(p)), the photon minus the cusp: [(2, 196560), (3, 16773120), (5, 4629381120), (7, 187489935360), (11, 27052945920000), (13, 169931095326720)]
+check r(4) = 196560: 196560
