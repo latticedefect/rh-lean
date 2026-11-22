@@ -361,7 +361,8 @@ equidistribution, the rank-one integers by a linear term, Weil positivity by bei
   them, would be missed; `yangmills_ym` was not searched.
 - **Dates** are first-commit dates of files in git.
 - **No Lean** was written or built for this comparison; the one axiom line quoted, for `formB_strip_cyc`, is from
-  `alpo_skeleton/Skeleton.out`.
+  `alpo_skeleton/Skeleton.out`. Lean on the digest itself came later, in `alpo_digest/DigestLinks.lean` (its `NOTES.md`):
+  the digest's `G_χ` is `o(√y log y)` under deep RH and `≤ y^{1/2+ε}` under GRH, and its finite fields are on the ladder.
 - **The digest itself** is committed beside this file, `paper/riemann_hypothesis.pdf` (`4440a15c6`); its text was read,
   its source tree was not built here.
 
