@@ -168,7 +168,13 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       x^{iγ} and its continuation gives e^{−πγ} (hawking_continuation), κ(D) = (D − 2)/(D(D − 1)) with mirror D − 2 ↦ 2/(D − 2)
       and hottest rung 2 + √2 (kap_dual, kap_le), taken down to D = 2 the emission stops except the superradiant band ω < m
       (planck_cold, superradiance_survives) and the Hawking–Page matter lets go, leaving the Haar measure (zRung_cold): the
-      cold limit darkens the clocks rather than restoring them; deep RH for almost every x, intake RH.AlmostDeep, standard axioms: under GRH, for every ε > 0 the
+      cold limit darkens the clocks rather than restoring them; the Hawking–Page paper read again: 1/κ(D) = 3 + 2πT_AdS((D − 2)/2),
+      so the gravitational Hawking–Page point r = R is the photon rung and T_min the hottest rung (kap_eq_ads,
+      hawkingPage_photon_rung, ads_min), confined iff r ≤ R (confined_iff_small_bh); below the rest rung 1D is a second
+      Hagedorn point (hagedorn_one), the Polyakov mass is largest at D = 2 (polyakovMass_le_one), the horizons swap and the
+      horizon turns at c only at D = 2, at 1/φ on the golden rungs (low_horizons, horizon_speed); Born with unitarity allows
+      only fermion-sign modes where κ < 0 (born_ward); the first law holds along the ladder (first_law_high, first_law_low);
+      none proves a rung definite; deep RH for almost every x, intake RH.AlmostDeep, standard axioms: under GRH, for every ε > 0 the
       x > 1 with |ψ₀(χ, x)| > ε √x log x have finite logarithmic measure (deepRH_almost_every, Cramér's mean square on dyadic
       blocks: block_sq_le, pair_le, expSum_sq_le), so what is open is the exceptional set itself; squashing the zeros' heights, intake RH.SquashHeight, standard axioms: under GRH the zero sum cut
       at H(x) with log² H = o(log x) is o(√x log x) (squash_littleO) and the pixel flowed for time δ(x) with δ log x → ∞ tends

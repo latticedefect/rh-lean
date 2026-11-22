@@ -1116,9 +1116,26 @@ publisher's copy is paywalled and the scan is not stored in the repository. Its 
 - **Back-reaction.** A negative energy flux crosses the horizon (4.3)–(4.10), the area decreases, and `S + A/4` never
   decreases.
 
-**The Lean.** `HawkingRungs.lean` (namespace `RH.HawkingRungs`) is built by `build_hawking.sh`, about 5 s, against `ErgoTemp`
-and `Vendor.Whole.Nov16.HawkingPage`. `HawkingRungs.out`: no errors, no `sorry`, all 17 printed theorems on
-`[propext, Classical.choice, Quot.sound]`.
+Also in the paper, left out of the list above on the first pass:
+- **Wave packets (2.22)–(2.28).** `p_{jn}` has frequency `jε` and peaks at `u = 2πnε⁻¹`;
+  `|α_{jnω'}| = |π⁻¹ P⁻_ω ω^{−1/2} Γ(1 − iω/κ) ε^{−1/2} ω'^{−1/2} z⁻¹ sin(εz/2)|` with `z = κ⁻¹ log ω' − 2πnε⁻¹` (2.25). For late
+  packets only `ω' ~ exp(2πnκε⁻¹)` matters, so the asymptotic forms (2.19), (2.20) govern.
+- **Fermions and massive fields** (p. 211). For fermions the `|β|²` term in `Γ` flips sign, giving Fermi–Dirac. For massive
+  fields `ω` includes the rest mass, so there is little emission unless `κ/2π > m`.
+- **No spherical symmetry needed (2.30)–(2.35).** The phase on each generator of `𝓘⁻` is `−(iω/κ)(log(v₀ − v) − log H)`, and
+  the same ratio (2.33) holds for every `(l′, m′)`.
+- **Superradiance (3.1)–(3.4).** The weak energy condition gives `dA ≥ 0`, so `dM < 0` when `ω < mΩ + eΦ` (3.3). There is no
+  superradiance for half-integer spin. The number is `{e^{2π(ω − mΩ)/κ} ∓ 1}⁻¹ Γ` (3.4). As `κ → 0` there is emission only in the
+  superradiant modes, as Starobinsky and Unruh computed.
+- **Charge (3.5)–(3.8).** The gauge-invariant phase gives `ω ↦ ω − eΦ`.
+- **Back-reaction (4.1)–(4.10).** An infalling observer sees few particles (an energy density of order `M⁻⁴`). Normal ordering
+  with respect to the Killing vector `K` puts the renormalised flux across the horizon equal to the thermal flux
+  `∫ Γ_ω ω (e^{2πω/κ} − 1)⁻¹ dω` (4.10): negative energy goes in and the area decreases. Below `10⁻⁵ g` (the Planck mass) the
+  quasi-stationary picture breaks down (Fig. 5).
+
+**The Lean.** `HawkingRungs.lean` (namespace `RH.HawkingRungs`) is built by `build_hawking.sh`, about 6 s, against `ErgoTemp`
+and `Vendor.Whole.Nov16.HawkingPage`. `HawkingRungs.out`: no errors, no `sorry`, all 36 printed theorems on
+`[propext, Classical.choice, Quot.sound]` (the first 17 are listed here, the rest in the next section).
 - Hawking's mechanism:
   - `hawking_continuation`: `|x^{iγ}| = 1` and `|(−x)^{iγ}| = e^{−πγ}` on the principal branch. That is (2.21) at
     `γ = ω/κ`, and the same object as a zero clock.
@@ -1153,4 +1170,48 @@ Reading (not in Lean).
   (Diaconis–Shahshahani): the circular unitary ensemble, the random-matrix model of the zeros.
 - **The model predicts deep RH but does not prove it.** In that model deep RH is predicted: Montgomery's conjecture puts the
   peaks of `ψ(x) − x` near `√x (log log log x)²`. That the zeros behave like CUE at the extremes is itself unproved.
+
+## Hawking–Page read again, the lower rungs, Born/Ward, `1/φ`, `φ⁰`, natural units (`HawkingRungs.lean`; Tom: "did you get all of it", "that's not in lower D", "apply born or ward to it as well as look at 1/phi", "or phi^0", "or look at natural units plank, C, etc here")
+
+The Hawking–Page paper (`literature/papers/2611.00175v1 (1).pdf`, byte-identical to `2611.00175v1.pdf`) was read again, all 36
+pages. What the 2026-11-16 reading left out is listed in `plans_2026-11-16/hawking_page/NOTES.md` §9. 19 more theorems in
+`HawkingRungs.lean`, 36 in all, on the standard axioms:
+- **The gravitational Hawking–Page point** (the paper's eq. 1). `tAdS r = (2r² + 1)/(2πr)` is the AdS₅ black hole.
+  - `kap_eq_ads`: `1/κ(D) = 3 + 2πT((D − 2)/2)`.
+  - `ads_pair`: `T(1/(2r)) = T(r)`, the small and large black holes, which is the rung mirror.
+  - `ads_min`: `T ≥ √2/π`, with equality at `r = 1/√2`, the hottest rung.
+  - `hawkingPage_photon_rung`: `r = 1` is `D = 4`, and `r = ½` is `D = 3`.
+  - `confined_iff_small_bh`: `z(y_D) ≤ 1 ↔ (D − 2)/2 ≤ 1`.
+- **Below the rest rung.**
+  - `polyakovMass_low`: `1 − z(y_D) = √(D − 1)(4 − D)/2` for every `D ≥ 1`.
+  - `hagedorn_one`: `y₁ = −1` and `z = 1`, so `1D` is a Hagedorn point, the cubic's third root.
+  - `polyakovMass_le_one`: the mass is at most `1`, with equality exactly at `D = 2`. The rest rung is the most confined.
+  - `yRung_inv`: `t ↦ 1/t` is `y ↦ −y`, so the band `1 < D < 2` is the fermion-sign side.
+  - `tAdS_neg`, `inv_kap_ads`: `D ↦ 4 − D` is `r ↦ −r`, `T ↦ −T`, and `D(D − 1)/(D − 2) = 3 + 2πT` for every `D ≠ 2`.
+  - `low_hawkingPage_pair`: `1D` and `0D` are the Hawking–Page pair at `T = −T_HP`, with `1/κ = 0`.
+  - `low_horizons`: for `1 ≤ D < 2` the outer horizon is `½` with `κ₊ = (2 − D)/D`. The horizons swap at `D = 2`, and `κ(D)` is
+    then the inner horizon's.
+  - `kap_neg_band`: `κ(D) < 0` on `1 < D < 2`.
+- **`1/φ` and `φ⁰`.**
+  - `golden_pair`: the rungs `1 + φ^{±2}` (roots of `D² − 5D + 5`) have `y = ±φ⁻³` and Polyakov masses `1/(2φ)` and `φ/2`.
+  - `horizon_speed`: the horizon's equatorial speed `a/r₊` (`c = 1`) is `1/√(D − 1)` above the rest rung and `√(D − 1)` below
+    it. That is `c = φ⁰` exactly at `D = 2`, and `1/φ` at both golden rungs.
+- **Born and Ward.** `born_ward`: with `|α|² − |β|² = 1` (unitarity, the Ward identity of the Bogoliubov map) and Hawking's
+  ratio, `|β|² ≥ 0` (Born) forces `y = ω/κ > 0` for bosons. Fermions (`|α|² + |β|² = 1`) give `0 < |β|² < 1` for every `y`. So on
+  the band `1 < D < 2` (`κ < 0`) only the fermion-sign modes are thermal, which matches `y_D < 0` there.
+- **Natural units** (`G = c = ħ = k = 1`, Hawking's eq. 3.1).
+  - `first_law_high`: `dM = (κ/8π) dA + Ω dJ` holds along the rungs above the rest rung, with `A = πD(D − 1)` and
+    `J = D√(D − 1)/8`.
+  - `first_law_low`: the same holds below the rest rung, with the outer horizon `½` and `A = πD`.
+  - Reading, not in Lean: with the ladder's units read as Planck units, `M = D/4` puts the photon rung at one Planck mass and the
+    rest rung at half of one. `S = A/4` is `πD(D − 1)/4` (`3π` at `D = 4`, `π/2` at `D = 2`) and `πD/4` below. So the
+    confined band `2 < D < 4` is the sub-Planck regime where Hawking says the quasi-stationary picture fails.
+
+Reading (not in Lean).
+- **D = 2 is the fixed point of every map tried.** The rest rung is where the horizon turns at the speed of light, where the
+  Polyakov mass is largest, where the horizons swap, and where every flip met today is fixed.
+- **The lower band is the upper band's image.** It is the image under `t ↦ 1/t` (fermion sign, `y ↦ −y`) and under
+  `D ↦ 4 − D` (time reversal on the AdS side).
+- **None of it reaches the open input.** `RungDefinite D` for `2 < D < 4` is RH, and by `rungDefinite_reflect` the band
+  `0 < D < 2` is the same statement.
 

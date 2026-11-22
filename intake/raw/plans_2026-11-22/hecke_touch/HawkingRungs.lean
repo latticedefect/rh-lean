@@ -293,4 +293,295 @@ theorem zRung_cold :
   refine ⟨h1, ?_⟩
   simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub h1
 
+/-! ## The gravitational Hawking–Page point on the ladder -/
+
+/-- The temperature of the five-dimensional anti-de Sitter black hole of horizon radius `r` (AdS radius `1`):
+`T(r) = (2r² + 1)/(2πr)`. Its minimum `√2/π` and its value `3/(2π)` at `r = 1` are the `T_min` and `T_HP` of the
+Hawking–Page paper's eq. (1). -/
+def tAdS (r : ℝ) : ℝ := (2 * r ^ 2 + 1) / (2 * Real.pi * r)
+
+/-- **The rung's temperature is the AdS black hole's**: for `D > 2`, `1/κ(D) = 3 + 2π T(r)` with `r = (D − 2)/2`. On the
+deep RH route: the Kerr ladder and the AdS₅ black holes of the Hawking–Page problem are one family. -/
+theorem kap_eq_ads {D : ℝ} (hD : 2 < D) : kap D = 1 / (3 + 2 * Real.pi * tAdS ((D - 2) / 2)) := by
+  have hs : 0 < D - 2 := by linarith
+  rw [kap_eq hD]
+  unfold tAdS
+  congr 1
+  field_simp
+  ring
+
+/-- **Small and large black holes pair up as the rungs do**: `T(1/(2r)) = T(r)` for `r > 0`, the pairing `r r′ = ½` of the
+AdS small and large black holes at one temperature; at `r = (D − 2)/2` it is the rung mirror `D − 2 ↦ 2/(D − 2)`
+(`kap_dual`). -/
+theorem ads_pair {r : ℝ} (hr : 0 < r) : tAdS (1 / (2 * r)) = tAdS r := by
+  unfold tAdS
+  have := Real.pi_pos
+  field_simp
+  ring
+
+/-- **The coldest AdS black hole is the hottest rung**: `T(r) ≥ √2/π` for `r > 0`, with equality exactly at `r = 1/√2`,
+which is `r = (D − 2)/2` at `D = 2 + √2` (`kap_le`). -/
+theorem ads_min {r : ℝ} (hr : 0 < r) :
+    Real.sqrt 2 / Real.pi ≤ tAdS r ∧ (tAdS r = Real.sqrt 2 / Real.pi ↔ r = Real.sqrt 2 / 2) := by
+  have hpi := Real.pi_pos
+  have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
+  have hs2 : 0 < Real.sqrt 2 := by positivity
+  have key : tAdS r - Real.sqrt 2 / Real.pi = (Real.sqrt 2 * r - 1) ^ 2 / (2 * Real.pi * r) := by
+    unfold tAdS; field_simp; nlinarith [h2]
+  refine ⟨?_, ⟨fun h => ?_, fun h => ?_⟩⟩
+  · have : 0 ≤ (Real.sqrt 2 * r - 1) ^ 2 / (2 * Real.pi * r) := by positivity
+    linarith
+  · have h0 : (Real.sqrt 2 * r - 1) ^ 2 / (2 * Real.pi * r) = 0 := by linarith
+    rw [div_eq_zero_iff] at h0
+    rcases h0 with h0 | h0
+    · have h1 : Real.sqrt 2 * r = 1 := by nlinarith [pow_eq_zero_iff (n := 2) two_ne_zero |>.1 h0]
+      field_simp
+      nlinarith [h2]
+    · nlinarith
+  · have h1 : Real.sqrt 2 * r - 1 = 0 := by rw [h]; nlinarith [h2]
+    have : (Real.sqrt 2 * r - 1) ^ 2 / (2 * Real.pi * r) = 0 := by rw [h1]; simp
+    linarith
+
+/-- **The Hawking–Page point is the photon rung**: the AdS black hole of radius `r = 1` (the AdS radius), where
+Hawking and Page put the transition at `T_HP = 3/(2π)`, is `r = (D − 2)/2` at `D = 4`; its small partner `r = ½` is the rung
+`D = 3`. Both have `κ = 1/6` (`kap_three_four`). -/
+theorem hawkingPage_photon_rung :
+    tAdS ((4 - 2) / 2) = 3 / (2 * Real.pi) ∧ tAdS ((3 - 2) / 2) = 3 / (2 * Real.pi) ∧
+      1 / (3 + 2 * Real.pi * (3 / (2 * Real.pi))) = 1 / 6 := by
+  have := Real.pi_pos
+  unfold tAdS
+  refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+/-- **Free and gravitational Hawking–Page agree on the ladder**: for `D > 2`, the free theory on `S³` is confined at the
+rung (`z(y_D) ≤ 1`, `RH.HawkingPage.confined_iff`) exactly when the rung's AdS black hole is no larger than the AdS radius,
+`(D − 2)/2 ≤ 1`, the side where thermal AdS dominates in Hawking and Page's gravity. On the deep RH route: the confined
+rungs `2 < D < 4`, where `rh_iff_confined_rungs` puts RH, are the small black holes. -/
+theorem confined_iff_small_bh {D : ℝ} (hD : 2 < D) :
+    RH.HawkingPage.z (RH.HawkingPage.yRung D) ≤ 1 ↔ (D - 2) / 2 ≤ 1 := by
+  rw [RH.HawkingPage.confined_iff hD]
+  constructor <;> intro h <;> linarith
+
+/-! ## Below the rest rung -/
+
+/-- **The Polyakov loop's mass on the whole ladder from `1D` up**: for `D ≥ 1`, `1 − z(y_D) = √(D − 1)(4 − D)/2`
+(`RH.HawkingPage.polyakovMass_rung` holds below the rest rung too; there `y_D ≤ 0`). -/
+theorem polyakovMass_low {D : ℝ} (hD : 1 ≤ D) :
+    1 - RH.HawkingPage.z (RH.HawkingPage.yRung D) = Real.sqrt (D - 1) * (4 - D) / 2 := by
+  obtain ⟨t, ht, hs, hdef⟩ : ∃ t : ℝ, 0 ≤ t ∧ t ^ 2 = D - 1 ∧ Real.sqrt (D - 1) = t :=
+    ⟨_, Real.sqrt_nonneg _, Real.sq_sqrt (by linarith), rfl⟩
+  unfold RH.HawkingPage.z RH.HawkingPage.yRung; rw [hdef]
+  have hD' : D = t ^ 2 + 1 := by linarith
+  rw [hD']
+  have a2 : t + 1 ≠ 0 := by linarith
+  have e : 1 - (t - 1) / (t + 1) = 2 / (t + 1) := by field_simp; ring
+  have e3 : 3 - (t - 1) / (t + 1) = (2 * t + 4) / (t + 1) := by field_simp; ring
+  rw [e, e3]; field_simp; ring
+
+/-- **`1D` is a Hagedorn point**: `y₁ = −1` and `z(y₁) = 1`. It is the root `y = −1` of the Hagedorn cubic
+`(y + 1)(y² − 4y + 1) = 0` (the paper's eq. 14), the one the paper sets aside. -/
+theorem hagedorn_one : RH.HawkingPage.yRung 1 = -1 ∧ RH.HawkingPage.z (RH.HawkingPage.yRung 1) = 1 := by
+  have hy : RH.HawkingPage.yRung 1 = -1 := by unfold RH.HawkingPage.yRung; norm_num
+  refine ⟨hy, ?_⟩
+  rw [hy]; unfold RH.HawkingPage.z; norm_num
+
+/-- **The rest rung is the most confined**: for `D ≥ 1`, the Polyakov loop's mass is at most `1`, with equality exactly at
+`D = 2` (`t = √(D − 1) = φ⁰ = 1`); it vanishes at the two Hagedorn points `D = 1` and `D = 4`. -/
+theorem polyakovMass_le_one {D : ℝ} (hD : 1 ≤ D) :
+    1 - RH.HawkingPage.z (RH.HawkingPage.yRung D) ≤ 1 ∧
+      (1 - RH.HawkingPage.z (RH.HawkingPage.yRung D) = 1 ↔ D = 2) := by
+  rw [polyakovMass_low hD]
+  obtain ⟨t, ht, hs, hdef⟩ : ∃ t : ℝ, 0 ≤ t ∧ t ^ 2 = D - 1 ∧ Real.sqrt (D - 1) = t :=
+    ⟨_, Real.sqrt_nonneg _, Real.sq_sqrt (by linarith), rfl⟩
+  rw [hdef]
+  have hD' : D = t ^ 2 + 1 := by linarith
+  subst hD'
+  have key : 1 - t * (4 - (t ^ 2 + 1)) / 2 = (t - 1) ^ 2 * (t + 2) / 2 := by ring
+  refine ⟨by nlinarith [sq_nonneg (t - 1)], ⟨fun h => ?_, fun h => ?_⟩⟩
+  · have h0 : (t - 1) ^ 2 * (t + 2) = 0 := by linarith
+    rcases mul_eq_zero.1 h0 with h0 | h0
+    · have : t = 1 := by nlinarith [pow_eq_zero_iff (n := 2) two_ne_zero |>.1 h0]
+      subst this; norm_num
+    · linarith
+  · have : t ^ 2 = 1 := by linarith
+    have ht1 : t = 1 := by nlinarith
+    subst ht1; norm_num
+
+/-- **Inverting the touch flips the fermion sign**: for `t > 0`, `y` at the rung `1 + 1/t²` is minus `y` at `1 + t²`. The band
+`1 < D < 2` is the image of `D > 2` under `t ↦ 1/t`, and there `y_D < 0`, the sign of the windings with the fermion sign
+(`RH.HawkingPage.z_twisted_lt_one`). -/
+theorem yRung_inv {t : ℝ} (ht : 0 < t) :
+    RH.HawkingPage.yRung (1 + 1 / t ^ 2) = -RH.HawkingPage.yRung (1 + t ^ 2) := by
+  unfold RH.HawkingPage.yRung
+  rw [show 1 + 1 / t ^ 2 - 1 = (1 / t) ^ 2 by ring, show 1 + t ^ 2 - 1 = t ^ 2 by ring,
+    Real.sqrt_sq (by positivity), Real.sqrt_sq ht.le]
+  field_simp
+  ring
+
+/-- **`1/φ` on the ladder**: the golden pair of rungs `D = 1 + φ^{±2}` (the roots of `D² − 5D + 5 = 0`) has `t = φ^{±1}`,
+`y = ±φ⁻³`, and Polyakov masses `1/(2φ)` and `φ/2` (`= sin 18°`, `cos 36°`). -/
+theorem golden_pair :
+    (1 + Real.goldenRatio ^ 2) ^ 2 - 5 * (1 + Real.goldenRatio ^ 2) + 5 = 0 ∧
+      (1 + Real.goldenRatio⁻¹ ^ 2) ^ 2 - 5 * (1 + Real.goldenRatio⁻¹ ^ 2) + 5 = 0 ∧
+      RH.HawkingPage.yRung (1 + Real.goldenRatio ^ 2) = Real.goldenRatio⁻¹ ^ 3 ∧
+      RH.HawkingPage.yRung (1 + Real.goldenRatio⁻¹ ^ 2) = -Real.goldenRatio⁻¹ ^ 3 ∧
+      1 - RH.HawkingPage.z (RH.HawkingPage.yRung (1 + Real.goldenRatio ^ 2)) = 1 / (2 * Real.goldenRatio) ∧
+      1 - RH.HawkingPage.z (RH.HawkingPage.yRung (1 + Real.goldenRatio⁻¹ ^ 2)) = Real.goldenRatio / 2 := by
+  have hg := Real.goldenRatio_sq
+  have hp := Real.goldenRatio_pos
+  have hy' := yRung_inv hp
+  have m1 := polyakovMass_low (D := 1 + Real.goldenRatio ^ 2) (by nlinarith)
+  have m2 := polyakovMass_low (D := 1 + Real.goldenRatio⁻¹ ^ 2) (by have := sq_nonneg Real.goldenRatio⁻¹; linarith)
+  unfold RH.HawkingPage.yRung at hy' m1 m2 ⊢
+  generalize Real.goldenRatio = g at hg hp hy' m1 m2 ⊢
+  have hne : g ≠ 0 := hp.ne'
+  have hinv : g⁻¹ = g - 1 := by field_simp; nlinarith [hg]
+  have hs1 : Real.sqrt (1 + g ^ 2 - 1) = g := by rw [show 1 + g ^ 2 - 1 = g ^ 2 by ring, Real.sqrt_sq hp.le]
+  have hs2 : Real.sqrt (1 + g⁻¹ ^ 2 - 1) = g⁻¹ := by
+    rw [show 1 + g⁻¹ ^ 2 - 1 = g⁻¹ ^ 2 by ring, Real.sqrt_sq (inv_nonneg.2 hp.le)]
+  have hy : (Real.sqrt (1 + g ^ 2 - 1) - 1) / (Real.sqrt (1 + g ^ 2 - 1) + 1) = g⁻¹ ^ 3 := by
+    rw [hs1, show g + 1 = g ^ 2 by linarith, show g - 1 = g⁻¹ from hinv.symm]
+    ring
+  rw [hs1] at m1
+  rw [hs2] at m2
+  rw [show (1 : ℝ) / g ^ 2 = g⁻¹ ^ 2 by field_simp] at hy'
+  refine ⟨by linear_combination (g ^ 2 + g - 1) * hg, ?_, hy, by rw [hy', hy], ?_, ?_⟩
+  · rw [hinv]; linear_combination (g ^ 2 - 3 * g + 1) * hg
+  · rw [hs1, m1, eq_div_iff (by positivity)]; linear_combination (-g ^ 2 - g + 1) * hg
+  · rw [hs2, m2, hinv]; linear_combination (2 - g) / 2 * hg
+
+/-- **The functional equation's reflection is time reversal on the AdS side**: `T(−r) = −T(r)`, and `D ↦ 4 − D` is
+`r = (D − 2)/2 ↦ −r`. For every `D ≠ 2`, `D(D − 1)/(D − 2) = 3 + 2π T((D − 2)/2)` (`= 1/κ(D)` where `κ` is defined). -/
+theorem tAdS_neg (r : ℝ) : tAdS (-r) = -tAdS r := by unfold tAdS; rw [neg_sq]; ring
+
+theorem inv_kap_ads {D : ℝ} (hD : D ≠ 2) : D * (D - 1) / (D - 2) = 3 + 2 * Real.pi * tAdS ((D - 2) / 2) := by
+  have hs : D - 2 ≠ 0 := sub_ne_zero.2 hD
+  have := Real.pi_pos
+  unfold tAdS
+  field_simp
+  ring
+
+/-- **`1D` and `0D` are the Hawking–Page pair at negative temperature**: the rungs `D = 1, 0` are `r = −½, −1`, the reflection
+`r ↦ −r` of the Hawking–Page pair `D = 3, 4`, at `T = −3/(2π) = −T_HP`, where `1/κ = 0`. -/
+theorem low_hawkingPage_pair :
+    tAdS ((1 - 2) / 2) = -(3 / (2 * Real.pi)) ∧ tAdS ((0 - 2) / 2) = -(3 / (2 * Real.pi)) ∧
+      (1 : ℝ) * (1 - 1) / (1 - 2) = 0 ∧ (0 : ℝ) * (0 - 1) / (0 - 2) = 0 := by
+  have := Real.pi_pos
+  unfold tAdS
+  refine ⟨?_, ?_, by norm_num, by norm_num⟩ <;> field_simp <;> ring
+
+/-- **Below the rest rung the horizons swap**: for `1 ≤ D < 2` the Kerr hole of the rung (`M = D/4`, `a = √(D − 1)/2`) has
+outer horizon `½` and inner horizon `(D − 1)/2`, and its outer surface gravity is `(2 − D)/D > 0`; `κ(D) = (D − 2)/(D(D − 1))`
+is there the inner horizon's, negative. -/
+theorem low_horizons {D : ℝ} (h1 : 1 ≤ D) (h2 : D < 2) :
+    RH.KerrComplexTime.rp (D / 4) (Real.sqrt (D - 1) / 2) = 1 / 2 ∧
+      RH.KerrComplexTime.rm (D / 4) (Real.sqrt (D - 1) / 2) = (D - 1) / 2 ∧
+      RH.KerrComplexTime.kp (D / 4) (Real.sqrt (D - 1) / 2) = (2 - D) / D := by
+  have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+  have hsq : (Real.sqrt (D - 1) / 2) ^ 2 = (D - 1) / 4 := by rw [div_pow, hs]; norm_num
+  have hd : RH.KerrComplexTime.D (D / 4) (Real.sqrt (D - 1) / 2) = (2 - D) / 4 := by
+    unfold RH.KerrComplexTime.D
+    rw [hsq, show (D / 4) ^ 2 - (D - 1) / 4 = ((2 - D) / 4) ^ 2 by ring]
+    exact Real.sqrt_sq (by linarith)
+  have hp : RH.KerrComplexTime.rp (D / 4) (Real.sqrt (D - 1) / 2) = 1 / 2 := by
+    unfold RH.KerrComplexTime.rp; rw [hd]; ring
+  have hm : RH.KerrComplexTime.rm (D / 4) (Real.sqrt (D - 1) / 2) = (D - 1) / 2 := by
+    unfold RH.KerrComplexTime.rm; rw [hd]; ring
+  refine ⟨hp, hm, ?_⟩
+  unfold RH.KerrComplexTime.kp
+  rw [hp, hm, hsq]
+  have hD : D ≠ 0 := by linarith
+  rw [show 2 * ((1 / 2 : ℝ) ^ 2 + (D - 1) / 4) = D / 2 by ring,
+    show (1 / 2 : ℝ) - (D - 1) / 2 = (2 - D) / 2 by ring]
+  field_simp
+
+theorem kap_neg_band {D : ℝ} (h1 : 1 < D) (h2 : D < 2) : kap D < 0 := by
+  unfold kap
+  exact div_neg_of_neg_of_pos (by linarith) (by nlinarith)
+
+/-- **Born and Ward**: a Bogoliubov pair with `|α|² − |β|² = 1` (bosons: unitarity, the Ward identity of the transform) and
+`|α|² = e^{2πy}|β|²` (Hawking's ratio) has `|β|² ≥ 0` (Born) only if `y > 0`: a boson mode of energy `ω > 0` can be thermal
+only at positive surface gravity. For fermions (`|α|² + |β|² = 1`) every `y` gives `0 < |β|² < 1`. On the band `1 < D < 2`,
+where `κ(D) < 0` (`kap_neg_band`) and `y_D < 0` (`yRung_inv`), only the fermion-sign modes are allowed. -/
+theorem born_ward {A B y : ℝ} (h2 : A = Real.exp (2 * Real.pi * y) * B) :
+    ((A - B = 1 ∧ 0 ≤ B) → 0 < y) ∧ (A + B = 1 → 0 < B ∧ B < 1) := by
+  refine ⟨fun ⟨h1, hB⟩ => ?_, fun h1 => ?_⟩
+  · have hB' : B * (Real.exp (2 * Real.pi * y) - 1) = 1 := by rw [h2] at h1; linarith
+    have hpos : 0 < Real.exp (2 * Real.pi * y) - 1 := by
+      rcases hB.lt_or_eq with hB | hB
+      · by_contra hn; push Not at hn; nlinarith
+      · rw [← hB] at hB'; simp at hB'
+    have h3 : Real.exp 0 < Real.exp (2 * Real.pi * y) := by rw [Real.exp_zero]; linarith
+    have h4 := Real.exp_lt_exp.1 h3
+    by_contra hn; push Not at hn
+    nlinarith [Real.pi_pos]
+  · have he := Real.exp_pos (2 * Real.pi * y)
+    have hB : B = 1 / (Real.exp (2 * Real.pi * y) + 1) := by
+      rw [eq_div_iff (by positivity)]; rw [h2] at h1; linarith
+    rw [hB]
+    exact ⟨by positivity, by rw [div_lt_one (by positivity)]; linarith⟩
+
+/-! ## Natural units: area, the first law, and the horizon's speed -/
+
+/-- **Hawking's first law along the ladder above the rest rung**: for `D > 2`, with `M = D/4`, area `A = πD(D − 1)`,
+`J = Ma = D√(D − 1)/8`, `dM = (κ/8π) dA + Ω dJ` holds along the rungs (his eq. 3.1 with `Q = 0`, units `G = c = ħ = k = 1`). -/
+theorem first_law_high {D : ℝ} (hD : 2 < D) :
+    HasDerivAt (fun E => Real.pi * E * (E - 1)) (Real.pi * (2 * D - 1)) D ∧
+      HasDerivAt (fun E => E * Real.sqrt (E - 1) / 8) ((3 * D - 2) / (16 * Real.sqrt (D - 1))) D ∧
+      (1 : ℝ) / 4 = kap D / (8 * Real.pi) * (Real.pi * (2 * D - 1)) +
+        omg D * ((3 * D - 2) / (16 * Real.sqrt (D - 1))) := by
+  have hs0 : 0 < Real.sqrt (D - 1) := Real.sqrt_pos.2 (by linarith)
+  have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+  refine ⟨?_, ?_, ?_⟩
+  · have := ((hasDerivAt_id' D).const_mul Real.pi).mul ((hasDerivAt_id' D).sub_const 1)
+    exact this.congr_deriv (by ring)
+  · have hsq : HasDerivAt (fun E => Real.sqrt (E - 1)) (1 / (2 * Real.sqrt (D - 1))) D :=
+      ((hasDerivAt_id' D).sub_const 1).sqrt (by linarith)
+    have := ((hasDerivAt_id' D).mul hsq).div_const 8
+    refine this.congr_deriv ?_
+    field_simp
+    nlinarith [hs]
+  · unfold kap omg
+    have hD0 : 0 < D := by linarith
+    have hd1 : 0 < D - 1 := by linarith
+    have := Real.pi_pos
+    field_simp
+    nlinarith [hs]
+
+/-- **The first law below the rest rung**, with the outer horizon `½` (`low_horizons`): for `1 < D < 2`, area `A = πD`,
+`κ = (2 − D)/D`, `Ω = a/(r₊² + a²) = 2√(D − 1)/D`, and `1/4 = (κ/8π) A′ + Ω J′`. -/
+theorem first_law_low {D : ℝ} (h1 : 1 < D) (h2 : D < 2) :
+    (1 : ℝ) / 4 = (2 - D) / D / (8 * Real.pi) * Real.pi +
+      (2 * Real.sqrt (D - 1) / D) * ((3 * D - 2) / (16 * Real.sqrt (D - 1))) := by
+  have hs0 : 0 < Real.sqrt (D - 1) := Real.sqrt_pos.2 (by linarith)
+  have hD0 : 0 < D := by linarith
+  have := Real.pi_pos
+  field_simp
+  ring
+
+/-- **The horizon turns at the speed of light only at the rest rung**: the horizon's equatorial speed `a/r₊` (units `c = 1`)
+is `1/√(D − 1)` above the rest rung and `√(D − 1)` below it (`low_horizons`), so it is `min(t, 1/t)` with `t = √(D − 1)`:
+`c = φ⁰` at `D = 2`, and `1/φ` at both golden rungs `1 + φ^{±2}`. -/
+theorem horizon_speed :
+    (∀ D : ℝ, 2 < D → (Real.sqrt (D - 1) / 2) / RH.KerrComplexTime.rp (D / 4) (Real.sqrt (D - 1) / 2) =
+      1 / Real.sqrt (D - 1)) ∧
+    (∀ D : ℝ, 1 ≤ D → D < 2 → (Real.sqrt (D - 1) / 2) / RH.KerrComplexTime.rp (D / 4) (Real.sqrt (D - 1) / 2) =
+      Real.sqrt (D - 1)) ∧
+    (Real.sqrt (2 - 1) / 2) / RH.KerrComplexTime.rp (2 / 4) (Real.sqrt (2 - 1) / 2) = 1 ∧
+    1 / Real.sqrt (1 + Real.goldenRatio ^ 2 - 1) = Real.goldenRatio⁻¹ ∧ Real.sqrt (1 + Real.goldenRatio⁻¹ ^ 2 - 1) = Real.goldenRatio⁻¹ := by
+  have hp := Real.goldenRatio_pos
+  refine ⟨fun D hD => ?_, fun D h1 h2 => ?_, ?_, ?_, ?_⟩
+  · have h := (RH.Bootstrap.Kerr.rung_horizons (p := D - 1) (by linarith)).1
+    rw [show D - 1 + 1 = D by ring] at h
+    rw [h]
+    have hs0 : 0 < Real.sqrt (D - 1) := Real.sqrt_pos.2 (by linarith)
+    have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+    rw [show (D - 1) / 2 = Real.sqrt (D - 1) ^ 2 / 2 by rw [hs]]
+    field_simp
+  · rw [(low_horizons h1 h2).1]; ring
+  · have hd : RH.KerrComplexTime.D (2 / 4) (Real.sqrt (2 - 1) / 2) = 0 := by
+      unfold RH.KerrComplexTime.D; norm_num
+    unfold RH.KerrComplexTime.rp; rw [hd]; norm_num
+  · rw [show 1 + Real.goldenRatio ^ 2 - 1 = Real.goldenRatio ^ 2 by ring, Real.sqrt_sq hp.le, one_div]
+  · rw [show 1 + Real.goldenRatio⁻¹ ^ 2 - 1 = Real.goldenRatio⁻¹ ^ 2 by ring, Real.sqrt_sq (inv_nonneg.2 hp.le)]
+
 end RH.HawkingRungs

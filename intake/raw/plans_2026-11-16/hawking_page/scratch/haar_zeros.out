@@ -1,0 +1,28 @@
+Part A: Haar U(N), N = 40, 2000 samples: E|tr U^n|^2 against min(n, N)
+  n=1: 1.0 (1), n=5: 5.1 (5), n=10: 10.1 (10), n=20: 20.1 (20), n=30: 29.9 (30), n=40: 38.8 (40), n=50: 39.9 (40), n=60: 41.1 (40), n=80: 39.9 (40)
+
+Part B: 4520 zeta zeros up to T = 5000 (PARI), first 14.134725
+  alpha = 0.00: F =  3.9340   Montgomery (RH theorem)  8.5172   Haar min(alpha, 1) = 0.00
+  alpha = 0.10: F =  0.7993   Montgomery (RH theorem)  1.6506   Haar min(alpha, 1) = 0.10
+  alpha = 0.25: F =  0.2662   Montgomery (RH theorem)  0.3705   Haar min(alpha, 1) = 0.25
+  alpha = 0.50: F =  0.4730   Montgomery (RH theorem)  0.5017   Haar min(alpha, 1) = 0.50
+  alpha = 0.75: F =  0.6817   Montgomery (RH theorem)  0.7500   Haar min(alpha, 1) = 0.75
+  alpha = 0.90: F =  0.7059   Montgomery (RH theorem)  0.9000   Haar min(alpha, 1) = 0.90
+  alpha = 1.00: F =  0.6914   Montgomery (RH theorem)  1.0000   Haar min(alpha, 1) = 1.00
+  alpha = 1.25: F =  0.6573   Montgomery (conjecture)  1.0000   Haar min(alpha, 1) = 1.00
+  alpha = 1.50: F =  0.6889   Montgomery (conjecture)  1.0000   Haar min(alpha, 1) = 1.00
+  alpha = 2.00: F =  0.6855   Montgomery (conjecture)  1.0000   Haar min(alpha, 1) = 1.00
+
+Part C: 4520 unfolded zeros, tapered spectral form factor K(tau), window-averaged, against Haar min(tau, 1)
+  tau = 0.10: K =  0.064   Haar  0.10
+  tau = 0.20: K =  0.147   Haar  0.20
+  tau = 0.30: K =  0.320   Haar  0.30
+  tau = 0.50: K =  0.418   Haar  0.50
+  tau = 0.70: K =  0.630   Haar  0.70
+  tau = 0.90: K =  1.056   Haar  0.90
+  tau = 1.00: K =  2.746   Haar  1.00
+  tau = 1.10: K =  1.201   Haar  1.00
+  tau = 1.30: K =  1.152   Haar  1.00
+  tau = 1.50: K =  1.076   Haar  1.00
+  tau = 2.00: K =  0.662   Haar  1.00
+  tau = 3.00: K =  0.766   Haar  1.00

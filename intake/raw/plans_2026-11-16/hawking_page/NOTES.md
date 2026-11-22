@@ -80,7 +80,8 @@ ratio `3` (`foldKerr_photon_rung`).
 
     z = (t − 1)²(t + 2)/2 = (t³ − 3t + 2)/2,        z − 1 = t (t² − 3)/2.
 
-So the Hagedorn condition is exactly `t² = 3`. On rung `D` the natural value is `t = √(D − 1) = √(r₊/r₋) = e^{touch_D}`
+So the Hagedorn condition is `t² = 3`, or `t = 0` (`y = −1`, the root of the cubic the paper sets aside; on the ladder it is
+`D = 1`, `RH.HawkingRungs.hagedorn_one`, 2026-11-22). On rung `D` the natural value is `t = √(D − 1) = √(r₊/r₋) = e^{touch_D}`
 (§2), and then
 
     1 − z = √(D − 1) · (4 − D)/2          **[Lean]** `polyakovMass_rung`.
@@ -704,3 +705,39 @@ Related runs (not rerun): `2026-10-31_kerr_235`, `2026-11-15_kerr_orbital_235`, 
 `2026-11-15_mp_orbital_235_v2`, `2026-11-15_slot_rule`, `2026-11-15_kerr_ecc_111`, `2026-11-04_weil_levinson`. Not read:
 `LIVE_PROOF.md` beyond the search hits, the viewer data, `dag/triage/`, `plans_2026-11-03/attack_thermal/LOG.md`,
 `plans_2026-11-01/bostconnes/BOSTCONNES_NOTES.md`, `plans_2026-11-08/kerr_superradiance/NOTES.md`.
+
+## 9. Read again, end to end (2026-11-22)
+
+Tom: "did you get all of it … or just assume", "that's not in lower D", "apply born or ward to it as well as look at 1/phi",
+"or phi^0", "or look at natural units plank, C, etc here". All 36 pages were read again against §0–§8. §0–§6 cover the
+paper's §§1–4, §7.3 (table 3) and the Landau formulas of §3 faithfully. What the 2026-11-16 reading left out:
+- **Eq. (1), the gravity side.** In AdS₅ the black holes exist above `T_min = √2/πR`, and the transition is at `T_HP = 3/2πR`.
+  Now on the ladder: `RH.HawkingRungs.kap_eq_ads` gives `1/κ(D) = 3 + 2πT(r)` with `r = (D − 2)/2`, where
+  `T(r) = (2r² + 1)/(2πr)` is the AdS₅ black hole's temperature.
+  - `hawkingPage_photon_rung`: the Hawking–Page point `r = R` is the photon rung `D = 4`, and its small partner is `D = 3`.
+  - `ads_min`: `T_min` is the hottest rung, `D = 2 + √2`.
+  - `ads_pair`: the small and large black holes pair as the rung mirror `D − 2 ↦ 2/(D − 2)`.
+  - `confined_iff_small_bh`: confined (`z ≤ 1`) exactly when `r ≤ R`.
+  So the free Hagedorn point (§1) and the gravitational Hawking–Page point are the same rung.
+- **The root `t = 0` of `z − 1 = t(t² − 3)/2`** (corrected in §1). This is `D = 1`, a second Hagedorn point. The band `1 ≤ D ≤ 4` is
+  confined, with the Polyakov mass `√(D − 1)(4 − D)/2` largest (`= 1`) at the rest rung `D = 2`.
+- **The Haar measure as a Gaussian, `exp(−N² Σ|uₙ|²/n)`** (§2.2). At `z = 0` this gives `E|tr Uⁿ|² = n`, the random-matrix
+  form factor. Quick test `scratch/haar_zeros.py` (`haar_zeros.out`, `sage -python`):
+  - Haar `U(40)`: `E|tr Uⁿ|² = min(n, 40)` to sampling error.
+  - The zeta zeros to height 5000 (4520 zeros, PARI), unfolded, tapered and window-averaged: `K(τ) = 0.06, 0.15, 0.32, 0.42,
+    0.63` at `τ = 0.1, 0.2, 0.3, 0.5, 0.7` (Haar: `τ`), and `1.20, 1.15, 1.08, 0.66, 0.77` at `τ = 1.1, 1.3, 1.5, 2, 3`
+    (Haar: `1`). There is a spike `2.75` at `τ = 1` that is not explained.
+  - With `log T` in place of the local density (Montgomery's normalisation) the plateau sits at `0.69`. That is
+    `N(T)/(T log T/2π) = 4520/6778`.
+  - For `|α| < 1` the zeros' form factor is a theorem under RH (Montgomery), so it does not bear on RH's proof.
+- **§9.4, §10.3: the `4/3` Coulomb counterterm.** The paper reads it as "the cut-off renormalises the speed of light": a
+  relative renormalisation `(4/3)g²` between time and space derivatives, which restores the broken boosts. Not used here.
+- **§6.5: the `6 : 2 : −8` cancellation** of the `log J` coefficients (scalars, gauge, fermions; `n_B = n_F = 8`), which removes
+  the double-trace counterterm in `N = 4`. Also §8.3 `(72)`: `c₄(Z) = 2ζ₃ − 1`, `c₄(ψ) = 2ζ₃ − 9`, `c₄(DZ) = 2ζ₃ − 105/8`; and
+  §9.3: the plane-wave matrix model gives `−51/32` and the singlet `−114`. None of these is used here.
+- **Still not done:** table 3's ninth sector, `su(1,2|3)` (`x̃_H = φ⁻⁴`).
+
+The Lean for all of this, with Born/Ward, `1/φ`, `φ⁰` and natural units, is `hecke_touch/HawkingRungs.lean` (36 theorems,
+standard axioms; `hecke_touch/NOTES.md`). None of it proves a rung definite. `RungDefinite D` for `2 < D < 4` is still RH, and by
+`rungDefinite_reflect` the band `0 < D < 2` is the same statement.
+
