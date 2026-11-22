@@ -767,8 +767,29 @@ The averaging gains the factor `1/|ρ + 1|`, which makes the zero sum converge. 
 
 What is not here:
 - Heights `t ≠ 0`. The Euler product form there needs partial summation of `ψ₀` against `u^{−½−it}`.
-- GRH itself. `GRHChi χ` is a hypothesis, not wired to the outside tree's own GRH statement (`RH.AlpoClose.EveryCharacter`,
-  right of the line), which would also need the zeros' symmetry `ρ ↦ 1 − ρ̄`.
+- GRH itself is now wired (next section): `GRHChi χ` follows from the outside tree's `EveryCharacter`.
 - The sharp half, `PsiLittleO`, is deep RH proper and stays open.
 
 Not on a route.
+
+## GRH wired (`GRHWire.lean`; Tom: "Yes, wire GRH")
+
+`GRHWire.lean` (namespace `RH.GRHWire`) is built by `build_grhwire.sh`, about 50 s.
+- The script runs `build_smoothed.sh`, compiles `SmoothedPsi.lean` to `RH_SmoothedPsi.olean`, then elaborates this file
+  against it, `TopDoor` and the outside tree's oleans in `.lake/alpo_topshape_scratch/`, and the lake build.
+- `GRHWire.out`: no errors, no `sorry`, all 5 printed theorems on `[propext, Classical.choice, Quot.sound]`.
+
+The theorems:
+- `grhChi_of_everyCharacter`: `RH.AlpoClose.EveryCharacter` (the outside tree's `UpperTheory.EveryCharacter`; no zero right of
+  the line) gives `GRHChi χ` for every primitive `χ`.
+  - A zero with `Re ρ > ½` contradicts it directly.
+  - A zero with `Re ρ < ½` gives, by `GlobalTheory.T.dirichlet_L_zero_symmetry` (`L(χ, ρ) = 0` iff `L(χ⁻¹, 1 − ρ) = 0` in the
+    strip), a zero of `χ⁻¹` with `Re > ½`.
+- `psi_bound_of_everyCharacter`: the sharp `ψ₀(χ, x) = O(√x log² x)`.
+- `avgPsi_bound_of_everyCharacter`, `avgPsi_littleO_of_everyCharacter`: the front-averaged `ψ₀ = O(√x)`, meeting Conrad's
+  condition.
+- `avgPsi_littleO_of_vWin_hyps`: the same from the outside construction's two inputs (`VWin`, `HypsAlt`), through the compiled
+  `TopShape` door `RH.AlpoTopShape.everyCharacter_of_vWin_hyps`.
+
+So the smoothed half of deep RH at the centre is kernel-checked here from exactly the inputs RH is, `VWin` and `HypsAlt`. Those
+two are what the outside tree proves in its remaining unbuilt modules. The sharp half (`PsiLittleO`) remains deep RH proper.
