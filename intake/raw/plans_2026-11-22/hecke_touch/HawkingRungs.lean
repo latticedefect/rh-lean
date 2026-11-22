@@ -584,4 +584,150 @@ theorem horizon_speed :
   · rw [show 1 + Real.goldenRatio ^ 2 - 1 = Real.goldenRatio ^ 2 by ring, Real.sqrt_sq hp.le, one_div]
   · rw [show 1 + Real.goldenRatio⁻¹ ^ 2 - 1 = Real.goldenRatio⁻¹ ^ 2 by ring, Real.sqrt_sq (inv_nonneg.2 hp.le)]
 
+/-! ## The external field compressed: the rest rung is the near-BPS limit -/
+
+/-- **The compressed temperature along the ladder**: for `D > 2`, `κ(D)/(1 − Ω(D)) = (t + 1)/(t(t² + t + 2))` with
+`t = √(D − 1)`. In Hawking's factor `e^{2π(ω − mΩ)/κ}` the rotation `Ω` is the external field (the chemical potential of the
+charge `m`), and this ratio is the temperature measured against how far that field is from `1`. -/
+theorem compressed_ratio {D : ℝ} (hD : 2 < D) :
+    kap D / (1 - omg D) = (Real.sqrt (D - 1) + 1) / (Real.sqrt (D - 1) * (Real.sqrt (D - 1) ^ 2 + Real.sqrt (D - 1) + 2)) := by
+  obtain ⟨t, ht, hs, hdef⟩ : ∃ t : ℝ, 1 < t ∧ t ^ 2 = D - 1 ∧ Real.sqrt (D - 1) = t :=
+    ⟨_, RH.HawkingPage.one_lt_sqrt hD, Real.sq_sqrt (by linarith), rfl⟩
+  have hD' : D = t ^ 2 + 1 := by linarith
+  have ht0 : t ≠ 0 := by linarith
+  have h1 : t - 1 ≠ 0 := by linarith
+  have h4 : t ^ 2 + t + 2 ≠ 0 := by nlinarith
+  have h5 : t ^ 2 + 1 ≠ 0 := by positivity
+  have e1 : kap D = (t - 1) * (t + 1) / ((t ^ 2 + 1) * t ^ 2) := by
+    unfold kap; rw [hD']; congr 1 <;> ring
+  have e2 : 1 - omg D = (t - 1) * (t ^ 2 + t + 2) / ((t ^ 2 + 1) * t) := by
+    unfold omg; rw [hdef, hD']; field_simp; ring
+  rw [e1, e2, hdef]
+  field_simp
+
+/-- **Compressing the rung to the rest rung is the paper's near-BPS limit**: as `D → 2⁺`, `κ → 0` (`kap_cold`), `Ω → 1`
+(`omg_cont`), and `κ/(1 − Ω) → ½`, so the compressed temperature `T/(1 − Ω) = κ/(2π(1 − Ω))` tends to `1/(4π)`: the limit
+`T → 0`, `Ω → 1`, `T/(1 − Ω)` fixed of the Hawking–Page paper's eq. (69). -/
+theorem compressed_rest : Tendsto (fun D => kap D / (1 - omg D)) (𝓝[>] 2) (𝓝 (1 / 2)) := by
+  have hs : Tendsto (fun D : ℝ => Real.sqrt (D - 1)) (𝓝[>] 2) (𝓝 1) := by
+    have hc : ContinuousAt (fun D : ℝ => Real.sqrt (D - 1)) 2 :=
+      Real.continuous_sqrt.continuousAt.comp (continuousAt_id.sub continuousAt_const)
+    have h1 : Real.sqrt (2 - 1) = 1 := by norm_num
+    simpa [h1] using hc.tendsto.mono_left nhdsWithin_le_nhds
+  have hf : Tendsto (fun t : ℝ => (t + 1) / (t * (t ^ 2 + t + 2))) (𝓝 1) (𝓝 (1 / 2)) := by
+    have hc : ContinuousAt (fun t : ℝ => (t + 1) / (t * (t ^ 2 + t + 2))) 1 := by
+      refine (continuousAt_id.add continuousAt_const).div
+        (continuousAt_id.mul (((continuousAt_id.pow 2).add continuousAt_id).add continuousAt_const)) ?_
+      norm_num
+    convert hc.tendsto using 2
+    norm_num
+  refine (hf.comp hs).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with D hD
+  exact (compressed_ratio hD).symm
+
+/-- **The compressed field on the ladder never reaches `φ`**: for `D > 2`, `κ(D)/(1 − Ω(D)) < ½`, so the compressed
+Boltzmann factor of a mode at the BPS bound `ω = m`, `e^{−2πm(1 − Ω)/κ}`, is below `e^{−4πm}` (`≈ 3.5·10⁻⁶` per unit
+charge). The golden decoupled sectors of the paper's table 3 sit at `x̃_H = φ⁻² ≈ 0.38`: the ladder's own compression does not
+produce it. -/
+theorem compressed_lt_half {D : ℝ} (hD : 2 < D) : kap D / (1 - omg D) < 1 / 2 := by
+  rw [compressed_ratio hD]
+  have ht := RH.HawkingPage.one_lt_sqrt hD
+  set t := Real.sqrt (D - 1)
+  have ht0 : 0 < t := by linarith
+  rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
+  nlinarith [mul_pos ht0 ht0, mul_pos (mul_pos ht0 ht0) ht0]
+
+/-- **Below the rest rung the compressed field runs through every value**: for `1 < D < 2`, with the outer horizon `½`
+(`low_horizons`), `κ₊ = (2 − D)/D`, `Ω₊ = a/(r₊² + a²) = 2√(D − 1)/D`, and `κ₊/(1 − Ω₊) = (1 + t)/(1 − t) = −1/y_D`
+(`t = √(D − 1)`, `y_D = RH.HawkingPage.yRung D < 0`). So the compressed Boltzmann factor at the BPS bound,
+`e^{−2πm(1 − Ω₊)/κ₊}`, is `e^{−2πm|y_D|}`: it runs from `e^{−2πm}` at `1D` up to `1` at the rest rung. -/
+theorem compressed_low {D : ℝ} (h1 : 1 < D) (h2 : D < 2) :
+    (2 - D) / D / (1 - 2 * Real.sqrt (D - 1) / D) = (1 + Real.sqrt (D - 1)) / (1 - Real.sqrt (D - 1)) ∧
+      (1 + Real.sqrt (D - 1)) / (1 - Real.sqrt (D - 1)) = -1 / RH.HawkingPage.yRung D := by
+  obtain ⟨t, ht0, ht1, hs, hdef⟩ : ∃ t : ℝ, 0 < t ∧ t < 1 ∧ t ^ 2 = D - 1 ∧ Real.sqrt (D - 1) = t := by
+    refine ⟨_, Real.sqrt_pos.2 (by linarith), ?_, Real.sq_sqrt (by linarith), rfl⟩
+    rw [Real.sqrt_lt' one_pos]; linarith
+  have hD' : D = t ^ 2 + 1 := by linarith
+  unfold RH.HawkingPage.yRung
+  rw [hdef, hD']
+  have a1 : 1 - t ≠ 0 := by linarith
+  have a2 : t - 1 ≠ 0 := by linarith
+  have a3 : t ^ 2 + 1 ≠ 0 := by positivity
+  have a4 : 1 - 2 * t / (t ^ 2 + 1) = (1 - t) ^ 2 / (t ^ 2 + 1) := by field_simp; ring
+  refine ⟨?_, ?_⟩
+  · rw [a4]
+    have a5 : (1 - t) ^ 2 ≠ 0 := pow_ne_zero 2 a1
+    field_simp
+    ring
+  · field_simp
+    ring
+
+/-- **`φ` reached by going down**: at the lower golden rung `D = 1 + φ⁻²` the compressed ratio is `φ³`; and at the rung
+`t = (π − log φ)/(π + log φ)` (`D ≈ 1.539`, where `|y_D| = (log φ)/π`) the compressed Boltzmann factor per unit charge is
+`e^{−2π(1 − t)/(1 + t)} = φ⁻²`, the Hagedorn point of the paper's golden decoupled sectors. Above the rest rung it is never
+reached (`compressed_lt_half`). -/
+theorem compressed_golden :
+    (1 + Real.goldenRatio⁻¹) / (1 - Real.goldenRatio⁻¹) = Real.goldenRatio ^ 3 ∧
+      Real.exp (-(2 * Real.pi * (1 - (Real.pi - Real.log Real.goldenRatio) / (Real.pi + Real.log Real.goldenRatio)) /
+        (1 + (Real.pi - Real.log Real.goldenRatio) / (Real.pi + Real.log Real.goldenRatio)))) =
+        Real.goldenRatio⁻¹ ^ 2 ∧
+      0 < (Real.pi - Real.log Real.goldenRatio) / (Real.pi + Real.log Real.goldenRatio) ∧
+      (Real.pi - Real.log Real.goldenRatio) / (Real.pi + Real.log Real.goldenRatio) < 1 := by
+  have hg := Real.goldenRatio_sq
+  have hp := Real.goldenRatio_pos
+  have hL : 0 < Real.log Real.goldenRatio := Real.log_pos Real.one_lt_goldenRatio
+  have hLpi : Real.log Real.goldenRatio < Real.pi := by
+    have : Real.goldenRatio < 2 := by
+      have := Real.goldenRatio_lt_two; linarith
+    have h2 : Real.log Real.goldenRatio < Real.log 2 := Real.log_lt_log hp this
+    have h3 : Real.log 2 < 1 := by
+      have := Real.log_two_lt_d9; linarith
+    linarith [Real.pi_gt_three]
+  have hpi := Real.pi_pos
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · generalize Real.goldenRatio = g at hg hp
+    have hinv : g⁻¹ = g - 1 := by field_simp; nlinarith [hg]
+    rw [hinv]
+    have h2 : 1 - (g - 1) ≠ 0 := by nlinarith [hg]
+    rw [div_eq_iff h2]
+    nlinarith [hg]
+  · have e : 2 * Real.pi * (1 - (Real.pi - Real.log Real.goldenRatio) / (Real.pi + Real.log Real.goldenRatio)) /
+        (1 + (Real.pi - Real.log Real.goldenRatio) / (Real.pi + Real.log Real.goldenRatio)) =
+        2 * Real.log Real.goldenRatio := by
+      have hne : Real.pi + Real.log Real.goldenRatio ≠ 0 := by linarith
+      field_simp
+      ring
+    rw [e, show -(2 * Real.log Real.goldenRatio) = Real.log (Real.goldenRatio⁻¹ ^ 2) by
+      rw [Real.log_pow, Real.log_inv]; push_cast; ring, Real.exp_log (by positivity)]
+  · exact div_pos (by linarith) (by linarith)
+  · rw [div_lt_one (by linarith)]; linarith
+
+/-- **`1D`: the field is off**: at `D = 1` the rung's hole has `a = 0`, outer horizon `½`, `κ₊ = 1` and `Ω₊ = 0`, so the
+compressed ratio `κ₊/(1 − Ω₊)` is `1` and the compressed weight per unit charge is `e^{−2π}`. -/
+theorem one_dim :
+    Real.sqrt (1 - 1) / 2 = 0 ∧ RH.KerrComplexTime.rp (1 / 4) (Real.sqrt (1 - 1) / 2) = 1 / 2 ∧
+      RH.KerrComplexTime.kp (1 / 4) (Real.sqrt (1 - 1) / 2) = 1 := by
+  have h := low_horizons (D := 1) le_rfl (by norm_num)
+  norm_num at h ⊢
+  exact ⟨h.1, h.2.2⟩
+
+/-- **`0D`: the compressed weight is a closed clock**: continuing `t = √(D − 1)` to `D = 0` gives `t = i`; there `y = i`
+(`(t − 1)/(t + 1)`), the compressed ratio `(1 + t)/(1 − t) = −1/y` is `i`, a pure phase, and the compressed Boltzmann factor
+of a mode of integer charge `m`, `e^{−2πm/(κ/(1 − Ω))}`, is `e^{2πim} = 1`. -/
+theorem zero_dim (m : ℤ) :
+    (Complex.I - 1) / (Complex.I + 1) = Complex.I ∧ (1 + Complex.I) / (1 - Complex.I) = Complex.I ∧
+      -1 / Complex.I = Complex.I ∧ Complex.exp (-(2 * Real.pi * m) / Complex.I) = 1 := by
+  have h1 : Complex.I + 1 ≠ 0 := by
+    intro h; have := congrArg Complex.re h; simp at this
+  have h2 : 1 - Complex.I ≠ 0 := by
+    intro h; have := congrArg Complex.re h; simp at this
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [div_eq_iff h1]; ring_nf; rw [Complex.I_sq]; ring
+  · rw [div_eq_iff h2]; ring_nf; rw [Complex.I_sq]; ring
+  · rw [div_eq_iff Complex.I_ne_zero]; ring_nf; rw [Complex.I_sq]
+  · have e : -(2 * (Real.pi : ℂ) * m) / Complex.I = m * (2 * Real.pi * Complex.I) := by
+      rw [div_eq_iff Complex.I_ne_zero]; ring_nf; rw [Complex.I_sq]; ring
+    rw [e]
+    exact Complex.exp_int_mul_two_pi_mul_I m
+
 end RH.HawkingRungs

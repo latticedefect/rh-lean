@@ -1135,7 +1135,7 @@ Also in the paper, left out of the list above on the first pass:
 
 **The Lean.** `HawkingRungs.lean` (namespace `RH.HawkingRungs`) is built by `build_hawking.sh`, about 6 s, against `ErgoTemp`
 and `Vendor.Whole.Nov16.HawkingPage`. `HawkingRungs.out`: no errors, no `sorry`, all 36 printed theorems on
-`[propext, Classical.choice, Quot.sound]` (the first 17 are listed here, the rest in the next section).
+`[propext, Classical.choice, Quot.sound]` (the first 17 are listed here, the rest in the next two sections; 43 in all).
 - Hawking's mechanism:
   - `hawking_continuation`: `|x^{iγ}| = 1` and `|(−x)^{iγ}| = e^{−πγ}` on the principal branch. That is (2.21) at
     `γ = ω/κ`, and the same object as a zero clock.
@@ -1214,4 +1214,37 @@ Reading (not in Lean).
   `D ↦ 4 − D` (time reversal on the AdS side).
 - **None of it reaches the open input.** `RungDefinite D` for `2 < D < 4` is RH, and by `rungDefinite_reflect` the band
   `0 < D < 2` is the same statement.
+
+## `φ` as the compressed external field, down to `1D` and `0D` (`HawkingRungs.lean`; Tom: "assume phi is the external feild that has been compressed", "it does down further", "1 dimeions of 0 dimensions")
+
+Reading taken: in Hawking's factor `e^{2π(ω − mΩ)/κ}`, the horizon's rotation `Ω` is the external field (the chemical
+potential of the charge `m`). Compressing it is the Hawking–Page paper's near-BPS limit (69): `T → 0`, `Ω → 1`, `T/(1 − Ω)`
+fixed. The golden decoupled sectors of its table 3 sit at the compressed fugacity `x̃_H = φ⁻²`. 7 more theorems, 43 in all, on
+the standard axioms:
+- `compressed_ratio`: for `D > 2`, `κ/(1 − Ω) = (t + 1)/(t(t² + t + 2))` with `t = √(D − 1)`.
+- `compressed_rest`: it tends to `½` as `D → 2⁺`. **Compressing the rung to the rest rung is exactly the near-BPS limit**, with
+  compressed temperature `1/(4π)`.
+- `compressed_lt_half`: for `D > 2` it stays below `½`, so the compressed weight at the BPS bound is below `e^{−4πm}`
+  (`≈ 3.5·10⁻⁶` per unit charge). Above the rest rung the compressed field never reaches `φ⁻²`.
+- `compressed_low`: going down further (`1 < D < 2`, outer horizon `½`), `κ₊/(1 − Ω₊) = (1 + t)/(1 − t) = −1/y_D`, so the
+  compressed weight is `e^{−2πm|y_D|}`. It runs from `1` at the rest rung down to `e^{−2πm}` at `1D`, so it passes every value.
+- `compressed_golden`: at the lower golden rung `1 + φ⁻²` the ratio is `φ³`. At `t = (π − log φ)/(π + log φ)` (`D ≈ 1.539`,
+  `|y_D| = (log φ)/π`) the compressed weight per unit charge is exactly `φ⁻²`, the golden sectors' Hagedorn point.
+- `one_dim`: at `1D`, `a = 0`, the outer horizon is `½`, and `κ₊ = 1`, `Ω₊ = 0`. The field is off, the ratio is `1`, the weight
+  is `e^{−2π}`.
+- `zero_dim`: at `0D`, `t = i`, `y = i`, and the compressed ratio is `i`. The compressed weight of an integer charge is
+  `e^{2πim} = 1`: the Boltzmann factor becomes a closed clock.
+
+Quick numbers (python, by hand in the session): `κ/(1 − Ω) = 0.49997, 0.38446, 0.31530, 0.25946, 0.23430` at
+`D = 2.0001, 2.5, 3, 1 + φ², 4`.
+
+Reading (not in Lean).
+- **`φ` is reachable only below the rest rung.** Above it the compression is capped at `½`. Below it every compressed fugacity
+  occurs, `φ⁻²` at one rung.
+- **That rung is not a golden point of the ladder.** It is fixed by `log φ/π`, so its `D ≈ 1.539` is not `1 + φ⁻²`.
+- **The units are not matched.** The comparison takes the charge `m` and the decoupled theory's energy unit to be the same,
+  which is not established.
+- **At `0D` the temperature is imaginary.** The thermal weight becomes a pure phase, the same object as a zero clock `x^{iγ}`.
+  No statement about the zeros follows from it.
+- **The open input is unchanged.** It is `RungDefinite D` on `2 < D < 4`, equivalently on `0 < D < 2`.
 

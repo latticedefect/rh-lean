@@ -174,7 +174,10 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       Hagedorn point (hagedorn_one), the Polyakov mass is largest at D = 2 (polyakovMass_le_one), the horizons swap and the
       horizon turns at c only at D = 2, at 1/φ on the golden rungs (low_horizons, horizon_speed); Born with unitarity allows
       only fermion-sign modes where κ < 0 (born_ward); the first law holds along the ladder (first_law_high, first_law_low);
-      none proves a rung definite; deep RH for almost every x, intake RH.AlmostDeep, standard axioms: under GRH, for every ε > 0 the
+      with φ as the compressed external field (Ω in Hawking's factor), the rest rung is the near-BPS limit, κ/(1 − Ω) → ½
+      (compressed_rest), capped below ½ above it (compressed_lt_half) and running through every value below it, φ⁻² at one
+      rung (compressed_low, compressed_golden), with 0D a closed clock e^{2πim} = 1 (zero_dim); none proves a rung definite;
+      deep RH for almost every x, intake RH.AlmostDeep, standard axioms: under GRH, for every ε > 0 the
       x > 1 with |ψ₀(χ, x)| > ε √x log x have finite logarithmic measure (deepRH_almost_every, Cramér's mean square on dyadic
       blocks: block_sq_le, pair_le, expSum_sq_le), so what is open is the exceptional set itself; squashing the zeros' heights, intake RH.SquashHeight, standard axioms: under GRH the zero sum cut
       at H(x) with log² H = o(log x) is o(√x log x) (squash_littleO) and the pixel flowed for time δ(x) with δ log x → ∞ tends
