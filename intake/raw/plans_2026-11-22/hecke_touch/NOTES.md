@@ -964,3 +964,42 @@ Theorems:
 
 Reading (not in Lean): flipping the flow sends `δ` to `−δ` and fixes only `δ = 0`, the stopped (extremal, cold) hole. Every
 `δ > 0` is proved, with the price `1/δ`. Deep RH is removing that `1/δ`, the uniform limit at the stopping point.
+
+## The outside tree's `GL_d` joined to the dimension ladder (`GreenLadder.lean`; Tom: "do we have D linked up to apolog's towers", "can you join it please and see where it goes")
+
+`GreenLadder.lean` (namespace `RH.GreenLadder`) is built by `build_greenladder.sh`, about 40 s.
+- The script compiles the door file `alpo_topshape/TopKerr.lean` and this folder's `RungsTouch.lean` to oleans, then elaborates
+  this file against them and `RH_DeepEquiv`.
+- `GreenLadder.out`: no errors, no `sorry`, all 11 printed theorems on `[propext, Classical.choice, Quot.sound]`.
+
+On the ladder of a prime `g` the photon at `i` touches has energy `gⁱ + 1` and momentum `gⁱ − 1`.
+- `mass_shell`: `E² − P² = 4gⁱ`.
+- `energy_touch`, `momentum_touch`: `E = 2√gⁱ cosh(i · touch(g + 1))`, `P = 2√gⁱ sinh(i · touch(g + 1))`.
+- `rung_of_touches`: `i` touches is the rung `D = 2i + 2`, horizons `i + ½` and `½` (`RH.Bootstrap.Kerr.rung_horizons` at
+  `p = 2i + 1`).
+- `green_degree_ladder`: the outside tree's Green degrees for `GL_d(𝔽_g)` are `Π_{1 ≤ i < d} (gⁱ − 1)`, the photon's momenta on
+  the rungs `4, 6, …, 2d` (from `RH.AlpoTopKerr.green_degree_touch`).
+- `green_top_rung`: the top factor is the rung `D = 2d`.
+- `gl_one_rest`: `GL₁` is the rest rung, with momentum 0, energy 2 (all mass) and touch 0 (`RungsTouch.touch_two`).
+- `gl_one_deepRH`: the rest rung, side by side with `DeepEquiv.deepRH_iff`, where deep RH for the Dirichlet characters is
+  `DeepRHPrimitive`.
+- `flip_odd`, `flip_even`, `flip_ladder`: the flip `g ↦ −g` sends the momentum at an odd rung to minus the energy and keeps the
+  even rungs. On the whole ladder it gives the alternating product `Π (gⁱ − (−1)ⁱ)` up to signs. The rest rung (`i = 0`) is
+  even, so the flip fixes it.
+
+Where it goes (reading, not in Lean):
+
+| outside group | rung `D` | photon | ours |
+|---|---|---|---|
+| `GL₁` | 2 | at rest: momentum 0, touch 0, the extremal (cold, stopped) hole | deep RH, the one open statement |
+| `GL₂` | 4 | one touch | weight 2: the icosian tower, every smoothed result (the `3/2` = outer horizon) |
+| `GL_d` | `2d` | `d − 1` touches; Green's degree = momenta of rungs `4 … 2d` | the outside construction's input |
+
+- The flip `g ↦ −g` is Ennola duality, `GL_d(q)` against `U_d(q)`. `Π (gⁱ − (−1)ⁱ)` is the product in the order of the
+  unitary groups the outside construction uses. On the odd rungs it swaps the photon's `sinh` and `cosh`, a quarter-turn of its
+  rapidity (compare `RH.ModeClock.wick_photon`).
+- Both flips met today fix deep RH's place. Time's flip `δ ↦ −δ` fixes the stopped hole `δ = 0`. The flip `g ↦ −g` fixes the
+  rest rung.
+- So the join does not give a new handle on the zeros' clocks. It says deep RH is the `GL₁` question at the rest rung, and
+  every proof here lives one rung up at `GL₂`. Mathlib's `Matrix.card_GL_field` would put the whole order of `GL_d(𝔽_g)` on the
+  ladder too, as `g^{d(d−1)/2}` times the momenta up to rung `2d + 2`. That is not done.
