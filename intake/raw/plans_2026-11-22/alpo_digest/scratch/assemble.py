@@ -96,6 +96,15 @@ for d in doors:
             vacuous.add(d["name"])
 print("doors with a one-variable bound over all of R or N as a hypothesis:", len(vacuous),
       dict(collections.Counter(n.split(".")[1] for n in vacuous)))
+# the appendix's mark: doors whose false hypothesis is refuted in Lean (intake RH.VacuousDoors, checked against the binder)
+VAC = os.path.join(ROOT, "intake/raw/plans_2026-11-22/vacuous_doors/VacuousDoors.out")
+lean_vac = set()
+if os.path.exists(VAC):
+    out_ = open(VAC).read()
+    if not re.search(r"\berror\b", out_):
+        lean_vac = {m.group(1) for m in re.finditer(r"VACUOUS (\S+) \d+ \S+", out_)}
+print("doors marked vacuous in Lean (VacuousDoors.out):", len(lean_vac), "; of the scan's", len(vacuous), "all marked:",
+      vacuous <= lean_vac)
 for f_, c in false_forms.most_common():
     print("   ", c, f_)
 
@@ -118,7 +127,7 @@ if len(sys.argv) > 1:
             t = sum(1 for r in rs if r["grade"] == "T")
             parts = [f"{r['k']}:{r['grade']}/{r['code']}" for r in rs if r["grade"] != "T"]
             tags = [dates.get(d["name"], "?")[:10]] + (["LIVE"] if d["live"] else []) + \
-                   (["vacuous"] if d["name"] in vacuous else [])
+                   (["vacuous"] if d["name"] in lean_vac else [])
             body = " ".join(parts) if parts else "no hypothesis with content"
             out.write(f"- `{d['name']}` ({', '.join(tags)}): {body}" + (f" (+{t} T)" if t else "") + "\n")
     out.close()

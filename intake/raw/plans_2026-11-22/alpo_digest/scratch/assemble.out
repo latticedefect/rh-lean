@@ -3,6 +3,7 @@ rows by grade {'E': 647, 'T': 1569, 'S': 91, 'W': 27, 'N': 21, 'O': 297, 'M': 6}
 S/W/M/N rows by code and grade [(('A1', 'M'), 5), (('A2', 'W'), 26), (('A3', 'S'), 91), (('A3', 'W'), 1), (('E2', 'M'), 1), (('H1', 'N'), 4), (('Z', 'N'), 17)]
 doors before the first commit naming the outside proof (2026-11-20 09:59): 597 after: ['RH.AlpoClose.leaf_of_everyCharacter', 'RH.AlpoClose.riemannHypothesis_of_everyCharacter', 'RH.GzDoor.riemannHypothesis_of_Gz_bound', 'RH.StepanovM5.riemannHypothesis_of_auxiliaries']
 doors with a one-variable bound over all of R or N as a hypothesis: 101 {'WiringAuto': 101}
+doors marked vacuous in Lean (VacuousDoors.out): 129 ; of the scan's 101 all marked: True
     20 ∀ (n : ℕ), 2 ≤ n
     19 ∀ (x : ℝ), 1 < x ^ Real.goldenRatio
     18 ∀ (y : ℝ), 1 < y

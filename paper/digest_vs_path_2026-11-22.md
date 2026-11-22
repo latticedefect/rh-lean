@@ -236,12 +236,15 @@ and every line numbered as in `dag/ROUTES.md`.
 
 No hypothesis of any door is graded S, W or M on B1, B2, C1, C2, D1, E1, E3, F1, F2, G1, H1 or I1.
 
-**Vacuous doors.** 101 of the 250 doors of `RH.WiringAuto` have a hypothesis that is a bound in one variable over all of `ℝ`
-or `ℕ` with nothing else in it, false at one point: `∀ (n : ℕ), 2 ≤ n` (20 doors), `∀ (x : ℝ), 1 < x ^ Real.goldenRatio`
-(19), `∀ (y : ℝ), 1 < y` (18), `∀ (x : ℝ), x ≤ 17 / 10` (6), and 28 other forms (`scratch/assemble.out`). This count is
-an exact scan of the hypothesis text, not a grader's reading; each such door proves RH from a false premise and says
-nothing. The graders flag about forty more `RH.WiringAuto` doors whose false hypothesis is not of this one-variable shape
-(every function a window, `D′ < D′`, `door_339`); those were not checked here.
+**Vacuous doors.** 129 of the 250 doors of `RH.WiringAuto` take a false hypothesis, refuted in Lean: intake `RH.VacuousDoors`
+(`intake/raw/plans_2026-11-22/vacuous_doors/VacuousDoors.lean`, 48 refutations on the standard axioms, `VacuousDoors.out`),
+whose command `#hyp_refuted` checks that each refuted statement is the door's own binder. 101 of them were found by an exact
+scan of the hypothesis text, a bound in one variable over all of `ℝ` or `ℕ`: `∀ (n : ℕ), 2 ≤ n` (20 doors),
+`∀ (x : ℝ), 1 < x ^ Real.goldenRatio` (19), `∀ (y : ℝ), 1 < y` (18), `∀ (x : ℝ), x ≤ 17 / 10` (6), and 28 other forms
+(`scratch/assemble.out`); the rest from the graders' flags ("every function is a window", rung statements false at
+`ζ(−2) = 0`, `D′ < D′`). Each proves RH from a false premise and says nothing; `dag/ROUTES.md` now marks them VACUOUS, and the
+appendix below. Four more (`door_298`, `door_499`, `door_506`, `door_522`) have a hypothesis that reads false but was not
+refuted (`vacuous_doors/NOTES.md`).
 
 **On the grading.** The grades are four readers' judgement against `scratch/digest_map.md`, not Lean facts. They differ in
 one known way: a false hypothesis was graded O by one reader and T by another, so the O and T counts mix it. The W, M and N rows
@@ -349,9 +352,8 @@ equidistribution, the rank-one integers by a linear term, Weil positivity by bei
 
 - **The grades** are four readers' judgement against `scratch/digest_map.md`, not Lean facts (§6). The S, W, M and N rows
   were read again here; the E, O and T rows were not, one by one.
-- **The vacuous doors.** The 101 are an exact scan of the hypothesis text; that each such hypothesis is false is elementary
-  (a bound in one variable over all of `ℝ` or `ℕ`, false at one point) and was not proved in Lean here. The about forty more
-  the graders flag were not checked.
+- **The vacuous doors.** The 129 are refuted in Lean (§6); four whose hypothesis reads false are not
+  (`door_298`, `door_499`, `door_506`, `door_522`), and no door outside `RH.WiringAuto` was found vacuous.
 - **The outside tree** below the statements the digest names was not read, by the rule of 2026-11-21.
 - **Seth Schultz's work:** V320's proofs, its Claude review and its evidence logs were not read; V306–V318 are read only in
   part in the record (`lattice_collab/NOTES.md`).
@@ -368,7 +370,7 @@ equidistribution, the rank-one integers by a linear term, Weil positivity by bei
 ## Appendix: every door of `dag/ROUTES.md` §2
 
 Each door with the date its module entered the record and, for every hypothesis with content, `k:grade/code` (k its
-position among the door's hypothesis lines); `(+n T)` counts its binders and side conditions. The hypotheses' text and a
+position among the door's hypothesis lines); `(+n T)` counts its binders and side conditions; `vacuous` marks a door with a hypothesis refuted in Lean (§6). The hypotheses' text and a
 note on each are in `scratch/doors_vs_digest.tsv`.
 
 **`RH.Stitch`** (1)
@@ -975,23 +977,23 @@ note on each are in `scratch/doors_vs_digest.tsv`.
 - `RH.WiringAuto.door_104` (2026-11-15): 3:S/A3 (+2 T)
 - `RH.WiringAuto.door_105` (2026-11-15): 3:S/A3 (+2 T)
 - `RH.WiringAuto.door_106` (2026-11-15): 3:S/A3 (+2 T)
-- `RH.WiringAuto.door_107` (2026-11-15): 3:O/Z (+2 T)
+- `RH.WiringAuto.door_107` (2026-11-15, vacuous): 3:O/Z (+2 T)
 - `RH.WiringAuto.door_108` (2026-11-15, vacuous): 1:O/Z 2:O/Z
 - `RH.WiringAuto.door_11` (2026-11-15): 1:E/Z
 - `RH.WiringAuto.door_110` (2026-11-15, vacuous): 1:S/A3 2:O/Z 3:O/Z
 - `RH.WiringAuto.door_111` (2026-11-15, vacuous): 1:O/Z 2:O/Z
 - `RH.WiringAuto.door_112` (2026-11-15, vacuous): 1:E/Z 2:O/Z 3:O/Z
 - `RH.WiringAuto.door_113` (2026-11-15, vacuous): 1:O/Z 2:O/Z 3:O/Z
-- `RH.WiringAuto.door_114` (2026-11-15): 1:O/Z
+- `RH.WiringAuto.door_114` (2026-11-15, vacuous): 1:O/Z
 - `RH.WiringAuto.door_115` (2026-11-15, vacuous): 1:O/Z 2:O/Z
 - `RH.WiringAuto.door_116` (2026-11-15, vacuous): 1:S/A3 2:O/Z
-- `RH.WiringAuto.door_117` (2026-11-15): 1:O/Z
-- `RH.WiringAuto.door_118` (2026-11-15): 1:O/Z
+- `RH.WiringAuto.door_117` (2026-11-15, vacuous): 1:O/Z
+- `RH.WiringAuto.door_118` (2026-11-15, vacuous): 1:O/Z
 - `RH.WiringAuto.door_119` (2026-11-15, vacuous): 1:O/Z 2:O/Z
 - `RH.WiringAuto.door_126` (2026-11-15): 1:E/Z 2:E/Z
 - `RH.WiringAuto.door_13` (2026-11-15): 1:E/Z 2:E/Z
 - `RH.WiringAuto.door_14` (2026-11-15): 1:E/Z 2:E/Z
-- `RH.WiringAuto.door_148` (2026-11-15): 1:O/Z 2:E/Z
+- `RH.WiringAuto.door_148` (2026-11-15, vacuous): 1:O/Z 2:E/Z
 - `RH.WiringAuto.door_158` (2026-11-15): 1:E/Z
 - `RH.WiringAuto.door_160` (2026-11-15): 1:O/Z 2:E/Z 3:E/Z
 - `RH.WiringAuto.door_162` (2026-11-15, vacuous): 1:O/Z 2:O/Z
@@ -1020,7 +1022,7 @@ note on each are in `scratch/doors_vs_digest.tsv`.
 - `RH.WiringAuto.door_195` (2026-11-15): 2:E/Z (+5 T)
 - `RH.WiringAuto.door_196` (2026-11-15): 2:E/Z 5:O/Z (+5 T)
 - `RH.WiringAuto.door_199` (2026-11-15): 2:E/Z 5:O/Z (+3 T)
-- `RH.WiringAuto.door_2` (2026-11-15): 1:O/Z
+- `RH.WiringAuto.door_2` (2026-11-15, vacuous): 1:O/Z
 - `RH.WiringAuto.door_200` (2026-11-15, vacuous): 2:O/Z 5:O/Z 6:O/Z (+3 T)
 - `RH.WiringAuto.door_201` (2026-11-15, vacuous): 2:O/Z 5:E/Z 6:O/Z (+3 T)
 - `RH.WiringAuto.door_202` (2026-11-15, vacuous): 2:O/Z 5:S/A3 6:O/Z (+3 T)
@@ -1050,7 +1052,7 @@ note on each are in `scratch/doors_vs_digest.tsv`.
 - `RH.WiringAuto.door_235` (2026-11-15): 1:E/Z 4:S/A3 (+2 T)
 - `RH.WiringAuto.door_236` (2026-11-15): 1:E/Z 4:E/Z (+2 T)
 - `RH.WiringAuto.door_237` (2026-11-15): 1:E/Z 4:E/Z (+2 T)
-- `RH.WiringAuto.door_238` (2026-11-15): 1:E/Z 4:O/Z (+2 T)
+- `RH.WiringAuto.door_238` (2026-11-15, vacuous): 1:E/Z 4:O/Z (+2 T)
 - `RH.WiringAuto.door_240` (2026-11-15): 1:E/Z 4:E/Z (+2 T)
 - `RH.WiringAuto.door_241` (2026-11-15): 1:E/Z 4:E/Z (+2 T)
 - `RH.WiringAuto.door_242` (2026-11-15): 1:E/Z 4:O/Z 5:E/Z (+2 T)
@@ -1094,14 +1096,14 @@ note on each are in `scratch/doors_vs_digest.tsv`.
 - `RH.WiringAuto.door_295` (2026-11-15): 1:S/A3
 - `RH.WiringAuto.door_297` (2026-11-15): 1:E/Z 2:E/Z 3:E/Z
 - `RH.WiringAuto.door_298` (2026-11-15): 1:E/Z 2:E/Z 3:E/Z 4:O/Z
-- `RH.WiringAuto.door_3` (2026-11-15): 2:O/Z 3:E/Z 4:E/Z (+1 T)
+- `RH.WiringAuto.door_3` (2026-11-15, vacuous): 2:O/Z 3:E/Z 4:E/Z (+1 T)
 - `RH.WiringAuto.door_306` (2026-11-15): 1:E/Z 2:O/Z 3:E/Z 4:E/Z
 - `RH.WiringAuto.door_316` (2026-11-15): 1:E/Z 2:N/H1 3:O/Z
-- `RH.WiringAuto.door_318` (2026-11-15): 1:E/Z 2:O/Z
-- `RH.WiringAuto.door_319` (2026-11-15): 1:E/Z 2:O/Z
+- `RH.WiringAuto.door_318` (2026-11-15, vacuous): 1:E/Z 2:O/Z
+- `RH.WiringAuto.door_319` (2026-11-15, vacuous): 1:E/Z 2:O/Z
 - `RH.WiringAuto.door_32` (2026-11-15, vacuous): 1:E/Z 2:S/A3 3:O/Z 4:O/Z
 - `RH.WiringAuto.door_320` (2026-11-15): 1:E/Z 2:O/Z
-- `RH.WiringAuto.door_321` (2026-11-15): 1:O/Z 3:O/Z 4:E/Z 5:E/Z (+1 T)
+- `RH.WiringAuto.door_321` (2026-11-15, vacuous): 1:O/Z 3:O/Z 4:E/Z 5:E/Z (+1 T)
 - `RH.WiringAuto.door_322` (2026-11-15, vacuous): 1:O/Z 2:O/Z 3:E/Z 4:E/Z
 - `RH.WiringAuto.door_323` (2026-11-15, vacuous): 1:O/Z 2:O/Z 3:E/Z 4:E/Z
 - `RH.WiringAuto.door_324` (2026-11-15): 1:O/Z 3:E/Z (+1 T)
@@ -1112,12 +1114,12 @@ note on each are in `scratch/doors_vs_digest.tsv`.
 - `RH.WiringAuto.door_335` (2026-11-15): 1:S/A3
 - `RH.WiringAuto.door_337` (2026-11-15): 1:E/Z
 - `RH.WiringAuto.door_338` (2026-11-15, vacuous): 1:S/A3 (+1 T)
-- `RH.WiringAuto.door_339` (2026-11-15): 1:S/A3 2:W/A3
+- `RH.WiringAuto.door_339` (2026-11-15, vacuous): 1:S/A3 2:W/A3
 - `RH.WiringAuto.door_340` (2026-11-15): 6:S/A3 (+5 T)
 - `RH.WiringAuto.door_343` (2026-11-15): 1:E/Z
 - `RH.WiringAuto.door_348` (2026-11-15, vacuous): 1:E/Z 3:E/Z 4:E/Z (+1 T)
 - `RH.WiringAuto.door_362` (2026-11-15, vacuous): 1:E/Z 2:S/A3 (+1 T)
-- `RH.WiringAuto.door_372` (2026-11-15): 1:E/Z 3:E/Z (+1 T)
+- `RH.WiringAuto.door_372` (2026-11-15, vacuous): 1:E/Z 3:E/Z (+1 T)
 - `RH.WiringAuto.door_382` (2026-11-15, vacuous): 1:E/Z 2:E/Z (+1 T)
 - `RH.WiringAuto.door_384` (2026-11-15, vacuous): 1:E/Z 3:O/Z 4:E/Z 5:E/Z (+1 T)
 - `RH.WiringAuto.door_386` (2026-11-15, vacuous): 1:E/Z (+2 T)
@@ -1135,7 +1137,7 @@ note on each are in `scratch/doors_vs_digest.tsv`.
 - `RH.WiringAuto.door_402` (2026-11-15): 3:S/A3 (+2 T)
 - `RH.WiringAuto.door_403` (2026-11-15): 3:E/Z (+2 T)
 - `RH.WiringAuto.door_404` (2026-11-15): 3:E/Z (+2 T)
-- `RH.WiringAuto.door_405` (2026-11-15): no hypothesis with content (+3 T)
+- `RH.WiringAuto.door_405` (2026-11-15, vacuous): no hypothesis with content (+3 T)
 - `RH.WiringAuto.door_407` (2026-11-15): 3:E/Z (+2 T)
 - `RH.WiringAuto.door_408` (2026-11-15): 3:E/Z (+2 T)
 - `RH.WiringAuto.door_409` (2026-11-15): 4:E/Z (+3 T)
@@ -1151,31 +1153,31 @@ note on each are in `scratch/doors_vs_digest.tsv`.
 - `RH.WiringAuto.door_426` (2026-11-15): 3:E/Z (+2 T)
 - `RH.WiringAuto.door_427` (2026-11-15): 3:E/Z (+2 T)
 - `RH.WiringAuto.door_437` (2026-11-15): 1:E/Z 2:E/Z 3:E/Z
-- `RH.WiringAuto.door_440` (2026-11-15): 1:E/Z 2:E/Z (+1 T)
-- `RH.WiringAuto.door_453` (2026-11-15): 1:S/A3 (+1 T)
+- `RH.WiringAuto.door_440` (2026-11-15, vacuous): 1:E/Z 2:E/Z (+1 T)
+- `RH.WiringAuto.door_453` (2026-11-15, vacuous): 1:S/A3 (+1 T)
 - `RH.WiringAuto.door_461` (2026-11-15): 1:E/Z
 - `RH.WiringAuto.door_469` (2026-11-15, vacuous): 2:E/Z 3:E/Z (+2 T)
 - `RH.WiringAuto.door_472` (2026-11-15): 1:E/Z
-- `RH.WiringAuto.door_473` (2026-11-15): 1:E/Z 2:E/Z (+1 T)
-- `RH.WiringAuto.door_475` (2026-11-15): 1:O/Z 2:E/Z 3:E/Z 4:E/Z (+1 T)
-- `RH.WiringAuto.door_477` (2026-11-15): 1:E/Z 2:E/Z (+1 T)
+- `RH.WiringAuto.door_473` (2026-11-15, vacuous): 1:E/Z 2:E/Z (+1 T)
+- `RH.WiringAuto.door_475` (2026-11-15, vacuous): 1:O/Z 2:E/Z 3:E/Z 4:E/Z (+1 T)
+- `RH.WiringAuto.door_477` (2026-11-15, vacuous): 1:E/Z 2:E/Z (+1 T)
 - `RH.WiringAuto.door_48` (2026-11-15, vacuous): 1:E/Z 3:E/Z 4:E/Z (+2 T)
 - `RH.WiringAuto.door_480` (2026-11-15, vacuous): 1:E/Z (+2 T)
-- `RH.WiringAuto.door_483` (2026-11-15): 1:E/Z 2:E/Z (+1 T)
+- `RH.WiringAuto.door_483` (2026-11-15, vacuous): 1:E/Z 2:E/Z (+1 T)
 - `RH.WiringAuto.door_484` (2026-11-15): 1:E/Z
 - `RH.WiringAuto.door_485` (2026-11-15): 1:E/Z 2:E/Z
 - `RH.WiringAuto.door_487` (2026-11-15): 1:E/Z 2:E/Z
-- `RH.WiringAuto.door_489` (2026-11-15): 2:E/Z (+2 T)
-- `RH.WiringAuto.door_490` (2026-11-15): 2:E/Z (+2 T)
-- `RH.WiringAuto.door_492` (2026-11-15): 2:E/Z 5:E/Z 6:E/Z (+3 T)
+- `RH.WiringAuto.door_489` (2026-11-15, vacuous): 2:E/Z (+2 T)
+- `RH.WiringAuto.door_490` (2026-11-15, vacuous): 2:E/Z (+2 T)
+- `RH.WiringAuto.door_492` (2026-11-15, vacuous): 2:E/Z 5:E/Z 6:E/Z (+3 T)
 - `RH.WiringAuto.door_493` (2026-11-15, vacuous): 2:E/Z 4:E/Z 5:E/Z (+2 T)
 - `RH.WiringAuto.door_494` (2026-11-15, vacuous): 2:E/Z 4:E/Z 5:E/Z (+2 T)
 - `RH.WiringAuto.door_495` (2026-11-15): 2:E/Z 4:E/Z (+2 T)
 - `RH.WiringAuto.door_497` (2026-11-15): 1:S/A3 2:S/A3
 - `RH.WiringAuto.door_499` (2026-11-15): 1:E/Z (+1 T)
 - `RH.WiringAuto.door_5` (2026-11-15): 1:E/Z 2:E/Z
-- `RH.WiringAuto.door_500` (2026-11-15): no hypothesis with content (+1 T)
-- `RH.WiringAuto.door_501` (2026-11-15): 1:S/A3 (+1 T)
+- `RH.WiringAuto.door_500` (2026-11-15, vacuous): no hypothesis with content (+1 T)
+- `RH.WiringAuto.door_501` (2026-11-15, vacuous): 1:S/A3 (+1 T)
 - `RH.WiringAuto.door_502` (2026-11-15): 4:W/A2 (+3 T)
 - `RH.WiringAuto.door_505` (2026-11-15): 3:E/Z 5:E/Z 7:E/Z (+4 T)
 - `RH.WiringAuto.door_506` (2026-11-15): 3:E/Z 5:E/Z 7:E/Z (+5 T)
@@ -1194,8 +1196,8 @@ note on each are in `scratch/doors_vs_digest.tsv`.
 - `RH.WiringAuto.door_6` (2026-11-15): 2:E/Z (+1 T)
 - `RH.WiringAuto.door_60` (2026-11-15, vacuous): 1:E/Z 2:E/Z (+2 T)
 - `RH.WiringAuto.door_63` (2026-11-15, vacuous): 1:E/Z 3:E/Z 4:E/Z (+2 T)
-- `RH.WiringAuto.door_65` (2026-11-15): 1:S/A3 (+1 T)
-- `RH.WiringAuto.door_66` (2026-11-15): 2:E/Z (+2 T)
+- `RH.WiringAuto.door_65` (2026-11-15, vacuous): 1:S/A3 (+1 T)
+- `RH.WiringAuto.door_66` (2026-11-15, vacuous): 2:E/Z (+2 T)
 - `RH.WiringAuto.door_68` (2026-11-15): 1:E/Z 2:N/H1 3:E/Z
 - `RH.WiringAuto.door_69` (2026-11-15): 1:S/A3
 - `RH.WiringAuto.door_7` (2026-11-15): 1:S/A3
@@ -1207,7 +1209,7 @@ note on each are in `scratch/doors_vs_digest.tsv`.
 - `RH.WiringAuto.door_78` (2026-11-15): 1:O/Z 2:O/Z 3:E/Z
 - `RH.WiringAuto.door_79` (2026-11-15): 1:O/Z 2:O/Z 3:E/Z
 - `RH.WiringAuto.door_8` (2026-11-15): 1:S/A3
-- `RH.WiringAuto.door_80` (2026-11-15): 1:O/Z 2:O/Z (+1 T)
+- `RH.WiringAuto.door_80` (2026-11-15, vacuous): 1:O/Z 2:O/Z (+1 T)
 - `RH.WiringAuto.door_82` (2026-11-15): 1:O/Z 2:O/Z 3:E/Z
 - `RH.WiringAuto.door_83` (2026-11-15): 1:O/Z 2:O/Z 3:E/Z
 - `RH.WiringAuto.door_84` (2026-11-15): 1:O/Z 2:O/Z 4:E/Z (+1 T)

@@ -230,7 +230,7 @@ AREA_OF_PREFIX = {
     'YMClosure.LeeYangProof': 2, 'YMClosure.LeeYangAsano': 2, 'YMClosure.LeeYangClose': 2, 'YMClosure.LeeYangFull': 2,
     'YMClosure.LeeYangNSpin': 2, 'YMClosure.LeeYangNSpinFull': 2,
     'Framework.Substrate.SpinlessBootstrap': 1, 'Framework.Substrate.HagedornGibbsBias': 3, 'RHClose.EisensteinFricke': 5,
-    'RH.WiringPass': 10, 'RH.WiringAuto': 10, 'ZetaPoleDoor': 10, 'TestA': 10, 'TestB': 10, 'TestC': 10, 'TestD': 10, 'TestE': 10, 'TestF': 10, 'TestG': 10, 'TestH': 10,
+    'RH.WiringPass': 10, 'RH.WiringAuto': 10, 'RH.VacuousDoors': 10, 'ZetaPoleDoor': 10, 'TestA': 10, 'TestB': 10, 'TestC': 10, 'TestD': 10, 'TestE': 10, 'TestF': 10, 'TestG': 10, 'TestH': 10,
 }
 # Namespaces matched only exactly (their sub-namespaces are NOT swept in), so a broad parent never hides unclassified work.
 AREA_OF_EXACT = {'RH': 10, 'RH.Connect': 10, 'RH.Hammer': 2, 'RH.Thesis': 1}
