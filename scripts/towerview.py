@@ -4,7 +4,8 @@
 Data: intake/raw/plans_2026-11-22/hecke_touch/scratch/tower_graphs.json (from that folder's scratch/tower_graphs.py, which runs
 the record's plans_2026-11-21/hconv/scratch/tower_fill.py builder): pages 1..4 of the icosian tower (classes of the icosian
 Eichler orders of level 3^n, their unit orders, the Hecke neighbour counts at the probe prime (2), q = 4, checked for the q + 1
-rule and the mass balance), and the spectra of pages 1..5. The Lean statements quoted on the page are RH.HeckeTouch,
+rule and the mass balance), and the spectra of pages 1..5. For the level prime panel: that folder's scratch/fricke_level.json
+(the step at 3 and Fricke on pages 1..4, from scratch/fricke_level.py, classes in that script's order). The Lean statements quoted on the page are RH.HeckeTouch,
 RH.TowerTouch and RH.ErgoBand (intake/raw/plans_2026-11-22/hecke_touch/, standard axioms). No library. Run from the repo root
 with /usr/bin/python3."""
 import json, math, os
@@ -12,6 +13,7 @@ import json, math, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 SRC = P('intake', 'raw', 'plans_2026-11-22', 'hecke_touch', 'scratch', 'tower_graphs.json')
+FRK = P('intake', 'raw', 'plans_2026-11-22', 'hecke_touch', 'scratch', 'fricke_level.json')
 
 PAGES_NAV = ('<a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a>'
              '<a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a>'
@@ -80,7 +82,7 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
 <body>
 <header>
   <h1>The tower</h1>
-  <nav class="sec"><a href="#lattice">Light on the lattice</a><a href="#spectrum">Spectra</a><a href="#up">Up the tower</a><a href="#sources">Sources</a></nav>
+  <nav class="sec"><a href="#lattice">Light on the lattice</a><a href="#level3">The level prime (3)</a><a href="#spectrum">Spectra</a><a href="#up">Up the tower</a><a href="#sources">Sources</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <main>
@@ -161,6 +163,45 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
   </div>
 </section>
 
+<section id="level3">
+  <h2>The level prime (3): the step that builds the pages, and Fricke turning it around</h2>
+  <div class="card">
+    <p style="margin-top:0">The pages are built by pressing at the prime 3. The <b>step at 3</b> (U<sub>3</sub>) shifts each class one press
+    along: it replaces each value by the average over the 9 classes one press deeper. It commutes with the step at (2), so it never moves
+    light from one latitude circle to another. Inside a circle it passes light between the <b>copies</b> of one form: a form first seen on
+    page m has n − m + 1 copies on page n. They are drawn below as stacked strands, strand 1 on the ergosurface and strand j the copy pressed
+    j − 1 more times. Each step at 3 moves every strand's light one strand down, intact, and the light on strand 1 falls in: matter has
+    U<sub>3</sub> value 0. So after n − 1 steps at 3, any light is exactly the even glow.</p>
+    <p><b>Fricke</b> (W, the Atkin–Lehner involution at 3<sup>n</sup>) turns every chain of copies upside down. Mirror, step, mirror is the
+    <b>reversed step</b> U<sub>3</sub>*: light moves up its chain and falls off the top. To watch a chain turn over, press ↓ once and
+    then ↕. The step at 3 also turns Fricke-even light into
+    Fricke-odd light and back, which the step at (2) never does. The photon is untouched by all of it: U<sub>3</sub> = 9, W = +1.</p>
+    <div class="row" style="align-items:center;margin-bottom:8px">
+      <label>Page <select id="fpage"></select></label>
+      <label class="muted" style="font-size:13px">start <select id="fstart"><option value="one">light at one class</option><option value="even">a class and its mirror (Fricke-even)</option><option value="odd">a class minus its mirror (Fricke-odd, signed)</option></select></label>
+      <button id="fU">Step at 3 ↓</button><button id="fUt">Reversed step ↑ (Fricke)</button><button id="fW">Mirror W ↕</button>
+      <button id="f2">Step at (2)</button><button id="fplayU">Play ↓</button><button id="fplayUt">Play ↑</button><button id="freset">Reset</button>
+    </div>
+    <div class="row">
+      <div class="grow" style="flex:3"><canvas id="ergo3" style="width:100%;display:block;cursor:grab"></canvas></div>
+      <div class="grow" style="flex:2"><div class="kv" id="fread"></div>
+        <div id="fbar" style="display:flex;height:14px;border-radius:4px;overflow:hidden;margin:10px 0 4px;background:var(--soft)"></div>
+        <div class="legend" style="margin-top:0"><span><i class="sw" style="background:var(--matter)"></i>Fricke-even matter</span><span><i class="sw" style="background:var(--hi)"></i>Fricke-odd matter</span></div>
+        <p class="note" id="fchains"></p></div>
+    </div>
+    <canvas id="lad" style="width:100%;display:block;margin-top:8px"></canvas>
+    <div class="legend"><span>columns: the latitude circles, by their value λ at (2); rows: the strands (copies) of each circle</span>
+      <span>↓ the step at 3 moves light down and strand 1 falls in</span><span>↑ the reversed step moves it up and the top falls off</span>
+      <span>↕ the mirror turns each chain over</span></div>
+    <p class="note">Brightness is each strand's light against the strongest strand now. The hole turns about its spin axis as a display.
+    Computed in your browser from the step at (2), the step at 3 and Fricke on each page, exported by hecke_touch/scratch/fricke_level.py
+    (classes in that script's own order). Checked there: U<sub>3</sub> rows sum to 9, U<sub>3</sub> commutes with the step at (2),
+    W U<sub>3</sub> W = U<sub>3</sub>* exactly, the step at 3 maps each strand only into the one below (to 1e−14) and carries its light there intact (to 1e−15, checked in the
+    browser), and any light is
+    even after n − 1 steps. Quick tests, not in Lean.</p>
+  </div>
+</section>
+
 <section id="spectrum">
   <h2>What each page's light can do</h2>
   <div class="card">
@@ -193,6 +234,9 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
     from the record's icosian builder (plans_2026-11-21/hconv/scratch/tower_fill.py, via hecke_touch/scratch/tower_graphs.py). The
     script checks that every class has 5 neighbours and that the masses balance the counts. The light on this page is computed in
     your browser from those counts.</p>
+    <p>The level prime panel: the step at 3 and Fricke on pages 1–4 from hecke_touch/scratch/fricke_level.py (the classes as
+    I<sup>×</sup> \ P¹(ℤ[φ]/3<sup>n</sup>), in that script's order; its step at (2) has the same spectrum as the pages above). Quick tests,
+    not in Lean; their notes are in hecke_touch/NOTES.md.</p>
   </div>
 </section>
 </main>
@@ -446,6 +490,138 @@ function drawTower() {
   rows.push([5, '3^5 = 243', DATA.page5_spectrum.length + 1, DATA.page5_spectrum.length, 1]);
   document.getElementById('tower').innerHTML = rows.map((r, i) => '<tr>' + r.map(x => i ? '<td>' + x + '</td>' : '<th>' + x + '</th>').join('') + '</tr>').join('');
 }
+// ---- the level prime (3): U_3, its Fricke reversal, and the copies as strands ----
+const FR = __FRICKE__;
+let F = null, fu = null, fuPrev = null, fph = 1, fdir = 0, fsteps = [], fn0 = 0, fyaw = 0.9, fpitch = 0.35, fdrag = null, flast = 0;
+const fz = d => Array.from({length: d}, () => Array(d).fill(0)), feye = d => fz(d).map((r, i) => r.map((_, j) => (i === j ? 1 : 0)));
+const fmul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0))), ftr = A => A[0].map((_, j) => A.map(r => r[j]));
+function jac(A0) {
+  const n = A0.length, A = A0.map(r => r.slice()), V = feye(n);
+  for (let sweep = 0; sweep < 80; sweep++) {
+    let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += A[i][j] * A[i][j]; if (off < 1e-26) break;
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) { const apq = A[a][b]; if (Math.abs(apq) < 1e-16) continue;
+      const th = (A[b][b] - A[a][a]) / (2 * apq), tt = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(tt * tt + 1), s2 = tt * c;
+      for (let r = 0; r < n; r++) { const x = A[r][a], y = A[r][b]; A[r][a] = c * x - s2 * y; A[r][b] = s2 * x + c * y; }
+      for (let r = 0; r < n; r++) { const x = A[a][r], y = A[b][r]; A[a][r] = c * x - s2 * y; A[b][r] = s2 * x + c * y; }
+      for (let r = 0; r < n; r++) { const x = V[r][a], y = V[r][b]; V[r][a] = c * x - s2 * y; V[r][b] = s2 * x + c * y; } } }
+  return {vals: A.map((r, i) => r[i]), V};
+}
+function fSetup(k) {
+  const pf = FR[k], h = pf.classes, dense = rows => rows.map(r => { const a = Array(h).fill(0); for (const j in r) a[+j] = r[j]; return a; });
+  const B = dense(pf.B), U = dense(pf.U3), sm = pf.units.map(u => Math.sqrt(1 / u));
+  const S = B.map((r, i) => r.map((b, j) => sm[i] * b / sm[j])); for (let i = 0; i < h; i++) for (let j = i + 1; j < h; j++) { const v = (S[i][j] + S[j][i]) / 2; S[i][j] = S[j][i] = v; }
+  const Us = U.map((r, i) => r.map((b, j) => sm[i] * b / sm[j]));
+  const E = jac(S), ord = E.vals.map((_, i) => i).sort((a, b) => E.vals[a] - E.vals[b]), groups = [];
+  for (const i of ord) { const g = groups[groups.length - 1]; if (g && Math.abs(E.vals[i] - g.lam) < 1e-6) g.idx.push(i); else groups.push({lam: E.vals[i], idx: [i]}); }
+  for (const g of groups) {
+    const d = g.idx.length; g.V = g.idx.map(i => E.V.map(r => r[i])); g.photon = Math.abs(g.lam - (q + 1)) < 1e-6;
+    const UV = g.V.map(vb => Us.map(r => r.reduce((s, x, j) => s + x * vb[j], 0)));
+    g.N = g.V.map(va => UV.map(w => va.reduce((s, x, i) => s + x * w[i], 0)));
+    g.layers = [];
+    if (g.photon) { g.layers = [feye(d)]; continue; }
+    let Pprev = fz(d), Nj = feye(d);
+    for (let j = 1; j <= d; j++) {
+      Nj = fmul(Nj, g.N); const J = jac(fmul(ftr(Nj), Nj)), mx = Math.max(1, ...J.vals), P = fz(d);
+      J.vals.forEach((v, c) => { if (v < 1e-9 * mx) for (let a = 0; a < d; a++) for (let b = 0; b < d; b++) P[a][b] += J.V[a][c] * J.V[b][c]; });
+      g.layers.push(P.map((r, a) => r.map((x, b) => x - Pprev[a][b]))); Pprev = P;
+      if (P.reduce((s, r, a) => s + r[a], 0) > d - 0.5) break;
+    }
+  }
+  F = {page: pf.page, h, sm, S, Us, W: pf.W, groups, dmax: Math.max(1, ...groups.filter(g => !g.photon).map(g => g.layers.length))};
+  const chains = {}; groups.filter(g => !g.photon).forEach(g => { const dims = g.layers.map(Q => Math.round(Q.reduce((s, r, a) => s + r[a], 0)));
+    dims.forEach((dj, j) => { const exact = dj - (dims[j + 1] || 0); if (exact > 0 && j > 0) (chains[j + 1] = chains[j + 1] || []).push(g.lam.toFixed(3) + (exact > 1 ? ' ×' + exact : '')); }); });
+  const nNew = groups.filter(g => !g.photon).reduce((s, g) => { const dims = g.layers.map(Q => Math.round(Q.reduce((t2, r, a) => t2 + r[a], 0))); return s + dims[0] - (dims[1] || 0); }, 0);
+  document.getElementById('fchains').innerHTML = 'Page ' + F.page + ': ' + (Object.keys(chains).length ? Object.keys(chains).sort().reverse().map(L => 'chains of ' + L + ' copies at λ = ' + chains[L].join(', ') + ' (forms from page ' + (F.page - L + 1) + ')').join('; ') + '; ' : '') + nNew + ' matter mode' + (nNew === 1 ? '' : 's') + ' born on this page (one copy each).';
+}
+const fUs = u => F.Us.map(r => r.reduce((s, x, j) => s + x * u[j], 0) / 9);
+const fUt = u => { const o = Array(F.h).fill(0); for (let i = 0; i < F.h; i++) for (let j = 0; j < F.h; j++) if (F.Us[i][j]) o[j] += F.Us[i][j] * u[i]; return o.map(x => x / 9); };
+const fWm = u => u.map((_, i) => u[F.W[i]]);
+const f2s = u => F.S.map(r => r.reduce((s, x, j) => s + x * u[j], 0) / (q + 1));
+function fEnergy(u) { return F.groups.map(g => { const x = g.V.map(v => v.reduce((s, a, i) => s + a * u[i], 0));
+  return g.layers.map(Q => { let s = 0; for (let a = 0; a < x.length; a++) for (let b = 0; b < x.length; b++) s += x[a] * Q[a][b] * x[b]; return Math.max(0, s); }); }); }
+const fMatter = en => en.reduce((s, e, gi) => F.groups[gi].photon ? s : s + e.reduce((a, b) => a + b, 0), 0);
+function fStart() {
+  const mode = document.getElementById('fstart').value, c = F.W.findIndex((w, i) => w !== i), c0 = Math.max(0, c), u = Array(F.h).fill(0);
+  const put = (i, a) => { u[i] += a / F.sm[i]; };
+  if (mode === 'one' || c < 0) put(c0, 1); else if (mode === 'even') { put(c0, 0.5); put(F.W[c0], 0.5); } else { put(c0, 0.5); put(F.W[c0], -0.5); }
+  fu = u; fuPrev = u; fph = 1; fsteps = []; fdir = 0; fn0 = fMatter(fEnergy(u)); fRead(); fDraw();
+}
+function fAct(kind) { fuPrev = fu; fu = kind === 'U' ? fUs(fu) : kind === 'Ut' ? fUt(fu) : kind === 'W' ? fWm(fu) : f2s(fu); fph = 0; fsteps.push(kind); fRead(); }
+function fRead() {
+  const en = fEnergy(fu), mat = fMatter(en), ev = fu.map((x, i) => (x + fu[F.W[i]]) / 2), od = fu.map((x, i) => (x - fu[F.W[i]]) / 2);
+  const ph = en[F.groups.findIndex(g => g.photon)][0], evm = Math.max(0, ev.reduce((s, x) => s + x * x, 0) - ph), odm = od.reduce((s, x) => s + x * x, 0);
+  const a = fWm(fUs(fWm(fu))), b = fUt(fu), diff = Math.max(...a.map((x, i) => Math.abs(x - b[i]))) / Math.max(1e-300, ...b.map(Math.abs));
+  const name = {U: '↓3', Ut: '↑3', W: 'W', T2: '(2)'};
+  document.getElementById('fread').innerHTML =
+    '<b>moves so far</b><span class="mono">' + (fsteps.length ? fsteps.map(k => name[k]).join(' ') : 'none') + '</span>' +
+    '<b>matter left</b><span class="mono">' + (fn0 > 0 ? (mat / fn0 < 1e-24 ? '0 (exactly even)' : Math.sqrt(mat / fn0).toExponential(2) + ' of the start') : 'none') + '</span>' +
+    '<b>Fricke-odd share</b><span class="mono">' + (mat > 1e-24 * Math.max(fn0, 1e-300) ? (100 * odm / (evm + odm)).toFixed(1) + '% of the matter' : '—') + '</span>' +
+    '<b>W·↓3·W vs ↑3</b><span class="mono">differ by ' + diff.toExponential(1) + ' on this light</span>';
+  const tot = evm + odm, bar = document.getElementById('fbar');
+  bar.innerHTML = tot > 1e-24 * Math.max(fn0, 1e-300) ? '<div style="width:' + (100 * evm / tot) + '%;background:var(--matter)"></div><div style="width:' + (100 * odm / tot) + '%;background:var(--hi)"></div>' : '';
+}
+function fDraw() {
+  const s = fph * fph * (3 - 2 * fph), u = fu.map((x, i) => (1 - s) * fuPrev[i] + s * x), en = fEnergy(u);
+  let emax = 1e-300; en.forEach((e, gi) => { if (!F.groups[gi].photon) e.forEach(x => { if (x > emax) emax = x; }); });
+  const lit = fMatter(en) > 1e-24 * Math.max(fn0, 1e-300);
+  // the ergosphere with each circle's copies stacked outward
+  { const cv = document.getElementById('ergo3'), [ctx, W, H] = canvasSize(cv, 0.72), Mh = 5 / 4, ah = 1, S = (Math.min(W, H) / 2 - 16) / 3.1;
+    ctx.clearRect(0, 0, W, H);
+    const cyw = Math.cos(fyaw), syw = Math.sin(fyaw), cp = Math.cos(fpitch), sp = Math.sin(fpitch);
+    const P = (r, th, phh) => { const x = r * Math.sin(th) * Math.cos(phh), y = r * Math.sin(th) * Math.sin(phh), z = r * Math.cos(th);
+      const x1 = x * cyw + y * syw, y1 = -x * syw + y * cyw, zz = z * cp - y1 * sp; return [W / 2 + S * x1, H / 2 - S * zz]; };
+    const rOut = th => Mh + Math.sqrt(Math.max(0, Mh * Mh - ah * ah * Math.cos(th) ** 2));
+    const ring = (rf, th) => { ctx.beginPath(); for (let k = 0; k <= 72; k++) { const q2 = P(rf, th, k * Math.PI / 36); k ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); };
+    ctx.globalAlpha = 0.3; ctx.strokeStyle = '#555'; ctx.lineWidth = 1;
+    for (let k = 0; k < 12; k++) { const phh = k * Math.PI / 6; ctx.beginPath(); for (let j = 0; j <= 60; j++) { const th = j * Math.PI / 60, q2 = P(2, th, phh); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
+    ctx.strokeStyle = css('--hi'); ctx.globalAlpha = 0.45;
+    for (let k = 0; k < 12; k++) { const phh = k * Math.PI / 6; ctx.beginPath(); for (let j = 0; j <= 60; j++) { const th = j * Math.PI / 60, q2 = P(rOut(th), th, phh); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
+    F.groups.forEach((g, gi) => { if (g.photon) return; const th = Math.acos(Math.max(-1, Math.min(1, g.lam / 4)));
+      g.layers.forEach((_, j) => { const rr = rOut(th) * (1 + 0.11 * j), w = Math.sqrt(en[gi][j] / emax);
+        ctx.setLineDash([2, 3]); ctx.globalAlpha = 0.18; ctx.lineWidth = 0.6; ctx.strokeStyle = css('--muted'); ring(rr, th); ctx.setLineDash([]);
+        if (lit && w > 0.02) { ctx.globalAlpha = 0.1 + 0.9 * w; ctx.lineWidth = 0.5 + 3.5 * w; ctx.strokeStyle = css('--matter'); ring(rr, th); } }); });
+    ctx.globalAlpha = 1; ctx.fillStyle = css('--muted'); ctx.font = '12px sans-serif';
+    ctx.fillText('page ' + F.page + ' at (2): strand j = the copy pressed j − 1 more times at 3, stacked outward', 10, H - 8);
+    const top = P(3, 0, 0); ctx.fillText('spin axis', top[0] + 4, Math.max(12, top[1])); }
+  // the ladder: circles by lambda, strands by row
+  { const cv = document.getElementById('lad'), [ctx, W, H] = canvasSize(cv, 0.26), L = 70, R = 10, T = 8, Bm = 22, rows = F.dmax;
+    ctx.clearRect(0, 0, W, H); const X = v => L + (W - L - R) * (v + 4.3) / 8.6, rh = (H - T - Bm) / rows, cw = Math.max(4, (W - L - R) / 110);
+    ctx.font = '11px sans-serif'; ctx.textAlign = 'right'; ctx.fillStyle = css('--muted');
+    for (let j = 0; j < rows; j++) ctx.fillText('strand ' + (j + 1), L - 6, T + rh * (rows - j - 0.5) + 4);
+    ctx.textAlign = 'center'; [-4, -2, 0, 2, 4].forEach(v => ctx.fillText(v, X(v), H - 6));
+    ctx.strokeStyle = css('--hi'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(L, H - Bm); ctx.lineTo(W - R, H - Bm); ctx.stroke();
+    F.groups.forEach((g, gi) => { if (g.photon) return; g.layers.forEach((_, j) => { const x = X(g.lam) - cw / 2, y = T + rh * (rows - j - 1) + 2, w = Math.sqrt(en[gi][j] / emax);
+      ctx.globalAlpha = 1; ctx.strokeStyle = css('--line'); ctx.lineWidth = 1; ctx.strokeRect(x, y, cw, rh - 4);
+      if (lit && w > 0.02) { ctx.globalAlpha = 0.15 + 0.85 * w; ctx.fillStyle = css('--matter'); ctx.fillRect(x, y, cw, rh - 4); } }); });
+    ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.fillStyle = css('--muted'); ctx.fillText('λ at (2)', 6, H - 6); }
+}
+function fSetPage(k) { fSetup(k); fStart(); }
+(() => {
+  const fs = document.getElementById('fpage');
+  FR.forEach((pf, k) => { if (pf.classes < 2) return; const o = document.createElement('option'); o.value = k; o.textContent = pf.page + ' (' + pf.classes + ' classes)'; fs.appendChild(o); });
+  fs.value = FR.length - 1; fs.addEventListener('change', () => fSetPage(+fs.value));
+  document.getElementById('fstart').addEventListener('change', fStart);
+  document.getElementById('fU').onclick = () => { fdir = 0; fAct('U'); };
+  document.getElementById('fUt').onclick = () => { fdir = 0; fAct('Ut'); };
+  document.getElementById('fW').onclick = () => { fdir = 0; fAct('W'); };
+  document.getElementById('f2').onclick = () => { fdir = 0; fAct('T2'); };
+  document.getElementById('fplayU').onclick = () => { fdir = 1; };
+  document.getElementById('fplayUt').onclick = () => { fdir = -1; };
+  document.getElementById('freset').onclick = fStart;
+  const cv = document.getElementById('ergo3');
+  cv.addEventListener('pointerdown', ev => { fdrag = [ev.clientX, ev.clientY]; });
+  window.addEventListener('pointermove', ev => { if (!fdrag) return; fyaw += (ev.clientX - fdrag[0]) * 0.01; fpitch = Math.max(-1.4, Math.min(1.4, fpitch + (ev.clientY - fdrag[1]) * 0.01)); fdrag = [ev.clientX, ev.clientY]; fDraw(); });
+  window.addEventListener('pointerup', () => { fdrag = null; });
+  setInterval(() => {
+    const now = performance.now(), dt = Math.min(1000, now - (flast || now)); flast = now;
+    if (!fdrag) fyaw += 0.008;
+    if (fph < 1) fph = Math.min(1, fph + dt / 800);
+    else if (fdir) { const mat = fMatter(fEnergy(fu)); if (mat > 1e-24 * fn0 && fsteps.length < 16) fAct(fdir > 0 ? 'U' : 'Ut'); else fdir = 0; }
+    fDraw();
+  }, 40);
+  fSetPage(FR.length - 1);
+})();
+window.addEventListener('resize', () => { if (F) fDraw(); });
 setPage(3); drawSpec(); drawTower();
 </script>
 </body>
@@ -457,7 +633,15 @@ def main():
     data = json.load(open(SRC))
     for pg in data['pages']:
         assert all(sum(r) == data['q'] + 1 for r in pg['B'])
-    html = HTML.replace('__NAV__', PAGES_NAV).replace('__DATA__', json.dumps(data, separators=(',', ':')))
+    fr = []
+    for pg in json.load(open(FRK)):
+        v = pg['viewer']
+        assert all(sum(r) == 5 for r in v['B']) and all(sum(r.values()) == 9 for r in v['U3'])
+        assert all(v['W'][v['W'][c]] == c for c in range(pg['classes'])) and pg['W_U3_W_eq_U3_adjoint']
+        fr.append({'page': pg['page'], 'level': pg['level'], 'classes': pg['classes'], 'units': v['units'], 'W': v['W'], 'U3': v['U3'],
+                   'B': [{str(j): x for j, x in enumerate(r) if x} for r in v['B']]})
+    html = (HTML.replace('__NAV__', PAGES_NAV).replace('__DATA__', json.dumps(data, separators=(',', ':')))
+            .replace('__FRICKE__', json.dumps(fr, separators=(',', ':'))))
     out = P('dag', 'viewer', 'tower.html')
     open(out, 'w').write(html)
     print(f"wrote dag/viewer/tower.html ({os.path.getsize(out) // 1024} KB), pages "

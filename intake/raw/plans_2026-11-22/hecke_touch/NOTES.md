@@ -445,3 +445,13 @@ What this says:
 Reading (not in Lean):
 - On the 3-hole (`q = 9`, `r₊ = 9/2`) the photon's `9` is `2r₊`. The inner-horizon value `1` has no mode on the quaternion side.
 - Matter at 3 has no pair `α, β`, so it has no ergosphere there: at 3 it is only passed along and absorbed.
+
+The copies as strands (same script, with the export for the viewer):
+- On each eigenspace of the step at (2), the layers `ker U₃ʲ ⊖ ker U₃ʲ⁻¹` are the strands.
+- `U₃` maps each strand only into the one below: the largest term off that pattern is `9e−15` on page 4.
+- In the browser, `U₃/9` carries a strand's light onto the strand below intact (to `2e−15`).
+- `W` turns each chain over: it swaps the two strands of every 2-chain exactly, and on `λ = −1`, page 4, its pattern between
+  the 3 strands is anti-triangular.
+- The panel "The level prime (3)" in `dag/viewer/tower.html` draws this: the copies stacked outward on the ergosphere at (2),
+  a strand-by-circle ladder, steps `↓3`, `↑3` (Fricke), `W`, `(2)`, the Fricke-even/odd split, and `W·↓3·W` against `↑3` on
+  the current light.

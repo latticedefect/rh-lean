@@ -250,11 +250,31 @@ def run(n):
         ev = np.linalg.eigvals(Uk)
         ranks = [int(np.linalg.matrix_rank(np.linalg.matrix_power(Uk, j), tol=1e-7)) for j in range(1, k + 1)]
         wsig = np.round(np.linalg.eigvalsh((Wk + Wk.T) / 2), 6)
-        groups.append({"lambda_2": float(lam), "dim": k,
+        # the copies as strands: layers L_j = ker U^j minus ker U^(j-1) (orthogonal); U maps L_j into L_(j-1) only?
+        Ps, prev = [], np.zeros((k, k))
+        for j in range(1, k + 1):
+            Nj = np.linalg.matrix_power(Uk, j)
+            ev2, Q = np.linalg.eigh(Nj.T @ Nj)
+            Z = Q[:, ev2 < 1e-9 * max(1.0, ev2.max())]
+            Pj = Z @ Z.T
+            Ps.append(Pj - prev); prev = Pj
+            if np.allclose(Pj, np.eye(k)):
+                break
+        off = 0.0
+        for a_ in range(len(Ps)):
+            for b_ in range(len(Ps)):
+                if a_ != b_ - 1:
+                    off = max(off, float(np.abs(Ps[a_] @ Uk @ Ps[b_]).max()))
+        # the mirror on the strands: W maps layer j to layer d + 1 - j inside each chain? report W's block pattern
+        wpat = [[round(float(np.linalg.norm(Ps[a_] @ Wk @ Ps[b_])), 4) for b_ in range(len(Ps))] for a_ in range(len(Ps))]
+        groups.append({"lambda_2": float(lam), "dim": k, "strand_dims": [int(round(np.trace(P_))) for P_ in Ps],
+                       "U3_off_shift": off, "W_between_strands": wpat,
                        "U3_eigenvalues": sorted([[round(float(z.real), 4), round(float(z.imag), 4)] for z in ev]),
                        "U3_power_ranks": ranks, "W_signs": [int(round(x)) for x in wsig],
                        "U3_normal_here": bool(np.allclose(Uk @ Uk.T, Uk.T @ Uk, atol=1e-8))})
     res["eigenspaces"] = groups
+    res["viewer"] = {"units": [int(x) for x in e], "B": [[int(x) for x in r] for r in B.astype(int)],
+                     "U3": [{str(j): int(v) for j, v in enumerate(r) if v} for r in U.astype(int)], "W": [int(w) for w in W]}
     return res
 
 
@@ -270,7 +290,7 @@ out = []
 for n in range(1, nmax + 1):
     r = run(n)
     out.append(r)
-    show = {k: v for k, v in r.items() if k not in ("plus", "minus", "eigenspaces")}
+    show = {k: v for k, v in r.items() if k not in ("plus", "minus", "eigenspaces", "viewer")}
     print(json.dumps(show))
     for g in r["eigenspaces"]:
         print("  ", json.dumps(g))
