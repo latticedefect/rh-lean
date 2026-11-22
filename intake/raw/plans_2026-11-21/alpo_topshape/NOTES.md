@@ -201,3 +201,37 @@ Against our record:
 What `TopShape` leaves is therefore four published results of the Langlands programme and their derivations: Galois
 representations for cuspidal `GL_a` over CM fields, base change, a local Langlands statement, and the Ш bounds and families
 built from them. None is in our record.
+
+## What the compiled construction gives the Kerr picture and the ergosphere touch (`TopKerr.lean`)
+
+Tom: "what connections do we get from what we downwleod and how does it help the kerr diffinention", "and what do we
+prove about the structur and the ergosphere touching".
+
+`TopKerr.lean` (namespace `RH.AlpoTopKerr`), built by `build_kerr.sh`:
+- the script first compiles `TopDoor.lean` and the record's `kerr_of_rh/KerrOfRH.lean` into `.lake/alpo_topshape_scratch/`;
+- it imports the sealed `Vendor.Whole.Nov16.TouchStep` and `Vendor.Whole.Nov16.Bootstrap`.
+
+`TopKerr.out`: no errors, and all five printed declarations are on `[propext, Classical.choice, Quot.sound]`.
+
+From `VWin` and an inhabited `HypsAlt` (the two inputs the compiled `TopShape` leaves):
+- `kerrPicture_of_vWin_hyps`: the record's whole `KerrPicture`, through `kerrPicture_of_everyCharacter`;
+- `touch_step_of_vWin_hyps`: the step across the ergospheres' touch at every rung `n ≥ 2`, `rh_iff_touch_step`. Positivity
+  on the pole-free windows of level `n` gives `0 ≤ weilForm n g` for every smooth even pole-free `g` vanishing beyond
+  `touch (n + 2)`.
+- `stretch_residual_of_vWin_hyps`: the residual at every touch ratio `touch (n + 2)/touch (n + 1)` is nonnegative,
+  `rh_iff_stretch_residual`.
+- `widen_core_ge_three_of_vWin_hyps`: the live path's open statement at every `n ≥ 3`, through the sealed `AlpoClose`.
+
+With no hypothesis, `green_kerr_degree`: their Green classification (`TopShape`'s explicit hypothesis, proved here) with
+the cuspidal degree written on the Kerr hole of the prime `g`. Its factors `g^i − 1` are `(2 r₊)^i − (2 r₋)^i` for the
+horizons `r₊ = g/2`, `r₋ = ½` of the record's hole (`M = (g + 1)/4`, `a = √g/2`, `RH.Bootstrap.Kerr.rung_horizons`).
+
+What was already proved about the touch before this, with no hypothesis (sealed `Vendor/Whole/Nov16/TouchStep.lean`):
+- `ergospheres_touch`: `(√(D − 1)/2) · cosh(touch D) = D/4`. At the imaginary polar angle `touch D = ½ log(D − 1)` both
+  ergosurfaces of the fold rung's hole are at the radius `M`.
+- `isWindow_iff_touch`: a window of level `D − 1` is a smooth even function supported inside that angle.
+- `frequency_eq_touch`, `prime_enters_at_touch`: the integer `n` enters the prime sum at `log n = 2 · touch (n + 1)`.
+- `one_lt_touch_ratio`: the touch angles grow from rung to rung.
+
+The compiled construction changes none of these and does not change the Kerr definition. What it adds is the positivity
+across each touch (the step and the residual), conditional on `VWin` and `HypsAlt`.

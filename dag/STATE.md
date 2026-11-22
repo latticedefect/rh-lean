@@ -61,6 +61,8 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
     ← RH.AlpoTopShape.everyCharacter_of_vWin_hyps (intake, standard axioms, plans_2026-11-21/alpo_topshape/): the outside
       tree's TopShape, TopPlug and Green's classification compiled here (17,293 modules copied unchanged, 0 failed), their
       EveryCharacter = ours by rfl; from VWin (OPEN here) and Nonempty HypsAlt (OPEN here)
+      → RH.AlpoTopKerr (standard axioms): the whole KerrPicture, the step across the ergospheres' touch at every rung
+        (touch_step_of_vWin_hyps), the residual at every touch ratio, widen_core_ge_three; green_kerr_degree (no hypothesis)
     ← RH.FamilyUpper.everyCharacter_of_char_upper (intake): from Gz + 2 Re gChi(χ) ≤ C x^{1/2+ε} at all large x, OPEN
     ← RH.LevelZ.everyCharacter_of_systems (intake, standard axioms): from integer Stepanov systems on windows (Siegel's lemma;
       (a) collapse p^{mult p} ∣ Z, (b) Z ≠ 0, (c) log|Z| ≤ m·main + m x^{1/2+ε}), OPEN (system_on_windows); N4 in its one slot
