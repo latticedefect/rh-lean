@@ -58,3 +58,46 @@ primes `3 ≤ ℓ < 5000`:
 These are statements about each level and each Hecke prime separately. The cusp side rests on the Ramanujan hypothesis
 of the family. Summed over the levels, per-level bounds give the record's `x²/2` pencils, not the square-root bound the open
 routes ask for (`alpo_skeleton/N4_MECHANICS.md` §3).
+
+## On the Iwasawa tower (`TowerTouch.lean`; Tom: "don't we use isoawa towers now")
+
+`TowerTouch.lean` (namespace `RH.TowerTouch`) is built by `build.sh`. The script compiles `HeckeTouch` into
+`.lake/hecke_touch_scratch/` against `.lake/intake_build/`, where `LatticeClasses` and `TowerDoors` are compiled.
+`TowerTouch.out`: no errors, and all 6 printed theorems are on `[propext, Classical.choice, Quot.sound]`.
+
+The theorems are on the record's towers: `RH.TowerDoors.Tower q`, where every page is a half-step family at `q` and the bound
+of Ramanujan is a field, and `RH.TowerDoors.IcosianIwasawa q`, the icosian levels `𝔭ⁿ⁺¹` with the degeneracy maps `down` and
+`mass_down`. They need no hypothesis beyond the tower.
+- `tower_photon_at_touch`: on every page the photon's Hecke value is `2√q cosh(touch (q + 1))`. It is the same touch on every
+  layer.
+- `tower_contraction`: on every page, every photon-free `u` has `Σ m (T_q u)² ≤ ((q + 1)/cosh(touch))² Σ m u²`. The Hecke
+  operator moves the photon by `2√q cosh(touch)` and the photon-free part by at most `2√q`. The ratio `cosh(touch) =
+  (q + 1)/(2√q)` does not depend on the layer.
+- `tower_cusp_below_touch`: on every page every photon-free eigenvalue is `2√q cos θ` at a real angle and stays below the
+  touch by at least `(√q − 1)²`.
+- `tower_touch_only_photon`: on every page, only the photon reaches the touch.
+- `pullback_massZero`, `pullback_photon`: the degeneracy maps carry photon-free vectors to photon-free vectors, and the photon
+  to the photon.
+
+Quick test (`scratch/tower_touch.py`, `sage -python`, `.out`; scratch, not a receipt). It reads the record's saved spectra of
+the icosian Eichler levels `3ⁿ`, pages 1 to 5 (`plans_2026-11-21/hconv/scratch/tower_fill_spec_n.npy`, from `tower_fill.py`).
+It reports the least ratio of the gap to the touch to `(√N − 1)²` (the theorem says `≥ 1`), and how many cusp eigenvalues sit
+at the Ramanujan edge `|λ| = 2√N`:
+
+| page | `(2)`, N = 4: eigenvalues | least ratio | at the edge | norm 11, N = 11: eigenvalues | least ratio | at the edge |
+|---|---|---|---|---|---|---|
+| 2 | 1 | 4.000000 | 0 | 1 | 2.235990 | 0 |
+| 3 | 13 | 1.000000 | 1 | 13 | 1.117995 | 0 |
+| 4 | 121 | 1.000000 | 2 | 121 | 1.063110 | 0 |
+| 5 | 1093 | 1.000000 | 5 | 1093 | 1.011903 | 0 |
+
+Readings:
+- At `(2)` the bound is met with equality from page 3 on, by eigenvalues `|λ| = 4 = 2√4` (`N` is a square). So
+  `(√q − 1)²` is sharp on the tower.
+- At norm 11 the least ratio falls toward 1 up the tower, as the cusp spectrum fills toward the edge (the record's fill
+  result), and stays above it.
+- `cosh(touch) = (N + 1)/(2√N)`: 1.25 at `N = 4`, 1.809068 at `N = 11`.
+
+What the tower adds to the per-level statements: the gap and the ratio are the same on every layer, and the photon-free part
+of each layer sits inside the next. What it does not add: anything about the limit of the layers beyond what each layer
+satisfies. That limit is the record's open reach (`RH.IwasawaHconv.zero_meets_all_but_reach`).
