@@ -310,3 +310,8 @@ A first check without the precision floor read ratios of 1.41 on page 2. Those w
 had fallen below `1e−16` of the photon level, not a property of the lattice. The page now stops there.
 
 The other viewer pages' "Pages" menus do not list `tower.html` yet; regenerating them is the once-on-request step of CLAUDE.md.
+
+Added 2026-11-22 (Tom: "is this the deep RH hypothesis", "also can you write that down"), in `RungsTouch.lean`:
+`clock_radius`, `‖p^{−(½ + it)}‖ = e^{−touch (p + 1)}` (std; `RungsTouch.out` now prints 14 theorems, all std). On the critical
+line each prime's clock in the deep RH reading (`RH.ClockSum`) sits one touch inside the unit circle. Written up with the rest in
+`paper/touch_2026-11-22.md` §10–§14.

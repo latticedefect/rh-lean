@@ -125,6 +125,18 @@ theorem cusp_gap_weight (k : ℕ) {p : ℕ} (hp : p.Prime) (a : ℝ) (ha : |a| �
   push_cast at hs ha ⊢
   nlinarith
 
+/-- **On the critical line each prime's clock is one touch inside the unit circle**: `‖p^{−(½ + it)}‖ = e^{−touch (p + 1)}`.
+On the proof path it is the size of each Euler factor's clock in the deep RH reading (`RH.ClockSum`): radius `e^{−touch}`,
+phase `t log p`. -/
+theorem clock_radius {p : ℕ} (hp : p.Prime) (t : ℝ) :
+    ‖(p : ℂ) ^ (-((1 / 2 : ℂ) + t * Complex.I))‖ = Real.exp (-touch ((p : ℝ) + 1)) := by
+  have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
+  rw [Complex.norm_natCast_cpow_of_pos hp.pos, touch_eq (by linarith), add_sub_cancel_right, Real.rpow_def_of_pos hp0]
+  congr 1
+  simp
+  ring
+
 end RH.RungsTouch
 
 #print axioms RH.RungsTouch.sigma_prime
@@ -140,3 +152,4 @@ end RH.RungsTouch
 #print axioms RH.RungsTouch.horizons_meet_two
 #print axioms RH.RungsTouch.touch_two
 #print axioms RH.RungsTouch.cusp_gap_weight
+#print axioms RH.RungsTouch.clock_radius
