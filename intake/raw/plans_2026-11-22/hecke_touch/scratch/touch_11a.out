@@ -1,0 +1,10 @@
+667 primes 3..4999 (not 11): photon = 2 sqrt(l) cosh(touch) to relative 6.2e-16
+cusp |a_l| <= 2 sqrt(l) at every prime; closest cusp to the circle |a_l|/(2 sqrt l) = 0.9829 at l = 2143
+gap to the touch / (sqrt(l) - 1)^2: least 1.0008 at l = 2143 (theorem: >= 1)
+  l = 3: a_l = -1, photon 4, touch 0.5493, cusp angle 1.8636 (real), gap 3 >= 0.54
+  l = 5: a_l = 1, photon 6, touch 0.8047, cusp angle 1.3453 (real), gap 5 >= 1.53
+  l = 7: a_l = -2, photon 8, touch 0.9730, cusp angle 1.9584 (real), gap 6 >= 2.71
+  l = 13: a_l = 4, photon 14, touch 1.2825, cusp angle 0.9828 (real), gap 10 >= 6.79
+  l = 101: a_l = 2, photon 102, touch 2.3076, cusp angle 1.4711 (real), gap 100 >= 81.90
+  l = 997: a_l = 38, photon 998, touch 3.4524, cusp angle 0.9251 (real), gap 960 >= 934.85
+  l = 4999: a_l = 40, photon 5000, touch 4.2585, cusp angle 1.2840 (real), gap 4960 >= 4858.59

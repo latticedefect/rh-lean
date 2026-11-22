@@ -78,6 +78,42 @@ theorem green_kerr_degree (g : ℕ) [hg : Fact g.Prime] (L : GlobalTheory.GLq.La
   push_cast
   ring
 
+/-- `2 √x^n sinh(n · ½ log x) = x^n − 1` for `x > 0`. -/
+theorem two_sqrt_pow_sinh {x : ℝ} (hx : 0 < x) (n : ℕ) :
+    2 * Real.sqrt x ^ n * Real.sinh (n * (Real.log x / 2)) = x ^ n - 1 := by
+  have hs : Real.exp (Real.log x / 2) = Real.sqrt x := by
+    rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hx]
+    congr 1
+    ring
+  rw [Real.sinh_eq, Real.exp_neg, Real.exp_nat_mul, hs]
+  have hs0 : 0 < Real.sqrt x := Real.sqrt_pos.2 hx
+  have hsq : Real.sqrt x ^ 2 = x := Real.sq_sqrt hx.le
+  have hn : (0 : ℝ) < Real.sqrt x ^ n := pow_pos hs0 n
+  have hxn : x ^ n = (Real.sqrt x ^ 2) ^ n := by rw [hsq]
+  rw [hxn]
+  field_simp
+  ring
+
+/-- **Green's cuspidal degrees as the photon's boosts at the touch.** For a prime `g`, the cuspidal characters of
+`GL_d(𝔽_g)` (Green's classification, proved in the compiled tree) have degree
+`Π_{1 ≤ i < d} 2 g^{i/2} sinh(i · touch (g + 1))`, `touch (g + 1) = ½ log g` the touch angle of the rung of `g`. On the
+proof path it is `TopShape`'s hypothesis read at the ergospheres' touch: each factor is the photon's boost at `i` times the
+touch angle. -/
+theorem green_degree_touch (g : ℕ) [hg : Fact g.Prime] (L : GlobalTheory.GLq.LabelDatum g) (d : ℕ) (hd : 0 < d) :
+    ∃ τ : Polynomial (ZMod g) → GlobalTheory.GLq.Gn g d → ℂ,
+      (∀ P, GlobalTheory.GLq.IsPrimeLab d P → GlobalTheory.GLq.IsCuspOf L P (τ P) ∧
+        τ P 1 = ∏ i ∈ Finset.Ico 1 d,
+          ((2 * Real.sqrt g ^ i * Real.sinh (i * RH.TouchStep.touch ((g : ℝ) + 1)) : ℝ) : ℂ)) ∧
+      (∀ P P', GlobalTheory.GLq.IsPrimeLab d P → GlobalTheory.GLq.IsPrimeLab d P' → τ P = τ P' → P = P') ∧
+      ∀ χ : GlobalTheory.GLq.Gn g d → ℂ, GlobalTheory.GLq.IsCusp χ → ∃ P, GlobalTheory.GLq.IsPrimeLab d P ∧ χ = τ P := by
+  obtain ⟨τ, h1, h2, h3⟩ := RH.AlpoTopShape.green g L d hd
+  refine ⟨τ, fun P hP => ⟨(h1 P hP).1, ?_⟩, h2, h3⟩
+  rw [(h1 P hP).2]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  have hg1 : (1 : ℝ) < g := by exact_mod_cast hg.out.one_lt
+  rw [RH.TouchStep.touch_eq (by linarith), add_sub_cancel_right, two_sqrt_pow_sinh (by linarith) i]
+  norm_cast
+
 end RH.AlpoTopKerr
 
 #print axioms RH.AlpoTopKerr.kerrPicture_of_vWin_hyps
@@ -85,3 +121,5 @@ end RH.AlpoTopKerr
 #print axioms RH.AlpoTopKerr.stretch_residual_of_vWin_hyps
 #print axioms RH.AlpoTopKerr.widen_core_ge_three_of_vWin_hyps
 #print axioms RH.AlpoTopKerr.green_kerr_degree
+#print axioms RH.AlpoTopKerr.two_sqrt_pow_sinh
+#print axioms RH.AlpoTopKerr.green_degree_touch

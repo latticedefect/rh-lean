@@ -235,3 +235,10 @@ What was already proved about the touch before this, with no hypothesis (sealed 
 
 The compiled construction changes none of these and does not change the Kerr definition. What it adds is the positivity
 across each touch (the step and the residual), conditional on `VWin` and `HypsAlt`.
+
+Added 2026-11-22 (Tom: "what else can we prove though about heck frequencies when they touch"), in `TopKerr.lean`:
+- `two_sqrt_pow_sinh`;
+- `green_degree_touch`: Green's cuspidal degrees as `Π_{1≤i<d} 2 g^{i/2} sinh(i · touch (g + 1))`.
+
+`TopKerr.out`: all 7 printed theorems on standard axioms. The cusp-side theorems at the touch are in
+`plans_2026-11-22/hecke_touch/`.
