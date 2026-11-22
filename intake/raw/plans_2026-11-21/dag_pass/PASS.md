@@ -147,7 +147,14 @@ tree. As of 2026-11-21:
 
 Sources: leanprover-community.github.io/blog/posts/riemann-hypothesis/, casrai.org/news/anthropic-levent-alpoge-claude-lean-
 riemann-hypothesis-claim-2026, news.ycombinator.com/item?id=50574968, github.com/tamnd/riemann-lean (read as reported; not
-built here).
+built here)
+
+Since then (2026-11-22, `plans_2026-11-21/alpo_topshape/`), part of the outside tree was built here, against our Mathlib:
+- `TopShape`'s cone, `TopPlug` and Green's classification: 17,293 of its 175,187 modules, 0 failed;
+- the door `RH.AlpoTopShape.riemannHypothesis_of_vWin_hyps` is on standard axioms;
+- their `EveryCharacter` is ours by `rfl`.
+
+The rest (`VWin`, `HypsAlt`, 144,359 modules) is not built here..
 
 What stays true: this repository's own root still has one hole, `widen_core_ge_three`. No door in our DAG is discharged, and
 the outside proof does not run through our hole. Its route is `EveryCharacter`, which reaches our `alpo_skeleton` chain.

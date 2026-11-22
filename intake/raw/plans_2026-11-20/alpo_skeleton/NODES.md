@@ -14,6 +14,21 @@ Output: `Skeleton.out`. Diagnostics: two `declaration uses sorry` warnings (`ste
 `#print axioms`: N0, N1, N0′, N2, N4 show `sorryAx`; every door listed as proved shows `[propext, Classical.choice, Quot.sound]`.
 
 ## Objects transliterated (their definition → ours, in `Skeleton.lean`)
+Checked in Lean on 2026-11-22 against their compiled modules (`plans_2026-11-21/alpo_topshape/Translit.lean`, `Translit.out`,
+all on standard axioms). Equal by `rfl`:
+- our `RH.GzDoor.Gz` and their `Formalism.Gz` (`gz_eq`);
+- `logDerivativeAtOne`, `Gl` and their `An.G`, `sumLamChi`, `gChiL` and their `An.gChi` (`…_eq`);
+- our `PChar` and theirs (`toTheirs`, injective; `toTheirs_of`, `toTheirs_one`).
+
+Proved equivalent or equal:
+- our `ZeroFreeAll` and theirs (`zeroFreeAll_iff`);
+- our `(Level.cyc ψ).Gm` and their `(Level.cyc ψ).Gm` at the same character (`Gm_cyc_eq`);
+- `HasWindows` (`hasWindows_eq`, `rfl`);
+- `RH.StepanovWindows.SizeWindows` and theirs (`sizeWindows_eq`, `rfl`);
+- our `size_bound` proves their `GrowthSizeBound` (`growthSizeBound_of_ours`).
+
+So N4's quantity, its windows and the Stepanov size bound here are literally theirs. Not checked this way: `FormBAt`,
+`WinPair`, `PairGood`, `PairEx`, and Core's `ask`, `main`, `HostAt`.
 - `PChar`, `PChar.one/inv/of/val/IsReal` (`TotientGaloisClasses/PrimePairSizeCondition.lean:7–37`) → same names. Proofs of
   `of_self`, `of_one`, `of_inv` are our own.
 - `KSet` + `Level` (`PrimePairSizeCondition.lean:39`, `ExplicitFormulaErrorOfHostConditions.lean:8`) → one structure `Level` with

@@ -61,6 +61,9 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
     ← RH.AlpoTopShape.everyCharacter_of_vWin_hyps (intake, standard axioms, plans_2026-11-21/alpo_topshape/): the outside
       tree's TopShape, TopPlug and Green's classification compiled here (17,293 modules copied unchanged, 0 failed), their
       EveryCharacter = ours by rfl; from VWin (OPEN here) and Nonempty HypsAlt (OPEN here)
+      (the skeleton's Gz, gChi, L'/L(1, χ), primitive characters, ZeroFreeAll, windows, size windows and the N4 quantity
+      (Level.cyc ψ).Gm checked equal to theirs in Lean, and our size_bound proves their GrowthSizeBound: RH.AlpoTranslit,
+      standard axioms)
       → RH.AlpoTopKerr (standard axioms): the whole KerrPicture, the step across the ergospheres' touch at every rung
         (touch_step_of_vWin_hyps), the residual at every touch ratio, widen_core_ge_three; green_kerr_degree and
         green_degree_touch (no hypothesis: Green's cuspidal degrees as prod 2 g^(i/2) sinh(i touch))
