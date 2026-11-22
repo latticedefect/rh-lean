@@ -168,7 +168,9 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       x^{iγ} and its continuation gives e^{−πγ} (hawking_continuation), κ(D) = (D − 2)/(D(D − 1)) with mirror D − 2 ↦ 2/(D − 2)
       and hottest rung 2 + √2 (kap_dual, kap_le), taken down to D = 2 the emission stops except the superradiant band ω < m
       (planck_cold, superradiance_survives) and the Hawking–Page matter lets go, leaving the Haar measure (zRung_cold): the
-      cold limit darkens the clocks rather than restoring them; the Hawking–Page paper read again: 1/κ(D) = 3 + 2πT_AdS((D − 2)/2),
+      cold limit darkens the clocks rather than restoring them; the Hawking–Page paper read again (its eq. 1 was already in
+      RH.HorizonWindow, thesis_holonomy, 2026-11-16: T_HP at the photon rung, T_min at the rest rung D = 2 where the horizons
+      of the Frobenius factor at 2 coincide); a second dictionary 1/κ(D) = 3 + 2πT_AdS((D − 2)/2),
       so the gravitational Hawking–Page point r = R is the photon rung and T_min the hottest rung (kap_eq_ads,
       hawkingPage_photon_rung, ads_min), confined iff r ≤ R (confined_iff_small_bh); below the rest rung 1D is a second
       Hagedorn point (hagedorn_one), the Polyakov mass is largest at D = 2 (polyakovMass_le_one), the horizons swap and the

@@ -1174,7 +1174,10 @@ Reading (not in Lean).
 ## Hawking–Page read again, the lower rungs, Born/Ward, `1/φ`, `φ⁰`, natural units (`HawkingRungs.lean`; Tom: "did you get all of it", "that's not in lower D", "apply born or ward to it as well as look at 1/phi", "or phi^0", "or look at natural units plank, C, etc here")
 
 The Hawking–Page paper (`literature/papers/2611.00175v1 (1).pdf`, byte-identical to `2611.00175v1.pdf`) was read again, all 36
-pages. What the 2026-11-16 reading left out is listed in `plans_2026-11-16/hawking_page/NOTES.md` §9. 19 more theorems in
+pages. What the 2026-11-16 reading left out is listed in `plans_2026-11-16/hawking_page/NOTES.md` §9. Correction: eq. (1) was
+not missing from the record. `RH.HorizonWindow` (`plans_2026-11-16/thesis_holonomy/`, 2026-11-16) has it, with `T_HP` at
+the photon rung and `T_min` at the rest rung `D = 2`, where the horizons of the Frobenius factor at 2 coincide. The
+dictionary below (`kap_eq_ads`) is a second one, with `T_min` at `D = 2 + √2`. 19 more theorems in
 `HawkingRungs.lean`, 36 in all, on the standard axioms:
 - **The gravitational Hawking–Page point** (the paper's eq. 1). `tAdS r = (2r² + 1)/(2πr)` is the AdS₅ black hole.
   - `kap_eq_ads`: `1/κ(D) = 3 + 2πT((D − 2)/2)`.

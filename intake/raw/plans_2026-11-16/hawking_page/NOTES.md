@@ -710,10 +710,18 @@ Related runs (not rerun): `2026-10-31_kerr_235`, `2026-11-15_kerr_orbital_235`, 
 
 Tom: "did you get all of it … or just assume", "that's not in lower D", "apply born or ward to it as well as look at 1/phi",
 "or phi^0", "or look at natural units plank, C, etc here". All 36 pages were read again against §0–§8. §0–§6 cover the
-paper's §§1–4, §7.3 (table 3) and the Landau formulas of §3 faithfully. What the 2026-11-16 reading left out:
+paper's §§1–4, §7.3 (table 3) and the Landau formulas of §3 faithfully. What this folder's 2026-11-16 reading left out (eq. 1 was brought in the same day by `thesis_holonomy`, see the first item):
 - **Eq. (1), the gravity side.** In AdS₅ the black holes exist above `T_min = √2/πR`, and the transition is at `T_HP = 3/2πR`.
-  Now on the ladder: `RH.HawkingRungs.kap_eq_ads` gives `1/κ(D) = 3 + 2πT(r)` with `r = (D − 2)/2`, where
-  `T(r) = (2r² + 1)/(2πr)` is the AdS₅ black hole's temperature.
+  **Correction (2026-11-22, later the same day):** this folder's reading did not cite eq. (1), but the record had it from
+  2026-11-16 15:29 (`2ce763fcc`). `plans_2026-11-16/thesis_holonomy/HorizonWindow.lean`, `RH.HorizonWindow`:
+  - `hecke_factor_split`: the AdS horizon equation is the Hecke (Frobenius) factor at 2.
+  - `rungTemp D = 2^{D/4} + 2^{1−D/4}`, with the Hawking–Page temperature `3` at the photon rung (`rungTemp_four`).
+  - The minimum temperature `2√2` sits at the rest rung `D = 2`, `Re s = ½`, where the two horizons coincide
+    (`minTemp_lt_rungTemp_iff`, `window_iff`).
+  - `rh_iff_zero_horizons_coincide`: RH iff every zero's two horizons at 2 have equal modulus.
+  The 2026-11-22 reread searched only this folder and wrongly reported eq. (1) as missing from the record. Below is a second
+  dictionary from 2026-11-22, `RH.HawkingRungs.kap_eq_ads`: `1/κ(D) = 3 + 2πT(r)` with `r = (D − 2)/2` and
+  `T(r) = (2r² + 1)/(2πr)`. It puts `T_min` at `D = 2 + √2`, where `HorizonWindow` puts it at `D = 2`; both put `T_HP` at `D = 4`.
   - `hawkingPage_photon_rung`: the Hawking–Page point `r = R` is the photon rung `D = 4`, and its small partner is `D = 3`.
   - `ads_min`: `T_min` is the hottest rung, `D = 2 + √2`.
   - `ads_pair`: the small and large black holes pair as the rung mirror `D − 2 ↦ 2/(D − 2)`.
