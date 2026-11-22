@@ -137,6 +137,10 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       3/m² Σ_j 1/|1 − w_j|² (page_front_wave, level_front_wave); quick tests scratch/drh_wave.py: on the tower's pages the
       front taper falls faster than any power once N passes about 10h, where the sharp front rings at about 2h/N; the
       sharp front's ringing is what deep RH asks to vanish)
+      (the explicit formula pulled from the outside tree: intake RH.ExplicitPull, same folder, standard axioms, no route:
+      GlobalTheory.ExplicitFormulaClosed.explicit_formula_closed and ExplicitFormulaRight.recip_bound, compiled in
+      .lake/alpo_topshape_scratch, give psi_grh_bound: under GRH for primitive χ, ψ₀(χ, u) = O(√u log² u); deep RH in
+      Conrad's form is PsiLittleO, o(√u log u), one log u below)
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)

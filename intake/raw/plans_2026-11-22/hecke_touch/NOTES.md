@@ -697,6 +697,36 @@ A family of clocks:
 What is not here:
 - The sharp sum's own rate. Summed by parts once, it keeps a boundary term of size `1/M` at the front, the ringing.
 - Anything about `ζ`. The smoothed deep RH for `ζ` and `L(s, χ)` (the reading in the wave section above, from GRH) needs the
-  explicit formula, which this Mathlib does not have.
+  explicit formula. It is not in Mathlib, but it is in the outside tree and compiled here. An earlier version of this line said
+  it was missing without searching; see the next section, where it is pulled in.
 
 Not on a route.
+
+## The explicit formula, pulled from the outside tree (`ExplicitPull.lean`; Tom: "uggh you didn't serach or can you pull from our repo alopogee")
+
+Searched:
+- Our graphs have strip-level explicit formulas (`RH.CMStrip.StripLevel.level_explicit_formula*`,
+  `RH.HeatRamanujan.explicitFormula_windows`, `RH.WCK.*_of_explicitFormulaChi`).
+- The outside tree (`.lake/alpo/x/lean/src`, 113 files mentioning an explicit formula) has, for every primitive Dirichlet
+  character:
+  - `GlobalTheory.ExplicitFormula.truncated_explicit_formula` and `GlobalTheory.ExplicitFormulaClosed.explicit_formula_closed`:
+    `‖ψ₀(χ, u) + Σ_{|γ| ≤ T} u^ρ/ρ‖ ≤ C (u log²(quT)/T + log(qu) + Σ_{|γ| ≤ 1} 1/|ρ|)`, with `ψ₀(χ, u) = Σ_{n ≤ u} Λ(n)χ(n)`
+    minus `u` for the principal character;
+  - `GlobalTheory.ExplicitFormulaRight.explicit_formula_right` and `recip_bound`
+    (`Σ_{|γ| ≤ T} 1/|ρ| ≤ C q² log²(3q) + C log²(qT)`);
+  - `TruncatedPerronPsi`, `PerronChi`, and `PNTSharp.differenced_explicit_formula`.
+- All four modules are already compiled in `.lake/alpo_topshape_scratch/`, the `TopShape` build. They import directly.
+
+`ExplicitPull.lean` (namespace `RH.ExplicitPull`) is elaborated by `build_pull.sh`, about 6 s. `ExplicitPull.out`: no errors,
+no `sorry`, three printed theorems on `[propext, Classical.choice, Quot.sound]`. So the outside explicit formula is `sorry`-free.
+- `GRHChi χ`: every zero of the strip is on `Re ρ = ½`.
+- `PsiLittleO χ`: `ψ₀(χ, u)/(√u log u) → 0`, deep RH in Conrad's counting form.
+- `norm_zsum_le`, `norm_zsum_grh`: under GRH, `|Σ_{|γ| ≤ T} u^ρ/ρ| ≤ √u Σ 1/|ρ|`.
+- `psi_grh_bound`: for every primitive `χ` mod `q` with GRH and every `u ≥ 2`,
+  `|ψ₀(χ, u)| ≤ C (√u (q² log²(3q) + log²(qu)) + log²(qu²) + log(qu) + q² log²(3q))`. This is `O(√u log² u)`, from the
+  explicit formula at `T = u` and `recip_bound`.
+
+So GRH gives `√u log² u` and deep RH asks `o(√u log u)`: one `log u` apart, both now stated in Lean side by side.
+
+What the explicit formula makes possible next is the smoothed deep RH for `L(s, χ)` on the line from GRH. That means partial
+summation of `ψ₀(χ, u)` against `u^{−½−it}` with the front taper. It is not done. No route here.
