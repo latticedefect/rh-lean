@@ -825,7 +825,52 @@ So the smoothed half of deep RH, in counting form, holds on the whole critical l
 (`ζ` included, as the principal character mod 1). It is kernel-checked here from the same inputs as RH.
 
 What is not here:
-- The Euler product form, the log of the averaged product, which is one more partial summation.
+- The Euler product form is done (next section).
 - The sharp half (`PsiLittleO` at each height), deep RH proper.
+
+Not on a route.
+
+## The Euler product, smoothed at the front (`ZeroDist.lean`, `IntegralConv.lean`, `EulerLog.lean`; Tom: "Yes, Euler product")
+
+`build_euler.sh` runs `build_twisted.sh`, compiles `ZeroDist.lean` and `IntegralConv.lean` to oleans, then elaborates
+`EulerLog.lean`. About 2 minutes in all.
+- The `.out` files: no errors, no `sorry`; all 8 printed theorems are on `[propext, Classical.choice, Quot.sound]`.
+- Statements, skeletons and the numerical check were written here. Three Opus agents filled the proofs in parallel, one file
+  each, against frozen copies; then everything was rebuilt together here.
+
+At `s = ½ + it` the Euler log truncated at the prime powers `n ≤ x` is `eulerLog(x) = Σ_{n ≤ x} Λ(n)χ(n)n^{−s}/log n`, less
+`∫₂^x u^{−s}/log u du` (the pole's part) for the principal character. Truncating at prime powers rather than at primes avoids
+Conrad's `√2` at the centre.
+
+`RH.ZeroDist`:
+- `zsumR_recip_dist_le`: under GRH, `Σ_{|γ| ≤ T} 1/(|ρ| |γ − t|)` is bounded uniformly in `T`. Zeros with `|γ − t| ≥ 1` go
+  through `ZeroSq` with factor `3 + |t|`; the rest lie in the single window around `t`.
+- `dirichlet_integral_bound`: `|∫_A^B u^{iα−1}(s/log u + 1/log²u) du| ≤ (4|s| + 4)/(|α| log A)` for `α ≠ 0`, `3 ≤ A ≤ B`,
+  integrating by parts against `u^{iα}/(iα)`.
+
+`RH.IntegralConv.Jint_tendsto`: under GRH with `L(½ + it, χ) ≠ 0`, `J(x) = ∫₂^x ψ₀(u) u^{−s−1}(s/log u + 1/log²u) du`
+converges. It is a Cauchy argument:
+- `‖∫_X^Y‖ ≤ 4K X^{−1/4} + (4|s| + 4) Z / log X`.
+- The windows `[A, B]` with `B ≤ 2A` are joined one at a time by induction, with the outside explicit formula at `T = A` on
+  each.
+- The errors are bounded by `K u^{−5/4}`.
+- Each zero is integrated once, from the start of the first window containing it to `Y`, and bounded by
+  `dirichlet_integral_bound` with `α = γ − t ≠ 0`, which comes from `hz`.
+
+`RH.EulerLog`:
+- `eulerLog_eq`: `eulerLog(x) = ψ₀(x) x^{−s}/log x + J(x) + [χ = 1] 2^{1−s}/log 2`. It is Abel summation from 2 (Mathlib's
+  `sum_mul_eq_sub_integral_mul₁`), checked numerically to `10⁻³⁰` before it was stated.
+- `avg_boundary_tendsto`: the boundary term averaged over `[x, 2x]` is at most `K(|s| + 4)/log x`, by parts against `Ψ₁`.
+- `avgEulerLog_tendsto`: the Euler log averaged over the front converges, to `J + c`.
+- `avgEulerLog_tendsto_of_everyCharacter`, `avgEulerLog_tendsto_of_vWin_hyps`: the same from `EveryCharacter`, and from the
+  outside construction's two inputs through the compiled `TopShape` door.
+
+So the smoothed half of deep RH in Euler product form holds at every point of the critical line that is not a zero, for every
+primitive Dirichlet character (`ζ` included), from the same inputs as RH.
+
+What is not here:
+- The sharp Euler log. Since `J` converges, it converges iff the boundary term `ψ₀(x)/(√x log x)` tends to 0, which is
+  Conrad's `ψ₀(x) = o(√x log x)`. That is deep RH proper, now isolated in Lean as exactly that one term.
+- The limit's value. `J + c` is not identified with `log L(½ + it, χ)` here.
 
 Not on a route.

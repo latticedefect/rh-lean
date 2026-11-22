@@ -151,7 +151,12 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       RH.TwistedPsi, standard axioms: under GRH Ψ₁ = ∫ψ₀ = O(u^{3/2}) (psiOne_bound), the prime sum at height t
       (Σ Λ(n)χ(n)n^{−it}, less the pole's part) is x^{−it}ψ₀ + it∫ψ₀ u^{−it−1} + [χ = 1] (psi0t_eq), and its front average is
       O((1 + |t|)²√x), so it meets Conrad's condition at every height (avgPsiT_littleO, ..._of_everyCharacter,
-      ..._of_vWin_hyps); the Euler product form is one more partial summation, and the sharp half stays open)
+      ..._of_vWin_hyps); in Euler product form, intake RH.ZeroDist, RH.IntegralConv, RH.EulerLog, standard axioms: the Euler
+      log truncated at prime powers is ψ₀(x)x^{−s}/log x + J(x) + [χ = 1]2^{1−s}/log 2 (eulerLog_eq), J converges under GRH
+      when L(½ + it, χ) ≠ 0 (Jint_tendsto: windows of the outside explicit formula, each zero one oscillating integral at most
+      (4|s| + 4)/(|γ − t| log X), summed by zsumR_recip_dist_le), the boundary term averaged over the front tends to 0, so the
+      front-averaged Euler log converges at every non-zero point of the line (avgEulerLog_tendsto, ..._of_vWin_hyps); the sharp
+      Euler log converges iff ψ₀(x)/(√x log x) → 0, deep RH proper, the one open term)
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)

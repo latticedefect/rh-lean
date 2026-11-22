@@ -1,0 +1,8 @@
+.lake/hecke_touch_scratch/RH_ZeroDist.lean:63:45: warning: Variable name `hz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'RH.ZeroDist.zsumR_recip_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ZeroDist.dirichlet_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
