@@ -278,3 +278,35 @@ What the table shows (read off the data; not in Lean):
   The base-change forms (81.1-a, 729.1-b, h, i) are symmetric under it.
 - **The birth level is the conductor.** One form is born at page 2. At page 3 there are eleven new ones, and the page-2 form is
   carried up twice.
+
+## The viewer page: light on the tower's lattice (`dag/viewer/tower.html`; Tom: "so build a physical picture of the lattice and how photons travel through it", "we have a viewer section")
+
+`scripts/towerview.py` writes `dag/viewer/tower.html` (72 KB, no library) from `scratch/tower_graphs.json`. That file is written
+by `scratch/tower_graphs.py` (`sage -python`, run from the repository root), which runs the record's icosian builder
+(`plans_2026-11-21/hconv/scratch/tower_fill.py`, `classes_at_power`) for pages 1–4 (levels 3, 9, 27, 81: 1, 2, 14, 122 classes). For
+each page it checks two things:
+- every class has `q + 1 = 5` neighbours at `(2)`;
+- the masses `1/|units|` balance the counts, `m_i B_ij = m_j B_ji`.
+
+It also adds the spectra of pages 1–5 from the saved `tower_fill_spec_n.npy`.
+
+What the page shows:
+- each page's classes as a graph, with node area by mass and edges as the neighbours at `(2)`;
+- a pulse of light, sent from a clicked class and stepped by `f ↦ T_q f/(q + 1)` in the browser. Its photon part (the
+  mass-weighted level) and its matter part (`‖f − photon‖` in the mass norm) are shown against the bound
+  `0.8ᵗ = (1/cosh touch)ᵗ` of `TowerTouch.tower_contraction`;
+- each page's Hecke values, with the matter in `[−4, 4]`, the photon at 5, and the band between them (`ErgoBand.tower_ergoregion_empty`);
+- the tower table.
+
+Checked in the browser pane (built-in browser, `javascript_tool`; no console errors):
+- page 2: the matter part decays by exactly 0.2 per step (its matter value is `−1`, and `1/5 = 0.2`), and the run stops at
+  floating-point precision after 18 steps;
+- pages 3 and 4: over every pulse tried (14 and 40 starting classes, 60 steps each) no step ratio exceeds 0.8. The pulses from
+  class 7 on page 3 and class 22 on page 4 settle at 0.79985, so the bound is reached by pulses that touch the edge modes
+  `|λ| = 4`;
+- page 1: a single class, so a pulse is all photon.
+
+A first check without the precision floor read ratios of 1.41 on page 2. Those were floating-point noise after the matter part
+had fallen below `1e−16` of the photon level, not a property of the lattice. The page now stops there.
+
+The other viewer pages' "Pages" menus do not list `tower.html` yet; regenerating them is the once-on-request step of CLAUDE.md.
