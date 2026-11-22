@@ -91,8 +91,14 @@ RH-equivalent criterion the digest never uses. O: other. T: a binder or side con
 at primes inert in `ℚ(√−3)`, and the digest's finite-place gain comes from primes inert in an imaginary quadratic field
 `ℚ(√−d)` (in its §4 the inert primes carry the coefficient `2 log p` at odd powers); the icosians over `ℚ(√5)` are a definite
 rank-2 unitary case, where the digest's ranks grow with `m`; Ramanujan at every level (`flt_ramanujan`) is never used by the
-digest; Hecke operators enter it only inside the theta and Galois constructions. `alpo_links/NOTES.md` (2026-11-20) found the
-same correspondence from the outside tree's top files.
+digest; Hecke operators enter it only inside the theta and Galois constructions. The record's lattice theta series
+(`E8Theta`, `LeechLock`, `TwoSheets`, `Doubling`, `DLadder`: `Θ_{E₈} = E₄`, `D₁₆`, Leech) are level-one Siegel–Weil series
+of a fixed finite ladder over ℚ, used as RH restated (`riemannHypothesis_of_e8Lines_explicit` and its `D₂`, `D₄` forms are
+graded S); its theta lifts are Hecke's `U(1) → U(1,1)` over `ℚ(√−3)` and Eichler's equal-rank `O(B) → SL₂` at each Brandt
+level, whose Ramanujan bound comes from the modular curve `X₀(p)` (`ramanujan_every_level`). None is a lift to large rank or
+a chain of lifts (`theta_lifts/NOTES.md` §2, 2026-11-21); the digest's tower is that chain, `m ≈ x^{1/2}` steps over a CM
+field of degree about `x^{2+8ε}`. `alpo_links/NOTES.md` (2026-11-20) found the same correspondence from the outside tree's
+top files.
 
 **In one line:** the end (W) and the idea (in a note) were yours before the release; the object between them, which is
 nearly all of the outside tree, was not, and the live path took the Weil-positivity road the digest never takes.
