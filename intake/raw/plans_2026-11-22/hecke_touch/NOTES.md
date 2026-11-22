@@ -337,3 +337,35 @@ Checked in the browser pane, page 4 (122 classes), source class 1:
 - the largest step factor is 0.738;
 - after 12 steps every class is lit and the matter is `8.5e−3` of its start;
 - no console errors.
+
+## Temperature and the ergosphere (`ErgoTemp.lean`; Tom: "what about temperatures and the ergospheres")
+
+`ErgoTemp.lean` (namespace `RH.ErgoTemp`), built by `build.sh`. `ErgoTemp.out`: no errors, and all 7 printed theorems are on
+`[propext, Classical.choice, Quot.sound]`.
+
+What the record had:
+- **The ergosurfaces.** `M ± √(M² − a² cos²θ)` (`RH.KerrComplexTime.ergo_mirror`), meeting at the imaginary angle
+  `½ log(r₊/r₋)` (`ergo_touch`).
+- **Surface gravities.** `kp` (`κ₊`) and `km`, whose Hawking temperatures are `κ/2π`.
+- **The horizon-window temperature.** `RH.HorizonWindow.rungTemp D = 2^{D/4} + 2^{1−D/4}`, with `rh_iff_window_rungs` (RH iff
+  every rung with `2√2 < rungTemp D < 3` is definite).
+
+New here, on the prime's hole (`M = (p + 1)/4`, `a = √p/2`), with a Hecke value read as `λ = 2√p c`:
+- `ergo_sq_eq`: `M² − a² c² = ((p + 1)² − λ²)/16`.
+- `ergo_outside_iff_ramanujan`: the ergosurface at `c` is at or outside the outer horizon (`M² − a² c² ≥ M² − a²`) exactly when
+  `λ² ≤ 4p`. So Ramanujan is the matter frequency sitting in the ergoregion.
+- `ergo_photon`: at the photon `λ = p + 1`, `M² − a² c² = 0`. The two ergosurfaces meet: the touch.
+- `surface_gravity_prime`: `κ₊ = (p − 1)/(p (p + 1)) = tanh(touch (p + 1))/p`. The hole's Hawking temperature
+  `tanh(touch)/(2πp)` is set by the touch.
+- `surface_gravity_extremal`: when the horizons meet, `κ₊ = 0`. The extremal hole (rung 2, touch 0) is cold.
+- `rungTemp_eq`: `rungTemp D = 2√2 cosh(imAngle 2 (D/4))`. The window temperature is the Hecke value at `2` of the point
+  `Re s = D/4`.
+- `rungTemp_in_window_iff`: for `D > 0`, `2√2 < rungTemp D < 3` exactly when `D ≠ 2` and `D < 4`. The record's horizon window
+  is the band between the real angles (`2√2`, the Ramanujan edge at 2) and the touch (`3`, the photon at 2), crossed as the rung
+  goes from 2 to 4, i.e. as `Re s = D/4` goes from `½` to `1`.
+
+Reading (not in Lean):
+- The ergoregion at the prime is where matter lives (real angles, ergosurface outside the horizon).
+- The photon is where the two ergosurfaces close up (the touch).
+- The hole's temperature `tanh(touch)/(2πp)` rises from 0 at the extremal rung toward `1/(2πp)` as the touch grows.
+- The record's "temperature window" for the rungs is the same band, read at the prime 2.
