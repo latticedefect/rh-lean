@@ -1034,3 +1034,35 @@ the reflection of the functional equation.
 - The only rung the mirror fixes is `D = 2`. Interpolating `L` between a rung and its mirror (Phragmén–Lindelöf) gives the
   convexity bound at `D = 2`, not the cancellation deep RH needs.
 - So driving down to `0D` folds the ladder onto itself about `D = 2`. Deep RH stays where it was, at the fold.
+
+## Squashing the zeros' heights (`SquashHeight.lean`; Tom: "so what happends to deep RH if we just squash the height")
+
+`SquashHeight.lean` (namespace `RH.SquashHeight`) is built by `build_squash.sh`, about 15 s. The script compiles
+`StoppedHole.lean` to the olean `RH_StoppedHole`. `SquashHeight.out`: no errors, no `sorry`, both theorems on
+`[propext, Classical.choice, Quot.sound]`.
+- `squash_littleO`: for primitive `χ` with GRH and a height `H(u) ≥ 2` with `log² H(u)/log u → 0`, the zero sum cut at that
+  height, `Σ_{|γ| ≤ H(u)} u^ρ/ρ`, is `o(√u log u)`. It comes from `norm_zsum_grh` and the outside tree's
+  `Σ_{|γ| ≤ T} 1/|ρ| = O(log²(qT))` (`recip_bound`). So deep RH holds for the zeros below `exp(o(√log u))`.
+- `flow_squash`: for primitive `χ` with GRH and a flow time `δ(x) ∈ (0, 1]` with `δ(x) log x → ∞`, the flowed pixel tends to
+  `0`, from `flowPix_bound`. Flowing for time `δ` damps the zeros above height about `1/δ`, so this is the smooth squash:
+  deep RH holds with the zeros above `o(log x)` damped.
+- The explicit formula's error at height `T` is `O(x log²(qxT)/T)`. That is `o(√x log x)` only once `T` is about `√x log x`.
+  So `ψ₀` needs the zeros up to height about `√x log x`, and deep RH is a statement about the zeros between `exp(√log x)` and
+  `√x log x`.
+
+Quick test `scratch/squash_height.py` (`squash_height.out`, run with `sage -python`), for ζ, primes to `10⁷`, the first 300
+zeros (cached in `scratch/zeta_zeros300.json`), 4000 values of `x` in `[10⁴, 10⁷]`, `E(x) = (ψ(x) − x)/√x`.
+- Part A, cut at `H`: RMS `E` is `0.215`. The zeros below `log x` carry RMS `0.053`, leaving `0.209`. Below `e^{√log x}`
+  (5.4 zeros on average): `0.144`, leaving `0.158`. Below 150 (52 zeros): `0.194`, leaving `0.093`. Below 540 (300 zeros):
+  `0.208`, leaving `0.056`. What is left falls as the cut rises: the higher zeros carry the rest. In RMS every one of these is
+  far below deep RH's scale `log x` (`9.2` to `16.1`). Deep RH is about rare peaks, not typical size.
+- Part B, every height times `λ`: `S^λ(x) = (1/λ) S(x^λ)` up to the `½` in `ρ`. The RMS difference is `0.001` at `λ = 2` and
+  `0.009` at `λ = ½`. A fixed rescaling leaves deep RH unchanged: `P(v)/v → 0` is the same statement at `λv`. As `λ`
+  shrinks the `½` takes over (difference `12.9` at `λ = 0.01`). At `λ → 0` every clock stops in phase: the 300 zeros give
+  `−1200`, and all the zeros give an infinite pile-up at `s = ½`. That is the most coherent sum possible, the opposite of what
+  deep RH needs.
+
+Reading (not in Lean): squashing the height leaves what is kept inside deep RH, but `ψ₀` needs every zero up to about
+`√x log x`. Squashing them all makes the clocks coherent, the worst case. The open part of deep RH is the band of heights from
+`exp(√log x)` to `√x log x`: their clocks must stay out of phase.
+
