@@ -1325,3 +1325,20 @@ Reading (not in Lean).
 - **What the spin results are.** These are statements from GRH, which this repository reaches from the outside proof. They are
   not a new proof of it.
 
+## The lattice states: ground `8`, transition `16`, excited `24` (`LatticeStates.lean`; Tom: "call 8 the ground state. 16 the transition and 24 the excited", "write that up please as quantum gravity implication and see what you can prove from what we have")
+
+`LatticeStates.lean` (namespace `RH.LatticeStates`) is built by `build_latticestates.sh`, about 5 s, against `ErgoTemp` and the
+lake build. `LatticeStates.out`: no errors, no `sorry`, all 7 printed theorems on `[propext, Classical.choice, Quot.sound]`.
+- `states_free`: the rungs `8`, `16`, `24` are deconfined and definite.
+- `defects_between`: in `[8, 24]` only `12` and `20` are not definite.
+- `state_horizons`: horizons `½` and `7/2`, `15/2`, `23/2`.
+- `state_kappa`: `κ₊ = 3/28`, `7/120`, `11/276`, the ground hottest.
+- `state_entropy`: `S = 14π`, `60π`, `138π`.
+- `state_gluing`: `16 = 8 + 8` and `24 = 16 + 8` add spin axes plus `½`; the rotation planes are `3`, `7`, `11`.
+- `state_temperature`: the Hawking–Page temperatures are `9/2`, `129/8`, `2049/32`, the photon's `T₂` eigenvalues `9`, `129`, `2049`
+  times `2^{1−D/4}`.
+
+The write-up, with the readings and what is not shown, is `paper/quantum_gravity_2026-11-22.md`. Quick test
+`plans_2026-11-01/e8fold/scratch/plaquette_axis.py`: every one of the 60,480 `E₈` plaquettes has axis `n = v + w + u` with
+`|n|² = 12`, each root carries `n/3` along it, and the transverse parts form an `A₂` triangle at 120°.
+

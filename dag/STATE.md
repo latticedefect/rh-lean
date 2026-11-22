@@ -186,7 +186,10 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       standard axioms: every nontrivial zero of ζ and every strip zero of L(s, χ), χ primitive, is the rest rung's hole with
       real spin ρ(1 − ρ) = ¼ + γ² (zeta_spin_of_grh, lfun_spin_of_grh), and every rung's zeros lie on Re = ½ or on its spin
       axis (D − 1)/2, which is −½ at 0D where the flip is w ↦ −w (rung_zeros_on_horizons, zero_dim_flip); the rungs'
-      own definiteness is RH, here from GRH;
+      own definiteness is RH, here from GRH; the lattice states, intake RH.LatticeStates, standard axioms: rungs 8, 16, 24
+      deconfined and definite with only 12 and 20 not definite between them (states_free, defects_between), horizons ½ and
+      7/2, 15/2, 23/2, κ₊ 3/28, 7/120, 11/276, S 14π, 60π, 138π, gluing adding spin axes plus ½, Hawking–Page temperatures the
+      photon's T₂ eigenvalues 9, 129, 2049 scaled (paper/quantum_gravity_2026-11-22.md);
       deep RH for almost every x, intake RH.AlmostDeep, standard axioms: under GRH, for every ε > 0 the
       x > 1 with |ψ₀(χ, x)| > ε √x log x have finite logarithmic measure (deepRH_almost_every, Cramér's mean square on dyadic
       blocks: block_sq_le, pair_le, expSum_sq_le), so what is open is the exceptional set itself; squashing the zeros' heights, intake RH.SquashHeight, standard axioms: under GRH the zero sum cut
