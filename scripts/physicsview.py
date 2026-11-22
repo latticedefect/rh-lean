@@ -36,7 +36,8 @@ __CSS__
   <span class="mono">touch = ½ log p</span>, half the prime's quantum <span class="mono">log p</span>. Matter (the cusp forms) lives
   at real angles inside the ergoregion. The photon (the Eisenstein value <span class="mono">p + 1</span>) lives where the
   ergosurfaces close. For light moving on the lattice, see <a href="tower.html">the tower</a>.</p>
-  <label>Prime <select id="prime"></select></label> <span class="muted" id="primeinfo"></span>
+  <label>Prime <input id="prime" type="number" min="2" max="200000" value="3" style="width:110px;font:14px var(--mono)"></label>
+  <button id="prevp">◀ previous prime</button><button id="nextp">next prime ▶</button> <span class="muted" id="primeinfo"></span>
 </div></section>
 
 <section id="hole"><h2>A prime's Kerr hole</h2>
@@ -96,9 +97,16 @@ frequencies is classical.</p></div>
 </main>
 <script>
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const PR = [2,3,5,7,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
 let p = 3;
-function a11(p) { let c = 0; for (let x = 0; x < p; x++) { const f = ((x*x*x - x*x - 10*x - 20) % p + p) % p; for (let y = 0; y < p; y++) if ((y*y + y) % p === f) c++; } return p - c; }
+const isPrime = n => { if (n < 2 || n % 1) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const mulmod = (a, b, m) => Number((BigInt(a) * BigInt(b)) % BigInt(m));
+function powmod(b, e, m) { let r = 1; b %= m; while (e > 0) { if (e & 1) r = mulmod(r, b, m); b = mulmod(b, b, m); e = Math.floor(e / 2); } return r; }
+const cache = {};
+// 11a: y^2 + y = x^3 - x^2 - 10x - 20; for odd p, a_p = -sum_x (4 f(x) + 1 | p); a_2 = -2
+function a11(p) { if (p in cache) return cache[p]; if (p === 2) return -2; let s = 0;
+  for (let x = 0; x < p; x++) { const f = ((mulmod(mulmod(x, x, p), x, p) - mulmod(x, x, p) - 10 * x - 20) % p + p) % p, v = (4 * f + 1) % p;
+    if (v) s += powmod(v, (p - 1) / 2, p) === 1 ? 1 : -1; }
+  return cache[p] = -s; }
 function canvas(id, frac) { const cv = document.getElementById(id), w = cv.clientWidth, h = Math.round(w * frac), d = window.devicePixelRatio || 1;
   cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.height = h + 'px'; const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return [c, w, h]; }
 function drawHole() {
@@ -158,8 +166,11 @@ function tables() {
   const S = [['field of SolvedPhysics', 'physical statement'], ['kerr', 'the whole Kerr picture: every zero\'s horizons coincide, its Hecke pairs lie within the Ramanujan circle at every prime, it pays its heat by its turn, the zeros sit in the gap between the slits, the rungs are confined (Hawking–Page), the window rungs are definite, the resonances sit at ¼'], ['touch_step', 'positivity carries across the ergospheres\' touch at every rung'], ['stretch', 'the residual at every touch ratio is nonnegative']];
   document.getElementById('solvedtab').innerHTML = S.map((r, i) => '<tr>' + r.map(x => i ? '<td style="text-align:left">' + x + '</td>' : '<th style="text-align:left">' + x + '</th>').join('') + '</tr>').join('');
 }
-const sel = document.getElementById('prime'); PR.forEach(x => { const o = document.createElement('option'); o.value = x; o.textContent = x; sel.appendChild(o); }); sel.value = p;
-sel.addEventListener('change', () => { p = +sel.value; drawHole(); drawBand(); });
+const inp = document.getElementById('prime');
+function setPrime(n) { n = Math.max(2, Math.min(200000, Math.round(n))); while (!isPrime(n) && n < 200000) n++; p = n; inp.value = n; drawHole(); drawBand(); }
+inp.addEventListener('change', () => setPrime(+inp.value));
+document.getElementById('nextp').onclick = () => { let n = p + 1; while (!isPrime(n)) n++; setPrime(n); };
+document.getElementById('prevp').onclick = () => { let n = p - 1; while (n > 2 && !isPrime(n)) n--; setPrime(n); };
 document.getElementById('sigma').addEventListener('input', drawBand); document.getElementById('rung').addEventListener('input', drawTemp);
 window.addEventListener('resize', () => { drawHole(); drawBand(); drawTemp(); });
 drawHole(); drawBand(); drawTemp(); tables();

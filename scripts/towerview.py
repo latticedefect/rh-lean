@@ -108,6 +108,7 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
       <label>Page <select id="page"></select></label>
       <button id="play">Play</button><button id="step">Step</button><button id="reset">Reset</button>
       <label class="muted" style="font-size:13px">speed <input id="speed" type="range" min="250" max="2000" value="900" style="vertical-align:middle;width:90px"></label>
+      <label class="muted" style="font-size:13px">show <select id="nph"><option value="1" selected>1 photon</option><option value="30">30 photons</option><option value="500">500 photons</option><option value="0">the flow of all light</option></select></label>
       <span id="tcount" class="mono"></span>
     </div>
     <canvas id="lat" style="width:100%;display:block;border-radius:8px;background:var(--bg);cursor:pointer"></canvas>
@@ -116,7 +117,7 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
       <span><i class="sw" style="background:#111"></i>no light yet</span>
       <span><i class="sw" style="background:var(--photon)"></i>the even glow (the photon level)</span>
       <span><i class="sw" style="background:#fff3c4;border:1px solid var(--line)"></i>more than even</span>
-      <span>dots on the edges: packets of light in flight, sized by amount</span>
+      <span><i class="sw" style="background:#d6246e"></i>photon 1 and its trail</span><span><i class="sw" style="background:#0ea5e9"></i>other photons; each hops to one of its 5 neighbours every step (with "the flow": packets of all light, sized by amount)</span>
       <span>click a class to make it the source</span>
     </div>
     <p class="note">Each step, every class splits its light evenly into its 5 neighbours (<span class="mono">p ↦ p T<sub>q</sub>/(q + 1)</span>),
@@ -186,7 +187,7 @@ const el = (t, a, p) => { const e = document.createElementNS(svgNS, t); for (con
 const hex = h => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)); };
 const lerp = (a, b, s) => a.map((x, k) => Math.round(x + (b[k] - x) * s));
 const rgb = c => 'rgb(' + c.join(',') + ')';
-let pg, m, M, src = 0, dist, depth, pos, rad, p, t, hist, cone, flows, playing = false, phase = 0, last = 0;
+let ph = [], phNext = [], trail = [], pg, m, M, src = 0, dist, depth, pos, rad, p, t, hist, cone, flows, playing = false, phase = 0, last = 0;
 
 // light level g = density / photon level: 0 dark, 1 the even glow, above 1 hotter
 function glow(g) {
@@ -215,16 +216,20 @@ function layout() {
 }
 function reset() {
   m = pg.units.map(u => 1 / u); M = m.reduce((a, b) => a + b, 0);
+  ph = Array(nPh()).fill(src); trail = [src];
   p = pg.units.map((_, i) => i === src ? 1 : 0); t = 0; phase = 0; hist = [matter()]; cone = [ringLight()]; computeFlows();
   drawAll();
 }
 function dens(i) { return p[i] / m[i]; }
 function matter() { const c = 1 / M; return Math.sqrt(p.reduce((s, x, i) => s + m[i] * (x / m[i] - c) ** 2, 0)); }
 function ringLight() { const c = 1 / M, out = []; for (let r = 0; r <= depth; r++) { let a = 0, b = 0; for (let i = 0; i < pg.classes; i++) if (dist[i] === r) { a += p[i]; b += m[i]; } out.push((a / b) / c); } return out; }
-function computeFlows() { flows = []; for (let i = 0; i < pg.classes; i++) if (p[i] > 0) for (let j = 0; j < pg.classes; j++) if (pg.B[i][j]) flows.push([i, j, p[i] * pg.B[i][j] / (q + 1)]); }
+function nPh() { return +document.getElementById('nph').value; }
+function hop(i) { let r = Math.random() * (q + 1); for (let j = 0; j < pg.classes; j++) { r -= pg.B[i][j]; if (r < 0) return j; } return i; }
+function computeFlows() { phNext = ph.map(hop); flows = []; for (let i = 0; i < pg.classes; i++) if (p[i] > 0) for (let j = 0; j < pg.classes; j++) if (pg.B[i][j]) flows.push([i, j, p[i] * pg.B[i][j] / (q + 1)]); }
 function advance() {
   const h = pg.classes, np = Array(h).fill(0);
   for (let i = 0; i < h; i++) for (let j = 0; j < h; j++) np[j] += p[i] * pg.B[i][j] / (q + 1);
+  ph = phNext; if (ph.length) { trail.push(ph[0]); if (trail.length > 25) trail.shift(); }
   p = np; t++; hist.push(matter()); cone.push(ringLight()); computeFlows();
 }
 function canvasSize(cv, hFrac) { const w = cv.clientWidth, dpr = window.devicePixelRatio || 1, h = Math.round(w * hFrac);
@@ -244,9 +249,19 @@ function drawLattice() {
   for (let i = 0; i < pg.classes; i++) for (let j = i + 1; j < pg.classes; j++) if (pg.B[i][j] || pg.B[j][i]) {
     const a = xy(i, W, H), b = xy(j, W, H); ctx.lineWidth = Math.min(3, 0.6 * Math.max(pg.B[i][j], pg.B[j][i])); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
   ctx.globalAlpha = 1;
+  if (nPh() > 0) {
+    const ease2 = phase * phase * (3 - 2 * phase);
+    if (trail.length > 1) { for (let k = 1; k < trail.length; k++) { const A = xy(trail[k - 1], W, H), B = xy(trail[k], W, H);
+      ctx.strokeStyle = 'rgba(214,36,110,' + (0.15 + 0.85 * k / trail.length) + ')'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); } }
+    ph.forEach((i, k) => { const j = phNext[k], A = xy(i, W, H), B = xy(j, W, H); let x, y;
+      if (i === j) { const th = 2 * Math.PI * ease2; x = A[0] + 9 * Math.cos(th) - 9; y = A[1] + 9 * Math.sin(th); }
+      else { x = A[0] + (B[0] - A[0]) * ease2; y = A[1] + (B[1] - A[1]) * ease2; }
+      ctx.beginPath(); ctx.arc(x, y, k === 0 ? 6 : (ph.length > 100 ? 2 : 3.5), 0, 7); ctx.fillStyle = k === 0 ? '#d6246e' : 'rgba(14,165,233,0.85)'; ctx.fill();
+      if (k === 0) { ctx.lineWidth = 2; ctx.strokeStyle = '#ffffff'; ctx.stroke(); } });
+  }
   // packets in flight
   const fmax = Math.max(1e-300, ...flows.map(f => f[2])), ease = phase * phase * (3 - 2 * phase);
-  for (const [i, j, a] of flows) {
+  if (nPh() === 0) for (const [i, j, a] of flows) {
     const s = Math.sqrt(a / fmax); if (s < 0.03) continue;
     const A = xy(i, W, H), B = xy(j, W, H); let x, y;
     if (i === j) { const th = 2 * Math.PI * ease; x = A[0] + 9 * Math.cos(th) - 9; y = A[1] + 9 * Math.sin(th); }
@@ -277,6 +292,7 @@ function readout() {
   document.getElementById('readout').innerHTML =
     '<b>classes lit</b><span class="mono">' + lit + ' of ' + pg.classes + '</span>' +
     '<b>total light</b><span class="mono">' + tot.toFixed(12) + ' (conserved)</span>' +
+    (ph.length ? '<b>photon 1</b><span class="mono">class ' + (ph[0] + 1) + ', ring ' + dist[ph[0]] + '</span>' : '') +
     '<b>matter left</b><span class="mono">' + (hist[0] ? (n / hist[0]).toExponential(2) + ' of the start' : 'none: one class') + '</span>' +
     '<b>this step</b><span class="mono">' + (fl ? 'at floating-point precision' : isNaN(ratio) ? '—' : '× ' + ratio.toFixed(4) + '  (bound × ' + RATE.toFixed(4) + ')') + '</span>';
 }
@@ -317,6 +333,7 @@ document.getElementById('lat').addEventListener('click', ev => {
 const sel = document.getElementById('page');
 DATA.pages.forEach((pp, k) => { const o = document.createElement('option'); o.value = k; o.textContent = pp.page + ' (' + pp.classes + ' class' + (pp.classes > 1 ? 'es' : '') + ')'; sel.appendChild(o); });
 sel.value = 3; sel.addEventListener('change', () => setPage(+sel.value));
+document.getElementById('nph').addEventListener('change', () => { setPlay(false); reset(); });
 document.getElementById('play').onclick = () => setPlay(!playing);
 document.getElementById('step').onclick = () => { setPlay(false); if (hist[hist.length - 1] > FLOOR * hist[0]) advance(); phase = 0; drawAll(); };
 document.getElementById('reset').onclick = () => { setPlay(false); reset(); };
