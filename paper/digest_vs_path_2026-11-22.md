@@ -360,7 +360,8 @@ equidistribution, the rank-one integers by a linear term, Weil positivity by bei
 - **Dates** are first-commit dates of files in git.
 - **No Lean** was written or built for this comparison; the one axiom line quoted, for `formB_strip_cyc`, is from
   `alpo_skeleton/Skeleton.out`.
-- **The digest itself**, `paper/riemann_hypothesis.pdf`, is not committed to this repository.
+- **The digest itself** is committed beside this file, `paper/riemann_hypothesis.pdf` (`4440a15c6`); its text was read,
+  its source tree was not built here.
 
 ---
 
