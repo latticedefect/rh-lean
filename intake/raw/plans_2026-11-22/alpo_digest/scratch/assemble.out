@@ -1,0 +1,186 @@
+rows 2658 doors 601 covered 601 missing 0 extra 0 bad k []
+rows by grade {'E': 647, 'T': 1569, 'S': 91, 'W': 27, 'N': 21, 'O': 297, 'M': 6}
+S/W/M/N rows by code and grade [(('A1', 'M'), 5), (('A2', 'W'), 26), (('A3', 'S'), 91), (('A3', 'W'), 1), (('E2', 'M'), 1), (('H1', 'N'), 4), (('Z', 'N'), 17)]
+doors before the first commit naming the outside proof (2026-11-20 09:59): 597 after: ['RH.AlpoClose.leaf_of_everyCharacter', 'RH.AlpoClose.riemannHypothesis_of_everyCharacter', 'RH.GzDoor.riemannHypothesis_of_Gz_bound', 'RH.StepanovM5.riemannHypothesis_of_auxiliaries']
+doors with a one-variable bound over all of R or N as a hypothesis: 101 {'WiringAuto': 101}
+    20 ∀ (n : ℕ), 2 ≤ n
+    19 ∀ (x : ℝ), 1 < x ^ Real.goldenRatio
+    18 ∀ (y : ℝ), 1 < y
+    6 ∀ (x : ℝ), x ≤ 17 / 10
+    6 ∀ (n : ℕ), 2 ≤ n - 1
+    4 ∀ (n : ℕ), 1 ≤ n
+    4 ∀ (x : ℝ), x ≤ 2
+    3 ∀ (D : ℝ), 4 < D
+    3 ∀ (D : ℝ), D ≤ 4
+    3 ∀ (n : ℕ), 10 ^ 10 ≤ n
+    3 ∀ (x : ℝ), x ≤ 8 / 5
+    3 ∀ (x : ℝ), x ≤ 7 / 2
+    3 ∀ (x : ℝ), x ≤ 7 / 5
+    2 ∀ (D : ℝ), 7 / 2 < D
+    2 ∀ (D : ℝ), 0 < D
+    2 ∀ (x : ℝ), x ^ Real.goldenRatio ≤ 17 / 10
+    2 ∀ (y : ℝ), y ≤ 17 / 10
+    2 ∀ (n : ℕ), 10 ^ 10 ≤ n - 1
+    1 ∀ (D : ℝ), D < 12
+    1 ∀ (D : ℝ), D ≤ 5
+    1 ∀ (D : ℝ), D ≤ 4 + 1
+    1 ∀ (x : ℝ), x ^ Real.goldenRatio ≤ 8 / 5
+    1 ∀ (x : ℝ), x ^ Real.goldenRatio ≤ 2
+    1 ∀ (x : ℝ), 1 < x
+    1 ∀ (x : ℝ), x ^ Real.goldenRatio ≤ 7 / 2
+    1 ∀ (x : ℝ), x ^ Real.goldenRatio ≤ x
+    1 ∀ (x : ℝ), x ^ Real.goldenRatio ≤ 7 / 5
+    1 ∀ (y : ℝ), y ≤ 8 / 5
+    1 ∀ (y : ℝ), y ≤ 2
+    1 ∀ (y : ℝ), y ≤ 7 / 2
+    1 ∀ (y : ℝ), y ≤ 7 / 5
+    1 ∀ (n : ℕ), 1 ≤ n - 1
+rows graded S:
+   2026-10-25 RH.riemann_hypothesis_of_zeta_ne_zero [1] A3: zeta(s)!=0 for Re s>1/2: digest Thm 1.1 at conductor 1 (A3 endpoint)
+   2026-11-20 RH.AlpoClose.leaf_of_everyCharacter [1] A3: L(s,chi)!=0 for Re s>1/2 for every Dirichlet chi (s!=1 at chi=1): digest Thm 1.1, imprimitive chi via Euler factors
+   2026-11-20 RH.AlpoClose.riemannHypothesis_of_everyCharacter [1] A3: L(s,chi)!=0 for Re s>1/2 for every Dirichlet chi (s!=1 at chi=1): digest Thm 1.1, imprimitive chi via Euler factors
+   2026-11-19 RH.BlowupReader.riemannHypothesis_of_corrected_tendsto [2] A3: zeta*prod_{p<=P}(1-p^-s)*W_P(s) -> 1 on 1/2<Re<1; W free, so equal to zeta!=0 there (W=1/(zeta det)): Thm 1.1, conductor 1
+   2026-11-16 RH.Bootstrap.Kerr.riemannHypothesis_of_zeros_in_gap [1] A3: at each zero 3-(2^rho+2^(1-rho)) real in [(sqrt2-1)^2,(sqrt2+1)^2]: elementary per-zero restatement of Re rho=1/2
+   2026-11-16 RH.Bootstrap.Kerr.riemannHypothesis_of_zeros_in_kerr_range [1] A3: at each zero some l>1 with l+1-(l^rho+l^(1-rho)) real in [(sqrt l-1)^2,(sqrt l+1)^2]: elementary restatement of RH
+   2026-11-16 RH.Bootstrap.Winding.riemannHypothesis_of_power_levels_hecke [1] A3: at each zero some l>1, |(l^k)^rho+(l^k)^(1-rho)| <= C sqrt(l)^k for all k: elementary per-zero restatement of RH
+   2026-11-16 RH.Bootstrap.Winding.riemannHypothesis_of_winding_bound [1] A3: at each zero some l>1, |(l^rho)^k+(l^(1-rho))^k| <= C sqrt(l)^k for all k: elementary per-zero restatement of RH
+   2026-11-10 RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero [1] A3: (s-1)zeta(s)L(s,chi_-3)!=0 on Re s>1/2: Thm 1.1 for chi=1 and chi_-3 (pole removed)
+   2026-11-10 RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero_renormalized [1] A3: (s-1)zeta(s)L(s,chi_-3)!=0 on Re s>1/2: Thm 1.1 for chi=1 and chi_-3 (pole removed)
+   2026-11-10 RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le [1] A3: every zero of xi has Re <= 1/2: RH by the functional equation; digest conductor-1 case
+   2026-11-19 RH.ConnesVSQuad.GroundLimit.rh_of_xi_ne_zero_rightStrip [1] A3: xi!=0 on 1/2<Re<1: zeta zero-free there; digest Thm 1.1 at conductor 1
+   2026-11-06 RH.DimensionCollapse.rh_of_strip [1] A3: every zero in 0<Re<1 has Re=1/2: RH itself (digest conductor-1 case)
+   2026-11-15 RH.EisChain.riemannHypothesis_of_Leta0_ne_zero [1] A3: zeta(s)L(s,chi_-3)!=0 for Re s>1/2: Thm 1.1 for chi=1 and chi_-3
+   2026-11-06 RH.FoldOrbits.rh_of_rungDefinite [1] A3: zeta(w)zeta(w-D/2+1)!=0 on Re w=D/4 for D in (2,4]: zeta zero-free on 1/2<Re<=1 and mirror, equal to RH
+   2026-11-06 RH.FoldOrbits.zeta_ne_zero_of_rh [1] A3: Mathlib RiemannHypothesis itself: digest corollary at conductor 1
+   2026-11-15 RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa [1] A3: zeta zero-free on Re>theta for some theta<1 (quasi-RH): implied by Thm 1.1 (weaker)
+   2026-11-15 RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt [1] A3: zeta zero-free on Re>theta for some theta<1 (quasi-RH): implied by Thm 1.1 (weaker)
+   2026-11-15 RH.FoldStepChase.zeta_mirror_ne [1] A3: zeta zero-free for Re>theta with theta>=1/2: implied by Thm 1.1 (equal at theta=1/2)
+   2026-10-29 RH.Golden.zeta_ne_zero_of_goldenRH [1] A3: zeta(s)L(s,chi5)!=0 for Re s>1/2: digest Thm 1.1 for chi=1 and chi5
+   2026-11-15 RH.GoldenResidue.riemannHypothesis_of_dedekindGolden [1] A3: (s-1)zeta_K(s), K=Q(sqrt5), continues zero-free to Re>1/2, i.e. zeta*L(chi5)!=0: Thm 1.1 for chi=1 and chi5
+   2026-11-15 RH.GoldenResidue.riemannHypothesis_of_oneSided_golden [1] A3: L(t,chi5)!=0 for real 1/2<t<1: special case of Thm 1.1 (digest's Landau needs no such input); also proved in record
+   2026-11-16 RH.HawkingPage.riemannHypothesis_of_confined_rungs [1] A3: for D>2 with z(yRung D)<=1 (i.e. 2<D<=4), zeta(w)zeta(w-D/2+1)!=0 on Re w=D/4: equal to RH
+   2026-10-31 RH.Hub.mathlibRH_imp_thesisRH [1] A3: Mathlib's RiemannHypothesis itself: the digest's corollary (Theorem 1.1 at conductor 1, strip by functional equation)
+   2026-11-19 RH.JitterbugStates.riemannHypothesis_of_cuboct_lines [1] A3: zeros of the Mellin transform of the regularised Z[i] theta in 0<Re<2 lie on Re = 1: GRH for zeta*L(chi_-4) (Thm 1.1, two characters)
+   2026-11-19 RH.JitterbugStates.riemannHypothesis_of_triangle_state [4] A3: F != 0 on Re s > 1/2, s != 1: GRH for zeta and L(chi_-3) right of 1/2 (Thm 1.1 for psi = 1, chi_-3)
+   2026-11-15 RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners [1] A3: Kerr inequality km = (D-2)/D <= 1/2 selects D in (2,4]; zeta(w)zeta(w-D/2+1) != 0 on Re w = D/4: zeta zero-free on those lines; RH restated
+   2026-11-15 RH.KerrComplexTime.Wire.riemannHypothesis_of_photon_rung_inner_horizon [1] A3: zeros of zeta(w)zeta(w-1) with 0 < Re w < 1 have Re w = r_-(1, sqrt3/2) = 1/2: RH restated on the D = 4 rung
+   2026-11-15 RH.KerrModeMap.Wire.riemannHypothesis_of_hecke_bound [1] A3: each nontrivial zero has l > 1 with l^rho + l^(1-rho) real, abs <= 2 sqrt l; equivalent to RH by AM-GM (RH gives l = 2)
+   2026-11-18 RH.LeechLock.riemannHypothesis_of_leechLock [2] A3: level set Z_Leech/L(Delta) = -65520/691 in the strip lies on Re = 1/2; equal to RH in the strip by the Lean lemma (691 identity)
+   2026-11-18 RH.LeechLock.riemannHypothesis_of_lock [7] A3: level set Z_theta/L(f) = -c in the strip lies on Re = 1/2; equal to RH in the strip by zeta_eq_zero_iff_lock (lock identity)
+   2026-11-19 RH.Letter.rh_of_xi_ne_zero_halfStrip [1] A3: xi != 0 on 1/2 < Re s < 1: RH itself (digest Thm 1.1 at conductor 1)
+   2026-11-19 RH.Letter.rh_of_zeta_ne_zero_halfStrip [1] A3: zeta != 0 on 1/2 < Re s < 1: RH itself (digest Thm 1.1 at conductor 1)
+   2026-11-15 RH.Plans.DedekindGaussian.riemannHypothesis_of_dedekindGaussian_ne_zero [1] A3: zeta(s) L(s, chi_-4) != 0 for Re s > 1/2: digest Theorem 1.1 for psi = 1 and chi_-4
+   2026-10-31 RH.Shot.rh_of_selfAdjoint [1] A3: every zeta zero right of 1/2 has s(1-s) real, i.e. is real: with no real zeros (proved) this is RH; vacuous under the digest's RH
+   2026-10-29 RH.Shot.zeta_ne_zero_of_selfAdjoint [1] A3: every zeta zero right of 1/2 has s(1-s) real, i.e. is real: with no real zeros (proved) this is RH; vacuous under the digest's RH
+   2026-10-29 RH.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero [1] A3: every zeta zero right of 1/2 has s(1-s) real (is real): RH restated; vacuous under the digest's RH
+   2026-10-29 RH.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero [2] A3: zeta(sigma) != 0 for real sigma in (1/2, 1): special case of the digest's statement; also classical and proved in the record
+   2026-11-19 RH.TwelveFold.riemannHypothesis_of_Z12_ne_zero [1] A3: zeta L(chi_-4) L(chi_-3) L(chi_12) != 0 for Re s > 1/2: digest Theorem 1.1 for four characters
+   2026-11-19 RH.WalkAngle.TwoPrimes.riemannHypothesis_of_real_hecke_two_three [1] A3: each nontrivial zero has 2^rho + 2^(1-rho) and 3^rho + 3^(1-rho) real: equivalent to RH (log2/log3 irrational); RH gives it at once
+   2026-10-31 RH.Window.leaf_of_thesisRH [1] A3: RH for zeta in the strip: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_10 [1] A3: Mathlib RiemannHypothesis: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_104 [3] A3: (s-1)zeta(s)L(s,chi5) != 0 on Re > 1/2: Thm 1.1 for psi = 1 and chi5
+   2026-11-15 RH.WiringAuto.door_105 [3] A3: zeta_Q(sqrt5) = zeta L(chi5): (s-1)zeta_K holomorphic and zero-free on Re > 1/2; Thm 1.1 for psi = 1 and chi5
+   2026-11-15 RH.WiringAuto.door_106 [3] A3: zeta and L(chi5) zero-free on Re>1/2: Thm 1.1 for psi = 1 and the primitive chi5 (A3 strip, conductor-1 case)
+   2026-11-15 RH.WiringAuto.door_110 [1] A3: zeta zero-free on Re > 7/8: weaker than Thm 1.1 (psi = 1), closed by it
+   2026-11-15 RH.WiringAuto.door_116 [1] A3: Mathlib RiemannHypothesis: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_173 [5] A3: RH for zeta in the strip: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_193 [5] A3: Mathlib RiemannHypothesis: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_202 [5] A3: RH for zeta in the strip: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_224 [5] A3: Mathlib RiemannHypothesis: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_231 [2] A3: record photonTower_iff_zeroFree (Hurwitz): <=> zeta L(chi_-3) zero-free on Re > 1/2; Thm 1.1 for psi = 1, chi_-3
+   2026-11-15 RH.WiringAuto.door_235 [4] A3: RH for zeta in the strip: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_255 [4] A3: Mathlib RiemannHypothesis: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_265 [4] A3: RH for zeta in the strip: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_286 [4] A3: Mathlib RiemannHypothesis: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_293 [1] A3: record rh_iff_e8Lines: <=> RH (zeros of the E8 theta Mellin transform on Re = 1, 7); Thm 1.1 for psi = 1
+   2026-11-15 RH.WiringAuto.door_294 [1] A3: record rh_iff_d4Lines: <=> RH (zeros of the Z^4 theta Mellin transform on Re = 1, 3); Thm 1.1 for psi = 1
+   2026-11-15 RH.WiringAuto.door_295 [1] A3: record d2Lines_iff: <=> RH and GRH(chi_-4); Thm 1.1 for psi = 1 and chi_-4
+   2026-11-15 RH.WiringAuto.door_32 [2] A3: Mathlib RiemannHypothesis: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_326 [2] A3: record foldStepAt_four_iff_quasiRH: <=> zeta zero-free on Re > theta for some theta < 1; weaker than Thm 1.1 (psi = 1)
+   2026-11-15 RH.WiringAuto.door_330 [1] A3: RH for zeta in the strip: the conductor-1 case of Thm 1.1 (A3)
+   2026-11-15 RH.WiringAuto.door_335 [1] A3: zeta zero-free on Re = D/4 and 1 - D/4 for D in (2,4], i.e. RH; record rungDefinite_of_rh, rungs_definite_iff_zeroFree
+   2026-11-15 RH.WiringAuto.door_338 [1] A3: zeta zero-free for Re s > 7/8; weaker than digest Thm 1.1 at conductor 1, which implies it
+   2026-11-15 RH.WiringAuto.door_339 [1] A3: downward fold step on rung definiteness; RH-strength zeta statement, true under digest Thm 1.1 (digest has no descent step)
+   2026-11-15 RH.WiringAuto.door_340 [6] A3: zeta zero-free on lines Re = D/4 and 1 - D/4 for D in (4 theta, 4]; implied by digest Thm 1.1 + FE
+   2026-11-15 RH.WiringAuto.door_362 [2] A3: Mathlib RH itself (door is circular); the digest's conductor-1 corollary of Thm 1.1 with FE and trivial zeros
+   2026-11-15 RH.WiringAuto.door_402 [3] A3: every strip zero of zeta has Re = 1/2 (RH); the digest's conductor-1 corollary
+   2026-11-15 RH.WiringAuto.door_422 [3] A3: Mathlib RH itself (door is circular); the digest's conductor-1 corollary of Thm 1.1 with FE and trivial zeros
+   2026-11-15 RH.WiringAuto.door_453 [1] A3: Mathlib RH itself (door is circular); the digest's conductor-1 corollary of Thm 1.1 with FE and trivial zeros
+   2026-11-15 RH.WiringAuto.door_497 [1] A3: zero-free abscissa descent for zeta on (1/2, 1) only (RH with FoldStepAt 4); implied by digest Thm 1.1
+   2026-11-15 RH.WiringAuto.door_497 [2] A3: fold step at D = 4 is a zeta zero-free strip Re s > 1 - eps/4 (quasi-RH); implied by digest Thm 1.1
+   2026-11-15 RH.WiringAuto.door_501 [1] A3: zeta zero-free for Re s > 41999/48000 (about 0.875); implied by digest Thm 1.1 at conductor 1
+   2026-11-15 RH.WiringAuto.door_512 [1] A3: Mathlib RH itself (door is circular); the digest's conductor-1 corollary of Thm 1.1 with FE and trivial zeros
+   2026-11-15 RH.WiringAuto.door_65 [1] A3: zeta zero-free for Re s > 41999/48000 (about 0.875); implied by digest Thm 1.1 at conductor 1
+   2026-11-15 RH.WiringAuto.door_69 [1] A3: zeta(s) L(chi_5, s) != 0 for Re s > 1/2: digest Thm 1.1 for the characters 1 and chi_5 (product form)
+   2026-11-15 RH.WiringAuto.door_7 [1] A3: zero-free abscissa descent for zeta on (1/2, 1]; RH-equivalent by an inf argument, supplied by digest Thm 1.1
+   2026-11-15 RH.WiringAuto.door_77 [3] A3: every strip zero of zeta has Re = 1/2 (RH); the digest's conductor-1 corollary
+   2026-11-15 RH.WiringAuto.door_8 [1] A3: fold step at every D in (2,4]: RH-strength zeta zero-location statement; true under digest Thm 1.1 (no descent there)
+   2026-11-15 RH.WiringAuto.door_9 [1] A3: every strip zero's rung orbit lies on Re 1/2 or Re (D-1)/2, forcing Re rho = 1/2 (RH restated); digest Thm 1.1
+   2026-11-15 RH.WiringAuto.door_97 [3] A3: Mathlib RH itself (door is circular); the digest's conductor-1 corollary of Thm 1.1 with FE and trivial zeros
+   2026-11-15 RH.WiringPass.riemannHypothesis_of_completedRung [1] A3: (2pi)^-w Gamma(w) zeta(w) zeta(w-D/2+1) != 0 on Re w = D/4, D in (2,4]: RH by lines; digest Thm 1.1 + FE
+   2026-11-15 RH.WiringPass.riemannHypothesis_of_d2Lines_explicit [1] A3: Z^2 theta Mellin zeros on Re s = 1: GRH for zeta and L(chi_-4) restated; digest Thm 1.1 for 1 and chi_-4
+   2026-11-15 RH.WiringPass.riemannHypothesis_of_d4Lines_explicit [1] A3: Z^4 theta Mellin zeros off 4^(1-s/2) = 1 on Re 1 or 3: RH restated via zeta(s/2)zeta(s/2-1); digest Thm 1.1
+   2026-11-15 RH.WiringPass.riemannHypothesis_of_e8Lines_explicit [1] A3: E8 theta Mellin zeros on Re 1 or 7: RH restated via zeta(s/2)zeta(s/2-3); digest Thm 1.1
+   2026-11-15 RH.WiringPass.riemannHypothesis_of_orbitFoldStep [1] A3: orbitwise fold step (no strip-zero orbit meets Re D/4), RH-strength zeta statement; true under digest Thm 1.1
+   2026-11-15 RH.WiringPass.riemannHypothesis_of_rungDefiniteUpTo [1] A3: rung definite up to every height T, i.e. RungDefinite D for D in (2,4]: RH restated by lines; digest Thm 1.1 + FE
+   2026-11-15 RH.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs [1] A3: zeta zero-free for Re s > 7/8; weaker than digest Thm 1.1 at conductor 1, which implies it
+   2026-11-15 RH.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs [2] A3: zeta zero-free on lines Re in (1/2, 7/8] and mirrors; implied by digest Thm 1.1 + FE
+   2026-11-06 riemannHypothesis_of_all_rungs [1] A3: zeta(w) zeta(w-D/2+1) != 0 on Re w = D/4 for D in (2,4]: RH restated line by line; digest Thm 1.1 + FE
+   2026-11-06 riemannHypothesis_of_collapseRung_two [1] A3: every xi zero has Re <= 1/2; with FE this is RH; digest Thm 1.1 at conductor 1
+rows graded W:
+   2026-11-15 DesertTargetAudit.V265.riemannHypothesis_of_twoWidthBound [1] A2: |block determinants of (Lambda-1) sums, widths 2 and 4| <= C x^eps all large x: two-sided, all x, zeta only; A2 is one-sided windows
+   2026-11-19 RH.Bootstrap.GoldenChain.riemannHypothesis_of_oneSided_golden_reader [1] A2: one-sided sigma*r(x) <= C x^eps for ALL x>1, r a Mellin reader of (zeta L(chi5))'/(zeta L(chi5)): Landau as A2, all x, no windows
+   2026-11-06 RH.Collab.Mellin.riemannHypothesis_of_twisted_bound [2] A2: sum_{n<=x}(Lambda(n)-1)(n^(-1/2-it)+n^(-1/2+it)) = O(x^eps): two-sided, all x, zeta only; digest A2 one-sided on windows
+   2026-10-31 RH.DeepRH.zeta_ne_zero_of_primeSum [2] A2: sum_{p<N} p^-s minus pole correction E_N converges loc. unif. on Re>1/2: two-sided all-N prime-sum control, zeta only
+   2026-10-31 RH.DeepRH.zeta_pole_corrected_door [2] A2: partial Euler products times exp(pole-correction integral) converge loc. unif. on Re>1/2: deep-RH Euler product, two-sided
+   2026-11-15 RH.GoldenResidue.riemannHypothesis_of_oneSided_golden [2] A2: one-sided sigma*r(x) <= C x^eps for ALL x>1, r a Mellin reader of (zeta L(chi5))'/(zeta L(chi5)): Landau as A2, all x, no windows
+   2026-11-20 RH.GzDoor.riemannHypothesis_of_Gz_bound [3] A2: sigma*G_1(x) <= C x^(1/2+eps) for ALL x>=X0 (G_1 the digest's, o=1): digest needs only sigma=1 on windows [Y,Y^(3/2)]
+   2026-11-19 RH.OneSided.riemannHypothesis_of_oneSided_far [3] A2: one-sided sigma*(far Weil pairing of a bump with its shift by log x) <= C x^e, all large x: like A2's input but zeta, short windows, all x
+   2026-11-15 RH.OneSided.riemannHypothesis_of_oneSided_mertens [3] A2: one-sided sigma*M(x) <= C x^(1/2+eps) at all large x: Landau as in A2, but Mobius (1/zeta), zeta alone, all x not windows
+   2026-11-15 RH.OneSided.riemannHypothesis_of_oneSided_of_rel [5] A2: one-sided sigma*errK k x <= C x^(k+1/2+eps) at all large x (Riesz mean of psi - floor x): A2 input, zeta alone, all x not windows
+   2026-11-15 RH.OneSided.riemannHypothesis_of_oneSided_riesz [4] A2: one-sided bound on the order-k Riesz mean of psi(x) - floor(x), all large x: A2's input asked at all x and for zeta alone
+   2026-11-19 RH.OneSided.riemannHypothesis_of_oneSided_rungs [4] A2: one-sided bound on the order-k Riesz mean of psi(x) - floor(x), all large x: A2's input asked at all x and for zeta alone
+   2026-11-15 RH.OneSided.riemannHypothesis_of_oneSided_sharp [3] A2: one-sided sigma*(psi(x) - floor x) <= C x^(1/2+eps), all large x: A2's one-sided input, unsmoothed, zeta alone, all x not windows
+   2026-11-15 RH.OneSided.zeta_ne_zero_of_oneSided_dilAvg [10] A2: one-sided sigma*(kernel average of psi - floor over [x, wx]) <= C x^(1/2+e), all large x: A2 input at all x, zeta alone
+   2026-11-15 RH.OneSided.zeta_ne_zero_of_oneSided_dilAvgP [10] A2: one-sided sigma*(kernel average of psi(x) - x over [x, wx]) <= C x^(1/2+e), all large x: A2 input at all x, zeta alone
+   2026-11-15 RH.OneSided.zeta_ne_zero_of_oneSided_exponent [6] A2: one-sided bound on the order-k Riesz mean of psi(x) - floor(x) at fixed e, all large x: A2 input, zeta alone, all x
+   2026-11-16 RH.OneSided.zeta_ne_zero_of_oneSided_far [11] A2: one-sided sigma*(Weil pairing of u with v shifted by log x) <= C x^e, all large x: short-window A2 input, zeta alone, all x
+   2026-11-19 RH.OneSided.zeta_ne_zero_of_oneSided_far_self [5] A2: one-sided sigma*(far Weil pairing of a nonneg bump with its shift) <= C x^e, all large x: short-window A2 input, zeta, all x
+   2026-11-15 RH.OneSided.zeta_ne_zero_of_oneSided_mertens_exponent [5] A2: one-sided sigma*M(x) <= C x^(1/2+e) at all large x: Landau on 1/zeta; digest uses H_psi on windows, never Mobius
+   2026-11-19 RH.SecondDiffDoor.riemannHypothesis_of_secondDiff [2] A2: second difference of the far Weil pairing bounded above at all large distances (gives pairing <= A log^2 x): one-sided, all x, zeta
+   2026-11-19 RH.SecondDiffDoor.zeta_ne_zero_of_secondDiff [2] A2: second difference of the far Weil pairing bounded above at all large distances: a one-sided growth bound stronger than A2's window input
+   2026-10-29 RH.Shot.zeta_ne_zero_of_eulerProduct_converges [1] A2: Euler product prod(1 - p^-s) converges locally uniformly on Re s > 1/2: two-sided sqrt-scale prime control, zeta, all x; more than A2
+   2026-10-29 RH.Shot.zeta_ne_zero_of_goldenEulerProduct [1] A2: Euler product of zeta*L(chi_5) (inverse) converges locally uniformly on Re s > 1/2: two-sided prime control, all x; more than A2
+   2026-11-01 RH.Thesis.MoebiusDoor.rh_of_mertensSqrt [1] A2: two-sided |M(x)| <= C x^(1/2+eps) for all x >= 1: Landau on 1/zeta; asks two sides at all x where the digest needs one side on windows
+   2026-11-01 RH.Thesis.MoebiusDoor.riemannZeta_ne_zero_of_half_lt_re [1] A2: two-sided |M(x)| <= C x^(1/2+eps) for all x >= 1: more than A2's one-sided window input; Mobius, zeta alone
+   2026-11-15 RH.WiringAuto.door_339 [2] A3: zeta zero-free on lines Re D'/4 for ALL D' <= 5; FALSE at D' = 2 (zeta(1/2+14.13i) = 0), asks more than RH; door vacuous
+   2026-11-15 RH.WiringAuto.door_502 [4] A2: one-sided sigma*errK_k(x) <= C x^(k+1/2+eps) at ALL large x, zeta only (Riesz mean of psi - x); digest needs it on windows only
+rows graded M:
+   2026-11-15 RH.OneSided.riemannHypothesis_of_oneSided_of_rel [2] A1: Mellin identity of the order-k Riesz reader: D_k zetaReg Mellin(reader k) = -(zetaReg' + zetaSing zetaReg); A1's Mellin/pole data for zeta
+   2026-11-15 RH.OneSided.zeta_ne_zero_of_oneSided_dilAvg [13] A1: kernel multiplier int_1^w k(u) u^s du != 0 at s: the pole survives the smoothing (digest: poleData's positive weights); easy choice
+   2026-11-15 RH.OneSided.zeta_ne_zero_of_oneSided_dilAvgP [13] A1: kernel multiplier nonvanishing at s: the pole survives the smoothing (digest: poleData's positive weights); easy choice
+   2026-11-16 RH.OneSided.zeta_ne_zero_of_oneSided_far [14] A1: cross-correlation kernel's multiplier nonvanishing at s: pole survives (digest: poleData's positive weights); a kernel choice
+   2026-11-16 RH.OneSided.zeta_ne_zero_of_statPos_pair [10] A1: cross-correlation kernel's multiplier nonvanishing at s: pole survives (digest: poleData's positive weights); a kernel choice
+   2026-11-20 RH.StepanovM5.riemannHypothesis_of_auxiliaries [1] E2: per window an integer N != 0, p-adic divisibility >= prime comb, log|N| <= arch side: E2/E3 finite vs infinite; for W_x, no tower
+rows graded N:
+   2026-11-19 RH.BrandtLatch.riemannHypothesis_of_intertwining_limit [3] Z: Brandt towers at levels p_k (Hecke T_n, Eichler symmetry, Deligne-Ramanujan as fields): shared Hecke objects, other job
+   2026-11-19 RH.BrandtLatch.riemannHypothesis_of_intertwining_limit [6] Z: Phi_k intertwines the translation Hecke heckeW q with the Brandt T_q: Hecke operators used for a realisation
+   2026-11-19 RH.BrandtLatch.riemannHypothesis_of_intertwining_limit [7] Z: Phi_k of pole-free windows orthogonal to the Brandt photon (cusp part)
+   2026-11-19 RH.BrandtLatch.riemannHypothesis_of_pencil_limit [3] Z: Brandt towers at levels p_k (Hecke T_n, Eichler symmetry, Deligne-Ramanujan as fields): shared Hecke objects, other job
+   2026-11-19 RH.BrandtLatch.riemannHypothesis_of_pencil_limit [6] Z: Phi_k of pole-free windows orthogonal to the Brandt photon (cusp part)
+   2026-11-15 RH.BrandtSites.rh_of_brandtCert_ferromagnets [4] Z: c_k a valid Brandt certificate at the prime q_k (mass formula, row sums 3, symmetry): Hecke/Brandt data, other job
+   2026-11-15 RH.BrandtSites.rh_of_brandtCert_ferromagnets_vitali [4] Z: c_k a valid Brandt certificate at the prime q_k (mass formula, row sums 3, symmetry): Hecke/Brandt data, other job
+   2026-11-15 RH.BrandtSites.rh_of_brandtCert_sites [4] Z: c_k a valid Brandt certificate at the prime q_k (mass formula, row sums 3, symmetry): Hecke/Brandt data, other job
+   2026-11-15 RH.BrandtSites.rh_of_brandtCert_sites [6] Z: LDL^T certificate that 8 - B^2 >= 0 on the cusp part: Ramanujan bound for the Brandt matrix (shared object, other job)
+   2026-11-15 RH.BrandtSites.rh_of_brandtCert_sites [10] Z: v_k,i eigenvectors of the Brandt matrix B with eigenvalues lam_k,i
+   2026-11-15 RH.BrandtSites.rh_of_brandtCert_sites [11] Z: eigenvectors orthogonal to the mass vector (cusp part of the Brandt module)
+   2026-11-15 RH.BrandtSites.rh_of_brandtCert_sites_vitali [4] Z: c_k a valid Brandt certificate at the prime q_k (mass formula, row sums 3, symmetry): Hecke/Brandt data, other job
+   2026-11-15 RH.BrandtSites.rh_of_brandtCert_sites_vitali [6] Z: LDL^T certificate that 8 - B^2 >= 0 on the cusp part: Ramanujan bound for the Brandt matrix (shared object, other job)
+   2026-11-15 RH.BrandtSites.rh_of_brandtCert_sites_vitali [10] Z: v_k,i eigenvectors of the Brandt matrix B with eigenvalues lam_k,i
+   2026-11-15 RH.BrandtSites.rh_of_brandtCert_sites_vitali [11] Z: eigenvectors orthogonal to the mass vector (cusp part of the Brandt module)
+   2026-11-06 RH.ConnectLeeYang.leaf_of_leeYang_stages [2] Z: a_p^2 <= 4p at every prime: Ramanujan bound on the Hecke coefficients (shared object, used for Lee-Yang stages)
+   2026-11-17 RH.FillM8.BrandtCert.Eisenstein.rh_of_congruence_banach [6] Z: c_k a valid Brandt certificate at the prime q_k (mass formula, row sums 3, symmetry): Hecke/Brandt data, other job
+   2026-11-15 RH.WiringAuto.door_316 [2] H1: Ramanujan-type bound W(T_p v) <= 4p W(v) for the Weil metric: Hecke/Ramanujan objects used for positivity, not for Galois input
+   2026-11-15 RH.WiringAuto.door_68 [2] H1: Hecke T_p bound W(T_p v) <= 4p W(v) in the Weil metric; Ramanujan/Hecke objects, not the digest's Galois-congruence job
+   2026-11-15 RH.WiringAuto.door_72 [2] H1: Hecke T_p bound W(T_p v) <= 4p W(v) in the Weil metric; Ramanujan/Hecke objects, not the digest's Galois-congruence job
+   2026-11-15 RH.WiringPass.riemannHypothesis_of_shed_levels [2] H1: Ramanujan for each graph level: photon-free eigenvalues lam^2 <= 4l; digest uses automorphic input for congruences, not bounds
