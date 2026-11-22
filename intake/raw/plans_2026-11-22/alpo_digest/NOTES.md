@@ -24,9 +24,9 @@ Door for the comparison above: none (a comparison, no Lean statement). The Lean 
 
 All 55 pages read again, for the math that touches the deep RH chain (`hecke_touch/`) and the dimension ladder
 (`RH.GreenLadder`). `DigestLinks.lean` (namespace `RH.DigestLinks`) is built by `build_digestlinks.sh`, about 20 s. It compiles
-`hecke_touch/GreenLadder.lean` to the olean `RH_GreenLadder`, then elaborates against the outside tree
-(`.lake/alpo_topshape_scratch`) and `RH_ExplicitPull`. `DigestLinks.out`: no errors, no `sorry`, all 15 printed theorems on
-`[propext, Classical.choice, Quot.sound]`.
+`hecke_touch/TwistedPsi.lean` and `GreenLadder.lean` to the oleans `RH_TwistedPsi` and `RH_GreenLadder`, then elaborates
+against the outside tree (`.lake/alpo_topshape_scratch`) and `RH_ExplicitPull`. `DigestLinks.out`: no errors, no `sorry`, all
+17 printed theorems on `[propext, Classical.choice, Quot.sound]`.
 
 **The digest's quantity is downstream of deep RH, and GRH's strength.**
 - `psi0_eq`: the outside tree's `PI.psi0` is the deep RH chain's `ψ₀`, by `rfl`.
@@ -39,6 +39,11 @@ All 55 pages read again, for the math that touches the deep RH chain (`hecke_tou
 - `G_bigO_of_grh`: GRH for `χ` gives `G_χ(y) = O(√y log² y)`, through `psi_grh_bound`.
 - `G_rpow_of_grh`: so GRH gives `‖G_χ(y)‖ ≤ y^{1/2+ε}` for every `ε > 0` at all large `y`. That is the digest's output (1.3),
   two-sided and at every `y`. With its Theorem 2.2 (`landau_window`) the output is exactly GRH's strength.
+- `G_sqrt_of_grh`: GRH for `χ` gives `‖G_χ(y)‖ ≤ K √y` for every `y ≥ 1`, with `K = 6K₁`. By parts in (3.8) against
+  `Ψ₁(u) = ∫₁^u ψ₀`, with `RH.TwistedPsi.integral_cpow_mul_psi0` at `r = −2` and `RH.PsiOne.psiOne_bound`
+  (`‖Ψ₁(u)‖ ≤ K₁ u^{3/2}`). The two boundary terms are each at most `K₁ y^{−1/2}`, the integral at most `4K₁ y^{−1/2}`.
+- `G_littleO_of_grh`: so GRH alone gives `G_χ(y) = o(√y log y)`, the conclusion of `G_littleO_of_deepRH`. The digest's
+  quantity carries no information about deep RH.
 - `budget_blind`: `√x log² x ≤ x^{1/2+ε}` for every `ε > 0` eventually, yet `√x log² x/(√x log x) → ∞`. An output of the
   digest's form, "for every `ε`, `≤ x^{1/2+Cε}`", is met by a function one `log x` above deep RH's scale.
 
@@ -50,7 +55,8 @@ digest's (2.3) puts residue `−1/(ρ(ρ − 1))` at each zero and `log 2π` at 
 - Deep RH's `ψ₀` carries the same zeros with weights `1/|ρ|` (`ExplicitPull.norm_zsum_grh`), a sum that does not converge
   absolutely. `G` is one integration order up: weights `1/|ρ|²`, absolutely convergent, bounded by `0.0462 √y` whatever the
   zeros' ordinates do.
-- So GRH alone gives `G = O(√y)`, sharper than `G_bigO_of_grh`. That needs an explicit formula for `G`; it is not in Lean.
+- So GRH alone gives `G = O(√y)`, sharper than `G_bigO_of_grh`: `G_sqrt_of_grh`, by parts against `Ψ₁` (no explicit formula
+  for `G` needed). The numbers here put the constant for ζ near `0.0462`.
 
 Reading (not in Lean). With `u = y e^t`, `G(y)/√y = −∫_0^∞ P(log y + t) e^{−t/2} dt` for the pixel `P(v) = ψ₀(e^v) e^{−v/2}`.
 The digest averages the pixel forward in log-time with the fixed kernel `e^{−t/2}`. `RH.StoppedHole` needs the flow time
@@ -75,6 +81,6 @@ ineffectivity affects the threshold for `Y`"), so `ε` cannot be sent to 0 with 
   at two touches, `|𝔽_{p²}ˣ|`.
 
 What this says about deep RH: the digest proves GRH at GRH's own strength. Its quantity sees the zeros one integration order
-up, its losses are powers `x^{Cε}`, and its thresholds are ineffective. None of the three reaches the `log x` precision of
-`ψ₀` that deep RH asks for. Not done: the explicit formula for `G` (GRH gives `G = O(√y)`); the change of variables putting
-`G` in `RH.StoppedHole`'s pixel form; the digest's §§5–9 constructions, which are GRH machinery.
+up (GRH already puts it at `√y`, `G_sqrt_of_grh`), its losses are powers `x^{Cε}`, and its thresholds are ineffective. None
+of the three reaches the `log x` precision of `ψ₀` that deep RH asks for. Not done: the change of variables putting `G` in
+`RH.StoppedHole`'s pixel form; the digest's §§5–9 constructions, which are GRH machinery.

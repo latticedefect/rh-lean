@@ -1,5 +1,7 @@
 import Development.AutomorphicArithmetic.MeanSquareBounds.GIntegral
+import Formalism.SharpRestriction.GlobalSchurBounds.FirstClaimLemmaTwoFourOfLemmaTwoThree
 import RH_ExplicitPull
+import RH_TwistedPsi
 import RH_GreenLadder
 
 /-!
@@ -10,8 +12,8 @@ The digest of the outside proof (`paper/riemann_hypothesis.pdf`) proves GRH from
 windows (its (1.3)). The outside tree proves its identity (3.8), `G_χ(y) = −y ∫_y^∞ ψ₀(χ, u)/u² du` (`QH.g_integral`).
 
 Joined here to the deep RH chain (`RH.ExplicitPull`, `RH.DeepEquiv`):
-- deep RH for `χ` gives `G_χ(y) = o(√y log y)`; GRH for `χ` gives `G_χ(y) = O(√y log² y)` and so `‖G_χ(y)‖ ≤ y^{1/2+ε}`
-  for every `ε > 0` at all large `y`, the digest's output in two-sided form;
+- deep RH for `χ` gives `G_χ(y) = o(√y log y)`; GRH for `χ` already gives `G_χ(y) = O(√y)`, so `‖G_χ(y)‖ ≤ y^{1/2+ε}` for
+  every `ε > 0` at all large `y` (the digest's output in two-sided form) and `G_χ(y) = o(√y log y)` without deep RH;
 - a bound `≤ x^{1/2+ε}` for every `ε > 0` holds for `√x log² x`, which is not `o(√x log x)`: the digest's form of output
   cannot see deep RH;
 - the square root of its size bound is the balance `x/m + m ≥ 2√x` of the tower length `m`.
@@ -308,6 +310,101 @@ theorem G_rpow_of_grh {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ 
     _ = (|K| * (1 / (|K| + 1))) * (Real.sqrt y * y ^ ε) := by ring
     _ ≤ 1 * (Real.sqrt y * y ^ ε) := mul_le_mul_of_nonneg_right hK1 (mul_nonneg hS hye)
     _ = y ^ (1 / 2 + ε) := by rw [one_mul, Real.rpow_add hy0, Real.sqrt_eq_rpow]
+
+/-- `(u : ℂ)^{−2} = 1/u²`. -/
+theorem cpow_neg_two (u : ℝ) : (u : ℂ) ^ (-2 : ℂ) = ((u : ℂ) ^ 2)⁻¹ := by
+  rw [show (-2 : ℂ) = -((2 : ℕ) : ℂ) by norm_num, Complex.cpow_neg, Complex.cpow_natCast]
+
+/-- **GRH for `χ` gives `G_χ(y) = O(√y)`**: for primitive `χ` with GRH there is `K ≥ 0` with `‖G_χ(y)‖ ≤ K √y` for every
+`y ≥ 1`. By parts in the digest's (3.8) against `Ψ₁(u) = ∫₁^u ψ₀ = O(u^{3/2})` (`RH.PsiOne.psiOne_bound`). On the deep RH
+route: the digest's quantity is at `√y` from GRH alone, below deep RH's scale `√y log y`. -/
+theorem G_sqrt_of_grh {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive)
+    (hG : RH.ExplicitPull.GRHChi χ) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ y : ℝ, 1 ≤ y → ‖QH.G0 χ y‖ ≤ K * Real.sqrt y := by
+  obtain ⟨K, hK0, hK⟩ := RH.PsiOne.psiOne_bound χ hχ hG
+  refine ⟨6 * K, by positivity, fun y hy => ?_⟩
+  have hy0 : 0 < y := by linarith
+  have hint : IntegrableOn (fun u : ℝ => psi0 χ u / (u : ℂ) ^ 2) (Set.Ioi y) :=
+    Formalism.MainNotions.ShortIntervalPrimes.Br.psi_zero_div_sq_integrable χ y hy
+  have hyr : 0 ≤ y ^ (-(1 / 2 : ℝ)) := Real.rpow_nonneg hy0.le _
+  -- the boundary terms: `‖v^{−2} Ψ₁(v)‖ ≤ K v^{−1/2} ≤ K y^{−1/2}` for `v ≥ y`
+  have hbd : ∀ v : ℝ, y ≤ v → ‖(v : ℂ) ^ (-2 : ℂ) * RH.PsiOne.psiOne χ v‖ ≤ K * y ^ (-(1 / 2 : ℝ)) := by
+    intro v hv
+    have hv0 : 0 < v := by linarith
+    rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos hv0]
+    have hre : (-2 : ℂ).re = -2 := by norm_num
+    rw [hre]
+    calc v ^ (-2 : ℝ) * ‖RH.PsiOne.psiOne χ v‖ ≤ v ^ (-2 : ℝ) * (K * v ^ ((3 : ℝ) / 2)) :=
+          mul_le_mul_of_nonneg_left (hK v (by linarith)) (Real.rpow_nonneg hv0.le _)
+      _ = K * (v ^ (-2 : ℝ) * v ^ ((3 : ℝ) / 2)) := by ring
+      _ = K * v ^ (-(1 / 2 : ℝ)) := by rw [← Real.rpow_add hv0]; norm_num
+      _ ≤ K * y ^ (-(1 / 2 : ℝ)) :=
+          mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hy0 hv (by norm_num)) hK0
+  -- each finite piece `∫_y^U ψ₀/u²` is at most `6K y^{−1/2}`
+  have hpiece : ∀ U : ℝ, y ≤ U → ‖∫ u in y..U, psi0 χ u / (u : ℂ) ^ 2‖ ≤ 6 * K * y ^ (-(1 / 2 : ℝ)) := by
+    intro U hU
+    have e : ∫ u in y..U, psi0 χ u / (u : ℂ) ^ 2 = ∫ u in y..U, (u : ℂ) ^ (-2 : ℂ) * psi0 χ u := by
+      refine intervalIntegral.integral_congr fun u _ => ?_
+      simp only [cpow_neg_two, div_eq_mul_inv, mul_comm]
+    rw [e, RH.TwistedPsi.integral_cpow_mul_psi0 χ (-2) hy0 hU]
+    have hI : ‖∫ u in y..U, ((-2 : ℂ) * (u : ℂ) ^ ((-2 : ℂ) - 1)) * RH.PsiOne.psiOne χ u‖ ≤
+        4 * K * y ^ (-(1 / 2 : ℝ)) := by
+      have hpt : ∀ᵐ u ∂volume, u ∈ Set.Ioc y U →
+          ‖((-2 : ℂ) * (u : ℂ) ^ ((-2 : ℂ) - 1)) * RH.PsiOne.psiOne χ u‖ ≤ 2 * K * u ^ (-(3 / 2 : ℝ)) := by
+        refine Eventually.of_forall fun u hu => ?_
+        have hu0 : 0 < u := by linarith [hu.1]
+        rw [norm_mul, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos hu0]
+        have hre : ((-2 : ℂ) - 1).re = -3 := by norm_num
+        have h2 : ‖(-2 : ℂ)‖ = 2 := by norm_num
+        rw [hre, h2]
+        calc 2 * u ^ (-3 : ℝ) * ‖RH.PsiOne.psiOne χ u‖ ≤ 2 * u ^ (-3 : ℝ) * (K * u ^ ((3 : ℝ) / 2)) :=
+              mul_le_mul_of_nonneg_left (hK u (by linarith [hu.1])) (by positivity)
+          _ = 2 * K * (u ^ (-3 : ℝ) * u ^ ((3 : ℝ) / 2)) := by ring
+          _ = 2 * K * u ^ (-(3 / 2 : ℝ)) := by rw [← Real.rpow_add hu0]; norm_num
+      have h0 : (0 : ℝ) ∉ Set.uIcc y U := by
+        rw [Set.uIcc_of_le hU]; exact fun h => by linarith [h.1]
+      have hgi : IntervalIntegrable (fun u : ℝ => 2 * K * u ^ (-(3 / 2 : ℝ))) volume y U :=
+        (intervalIntegral.intervalIntegrable_rpow (Or.inr h0)).const_mul _
+      have hUr : 0 ≤ U ^ (-(1 / 2 : ℝ)) := Real.rpow_nonneg (by linarith) _
+      calc ‖∫ u in y..U, ((-2 : ℂ) * (u : ℂ) ^ ((-2 : ℂ) - 1)) * RH.PsiOne.psiOne χ u‖
+          ≤ ∫ u in y..U, 2 * K * u ^ (-(3 / 2 : ℝ)) := intervalIntegral.norm_integral_le_of_norm_le hU hpt hgi
+        _ = 2 * K * ((U ^ (-(3 / 2 : ℝ) + 1) - y ^ (-(3 / 2 : ℝ) + 1)) / (-(3 / 2 : ℝ) + 1)) := by
+            rw [intervalIntegral.integral_const_mul, integral_rpow (Or.inr ⟨by norm_num, h0⟩)]
+        _ = 2 * K * (2 * (y ^ (-(1 / 2 : ℝ)) - U ^ (-(1 / 2 : ℝ)))) := by
+            rw [show -(3 / 2 : ℝ) + 1 = -(1 / 2) by norm_num]; ring
+        _ ≤ 4 * K * y ^ (-(1 / 2 : ℝ)) := by nlinarith [mul_nonneg hK0 hUr]
+    have hA := hbd U hU
+    have hB := hbd y le_rfl
+    set A := (U : ℂ) ^ (-2 : ℂ) * RH.PsiOne.psiOne χ U
+    set B := (y : ℂ) ^ (-2 : ℂ) * RH.PsiOne.psiOne χ y
+    set C := ∫ u in y..U, ((-2 : ℂ) * (u : ℂ) ^ ((-2 : ℂ) - 1)) * RH.PsiOne.psiOne χ u
+    have h1 := norm_sub_le (A - B) C
+    have h2 := norm_sub_le A B
+    linarith
+  have hlim := intervalIntegral_tendsto_integral_Ioi y hint tendsto_id
+  have hIoi : ‖∫ u in Set.Ioi y, psi0 χ u / (u : ℂ) ^ 2‖ ≤ 6 * K * y ^ (-(1 / 2 : ℝ)) :=
+    le_of_tendsto hlim.norm (eventually_ge_atTop y |>.mono fun U hU => hpiece U hU)
+  rw [G_eq_tail χ hχ hy, norm_mul, norm_neg, Complex.norm_real, Real.norm_of_nonneg hy0.le]
+  calc y * ‖∫ u in Set.Ioi y, psi0 χ u / (u : ℂ) ^ 2‖ ≤ y * (6 * K * y ^ (-(1 / 2 : ℝ))) :=
+        mul_le_mul_of_nonneg_left hIoi hy0.le
+    _ = 6 * K * (y * y ^ (-(1 / 2 : ℝ))) := by ring
+    _ = 6 * K * Real.sqrt y := by rw [y_mul_rpow hy0]
+
+/-- **GRH alone gives the conclusion of `G_littleO_of_deepRH`**: for primitive `χ` with GRH, `G_χ(y) = o(√y log y)`. On the
+deep RH route: the digest's quantity carries no information about deep RH. -/
+theorem G_littleO_of_grh {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive)
+    (hG : RH.ExplicitPull.GRHChi χ) :
+    Tendsto (fun y => ‖QH.G0 χ y‖ / (Real.sqrt y * Real.log y)) atTop (𝓝 0) := by
+  obtain ⟨K, hK0, hK⟩ := G_sqrt_of_grh χ hχ hG
+  have hinv : Tendsto (fun y : ℝ => K / Real.log y) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop Real.tendsto_log_atTop
+  refine squeeze_zero' ((eventually_gt_atTop 1).mono fun y hy =>
+    div_nonneg (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) (Real.log_nonneg hy.le))) ?_ hinv
+  filter_upwards [eventually_gt_atTop 1] with y hy
+  have hS : 0 < Real.sqrt y := Real.sqrt_pos.2 (by linarith)
+  have hl : 0 < Real.log y := Real.log_pos hy
+  rw [div_le_div_iff₀ (mul_pos hS hl) hl]
+  nlinarith [hK y hy.le]
 
 /-- **The digest's form of output cannot see deep RH**: `√x log² x ≤ x^{1/2+ε}` for every `ε > 0` at all large `x`, while
 `√x log² x / (√x log x) → ∞`. A bound for every `ε` with power losses `x^{Cε}` is met by a function one `log x` above deep

@@ -170,9 +170,10 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       and fixes the rest rung (flip_odd, flip_even, flip_ladder); |GL_d(𝔽_g)| is g^{d(d−1)/2} times the momenta on the rungs
       4, …, 2d + 2 (card_GL_ladder); below the rest rung, s ↦ −s (D ↦ 4 − D) reverses the photon's momentum (mirror_rung), so
       1D and 0D are the mirrors of 3D and 4D (down_to_zero) and D = 2 is the only fixed rung; the digest's regularized
-      prime sum G_χ(y) = −y ∫_y^∞ ψ₀/u² (QH.g_integral) is o(√y log y) under deep RH (G_littleO_of_deepRH) and ≤ y^{1/2+ε}
-      at every large y under GRH (G_rpow_of_grh), intake RH.DigestLinks, standard axioms: the digest's output is GRH's
-      strength, and an output of its form cannot see deep RH (budget_blind))
+      prime sum G_χ(y) = −y ∫_y^∞ ψ₀/u² (QH.g_integral) is O(√y) for every y ≥ 1 under GRH alone (G_sqrt_of_grh, by parts
+      against Ψ₁ = O(u^{3/2})), so ≤ y^{1/2+ε} (G_rpow_of_grh) and o(√y log y) (G_littleO_of_grh) without deep RH, intake
+      RH.DigestLinks, standard axioms: the digest's output is GRH's strength, and an output of its form cannot see deep RH
+      (budget_blind))
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)
