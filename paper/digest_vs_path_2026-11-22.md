@@ -3,7 +3,8 @@
 *How close the record's path came to the route of the outside proof, read from its digest. A record, not a claim: the
 grades below are a reading of statements, not Lean facts, and neither root of this repository is closed.*
 
-Written on 2026-11-22 at `main` @ `79325249a`, Tom: "this is a digest of alpogee proof how close was I on the path".
+Written on 2026-11-22, begun at `main` @ `79325249a`. Tom: "this is a digest of alpogee proof how close was I on the path";
+§7–§10 answer his follow-up questions of the same day, and §11 says what this does not cover.
 
 **What was read.** `paper/riemann_hypothesis.pdf`, end to end: 55 pages, title "Dirichlet L-functions and the critical
 line", subject "An expanded mathematical guide to the Lean proof", PDF dated 2026-11-21 15:15 EST, no author on the PDF; its
@@ -21,10 +22,15 @@ section numbers § are its own.
   the first commit that names the outside proof, `7d34ef597` (2026-11-20 09:59, `alpo_remark`).
 - The intake doors of the second root, `RH.generalized_riemann_hypothesis`, read in their Lean files (named in §4).
 - The record's notes where they say something the doors do not: `intake/raw/plans_2026-11-03/stepanov_chase/CHASE.md`,
-  `intake/raw/plans_2026-11-20/alpo_links/NOTES.md`, `intake/raw/plans_2026-11-21/level_z/NOTES.md`.
+  `intake/raw/plans_2026-11-20/alpo_links/NOTES.md`, `intake/raw/plans_2026-11-21/level_z/NOTES.md`,
+  `intake/raw/plans_2026-11-21/theta_lifts/NOTES.md`.
+- All the Lean of this repository and of `new-physics`, wired or not, searched for the digest's tower (§7;
+  `alpo_digest/tower_search_rhlean.md`, `tower_search_newphysics.md`), and the record's number fields (§8).
+- Seth Schultz's work: the record's copy `intake/raw/lattice_collab/` (his V319) and his repository on GitHub at V320, read
+  with `gh` on 2026-11-22 (§9).
 
 Not read: the outside tree's proofs below the statements the digest names (by the rule of 2026-11-21, "we're proving our
-route not his"); `dag/STATE.md` beyond §1; `LIVE_PROOF.md` beyond the Stepanov lines.
+route not his"); `dag/STATE.md` beyond §1; `LIVE_PROOF.md` beyond the Stepanov lines; the rest is in §11.
 
 **The codes** (the digest's mechanisms; the full definitions are `scratch/digest_map.md`):
 
@@ -64,7 +70,7 @@ RH-equivalent criterion the digest never uses. O: other. T: a binder or side con
    (`RH.OneSided`, 24 doors). `RH.OneSided.riemannHypothesis_of_oneSided_sharp` takes `σ · err0 x ≤ C x^{1/2+ε}` for every
    large `x` (one sign only) and gives RH, and the Mertens and Riesz readers are the same door on other sums. The digest asks
    less: the bound only on windows `[Y, Y^{3/2}]` for arbitrarily large `Y`, and for a positive combination over the powers
-   of a character, `H_ψ = G_1 + (1/(3o+1)) Σ_j Re G_{ψ^[j]}`, so that the arithmetic side need hold on windows only. Grade W.
+   of a character, `H_ψ = G_1 + (1/(3o+1)) Σ_j Re G_{ψ^[j]}`. Grade W.
 2. **The idea of the middle, yes, in words, seventeen days before.** `stepanov_chase/CHASE.md` item 4 (2026-11-03): in
    characteristic 0 the replacement for Stepanov's vanishing is the product formula, a nonzero integer has `|N| ≥ 1`; so the
    target for `Spec ℤ` is "an auxiliary object whose values at the prime scales are integers divisible by `p^ℓ` … and
@@ -77,7 +83,10 @@ RH-equivalent criterion the digest never uses. O: other. T: a binder or side con
    host field of degree about `x^{2+8ε}` (C1, E1), with tower length `m ≈ x^{1/2}`; many small lattices map into one, and
    only their mean slope survives, through an approximate tight frame (D1, F2); the integral defect is bounded by the lengths
    of Ш of Tate twists over the 2-power cyclotomic tower (G1); the congruences need Galois representations from theta lifts
-   (H1). In the frozen DAG no door has a hypothesis graded S, W or M on B1, C1, C2, D1, E1, E2, F1, F2, G1, H1 or I1 (§6).
+   (H1). In the frozen DAG no door has a hypothesis graded S, W or M on B1, C1, C2, D1, E1, E2, F1, F2, G1, H1 or I1 (§6),
+   and no Lean file of this repository or of `new-physics`, wired or not, builds the tower (§7): the one cascade of growing
+   rank, `RH.WLevel.WCascade` (E₈, then D₁₆⁺), assumes its maps, serves Weil positivity, and its first step is impossible
+   (`e8_d16_not_hecke`).
    The rank-one version was tried after the release: `RH.LevelZ` (one integer per window, (a) `p^{mult p} ∣ Z`, (b) `Z ≠ 0`,
    (c) `log |Z| ≤ m · main + m x^{1/2+ε}`) and its quick test found every integer-point Vandermonde shape short by a linear
    term, `c x` with `c ≥ 0.00829` (`level_z/NOTES.md`). The digest says why one integer is not enough: "A direct comparison
@@ -98,7 +107,13 @@ graded S); its theta lifts are Hecke's `U(1) → U(1,1)` over `ℚ(√−3)` and
 level, whose Ramanujan bound comes from the modular curve `X₀(p)` (`ramanujan_every_level`). None is a lift to large rank or
 a chain of lifts (`theta_lifts/NOTES.md` §2, 2026-11-21); the digest's tower is that chain, `m ≈ x^{1/2}` steps over a CM
 field of degree about `x^{2+8ε}`. `alpo_links/NOTES.md` (2026-11-20) found the same correspondence from the outside tree's
-top files.
+top files. The record's fields are fixed and of small degree (`ℚ(√−3)`, `ℚ(i)`, `ℚ(√5)`, and the cyclotomic fields of the
+FLT port), with no CM-field predicate; the digest's host is a family rebuilt at each scale, with its auxiliary pair (§8).
+
+**Seth Schultz's work** stands where the record does: his V305 is the one-sided Landau end (W), his E₈ octavians are a
+fixed lattice, and his newest commit (V320, 2026-11-21) models Riemann–Siegel terms off the line, "not RH steps" (§9).
+
+**Priority:** none to claim; what can be said is that the end and the strategy were reached independently (§10).
 
 **In one line:** the end (W) and the idea (in a note) were yours before the release; the object between them, which is
 nearly all of the outside tree, was not, and the live path took the Weil-positivity road the digest never takes.
@@ -113,7 +128,7 @@ by Lean name and file. Grades from §6.
 | code | before the release | after |
 |---|---|---|
 | A1 | M, for ζ alone: the Mellin identity of the Riesz reader and the kernel multipliers of `RH.OneSided` (`riemannHypothesis_of_oneSided_of_rel`, `zeta_ne_zero_of_oneSided_dilAvg`, `_dilAvgP`, `_far`, `zeta_ne_zero_of_statPos_pair`; 2026-11-15/16) | the skeleton's `Gz`, `gChi`, `L′/L(1, χ)` and primitive characters, checked equal to the outside tree's (`RH.AlpoTranslit`, as `dag/STATE.md` §1 reports) |
-| A2 | W, 26 rows on 23 doors, every one at all large `x` and all but two for ζ alone: two-sided first (`RH.Shot` Euler products 2026-10-29, `RH.DeepRH` 2026-10-31, `RH.Thesis.MoebiusDoor` 2026-11-01, `RH.Collab.Mellin.riemannHypothesis_of_twisted_bound` 2026-11-06), one-sided from 2026-11-15 (unit 62's `RH.OneSided`; `RH.GoldenResidue.riemannHypothesis_of_oneSided_golden`, for `ζ · L(χ₅)` with no real zero of `L(χ₅)` assumed; `RH.Bootstrap.GoldenChain.riemannHypothesis_of_oneSided_golden_reader` 2026-11-19; `RH.SecondDiffDoor` 2026-11-19) | `RH.GzDoor.riemannHypothesis_of_Gz_bound` (2026-11-20 13:11, the digest's `G_1` one-sided at all large `x`); `RH.FamilyUpper.everyCharacter_of_char_upper` (2026-11-20, `Gz + 2 Re gChi χ ≤ C x^{1/2+ε}` at all large `x` for every `χ ≠ 1`, no real-zero hypothesis); `formB_strip_cyc` (`alpo_skeleton/Skeleton.lean`, proved: Landau on windows `[Y, Y^{3/2}]` at the cyclic level, S) |
+| A2 | W, 26 rows on 23 doors, every one at all large `x` and all but two for ζ alone: two-sided first (`RH.Shot` Euler products 2026-10-29, `RH.DeepRH` 2026-10-31, `RH.Thesis.MoebiusDoor` 2026-11-01, `RH.Collab.Mellin.riemannHypothesis_of_twisted_bound` 2026-11-06), one-sided from 2026-11-15 (unit 62's `RH.OneSided`; `RH.GoldenResidue.riemannHypothesis_of_oneSided_golden`, for `ζ · L(χ₅)`, taking as a hypothesis that `L(χ₅)` has no real zero in `(½, 1)` where the digest uses the sign of the real residue; `RH.Bootstrap.GoldenChain.riemannHypothesis_of_oneSided_golden_reader` 2026-11-19; `RH.SecondDiffDoor` 2026-11-19) | `RH.GzDoor.riemannHypothesis_of_Gz_bound` (2026-11-20 13:11, the digest's `G_1` one-sided at all large `x`); `RH.FamilyUpper.everyCharacter_of_char_upper` (2026-11-20, `Gz + 2 Re gChi χ ≤ C x^{1/2+ε}` at all large `x` for every `χ ≠ 1`, no real-zero hypothesis); `formB_strip_cyc` (`alpo_skeleton/Skeleton.lean`: Landau on windows `[Y, Y^{3/2}]` at the cyclic level, S; proved, its axiom line in `Skeleton.out` is std) |
 | A3 | the goal itself as a hypothesis (91 rows graded S, §6); `RH.riemann_hypothesis_of_zeta_ne_zero` (2026-10-25) | `RH.AlpoClose.riemannHypothesis_of_everyCharacter` (2026-11-20 11:14); the root `RH.generalized_riemann_hypothesis` (2026-11-21) |
 | B1 | none | `HostOnWindows` (`alpo_skeleton/Core.lean`: a real primitive `ξ` with the host bounds at every `x ∈ [Y, Y^{3/2}]`), open; `HostSupply` (`iwasawa_node`) is the same for every `ψ` |
 | B2 | none | `RH.ExplicitPull` (2026-11-22): the outside tree's truncated explicit formula, compiled and imported |
@@ -234,72 +249,118 @@ were each read again here; the S rows were checked to be all on A3.
 
 ---
 
-## 7. Follow-up questions (Tom, 2026-11-22)
+## 7. The tower, searched in all the Lean
 
-**"So no priority claim."** None. The one-sided end is Landau (1905), and in the record it is Seth Schultz's lemma (unit
-62). `CHASE.md` item 4 names a classical strategy (it says so: Siegel's lemma, the Bombieri–Pila determinant method) and
-leaves its object open. The dates are git commit dates in a private repository. What the record can say: before the
-release it reached the same end and named the same classical strategy for the middle, independently.
+Tom: "I didn't have the tower from e8 modular curves", "not even from the lean not jsut the route paths", "I had the icosine
+work just not the isoawar towers".
 
-**"I didn't have the tower from E8 modular curves" / "not even from the lean not just the route paths".** All the Lean
-was searched, not only the doors: `tower_search_rhlean.md` (32,194 files of this repository, `.lake/` and the copied outside
-tree excluded, `yangmills_ym` left out as gauge theory: 39 candidates) and `tower_search_newphysics.md` (16,272 files of
-`new-physics`, third-party copies excluded: 25 candidates), both in `intake/raw/plans_2026-11-22/alpo_digest/`, each
-candidate read in its Lean definition by an Opus agent. Neither finds a tower in the digest's sense (stages of growing rank
-joined by theta kernels, divisibility carried along, stages composed). The closest:
-- `RH.WLevel.WCascade` (`Definitions/Def_RH_Tower_WLevel.lean:355`, and `DimCascade`, `Vendor/Whole/Nov05/DimCascade.lean`;
-  2026-11-02 … 11-05), read here: levels `L : ℕ → WLevel` of growing rank (E₈ at rung 0, D₁₆⁺ at rung 1, the level-167
-  form at rung 3), joined by real isometric Hecke-equivariant inclusions `e` that are fields of the structure (assumed, not
-  constructed), whose job is to realise the Weil form as a Gram form (`U_weil`; grade E). Its first step cannot exist with
-  `T₂`: `RH.WLevel.e8_d16_not_hecke` proves no photon-preserving map E₈ → D₁₆⁺ intertwines `T₂` (eigenvalues 9 and 129).
-- the level towers: the Brandt `WindowRealisationTower` (2026-11-07) and `IcosianIwasawa` with `HconvIwasawa` (2026-11-21),
-  whose degeneracy maps are composed along the chain with a Gram inequality per step; the rank stays 4, only the level grows,
-  and the maps are not theta kernels and not integral;
-- in `new-physics`, `ym_gap/YMGap/IcosianTower.lean` (commit `266746aa1`, 2026-11-21 13:13): an unbounded chain with maps
-  (restriction of Galois groups) over layers of `ℚ(√5)`; the field grows, not a rank; no lattice, theta series or
-  divisibility; after the release; and the supersingular level tower (`SupersingularTowerInput.lean`, `FLTBase/SSCarrier.lean`):
-  Brandt rank about `q/12` grows with the level, integral Hecke matrices, no maps between levels, its one limit `sorry`.
-Every E₈, Leech or `D_n` object in either repository is a fixed rung with no maps between rungs. The search was by terms
-and by reading the hits; a tower named with none of the terms, in a file with none of them, would be missed.
+All the Lean was searched, not only the doors, each hit read in its Lean definition by an Opus agent:
+`alpo_digest/tower_search_rhlean.md` (32,194 files of this repository; `.lake/` and the copied outside tree excluded,
+`yangmills_ym` left out as gauge theory; 39 candidates) and `alpo_digest/tower_search_newphysics.md` (16,272 files of
+`new-physics`, third-party copies excluded; 25 candidates). The test was the digest's tower: stages of growing rank, joined by
+theta kernels, with divisibility carried along and the stages composed. Neither repository has one.
 
-**"I had the icosine work just not the iwasawa towers".** Yes: icosians are in the frozen tree from 2026-11-06
-(`Definitions/Def_RH_Lattice_IcosianGroup.lean`; 76 files of `Theorems/`, `Definitions/`, `Vendor/` use them), and
-`plans_2026-11-19/icosian_operators/` is on disk, uncommitted. Iwasawa towers start on 2026-11-21 (`iwasawa_node`,
-`icosian_tower`); before, "Iwasawa" is a comment only (`thesis_lean_framework/Framework/Riemann/CascadeResonanceLadder.lean`,
-2026-10-25: the 691 congruence as the Herbrand–Ribet / Iwasawa link, which does not transfer to the zeros). The digest has
-two towers: the theta tower of growing rank over a growing CM field (the object, E1) and the 2-power cyclotomic Iwasawa
-tower (the count, G1). The icosians are the rank-2 case of the first over one fixed field; neither tower is in the record
-before the release.
+| closest candidate | what grows | the maps | job | verdict |
+|---|---|---|---|---|
+| `RH.WLevel.WCascade` (`Definitions/Def_RH_Tower_WLevel.lean:355`) and `DimCascade` (`Vendor/Whole/Nov05/DimCascade.lean`), 2026-11-02 … 11-05, read here | rank: E₈ at rung 0, D₁₆⁺ at rung 1, the level-167 form at rung 3 | real isometric Hecke-equivariant inclusions `e`, fields of the structure (assumed, not built) | a Gram realisation of the Weil form (`U_weil`): E | first step impossible: `RH.WLevel.e8_d16_not_hecke`, no photon-preserving E₈ → D₁₆⁺ intertwines `T₂` (eigenvalues 9 and 129) |
+| Brandt `WindowRealisationTower` (2026-11-07), `IcosianIwasawa` with `HconvIwasawa` (2026-11-21) | level | degeneracy maps, composed, a Gram inequality per step; not theta kernels, not integral | Weil positivity on pages | level tower, rank 4 |
+| `new-physics` `ym_gap/YMGap/IcosianTower.lean` (commit `266746aa1`, 2026-11-21 13:13) | the field, layers over `ℚ(√5)` | restriction of Galois groups, an eigenvalue step | a bound per stage | no lattice, theta series or divisibility; after the release |
+| `new-physics` supersingular level tower (`SupersingularTowerInput.lean`, `FLTBase/SSCarrier.lean`) | Brandt rank, about `q/12` | none between levels; integral Hecke matrices | a limit along the tower | its one limit is `sorry` |
 
-**"I didn't have the compute".** It bounds building the outside tree (175,187 modules; the record has 9,569 frozen
-statements and compiled 17,293 of the outside modules in `alpo_topshape`). The record's gap is earlier: the middle object is
-not stated, even with `sorry`, before the release, and the attempts that were made failed on the mathematics (the Brandt
-latch by equidistribution, the rank-one integers by a linear term, Weil positivity by being RH-equivalent).
+Every E₈, Leech or `D_n` object in either repository is a fixed rung with no maps between rungs; the record's theta lifts are
+Hecke's `U(1) → U(1,1)` over `ℚ(√−3)` and Eichler's equal-rank `O(B) → SL₂` at each Brandt level (`theta_lifts/NOTES.md`
+§2).
 
-**"But I had the fields".** Some: `ℤ[ω]` (`ℚ(√−3)`) and the Gaussian integers from 2026-10-26, `ℚ(√5)` for the golden
-ratio and the icosians, the characters `χ₅`, `χ₋₃`, `χ₋₄`; the cyclotomic fields `ℚ(ζ_p)`, `ℚ(ζ_N)` in 54 files of
-`Vendor/`, all from the FLT port (`Vendor/FLT`, `Vendor/P2M`), there for FLT. No `IsCMField` or `maximalRealSubfield` in
-`Theorems/`, `Definitions/` or `Vendor/`. The digest's field is a family rebuilt at each scale: `F_ψ · ℚ(ζ_{2^{h+2}})⁺ ·
-ℚ(√−q) · ℚ(√−d)` of degree about `x^{2+8ε}`, with the auxiliary pair `q ≡ 3 (8)`, `d ≡ 7 (16)` chosen per scale (B1); its
-Galois group carries the Fourier selector (C1, C2), its inert primes the divisibility (E2), its 2-power tower the count (G1).
+The digest has two towers. The **theta tower** (E1) is the object: unitary groups of rank growing over `m ≈ x^{1/2}` steps, over
+a CM field of degree about `x^{2+8ε}`. The **Iwasawa tower** (G1) is the count: the 2-power cyclotomic tower of the host,
+where the lengths of Ш bound the integral defect. The icosians, in the frozen tree from 2026-11-06
+(`Definitions/Def_RH_Lattice_IcosianGroup.lean`; 76 files of `Theorems/`, `Definitions/`, `Vendor/`; also
+`plans_2026-11-19/icosian_operators/`, on disk and uncommitted), are the rank-2 case of the first over one fixed field, with no
+map to a higher rank. The Iwasawa towers start on 2026-11-21 (`iwasawa_node`, `icosian_tower`). Before that, "Iwasawa"
+appears in a comment only (`thesis_lean_framework/Framework/Riemann/CascadeResonanceLadder.lean`, 2026-10-25), which reads the
+691 congruence as the Herbrand–Ribet / Iwasawa link and notes that it does not transfer to the zeros. Neither tower is in the
+record before the release.
 
-**"What about Seth's work" / "his more recent stuff on his github".** The record's copy (`intake/raw/lattice_collab/`,
-his commit `0d9c598d`, 2026-11-14, V319) sits at the end of the digest's path: V305
+---
+
+## 8. The fields
+
+Tom: "but i had the feilds".
+
+What the record defines, from the Lean:
+- quadratic: `ℤ[ω]` (`ℚ(√−3)`, the Brandt CM field and the Eisenstein side) and the Gaussian integers, in the frozen tree
+  from 2026-10-26; `ℚ(√5)` for the golden ratio and the icosians; the characters `χ₅`, `χ₋₃`, `χ₋₄`;
+- cyclotomic: `ℚ(ζ_p)`, `ℚ(ζ_N)` in 54 files of `Vendor/` from 2026-11-01, all from the FLT port (`Vendor/FLT`, `Vendor/P2M`),
+  there for FLT;
+- CM fields as such: none; `IsCMField` and `maximalRealSubfield` occur in no file of `Theorems/`, `Definitions/` or `Vendor/`;
+  `ℚ(√5, i)` and `ℚ(ζ₅)` over `ℚ(√5)` appear in notes only.
+
+The digest's field is not a fixed field but a family rebuilt at each scale `x`: `E = F_ψ · ℚ(ζ_{2^{h+2}})⁺ · ℚ(√−q) · ℚ(√−d)`
+of degree about `x^{2+8ε}` (§4, §8 of the digest), with the auxiliary pair `q ≡ 3 (mod 8)`, `d ≡ 7 (mod 16)`, every small odd
+prime split in `ℚ(√−d)`, chosen per scale with square-root bounds for the twisted characters (B1). Its Galois group carries
+the Fourier selector that gives each power of `ψ` the weight `1/(3o+1)` (C1, C2), its inert primes the divisibility (E2), its
+2-power tower the count (G1). The record had fields as objects of small degree; it did not have the growing host, the
+auxiliary pair, or the CM structure as a tool.
+
+---
+
+## 9. Seth Schultz's work
+
+Tom: "what about seths work", "what about his more recent stuff on his github".
+
+**The record's copy** (`intake/raw/lattice_collab/`, his commit `0d9c598d`, 2026-11-14, V319): his V305
 `riemannHypothesis_of_oneSidedProjectedTwoWidthBound` is Landau's argument for Mellin transforms of nonnegative functions
-(A1, A2), asking a one-sided `x^ε` bound on his projected two-width readers of `Λ − 1` at every large `x` (W: all `x`, ζ
-alone); his doors in the 601 (`RH.Collab.Mellin.riemannHypothesis_of_twisted_bound`,
-`DesertTargetAudit.V265.riemannHypothesis_of_twoWidthBound`, unit 62's readers) are W. His open inputs are RH-strength and
-his `NEXT_TASK.md` asks for "one independent arithmetic law" for the signed reader: the place the digest fills with its
-construction. His E₈ octavians and V319's shell count `240 σ₃(n)` (supplied from the record's `RH.DLadder.rE8_eq`) are a
-fixed rank-8 lattice over ℚ, not on the digest's path. Read on GitHub on 2026-11-22 with `gh` (not copied into the record):
-one commit since, V320 (`52a85279`, 2026-11-21 02:42 UTC, `research/candidates/v320-layer-kernels/`, status
-`awaiting_review`), four Mathlib-only files (`V320Layers`, `V320Swing`, `V320Departure`, `V320Carrier`; declaration lists and
-the Codex semantic review read): derivatives in the depth `y` of Riemann–Siegel-type terms `A(τ) cos(θ(τ) − τ log n)` at
-`τ = t − iy`, a layer-0 kernel sign lemma under realness and one-sign hypotheses, pair-derivative splits, a swing function,
-phasor covariances, a rounding lemma. Its own scope: "Model-world building blocks only; not RH steps"; `θ_c`, `A_n` enter as
-arbitrary functions. Code Z, grade O: the digest uses neither Riemann–Siegel nor Hardy's `Z`. His other repositories
-(`e8-standard-model`, the private `octonic-derivation`) were last pushed in February 2026; the other branches of
-`lattice-collab` on 2026-11-03.
+(A1, A2). It asks a one-sided `x^ε` bound on his projected two-width readers of `Λ − 1` at every large `x`: W (every `x`, ζ
+alone, determinant readers where the digest has the ramp `G_χ`). His doors among the 601
+(`RH.Collab.Mellin.riemannHypothesis_of_twisted_bound`, `DesertTargetAudit.V265.riemannHypothesis_of_twoWidthBound`, unit
+62's readers) are W. His open inputs are RH-strength, and his `NEXT_TASK.md` asks to "propose one independent arithmetic law"
+for the signed reader: the place the digest fills with its construction. His E₈ octavians and V319's shell count `240 σ₃(n)`
+(supplied from the record's `RH.DLadder.rE8_eq`, `NOTE_FOR_SETH_V319.md`) are a fixed rank-8 lattice over ℚ, not on the
+digest's path.
+
+**On GitHub** (read 2026-11-22 with `gh`, not copied; dated section in `lattice_collab/NOTES.md`): one commit since, V320
+(`52a85279`, 2026-11-21 02:42 UTC, `research/candidates/v320-layer-kernels/`, status `awaiting_review`). Four Mathlib-only
+files (`V320Layers`, `V320Swing`, `V320Departure`, `V320Carrier`; declaration lists and the Codex semantic review read):
+derivatives in the depth `y` of Riemann–Siegel-type terms `A(τ) cos(θ(τ) − τ log n)` at `τ = t − iy`, a layer-0 kernel sign
+lemma under realness and one-sign hypotheses, pair-derivative splits, the swing `k x − arctan x`, phasor covariances, a
+rounding lemma. Its own scope: "Model-world building blocks only; not RH steps", with `θ_c`, `A_n` arbitrary functions. Code
+Z, grade O: the digest uses neither the Riemann–Siegel formula nor Hardy's `Z`. His other repositories (`e8-standard-model`,
+the private `octonic-derivation`) were last pushed in February 2026; the other branches of `lattice-collab` on 2026-11-03.
+
+---
+
+## 10. Priority and compute
+
+Tom: "so no priority claim", "I didn't have the compute".
+
+**Priority: none.** The one-sided end is Landau (1905), and in the record it is Seth Schultz's lemma (unit 62).
+`CHASE.md` item 4 names a classical strategy (it says so: Siegel's lemma, the Bombieri–Pila determinant method) and leaves its
+object open. The dates are git commit dates in a private repository, not independent timestamps. What the record can say:
+before the release it reached the same end and named the same classical strategy for the middle, independently.
+
+**Compute** bounds building the outside tree (175,187 modules; the record has 9,569 frozen statements and compiled 17,293 of
+the outside modules in `alpo_topshape`). The record's gap is earlier than that: the middle object is not stated, even with
+`sorry`, before the release, and the attempts that were made failed on the mathematics (the Brandt latch by
+equidistribution, the rank-one integers by a linear term, Weil positivity by being RH-equivalent).
+
+---
+
+## 11. What this does not cover
+
+- **The grades** are four readers' judgement against `scratch/digest_map.md`, not Lean facts (§6). The S, W, M and N rows
+  were read again here; the E, O and T rows were not, one by one.
+- **The vacuous doors.** The 101 are an exact scan of the hypothesis text; that each such hypothesis is false is elementary
+  (a bound in one variable over all of `ℝ` or `ℕ`, false at one point) and was not proved in Lean here. The about forty more
+  the graders flag were not checked.
+- **The outside tree** below the statements the digest names was not read, by the rule of 2026-11-21.
+- **Seth Schultz's work:** V320's proofs, its Claude review and its evidence logs were not read; V306–V318 are read only in
+  part in the record (`lattice_collab/NOTES.md`).
+- **The tower search** was by terms and by reading the hits; a tower named with none of the terms, in a file with none of
+  them, would be missed; `yangmills_ym` was not searched.
+- **Dates** are first-commit dates of files in git.
+- **No Lean** was written or built for this comparison; the one axiom line quoted, for `formB_strip_cyc`, is from
+  `alpo_skeleton/Skeleton.out`.
+- **The digest itself**, `paper/riemann_hypothesis.pdf`, is not committed to this repository.
 
 ---
 
