@@ -153,3 +153,38 @@ is empty. It is not proved here.
   - the slope layer's `inert_pair_kerr` and `kap_inert_pow` (`alpo_skeleton/Slope.lean`);
   - `RH.AlpoTopKerr` (the compiled construction into the `KerrPicture` and the touch step);
   - `RH.CrossThread` (two primes' threads, `photon_deficit`), `RH.ModeClock`, `RH.GeometricClock`.
+
+## The E8 code at the touch (`E8Touch.lean`; Tom: "what about our code from e8")
+
+`E8Touch.lean` (namespace `RH.E8Touch`), built by `build.sh`. `E8Touch.out`: no errors, and all 5 printed theorems are on
+`[propext, Classical.choice, Quot.sound]`.
+
+What the record has on `E₈` (looked up in both graphs and `dag/STATE.md`; not composed here unless named below):
+- `RH.Thesis.PackingE8`, `RH.DLadder`: `Θ_{E₈} = E₄`, `r_{E₈}(2m) = 240 σ₃(m)`;
+- `RH.Doubling.E4_sq_eq_E8`; `RH.LadderRing`: `Δ` from `Θ_{E₈}³ − E₆²`;
+- the `E8Lines` doors: `RH.DimensionCollapse.rh_iff_e8Lines`, `RH.DLadder.e8_lines_of_rh`, `rh_strip_of_e8_lines`,
+  `RH.WiringPass.riemannHypothesis_of_e8Lines_explicit`;
+- the icosian ring as `E₈`: `GoldenIcosian.roots_e8norm`, `e8_twisted_trace`;
+- `RH.HopfE8`, `RH.Connect.H4Fold`;
+- `RH.TouchStep.e8_hecke_frequency`, `e8_shell_touch`, `e8_hecke_cubic`: `σ₃(p) = e^{3τ} 2 cosh(3τ)`, `τ = touch (p + 1)`.
+
+New here:
+- `sigma_three_prime`: `σ₃(p) = 1 + p³`.
+- `e8_photon_at_touch`: `σ₃(p) = 2√(p³) cosh(touch (p³ + 1))`. `E₄`'s Hecke value at `p` is the photon of
+  `HeckeTouch.photon_at_touch` at `q = p³`.
+- `e8_touch_three`: `touch (p³ + 1) = 3 · touch (p + 1)`. The weight-4 photon sits three touches out.
+- `e8_shell_photon`: `r_{E₈}(2p) = 240 · 2√(p³) cosh(touch (p³ + 1))`.
+- `one_class_photon_only`: in a family with one class every eigenvalue is `q + 1`, the photon at the touch.
+
+Reading (not in Lean):
+- `Θ_{E₈} = E₄` has no cusp part, so all of `E₈`'s Hecke frequencies are at the touch and none at the real angles. The same
+  holds in weight 8, where `E₄² = E₈`. The first cusp frequencies of the lattice theta series come at weight 12 (`Δ`, Leech;
+  `RH.LeechLock`).
+- On the icosian tower the base is the maximal icosian order. It has one class (mass `1/60`, `golden_icosian/`; the class
+  number is not a field of `RH.TowerDoors.IcosianIwasawa`, so `one_class_photon_only` is not applied to the tower here). So the
+  base page carries only the photon. The cusp frequencies, at the real angles below the touch, appear only up the tower (the
+  page counts 1, 2, 14, 122, 1094 of `tower_fill.py`).
+- The `E8Lines` doors say the zeros of `E₈`'s Epstein zeta, `240 ζ(s) ζ(s − 3)`, lie on `Re s = ½` and `Re s = 7/2`. Those are
+  the two horizons `r₋ = ½` and `r₊ = (D − 1)/2` of the fold rung `D = 8` (`kerr_of_rh/FRAMING.md`). Each strip around a
+  horizon is a copy of the band of `ErgoBand.strip_iff_inside_touch`. The doors are equivalent to RH; nothing here changes
+  that.
