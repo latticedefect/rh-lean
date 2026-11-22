@@ -1,0 +1,12 @@
+G in the E8 basis is an integer matrix: True  det G = 1  G^2 + G - 1 = 0: True
+det(I - G) = 1
+k =  1: points of one cell back after k compressions |det(G^k - I)| =            1   (L_k - 1 - (-1)^k)^4 =            1
+k =  2: points of one cell back after k compressions |det(G^k - I)| =            1   (L_k - 1 - (-1)^k)^4 =            1
+k =  3: points of one cell back after k compressions |det(G^k - I)| =          256   (L_k - 1 - (-1)^k)^4 =          256
+k =  4: points of one cell back after k compressions |det(G^k - I)| =          625   (L_k - 1 - (-1)^k)^4 =          625
+k =  5: points of one cell back after k compressions |det(G^k - I)| =        14641   (L_k - 1 - (-1)^k)^4 =        14641
+k =  6: points of one cell back after k compressions |det(G^k - I)| =        65536   (L_k - 1 - (-1)^k)^4 =        65536
+k =  7: points of one cell back after k compressions |det(G^k - I)| =       707281   (L_k - 1 - (-1)^k)^4 =       707281
+k =  8: points of one cell back after k compressions |det(G^k - I)| =      4100625   (L_k - 1 - (-1)^k)^4 =      4100625
+k =  9: points of one cell back after k compressions |det(G^k - I)| =     33362176   (L_k - 1 - (-1)^k)^4 =     33362176
+k = 10: points of one cell back after k compressions |det(G^k - I)| =    214358881   (L_k - 1 - (-1)^k)^4 =    214358881
