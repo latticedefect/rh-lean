@@ -145,6 +145,7 @@ theorem touch_pow {q : ℕ} (hq : 1 < q) {k : ℕ} (hk : 1 ≤ k) :
 
 end RH.HeckeTouch
 
+#print axioms RH.HeckeTouch.photon_eigen
 #print axioms RH.HeckeTouch.photon_at_touch
 #print axioms RH.HeckeTouch.photon_imaginary_angle
 #print axioms RH.HeckeTouch.cusp_sq_le
