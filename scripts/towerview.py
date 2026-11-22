@@ -138,6 +138,11 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
     ergosurface, outside the horizon (RH.ErgoTemp.ergo_outside_iff_ramanujan). The edge values λ = ±4 sit at the poles, where the
     ergosurface meets the horizon. λ = 0 sits on the equator, where the ergoregion is widest. The photon is not on the real surface at all:
     it is where the two ergosurfaces close, at the imaginary angle. Drag to turn.</p>
+    <p class="note"><b>The flow on the ergosphere.</b> The light on the lattice splits into the page's eigenmodes. Each matter circle shows
+    how much of the light is in its mode right now: thick and bright means a lot, faint means little. Blue and red are the two signs.
+    Every step multiplies a mode by λ/5. So when you play a pulse, the circles near the equator (λ ≈ 0) go dark almost at once, the
+    circles near the poles (λ ≈ ±4) fade slowest, by 0.8 per step, and those with negative λ flip colour every step. The photon's share
+    never changes.</p>
   </div>
   <div class="row" style="margin-top:14px">
     <div class="card grow">
@@ -236,7 +241,8 @@ function layout() {
 function reset() {
   m = pg.units.map(u => 1 / u); M = m.reduce((a, b) => a + b, 0);
   ph = Array(nPh()).fill(src); trail = [src];
-  p = pg.units.map((_, i) => i === src ? 1 : 0); t = 0; phase = 0; hist = [matter()]; cone = [ringLight()]; computeFlows();
+  p = pg.units.map((_, i) => i === src ? 1 : 0); t = 0; phase = 0;
+  { const E = eig(), a0 = modeAmps(E); amp0 = Math.max(0, ...a0.filter((_, k) => Math.abs(E.vals[k] - (q + 1)) > 1e-6).map(Math.abs)); } hist = [matter()]; cone = [ringLight()]; computeFlows();
   drawAll();
 }
 function dens(i) { return p[i] / m[i]; }
@@ -333,7 +339,24 @@ function drawDecay() {
   el('polyline', {points: hist.map((v, s) => v / hist[0] > FLOOR ? X(s) + ',' + Y(Math.log10(v / hist[0])) : '').join(' '), fill: 'none', stroke: css('--matter'), 'stroke-width': 2}, g);
   const tx = el('text', {x: (L + W) / 2, y: H - 6, 'text-anchor': 'middle', fill: css('--muted'), 'font-size': 11}, g); tx.textContent = 'step';
 }
-let eyaw = 0.5, epitch = 0.35, edrag = null;
+let eyaw = 0.5, epitch = 0.35, edrag = null, amp0 = 0; const EIG = {};
+// eigenmodes of the Hecke operator, symmetric for the masses: S = diag(sqrt m) B diag(1/sqrt m), by Jacobi rotations
+function eig() {
+  if (EIG[pg.page]) return EIG[pg.page];
+  const n = pg.classes, sm = pg.units.map(u => Math.sqrt(1 / u)), A = pg.B.map((row, i) => row.map((b, j) => sm[i] * b / sm[j]));
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const v = (A[i][j] + A[j][i]) / 2; A[i][j] = A[j][i] = v; }
+  const V = A.map((_, i) => A.map((_, j) => (i === j ? 1 : 0)));
+  for (let sweep = 0; sweep < 60; sweep++) {
+    let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += A[i][j] * A[i][j]; if (off < 1e-22) break;
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) { const apq = A[a][b]; if (Math.abs(apq) < 1e-15) continue;
+      const th = (A[b][b] - A[a][a]) / (2 * apq), tt = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(tt * tt + 1), s2 = tt * c;
+      for (let r = 0; r < n; r++) { const arp = A[r][a], arq = A[r][b]; A[r][a] = c * arp - s2 * arq; A[r][b] = s2 * arp + c * arq; }
+      for (let r = 0; r < n; r++) { const apr = A[a][r], aqr = A[b][r]; A[a][r] = c * apr - s2 * aqr; A[b][r] = s2 * apr + c * aqr; }
+      for (let r = 0; r < n; r++) { const vrp = V[r][a], vrq = V[r][b]; V[r][a] = c * vrp - s2 * vrq; V[r][b] = s2 * vrp + c * vrq; } } }
+  return EIG[pg.page] = {vals: A.map((r, i) => r[i]), V, sm};
+}
+// the light's amplitude in each mode: u = sqrt(m) * density, amplitude_k = v_k . u
+function modeAmps(E) { const n = pg.classes, u = p.map((x, i) => E.sm[i] * x / m[i]); return E.vals.map((_, k) => { let a = 0; for (let i = 0; i < n; i++) a += E.V[i][k] * u[i]; return a; }); }
 function drawErgo() {
   const cv = document.getElementById('ergo'), [ctx, W, H] = canvasSize(cv, 0.6), Mh = 5 / 4, ah = 1, S = (Math.min(W, H) / 2 - 14) / (2 * Mh);
   ctx.clearRect(0, 0, W, H);
@@ -347,11 +370,13 @@ function drawErgo() {
     ctx.setLineDash([]); };
   ctx.globalAlpha = 0.35; surf(() => 2, '#555', [], 1); surf(() => Mh, css('--photon'), [4, 4], 1); surf(rIn, css('--hi'), [3, 3], 1);
   ctx.globalAlpha = 0.6; surf(rOut, css('--hi'), [], 1.2); ctx.globalAlpha = 1;
-  const lam = pg.spectrum; ctx.strokeStyle = css('--matter'); ctx.lineWidth = lam.length > 40 ? 0.7 : 1.8; ctx.globalAlpha = lam.length > 40 ? 0.45 : 0.95;
-  for (const l of lam) { const th = Math.acos(Math.max(-1, Math.min(1, l / 4))); ctx.beginPath();
-    for (let k = 0; k <= 72; k++) { const q2 = P(rOut(th), th, k * Math.PI / 36); k ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
+  const E = eig(), amp = modeAmps(E), lam = pg.spectrum;
+  E.vals.forEach((l, k) => { if (Math.abs(l - (q + 1)) < 1e-6) return;
+    const w = amp0 > 0 ? Math.min(1, Math.abs(amp[k]) / amp0) : 0, th = Math.acos(Math.max(-1, Math.min(1, l / 4)));
+    ctx.strokeStyle = amp[k] >= 0 ? css('--matter') : css('--hi'); ctx.lineWidth = 0.4 + 3.6 * Math.sqrt(w); ctx.globalAlpha = 0.08 + 0.92 * Math.sqrt(w);
+    ctx.beginPath(); for (let j = 0; j <= 72; j++) { const q2 = P(rOut(th), th, j * Math.PI / 36); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); });
   ctx.globalAlpha = 1; ctx.fillStyle = css('--muted'); ctx.font = '12px sans-serif';
-  ctx.fillText('page ' + pg.page + ': ' + lam.length + ' matter frequenc' + (lam.length === 1 ? 'y' : 'ies'), 10, 18);
+  ctx.fillText('page ' + pg.page + ': ' + lam.length + ' matter modes; step ' + t + ': brightness = the mode\'s share of the light now', 10, H - 8);
   const top = P(2.6, 0, 0); ctx.fillText('spin axis', top[0] + 4, Math.max(12, top[1]));
 }
 function drawAll() { drawLattice(); drawCone(); readout(); drawDecay(); drawErgo(); }
@@ -364,7 +389,7 @@ function tick() {
   if (!playing) return;
   const now = performance.now(), dt = Math.min(1000, now - (last || now)); last = now;
   phase += dt / +document.getElementById('speed').value; if (is3d()) yaw += 0.003 * dt / 30;
-  if (phase >= 1) { phase = 0; advance(); drawCone(); readout(); drawDecay();
+  if (phase >= 1) { phase = 0; advance(); drawCone(); readout(); drawDecay(); drawErgo();
     if (t >= 40 || hist[hist.length - 1] <= FLOOR * hist[0]) { setPlay(false); } }
   drawLattice();
 }
