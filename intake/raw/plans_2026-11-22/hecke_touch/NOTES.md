@@ -970,7 +970,8 @@ Reading (not in Lean): flipping the flow sends `δ` to `−δ` and fixes only `�
 `GreenLadder.lean` (namespace `RH.GreenLadder`) is built by `build_greenladder.sh`, about 40 s.
 - The script compiles the door file `alpo_topshape/TopKerr.lean` and this folder's `RungsTouch.lean` to oleans, then elaborates
   this file against them and `RH_DeepEquiv`.
-- `GreenLadder.out`: no errors, no `sorry`, all 11 printed theorems on `[propext, Classical.choice, Quot.sound]`.
+- `GreenLadder.out`: no errors, no `sorry`, all 16 printed theorems on `[propext, Classical.choice, Quot.sound]` (the last five
+  are the next section's).
 
 On the ladder of a prime `g` the photon at `i` touches has energy `gⁱ + 1` and momentum `gⁱ − 1`.
 - `mass_shell`: `E² − P² = 4gⁱ`.
@@ -1001,5 +1002,35 @@ Where it goes (reading, not in Lean):
 - Both flips met today fix deep RH's place. Time's flip `δ ↦ −δ` fixes the stopped hole `δ = 0`. The flip `g ↦ −g` fixes the
   rest rung.
 - So the join does not give a new handle on the zeros' clocks. It says deep RH is the `GL₁` question at the rest rung, and
-  every proof here lives one rung up at `GL₂`. Mathlib's `Matrix.card_GL_field` would put the whole order of `GL_d(𝔽_g)` on the
-  ladder too, as `g^{d(d−1)/2}` times the momenta up to rung `2d + 2`. That is not done.
+  every proof here lives one rung up at `GL₂`.
+
+## The whole group on the ladder, and the rungs below the rest rung (`GreenLadder.lean`; Tom: "do it", "we need to drive down to 1D then 0D")
+
+Same file and build. Five theorems added, on the standard axioms.
+- `prod_sub_pow_eq`: `Π_{i < d} (q^d − qⁱ) = q^{d(d−1)/2} Π_{1 ≤ k ≤ d} (q^k − 1)` for real `q`.
+- `card_GL_ladder`: `|GL_d(𝔽_g)| = g^{d(d−1)/2} Π_{1 ≤ k ≤ d} (g^k − 1)`, the photon's momenta on the rungs `4, …, 2d + 2`
+  (Mathlib's `Matrix.card_GL_field`).
+- `card_GL_green`: the same order as `g^{d(d−1)/2}` times Green's degree times the momentum of the top rung `2d + 2`.
+- `energyR`, `momentumR`: the photon at a real number `s` of touches, `g^s ± 1`, on the rung `D = 2s + 2`. `boostR`: for `g > 1`
+  it is still the boost `2 g^{s/2} (cosh, sinh)(s · touch(g + 1))`.
+- `mirror_rung`: for `g > 0`, `s ↦ −s` (the rung `D ↦ 4 − D`, the reflection about the rest rung) multiplies the energy by
+  `g^{−s}` and the momentum by `−g^{−s}`. Below the rest rung the photon runs backward.
+- `down_to_zero`: for `g > 1`, the momentum at `1D` (`s = −½`) and at `0D` (`s = −1`) is negative, it is `0` at the rest rung,
+  and the `1D` and `0D` momenta are `−g^{−½}` and `−g^{−1}` times those of `3D` and `4D`.
+
+Reading (not in Lean). The outer horizon of rung `D` is `(D − 1)/2`, the exponent `σ` (`½ + s`), so `D ↦ 4 − D` is `σ ↦ 1 − σ`,
+the reflection of the functional equation.
+
+| rung `D` | `σ` | Kerr (`M = D/4`, `a² = (D − 1)/4`) | mirror |
+|---|---|---|---|
+| 4 | `3/2` | one touch, the icosian tower's weight | `0D` |
+| 3 | `1` | the edge of the strip, the prime number theorem's line | `1D` |
+| 2 | `½` | extremal, `M = a = ½`, the stopped hole | itself |
+| 1 | `0` | `a = 0`, horizons `½` and `0`, no rotation | `3D` |
+| 0 | `−½` | `M = 0`, `a² = −¼`, horizons `±½`, massless with imaginary spin | `4D` |
+
+- Below `D = 2` the outer horizon falls inside the inner one `½`: the two horizons cross at the rest rung.
+- `1D` and `0D` hold no information that `3D` and `4D` lack: `mirror_rung` and the functional equation are the same reflection.
+- The only rung the mirror fixes is `D = 2`. Interpolating `L` between a rung and its mirror (Phragmén–Lindelöf) gives the
+  convexity bound at `D = 2`, not the cancellation deep RH needs.
+- So driving down to `0D` folds the ladder onto itself about `D = 2`. Deep RH stays where it was, at the fold.

@@ -13,7 +13,7 @@ lake env sh -c "LEAN_PATH=$P lean -DmaxHeartbeats=4000000 --root=$A -o $B/TopKer
 echo "== TopKerr olean: exit $?"
 lake env sh -c "LEAN_PATH=$P lean -DmaxHeartbeats=4000000 --root=$H -o $B/RungsTouch.olean $H/RungsTouch.lean" > /dev/null 2>&1
 echo "== RungsTouch olean: exit $?"
-{ cat $H/GreenLadder.lean; for n in mass_shell energy_touch momentum_touch rung_of_touches green_degree_ladder green_top_rung gl_one_rest gl_one_deepRH flip_odd flip_even flip_ladder; do echo "#print axioms RH.GreenLadder.$n"; done; } > $B/GreenLadderAxioms.lean
+{ cat $H/GreenLadder.lean; for n in mass_shell energy_touch momentum_touch rung_of_touches green_degree_ladder green_top_rung gl_one_rest gl_one_deepRH flip_odd flip_even flip_ladder card_GL_ladder card_GL_green boostR mirror_rung down_to_zero; do echo "#print axioms RH.GreenLadder.$n"; done; } > $B/GreenLadderAxioms.lean
 lake env sh -c "LEAN_PATH=$P lean -DmaxHeartbeats=4000000 $B/GreenLadderAxioms.lean" > $H/GreenLadder.out 2>&1
 echo "== GreenLadder: exit $?, $(( $(date +%s) - t0 )) s"
 cat $H/GreenLadder.out

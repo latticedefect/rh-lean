@@ -9,3 +9,8 @@
 'RH.GreenLadder.flip_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GreenLadder.flip_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GreenLadder.flip_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GreenLadder.card_GL_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GreenLadder.card_GL_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GreenLadder.boostR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GreenLadder.mirror_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GreenLadder.down_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

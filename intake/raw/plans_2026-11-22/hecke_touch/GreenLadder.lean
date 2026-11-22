@@ -128,4 +128,84 @@ theorem flip_ladder (g : ℝ) (d : ℕ) :
   · rw [he.neg_one_pow, he.neg_pow]; ring
   · rw [ho.neg_one_pow, ho.neg_pow]; ring
 
+/-! ## The whole group on the ladder, and the rungs below the rest rung -/
+
+theorem prod_sub_pow_eq (q : ℝ) (d : ℕ) :
+    ∏ i ∈ Finset.range d, (q ^ d - q ^ i) = q ^ (d * (d - 1) / 2) * ∏ k ∈ Finset.Icc 1 d, (q ^ k - 1) := by
+  have h1 : ∀ i ∈ Finset.range d, q ^ d - q ^ i = q ^ i * (q ^ (d - 1 - i + 1) - 1) := by
+    intro i hi
+    rw [Finset.mem_range] at hi
+    rw [mul_sub, mul_one, ← pow_add]
+    congr 2
+    omega
+  rw [Finset.prod_congr rfl h1, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, Finset.sum_range_id]
+  congr 1
+  rw [Finset.prod_range_reflect (fun j => q ^ (j + 1) - 1) d]
+  rw [Finset.range_eq_Ico, Finset.prod_Ico_add' (fun k => q ^ k - 1) 0 d 1, zero_add,
+    Finset.Ico_add_one_right_eq_Icc]
+
+/-- **The whole of `GL_d(𝔽_g)` on the ladder**: its order is `g^{d(d−1)/2}` times the photon's momenta on the rungs
+`4, 6, …, 2d + 2` (from Mathlib's `Matrix.card_GL_field`). -/
+theorem card_GL_ladder (g : ℕ) [Fact g.Prime] (d : ℕ) :
+    ((Nat.card (GL (Fin d) (ZMod g)) : ℕ) : ℝ) =
+      (g : ℝ) ^ (d * (d - 1) / 2) * ∏ k ∈ Finset.Icc 1 d, momentum g k := by
+  rw [Matrix.card_GL_field, ZMod.card, Nat.cast_prod]
+  have hg : 1 ≤ g := (Fact.out : g.Prime).one_lt.le
+  rw [show (∏ i : Fin d, ((g ^ d - g ^ (i : ℕ) : ℕ) : ℝ)) = ∏ i ∈ Finset.range d, ((g : ℝ) ^ d - (g : ℝ) ^ i) from ?_]
+  · exact prod_sub_pow_eq _ d
+  rw [Fin.prod_univ_eq_prod_range (fun i => ((g ^ d - g ^ i : ℕ) : ℝ)) d]
+  refine Finset.prod_congr rfl fun i hi => ?_
+  rw [Finset.mem_range] at hi
+  rw [Nat.cast_sub (Nat.pow_le_pow_right hg hi.le)]
+  push_cast; ring
+
+/-- **Green's degree is the group's order with the top rung taken off**: `|GL_d(𝔽_g)| = g^{d(d−1)/2} · Π_{1 ≤ i < d} (gⁱ − 1)
+· (g^d − 1)`, the cuspidal degree times the momentum of the rung `2d + 2`. -/
+theorem card_GL_green (g : ℕ) [Fact g.Prime] (d : ℕ) (hd : 1 ≤ d) :
+    ((Nat.card (GL (Fin d) (ZMod g)) : ℕ) : ℝ) =
+      (g : ℝ) ^ (d * (d - 1) / 2) * ((∏ k ∈ Finset.Ico 1 d, momentum g k) * momentum g d) := by
+  rw [card_GL_ladder, ← Finset.Ico_add_one_right_eq_Icc, Finset.prod_Ico_succ_top hd]
+
+/-- The photon's energy at a real number `s` of touches on the ladder of `g > 0`: `g^s + 1`. The rung is `D = 2s + 2`. -/
+noncomputable def energyR (g s : ℝ) : ℝ := g ^ s + 1
+
+/-- The photon's momentum at a real number `s` of touches: `g^s − 1`. -/
+noncomputable def momentumR (g s : ℝ) : ℝ := g ^ s - 1
+
+/-- **At every real rung the photon is a boost by `s` touches**: `g^s ± 1 = 2 g^{s/2} (cosh, sinh)(s · touch (g + 1))` for `g > 1`. -/
+theorem boostR {g : ℝ} (hg : 1 < g) (s : ℝ) :
+    energyR g s = 2 * g ^ (s / 2) * Real.cosh (s * touch (g + 1)) ∧
+      momentumR g s = 2 * g ^ (s / 2) * Real.sinh (s * touch (g + 1)) := by
+  have hg0 : 0 < g := by linarith
+  rw [touch_eq (by linarith), add_sub_cancel_right]
+  have he : Real.exp (s * (Real.log g / 2)) = g ^ (s / 2) := by
+    rw [Real.rpow_def_of_pos hg0]; congr 1; ring
+  have he' : Real.exp (-(s * (Real.log g / 2))) = (g ^ (s / 2))⁻¹ := by rw [Real.exp_neg, he]
+  have hsq : g ^ (s / 2) * g ^ (s / 2) = g ^ s := by rw [← Real.rpow_add hg0]; ring_nf
+  have hp : 0 < g ^ (s / 2) := Real.rpow_pos_of_pos hg0 _
+  unfold energyR momentumR
+  rw [Real.cosh_eq, Real.sinh_eq, he, he']
+  constructor <;> field_simp <;> linear_combination (-1 : ℝ) * hsq
+
+/-- **Below the rest rung the photon runs backward**: reflecting `s ↦ −s` (the rung `D ↦ 4 − D` about the rest rung `D = 2`)
+keeps the energy up to the factor `g^{−s}` and reverses the momentum, for `g > 0`. -/
+theorem mirror_rung {g : ℝ} (hg : 0 < g) (s : ℝ) :
+    energyR g (-s) = g ^ (-s) * energyR g s ∧ momentumR g (-s) = -(g ^ (-s)) * momentumR g s := by
+  have h : g ^ (-s) * g ^ s = 1 := by rw [← Real.rpow_add hg]; simp
+  unfold energyR momentumR
+  exact ⟨by linear_combination (-1 : ℝ) * h, by linear_combination h⟩
+
+/-- **`1D` and `0D`**: at the rung `D = 1` (`s = −½`) and `D = 0` (`s = −1`) the photon's momentum is negative, the mirror of
+the rungs `D = 3` and `D = 4`; at the rest rung `D = 2` (`s = 0`) it is `0`, the mirror's fixed point. For `g > 1`. -/
+theorem down_to_zero {g : ℝ} (hg : 1 < g) :
+    momentumR g (-1 / 2) < 0 ∧ momentumR g (-1) < 0 ∧ momentumR g 0 = 0 ∧
+      momentumR g (-1) = -(g ^ (-1 : ℝ)) * momentumR g 1 ∧ momentumR g (-1 / 2) = -(g ^ (-(1 / 2) : ℝ)) * momentumR g (1 / 2) := by
+  have hg0 : 0 < g := by linarith
+  unfold momentumR
+  refine ⟨?_, ?_, by simp, ?_, ?_⟩
+  · have := Real.rpow_lt_one_of_one_lt_of_neg hg (by norm_num : (-1 / 2 : ℝ) < 0); linarith
+  · have := Real.rpow_lt_one_of_one_lt_of_neg hg (by norm_num : (-1 : ℝ) < 0); linarith
+  · have := (mirror_rung hg0 1).2; unfold momentumR at this; simpa using this
+  · have := (mirror_rung hg0 (1 / 2)).2; unfold momentumR at this; rw [show (-1 / 2 : ℝ) = -(1 / 2) by ring]; exact this
+
 end RH.GreenLadder

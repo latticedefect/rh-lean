@@ -167,7 +167,9 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       price 1/δ removed; on the dimension ladder, intake RH.GreenLadder, standard axioms: the outside tree's Green degrees for
       GL_d(𝔽_g) are the photon's momenta gⁱ − 1 on the rungs 4, …, 2d (green_degree_ladder), GL₁ is the rest rung (momentum 0,
       touch 0, gl_one_rest), beside deepRH_iff (gl_one_deepRH), and the flip g ↦ −g swaps momentum and energy on the odd rungs
-      and fixes the rest rung (flip_odd, flip_even, flip_ladder))
+      and fixes the rest rung (flip_odd, flip_even, flip_ladder); |GL_d(𝔽_g)| is g^{d(d−1)/2} times the momenta on the rungs
+      4, …, 2d + 2 (card_GL_ladder); below the rest rung, s ↦ −s (D ↦ 4 − D) reverses the photon's momentum (mirror_rung), so
+      1D and 0D are the mirrors of 3D and 4D (down_to_zero) and D = 2 is the only fixed rung)
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)
