@@ -608,3 +608,58 @@ So Tom's guess holds: crushed, the dimension stops mattering and the error falls
 to `Re s > ½`. There the same convergence for `ζ` is `RH.DRHDoors.DeepRHZeta`, which is equivalent to RH (von Koch), and for `χ`
 it is GRH. Deep RH is what is left as the crush goes to zero. Under RH, Selberg's formula already handles crushes down to
 about `1/log x`, with terms from the zeros near the height. Deep RH asks those terms to vanish in the limit.
+
+## Shrinking the crush to zero (`scratch/drh_vanish.py`, `.out`; quick test, not a receipt; Tom: "Yes, test it")
+
+Pages 2–5, probe angle 1. A crush `ε` (nats per step, `Re s − ½ = ε/log 4`) has two errors against the line's limit `L`: the
+truncation, which falls fast once `ε ≫ log h / N`, and the bias `B(ε) = L(ε) − L`, how far the crush moves the limit itself.
+
+The bias:
+- `|B|` grows with the number of clocks: like `h^0.56, h^0.49, h^0.25, h^0.54, h^0.77` at `ε = 10⁻⁴, 10⁻³, 10⁻², 0.1, 1`.
+- Subtract `h` times the Kesten–McKay (Plancherel) average, which needs only `h`. Then for `ε = 0.1` and `1` it is flat in the
+  page (`h^0.01`, `h^0.04`, about 5 to 15), but for `ε ≤ 0.01` it still grows (`h^0.39` to `h^0.68`). The clocks within `ε` of
+  the probe decide it.
+
+Vanishing schedules, total error at `N = 10⁵` on page 4 (page 5 in brackets):
+
+| schedule | error |
+|---|---|
+| none (the line) | `2.4·10⁻³` (`1.7·10⁻²`) |
+| `ε = 2 log N / N` | `7.6·10⁻²` (`0.25`) |
+| `ε = 1/√N` | `1.0` (`0.81`) |
+| `ε = 1/log N` | `17` (`53`) |
+
+Every schedule that crushes from the first step is worse than the line: the bias costs more than the faster truncation saves.
+A compression has to leave the limit alone. That is the next test.
+
+## The compression riding the light front (`scratch/drh_wave.py`, `.out`; quick test, not a receipt; Tom: "gravity waves move a the speed of light")
+
+The sum is tapered only at the front, with weight `ψ(n/N)`. This keeps the line's own limit, since each weight tends to 1.
+
+The tower (pages 2–5, probe angle 1), error against the line's limit:
+
+| taper | page 4 (`h = 119`) at `N = 10³, 10⁴, 10⁵` | page 5 (`h = 1088`) at `N = 10³, 10⁴, 10⁵` |
+|---|---|---|
+| sharp (the partial sum) | `0.31`, `2.8·10⁻²`, `2.4·10⁻³` | `1.15`, `0.17`, `1.7·10⁻²` |
+| `(1 − u)^k`, `k = 1, 2, 4` | no better: it bends every weight, a bias of order `1/N` | no better |
+| front, `ψ = 1` to `u = ½`, then a smooth fall | `6·10⁻³`, `5·10⁻¹⁰`, `2·10⁻¹⁴` | `1.2`, `1.2·10⁻²`, `2·10⁻⁸` |
+| front from `u = 0.8` | `7·10⁻²`, `8·10⁻⁷`, `2·10⁻¹⁴` | `0.91`, `0.12`, `6·10⁻⁶` |
+
+- With the compression only at the front, the error falls faster than any power once `N` passes about `10h`, still on the line.
+- The waiting time still grows with `h`: about the inverse spacing of the clocks.
+- The sharp front's error is ringing: each clock leaves about `1/(N |1 − w|)`, and these add.
+
+`L(s, χ₋₄)` on the line, `t = 10, 25, 50`, up to `x = 10⁸`:
+- The error of `exp(sum)/L − 1` stays around `0.05` to `0.27` for every taper. The front taper is a little better at `t = 25`
+  (`0.048` against `0.066` sharp) and no better at 10 and 50.
+- `log x = 18.4` at `10⁸`, about the tower's `N = 18`, so this is far from the waiting time.
+- `t = 10` is `0.24` from a zero (10.24); `t = 25` is `0.73` from one (25.73).
+
+Reading (not in Lean):
+- Deep RH splits in two. The smoothed part is the Euler product with the front tapered.
+- Under GRH the explicit formula's zero sum for it has weights decaying like the taper's transform at `(γ − t) log x`. With the
+  zeros counted (`≈ T log T`) that sum tends to 0 at every height that is not a zero. So the smoothed part should follow from
+  GRH, which the outside proof now gives (the record's `EveryCharacter`).
+- What is left is the sharp front's ringing, `Σ_γ x^{i(γ−t)}/((γ − t) log x)`. Deep RH is that this ringing tends to 0, which is
+  Conrad's `ψ = o(√x log x)`.
+- In the picture: deep RH says the sharp light front does not ring.
