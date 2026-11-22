@@ -369,3 +369,47 @@ Reading (not in Lean):
 - The photon is where the two ergosurfaces close up (the touch).
 - The hole's temperature `tanh(touch)/(2πp)` rises from 0 at the extremal rung toward `1/(2πp)` as the touch grows.
 - The record's "temperature window" for the rungs is the same band, read at the prime 2.
+
+## The Fricke involution on the pages (`scratch/fricke_tower.py`, `.out`, `.json`; quick test, not a receipt; Tom: "so isn't this driven by the frieke involution", "how are the blackholes and the ergospheres moving and rotation and fliping that as light moves through it")
+
+Model:
+- The classes of page `n` are `I^× \ P¹(Z[φ]/3ⁿ)` (`I` has class number 1), through the splitting `I/3ⁿ = M₂(Z[φ]/3ⁿ)`.
+- The step at the probe prime (2) sums over the 5 left classes of norm-2 icosians.
+- Fricke `W` (Atkin–Lehner at `3ⁿ`) sends `[Im γ]` to `[Ker γ]`, for `γ` a primitive icosian of reduced norm `3ⁿ`. This is
+  the path reversed: `γ ↦ γ̄`, and `Im γ̄ = Ker γ` mod `3ⁿ`.
+
+Checks, on pages 1–4:
+- the cusp spectrum of this `B` equals the stored tower spectrum;
+- `W` is well defined (4880 samples on page 4), `W² = 1`, `WB = BW` exactly, and `W` preserves the unit orders;
+- a pulse at a class and the same pulse at its mirror stay mirror images for 12 steps.
+
+| page | level | classes | fixed by `W` | Fricke `+1`: modes (photon + matter), `λ < 0` | Fricke `−1`: modes (all matter), `λ < 0` |
+|---|---|---|---|---|---|
+| 1 | 3 | 1 | 1 | 1 (photon), 0 | 0, 0 |
+| 2 | 9 | 2 | 2 | 2 (photon + 1), 1 | 0, 0 |
+| 3 | 27 | 14 | 6 | 10 (photon + 9), 4 | 4, 4 (`λ = −4, −1, −1, −1`) |
+| 4 | 81 | 122 | 18 | 70 (photon + 69), 34 | 52, 29 |
+
+What this says:
+- What moves the light is the step at (2). `W` commutes with it, so `W` moves nothing. Each mode's Fricke sign is kept for
+  all time, and even and odd light never mix.
+- The photon is Fricke even on every page.
+- A mode's colour flip on the ergosphere (`λ < 0`, a latitude below the equator) happens in both sectors, so it is not the
+  Fricke sign.
+
+Where the rotation is, in Lean:
+- On directed edges (light that never steps straight back), the record has the Hashimoto edge matrix (`RH.IharaKM.W`, edge
+  reversal `J` with `J² = 1`, `RH.IharaKM.J_mul_J`).
+- A vertex mode `λ` becomes the two roots of `x² − λx + q`. Under Ramanujan they lie on the circle
+  (`RH.EsTower.ihara_root_on_circle`, `‖u‖² = 1/q` for the Ihara factor `q u² − λu + 1`, `u = 1/x`).
+- Matter: `x = 2e^{±iθ}`, `θ = arccos(λ/4)`. That is a turn of `±θ` per step at radius `2`, one root each way round.
+- The photon: `x = 4` and `1`.
+
+Reading (not in Lean):
+- On the `q = 4` hole (`r₊ = 2`, `r₋ = ½`), the photon's `4` and `1` are `2r₊` and `2r₋`.
+- The simple step's flip is the edge turn seen through `λ = x + q/x`: past a quarter turn the two roots add to a negative number.
+- Fricke implements the reflection `s ↔ 1 − s`. In the record's weight-2 normalisation this is `s ↔ 2 − s`
+  (`RH.Bootstrap.TemperatureLink.completed_swap_via_temperature`, from the theta inversion `y ↦ 1/y`, `stripLevel_fricke_dual`).
+- Read at the prime, that reflection is `x ↔ q/x`. On the photon it is `4 ↔ 1`, i.e. `r₊ ↔ r₋`: the map `r ↦ a²/r` sends
+  `Δ(r)` to `(a²/r²)Δ(r)` and swaps the horizons, but maps the ergosurfaces to themselves only at the poles. On matter it is
+  `θ ↦ −θ`: the same latitude circle, travelled the other way.
