@@ -120,7 +120,7 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
     how much of the light is in its mode right now: thick and bright means a lot, faint means little. Blue and red are the two signs.
     Every step multiplies a mode by λ/5. So when you play a pulse, the circles near the equator (λ ≈ 0) go dark almost at once, the
     circles near the poles (λ ≈ ±4) fade slowest, by 0.8 per step, and those with negative λ flip colour every step. The photon's share
-    never changes.</p>
+    never changes. The hole turns about its spin axis to show its spin; the turning is a display, not part of the mathematics.</p>
   </div>
   <div class="row" style="margin-top:14px">
     <div class="card grow">
@@ -348,28 +348,32 @@ function drawErgo() {
     ctx.setLineDash([]); };
   ctx.globalAlpha = 0.35; surf(() => 2, '#555', [], 1); surf(() => Mh, css('--photon'), [4, 4], 1); surf(rIn, css('--hi'), [3, 3], 1);
   ctx.globalAlpha = 0.6; surf(rOut, css('--hi'), [], 1.2); ctx.globalAlpha = 1;
-  const E = eig(), amp = modeAmps(E), lam = pg.spectrum;
+  const E = eig(), lam = pg.spectrum, f = phase * phase * (3 - 2 * phase);
+  const amp = modeAmps(E).map((a, k) => a * (1 - f + f * E.vals[k] / (q + 1)));
+  const matter = E.vals.map((l, k) => Math.abs(l - (q + 1)) < 1e-6 ? 0 : Math.abs(amp[k])), cur = Math.max(1e-300, ...matter);
   E.vals.forEach((l, k) => { if (Math.abs(l - (q + 1)) < 1e-6) return;
-    const w = amp0 > 0 ? Math.min(1, Math.abs(amp[k]) / amp0) : 0, th = Math.acos(Math.max(-1, Math.min(1, l / 4)));
+    const w = Math.min(1, matter[k] / cur), th = Math.acos(Math.max(-1, Math.min(1, l / 4)));
     ctx.strokeStyle = amp[k] >= 0 ? css('--matter') : css('--hi'); ctx.lineWidth = 0.4 + 3.6 * Math.sqrt(w); ctx.globalAlpha = 0.08 + 0.92 * Math.sqrt(w);
     ctx.beginPath(); for (let j = 0; j <= 72; j++) { const q2 = P(rOut(th), th, j * Math.PI / 36); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); });
   ctx.globalAlpha = 1; ctx.fillStyle = css('--muted'); ctx.font = '12px sans-serif';
-  ctx.fillText('page ' + pg.page + ': ' + lam.length + ' matter modes; step ' + t + ': brightness = the mode\'s share of the light now', 10, H - 8);
+  ctx.fillText('page ' + pg.page + ', step ' + (t + f).toFixed(1) + ': brightness = each mode against the strongest now; matter left ' + (amp0 > 0 ? (cur / amp0).toExponential(1) : '0') + ' of the start', 10, H - 8);
   const top = P(2.6, 0, 0); ctx.fillText('spin axis', top[0] + 4, Math.max(12, top[1]));
 }
 function drawAll() { drawLattice(); drawCone(); readout(); drawDecay(); drawErgo(); }
 (() => { const cv = document.getElementById('ergo');
   cv.addEventListener('pointerdown', ev => { edrag = [ev.clientX, ev.clientY]; });
   window.addEventListener('pointermove', ev => { if (!edrag) return; eyaw += (ev.clientX - edrag[0]) * 0.01; epitch = Math.max(-1.4, Math.min(1.4, epitch + (ev.clientY - edrag[1]) * 0.01)); edrag = [ev.clientX, ev.clientY]; drawErgo(); });
-  window.addEventListener('pointerup', () => { edrag = null; }); })();
+  window.addEventListener('pointerup', () => { edrag = null; });
+  // the hole turns about its spin axis (a display of its spin a = 1; faster while light flows)
+  setInterval(() => { if (edrag) return; eyaw += playing ? 0.03 : 0.008; if (!playing) drawErgo(); }, 40); })();
 let timer = null;
 function tick() {
   if (!playing) return;
   const now = performance.now(), dt = Math.min(1000, now - (last || now)); last = now;
   phase += dt / +document.getElementById('speed').value; if (is3d()) yaw += 0.003 * dt / 30;
-  if (phase >= 1) { phase = 0; advance(); drawCone(); readout(); drawDecay(); drawErgo();
+  if (phase >= 1) { phase = 0; advance(); drawCone(); readout(); drawDecay();
     if (t >= 40 || hist[hist.length - 1] <= FLOOR * hist[0]) { setPlay(false); } }
-  drawLattice();
+  drawLattice(); drawErgo();
 }
 function setPlay(v) {
   playing = v; document.getElementById('play').textContent = v ? 'Pause' : 'Play';
