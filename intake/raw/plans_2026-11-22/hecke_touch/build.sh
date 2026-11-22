@@ -13,5 +13,6 @@ lake env sh -c "LEAN_PATH=$P lean --root=$H -o $B/HeckeTouch.olean -i $B/HeckeTo
 echo "== HeckeTouch: exit $?, $(( $(date +%s) - t0 )) s"
 t0=$(date +%s)
 lake env sh -c "LEAN_PATH=$P lean $H/TowerTouch.lean" > $H/TowerTouch.out 2>&1
+lake env sh -c "LEAN_PATH=$P lean $H/ErgoBand.lean" > $H/ErgoBand.out 2>&1
 echo "== TowerTouch: exit $?, $(( $(date +%s) - t0 )) s"
-cat $H/HeckeTouch.out $H/TowerTouch.out
+cat $H/HeckeTouch.out $H/TowerTouch.out $H/ErgoBand.out

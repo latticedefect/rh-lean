@@ -101,3 +101,55 @@ Readings:
 What the tower adds to the per-level statements: the gap and the ratio are the same on every layer, and the photon-free part
 of each layer sits inside the next. What it does not add: anything about the limit of the layers beyond what each layer
 satisfies. That limit is the record's open reach (`RH.IwasawaHconv.zero_meets_all_but_reach`).
+
+## The critical strip as the ergoregion, and the tower leaves it empty (`ErgoBand.lean`; Tom: "okay but what elese do we we have")
+
+`ErgoBand.lean` (namespace `RH.ErgoBand`), built by `build.sh`. `ErgoBand.out`: no errors, and all 7 printed theorems are on
+`[propext, Classical.choice, Quot.sound]`.
+
+A point `s` read at `q` has the Hecke pair `q^{s−½} + q^{½−s}`, whose complex angle has imaginary part
+`imAngle q (Re s) = (Re s − ½) log q`. Against the touch `touch (q + 1) = ½ log q`:
+- `line_iff_real_angle`: `Re s = ½` exactly at the real angles.
+- `strip_iff_inside_touch`: `0 < Re s < 1` exactly strictly inside the touch. The critical strip is the band between the real
+  angles and the touch, the ergoregion.
+- `edge_iff_touch`, `pole_at_touch`: `Re s ∈ {0, 1}` exactly at the touch, and the pole `s = 1` is there.
+
+On the families:
+- `eigen_mass_identity`: `(λ − (q + 1)) Σ m v = 0` for every eigenvector, from `ward` and `balance`.
+- `page_spectrum_dichotomy`: under Ramanujan, every eigenvalue is `q + 1` (the touch) or has `|λ| ≤ 2√q` (a real angle).
+- `tower_ergoregion_empty`: on every layer of a tower, no eigenvalue lies in the band.
+
+So on the Iwasawa route, the two sides read at the touch:
+- **`ζ`'s side.** The pole is at the touch (`pole_at_touch`). A zero, read at `q`, lies a priori anywhere in the band
+  (`strip_iff_inside_touch`), and RH puts every zero at the real angles (`line_iff_real_angle`).
+- **The tower's side.** The photon is at the touch on every layer (`TowerTouch.tower_photon_at_touch`). Everything else is at
+  the real angles, at least `(√q − 1)²` below it (`tower_cusp_below_touch`). The band is empty on every layer
+  (`tower_ergoregion_empty`), and the layers nest along the degeneracy maps (`pullback_massZero`).
+
+The open input on that route is `reach` (`RH.IwasawaHconv`): one linear family, compatible with the degeneracy maps and
+intertwining `T_q`, that realises `ζ`'s measures. In this reading it is the map that carries `ζ`'s zeros into a tower whose band
+is empty. It is not proved here.
+
+### What else the record has next to this (looked up in `dag/STATE.md` and the folders' NOTES, not composed here)
+
+- **On the tower:**
+  - `RH.IwasawaHconv` (`plans_2026-11-21/hconv/`): along a compatible family the normalised Gram forms increase and
+    converge (`ngram_mono`, `ngram_converges`), an old form's stays flat (`ngram_pullback`), and
+    `riemannHypothesis_of_iwasawa` gives RH from reach. `localized_moment_nonneg`: every Ramanujan page fills only measures on
+    `[−2√q, 2√q]`.
+  - Quick tests: `ζ`'s `T_q`-moment matrices are positive on every span tested and catch a fake off-line zero
+    (`iwasawa_fill.py`), and the icosian pages fill the interval up the tower (`tower_fill.py`).
+  - `RH.TowerDoors` (the tower door and `IcosianIwasawa`, mass growth `N𝔭ⁿ`).
+  - `RH.IcosianTower` (the cyclotomic `ℤ₅`-tower over `ℚ(√5)`, Ramanujan at every layer, `IwasawaZero ⇒ μ = λ = ν = 0` per
+    level).
+  - `RH.TowerDilation` (`ζ`'s pair at the layer norm `2^{2·5ⁿ}` is the tower rung of its pair at 2; `rh_iff_tower_pairsWithin`,
+    open, as strong as RH).
+- **The outside input `VWin` is an Iwasawa count too.** `RH.IwasawaNode` (`plans_2026-11-21/iwasawa_node/`) states it as the
+  Ш lengths of Tate twists over the 2-power cyclotomic pages, with an icosian version `VWinIcosian` through `√5`.
+  `iwasawaCount_zero`: with the lengths abstract the count is free, so only the true lengths carry content. Their tree
+  proves `VWin` from `Row0b` (`alpo_topshape/NOTES.md`).
+- **The Kerr side:**
+  - `RH.KerrFactor`, `RH.KerrDoubling`;
+  - the slope layer's `inert_pair_kerr` and `kap_inert_pow` (`alpo_skeleton/Slope.lean`);
+  - `RH.AlpoTopKerr` (the compiled construction into the `KerrPicture` and the touch step);
+  - `RH.CrossThread` (two primes' threads, `photon_deficit`), `RH.ModeClock`, `RH.GeometricClock`.
