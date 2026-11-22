@@ -455,3 +455,59 @@ The copies as strands (same script, with the export for the viewer):
 - The panel "The level prime (3)" in `dag/viewer/tower.html` draws this: the copies stacked outward on the ergosphere at (2),
   a strand-by-circle ladder, steps `↓3`, `↑3` (Fricke), `W`, `(2)`, the Fricke-even/odd split, and `W·↓3·W` against `↑3` on
   the current light.
+
+## Our codes against light, and the speed of light in golden rungs (`scratch/codes_light.py`, `.out`; quick test, not a receipt; Tom: "okay what about our codes vs. light and the speed of light in a phi base")
+
+Looked up first:
+- The record has the codes: `RH.TwoSheets` (Golay as the extended QR code mod 23, `golay_enumerator`, `golayShell_two`: the sheet
+  pair has 196560 norm-4 vectors), `RH.CyclicCode`, `RH.Connect.E8Fold.rootCodes_*`, and `codes.html` and `levels.html`.
+- It has the light cone: `RH.LightCone.lam_real_eq_cosh`, where the energy `p^σ + p^{1−σ}` is `2√p cosh` of the rapidity.
+  `rest_frame` says the energy is at least `2√p`, with equality exactly at `σ = ½`.
+- It has the golden rungs: `RH.GoldenRungs.rapidity_quantised` and `unit_rungs`, where every unit of `ℤ[φ]` has
+  `log|σ v| = k log φ`. `pair_eq_sqrt_mul_exp_boost` writes `x^β, x^{1−β}` as `√x (e^{boost}, e^{−boost})`, and
+  `riemannHypothesis_iff_quantised_boost_at` works at scales in `(1, φ²]`.
+- Duursma's zeta function of a code was found nowhere in the record.
+
+A. Duursma's zeta function `Z(T) = P(T)/((1 − T)(1 − 2T))` for each doubly-even self-dual code:
+- The denominator is the photon pair `(α, β) = (2, 1)` at `q = 2`, i.e. the hole with `r₊ = 1`, `r₋ = ½` and photon at 3.
+- The roots `T = 1/α` of `P` are the code's matter, with `λ = α + 2/α`.
+- `P` comes from the weight enumerator by Duursma's MDS decomposition, exactly; the leftover weights check out on every code.
+
+| code | n, d | `P` | roots on `\|T\| = 1/√2` | matter `λ` in the band `(2√2, 3)` |
+|---|---|---|---|---|
+| Hamming `e₈` | 8, 4 | `(1 + 2T + 2T²)/5` | all | none (`λ = −2`) |
+| `e₈ ⊕ e₈`, `d₁₆⁺` | 16, 4 | the same `P` (same enumerator), degree 10 | all | none (`λ = ±0.732, −2, ±2.732`) |
+| Golay (QR 23) | 24, 8 | degree 10 | all | none |
+| `e₈³` | 24, 4 | degree 18 | 16 of 18; a real pair at `0.7336/√2`, `1.3632/√2` | **`λ = 2.965`** |
+| RM(2, 5) | 32, 8 | degree 18 | all | none |
+| QR 47 | 48, 12 | degree 26 | all (to `1e−11`) | none |
+
+So the codes that are best for their length keep all their matter at the real angles: their band at `q = 2` is empty. The
+code made of three Hamming codes puts one mode in the band, between the edge `2√2` and the photon 3, where a counterexample
+to RH would sit.
+
+B. Construction A, `(C + 2ℤⁿ)/√2`:
+- The theta series is `E_{n/2}`, the light, the same for every code of that length, plus a cusp form, the matter.
+- At lengths 8 and 16, `θ − E` is 0 to `q⁶`: pure light (Hamming, `e₈ ⊕ e₈`, `d₁₆⁺`).
+- At length 24, `θ − E₁₂ = cΔ` to `q⁶`, with `c` = (number of roots) − 65520/691:
+  - Golay (48 roots): `c = −32352/691`;
+  - `e₈³` (720 roots): `c = 432000/691`;
+  - the Leech lattice, with no roots, would have `c = −65520/691`.
+
+C. Golden rungs:
+- `k` rungs of rapidity `log φ` have velocity `tanh(k log φ)`, which is `L_k/(√5 F_k)` for odd `k` and `√5 F_k/L_k` for even `k`:
+  `1/√5, √5/3, 2/√5, 3√5/7, …`. These agree to `1e−12`, and `1 − v` falls by about `φ⁻²` per rung.
+- `v = 1` would take infinitely many rungs.
+- The photon's rapidity, the touch `½ log q`, in rungs:
+
+| `q` | rungs | velocity `tanh(touch) = (q − 1)/(q + 1)` |
+|---|---|---|
+| 2 (codes) | 0.7202 | `1/3` |
+| 4 (the tower's probe) | 1.4404 | `3/5` |
+| 5 | 1.6723 | `2/3` |
+| 9 (the level prime) | 2.2830 | `4/5` |
+| scale `φ²` | exactly 1 | `1/√5` |
+
+- No rational `q ≥ 2` is a whole number of rungs, since `q = φ^{2k}` is irrational.
+- Reading (not in Lean): at the scale `φ²`, light (`σ = 1`) is one rung, matter (`σ = ½`, `rest_frame`) is zero rungs, and the
+  band holds the fractions in between.

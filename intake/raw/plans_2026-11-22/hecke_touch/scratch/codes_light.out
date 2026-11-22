@@ -1,0 +1,65 @@
+A. Duursma's zeta for our codes: photon (1 - T)(1 - 2T) at q = 2, matter = roots of P
+  Hamming e8     n= 8 d= 4 enumerator [(0, 1), (4, 14), (8, 1)]
+     P(T) = 1/5 + 2/5 T^1 + 2/5 T^2  (decomposition exact: True)
+     |root| * sqrt 2 = [np.float64(1.0), np.float64(1.0)]
+     matter values lambda = alpha + 2/alpha (edge 2 sqrt 2 = 2.828427, photon q + 1 = 3): [-2.0]
+     in the band between the edge and the photon: none
+  e8 + e8        n=16 d= 4 enumerator [(0, 1), (4, 28), (8, 198), (12, 28), (16, 1)]
+     P(T) = 1/65 + 2/65 T^1 + 2/65 T^2 + 0 T^3 + -4/65 T^4 + -8/65 T^5 + -8/65 T^6 + 0 T^7 + 16/65 T^8 + 32/65 T^9 + 32/65 T^10  (decomposition exact: True)
+     |root| * sqrt 2 = [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+     matter values lambda = alpha + 2/alpha (edge 2 sqrt 2 = 2.828427, photon q + 1 = 3): [-2.732051, -2.0, -0.732051, 0.732051, 2.732051]
+     in the band between the edge and the photon: none
+  d16+           n=16 d= 4 enumerator [(0, 1), (4, 28), (8, 198), (12, 28), (16, 1)]
+     P(T) = 1/65 + 2/65 T^1 + 2/65 T^2 + 0 T^3 + -4/65 T^4 + -8/65 T^5 + -8/65 T^6 + 0 T^7 + 16/65 T^8 + 32/65 T^9 + 32/65 T^10  (decomposition exact: True)
+     |root| * sqrt 2 = [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+     matter values lambda = alpha + 2/alpha (edge 2 sqrt 2 = 2.828427, photon q + 1 = 3): [-2.732051, -2.0, -0.732051, 0.732051, 2.732051]
+     in the band between the edge and the photon: none
+  Golay (QR 23)  n=24 d= 8 enumerator [(0, 1), (8, 759), (12, 2576), (16, 759), (24, 1)]
+     P(T) = 1/969 + 2/323 T^1 + 20/969 T^2 + 16/323 T^3 + 394/4199 T^4 + 36/247 T^5 + 788/4199 T^6 + 64/323 T^7 + 160/969 T^8 + 32/323 T^9 + 32/969 T^10  (decomposition exact: True)
+     |root| * sqrt 2 = [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+     matter values lambda = alpha + 2/alpha (edge 2 sqrt 2 = 2.828427, photon q + 1 = 3): [-2.769176, -2.308586, -1.456626, -0.340074, 0.874462]
+     in the band between the edge and the photon: none
+  e8^3           n=24 d= 4 enumerator [(0, 1), (4, 42), (8, 591), (12, 2828), (16, 591), (20, 42), (24, 1)]
+     P(T) = 1/253 + 2/253 T^1 + 2/253 T^2 + 0 T^3 + -4648/245157 T^4 + -4128/81719 T^5 + -23192/245157 T^6 + -12352/81719 T^7 + -21544/96577 T^8 + -1808/5681 T^9 + -43088/96577 T^10 + -49408/81719 T^11 + -185536/245157 T^12 + -66048/81719 T^13 + -148736/245157 T^14 + 0 T^15 + 256/253 T^16 + 512/253 T^17 + 512/253 T^18  (decomposition exact: True)
+     |root| * sqrt 2 = [np.float64(0.733550688876), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.363232309866)]
+     matter values lambda = alpha + 2/alpha (edge 2 sqrt 2 = 2.828427, photon q + 1 = 3): [-2.793986, -2.52316, -2.006063, -1.289422, -0.437639, 0.472668, 1.354432, 2.257871, 2.965299]
+     in the band between the edge and the photon: [2.965299]
+  RM(2,5)        n=32 d= 8 enumerator [(0, 1), (8, 620), (12, 13888), (16, 36518), (20, 13888), (24, 620), (32, 1)]
+     P(T) = 1/16965 + 2/5655 T^1 + 4/3393 T^2 + 16/5655 T^3 + 698/130065 T^4 + 28/3335 T^5 + 1444/130065 T^6 + 128/10005 T^7 + 1424/102051 T^8 + 128/7395 T^9 + 2848/102051 T^10 + 512/10005 T^11 + 11552/130065 T^12 + 448/3335 T^13 + 22336/130065 T^14 + 1024/5655 T^15 + 512/3393 T^16 + 512/5655 T^17 + 512/16965 T^18  (decomposition exact: True)
+     |root| * sqrt 2 = [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+     matter values lambda = alpha + 2/alpha (edge 2 sqrt 2 = 2.828427, photon q + 1 = 3): [-2.802771, -2.600155, -2.208761, -1.655333, -0.977704, -0.222208, 0.559712, 1.315968, 2.591252]
+     in the band between the edge and the photon: none
+  QR 47          n=48 d=12 enumerator [(0, 1), (12, 17296), (16, 535095), (20, 3995376), (24, 7681680), (28, 3995376), (32, 535095), (36, 17296), (48, 1)]
+     P(T) = 4/16112057 + 40/16112057 T^1 + 216/16112057 T^2 + 64/1239389 T^3 + 3337/21069613 T^4 + 8638/21069613 T^5 + 19560/21069613 T^6 + 2336/1239389 T^7 + 204986/58642669 T^8 + 352660/58642669 T^9 + 570548/58642669 T^10 + 878720/58642669 T^11 + 84610888/3811773485 T^12 + 121418576/3811773485 T^13 + 169221776/3811773485 T^14 + 3514880/58642669 T^15 + 4564384/58642669 T^16 + 5642560/58642669 T^17 + 6559552/58642669 T^18 + 149504/1239389 T^19 + 2503680/21069613 T^20 + 2211328/21069613 T^21 + 1708544/21069613 T^22 + 65536/1239389 T^23 + 442368/16112057 T^24 + 163840/16112057 T^25 + 32768/16112057 T^26  (decomposition exact: True)
+     |root| * sqrt 2 = [np.float64(0.999999999988), np.float64(0.999999999988), np.float64(0.999999999994), np.float64(0.999999999994), np.float64(0.999999999997), np.float64(0.999999999997), np.float64(0.999999999997), np.float64(0.999999999997), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.000000000001), np.float64(1.000000000001), np.float64(1.000000000001), np.float64(1.000000000001), np.float64(1.000000000004), np.float64(1.000000000004), np.float64(1.000000000006), np.float64(1.000000000006), np.float64(1.000000000011), np.float64(1.000000000011)]
+     matter values lambda = alpha + 2/alpha (edge 2 sqrt 2 = 2.828427, photon q + 1 = 3): [-2.816798, -2.724293, -2.54208, -2.275668, -1.933107, -1.524739, -1.062874, -0.561403, -0.035368, 0.499522, 1.02736, 1.532496, 2.416951]
+     in the band between the edge and the photon: none
+
+B. Construction A: theta = E_{n/2} (light) + cusp (matter), coefficients of q^0..q^6
+  Hamming e8     theta [1, 240, 2160, 6720, 17520, 30240, 60480]
+     theta - E_4: ['0', '0', '0', '0', '0', '0', '0']
+  e8 + e8        theta [1, 480, 61920, 1050240, 7926240, 37500480, 135480960]
+     theta - E_8: ['0', '0', '0', '0', '0', '0', '0']
+  d16+           theta [1, 480, 61920, 1050240, 7926240, 37500480, 135480960]
+     theta - E_8: ['0', '0', '0', '0', '0', '0', '0']
+  Golay (QR 23)  theta [1, 48, 195408, 16785216, 397963344, 4629612960, 34417365696]
+     theta - E_12: ['0', '-32352/691', '776448/691', '-8152704/691', '47622144/691', '-156260160/691', '195664896/691']
+     = c * Delta with c = roots - 65520/691 = 48 - 65520/691 = -32352/691 : True
+  e8^3           theta [1, 720, 179280, 16954560, 396974160, 4632858720, 34413301440]
+     theta - E_12: ['0', '432000/691', '-10368000/691', '108864000/691', '-635904000/691', '2086560000/691', '-2612736000/691']
+     = c * Delta with c = roots - 65520/691 = 720 - 65520/691 = 432000/691 : True
+
+C. Golden rungs: rapidity in units of log phi
+  k=1: tanh(k log phi) = 0.447213595500; L_k/(sqrt5 F_k) = 0.447213595500; 1 - v = 5.528e-01
+  k=2: tanh(k log phi) = 0.745355992500; sqrt5 F_k/L_k = 0.745355992500; 1 - v = 2.546e-01
+  k=3: tanh(k log phi) = 0.894427191000; L_k/(sqrt5 F_k) = 0.894427191000; 1 - v = 1.056e-01
+  k=4: tanh(k log phi) = 0.958314847500; sqrt5 F_k/L_k = 0.958314847500; 1 - v = 4.169e-02
+  k=5: tanh(k log phi) = 0.983869910100; L_k/(sqrt5 F_k) = 0.983869910100; 1 - v = 1.613e-02
+  k=6: tanh(k log phi) = 0.993807990000; sqrt5 F_k/L_k = 0.993807990000; 1 - v = 6.192e-03
+  k=7: tanh(k log phi) = 0.997630328423; L_k/(sqrt5 F_k) = 0.997630328423; 1 - v = 2.370e-03
+  k=8: tanh(k log phi) = 0.999094202713; sqrt5 F_k/L_k = 0.999094202713; 1 - v = 9.058e-04
+  codes, q = 2             touch = 0.346574, in rungs 0.720210, photon velocity tanh(touch) = (q-1)/(q+1) = 0.333333
+  tower probe (2), q = 4   touch = 0.693147, in rungs 1.440420, photon velocity tanh(touch) = (q-1)/(q+1) = 0.600000
+  ramified sqrt5, q = 5    touch = 0.804719, in rungs 1.672276, photon velocity tanh(touch) = (q-1)/(q+1) = 0.666667
+  level prime 3, q = 9     touch = 1.098612, in rungs 2.283012, photon velocity tanh(touch) = (q-1)/(q+1) = 0.800000
+  scale phi^2              touch = 0.481212, in rungs 1.000000, photon velocity tanh(touch) = (q-1)/(q+1) = 0.447214
