@@ -121,3 +121,42 @@ So, compiled here on standard axioms only:
 - the door `VWin → Nonempty (HypsAlt …) → EveryCharacter` and `→ RiemannHypothesis`.
 
 The open inputs on this route are `VWin` and an inhabited `HypsAlt`, whose outside cones are 157,604 and 112,385 modules.
+
+## Can our record supply `VWin` or `HypsAlt`? (Tom: "Can you not find a route from our work")
+
+What each states, read from their Lean:
+
+- **`VWin`** (`Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean:10–49`): `∀ ψ, VWinAt ψ 401`.
+  - It concerns every abelian field `E` cut out of a cyclotomic field by `ψ`, `(·|q)`, `(·|d)` and `2^{e+2}` (`IsChiField`),
+    for auxiliary primes `q ≡ 3 (8)` and `d ≡ 7 (16)` of the window sizes (`WinPair`, `2^e ≈ x^{2+8ε}`).
+  - It asks `VVle E ⌊x^{401}⌋ √(exp(x^ε))`: every `Ш¹(G_{E,S}, ℚ_ℓ/ℤ_ℓ(−e))`, `0 < e < t`, is finite, and
+    `Σ_{ℓ∈S} log ℓ · Σ_e length Ш ≤ √(exp(x^ε))`.
+  - `LData` and `Sha` (`Formalism/GaloisCohomology/Statement.lean:54–78`) are the actual objects: `S` is the places above
+    `ℓ`, the character is the cyclotomic character, and `Sha` is `Ш¹` of the actual Galois group with those coefficients.
+  - So `VWin` is a finiteness-and-size statement on Tate–Shafarevich groups of Tate twists (the remark's item 17,
+    Lichtenbaum).
+- **`HypsAlt`** (`ThirdPlaceSeries/Hyps.lean:22–93`): a family class `𝒜`, with:
+  - `hEx : MinkDiv → ExS 𝒜 cT`: the families exist;
+  - about 55 properties of them, among them `hU : ∀ D, MassRatioUnderVolume D` and `hG : ∀ D, GenusMassAt D 2` (mass
+    formulas), `sO : TheoremSSelected` (the lifts' Gram bound, from their stated unitary Siegel–Weil input), and the
+    counting, height and real-place conditions (`h30`, `aPt0`–`aC2`, `tie`).
+
+What our record has against them. Searched by name in `dag/intake_graph.jsonl` and `dag/graph.jsonl` (Ш, Selmer, Galois
+cohomology, `H¹`, K-groups, Lichtenbaum, Birch–Tate, Bernoulli and class numbers, Iwasawa, Siegel–Weil, Poincaré, Bessel,
+Rallis, seesaw, theta lift, unitary, Hermitian), and by idea in `dag/STATE.md` and `LIVE_PROOF.md`:
+
+- **For `VWin`: nothing.** No Lean statement in either graph is about Galois cohomology, Ш, K-groups or a main
+  conjecture. The name hits were other objects: `K2` is a kernel, `H1` a quadratic form, and the `Iwasawa` names are the
+  icosian Brandt tower.
+- **For `HypsAlt`, only small relatives:**
+  - the record's "Siegel–Weil at `q`" for Brandt modules, `RH.ThetaLifts.thetaCoeff_one`
+    (`Σ mass_i · (B 1)_i = (q + 1) Σ mass_i`, a definite quaternion level);
+  - the mass formula of a finite action from the FLT tree (`sum_inv_card_stabilizer`, LIVE_PROOF);
+  - the icosian Eichler mass `1/60` (numeric, `golden_icosian/`);
+  - one-step definite quaternion theta lifts (`theta_lifts/NOTES.md` §2: "none of these is a lift to rank `d ≥ d₀` or a
+    chain of lifts").
+
+  None is on unitary groups, Hermitian lattices over CM fields, or Poincaré series, and none gives a family.
+- So there is no route from our record to either input. The record's own routes end at RH-strength inputs that nothing
+  proves (`plans_2026-11-21/dag_pass/PASS.md`). This route ends at `VWin` and `HypsAlt`, which their tree proves from
+  157,604 and 112,385 modules (161,635 together, 144,359 not built here).
