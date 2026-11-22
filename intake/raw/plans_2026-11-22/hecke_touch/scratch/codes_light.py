@@ -9,6 +9,8 @@
 #    length) plus a cusp form (the matter). Here: theta minus E_{n/2} to q^6, for n = 8, 16, 24.
 # C. Golden rungs: rapidity counted in log(phi) (RH.GoldenRungs). The velocity of k rungs, tanh(k log phi), against Fibonacci
 #    and Lucas numbers; the photon's rapidity, touch(q) = (1/2) log q, in rungs for q = 2, 4, 5, 9 and at the scale phi^2.
+#    The speed of light is 1 in every frame (CodesLight.lean: light_one_step, light_constant_in_rungs); tanh(touch) is the
+#    hole's surface gravity times p (tanh_touch_eq_surface_gravity), not a speed.
 # Run: python3 <this file>   (numpy)
 import math, itertools
 from fractions import Fraction as Fr
@@ -192,4 +194,4 @@ for k in range(1, 9):
     print(f"  k={k}: tanh(k log phi) = {v:.12f}; {'sqrt5 F_k/L_k' if k % 2 == 0 else 'L_k/(sqrt5 F_k)'} = {form:.12f}; 1 - v = {1 - v:.3e}")
 for name, qq in (("codes, q = 2", 2), ("tower probe (2), q = 4", 4), ("ramified sqrt5, q = 5", 5), ("level prime 3, q = 9", 9), ("scale phi^2", phi ** 2)):
     t = 0.5 * math.log(qq)
-    print(f"  {name:24s} touch = {t:.6f}, in rungs {t / math.log(phi):.6f}, photon velocity tanh(touch) = (q-1)/(q+1) = {math.tanh(t):.6f}")
+    print(f"  {name:24s} touch = {t:.6f}, in rungs {t / math.log(phi):.6f}, tanh(touch) = (q-1)/(q+1) = {math.tanh(t):.6f} (the hole's surface gravity times p, not a speed)")

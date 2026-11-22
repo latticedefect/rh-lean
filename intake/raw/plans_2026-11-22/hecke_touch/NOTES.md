@@ -495,12 +495,16 @@ B. Construction A, `(C + 2ℤⁿ)/√2`:
   - the Leech lattice, with no roots, would have `c = −65520/691`.
 
 C. Golden rungs:
-- `k` rungs of rapidity `log φ` have velocity `tanh(k log φ)`, which is `L_k/(√5 F_k)` for odd `k` and `√5 F_k/L_k` for even `k`:
+- A frame boosted by `k` rungs of rapidity `log φ` moves at `tanh(k log φ)` against the rest frame, which is `L_k/(√5 F_k)` for
+  odd `k` and `√5 F_k/L_k` for even `k`:
   `1/√5, √5/3, 2/√5, 3√5/7, …`. These agree to `1e−12`, and `1 − v` falls by about `φ⁻²` per rung.
-- `v = 1` would take infinitely many rungs.
-- The photon's rapidity, the touch `½ log q`, in rungs:
+- No frame reaches `1`, and in every frame light still moves at exactly `1` (Tom: "the speed of light is constant"; in Lean
+  below, `CodesLight.light_constant_in_rungs`).
+- The photon's rapidity, the touch `½ log q`, in rungs. The last column is not a speed: it is `p κ₊`, the hole's surface gravity
+  times `p` (`CodesLight.tanh_touch_eq_surface_gravity`, from `ErgoTemp.surface_gravity_prime`). An earlier version of this
+  table called it the photon's velocity, which was wrong: light's speed is the same everywhere.
 
-| `q` | rungs | velocity `tanh(touch) = (q − 1)/(q + 1)` |
+| `q` | rungs | `tanh(touch) = (q − 1)/(q + 1) = p κ₊` |
 |---|---|---|
 | 2 (codes) | 0.7202 | `1/3` |
 | 4 (the tower's probe) | 1.4404 | `3/5` |
@@ -511,3 +515,52 @@ C. Golden rungs:
 - No rational `q ≥ 2` is a whole number of rungs, since `q = φ^{2k}` is irrational.
 - Reading (not in Lean): at the scale `φ²`, light (`σ = 1`) is one rung, matter (`σ = ½`, `rest_frame`) is zero rungs, and the
   band holds the fractions in between.
+
+## In Lean: the codes' photon and matter, and the speed of light (`CodesLight.lean`; Tom: "yes in lean but the speed of light is constant")
+
+`CodesLight.lean` (namespace `RH.CodesLight`) is elaborated by `build_codes.sh`, about 30 s. That script also compiles
+`ErgoTemp.lean` to an olean in `.lake/hecke_touch_scratch/`.
+- It imports `ErgoTemp` (so `ErgoBand` and `HeckeTouch`), `Theorems.Thm_RH_EsTower_ihara_root_on_circle` and
+  `Vendor.Whole.Nov18.TwoSheets`.
+- `CodesLight.out`: no errors, no `sorry`, 17 printed theorems.
+  - The four weight-count checks are on `[propext]` (`decide +kernel`).
+  - The rest are on `[propext, Classical.choice, Quot.sound]`.
+
+The codes:
+- The codes are built from their words: Hamming `[8, 4, 4]` from four masks, `e₈ ⊕ e₈` and `e₈³` side by side, and Golay as
+  `RH.TwoSheets.golayWords`.
+- `DuursmaRep` says `D · A_w = Σᵢ cᵢ · mds n (d + i) w` at every weight, where `A_w` is counted from the words and
+  `mds` is the formal MDS count.
+- `hamming_duursma`, `e8e8_duursma`, `golay_duursma`, `e8cube_duursma` check it for the four codes.
+
+The photon:
+- `code_photon`: `2 + 1 = 2√2 cosh(touch 3)`. At `T = 2^{−σ}` the photon factor `(1 − T)(1 − 2T)` vanishes exactly when
+  `|imAngle 2 σ| = touch 3`, on the strip's edges (`ErgoBand.edge_iff_touch`).
+
+The matter:
+- `CodeRH P` says every zero `2^{−s}` of `P` has `Re s = ½`.
+- `circle_iff_line`: `|2^{−s}|² = ½` iff `imAngle 2 (Re s) = 0` (`ErgoBand.line_iff_real_angle`).
+- `on_circle_of_factor`: a root of `2u² − λu + 1` with `λ² ≤ 8` lies on the circle (`RH.EsTower.ihara_root_on_circle` at `ℓ = 2`).
+- `hamming_codeRH`: the factor `2u² + 2u + 1`.
+- `e8e8_codeRH`: up to `65`, the polynomial is five such factors, at `λ = −2, 1 ± √3, −1 ± √3`.
+- `golay_codeRH`: up to `12597` the polynomial is `u⁵ R(1/u + 2u)`, with `R = 13X⁵ + 78X⁴ + 130X³ − 118X − 36`.
+  - `golay_five_roots` gives five sign changes of `R` inside `(−14/5, 1)`.
+  - `root_mem_of_card`: a complex root of a real polynomial with as many distinct real roots as its degree is one of them. So
+    every root of `R` is real with `λ² < 8`.
+- `e8cube_mode_in_band`: some `½ < σ₀ < 1` has `2^{−σ₀}` a zero of `e₈³`'s polynomial. Its Hecke value `2^{σ₀} + 2^{1−σ₀}`
+  lies strictly between `2√2` and 3. `(σ₀ − ½) log 2` is strictly inside the touch (`ErgoBand.strip_iff_inside_touch`) and not
+  zero. It comes from `R₉`'s sign change on `(29/10, 3)` and the identity `Σ cᵢ uⁱ = u⁹ R₉(1/u + 2u)`.
+- `not_e8cube_codeRH`.
+
+The speed of light:
+- `light_one_step`: on any `HalfStepFamily`, light from `i` is at `j` after `t + 1` steps iff it is at some `k` after `t` steps
+  and `j` is a half-step of `k`. The rule has no `q` in it: one half-step per step on every page and at every probe prime.
+- `rungVel_one`: `tanh(log φ) = 1/√5`.
+- `rungVel_lt_one`: no golden frame reaches 1.
+- `light_constant_in_rungs`: `v ⊕ 1 = 1` for every number of rungs.
+- `boost_keeps_cone`: `(φᵏ u)(φ⁻ᵏ v) = u v`.
+- `photon_one_rung_at_golden_scale`.
+- `tanh_touch_eq_surface_gravity`: `tanh(touch (p + 1)) = p κ₊`.
+
+None of these is on a route: the codes have their own zeta functions, not `ζ`, and nothing here applies a door. They are the
+touch picture's statements for codes and for the speed of light.

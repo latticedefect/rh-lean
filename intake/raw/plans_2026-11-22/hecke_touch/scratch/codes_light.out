@@ -58,8 +58,8 @@ C. Golden rungs: rapidity in units of log phi
   k=6: tanh(k log phi) = 0.993807990000; sqrt5 F_k/L_k = 0.993807990000; 1 - v = 6.192e-03
   k=7: tanh(k log phi) = 0.997630328423; L_k/(sqrt5 F_k) = 0.997630328423; 1 - v = 2.370e-03
   k=8: tanh(k log phi) = 0.999094202713; sqrt5 F_k/L_k = 0.999094202713; 1 - v = 9.058e-04
-  codes, q = 2             touch = 0.346574, in rungs 0.720210, photon velocity tanh(touch) = (q-1)/(q+1) = 0.333333
-  tower probe (2), q = 4   touch = 0.693147, in rungs 1.440420, photon velocity tanh(touch) = (q-1)/(q+1) = 0.600000
-  ramified sqrt5, q = 5    touch = 0.804719, in rungs 1.672276, photon velocity tanh(touch) = (q-1)/(q+1) = 0.666667
-  level prime 3, q = 9     touch = 1.098612, in rungs 2.283012, photon velocity tanh(touch) = (q-1)/(q+1) = 0.800000
-  scale phi^2              touch = 0.481212, in rungs 1.000000, photon velocity tanh(touch) = (q-1)/(q+1) = 0.447214
+  codes, q = 2             touch = 0.346574, in rungs 0.720210, tanh(touch) = (q-1)/(q+1) = 0.333333 (the hole's surface gravity times p, not a speed)
+  tower probe (2), q = 4   touch = 0.693147, in rungs 1.440420, tanh(touch) = (q-1)/(q+1) = 0.600000 (the hole's surface gravity times p, not a speed)
+  ramified sqrt5, q = 5    touch = 0.804719, in rungs 1.672276, tanh(touch) = (q-1)/(q+1) = 0.666667 (the hole's surface gravity times p, not a speed)
+  level prime 3, q = 9     touch = 1.098612, in rungs 2.283012, tanh(touch) = (q-1)/(q+1) = 0.800000 (the hole's surface gravity times p, not a speed)
+  scale phi^2              touch = 0.481212, in rungs 1.000000, tanh(touch) = (q-1)/(q+1) = 0.447214 (the hole's surface gravity times p, not a speed)
