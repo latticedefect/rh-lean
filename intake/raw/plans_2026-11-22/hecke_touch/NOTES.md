@@ -913,3 +913,30 @@ On "E₈ mapped onto the towers, crushing it further", from the tests already ru
   (the tower route's open `reach`), which does not exist here.
 
 `DeepRHPrimitive` asks the zeros' clocks `Σ_γ x^{iγ}/ρ` to be `o(log x)` at every `x`. That is beyond GRH and open.
+
+## The blinking pixel and the flow (`scratch/pixel_flow.py`, `.out`; quick test, not a receipt; Tom: "if we crush this down to a pixel that is blinking.. just keep applying ricci flow on it", "the clocks should go away and crush down")
+
+The pixel:
+- For `ζ` the one open term (`RH.DeepEquiv`) is `B(x) = (ψ(x) − x)/(√x log x)`.
+- Its blinking is `A(x) = (ψ(x) − x)/√x`, the zeros' clocks `−Σ x^{iγ}/ρ`.
+
+The flow:
+- The heat (Ricci) flow in `ℓ = log x` for time `τ` multiplies the clock of frequency `γ` by `e^{−τγ²}`.
+- The record's flows on a finite family converge to the photon line geometrically (`RH.Thesis.RicciBrandt167.ricci_flow_tendsto_167`,
+  `RH.RicciHorth.heckeFlow_tendsto_photon`).
+
+Measured with primes to `10⁸`, per decade of `x`:
+
+| decade | `max \|A\|` (no flow) | `max \|B\|`, `τ` = 0 | `0.001` | `0.01` | `0.1` |
+|---|---|---|---|---|---|
+| `10³`–`10⁴` | 0.797 | 0.110 | 0.032 | 0.0076 | 0.0037 |
+| `10⁵`–`10⁶` | 0.701 | 0.056 | 0.018 | 0.0021 | 0.0005 |
+| `10⁷`–`10⁸` | 0.701 | 0.040 | 0.015 | 0.0012 | 0.0001 |
+
+What this shows:
+- With any flow the clocks do go away: crushed toward the photon, faster with more flow. That is the smoothed half, proved.
+- Without flow the clocks' amplitude `max |A|` stays about 0.64 to 0.80 across five decades. It does not shrink. The pixel `B`
+  shrinks only through the `1/log x` (0.110 to 0.040).
+- Deep RH is the statement at flow time 0: the clocks' amplitude must stay below `log x` forever. Littlewood says it is
+  unbounded, growing at least like `log log log x`. The flow cannot settle that, because it changes the pixel: the difference
+  between the flowed and the unflowed pixel is the high clocks, `|γ| ≳ τ^{−1/2}`, which is the sharp front's ringing again.
