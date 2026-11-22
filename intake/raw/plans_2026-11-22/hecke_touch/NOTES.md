@@ -1095,3 +1095,62 @@ What it settles and what it does not. The `x` where deep RH's ratio is large are
 every `ε`. Deep RH itself (`DeepRHPrimitive`, `UniformStop`) asks that there be no such `x` at all beyond some point. That is the
 peaks `scratch/squash_height.py` describes, and they stay open.
 
+## Hawking 1975 on the rungs, taken down to the rest rung (`HawkingRungs.lean`; Tom: "Read Hawking 1975", "so apply hawkins at the higher rungs and take it down", then the Hawking–Page paper `literature/papers/2611.00175v1 (1).pdf`)
+
+**The source.** S. W. Hawking, "Particle creation by black holes", Commun. Math. Phys. 43, 199–220 (1975), DOI
+10.1007/BF02345020. All 22 pages were read from a scan on a university course page (`jgluza.us.edu.pl/QM/CMPhawking.pdf`); the
+publisher's copy is paywalled and the scan is not stored in the repository. Its mathematics, paraphrased:
+- **Modes.** In-modes `f` positive-frequency on `𝓘⁻`, out-modes `p` on `𝓘⁺`, `p = Σ (α f + β f̄)` (2.5). The emitted number in
+  a mode is `Σ |β|²` (2.10).
+- **Redshift.** On the past horizon the affine parameter is `λ = −C e^{−κu}` (2.16), with `κ = 1/4M` for Schwarzschild. So an
+  out-mode traced back to `𝓘⁻` near the last ray `v₀` is `exp(−i(ω/κ) log((v₀ − v)/CD))`, a pure power `(v₀ − v)^{−iω/κ}`
+  with an imaginary exponent, and `0` for `v > v₀` (2.17), (2.18).
+- **The ratio.** Its Fourier transform carries `Γ(1 − iω/κ)(−iω')^{−1 + iω/κ}` (2.19), and `β_{ωω'} ≈ −i α_{ω(−ω')}` (2.20).
+  It is analytic in the upper half `ω'`-plane, since the mode vanishes for `v > v₀`. Continuing anticlockwise around `ω' = 0`
+  gives `|α| = e^{πω/κ} |β|` (2.21).
+- **Planck.** With `Γ = ∫ (|α|² − |β|²)` (2.27) the number is `Γ (e^{2πω/κ} − 1)^{−1}` (2.29), and `+1` for fermions:
+  thermal at `T = κ/2π`.
+- **Rotation and charge.** `dM = (κ/8π) dA + Ω dJ + Φ dQ` (3.1). Superradiance is `ω < mΩ + eΦ` (3.3), and the number is
+  `Γ {e^{2π(ω − mΩ)/κ} ∓ 1}^{−1}` (3.4). As `κ → 0` only the superradiant modes `ω < mΩ` are emitted (Starobinsky, Unruh).
+  Charge shifts `ω` to `ω − eΦ` (3.8).
+- **Back-reaction.** A negative energy flux crosses the horizon (4.3)–(4.10), the area decreases, and `S + A/4` never
+  decreases.
+
+**The Lean.** `HawkingRungs.lean` (namespace `RH.HawkingRungs`) is built by `build_hawking.sh`, about 5 s, against `ErgoTemp`
+and `Vendor.Whole.Nov16.HawkingPage`. `HawkingRungs.out`: no errors, no `sorry`, all 17 printed theorems on
+`[propext, Classical.choice, Quot.sound]`.
+- Hawking's mechanism:
+  - `hawking_continuation`: `|x^{iγ}| = 1` and `|(−x)^{iγ}| = e^{−πγ}` on the principal branch. That is (2.21) at
+    `γ = ω/κ`, and the same object as a zero clock.
+  - `zero_clock_continued`: for `Re ρ = ½`, `|(−u)^ρ| = √u e^{−π Im ρ}`.
+  - `planck_of_bogoliubov`, `fermi_of_bogoliubov`: `|α|² ∓ |β|² = 1` and `|α|² = e^{2πy}|β|²` give `|β|² = 1/(e^{2πy} ∓ 1)`.
+  - `gamma_planck`: `|Γ(iy)|² = π/(y sinh πy)`. The `Γ` of (2.19) is the thermal weight.
+- The rungs (Kerr `M = D/4`, `a = √(D − 1)/2`):
+  - `kap_eq_kp`: `κ(D) = (D − 2)/(D(D − 1)) = tanh(touch D)/(D − 1)`, the record's surface gravity
+    (`ErgoTemp.surface_gravity_prime`).
+  - `omg_eq_kerr`: `Ω(D) = a/(r₊² + a²) = 2/(D√(D − 1))`.
+  - `kap_dual`: `κ` is unchanged by `D − 2 ↦ 2/(D − 2)`, so the rest rung mirrors the infinite rung.
+  - `kap_three_four`: the rungs of the primes 2 and 3 have the same `κ = 1/6`.
+  - `kap_le`: the hottest rung is `D = 2 + √2`, with `κ ≤ (√2 − 1)²`.
+  - `omg_two`: `Ω(2) = 1`.
+- Taken down to `D = 2`:
+  - `kap_cold`: `κ → 0⁺`.
+  - `planck_cold`: for every `ω > 0`, `1/(e^{2πω/κ(D)} − 1) → 0`. The hole stops emitting.
+  - `superradiance_survives`: for `ω < m`, `1/(e^{2π(ω − mΩ(D))/κ(D)} − 1) → −1`. Only the superradiant band `ω < m` stays.
+- The Hawking–Page side (`RH.HawkingPage`, read 2026-11-16, `plans_2026-11-16/hawking_page/NOTES.md`):
+  - `kap_of_yRung`: `κ(D) = 2y/((1 + y²)(D − 1))`, where `y = y_D = tanh(touch/2)` is the rung's Boltzmann variable.
+  - `yRung_cold`, `zRung_cold`: `y_D → 0`, the single-letter `z(y_D) → 0`, and the Polyakov loop's mass `1 − z → 1`. Only the
+    Haar repulsion of the holonomy's eigenvalues is left.
+
+Reading (not in Lean).
+- **Down the rungs the hole goes dark.** Taking the rung down sends Hawking's thermal weights to `0`. It does not restore the
+  bare clocks that deep RH is about.
+- **The continuation does not act on the zero sum.** It damps the clocks with `γ > 0` and amplifies those with `γ < 0`, so the
+  explicit formula does not survive it as a whole.
+- **Every rung is a smoothing.** At every rung the weights damp the clocks exponentially. Those statements are smoothings, like
+  `RH.SquashHeight`, and provable; none of them is deep RH.
+- **The Hawking–Page rest rung is the Haar measure.** At `z = 0` the action is `N² Σ |uₙ|²/n`, so `E|tr Uⁿ|² = n`
+  (Diaconis–Shahshahani): the circular unitary ensemble, the random-matrix model of the zeros.
+- **The model predicts deep RH but does not prove it.** In that model deep RH is predicted: Montgomery's conjecture puts the
+  peaks of `ψ(x) − x` near `√x (log log log x)²`. That the zeros behave like CUE at the extremes is itself unproved.
+
