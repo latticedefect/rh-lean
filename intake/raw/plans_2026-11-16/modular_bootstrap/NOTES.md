@@ -982,3 +982,38 @@ theorems were already proved; these are second proofs. No door applies the file.
 * (A.9)–(A.13), the obstacle `B` and its derivatives; (A.14), the largest subharmonic minorant; Result M3 (the conformal
   map and the solution `U`), Result M1 (the comparison step, a Phragmén–Lindelöf argument on a parabolic region), Result
   M2 (the functional built from the skeleton, appendices A.5–A.7).
+
+## 7. Checked again (2026-11-22)
+
+Tom: "look at this first /Users/tomblackburn/Developer/rh-lean/literature/papers/2611.00174v1.pdf", "just fucking check
+it", "or just serach it".
+- **§0's open question is settled.** `literature/papers/2611.00174v1.pdf` and `bootstrap.pdf` are byte-identical (same SHA-256
+  `dcda16c2…`, 131 pages), so the transcription in `paper/` is of this file.
+- **Read directly this time:** pages 1–20 and 56–63 (section 9, which the earlier reading never used).
+- **Searched:** the paper's full text (`literature/papers/bootstrap.txt`) for every term bearing on the deep RH and ladder
+  work of 2026-11-22. It has no Hawking, no golden ratio, no Weil form, no explicit formula, no zeta zeros, no
+  compressed or decoupling limit. Its one zeta is the number `ζ(2) = π²/6` in the lobe estimate (7.21).
+
+What the earlier reading did not use (no hit in this file's notes or Lean):
+- **Section 9, the second route to attainment (Result S1).**
+  - The eighth-turn `ℛ` of phase space (9.1)–(9.2): `ℛψ_k = i^k ψ_k`, `ℛ²` the Fourier transform (9.4).
+  - `Ω[φ] = Im ℛ[φ]` is Fourier-odd for every real `φ` (9.5): every real function gives a functional.
+  - A Gaussian goes to a Gaussian at the complex inverse temperature `β(τ) = (1 + iτ)/(τ + i)` on the unit circle (9.3).
+  - The sum rule seen directly: on `|β| = 1` crossing says `β^{1/2} Ẑ(β)` is real.
+  - The seed is a double sine function `S_b` of Liouville theory (9.6), (9.7), with Gudermannian exponent (9.9).
+  - The bump (9.10)–(9.17), with `q_γ = arcsin(sinh γx)/γ`, `x_t = arcsinh 1/γ`, `U₀ = −0.388748`. The heavier-theory scaling
+    `c′_γ = (π/γ)² c′` (9.13). The functional (9.19). No computer is used.
+- **Conjecture 1:** `Δ₁^best = c/Λ_V + 0.27666 c^{1/3} + O(1)`, the Airy scaling of section 3.5 (`0.352336`), and
+  `Λ_meas = 9.1263 ± 0.002`.
+- **The tanh law (Result H1)** `ρ = tanh(π² ξ ρ)` with its Curie point `1/π²`, named in §5 as not converted. The spectral curve
+  passes through the BTZ threshold at the self-dual value `τ = i` (p. 21).
+
+Lean (`hecke_touch/HawkingRungs.lean`, standard axioms):
+- `eighthTurn` is (9.3). `below_one_eighthTurn`: below `1D` the touch is `t = iu`, `u = √(1 − D)`, and the ladder's compressed
+  ratio `(1 + t)/(1 − t)` is `i·β(u)`, of modulus `1`. `1D` is `β = −i` and `0D` is the self-dual point `β = 1`.
+- `crossing_real_on_circle`: `F(β) = β⁻¹F(1/β)` with real coefficients gives `s F(s²)` real for `|s| = 1`. That is the paper's
+  sum rule on the circle, the mechanism that makes `ξ` real on the critical line.
+
+Not done: pages 21–55 and 64–131 were not read again directly (only searched), so the transcription of those pages is still
+unchecked line by line. No door applies the new theorems.
+

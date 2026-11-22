@@ -1135,7 +1135,7 @@ Also in the paper, left out of the list above on the first pass:
 
 **The Lean.** `HawkingRungs.lean` (namespace `RH.HawkingRungs`) is built by `build_hawking.sh`, about 6 s, against `ErgoTemp`
 and `Vendor.Whole.Nov16.HawkingPage`. `HawkingRungs.out`: no errors, no `sorry`, all 36 printed theorems on
-`[propext, Classical.choice, Quot.sound]` (the first 17 are listed here, the rest in the next two sections; 43 in all).
+`[propext, Classical.choice, Quot.sound]` (the first 17 are listed here, the rest in the next three sections; 45 in all).
 - Hawking's mechanism:
   - `hawking_continuation`: `|x^{iγ}| = 1` and `|(−x)^{iγ}| = e^{−πγ}` on the principal branch. That is (2.21) at
     `γ = ω/κ`, and the same object as a zero clock.
@@ -1247,4 +1247,16 @@ Reading (not in Lean).
 - **At `0D` the temperature is imaginary.** The thermal weight becomes a pure phase, the same object as a zero clock `x^{iγ}`.
   No statement about the zeros follows from it.
 - **The open input is unchanged.** It is `RungDefinite D` on `2 < D < 4`, equivalently on `0 < D < 2`.
+
+## Below `1D`: the bootstrap's eighth-turn (`HawkingRungs.lean`; Tom: "look at this first … 2611.00174v1.pdf")
+
+`2611.00174v1.pdf` is the spinless modular bootstrap paper the record read on 2026-11-16 (byte-identical to `bootstrap.pdf`). It
+was checked again (`plans_2026-11-16/modular_bootstrap/NOTES.md` §7). Two theorems, 45 in all, standard axioms:
+- `below_one_eighthTurn`: for `D < 1` the touch is `t = i√(1 − D)`. The compressed ratio `(1 + t)/(1 − t)` (`compressed_low`
+  continued) is `i·β(√(1 − D))`, where `β(τ) = (1 + iτ)/(τ + i)` is the paper's eighth-turn temperature (9.3), on the unit
+  circle. `1D` is `β = −i`, and `0D` is its self-dual point `β = 1` (the ratio `i` of `zero_dim`).
+- `crossing_real_on_circle`: crossing `F(β) = β⁻¹F(1/β)` with real coefficients makes `s F(s²)` real on `|s| = 1`.
+
+Reading (not in Lean). Below `1D` the compressed field leaves the real line for the unit circle, where crossing is a
+reality condition, as `ξ` is real on the critical line. That is a statement about the field, not about zeros.
 

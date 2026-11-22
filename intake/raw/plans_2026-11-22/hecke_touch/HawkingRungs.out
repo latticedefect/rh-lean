@@ -41,3 +41,5 @@
 'RH.HawkingRungs.compressed_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HawkingRungs.one_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HawkingRungs.zero_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HawkingRungs.below_one_eighthTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HawkingRungs.crossing_real_on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]

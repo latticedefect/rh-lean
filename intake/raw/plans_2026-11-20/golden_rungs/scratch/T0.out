@@ -1,0 +1,17 @@
+clock_boost : ∀ (v : Fin 8 → ℤ),
+  (icoOf (clock.mulVec v)).par = Real.goldenRatio ^ 2 * (icoOf v).par ∧
+    (icoOf (clock.mulVec v)).perp = Real.goldenConj ^ 2 * (icoOf v).perp ∧
+      foldQ (clock.mulVec v) = Real.goldenRatio • foldQ v ∧
+        GoldenIcosian.R Real.goldenConj (foldZ (toSRE (clock.mulVec v))).half =
+          Real.goldenConj • GoldenIcosian.R Real.goldenConj (foldZ (toSRE v)).half
+RH.GoldenResidue.unit_eq : ∀ (v : (NumberField.RingOfIntegers RH.GoldenResidue.K)ˣ),
+  ∃ k, v = RH.GoldenResidue.φu ^ k ∨ v = -RH.GoldenResidue.φu ^ k
+RH.Thesis.Xi.XiZeros : Type
+@RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves : ∀ {y : ℝ},
+  1 < y → y ≤ 7 / 2 → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow y g → 0 ≤ RH.Thesis.weilForm y g
+@Matrix.det_nonsing_inv : ∀ {n : Type u_1} {α : Type u_2} [inst : Fintype n] [inst_1 : DecidableEq n]
+  [inst_2 : CommRing α] (A : Matrix n n α), A⁻¹.det = Ring.inverse A.det
+@Ring.inverse_eq_inv' : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀], Ring.inverse = Inv.inv
+Quaternion.norm_coe : ∀ (a : ℝ), ‖↑a‖ = ‖a‖
+RH.FillM8.c23 : RH.FillM8.BrandtCert 3
+GoldenIcosian.mulPhiZ : GoldenIcosian.Z2 → GoldenIcosian.Z2

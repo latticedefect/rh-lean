@@ -1,0 +1,6 @@
+(1) global, as built: N = 1451, P = 2^1430, 1.88e9 products, Km 568 MB + Y 959 MB of tables
+(2) global, two constants sharpened: N = 829, P = 2^1430, 0.75e9 products, Km 325 MB + Y 548 MB of tables
+(3) per piece, a*h = 2, M = 40: Q = 226 pieces, total rank 9040, 3.76e9 products (small numbers)
+(3) per piece, a*h = 4, M = 60: Q = 113 pieces, total rank 6780, 2.90e9 products (small numbers)
+(3) per piece, a*h = 8, M = 90: Q = 57 pieces, total rank 5130, 2.29e9 products (small numbers)
+for scale: the band-limited content of c_i on [0, T] is ~ 2 T a / pi = 287 functions

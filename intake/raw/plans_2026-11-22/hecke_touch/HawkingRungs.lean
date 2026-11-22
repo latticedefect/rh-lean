@@ -730,4 +730,57 @@ theorem zero_dim (m : ℤ) :
     rw [e]
     exact Complex.exp_int_mul_two_pi_mul_I m
 
+/-! ## Below `1D`: the compressed field on the unit circle is the bootstrap's eighth-turn -/
+
+/-- The complex inverse temperature of the eighth-turn of phase space in the spinless modular bootstrap
+(`literature/papers/2611.00174v1.pdf`, eq. 9.3): `β(τ) = (1 + iτ)/(τ + i)`. -/
+noncomputable def eighthTurn (τ : ℝ) : ℂ := (1 + Complex.I * τ) / (τ + Complex.I)
+
+/-- **Below `1D` the compressed field is the eighth-turn temperature**: for `D < 1` the touch is `t = iu` with
+`u = √(1 − D)`, and the compressed ratio `(1 + t)/(1 − t)` of `compressed_low` continued there is `i · β(u)`. It has modulus
+`1`; `1D` (`u = 0`) is `β = −i`, and `0D` (`u = 1`) is the paper's self-dual point `β = 1`, where the ratio is `i`
+(`zero_dim`). -/
+theorem below_one_eighthTurn (u : ℝ) :
+    (1 + Complex.I * u) / (1 - Complex.I * u) = Complex.I * eighthTurn u ∧ ‖eighthTurn u‖ = 1 ∧
+      eighthTurn 0 = -Complex.I ∧ eighthTurn 1 = 1 := by
+  have h1 : (1 - Complex.I * u) ≠ 0 := by
+    intro h; have := congrArg Complex.re h; simp at this
+  have h2 : ((u : ℂ) + Complex.I) ≠ 0 := by
+    intro h; have := congrArg Complex.im h; simp at this
+  unfold eighthTurn
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [mul_div_assoc', div_eq_div_iff h1 h2]
+    linear_combination ((u : ℂ) + Complex.I * (u : ℂ) ^ 2) * Complex.I_sq
+  · rw [norm_div]
+    have hn : ‖(1 + Complex.I * u)‖ = ‖((u : ℂ) + Complex.I)‖ := by
+      rw [Complex.norm_eq_sqrt_sq_add_sq, Complex.norm_eq_sqrt_sq_add_sq]
+      simp; ring_nf
+    rw [hn, div_self (norm_ne_zero_iff.2 h2)]
+  · simp
+  · have h3 : (1 : ℂ) + Complex.I ≠ 0 := by
+      intro h; have := congrArg Complex.re h; simp at this
+    push_cast
+    rw [show (1 : ℂ) + Complex.I * 1 = 1 + Complex.I by ring, show (1 : ℂ) + Complex.I = (1 : ℂ) + Complex.I from rfl,
+      div_self h3]
+
+/-- **Crossing on the unit circle is a reality condition** (the bootstrap's "sum rule seen directly", section 9.1): if
+`F(β) = β⁻¹ F(1/β)` for `β ≠ 0` and `F(β̄) = conj F(β)`, then for every `s` with `|s| = 1`, `s F(s²)` is real. With `s = β^{1/2}`
+this is the paper's `β^{1/2} Ẑ(β)` real on `|β| = 1`, the fixed set of `S` followed by complex conjugation; it is the same
+mechanism that makes `ξ` real on the critical line. -/
+theorem crossing_real_on_circle {F : ℂ → ℂ} (hcross : ∀ β : ℂ, β ≠ 0 → F β = β⁻¹ * F β⁻¹)
+    (hreal : ∀ β : ℂ, F ((starRingEnd ℂ) β) = (starRingEnd ℂ) (F β)) {s : ℂ} (hs : ‖s‖ = 1) :
+    (starRingEnd ℂ) (s * F (s ^ 2)) = s * F (s ^ 2) := by
+  have hs0 : s ≠ 0 := by intro h; rw [h, norm_zero] at hs; exact zero_ne_one hs
+  have hconj : (starRingEnd ℂ) s = s⁻¹ := by
+    have h := Complex.mul_conj s
+    rw [Complex.normSq_eq_norm_sq, hs] at h
+    have h' : s * (starRingEnd ℂ) s = 1 := by rw [h]; norm_num
+    field_simp
+    rw [mul_comm]; exact h'
+  have hs2 : s ^ 2 ≠ 0 := pow_ne_zero 2 hs0
+  rw [map_mul, ← hreal, map_pow, hconj]
+  have hc := hcross (s ^ 2) hs2
+  rw [hc, inv_pow]
+  field_simp
+
 end RH.HawkingRungs

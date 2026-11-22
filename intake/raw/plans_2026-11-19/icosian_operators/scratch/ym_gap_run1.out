@@ -1,0 +1,21 @@
+import took 5.86s
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+       46.12 real        37.96 user         5.46 sys
+         17822089216  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1416968  page reclaims
+                1226  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               18427  voluntary context switches
+              112284  involuntary context switches
+          3171735174  instructions retired
+          1428369979  cycles elapsed
+           132715936  peak memory footprint
+exit=134
