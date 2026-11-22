@@ -141,6 +141,11 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       GlobalTheory.ExplicitFormulaClosed.explicit_formula_closed and ExplicitFormulaRight.recip_bound, compiled in
       .lake/alpo_topshape_scratch, give psi_grh_bound: under GRH for primitive χ, ψ₀(χ, u) = O(√u log² u); deep RH in
       Conrad's form is PsiLittleO, o(√u log u), one log u below)
+      (smoothed deep RH at the centre, counting form: intake RH.SmoothedPsi and RH.ZeroSq, same folder, standard axioms, no
+      route: under GRH the zeros' Σ 1/(|ρ||ρ + 1|) is bounded at every height (zsumR_recip_sq_le, from the outside window
+      counts), so the prime sum averaged over the front [x, 2x] is O(√x) (avgPsi_grh_bound) and meets Conrad's condition
+      (avgPsi_littleO); the sharp ψ₀ stays O(√x log² x) and its PsiLittleO is deep RH proper; heights t ≠ 0 and GRH itself
+      not here)
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)

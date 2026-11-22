@@ -1,0 +1,12 @@
+.lake/hecke_touch_scratch/SmoothedPsiAxioms.lean:98:79: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'RH.SmoothedPsi.psi0_intervalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SmoothedPsi.window_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SmoothedPsi.integral_zsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SmoothedPsi.norm_integrated_zsum_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SmoothedPsi.avgPsi_grh_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SmoothedPsi.avgPsi_littleO' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -730,3 +730,45 @@ So GRH gives `√u log² u` and deep RH asks `o(√u log u)`: one `log u` apart,
 
 What the explicit formula makes possible next is the smoothed deep RH for `L(s, χ)` on the line from GRH. That means partial
 summation of `ψ₀(χ, u)` against `u^{−½−it}` with the front taper. It is not done. No route here.
+
+## The front-averaged prime sum under GRH: smoothed deep RH at the centre (`ZeroSq.lean`, `SmoothedPsi.lean`; Tom: "Yes, build it")
+
+`build_smoothed.sh` compiles `ExplicitPull.lean` and `ZeroSq.lean` to oleans (`RH_ExplicitPull`, `RH_ZeroSq`) in
+`.lake/hecke_touch_scratch/`, against the outside tree's oleans, then elaborates `SmoothedPsi.lean`. About 20 s.
+- `ZeroSq.out` and `SmoothedPsi.out`: no errors, no `sorry`; all 7 printed theorems are on `[propext, Classical.choice, Quot.sound]`.
+- The statements and skeleton were written here. Two Opus agents filled the proofs in parallel, one file each, building
+  against frozen copies; then everything was rebuilt together here.
+
+`RH.ZeroSq.zsumR_recip_sq_le`: under GRH, for every primitive `χ` mod `q` and every height `T ≥ 0`,
+`Σ_{|γ| ≤ T} 1/(|ρ| |ρ + 1|) ≤ C (log(3q) + 1)`.
+- This is the outside tree's `zsumR_recip_le` argument with weight `1/k²` per window instead of `1/k`.
+- Helpers: `recip_sq_le_windows` (under GRH a zero's weight is at most 2 if `|γ| ≤ 1`, else `1/k²` on its window at `±k`) and
+  `sum_log_div_sq_le` (`Σ_k (1 + log(k + 2))/k²` bounded, via `1 + log(k + 2) ≤ 4√k`).
+- It uses the window counts `zeroCount_holds`.
+
+`RH.SmoothedPsi`, with `avgPsi χ x = (1/x) ∫ₓ^{2x} ψ₀(χ, u) du`, the prime sum averaged over the front:
+- `psi0_intervalIntegrable`.
+- `window_formula`: `explicit_formula_closed` at the fixed height `T = x` holds for every `u ∈ [x, 2x]`, with error
+  `O(log²(qx) + Σ_{|γ| ≤ 1} 1/|ρ|)`.
+- `integral_zsum`: `∫ₓ^{2x} Σ u^ρ/ρ = Σ ((2x)^{ρ+1} − x^{ρ+1})/(ρ (ρ + 1))`, exact.
+- `norm_integrated_zsum_grh`: under GRH that sum is at most `4 x √x Σ 1/(|ρ| |ρ + 1|)`.
+- `avgPsi_grh_bound`: under GRH, `|avgPsi χ x| ≤ C (√x (log(3q) + 1) + log²(2qx²) + log(2qx) + q² log²(3q))`, which is `O(√x)`.
+- `avgPsi_littleO`: under GRH, `|avgPsi χ x| / (√x log x) → 0`. This is Conrad's deep RH condition, met by the averaged sum.
+
+So, side by side in Lean, for a primitive `χ` with GRH:
+
+| | bound | deep RH asks |
+|---|---|---|
+| sharp `ψ₀(χ, x)` (`psi_grh_bound`) | `O(√x log² x)` | `o(√x log x)` (`PsiLittleO`), open |
+| averaged over the front (`avgPsi_grh_bound`) | `O(√x)` | met (`avgPsi_littleO`) |
+
+The averaging gains the factor `1/|ρ + 1|`, which makes the zero sum converge. The sharp front keeps `Σ 1/|ρ|`, which grows like
+`log² x`. That is the tower's picture (`FrontWave`, `drh_wave.py`) proved for `L(s, χ)`.
+
+What is not here:
+- Heights `t ≠ 0`. The Euler product form there needs partial summation of `ψ₀` against `u^{−½−it}`.
+- GRH itself. `GRHChi χ` is a hypothesis, not wired to the outside tree's own GRH statement (`RH.AlpoClose.EveryCharacter`,
+  right of the line), which would also need the zeros' symmetry `ρ ↦ 1 − ρ̄`.
+- The sharp half, `PsiLittleO`, is deep RH proper and stays open.
+
+Not on a route.
