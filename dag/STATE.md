@@ -164,7 +164,9 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       pixel ψ₀(v)v^{−½}/log v flowed for time δ (its front average over [x, (1 + δ)x]) is at most K/(δ log x) under GRH
       (flowPix_bound), tends to the pixel as δ → 0⁺ (flowPix_tendsto_pix), and PsiLittleO χ iff the flowed pixels tend to 0
       uniformly in δ ∈ (0, 1] (psiLittleO_iff_uniformStop); deepRH_iff_uniformStop: deep RH is that uniform stop, the
-      price 1/δ removed; squashing the zeros' heights, intake RH.SquashHeight, standard axioms: under GRH the zero sum cut
+      price 1/δ removed; deep RH for almost every x, intake RH.AlmostDeep, standard axioms: under GRH, for every ε > 0 the
+      x > 1 with |ψ₀(χ, x)| > ε √x log x have finite logarithmic measure (deepRH_almost_every, Cramér's mean square on dyadic
+      blocks: block_sq_le, pair_le, expSum_sq_le), so what is open is the exceptional set itself; squashing the zeros' heights, intake RH.SquashHeight, standard axioms: under GRH the zero sum cut
       at H(x) with log² H = o(log x) is o(√x log x) (squash_littleO) and the pixel flowed for time δ(x) with δ log x → ∞ tends
       to 0 (flow_squash), while ψ₀ needs the zeros up to height about √x log x, so deep RH is the band of heights between;
       on the dimension ladder, intake RH.GreenLadder, standard axioms: the outside tree's Green degrees for

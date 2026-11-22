@@ -1066,3 +1066,32 @@ Reading (not in Lean): squashing the height leaves what is kept inside deep RH, 
 `√x log x`. Squashing them all makes the clocks coherent, the worst case. The open part of deep RH is the band of heights from
 `exp(√log x)` to `√x log x`: their clocks must stay out of phase.
 
+## Deep RH for almost every `x` (`AlmostDeep.lean`; Tom: "almost every x")
+
+`AlmostDeep.lean` (namespace `RH.AlmostDeep`) is built by `build_almostdeep.sh`, about 10 s, against the oleans
+`RH_StoppedHole` (`build_squash.sh`) and `RH_TwistedPsi` (`alpo_digest/build_digestlinks.sh`). `AlmostDeep.out`: no errors, no
+`sorry`, all 7 printed theorems on `[propext, Classical.choice, Quot.sound]`. I wrote the skeleton and the statements; four
+Opus agents filled the proofs on separate copies, and they were merged and rebuilt here.
+
+- `deepRH_almost_every`: for primitive `χ` with GRH and every `ε > 0`, the `x > 1` with `|ψ₀(χ, x)| > ε √x log x` have
+  finite logarithmic measure: `∫⁻ over bad χ ε ∩ (1, ∞) of dx/x < ∞`. So deep RH's ratio `ψ₀/(√x log x)` tends to 0 outside a
+  set of finite logarithmic measure. `deepRH_almost_every_of_everyCharacter` is the same for every primitive character from
+  the GRH root statement `EveryCharacter`.
+- The route is Cramér's mean square.
+  - `expSum_sq_le`: `∫_a^{a+L} |Σ c_j e^{iγ_j v}|² ≤ e^L Σ_{j,k} |c_j||c_k| 2/(1 + (γ_j − γ_k)²)`, through the kernel
+    `e^{−|v−a|}`. Its two halves are the helpers `expSum_kernel_Ioi` and `expSum_kernel_Iic`, with Fourier transform
+    `2/(1 + d²)`.
+  - `inner_le`: `Σ_{|γ| ≤ T} m_ρ 2/(1 + (γ − t)²) ≤ B log(q(|t| + 2))`, with `B` absolute and no GRH. It comes from unit-window
+    counts (`zeroCount_holds`).
+  - `zsumR_log_recip_sq_le`: under GRH, `Σ_ρ log(q(|γ| + 2))/|ρ|²` is bounded in the height.
+  - `pair_le`: the zeros' pair sum `Σ_{ρ,ρ'} |m/ρ||m'/ρ'| 2/(1 + (γ − γ')²)` is bounded in the height (`pair_sum_le_diag`,
+    `xy ≤ (x² + y²)/2`).
+  - `block_sq_le`: under GRH, `∫_X^{2X} |ψ₀|²/u² ≤ 4P + 1` for large `X`. It uses the explicit formula at height `X`
+    (`window_formula`), `u^ρ = √u e^{iγ log u}`, `u = e^v`, `expSum_sq_le` and `pair_le`.
+  - `ae_block_le`, `ae_ratio_le`, `ae_summable`: Chebyshev on each dyadic block gives `≤ C/(ε² log² X)`. Summed over
+    `X = 2^k X₀`, the blocks give a finite total.
+
+What it settles and what it does not. The `x` where deep RH's ratio is large are rare: their logarithmic measure is finite for
+every `ε`. Deep RH itself (`DeepRHPrimitive`, `UniformStop`) asks that there be no such `x` at all beyond some point. That is the
+peaks `scratch/squash_height.py` describes, and they stay open.
+
