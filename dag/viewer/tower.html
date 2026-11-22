@@ -87,6 +87,7 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
       <button id="play">Play</button><button id="step">Step</button><button id="reset">Reset</button>
       <label class="muted" style="font-size:13px">speed <input id="speed" type="range" min="250" max="2000" value="900" style="vertical-align:middle;width:90px"></label>
       <label class="muted" style="font-size:13px">show <select id="nph"><option value="1" selected>1 photon</option><option value="30">30 photons</option><option value="500">500 photons</option><option value="0">the flow of all light</option></select></label>
+      <label class="muted" style="font-size:13px"><input type="checkbox" id="view3d" checked> 3D shells (drag to turn)</label>
       <span id="tcount" class="mono"></span>
     </div>
     <canvas id="lat" style="width:100%;display:block;border-radius:8px;background:var(--bg);cursor:pointer"></canvas>
@@ -165,7 +166,7 @@ const el = (t, a, p) => { const e = document.createElementNS(svgNS, t); for (con
 const hex = h => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)); };
 const lerp = (a, b, s) => a.map((x, k) => Math.round(x + (b[k] - x) * s));
 const rgb = c => 'rgb(' + c.join(',') + ')';
-let ph = [], phNext = [], trail = [], pg, m, M, src = 0, dist, depth, pos, rad, p, t, hist, cone, flows, playing = false, phase = 0, last = 0;
+let P3 = null, yaw = 0.6, pitch = 0.35, drag = null, dragged = false, ph = [], phNext = [], trail = [], pg, m, M, src = 0, dist, depth, pos, rad, p, t, hist, cone, flows, playing = false, phase = 0, last = 0;
 
 // light level g = density / photon level: 0 dark, 1 the even glow, above 1 hotter
 function glow(g) {
@@ -191,6 +192,12 @@ function layout() {
   pos = [...Array(h).keys()].map(i => [ang[i], dist[i]]);
   // ring radii by area: ring r sits at the middle of an annulus whose area is proportional to its number of classes
   let cum = 0; rad = rings.map(rg => { const r = Math.sqrt((cum + rg.length / 2) / h); cum += rg.length; return r; }); rad[0] = 0;
+  // 3D: ring r on a sphere of radius rad[r], its classes spread by a Fibonacci lattice in the order of their 2D angles
+  P3 = Array(h);
+  rings.forEach((rg, r) => { const ord = rg.slice().sort((a, b) => ang[a] - ang[b]);
+    ord.forEach((i, k) => { if (r === 0) { P3[i] = [0, 0, 0]; return; }
+      const n = ord.length, z = 1 - 2 * (k + 0.5) / n, rho = Math.sqrt(Math.max(0, 1 - z * z)), phi = k * 2.399963;
+      P3[i] = [rad[r] * rho * Math.cos(phi), rad[r] * rho * Math.sin(phi), rad[r] * z]; }); });
 }
 function reset() {
   m = pg.units.map(u => 1 / u); M = m.reduce((a, b) => a + b, 0);
@@ -213,7 +220,12 @@ function advance() {
 function canvasSize(cv, hFrac) { const w = cv.clientWidth, dpr = window.devicePixelRatio || 1, h = Math.round(w * hFrac);
   if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px'; }
   const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return [ctx, w, h]; }
-function xy(i, W, H) { const R = Math.min(W, H) / 2 - 22, rr = depth ? R * rad[pos[i][1]] / rad[depth] : 0; return [W / 2 + rr * Math.cos(pos[i][0]), H / 2 + rr * Math.sin(pos[i][0])]; }
+const is3d = () => document.getElementById('view3d').checked;
+function xy(i, W, H) {
+  if (is3d() && P3 && depth) { const [x, y, z] = P3[i], cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, D0 = rad[depth];
+    const R = Math.min(W, H) / 2 - 22, f = 3 / (3 + z2 / D0); return [W / 2 + R * x1 / D0 * f, H / 2 + R * y1 / D0 * f]; }
+  const R = Math.min(W, H) / 2 - 22, rr = depth ? R * rad[pos[i][1]] / rad[depth] : 0; return [W / 2 + rr * Math.cos(pos[i][0]), H / 2 + rr * Math.sin(pos[i][0])]; }
 function drawLattice() {
   const cv = document.getElementById('lat'), [ctx, W, H] = canvasSize(cv, 0.72);
   ctx.clearRect(0, 0, W, H);
@@ -222,7 +234,7 @@ function drawLattice() {
     ctx.beginPath(); ctx.arc(W / 2, H / 2 + 10, 26, 0, 7); ctx.fillStyle = glow(1); ctx.fill(); return; }
   ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1;
   const R = Math.min(W, H) / 2 - 22;
-  for (let r = 1; r <= depth; r++) { ctx.beginPath(); ctx.arc(W / 2, H / 2, R * rad[r] / rad[depth], 0, 7); ctx.stroke(); }
+  if (!is3d()) for (let r = 1; r <= depth; r++) { ctx.beginPath(); ctx.arc(W / 2, H / 2, R * rad[r] / rad[depth], 0, 7); ctx.stroke(); }
   ctx.strokeStyle = css('--edge'); ctx.globalAlpha = pg.classes > 40 ? 0.22 : 0.5;
   for (let i = 0; i < pg.classes; i++) for (let j = i + 1; j < pg.classes; j++) if (pg.B[i][j] || pg.B[j][i]) {
     const a = xy(i, W, H), b = xy(j, W, H); ctx.lineWidth = Math.min(3, 0.6 * Math.max(pg.B[i][j], pg.B[j][i])); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
@@ -292,7 +304,7 @@ let timer = null;
 function tick() {
   if (!playing) return;
   const now = performance.now(), dt = Math.min(1000, now - (last || now)); last = now;
-  phase += dt / +document.getElementById('speed').value;
+  phase += dt / +document.getElementById('speed').value; if (is3d()) yaw += 0.003 * dt / 30;
   if (phase >= 1) { phase = 0; advance(); drawCone(); readout(); drawDecay();
     if (t >= 40 || hist[hist.length - 1] <= FLOOR * hist[0]) { setPlay(false); } }
   drawLattice();
@@ -303,7 +315,14 @@ function setPlay(v) {
   if (v) { last = 0; timer = setInterval(tick, 30); }
 }
 function setPage(k) { pg = DATA.pages[k]; src = 0; setPlay(false); layout(); reset(); }
-document.getElementById('lat').addEventListener('click', ev => {
+const latcv = document.getElementById('lat');
+latcv.addEventListener('pointerdown', ev => { drag = [ev.clientX, ev.clientY]; dragged = false; });
+window.addEventListener('pointermove', ev => { if (!drag || !is3d()) return; const dx = ev.clientX - drag[0], dy = ev.clientY - drag[1];
+  if (Math.abs(dx) + Math.abs(dy) > 2) dragged = true; yaw += dx * 0.01; pitch = Math.max(-1.4, Math.min(1.4, pitch + dy * 0.01)); drag = [ev.clientX, ev.clientY]; drawLattice(); });
+window.addEventListener('pointerup', () => { drag = null; });
+document.getElementById('view3d').addEventListener('change', drawLattice);
+latcv.addEventListener('click', ev => {
+  if (dragged) { dragged = false; return; }
   if (pg.classes === 1) return; const cv = ev.currentTarget, rect = cv.getBoundingClientRect(), W = rect.width, H = rect.height;
   let best = -1, bd = 1e9; for (let i = 0; i < pg.classes; i++) { const [x, y] = xy(i, W, H), d = Math.hypot(x - (ev.clientX - rect.left), y - (ev.clientY - rect.top)); if (d < bd) { bd = d; best = i; } }
   if (bd < 24) { src = best; setPlay(false); layout(); reset(); }
