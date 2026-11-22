@@ -663,3 +663,40 @@ Reading (not in Lean):
 - What is left is the sharp front's ringing, `Σ_γ x^{i(γ−t)}/((γ − t) log x)`. Deep RH is that this ringing tends to 0, which is
   Conrad's `ψ = o(√x log x)`.
 - In the picture: deep RH says the sharp light front does not ring.
+
+## In Lean: the compression riding the light front (`FrontWave.lean`; Tom: "Yes, start in Lean", with "light is 8-16-24-16-8 it sort of feel")
+
+`FrontWave.lean` (namespace `RH.FrontWave`) is built by `build_front.sh`, about 30 s.
+- The script compiles the record's `geometric_clock/GeometricClock.lean` to an olean in `.lake/geometric_clock_scratch/`, then
+  elaborates this file against it.
+- `FrontWave.out`: no errors, no `sorry`, and all 9 printed theorems are on `[propext, Classical.choice, Quot.sound]`.
+- The skeleton, the by-parts lemmas, `vp_tendsto` and the page and level statements were written here. An Opus agent filled
+  `vp_eq_average_sharp` and `dm_second_diff_le`. It added the real cast `dmr`, its four piece formulas, and the two sign lemmas
+  `dmr_d2_nonneg` and `dmr_d2_nonpos`; no existing line was changed.
+
+Summing by parts:
+- `sum_by_parts`, `sum_by_parts_twice`: if `d` vanishes at both ends, `(1 − w)² Σ d n wⁿ = w Σ Δ²d n · w^{n+1}`.
+- `norm_sum_le_twice`: on `|w| = 1`, `w ≠ 1`, `|Σ d n wⁿ| ≤ Σ |Δ²d n| / |1 − w|²`.
+
+The smoothed front:
+- `vp m w`: the de la Vallée Poussin sum, with weight 1 up to `m` falling linearly to 0 at `2m`.
+- `vp_eq_average_sharp`: `vp m = (1/m) Σ_{m ≤ M < 2m} sharp M`. It is the sharp front cycled over a range of positions and
+  averaged, the "up and back" of Tom's 8-16-24-16-8.
+- `dm_second_diff_le`: the doubling weights' second differences sum to at most `3/m²` (exactly
+  `2(1/(m(m+1)) + 1/m − 2/(2m+1))`). They are negative on `[m, 2m)` and nonnegative elsewhere, and both telescoped sums are
+  explicit.
+- `vp_doubling`: `|vp (2m) w − vp m w| ≤ 3/(m² |1 − w|²)`.
+- `vp_tendsto`: along `2ᵏ m` the smoothed sums converge, with `|vp (2ᵏ m) w − L| ≤ 4/((2ᵏ m)² |1 − w|²)`.
+
+A family of clocks:
+- `page_front_wave`: for a finite family of clocks on the circle, the step is at most `3/m² Σ_j 1/|1 − w_j|²`.
+- `level_front_wave`: the same in `RH.GeometricClock.level_deepRH`'s setting (`λ² ≤ 4ℓ`, `u` on the critical circle, not a zero).
+  Both Satake clocks are on the unit circle (`ramanujan_on_circle`), so the level's clock sum, smoothed at the front, converges
+  at rate `1/m²`.
+
+What is not here:
+- The sharp sum's own rate. Summed by parts once, it keeps a boundary term of size `1/M` at the front, the ringing.
+- Anything about `ζ`. The smoothed deep RH for `ζ` and `L(s, χ)` (the reading in the wave section above, from GRH) needs the
+  explicit formula, which this Mathlib does not have.
+
+Not on a route.

@@ -79,16 +79,158 @@ noncomputable def vp (m : ℕ) (w : ℂ) : ℂ := ∑ n ∈ range (2 * m + 1), (
 light-front picture: the front cycling over `m, …, 2m − 1` instead of stopping at one place. -/
 theorem vp_eq_average_sharp (m : ℕ) (hm : 1 ≤ m) (w : ℂ) :
     vp m w = (1 / (m : ℂ)) * ∑ M ∈ Finset.Ico m (2 * m), sharp M w := by
-  sorry
+  have hm0 : (m : ℂ) ≠ 0 := by exact_mod_cast (show m ≠ 0 by omega)
+  have hs : ∀ M ∈ Finset.Ico m (2 * m), sharp M w =
+      ∑ n ∈ range (2 * m + 1), if n ≤ M then w ^ n / n else 0 := by
+    intro M hM
+    rw [Finset.mem_Ico] at hM
+    unfold sharp
+    rw [← Finset.sum_filter]
+    congr 1
+    ext n; simp only [mem_range, mem_filter]; omega
+  rw [Finset.sum_congr rfl hs, Finset.sum_comm, Finset.mul_sum]
+  unfold vp
+  refine Finset.sum_congr rfl fun n hn => ?_
+  rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, Finset.Ico_filter_le, Nat.card_Ico]
+  rw [mem_range] at hn
+  unfold vpw
+  split_ifs with h1 h2
+  · rw [max_eq_left h1, show 2 * m - m = m by omega]; push_cast; field_simp
+  · rw [max_eq_right (by omega), Nat.cast_sub (by omega)]; push_cast; field_simp
+  · omega
 
 /-- The weights' difference between the fronts at `4m` and at `2m`, over `n`. -/
 noncomputable def dm (m n : ℕ) : ℂ := ((vpw (2 * m) n - vpw m n : ℝ) : ℂ) / n
+
+/-- The real weights' difference `(vpw (2m) n − vpw m n)/n`, of which `dm m n` is the cast; its second differences bound
+the doubling step. -/
+noncomputable def dmr (m n : ℕ) : ℝ := (vpw (2 * m) n - vpw m n) / n
+
+/-- `dm m n` is the cast of the real `dmr m n`. -/
+theorem dm_eq_dmr (m n : ℕ) : dm m n = (dmr m n : ℂ) := by
+  unfold dm dmr; push_cast; ring
+
+/-- `dmr m k = 0` for `k ≤ m`: both fronts keep weight `1` there. -/
+theorem dmr_low {m k : ℕ} (h : k ≤ m) : dmr m k = 0 := by
+  unfold dmr vpw; simp only [if_pos h, if_pos (show k ≤ 2 * m by omega)]; ring
+
+/-- `dmr m k = 1/m − 1/k` for `m ≤ k ≤ 2m`. -/
+theorem dmr_mid {m k : ℕ} (hm : 1 ≤ m) (h1 : m ≤ k) (h2 : k ≤ 2 * m) : dmr m k = 1 / m - 1 / k := by
+  have hm0 : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  have hk0 : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  unfold dmr vpw
+  rw [if_pos h2]
+  rcases Nat.eq_or_lt_of_le h1 with h | h
+  · subst h; rw [if_pos le_rfl]; ring
+  · rw [if_neg (by omega), if_pos h2]; push_cast; field_simp; ring
+
+/-- `dmr m k = 2/k − 1/(2m)` for `2m ≤ k ≤ 4m`. -/
+theorem dmr_up {m k : ℕ} (hm : 1 ≤ m) (h1 : 2 * m ≤ k) (h2 : k ≤ 4 * m) : dmr m k = 2 / k - 1 / (2 * m) := by
+  have hm0 : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  have hk0 : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  unfold dmr vpw
+  simp only [if_neg (show ¬ k ≤ m by omega)]
+  rcases Nat.eq_or_lt_of_le h1 with h | h
+  · subst h; simp only [if_pos le_rfl]; push_cast; field_simp; ring
+  · simp only [if_neg (show ¬ k ≤ 2 * m by omega), if_pos (show k ≤ 2 * (2 * m) by omega)]
+    push_cast; field_simp; ring
+
+/-- `dmr m k = 0` for `k ≥ 4m`: both fronts have weight `0` there. -/
+theorem dmr_high {m k : ℕ} (hm : 1 ≤ m) (h : 4 * m ≤ k) : dmr m k = 0 := by
+  unfold dmr vpw
+  simp only [if_neg (show ¬ k ≤ m by omega), if_neg (show ¬ k ≤ 2 * m by omega)]
+  rcases Nat.eq_or_lt_of_le h with h' | h'
+  · subst h'; simp only [if_pos (show 4 * m ≤ 2 * (2 * m) by omega)]; push_cast; ring
+  · simp only [if_neg (show ¬ k ≤ 2 * (2 * m) by omega)]; ring
+
+/-- The second difference `dmr m (n+2) − 2 dmr m (n+1) + dmr m n` is `≥ 0` at every `n ≤ 4m` outside `[m, 2m)`. -/
+theorem dmr_d2_nonneg (m n : ℕ) (hm : 1 ≤ m) (hn : n ≤ 4 * m) (h : n < m ∨ 2 * m ≤ n) :
+    0 ≤ dmr m (n + 2) - 2 * dmr m (n + 1) + dmr m n := by
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm
+  rcases h with h | h
+  · rcases Nat.lt_or_ge (n + 1) m with h' | h'
+    · rw [dmr_low (by omega), dmr_low (by omega), dmr_low (by omega)]; norm_num
+    · rw [dmr_mid hm (by omega) (by omega), dmr_low (by omega), dmr_low (by omega)]
+      have e : ((n + 2 : ℕ) : ℝ) = m + 1 := by rw [show n + 2 = m + 1 by omega]; push_cast; ring
+      rw [e]
+      have : 1 / ((m : ℝ) + 1) ≤ 1 / m := one_div_le_one_div_of_le hm0 (by linarith)
+      linarith
+  · rcases Nat.lt_or_ge (n + 2) (4 * m + 1) with h' | h'
+    · have hn0 : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+      have e : dmr m (n + 2) - 2 * dmr m (n + 1) + dmr m n = 4 / ((n : ℝ) * (n + 1) * (n + 2)) := by
+        rw [dmr_up hm (by omega) (by omega), dmr_up hm (by omega) (by omega), dmr_up hm (by omega) (by omega)]
+        push_cast
+        field_simp
+        ring
+      rw [e]; positivity
+    · rcases Nat.lt_or_ge n (4 * m) with h'' | h''
+      · rw [dmr_high hm (by omega), dmr_high hm (by omega), dmr_up hm (by omega) (by omega)]
+        have hn0 : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+        have hle : (n : ℝ) ≤ 4 * m := by exact_mod_cast hn
+        have : 1 / (2 * (m : ℝ)) ≤ 2 / n := by
+          rw [div_le_div_iff₀ (by positivity) hn0]; linarith
+        linarith
+      · rw [dmr_high hm (by omega), dmr_high hm (by omega), dmr_high hm (by omega)]; norm_num
+
+/-- The second difference `dmr m (n+2) − 2 dmr m (n+1) + dmr m n` is `≤ 0` at every `n` in `[m, 2m)`. -/
+theorem dmr_d2_nonpos (m n : ℕ) (hm : 1 ≤ m) (h1 : m ≤ n) (h2 : n < 2 * m) :
+    dmr m (n + 2) - 2 * dmr m (n + 1) + dmr m n ≤ 0 := by
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+  have hm0 : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  rcases Nat.lt_or_ge (n + 2) (2 * m + 1) with h' | h'
+  · have e : dmr m (n + 2) - 2 * dmr m (n + 1) + dmr m n = -(2 / ((n : ℝ) * (n + 1) * (n + 2))) := by
+      rw [dmr_mid hm (by omega) (by omega), dmr_mid hm (by omega) (by omega), dmr_mid hm (by omega) (by omega)]
+      push_cast
+      field_simp
+      ring
+    rw [e, neg_nonpos]; positivity
+  · have hm2 : (2 : ℝ) * m = n + 1 := by exact_mod_cast (show 2 * m = n + 1 by omega)
+    have e : dmr m (n + 2) - 2 * dmr m (n + 1) + dmr m n =
+        -((3 * (n : ℝ) + 2) / ((n : ℝ) * (n + 1) * (n + 2))) := by
+      rw [dmr_up hm (by omega) (by omega), dmr_mid hm (by omega) (by omega), dmr_mid hm (by omega) (by omega)]
+      push_cast
+      have hm' : (m : ℝ) = (n + 1) / 2 := by linarith
+      rw [hm']
+      field_simp
+      ring
+    rw [e, neg_nonpos]; positivity
 
 /-- **The doubling step of the smoothed front, summed by parts twice**: `Σ_{n ≤ 4m} |Δ² dm n|
 = 2 (1/(m(m+1)) + 1/m − 2/(2m+1))`, which is less than `3/m²`. -/
 theorem dm_second_diff_le (m : ℕ) (hm : 1 ≤ m) :
     ∑ n ∈ range (4 * m + 1), ‖fd (fd (dm m)) n‖ ≤ 3 / (m : ℝ) ^ 2 := by
-  sorry
+  set D : ℕ → ℝ := fun k => dmr m (k + 1) - dmr m k with hD
+  have hy : ∀ n, D (n + 1) - D n = dmr m (n + 2) - 2 * dmr m (n + 1) + dmr m n := fun n => by
+    simp only [hD]; ring
+  have hx : ∀ n ∈ range (4 * m + 1), ‖fd (fd (dm m)) n‖ =
+      (D (n + 1) - D n) - 2 * (if n ∈ Ico m (2 * m) then D (n + 1) - D n else 0) := by
+    intro n hn
+    have e : fd (fd (dm m)) n = ((D (n + 1) - D n : ℝ) : ℂ) := by
+      simp only [fd, dm_eq_dmr, hD]; push_cast; ring
+    rw [e, Complex.norm_real, Real.norm_eq_abs]
+    rw [mem_range] at hn
+    split_ifs with h
+    · rw [mem_Ico] at h
+      rw [abs_of_nonpos (by rw [hy]; exact dmr_d2_nonpos m n hm h.1 h.2)]; ring
+    · rw [mem_Ico] at h
+      rw [abs_of_nonneg (by rw [hy]; exact dmr_d2_nonneg m n hm (by omega) (by omega))]; ring
+  rw [Finset.sum_congr rfl hx, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_ite_mem,
+    Finset.inter_eq_right.mpr (fun k hk => by rw [mem_Ico] at hk; rw [mem_range]; omega),
+    Finset.sum_range_sub, Finset.sum_Ico_eq_sub _ (by omega), Finset.sum_range_sub, Finset.sum_range_sub]
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm
+  have hA : D (4 * m + 1) = 0 := by
+    simp only [hD]; rw [dmr_high hm (by omega), dmr_high hm (by omega)]; ring
+  have hB : D 0 = 0 := by simp only [hD]; rw [dmr_low (by omega), dmr_low (by omega)]; ring
+  have hC : D m = 1 / m - 1 / (m + 1) := by
+    simp only [hD]; rw [dmr_mid hm (by omega) (by omega), dmr_low le_rfl]; push_cast; ring
+  have hE : D (2 * m) = 2 / (2 * m + 1) - 1 / (2 * m) - (1 / m - 1 / (2 * m)) := by
+    simp only [hD]; rw [dmr_up hm (by omega) (by omega), dmr_mid hm (by omega) le_rfl]; push_cast; ring
+  calc D (4 * m + 1) - D 0 - 2 * (D (2 * m) - D 0 - (D m - D 0))
+      = (6 * (m : ℝ) ^ 2 + 4 * m) / ((m : ℝ) ^ 2 * ((2 * m + 1) * (m + 1))) := by
+        rw [hA, hB, hC, hE]; field_simp; ring
+    _ ≤ 3 / (m : ℝ) ^ 2 := by
+        rw [div_le_div_iff₀ (by positivity) (by positivity)]
+        nlinarith [pow_pos hm0 2, pow_pos hm0 3]
 
 theorem vpw_eq_zero {m n : ℕ} (h : 2 * m < n) : vpw m n = 0 := by
   unfold vpw; rw [if_neg (by omega), if_neg (by omega)]

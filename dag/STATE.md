@@ -130,6 +130,13 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       axioms: from the FLT tree's λ² ≤ 4ℓ the Satake roots are on the circle, the level's clocks are pure twists, and its clock
       sum converges on the critical circle off its zeros; the photon's diverges; ζ's clocks p^{−it} are not the powers of one
       Frobenius, no_single_frobenius, so this stops at the passage from the levels to ζ, hconv)
+      (the front smoothed, with a rate: intake RH.FrontWave, plans_2026-11-22/hecke_touch/, standard axioms, no route: the
+      de la Vallée Poussin sum is the sharp clock sum with its front averaged over m, …, 2m − 1 (vp_eq_average_sharp); summed
+      by parts twice its doubling step is at most 3/(m²|1 − w|²) for every clock on the circle (vp_doubling,
+      dm_second_diff_le), so it converges at rate 4/(m²|1 − w|²) (vp_tendsto); on a page or a level the step is at most
+      3/m² Σ_j 1/|1 − w_j|² (page_front_wave, level_front_wave); quick tests scratch/drh_wave.py: on the tower's pages the
+      front taper falls faster than any power once N passes about 10h, where the sharp front rings at about 2h/N; the
+      sharp front's ringing is what deep RH asks to vanish)
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)

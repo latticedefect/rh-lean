@@ -1,11 +1,9 @@
-.lake/geometric_clock_scratch/FrontWaveAxioms.lean:80:8: warning: declaration uses `sorry`
-.lake/geometric_clock_scratch/FrontWaveAxioms.lean:89:8: warning: declaration uses `sorry`
 'RH.FrontWave.sum_by_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FrontWave.sum_by_parts_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FrontWave.norm_sum_le_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FrontWave.vp_eq_average_sharp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
-'RH.FrontWave.dm_second_diff_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
-'RH.FrontWave.vp_doubling' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
-'RH.FrontWave.vp_tendsto' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
-'RH.FrontWave.page_front_wave' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
-'RH.FrontWave.level_front_wave' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.FrontWave.vp_eq_average_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FrontWave.dm_second_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FrontWave.vp_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FrontWave.vp_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FrontWave.page_front_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FrontWave.level_front_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
