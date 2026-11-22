@@ -564,3 +564,28 @@ The speed of light:
 
 None of these is on a route: the codes have their own zeta functions, not `ζ`, and nothing here applies a door. They are the
 touch picture's statements for codes and for the speed of light.
+
+## Deep RH on the tower's pages, and whether it carries up the tower (`scratch/drh_pages.py`, `.out`; quick test, not a receipt; Tom: "can't we use the E8 and our structural and mechanistic understanding to do it")
+
+Looked up first:
+- `drh_challenge/NOTES.md`: `RH.DRHDoors`, `RH.ClockSum`. The open input is the first-order clock sum `Σ_p χ(p) p^{−it}/√p` at
+  one height. By Conrad this is `ψ = o(√x log x)`, beyond GRH's `O(√x log² x)`.
+- `geometric_clock/NOTES.md`: `RH.GeometricClock.level_deepRH` and `RH.DeepEveryLevel.deepRH_every_level`. Deep RH holds for
+  every finite family of eigenvalues under `λ² ≤ 4ℓ`, at every prime level. `no_single_frobenius` says it stops for `ζ`.
+- `compute/receipts/2026-10-30_deep_bridge/`: `L(η)`'s products to `10⁸`, with error about `(log x)^{−0.73}`.
+- `E₈` adds nothing here: `Θ_{E₈} = E₄` is photon only (`E8Touch`), the base page has no clocks, and `E₄`'s L-function is
+  `ζ(s)ζ(s − 3)`.
+
+The test:
+- On pages 2–5 (q = 4), the clock sum at `u = e^{−iφ}/2` is compared with its limit `−Σ_j log(1 − w_j)`, at three probe angles.
+- Each page converges, at about `1/N` once `N` passes the page size, as `level_deepRH` says.
+- At fixed `N = 10⁵` the error is about `2h/N` on pages 4 and 5 (`N · error / h = 1.5`–`2.2`).
+- Across pages 3–5 it grows like `h^0.64`, `h^0.93`, `h^0.77`. `h^0.5` would be clocks cancelling and `h^1` clocks adding.
+
+So on the tower the many clocks mostly add, and the length needed for convergence grows with the number of clocks. Deep RH on
+each page does not pass to the limit by itself. What `ζ` would need is cancellation among infinitely many clocks, the
+first-order sum above.
+
+Alpöge's tree (`.lake/alpo/x/lean/src`) has no `axiom` declaration in any file, so there are no cited axioms to adopt. Using his
+proof here means building it, or carrying its two top inputs (`VWin`, `HypsAlt`) as hypotheses, which the compiled `TopShape`
+door already does. Either way it gives RH and GRH, which are one `log x` short of deep RH.

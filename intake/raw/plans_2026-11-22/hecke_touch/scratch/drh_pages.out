@@ -1,0 +1,21 @@
+probe angle phi = 1.000000
+  page 1: no matter clocks (photon only)
+  page 2: h =    1 clocks; error at N = 10: 7.755e-02, 100: 1.553e-02, 1000: 1.431e-03, 10000: 1.690e-04, 100000: 1.605e-05; N*error/h at 1e5 = 1.605, N*error/sqrt(h) = 1.605
+  page 3: h =   12 clocks; error at N = 10: 4.059e+00, 100: 7.466e-01, 1000: 8.055e-02, 10000: 7.884e-03, 100000: 9.492e-04; N*error/h at 1e5 = 7.910, N*error/sqrt(h) = 27.400
+  page 4: h =  119 clocks; error at N = 10: 1.226e+01, 100: 1.589e+00, 1000: 3.078e-01, 10000: 2.831e-02, 100000: 2.423e-03; N*error/h at 1e5 = 2.036, N*error/sqrt(h) = 22.213
+  page 5: h = 1088 clocks; error at N = 10: 7.485e+00, 100: 1.327e+00, 1000: 1.154e+00, 10000: 1.729e-01, 100000: 1.723e-02; N*error/h at 1e5 = 1.583, N*error/sqrt(h) = 52.222
+  growth of the error at N = 1e5 with the number of clocks: h^0.642 (1 = adding, 0.5 = cancelling)
+probe angle phi = 2.000000
+  page 1: no matter clocks (photon only)
+  page 2: h =    1 clocks; error at N = 10: 4.816e-01, 100: 5.347e-02, 1000: 5.600e-03, 10000: 5.245e-04, 100000: 5.370e-05; N*error/h at 1e5 = 5.370, N*error/sqrt(h) = 5.370
+  page 3: h =   12 clocks; error at N = 10: 2.651e+00, 100: 3.188e-01, 1000: 3.233e-02, 10000: 3.203e-03, 100000: 3.636e-04; N*error/h at 1e5 = 3.030, N*error/sqrt(h) = 10.496
+  page 4: h =  119 clocks; error at N = 10: 1.188e+01, 100: 1.534e+00, 1000: 2.125e-01, 10000: 7.044e-03, 100000: 2.491e-03; N*error/h at 1e5 = 2.094, N*error/sqrt(h) = 22.838
+  page 5: h = 1088 clocks; error at N = 10: 5.329e+01, 100: 6.506e+00, 1000: 2.718e+00, 10000: 1.540e-01, 100000: 2.404e-02; N*error/h at 1e5 = 2.210, N*error/sqrt(h) = 72.884
+  growth of the error at N = 1e5 with the number of clocks: h^0.929 (1 = adding, 0.5 = cancelling)
+probe angle phi = 1.941611
+  page 1: no matter clocks (photon only)
+  page 2: h =    1 clocks; error at N = 10: 6.366e-01, 100: 8.058e-02, 1000: 8.389e-03, 10000: 8.044e-04, 100000: 8.165e-05; N*error/h at 1e5 = 8.165, N*error/sqrt(h) = 8.165
+  page 3: h =   12 clocks; error at N = 10: 3.580e+00, 100: 4.777e-01, 1000: 4.884e-02, 10000: 4.828e-03, 100000: 5.315e-04; N*error/h at 1e5 = 4.429, N*error/sqrt(h) = 15.344
+  page 4: h =  119 clocks; error at N = 10: 1.452e+01, 100: 1.612e+00, 1000: 2.024e-01, 10000: 1.514e-02, 100000: 2.262e-03; N*error/h at 1e5 = 1.901, N*error/sqrt(h) = 20.737
+  page 5: h = 1088 clocks; error at N = 10: 3.923e+01, 100: 1.074e+01, 1000: 1.150e+00, 10000: 1.350e-01, 100000: 1.680e-02; N*error/h at 1e5 = 1.544, N*error/sqrt(h) = 50.918
+  growth of the error at N = 1e5 with the number of clocks: h^0.765 (1 = adding, 0.5 = cancelling)
