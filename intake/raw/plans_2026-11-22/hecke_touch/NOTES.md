@@ -413,3 +413,35 @@ Reading (not in Lean):
 - Read at the prime, that reflection is `x ↔ q/x`. On the photon it is `4 ↔ 1`, i.e. `r₊ ↔ r₋`: the map `r ↦ a²/r` sends
   `Δ(r)` to `(a²/r²)Δ(r)` and swaps the horizons, but maps the ergosurfaces to themselves only at the poles. On matter it is
   `θ ↦ −θ`: the same latitude circle, travelled the other way.
+
+## Fricke against the step at the level prime (3) (`scratch/fricke_level.py`, `.out`, `.json`; quick test, not a receipt; Tom: "right it acts a mirror but isn't that the ergosphere motion and flipping and transfering the energy")
+
+Same model and checks as the section above, plus `U₃`: the path of length `n` at 3 shifted one edge along. It drops the
+first edge and adds one of the 9 non-backtracking edges at the end: `[γ = π₁γ″] ↦ Σ_{π : γπ primitive} [γ″π]`.
+
+Checks, on pages 1–4:
+- `U₃` is well defined, its rows sum to 9, and `U₃B = BU₃`;
+- `WU₃W = U₃*`, the mass adjoint, exactly: Fricke reverses the step at 3;
+- `U₃` is normal on pages 1–2 and not normal on pages 3–4.
+
+On each eigenspace of the step at (2), i.e. each latitude circle:
+- The photon has `U₃ = 9` and `W = +1`.
+- Every matter mode has `U₃`-eigenvalue 0: matter is ramified at 3.
+- `U₃` is a one-way shift (a Jordan block) along the copies that a form born on an earlier page has on this page.
+  - On page 4, `λ = −1` (dimension 21) has `rank U₃, U₃², U₃³ = 6, 1, 0`: one block of size 3 (the page-2 form's three
+    copies) and four of size 2 (page-3 forms).
+  - Also on page 4, `λ = −4, −2.854, 3.854` each have one block of size 2, and `λ = 2` has four.
+  - Matter that is new on page 4 has `U₃ = 0`.
+- Any light is exactly even (photon only) after `n − 1` steps at 3, in either direction: 0, 1, 2, 3 steps on pages 1–4.
+  After the same number of steps at (2) it is still `0.13, 0.25, 0.16` from even on pages 2–4.
+
+What this says:
+- At (2), the flow on the page, `W` commutes with the step: a conserved mirror.
+- At 3, the direction the pages are built in, `W` turns the step around. Light in a circle is passed from copy to copy of
+  the same form and out, in `n − 1` steps. Under `W` the passing runs the other way (`U₃ ↔ U₃*`).
+- The transfer is between copies of one circle, never between circles (`U₃B = BU₃`).
+- Nothing is amplified: `U₃/9` and `U₃*/9` both keep the total light.
+
+Reading (not in Lean):
+- On the 3-hole (`q = 9`, `r₊ = 9/2`) the photon's `9` is `2r₊`. The inner-horizon value `1` has no mode on the quaternion side.
+- Matter at 3 has no pair `α, β`, so it has no ergosphere there: at 3 it is only passed along and absorbed.
