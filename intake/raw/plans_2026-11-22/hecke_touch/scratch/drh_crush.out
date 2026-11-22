@@ -1,0 +1,16 @@
+on the line, kappa = 1  (Re s = 0.5000 at the probe prime)
+  page 2: h =    1; error at N = 10: 7.76e-02, 30: 4.89e-02, 100: 1.55e-02, 1000: 1.43e-03, 10000: 1.69e-04, 100000: 1.61e-05; first N with error < 1e-3: 761; error/h at N = 1e5: 1.61e-05
+  page 3: h =   12; error at N = 10: 4.06e+00, 30: 2.21e+00, 100: 7.47e-01, 1000: 8.06e-02, 10000: 7.88e-03, 100000: 9.49e-04; first N with error < 1e-3: 78499; error/h at N = 1e5: 7.91e-05
+  page 4: h =  119; error at N = 10: 1.23e+01, 30: 8.91e+00, 100: 1.59e+00, 1000: 3.08e-01, 10000: 2.83e-02, 100000: 2.42e-03; first N with error < 1e-3: None; error/h at N = 1e5: 2.04e-05
+  page 5: h = 1088; error at N = 10: 7.49e+00, 30: 8.35e+00, 100: 1.33e+00, 1000: 1.15e+00, 10000: 1.73e-01, 100000: 1.72e-02; first N with error < 1e-3: 24942; error/h at N = 1e5: 1.58e-05
+half a golden rung, kappa = phi^-1/2  (Re s = 0.6736 at the probe prime)
+  page 2: h =    1; error at N = 10: 5.07e-03, 30: 3.25e-05, 100: 4.37e-13, 1000: 5.00e-16, 10000: 5.00e-16, 100000: 5.00e-16; first N with error < 1e-3: 17
+  page 3: h =   12; error at N = 10: 5.35e-02, 30: 4.49e-04, 100: 3.26e-12, 1000: 1.83e-15, 10000: 1.83e-15, 100000: 1.83e-15; first N with error < 1e-3: 26
+  page 4: h =  119; error at N = 10: 2.00e-01, 30: 2.02e-03, 100: 2.20e-11, 1000: 1.42e-14, 10000: 1.42e-14, 100000: 1.42e-14; first N with error < 1e-3: 33
+  page 5: h = 1088; error at N = 10: 4.76e-01, 30: 4.12e-03, 100: 5.01e-11, 1000: 0.00e+00, 10000: 0.00e+00, 100000: 0.00e+00; first N with error < 1e-3: 32
+one golden rung, kappa = phi^-1  (Re s = 0.8471 at the probe prime)
+  page 2: h =    1; error at N = 10: 3.18e-04, 30: 2.01e-08, 100: 2.22e-16, 1000: 2.22e-16, 10000: 2.22e-16, 100000: 2.22e-16; first N with error < 1e-3: 10
+  page 3: h =   12; error at N = 10: 2.34e-03, 30: 1.92e-07, 100: 2.00e-15, 1000: 2.00e-15, 10000: 2.00e-15, 100000: 2.00e-15; first N with error < 1e-3: 15
+  page 4: h =  119; error at N = 10: 1.09e-02, 30: 1.03e-06, 100: 1.42e-14, 1000: 1.42e-14, 10000: 1.42e-14, 100000: 1.42e-14; first N with error < 1e-3: 15
+  page 5: h = 1088; error at N = 10: 2.29e-02, 30: 2.32e-06, 100: 6.36e-14, 1000: 6.36e-14, 10000: 6.36e-14, 100000: 6.36e-14; first N with error < 1e-3: 16
+log(h)/log(phi) for h = 12, 119, 1088: [5.2, 9.9, 14.5]

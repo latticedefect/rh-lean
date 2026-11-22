@@ -589,3 +589,22 @@ first-order sum above.
 Alpöge's tree (`.lake/alpo/x/lean/src`) has no `axiom` declaration in any file, so there are no cited axioms to adopt. Using his
 proof here means building it, or carrying its two top inputs (`VWin`, `HypsAlt`) as hypotheses, which the compiled `TopShape`
 door already does. Either way it gives RH and GRH, which are one `log x` short of deep RH.
+
+## Crushing the clocks (`scratch/drh_crush.py`, `.out`; quick test, not a receipt; Tom: "I think if you crush the dimensions down the error should fall")
+
+Same clock sums on pages 2–5 at `φ = 1`, with every step crushed by `κ`: `u = κ e^{−iφ}/2`, inside the critical circle.
+
+| crush per step | `Re s` at the probe | first `N` with error `< 10⁻³`, pages 2, 3, 4, 5 (`h = 1, 12, 119, 1088`) | error at `N = 100` |
+|---|---|---|---|
+| none (`κ = 1`, deep RH) | 0.5 | 761, 78499, none by `10⁵`, 24942 (a transient dip; `1.7·10⁻²` at `10⁵`) | `0.016` to `1.6` |
+| half a golden rung (`φ^{−½}`) | 0.6736 | 17, 26, 33, 32 | `≤ 5·10⁻¹¹` |
+| one golden rung (`φ^{−1}`) | 0.8471 | 10, 15, 15, 16 | `≤ 7·10⁻¹⁴` |
+
+- On the line the error per clock, `error/h`, is about `2/N` on every page (`1.6`–`7.9 · 10⁻⁵` at `N = 10⁵`).
+- With any crush the error falls geometrically, and the length needed hardly depends on the number of clocks. It grows like
+  `log h`: `log h / log φ = 5.2, 9.9, 14.5`.
+
+So Tom's guess holds: crushed, the dimension stops mattering and the error falls fast. But a fixed crush is a step off the line,
+to `Re s > ½`. There the same convergence for `ζ` is `RH.DRHDoors.DeepRHZeta`, which is equivalent to RH (von Koch), and for `χ`
+it is GRH. Deep RH is what is left as the crush goes to zero. Under RH, Selberg's formula already handles crushes down to
+about `1/log x`, with terms from the zeros near the height. Deep RH asks those terms to vanish in the limit.
