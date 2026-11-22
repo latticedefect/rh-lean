@@ -12,4 +12,10 @@ Tom: "this is a digest of alpogee proof how close was I on the path". The digest
 - `assemble.py`, `assemble.out`: the checks and counts of the write-up's §6, the scan for false one-variable hypotheses, and
   its appendix.
 
+Also here (2026-11-22, Tom: "not even from the lean not jsut the route paths"):
+- `tower_search_rhlean.md`: every Lean file of this repository (`.lake/` and `plans_2026-11-21/alpo_topshape/` excluded,
+  `yangmills_ym` left out as gauge theory) searched for a tower in the digest's sense; 39 candidates, none.
+- `tower_search_newphysics.md`: the same for `new-physics` (read only; third-party copies excluded); 25 candidates, none.
+Both written by Opus agents from the Lean definitions; summarised in the write-up's §7.
+
 Door: none (a comparison, no Lean statement).

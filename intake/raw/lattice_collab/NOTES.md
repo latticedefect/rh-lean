@@ -313,3 +313,15 @@ reading.
 one-sided door for the classical prime sum and its Riesz smoothings: `RH.OneSided.riemannHypothesis_of_oneSided_riesz`
 (for any order `k`, `σ · errK k x ≤ C x^(k+½+ε)` for one sign and every `ε` gives RH), using his Landau lemma unchanged.
 The bump-kernel form of `pin/SethCrossReader.lean` is not built.
+
+## V320, head `52a85279` (read on GitHub 2026-11-22, not copied; Tom: "what about his more recent stuff on his github")
+
+One commit since `0d9c598d`: V320 (2026-11-21 02:42 UTC), `research/candidates/v320-layer-kernels/`, 54 files, status
+`awaiting_review`. Read: `task.json`, `review-codex-20261121/SEMANTIC_REVIEW.md`, the declaration lists of `V320Layers.lean`,
+`V320Swing.lean`, `V320Departure.lean`, `V320Carrier.lean` (all `import Mathlib` only); not read: the proofs, the Claude review,
+the evidence logs. Content: derivatives in the depth `y` of Riemann–Siegel-type terms `A(τ) cos(θ(τ) − τ log n)` at
+`τ = t − iy` (`θ`, `A` arbitrary functions with derivative hypotheses), a layer-0 kernel sign lemma, exact pair-derivative
+splits, the swing `k x − arctan x`, phasor covariance identities, a rounding lemma. Its scope: "Model-world building blocks
+only; not RH steps". `research/current/STATE.json` and `NEXT_TASK.md` unchanged; his open inputs unchanged. Against the DAG:
+nothing closes or discharges an open statement or door hypothesis. Against the outside proof's digest:
+`paper/digest_vs_path_2026-11-22.md` §7.
