@@ -180,7 +180,11 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       ratio is the modular bootstrap's eighth-turn temperature on the unit circle, 0D its self-dual point (below_one_eighthTurn,
       2611.00174 eq. 9.3), where crossing is a reality condition (crossing_real_on_circle); why ½: past extremal the horizons
       are M ± i√(a² − M²) with real part M = D/4 = σ (kerr_complex_horizons), a zero ½ + iγ is the rest-rung hole with
-      a² = ¼ + γ² (zero_rest_hole), and x^ρ + x^{1−ρ} = 0 forces Re ρ = ½ (mirror_cancel_half); none proves a rung definite;
+      a² = ¼ + γ² (zero_rest_hole), and x^ρ + x^{1−ρ} = 0 forces Re ρ = ½ (mirror_cancel_half); from GRH, intake RH.SpinReal,
+      standard axioms: every nontrivial zero of ζ and every strip zero of L(s, χ), χ primitive, is the rest rung's hole with
+      real spin ρ(1 − ρ) = ¼ + γ² (zeta_spin_of_grh, lfun_spin_of_grh), and every rung's zeros lie on Re = ½ or on its spin
+      axis (D − 1)/2, which is −½ at 0D where the flip is w ↦ −w (rung_zeros_on_horizons, zero_dim_flip); the rungs'
+      own definiteness is RH, here from GRH;
       deep RH for almost every x, intake RH.AlmostDeep, standard axioms: under GRH, for every ε > 0 the
       x > 1 with |ψ₀(χ, x)| > ε √x log x have finite logarithmic measure (deepRH_almost_every, Cramér's mean square on dyadic
       blocks: block_sq_le, pair_le, expSum_sq_le), so what is open is the exceptional set itself; squashing the zeros' heights, intake RH.SquashHeight, standard axioms: under GRH the zero sum cut

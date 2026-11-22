@@ -1291,3 +1291,34 @@ Reading (not in Lean). Why it goes to `½`:
 - **What is not shown.** That every zero's spin squared `ρ(1 − ρ)` is real is RH itself (`re_half_iff`). These theorems say
   where the `½` comes from, not that the zeros are there.
 
+## Every zero is the rest rung's hole with real spin; the spin axis (`SpinReal.lean`; Tom: "okay prove that", "we have GRH", "a 0 dimensional myers perry black hole had -1/2", "spin axis")
+
+`SpinReal.lean` (namespace `RH.SpinReal`) is built by `build_spinreal.sh`, about 5 s, against `RH_StoppedHole` and
+`Definitions.Def_RH_Triangle_FoldOrbits`. `SpinReal.out`: no errors, no `sorry`, all 11 printed theorems on
+`[propext, Classical.choice, Quot.sound]`.
+- `spin_re_im`, `pair_horizons`, `spin_real_iff`, `spin_of_half`.
+  - `ρ, 1 − ρ` are the horizons of the hole of mass `½` with spin squared `ρ(1 − ρ)`.
+  - For `Im ρ ≠ 0`, `ρ(1 − ρ)` is real iff `Re ρ = ½`.
+  - On the line `ρ(1 − ρ) = ¼ + γ²`: at least extremal, and past it iff `γ ≠ 0`.
+- **From GRH** (`RH.AlpoClose.EveryCharacter`):
+  - `zeta_spin_of_grh`: every nontrivial zero `s` of `ζ` has real spin `s(1 − s) = ¼ + (Im s)²`, and `s, 1 − s` are the roots of
+    `r² − r + ¼ + (Im s)²`.
+  - `lfun_spin_of_grh`: the same for every zero in the strip of `L(s, χ)`, `χ` primitive.
+  - `zeta_spin_of_vWin_hyps`, `lfun_spin_of_vWin_hyps`: the same from the outside proof's two inputs.
+- **The spin axis** (Tom's `−½` at `0D` is `spinAxis 0`; `Def_RH_Triangle_FoldOrbits`: rung `D` has zero lines `Re = ½` and
+  `Re = spinAxis D = (D − 1)/2`, swapped by `rungRefl D w = D/2 − w`).
+  - `spinAxis_values`: `spinAxis (4 − D) = 1 − spinAxis D`, and `spinAxis 0 = −½`, `spinAxis 2 = ½`, `spinAxis 4 = 3/2`.
+  - `zero_dim_flip`: at `0D` the flip is `w ↦ −w`. Its fixed line is the imaginary axis `Re w = 0`, it sends `Re = ½` to the spin
+    axis `−½`, and the rung function is `ζ(w)ζ(w + 1)`.
+  - `rung_zeros_on_horizons`: from GRH, every zero of every rung function (with neither factor's argument a trivial zero or `1`)
+    lies on `Re = ½` (the inner horizon, the same for every rung) or on `Re = spinAxis D` (the outer horizon).
+
+Reading (not in Lean).
+- **Why `½`: the inner line never moves.** The inner horizon `r₋ = ½` is the same on every rung, while the spin axis moves with
+  `D`.
+- **At `0D` everything is imaginary.** The flip's fixed line is the imaginary axis, and the two zero lines sit at `±½` on either
+  side of it.
+- **At the rest rung the lines coincide.** The spin axis meets the inner line, the hole is extremal, and the corner is `½`.
+- **What the spin results are.** These are statements from GRH, which this repository reaches from the outside proof. They are
+  not a new proof of it.
+
