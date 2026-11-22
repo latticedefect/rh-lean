@@ -94,7 +94,30 @@ agent marked them.
     (`Formalism/LocalToGlobal/Divisibility/ConstantGeTwentyEight.lean:26`), are carried hypotheses.
   - `h = hExpl6` is a record field (`FamP.h_eq`).
 
-## Status
+## Result (2026-11-21)
 
-Build running (first pass: the 16,991 `TopShape` modules). Then a second pass builds the 302 added after it started, and
-`build_door.sh` elaborates the door.
+Build, as measured:
+- **First pass:** 16,991 of 16,991 built, 0 failed, in 11,558 s on 12 jobs (`build_status_pass1.txt`). One module was
+  already fresh, the smoke test. Compile time summed over modules was 137,154 s, mean 8.1 s; the slowest was
+  `Formalism.HermitianCurvature.HermitianCurvatureProofs.EtaleIntegralityFacts`, at 79 s (`build_times.tsv`).
+- **Second pass:** the 302 added modules, 0 failed, in 251 s. In all, 17,293 of 17,293 built
+  (`build_status.txt`, `build_run2.out`).
+- `build_failures.log` is empty.
+
+Each module's declarations were checked by the kernel as `lean -o` compiled it.
+
+`TopDoor.out` (`build_door.sh`, 6 s, no errors):
+```
+'RH.AlpoTopShape.everyCharacter_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AlpoTopShape.green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AlpoTopShape.everyCharacter_of_vWin_hyps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AlpoTopShape.riemannHypothesis_of_vWin_hyps' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+So, compiled here on standard axioms only:
+- their `TopShape` with `TopPlug`;
+- their proof of Green's classification;
+- `UpperTheory.EveryCharacter = RH.AlpoClose.EveryCharacter` (`rfl`);
+- the door `VWin → Nonempty (HypsAlt …) → EveryCharacter` and `→ RiemannHypothesis`.
+
+The open inputs on this route are `VWin` and an inhabited `HypsAlt`, whose outside cones are 157,604 and 112,385 modules.
