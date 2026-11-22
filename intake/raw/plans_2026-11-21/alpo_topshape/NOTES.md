@@ -160,3 +160,44 @@ Rallis, seesaw, theta lift, unitary, Hermitian), and by idea in `dag/STATE.md` a
 - So there is no route from our record to either input. The record's own routes end at RH-strength inputs that nothing
   proves (`plans_2026-11-21/dag_pass/PASS.md`). This route ends at `VWin` and `HypsAlt`, which their tree proves from
   157,604 and 112,385 modules (161,635 together, 144,359 not built here).
+
+## What the two inputs rest on in their tree (Tom: "can you think harder")
+
+Read from their Lean, statements and short term-mode proofs only.
+
+- **The whole proof** is `everyCharacter := everyCharacter_of_row galoisLocalGlobalStrong_recParameter`
+  (`CharacterBoxes/MainConclusion.lean`). `everyCharacter_of_row (h : Row0b …)` is
+  `every_character_of_literature_of_vWin ⟨h, recTExists, h⟩ (vwin_of_row h)`.
+- **`Row0b`** (`Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean:69`): for every CM field `E`, prime
+  `l` and `a ≥ 1`, every regular algebraic polarized cuspidal `π` on `GL_a(E)` has an `l`-adic Galois representation with
+  local–global compatibility (`PropsB`). This is the Harris–Lan–Taylor–Thorne / Scholze theorem. Their proof is
+  `galoisRepresentations_of_thetaLift tLiftK` (`…/IntegralStructures/RowSrc.lean`).
+- **`VWin`** is `vwin_of_row h` (`…/DenseThresholdCases/VwinOfRow.lean`), which is
+  `automorphic_window_of_inputs (OpenImageCondition.mk h) baseChangeN h` (`TopMainZj.lean:71`), which is
+  `v_window_of_depth_zero_residual_bc_cm O bc gal (cm_abelian_inputs_from_literature O)`. So the Ш bounds come from `Row0b`
+  through CM abelian inputs, base change (`BaseChangeIsobaricN`) and a depth-zero residual step.
+- **`HypsAlt`** comes from `nonempty_hyps_definite_side_of_closed_bound` with the inputs that
+  `every_character_of_literature_of_vWin` derives from the same literature record (`Row0b`, `recTExists`).
+- **`recTExists`** (`Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean:20`) is a local Langlands statement.
+
+Import cones (`cone.py`):
+
+| piece | its import cone | contains `RowSrc` (the proof of `Row0b`)? |
+|---|---|---|
+| `RowSrc`, the proof of `Row0b` | 66,168 modules | itself |
+| `VwinOfRow` (`Row0b → VWin`) | 157,604 | no (53,071 modules shared with `RowSrc`'s cone) |
+| the `HypsAlt` supplier | 112,385 | no (40,783 shared) |
+| `RecTExists` | 26,673 | — |
+
+So the step from `Row0b` to `VWin` takes `Row0b` as a hypothesis and still has the largest import cone. How much of each cone
+the proofs actually use can be read only from built modules.
+
+Against our record:
+- no Lean statement of ours gives `Row0b` or any case of it;
+- nothing gives base change, local Langlands or Galois cohomology;
+- the FLT tree's Galois representations are definitions, with its theorems taken as hypotheses
+  (`plans_2026-11-19/flt_ramanujan`).
+
+What `TopShape` leaves is therefore four published results of the Langlands programme and their derivations: Galois
+representations for cuspidal `GL_a` over CM fields, base change, a local Langlands statement, and the Ш bounds and families
+built from them. None is in our record.
