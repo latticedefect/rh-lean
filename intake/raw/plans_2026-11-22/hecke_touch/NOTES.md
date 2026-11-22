@@ -228,3 +228,53 @@ Reading. Down the ladder, the number of touches between the cusp frequencies and
 `D/2 − 1`. At `D = 2` the gap closes, the touch is `0`, and there is nothing between the real angles and the photon. Rungs 8
 and 16 have only the photon. From rung 24 on there are cusp frequencies at real angles, kept below the photon by Deligne's
 bound, a theorem not in Lean. For weight 2 our record has it at every prime level on the eight FLT inputs.
+
+## The primes assigned on the tower's levels (`scratch/assign_primes.py`; Tom: "can you asign primes to the levels now?")
+
+Quick test (scratch, not a receipt). The data are from the LMFDB (`hmf_forms`, `hmf_hecke`, `hmf_fields` for `F = ℚ(√5)`, label
+`2.2.5.1`), queried 2026-11-22 through the LMFDB MCP and copied into the script as returned. Tower page `n` is the icosian
+level `(3)ⁿ`, norm `9ⁿ`.
+- The compression prime is `(3)`, inert, norm 9. Every form has `a_(3) = 0` there (because `(3)²` divides the level), so
+  its datum at `(3)` is its Atkin–Lehner sign.
+- The probe primes are `(2)` (norm 4, inert), `(√5)` (5, ramified), and the split primes over 11, 19, 29, 31, 41. At each,
+  a form's datum is its angle `θ = arccos(a/(2√N))`.
+
+**Counts against our Brandt computation** (`hconv/scratch/tower_fill.out`):
+- page 1, level `(3)`: no newforms, so 0;
+- page 2, level `(9)`: one newform (`81.1-a`), so 1;
+- page 3, level `(27)`: newforms of total dimension 11, plus two old copies of `81.1-a`, so 13.
+
+These are the tower's 0, 1, 13: the icosian Brandt pages match the Hilbert modular forms (Jacquet–Langlands).
+
+**The assignment** (`assign_primes.out`, angles in degrees):
+
+| form (birth level) | AL at (3) | CM | (2) | (√5) | 11a | 11b | 19a | 19b | 29a | 29b | 31a | 31b | 41a |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 81.1-a (81) | +1 | yes | 104.5 | 90.0 | 90.0 | 90.0 | 117.3 | 117.3 | 90.0 | 90.0 | 44.1 | 44.1 | 90.0 |
+| 729.1-a (729) | −1 | no | 104.5 | 132.1 | 154.8 | 63.1 | 55.0 | 117.3 | 123.9 | 123.9 | 153.9 | 95.2 | 62.1 |
+| 729.1-b (729) | −1 | yes | 180.0 | 90.0 | 90.0 | 90.0 | 143.4 | 143.4 | 90.0 | 90.0 | 111.1 | 111.1 | 90.0 |
+| 729.1-c (729) | +1 | no | 104.5 | 47.9 | 116.9 | 25.2 | 117.3 | 55.0 | 56.1 | 56.1 | 95.2 | 153.9 | 76.5 |
+| 729.1-d (729) | +1 | yes | 60.0 | 90.0 | 90.0 | 90.0 | 23.4 | 96.6 | 90.0 | 90.0 | 8.9 | 128.9 | 90.0 |
+| 729.1-e (729) | +1 | no | 104.5 | 47.9 | 25.2 | 116.9 | 55.0 | 117.3 | 56.1 | 56.1 | 153.9 | 95.2 | 117.9 |
+| 729.1-f (729) | +1 | yes | 60.0 | 90.0 | 90.0 | 90.0 | 96.6 | 23.4 | 90.0 | 90.0 | 128.9 | 8.9 | 90.0 |
+| 729.1-g (729) | −1 | no | 104.5 | 132.1 | 63.1 | 154.8 | 117.3 | 55.0 | 123.9 | 123.9 | 95.2 | 153.9 | 103.5 |
+| 729.1-h [1] (729) | +1 | no | 60.0 | 18.4 | 129.8 | 129.8 | 96.6 | 96.6 | 113.2 | 113.2 | 79.7 | 79.7 | 70.7 |
+| 729.1-h [2] (729) | +1 | no | 60.0 | 161.6 | 50.2 | 50.2 | 96.6 | 96.6 | 66.8 | 66.8 | 79.7 | 79.7 | 109.3 |
+| 729.1-i [1] (729) | +1 | yes | 15.5 | 90.0 | 90.0 | 90.0 | 122.7 | 122.7 | 90.0 | 90.0 | 164.1 | 164.1 | 90.0 |
+| 729.1-i [2] (729) | +1 | yes | 135.5 | 90.0 | 90.0 | 90.0 | 2.7 | 2.7 | 90.0 | 90.0 | 75.9 | 75.9 | 90.0 |
+
+Every `|a| ≤ 2√N`, so every angle is real: the matter is below the touch at every probe prime (`TowerTouch`). The photon at
+each probe prime is at the touch `½ log N`: 0.6931 at `(2)`, 0.8047 at `(√5)`, 1.1989 at 11, 1.4722 at 19, 1.6836 at 29,
+1.7170 at 31, 1.8568 at 41.
+
+What the table shows (read off the data; not in Lean):
+- **The compression prime assigns a sign.** `+1` for seven forms (81.1-a, 729.1-c, d, e, f, h, i), `−1` for three (729.1-a,
+  b, g).
+- **The CM forms sit at 90° at exactly the probe primes of norm ≡ 2 mod 3:** `(√5)`, 11, 29, 41. That is what CM by
+  `ℚ(√−3)` gives (`a = 0` at the primes inert in `F(√−3)/F`), i.e. by the triangle lattice `ℤ[ω]` of the jitterbug's rung 2.
+  The LMFDB columns read here give `CM = yes` but not the CM field.
+- **The sheet swap pairs the forms.** The forms that are not base change come in pairs (729.1-c and e, d and f, a and g) that
+  swap the two primes over each split prime. That swap is the conjugation `√5 ↦ −√5` of `F`, the sheet swap of `d_motion`.
+  The base-change forms (81.1-a, 729.1-b, h, i) are symmetric under it.
+- **The birth level is the conductor.** One form is born at page 2. At page 3 there are eleven new ones, and the page-2 form is
+  carried up twice.
