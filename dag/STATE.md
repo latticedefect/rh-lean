@@ -147,7 +147,11 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       (avgPsi_littleO); the sharp ψ₀ stays O(√x log² x) and its PsiLittleO is deep RH proper; heights t ≠ 0 not here;
       GRH wired, intake RH.GRHWire, standard axioms: grhChi_of_everyCharacter (EveryCharacter and the outside zero symmetry
       give every zero on the line), so avgPsi_littleO_of_everyCharacter and, through the compiled TopShape door,
-      avgPsi_littleO_of_vWin_hyps: the smoothed half from the same two inputs as RH)
+      avgPsi_littleO_of_vWin_hyps: the smoothed half from the same two inputs as RH; at every height, intake RH.PsiOne and
+      RH.TwistedPsi, standard axioms: under GRH Ψ₁ = ∫ψ₀ = O(u^{3/2}) (psiOne_bound), the prime sum at height t
+      (Σ Λ(n)χ(n)n^{−it}, less the pole's part) is x^{−it}ψ₀ + it∫ψ₀ u^{−it−1} + [χ = 1] (psi0t_eq), and its front average is
+      O((1 + |t|)²√x), so it meets Conrad's condition at every height (avgPsiT_littleO, ..._of_everyCharacter,
+      ..._of_vWin_hyps); the Euler product form is one more partial summation, and the sharp half stays open)
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)

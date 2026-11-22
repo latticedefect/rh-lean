@@ -766,7 +766,8 @@ The averaging gains the factor `1/|ρ + 1|`, which makes the zero sum converge. 
 `log² x`. That is the tower's picture (`FrontWave`, `drh_wave.py`) proved for `L(s, χ)`.
 
 What is not here:
-- Heights `t ≠ 0`. The Euler product form there needs partial summation of `ψ₀` against `u^{−½−it}`.
+- Heights `t ≠ 0` are done in the counting form (the every-height section below). The Euler product form needs one more partial
+  summation.
 - GRH itself is now wired (next section): `GRHChi χ` follows from the outside tree's `EveryCharacter`.
 - The sharp half, `PsiLittleO`, is deep RH proper and stays open.
 
@@ -793,3 +794,38 @@ The theorems:
 
 So the smoothed half of deep RH at the centre is kernel-checked here from exactly the inputs RH is, `VWin` and `HypsAlt`. Those
 two are what the outside tree proves in its remaining unbuilt modules. The sharp half (`PsiLittleO`) remains deep RH proper.
+
+## Every height (`PsiOne.lean`, `TwistedPsi.lean`; Tom: "Yes, every height")
+
+`build_twisted.sh` runs `build_grhwire.sh`, compiles `GRHWire.lean` and `PsiOne.lean` to oleans, then elaborates
+`TwistedPsi.lean`. About 90 s in all.
+- `PsiOne.out` and `TwistedPsi.out`: no errors, no `sorry`; all 7 printed theorems are on `[propext, Classical.choice, Quot.sound]`.
+- Statements, skeleton and the numerical check were written here. Two Opus agents filled the proofs in parallel, one file each,
+  against frozen copies; then everything was rebuilt together here.
+
+At height `t` the prime sum is `ψ₀,ₜ(χ, x) = Σ_{n ≤ x} Λ(n) χ(n) n^{−it}`, less `∫₁^x u^{−it} du` (the pole's part) for the
+principal character (`psi0t`).
+
+`RH.PsiOne.psiOne_bound`: under GRH, `Ψ₁(χ, u) = ∫₁^u ψ₀(χ, w) dw = O(u^{3/2})`.
+- It sums the window bound `‖∫ₓ^{2x} ψ₀‖ ≤ K₀ x√x` (from `avgPsi_grh_bound`, with `log x ≤ 4√√x`) by induction over the
+  doublings `[u/2, u]`.
+
+`RH.TwistedPsi`:
+- `psi0t_eq`: `ψ₀,ₜ(x) = x^{−it} ψ₀(x) + it ∫₁^x ψ₀(u) u^{−it}/u du + [χ = 1]`. It is Abel summation from 1 (Mathlib's
+  `sum_mul_eq_sub_integral_mul₀`); the principal case closes with `integral_cpow`. It was checked numerically to `10⁻²⁹`
+  before it was stated: the principal character and `χ₋₄`, at `t = 0, 3, −7.5`.
+- `inner_bound`: `|∫₁^v ψ₀(u) u^{−it}/u du| ≤ K (1 + |t|) √v`, by parts against `Ψ₁`. `Ψ₁` has right derivative `ψ₀`,
+  which is right-continuous.
+- `avgPsiT_bound`: under GRH, `|(1/x) ∫ₓ^{2x} ψ₀,ₜ| ≤ K (1 + |t|)² √x`.
+- `avgPsiT_littleO`: at every height `t` the front-averaged prime sum meets Conrad's condition.
+- `avgPsiT_littleO_of_everyCharacter` and `avgPsiT_littleO_of_vWin_hyps`: the same from `EveryCharacter`, and from the outside
+  construction's two inputs through the compiled `TopShape` door.
+
+So the smoothed half of deep RH, in counting form, holds on the whole critical line for every primitive Dirichlet character
+(`ζ` included, as the principal character mod 1). It is kernel-checked here from the same inputs as RH.
+
+What is not here:
+- The Euler product form, the log of the averaged product, which is one more partial summation.
+- The sharp half (`PsiLittleO` at each height), deep RH proper.
+
+Not on a route.
