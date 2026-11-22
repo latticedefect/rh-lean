@@ -940,3 +940,27 @@ What this shows:
 - Deep RH is the statement at flow time 0: the clocks' amplitude must stay below `log x` forever. Littlewood says it is
   unbounded, growing at least like `log log log x`. The flow cannot settle that, because it changes the pixel: the difference
   between the flowed and the unflowed pixel is the high clocks, `|γ| ≳ τ^{−1/2}`, which is the sharp front's ringing again.
+
+## The stopped hole: deep RH as the flip's fixed point of the flow (`StoppedHole.lean`; Tom: "it needs to flip for the flow of time.. that's why the blackholes stops", "try it")
+
+`StoppedHole.lean` (namespace `RH.StoppedHole`) is built by `build_stopped.sh`. The script runs the whole chain unless given
+`--skip-chain`, compiles `DeepEquiv.lean` to `RH_DeepEquiv.olean`, then elaborates this file. `StoppedHole.out`: no errors, no
+`sorry`, all 7 printed theorems on `[propext, Classical.choice, Quot.sound]`. The skeleton, `pix_norm` and the two door
+theorems were written here; an Opus agent filled the four analytic proofs and added `measurable_pix`.
+
+Definitions:
+- `pix χ v = ψ₀(v) v^{−½}/log v`, the pixel: deep RH's one term at height 0.
+- `flowPix χ δ x`: its average over the front `[x, (1 + δ)x]`, the pixel flowed for time `δ`.
+- `UniformStop χ`: the flowed pixels tend to 0 uniformly in `δ ∈ (0, 1]`.
+
+Theorems:
+- `flowPix_bound`: under GRH, `|flowPix δ x| ≤ K/(δ log x)` (by parts against `Ψ₁`, as in `avg_boundary_tendsto`).
+- `flowPix_tendsto_fixed`: each fixed flow time tends to 0.
+- `flowPix_tendsto_pix`: as `δ → 0⁺` the flowed pixel is the pixel (`ψ₀` is right-continuous).
+- `psiLittleO_iff_uniformStop`: `PsiLittleO χ ↔ UniformStop χ`, with no hypothesis.
+- `deepRH_iff_uniformStop`, `deepRH_iff_uniformStop_of_vWin_hyps`: deep RH in Euler product form, everywhere on the line, for
+  every primitive character, is `UniformStop` for every primitive character, from `EveryCharacter` and from the outside
+  construction's two inputs.
+
+Reading (not in Lean): flipping the flow sends `δ` to `−δ` and fixes only `δ = 0`, the stopped (extremal, cold) hole. Every
+`δ > 0` is proved, with the price `1/δ`. Deep RH is removing that `1/δ`, the uniform limit at the stopping point.

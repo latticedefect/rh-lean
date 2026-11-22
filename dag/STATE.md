@@ -160,7 +160,11 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       axioms: sharpEuler_iff_psiLittleO (at every non-zero point of the line the sharp Euler product converges iff
       PsiLittleO χ), sharpEuler_height_independent, exists_ne_zero_on_line, deepRH_iff and deepRH_iff_of_vWin_hyps: deep RH in
       Euler product form everywhere on the line for every primitive character is the single open statement DeepRHPrimitive,
-      ψ₀(x, χ) = o(√x log x) for every primitive χ)
+      ψ₀(x, χ) = o(√x log x) for every primitive χ; read as the stopped hole, intake RH.StoppedHole, standard axioms: the
+      pixel ψ₀(v)v^{−½}/log v flowed for time δ (its front average over [x, (1 + δ)x]) is at most K/(δ log x) under GRH
+      (flowPix_bound), tends to the pixel as δ → 0⁺ (flowPix_tendsto_pix), and PsiLittleO χ iff the flowed pixels tend to 0
+      uniformly in δ ∈ (0, 1] (psiLittleO_iff_uniformStop); deepRH_iff_uniformStop: deep RH is that uniform stop, the
+      price 1/δ removed)
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)
