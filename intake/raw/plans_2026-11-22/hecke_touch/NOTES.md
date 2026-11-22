@@ -1135,7 +1135,7 @@ Also in the paper, left out of the list above on the first pass:
 
 **The Lean.** `HawkingRungs.lean` (namespace `RH.HawkingRungs`) is built by `build_hawking.sh`, about 6 s, against `ErgoTemp`
 and `Vendor.Whole.Nov16.HawkingPage`. `HawkingRungs.out`: no errors, no `sorry`, all 36 printed theorems on
-`[propext, Classical.choice, Quot.sound]` (the first 17 are listed here, the rest in the next three sections; 45 in all).
+`[propext, Classical.choice, Quot.sound]` (the first 17 are listed here, the rest in the next four sections; 49 in all).
 - Hawking's mechanism:
   - `hawking_continuation`: `|x^{iγ}| = 1` and `|(−x)^{iγ}| = e^{−πγ}` on the principal branch. That is (2.21) at
     `γ = ω/κ`, and the same object as a zero clock.
@@ -1259,4 +1259,35 @@ was checked again (`plans_2026-11-16/modular_bootstrap/NOTES.md` §7). Two theor
 
 Reading (not in Lean). Below `1D` the compressed field leaves the real line for the unit circle, where crossing is a
 reality condition, as `ξ` is real on the critical line. That is a statement about the field, not about zeros.
+
+## Why it goes to `½` (`HawkingRungs.lean`; Tom: "yes everything is imaginary so.. think about it why it goes to 1/2")
+
+Looked up first: `plans_2026-11-16/modular_bootstrap/Midpoint.lean` has the core.
+- `pair_horizon`: `ρ, 1 − ρ` are the roots of `x² − x + ρ(1 − ρ)`.
+- `same_iff`: `ρ = 1 − ρ ↔ ρ = ½`.
+- `re_half_iff`: `Re ρ = ½` iff `ρ(1 − ρ)` is real and at least `¼`.
+- `zero_rungs`: the fixed set of `ρ ↦ 1 − ρ̄` is `Re = ½`.
+
+The ladder's rung `D` has mass `M = D/4`, which is its corner line `σ` (`foldKerr_corner`: the flip fixes `Re s` exactly at
+`Re s = D/4`). Four theorems, 49 in all, standard axioms:
+- `kerr_complex_horizons`: past extremal (`a² > M²`) the horizons of `r² − 2Mr + a² = 0` are `M ± i√(a² − M²)`. They are
+  imaginary, with real part pinned at `M` however large the spin.
+- `zero_rest_hole`: `ρ = ½ + iγ` and `1 − ρ` are the horizons of the rest rung's hole (`M = ½`) with `a² = ρ(1 − ρ) = ¼ + γ²`.
+  This is past extremal exactly when `γ ≠ 0`, so the zero's height is the spin beyond extremal.
+- `mirror_cancel_half`: for `x > 1`, `x^ρ + x^{1−ρ} = 0` forces `Re ρ = ½`. The exponent version `ℓ^ρ + ℓ^{1−ρ}` vanishes only
+  on the line.
+- `mirror_on_line`: `x^{½+iγ} + x^{½−iγ} = 2√x cos(γ log x)`, a real wave.
+
+Reading (not in Lean). Why it goes to `½`:
+- **The trace is fixed.** The functional equation pairs `ρ` with `1 − ρ`, so the pair's trace is `1`: twice the rest rung's
+  mass `½`.
+- **The rest is spin.** The product `ρ(1 − ρ)` is the spin squared.
+- **Imaginary roots sit at half the trace.** When the spin passes extremal the square root `√(M² − a²)` turns imaginary, and the
+  two roots are conjugate with real part exactly half the trace, `½`.
+- **"Everything imaginary" is that.** It is the free part `iγ` of the exponent, the zero's spin beyond extremal.
+- **The same mechanism, three forms.** It is also the bootstrap's unit circle (`crossing_real_on_circle`): the fixed set of the
+  mirror composed with conjugation, where the paired terms have equal size (`mirror_cancel_half`) and the sum is real
+  (`mirror_on_line`).
+- **What is not shown.** That every zero's spin squared `ρ(1 − ρ)` is real is RH itself (`re_half_iff`). These theorems say
+  where the `½` comes from, not that the zeros are there.
 

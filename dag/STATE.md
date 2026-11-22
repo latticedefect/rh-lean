@@ -178,7 +178,9 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       (compressed_rest), capped below ½ above it (compressed_lt_half) and running through every value below it, φ⁻² at one
       rung (compressed_low, compressed_golden), with 0D a closed clock e^{2πim} = 1 (zero_dim), and below 1D the compressed
       ratio is the modular bootstrap's eighth-turn temperature on the unit circle, 0D its self-dual point (below_one_eighthTurn,
-      2611.00174 eq. 9.3), where crossing is a reality condition (crossing_real_on_circle); none proves a rung definite;
+      2611.00174 eq. 9.3), where crossing is a reality condition (crossing_real_on_circle); why ½: past extremal the horizons
+      are M ± i√(a² − M²) with real part M = D/4 = σ (kerr_complex_horizons), a zero ½ + iγ is the rest-rung hole with
+      a² = ¼ + γ² (zero_rest_hole), and x^ρ + x^{1−ρ} = 0 forces Re ρ = ½ (mirror_cancel_half); none proves a rung definite;
       deep RH for almost every x, intake RH.AlmostDeep, standard axioms: under GRH, for every ε > 0 the
       x > 1 with |ψ₀(χ, x)| > ε √x log x have finite logarithmic measure (deepRH_almost_every, Cramér's mean square on dyadic
       blocks: block_sq_le, pair_le, expSum_sq_le), so what is open is the exceptional set itself; squashing the zeros' heights, intake RH.SquashHeight, standard axioms: under GRH the zero sum cut

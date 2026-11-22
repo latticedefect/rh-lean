@@ -783,4 +783,74 @@ theorem crossing_real_on_circle {F : ℂ → ℂ} (hcross : ∀ β : ℂ, β ≠
   rw [hc, inv_pow]
   field_simp
 
+/-! ## Why it goes to `½` -/
+
+/-- **Past extremal the horizons go imaginary and their real part is pinned at `M`**: for real `M`, `a` with `a² > M²`, the
+horizon equation `r² − 2Mr + a² = 0` has the roots `M ± iw`, `w = √(a² − M²) > 0`, both of real part `M`. On the ladder `M = D/4`
+is the rung's corner line `σ` (`RH.KerrComplexTime.foldKerr_corner`), so at the rest rung (`M = ½`) the imaginary horizons
+sit on `Re = ½` however large the spin. -/
+theorem kerr_complex_horizons {M a : ℝ} (h : M ^ 2 < a ^ 2) :
+    ((M : ℂ) + (Real.sqrt (a ^ 2 - M ^ 2) : ℂ) * Complex.I) ^ 2 -
+        2 * M * ((M : ℂ) + (Real.sqrt (a ^ 2 - M ^ 2) : ℂ) * Complex.I) + (a : ℂ) ^ 2 = 0 ∧
+      ((M : ℂ) - (Real.sqrt (a ^ 2 - M ^ 2) : ℂ) * Complex.I) ^ 2 -
+        2 * M * ((M : ℂ) - (Real.sqrt (a ^ 2 - M ^ 2) : ℂ) * Complex.I) + (a : ℂ) ^ 2 = 0 ∧
+      ((M : ℂ) + (Real.sqrt (a ^ 2 - M ^ 2) : ℂ) * Complex.I).re = M ∧
+      ((M : ℂ) - (Real.sqrt (a ^ 2 - M ^ 2) : ℂ) * Complex.I).re = M ∧ 0 < Real.sqrt (a ^ 2 - M ^ 2) := by
+  have hw : Real.sqrt (a ^ 2 - M ^ 2) ^ 2 = a ^ 2 - M ^ 2 := Real.sq_sqrt (by linarith)
+  have hw' : ((Real.sqrt (a ^ 2 - M ^ 2) : ℝ) : ℂ) ^ 2 = (a : ℂ) ^ 2 - (M : ℂ) ^ 2 := by exact_mod_cast hw
+  refine ⟨?_, ?_, by simp, by simp, Real.sqrt_pos.2 (by linarith)⟩
+  · linear_combination (Complex.I ^ 2) * hw' + ((a : ℂ) ^ 2 - (M : ℂ) ^ 2) * Complex.I_sq
+  · linear_combination (Complex.I ^ 2) * hw' + ((a : ℂ) ^ 2 - (M : ℂ) ^ 2) * Complex.I_sq
+
+/-- **A zero on the line is the rest rung's hole spun past extremal**: `ρ = ½ + iγ` and `1 − ρ` are the horizons of the hole of
+mass `M = ½` (the rest rung) with spin `a² = ρ(1 − ρ) = ¼ + γ²` (`RH.Bootstrap.Midpoint.pair_horizon`), which exceeds the
+extremal `M² = ¼` exactly when `γ ≠ 0`. The zero's height `γ` is the spin beyond extremal. -/
+theorem zero_rest_hole (γ : ℝ) :
+    ((1 / 2 : ℂ) + γ * Complex.I) ^ 2 - 2 * (1 / 2) * ((1 / 2 : ℂ) + γ * Complex.I) + ((1 / 4 + γ ^ 2 : ℝ) : ℂ) = 0 ∧
+      (1 - ((1 / 2 : ℂ) + γ * Complex.I)) ^ 2 - 2 * (1 / 2) * (1 - ((1 / 2 : ℂ) + γ * Complex.I)) +
+        ((1 / 4 + γ ^ 2 : ℝ) : ℂ) = 0 ∧
+      ((1 / 2 : ℂ) + γ * Complex.I) * (1 - ((1 / 2 : ℂ) + γ * Complex.I)) = ((1 / 4 + γ ^ 2 : ℝ) : ℂ) ∧
+      ((1 / 2 : ℝ) ^ 2 < 1 / 4 + γ ^ 2 ↔ γ ≠ 0) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · push_cast; linear_combination (γ ^ 2 : ℂ) * Complex.I_sq
+  · push_cast; linear_combination (γ ^ 2 : ℂ) * Complex.I_sq
+  · push_cast; linear_combination (-(γ ^ 2 : ℂ)) * Complex.I_sq
+  · constructor
+    · intro h hg; subst hg; norm_num at h
+    · intro hg; have := pow_pos (abs_pos.2 hg) 2; rw [sq_abs] at this; norm_num; linarith
+
+/-- **Two mirror clocks cancel only on `½`**: for `x > 1`, if `x^ρ + x^{1−ρ} = 0` then `Re ρ = ½` (their sizes `x^{Re ρ}` and
+`x^{1 − Re ρ}` must agree). The exponent version `ℓ^ρ + ℓ^{1−ρ}` of a Hecke eigenvalue vanishes only with its exponent on the
+line. -/
+theorem mirror_cancel_half {x : ℝ} (hx : 1 < x) {ρ : ℂ} (h : (x : ℂ) ^ ρ + (x : ℂ) ^ (1 - ρ) = 0) :
+    ρ.re = 1 / 2 := by
+  have hx0 : 0 < x := by linarith
+  have h1 : (x : ℂ) ^ ρ = -((x : ℂ) ^ (1 - ρ)) := by linear_combination h
+  have hn := congrArg norm h1
+  rw [norm_neg, Complex.norm_cpow_eq_rpow_re_of_pos hx0, Complex.norm_cpow_eq_rpow_re_of_pos hx0] at hn
+  have hre : (1 - ρ).re = 1 - ρ.re := by simp
+  rw [hre] at hn
+  have hl := congrArg Real.log hn
+  rw [Real.log_rpow hx0, Real.log_rpow hx0] at hl
+  have hL : 0 < Real.log x := Real.log_pos hx
+  have : ρ.re = 1 - ρ.re := mul_right_cancel₀ hL.ne' hl
+  linarith
+
+/-- **On the line the pair is a real wave**: `x^{½+iγ} + x^{½−iγ} = 2√x cos(γ log x)` for `x > 0`; with the free part of the
+exponent imaginary the two clocks are conjugate, and the pair vanishes where the cosine does. -/
+theorem mirror_on_line {x : ℝ} (hx : 0 < x) (γ : ℝ) :
+    (x : ℂ) ^ ((1 / 2 : ℂ) + γ * Complex.I) + (x : ℂ) ^ ((1 / 2 : ℂ) - γ * Complex.I) =
+      ((2 * Real.sqrt x * Real.cos (γ * Real.log x) : ℝ) : ℂ) := by
+  have hx' : (x : ℂ) ≠ 0 := by exact_mod_cast hx.ne'
+  rw [Complex.cpow_def_of_ne_zero hx', Complex.cpow_def_of_ne_zero hx', ← Complex.ofReal_log hx.le]
+  have hs : ((Real.sqrt x : ℝ) : ℂ) = Complex.exp ((Real.log x : ℂ) * (1 / 2)) := by
+    rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hx]; push_cast; ring_nf
+  push_cast
+  rw [hs, Complex.cos]
+  rw [show (Real.log x : ℂ) * (1 / 2 + γ * Complex.I) = (Real.log x : ℂ) * (1 / 2) + (γ * Real.log x : ℂ) * Complex.I by ring,
+    show (Real.log x : ℂ) * (1 / 2 - γ * Complex.I) =
+      (Real.log x : ℂ) * (1 / 2) + -((γ * Real.log x : ℂ) * Complex.I) by ring,
+    Complex.exp_add, Complex.exp_add]
+  ring_nf
+
 end RH.HawkingRungs
