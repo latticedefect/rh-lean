@@ -1357,3 +1357,33 @@ The write-up, with the readings and what is not shown, is `paper/quantum_gravity
 `plans_2026-11-01/e8fold/scratch/plaquette_axis.py`: every one of the 60,480 `E₈` plaquettes has axis `n = v + w + u` with
 `|n|² = 12`, each root carries `n/3` along it, and the transverse parts form an `A₂` triangle at 120°.
 
+## Odd Goldbach and the RH proof (quick tests in `scratch/`; Tom: "can you look at the proof and tell me what it has to do with odd prime conjecture", "no teh RH proof and the countine functino")
+
+Outside status, read on 2026-11-22: `calr3/ternary-goldbach` (Lean 4, following Helfgott) proves every odd `n > 5` is a sum of three
+primes, with no `sorry` and on the standard axioms, from two hypotheses stated in its `TernaryGoldbach/Statement.lean`.
+- `PlattGRH`: GRH for primitive `χ` of conductor `q ≤ 3·10⁵` (odd) or `≤ 4·10⁵` (even), up to a height of order `10⁸/q`.
+- `BinaryGoldbachInput`: even Goldbach up to `4·10¹⁸`.
+
+Its `ternary_goldbach_large_of_hypotheses` gives every odd `n ≥ 10²⁷` from `PlattGRH` alone.
+
+- **Lean quick test** (`scratch/PlattFromGRH.lean`, `.out`; namespace `RH.GoldbachInput`, standard axioms):
+  - `plattGRH_of_everyCharacter`: `PlattGRH`, copied word for word, follows from the GRH root statement
+    `RH.AlpoClose.EveryCharacter` (through `RH.GRHWire.grhChi_of_everyCharacter`).
+  - `plattGRH_of_vWin_hyps`: the same from the outside proof's two inputs.
+  - So with the outside GRH the ternary-Goldbach proof needs only the even-Goldbach computation, and nothing at all for `n ≥ 10²⁷`.
+    The two trees are not joined: their theorem is not imported here.
+- **The counting function.**
+  - RH is von Koch's `π(x) = li(x) + O(√x log x)`. It puts a prime in every `(x − (22/25)√x log x, x]` for `x ≥ 4` (Carneiro et
+    al. 2019).
+  - The record has this only as PNT+'s cited `CarneiroEtAl2019RH.has_prime_in_interval` (`sorry`, intake
+    `thesis_rh/lean_rh_final/PrimeNumberTheoremAnd/SecondarySummary.lean`). Its own counting-function bound is the integrated
+    `RH.PsiOne.psiOne_bound` (`Ψ₁ = O(u^{3/2})` under GRH), not the pointwise bound.
+  - PNT+'s door `Goldbach.even_to_odd_goldbach` turns primes in short intervals plus even Goldbach to `H` into odd Goldbach
+    further up.
+- **Python quick test** (`scratch/goldbach_bootstrap.py`, `.out`).
+  - Iterating that door with the RH interval and `H = 4·10¹⁸` reaches odd Goldbach to about `3.46·10³³` (fixed point).
+  - That is past Helfgott's analytic range `10²⁷`, but it uses the same even-Goldbach computation.
+  - For odd `n ≤ 10²⁷` the RH interval needs even Goldbach only to about `1.73·10¹⁵` (`0.88 √n log n` at `n = 10²⁷`). That is a
+    smaller computation, but still one.
+- Not shown: no Lean proof of von Koch's pointwise bound or of the short-interval prime from RH is in the record; the circle
+  method is not in the record.
