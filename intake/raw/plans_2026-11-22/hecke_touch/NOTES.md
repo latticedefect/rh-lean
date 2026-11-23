@@ -1387,3 +1387,27 @@ Its `ternary_goldbach_large_of_hypotheses` gives every odd `n ≥ 10²⁷` from 
     smaller computation, but still one.
 - Not shown: no Lean proof of von Koch's pointwise bound or of the short-interval prime from RH is in the record; the circle
   method is not in the record.
+
+## Twin primes over `𝔽_q[t]`: Frobenius cycles up the tower, and the modular error terms (quick tests in `scratch/`; Tom: "just for twin primes can you actually check should be modular and the cycles towers")
+
+Searched first: the record's towers (`RH.IcosianTower`, `RH.TowerCycle`, `RH.TowerDilation`) and cycles (`wilson_cycles`, the Ihara
+cycle expansion) are about `2` up the icosian `ℤ₅`-tower and about closed paths in graphs. No pair `p, p + 2` occurs in them.
+Over `𝔽_q[t]`, a squarefree `f` factors by the cycle type of Frobenius on its roots, and a twin pair is `f, f + 1` both
+irreducible.
+- **`scratch/twin_ff.py`** (`.out`), every monic `f` for `q ≤ 43`, degree `≤ 6`.
+  - The twin count `N₂(q, n)` over `qⁿ/n²` tends to `1` up the tower. Divided by the twin singular series
+    `∏_P (1 − 2/|P|)/(1 − 1/|P|)²` it is within a few percent from `q = 11`.
+  - The cycle types of `f` and `f + 1` become independent and uniform on `S_n × S_n` (total variation about `0.75/q` at
+    `n = 2`, `1.0/q` at `n = 3`; Bary-Soroker's monodromy `S_n × S_n`).
+- **`scratch/twin_ff_exact.py`** (`.out`), exact at every prime `5 ≤ q < 400`.
+  - Degree 2: `N₂(q, 2) = q(q − 2 + χ₋₄(q))/4` (by hand: discriminants `d`, `d − 4` both nonsquares; Jacobsthal). The error
+    term is the character of `ℚ(i)`.
+  - Degree 3: `N₂(q, 3) = q(q² − q − 2 + c(q))/9`.
+    - `c(q) = a_q² − 2q = α² + ᾱ²` for `q ≡ 1 mod 3`, and `0` for `q ≡ 2 mod 3`.
+    - `a_q` is the Frobenius trace of `y² = x³ + 16`: conductor `27`, the Fermat cubic, CM by `ℤ[ω]`.
+    - So the error is the weight-3 CM form of `ℚ(√−3)`, bounded by `2q` by the curve's RH (Weil).
+- **Reading.** Over `𝔽_q[t]` the twin-prime error terms are modular: a CM character or form, whose size is set by RH for a curve.
+  Up the tower `𝔽_{q^k}`, the degree-3 error is `α^{2k} + ᾱ^{2k}`, a Frobenius cycle.
+- **Not shown.** Nothing over `ℤ`. There, the twin count has no finite set of Frobenius eigenvalues and no tower to take a limit
+  in. The degree `n → ∞` at fixed `q` is the analogue of `ℤ`; Sawin–Shusterman (2022) prove it for `q` large in terms of its
+  characteristic, not done here.

@@ -1,0 +1,28 @@
+degree 2: N2 = q(q - 2 + chi_-4(q))/4 fails at no prime 5 <= q < 400
+degree 3 main term fitted on q = 5, 11, 17, 23: N2 = (0) q^4 + (1/9) q^3 + (-1/9) q^2 + (-2/9) q^1
+  q = 2 mod 3 exact for all q < 400: True
+  q = 1 mod 3: residual R(q) = N2 - M(q), and R/q against a_q of y^2 = x^3 + k
+  q=  7  R=   -91/9  R/q=  -13/9  a(1)=  -4  a(-1)=   4  a(2)=  -1  a(-2)=   1  a(16)=  -1  a(-432)=  -1  a(3)=  -5  a(-3)=   5
+  q= 13  R=   -13/9  R/q=   -1/9  a(1)=   2  a(-1)=   2  a(2)=  -5  a(-2)=  -5  a(16)=   5  a(-432)=   5  a(3)=   5  a(-3)=   5
+  q= 19  R=   209/9  R/q=   11/9  a(1)=   8  a(-1)=  -8  a(2)=   7  a(-2)=  -7  a(16)=  -7  a(-432)=  -7  a(3)=   7  a(-3)=  -7
+  q= 31  R= -1426/9  R/q=  -46/9  a(1)=  -4  a(-1)=   4  a(2)=  -4  a(-2)=   4  a(16)=  -4  a(-432)=  -4  a(3)= -11  a(-3)=  11
+  q= 37  R=  1739/9  R/q=   47/9  a(1)= -10  a(-1)= -10  a(2)= -11  a(-2)= -11  a(16)=  11  a(-432)=  11  a(3)=  -1  a(-3)=  -1
+  q= 43  R=  -946/9  R/q=  -22/9  a(1)=   8  a(-1)=  -8  a(2)=  -8  a(-2)=   8  a(16)=   8  a(-432)=   8  a(3)=  -5  a(-3)=   5
+  q= 61  R= -7381/9  R/q= -121/9  a(1)=  14  a(-1)=  14  a(2)=   1  a(-2)=   1  a(16)=  -1  a(-432)=  -1  a(3)=  14  a(-3)=  14
+  q= 67  R= -7303/9  R/q= -109/9  a(1)= -16  a(-1)=  16  a(2)=  -5  a(-2)=   5  a(16)=   5  a(-432)=   5  a(3)=  16  a(-3)= -16
+  q= 73  R= -7081/9  R/q=  -97/9  a(1)= -10  a(-1)= -10  a(2)=  -7  a(-2)=  -7  a(16)=  -7  a(-432)=  -7  a(3)= -10  a(-3)= -10
+  q= 79  R= 10349/9  R/q=  131/9  a(1)=  -4  a(-1)=   4  a(2)=  17  a(-2)= -17  a(16)=  17  a(-432)=  17  a(3)= -17  a(-3)=  17
+  q= 97  R= 16199/9  R/q=  167/9  a(1)=  14  a(-1)=  14  a(2)= -19  a(-2)= -19  a(16)= -19  a(-432)= -19  a(3)= -19  a(-3)= -19
+  q=103  R= -3811/9  R/q=  -37/9  a(1)=  20  a(-1)= -20  a(2)= -13  a(-2)=  13  a(16)= -13  a(-432)= -13  a(3)= -20  a(-3)=  20
+  q=109  R=-23326/9  R/q= -214/9  a(1)=   2  a(-1)=   2  a(2)=  -2  a(-2)=  -2  a(16)=   2  a(-432)=   2  a(3)= -19  a(-3)= -19
+  q=127  R= 18542/9  R/q=  146/9  a(1)=  20  a(-1)= -20  a(2)=  20  a(-2)= -20  a(16)=  20  a(-432)=  20  a(3)=   1  a(-3)=  -1
+  R/(q a_q) for y^2 = x^3 + 1: [Fraction(-107, 9), Fraction(-131, 36), Fraction(-121, 126), Fraction(-47, 90), Fraction(-11, 36), Fraction(-37, 180)]
+  R/(q a_q) for y^2 = x^3 + -1: [Fraction(-107, 9), Fraction(-23, 18), Fraction(-121, 126), Fraction(-73, 90), Fraction(-109, 144), Fraction(-47, 90)]
+  R/(q a_q) for y^2 = x^3 + 2: [Fraction(-121, 9), Fraction(-167, 171), Fraction(-47, 99), Fraction(1, 45), Fraction(11, 63), Fraction(11, 36)]
+  R/(q a_q) for y^2 = x^3 + -2: [Fraction(-121, 9), Fraction(-109, 45), Fraction(-13, 9), Fraction(-23, 18), Fraction(-167, 171), Fraction(-131, 153)]
+  R/(q a_q) for y^2 = x^3 + 16: [Fraction(-107, 9), Fraction(-109, 45), Fraction(-167, 171), Fraction(-11, 36), Fraction(-11, 63), Fraction(-1, 45)]
+  R/(q a_q) for y^2 = x^3 + -432: [Fraction(-107, 9), Fraction(-109, 45), Fraction(-167, 171), Fraction(-11, 36), Fraction(-11, 63), Fraction(-1, 45)]
+  R/(q a_q) for y^2 = x^3 + 3: [Fraction(-47, 9), Fraction(-167, 171), Fraction(-121, 126), Fraction(-131, 153), Fraction(-109, 144), Fraction(-1, 45)]
+  R/(q a_q) for y^2 = x^3 + -3: [Fraction(-146, 9), Fraction(-47, 9), Fraction(-167, 171), Fraction(-121, 126), Fraction(-22, 45), Fraction(-46, 99)]
+degree 3: N2 = q(q^2 - q - 2 + c(q))/9 fails at no prime 5 <= q < 400
+  |c(q)| <= 2q (Weil) at every q: True
