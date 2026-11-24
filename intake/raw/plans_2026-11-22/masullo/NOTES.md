@@ -10,7 +10,9 @@ of the Primes*, which claims GRH for the Hecke `L`-functions of every number fie
   README.
 - **Its status, from the README.**
   - The §1.4.3 uniform bound is false as printed, with a counterexample for the trivial rational character.
-  - The trace formula (Theorem 12.5.1.1) rests on 22 steps with no known repair.
+  - The seven targets rest on one open statement, the exterior-zero cancellation of Theorem 12.5.1.1
+    (`traceFormula_exteriorZeros`), which their Lean proves equivalent to the main claim. Of the 28 steps that had no repair,
+    16 are settled in their Lean and 12 are open (README and ERRATA, upstream `main` at `692ec579`, 2026-11-24).
   - §12.3 is a heading.
   - Chapter 13 does not state the main theorem.
   - Comparator rejects `Main.lean` (`sorryAx`).
@@ -37,41 +39,68 @@ has 0 hits. Nothing here bears on the gaps the project lists.
   - A zero of `ζ · L(χ₅)` in the strip is a zero of `ζ` or of `L(χ₅)`.
 - `golden_dedekindZeta_zeros_re_of_vWin_hyps`: the same from the outside proof's two inputs.
 
-## His unrepaired gaps against what we have
+## His open steps against what we have (upstream `main` at `692ec579`, 2026-11-24)
 
-`ERRATA.md`, section "Where no repair is known yet": 22 rows, read in full, together with the full entries I277, F158, I314,
-I341, I351 and M25.
-- **Nothing in the record or in Alpöge's tree** for 20 of them. Searched: `Schauder` and `Markushevich` (0 on both sides),
-  `LF-space` (0), and `Nuclear`; ours are Dwork's p-adic Frobenius operators, Alpöge's are rank-weight bounds, neither is
-  nuclear spaces.
-  - Theorem 5.2.1.1(1): strictness of the S-local θ-quotients.
-  - Lemma 5.3.1.5: closed embeddings.
-  - Theorem 5.4.1.1: lifting principal parts.
-  - Theorem 6.3.2.1(1): the gluing, and division by the outside Euler product.
-  - Theorem 7.1.2.3: convergence of the separately indexed series.
-  - Theorems 7.3.1.2, 7.3.1.6 and 7.3.3.4: ranges and Schauder bases.
-  - Theorems 7.4.1.1, 7.4.2.1 and 7.4.3.1: nuclearity, and archimedean jets.
-  - Theorem 7.5.0.1: transfer of the basis.
-  - Theorems 10.2.1.1 and 10.2.2.1: the spectral Markushevich bases.
-  - Theorem 11.1.2.1: strictness and density.
-  - Proposition 11.2.0.1 and Theorem 11.2.0.2: the orbital bases.
-  - Proposition 12.2.2.2(2): the shell weights.
-  - §12.3: the missing section (M25).
-- **Not closable by known mathematics.**
-  - I277: a uniform upper bound on the full strip index would bound the multiplicities of the ζ zeros. That is open even with
-    RH, and here with GRH, known.
-  - F158 is refuted: closely spaced simple zeros (Bui–Conrey–Young) rule out normalized primal vectors.
-  - I314 needs trace-norm estimates through clusters of zeros.
-  - These need the argument restructured, not a lemma.
-- **Half of I341 and I351 has a tool in Alpöge's tree.**
-  - The tool is `GlobalTheory.TraceDiagonal.trace_eq_integral_diagonal`
-    (`Development/AbelianVarietyTheory/Proofs/TwistedOperators/ExistsCompOfIsTraceClass.lean`). For `ν` finite on `X`, `s : X → Y`
-    a measurable embedding into a σ-compact, second-countable pseudo-metric Borel space, `T` trace class on `L²(ν)`, and `k`
-    continuous on `Y × Y` with `T φ = ∫ k(s x, s y) φ(y) dν` a.e., the diagonal is integrable and `trace T = ∫ k(s x, s x) dν`.
-  - That is the "diagonal trace identity" the entries ask for, if Masullo's smoothened operator `M_ρ A(φ) P` is trace class with
-    a continuous kernel on a finite measure (his input weight).
-  - Still missing:
-    - that it is trace class with a continuous kernel;
-    - finiteness of his weighted measure on the idele class group;
-    - the removal of the cutoff.
-  - Not tested: his tree is on Lean `v4.36.0`, Alpöge's on its own pin and ours on `v4.33.1`; it would need a port (not started).
+Tom: "can you look https://github.com/mccorvie/riemann-masullo for the gaps to see if we can close them". This replaces the
+22-row reading of 2026-11-22: since then 16 of the 28 no-repair rows have been settled in their Lean, and 12 are open.
+- **Read:**
+  - `README.md`; `ERRATA.md` "Where no repair is known yet" and "Steps since proved" in full.
+  - Issue #7349 (their list of open problems) with its one comment.
+  - The Lean of `traceFormula_exteriorZeros` and `traceFormula_exteriorZeros_rat_iff_dirichletGRH`.
+  - Both halves of the multiple-zeros step; `spectralStripConvolution_traceCauchy_compact_block_series`; the shifted
+    two-logarithm statement and its `_minima` residue; `exists_projectiveKernel_stripTestAction_spectralProjection`.
+- **Not read:** the issue threads, the paper's pages, the other `ERRATA.md` tables, `OUTSIDE_REPORTS.md`, and of #7405 and
+  #7406 more than the statement lines.
+- **Their tree is not built here.** It pins Lean `v4.36.0` (ours `v4.33.1`). The clone is in `.lake/masullo_src/repo`, read only.
+- **Their rule.** Nothing taken from or derived from a November 2026 formalization of RH is accepted upstream. So whatever closes
+  below through the outside proof cannot be contributed there.
+
+**What closes from the record.**
+- **The main-line gap at `F = ℚ`, by the outside proof.**
+  - `traceFormula_exteriorZeros` (issue #5571; all seven of their targets rest on it) is, field by field, GRH for every unitary
+    Hecke character trivial on a norm section (their `hasSum_exteriorZeros_iff_isEmpty`,
+    `introTrace_exterior_cancellation_iff_all_zeros_in_window`).
+  - At `ℚ`, the right side of their `traceFormula_exteriorZeros_rat_iff_dirichletGRH` is the notation `DirichletGRH`. It is
+    character for character `RH.AlpoClose.EveryCharacter`.
+  - So the door is the existing `RH.AlpoTopShape.everyCharacter_of_vWin_hyps`, whose open inputs here are `VWin` and
+    `Nonempty HypsAlt`; the outside tree proves both.
+  - The join of the two trees is by the identical statement text, not in one Lean build (two pins).
+- **The lines half of the multiple-zeros step at `ℚ`, written here.**
+  - Their statement: `spectralStripJet_order_and_margin_multiple_zero_lines_finite`, the multiple zeros lie on finitely many
+    vertical lines, over all components.
+  - `MasulloGaps.lean` (namespace `RH.MasulloGaps`), built by `build_gaps.sh`, output `MasulloGaps.out`: no errors, no
+    `sorry`, all 3 theorems on `[propext, Classical.choice, Quot.sound]`.
+  - `MultipleZeroLines`: the real parts in `(0, 1)` at which some primitive `L(χ, ·)` has a zero of order at least 2. Over
+    `ℚ` the components are the primitive Dirichlet characters, and the completed `L`-function has its zeros in the open strip.
+  - `multipleZeroLines_subset_half`, from `EveryCharacter` through `RH.GRHWire.grhChi_of_everyCharacter`: it is contained in
+    `{½}`.
+  - `multipleZeroLines_finite`: it is finite. `multipleZeroLines_finite_of_vWin_hyps`: the same from the outside proof's two
+    inputs.
+
+**What does not close.**
+
+| Their step | What it asks | Against the record |
+|---|---|---|
+| #5571 at `F ≠ ℚ` | GRH for every unitary Hecke character of `F`, infinite order included | Not in the record or in Alpöge's tree: the Waterloo page on his proof lists the number-field case as future work. Open. |
+| #7220, multiplicity half (`…_multiplicity_bounded`) | One `M` bounding the multiplicity of every zero of every chosen Hecke `L`-function of `F` | Over `ℚ`: a height-independent bound for the multiplicities of the `ζ` zeros, open also on RH. Quick test below: at `ℚ(i)` and `ℚ(√−3)` central orders 3 occur. Open. |
+| #7241 (`…_traceCauchy_compact_block_series`; reduced upstream to a Mellin-weighted jet-norm majorant) | Block traces against any fixed compact operator summable over the zeros | Its docstring names clusters of zeros. My reading: a summable majorant needs polynomial control of the biorthogonal vectors at close zeros, so a lower bound for zero spacing, which is not known even with GRH. The record has nothing (0 hits for nuclear, trace class, simple zero, multiplicity). |
+| #7336 (`…_other_prime_shift_minima`; degree ≤ 2 settled upstream) | A polynomial inhomogeneous lower bound for the phases of an infinite-order Hecke character at separated record centres, degree ≥ 3 | The phase enters as a product of logarithms, not a linear form with algebraic coefficients, so Baker does not apply. Open; 0 hits for Baker, Liouville, linear form in the record. |
+| #7279 (Theorem 7.1.2.3, not stated) | The same arithmetic condition; `ERRATA.md` I210 gives a `ℚ(i)` example | Quick test below, consistent with the condition, decides nothing. |
+| #7404, #7405, #7406 (their isolation files) | A projective kernel for convolution after spectral projection; nuclearity for `0 ≤ s ≤ 1` at positive width; the geometric rectangles Cauchy | Functional analysis on their own spaces; the record has none of it, and a proof would have to be written in their tree. Not attempted. |
+| #7351, #7352, #7353 (§12.3, a heading), #7354 | Steps the draft does not state | Nothing to close without a statement from the author. |
+| Classical inputs #6742, #7371, #7365 | Selberg-type count (distinct `ζ` zeros on the line not `O(T)`); `log p / log q` not Liouville (Baker–Wüstholz); Meyer's coinvariants | Not in the record. For #6742 the record has only the upper count `RH.Thesis.Xi.xi_zeroCount` (`≤ C R log R`). |
+
+**Quick tests** (`scratch/`, numbers as measured).
+- `lmfdb_cm_ranks.sql`, `.out`: the multiplicity half at imaginary quadratic fields.
+  - For an elliptic curve with CM by an order of `K`, `L(E, s) = L(s − ½, ψ)` with `ψ` a unitary Hecke character of `K`.
+  - In the LMFDB mirror, analytic rank 3 occurs at `K = ℚ(i)` (`430336.d1`, `y² = x³ − 82x`, rank 3) and at `K = ℚ(√−3)`
+    (`309123.a1`, `y² + y = x³ − 27`).
+  - Analytic rank 2 occurs for 106 curves with CM discriminant −4 and 368 with −3.
+  - So `M ≥ 3` there, numerically. With BSD the bound at `ℚ(√−3)` is a uniform bound on the ranks of the curves with CM by its
+    orders.
+- `shifted_forms.py`, `shifted_forms_check.py` (with `.out`): the condition of `ERRATA.md` I210.
+  - The condition: `|1 − ξ e^{−2πi m log 5/log 9}| ≥ c (1 + |m|)^{−d}` with `ξ = ((2+i)/√5)^{−4} = (−7−24i)/25`, i.e.
+    `‖mθ − β‖` with `θ = log 5/log 9` and `β = arg ξ / 2π`.
+  - Method: record minima for `1 ≤ |m| ≤ 10⁹`, exact in 64-bit fixed point, the smallest rechecked at 50 digits.
+  - Closest approach: `m = 172 896 883`, `|1 − ξ e^{…}| = 9.78·10⁻¹¹`, exponent `log(1/‖·‖)/log m = 1.31`.
+  - Every other record past `|m| = 10⁴` has exponent at most 1.24 (`m = 46 653`, fixed point).
