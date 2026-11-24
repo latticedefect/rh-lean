@@ -51,7 +51,7 @@ Tom: "can you look https://github.com/mccorvie/riemann-masullo for the gaps to s
     two-logarithm statement and its `_minima` residue; `exists_projectiveKernel_stripTestAction_spectralProjection`.
 - **Not read:** the issue threads, the paper's pages, the other `ERRATA.md` tables, `OUTSIDE_REPORTS.md`, and of #7405 and
   #7406 more than the statement lines.
-- **Their tree is not built here.** It pins Lean `v4.36.0` (ours `v4.33.1`). The clone is in `.lake/masullo_src/repo`, read only.
+- **Their tree is not built here.** It pins Lean `v4.36.0` (ours `v4.33.1`). It was read from a clone, never built or run, deleted 2026-11-24 (Tom: "Delete the clone").
 - **Their rule.** Nothing taken from or derived from a November 2026 formalization of RH is accepted upstream. So the two
   conditional doors below cannot be contributed there.
 
