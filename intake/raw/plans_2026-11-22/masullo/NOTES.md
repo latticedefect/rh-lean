@@ -52,20 +52,27 @@ Tom: "can you look https://github.com/mccorvie/riemann-masullo for the gaps to s
 - **Not read:** the issue threads, the paper's pages, the other `ERRATA.md` tables, `OUTSIDE_REPORTS.md`, and of #7405 and
   #7406 more than the statement lines.
 - **Their tree is not built here.** It pins Lean `v4.36.0` (ours `v4.33.1`). The clone is in `.lake/masullo_src/repo`, read only.
-- **Their rule.** Nothing taken from or derived from a November 2026 formalization of RH is accepted upstream. So whatever closes
-  below through the outside proof cannot be contributed there.
+- **Their rule.** Nothing taken from or derived from a November 2026 formalization of RH is accepted upstream. So the two
+  conditional doors below cannot be contributed there.
 
-**What closes from the record.**
-- **The main-line gap at `F = ℚ`, by the outside proof.**
+**From our record alone, none of the 12 closes.** Two of them follow from GRH for Dirichlet `L`, and our record does not have
+it:
+- Our GRH root `RH.generalized_riemann_hypothesis` is open (`by sorry`).
+- `RH.AlpoClose.EveryCharacter` is a hypothesis of every door below.
+- Its only door, `everyCharacter_of_vWin_hyps`, takes the outside tree's `VWin` and `Nonempty HypsAlt`, both open here. The
+  outside tree proves them; we do not.
+
+**What GRH for Dirichlet `L` would close (conditional on `EveryCharacter`).**
+- **The main-line gap at `F = ℚ`.**
   - `traceFormula_exteriorZeros` (issue #5571; all seven of their targets rest on it) is, field by field, GRH for every unitary
     Hecke character trivial on a norm section (their `hasSum_exteriorZeros_iff_isEmpty`,
     `introTrace_exterior_cancellation_iff_all_zeros_in_window`).
   - At `ℚ`, the right side of their `traceFormula_exteriorZeros_rat_iff_dirichletGRH` is the notation `DirichletGRH`. It is
     character for character `RH.AlpoClose.EveryCharacter`.
-  - So the door is the existing `RH.AlpoTopShape.everyCharacter_of_vWin_hyps`, whose open inputs here are `VWin` and
-    `Nonempty HypsAlt`; the outside tree proves both.
+  - So it is `EveryCharacter` itself, open in our record. The existing `RH.AlpoTopShape.everyCharacter_of_vWin_hyps` reaches
+    it only from `VWin` and `Nonempty HypsAlt`, both open here.
   - The join of the two trees is by the identical statement text, not in one Lean build (two pins).
-- **The lines half of the multiple-zeros step at `ℚ`, written here.**
+- **The lines half of the multiple-zeros step at `ℚ`, written here as a conditional door.**
   - Their statement: `spectralStripJet_order_and_margin_multiple_zero_lines_finite`, the multiple zeros lie on finitely many
     vertical lines, over all components.
   - `MasulloGaps.lean` (namespace `RH.MasulloGaps`), built by `build_gaps.sh`, output `MasulloGaps.out`: no errors, no
@@ -76,6 +83,7 @@ Tom: "can you look https://github.com/mccorvie/riemann-masullo for the gaps to s
     `{½}`.
   - `multipleZeroLines_finite`: it is finite. `multipleZeroLines_finite_of_vWin_hyps`: the same from the outside proof's two
     inputs.
+  - Its open input is `EveryCharacter` (or `VWin` and `Nonempty HypsAlt`), the same as our GRH root's.
 
 **What does not close.**
 
