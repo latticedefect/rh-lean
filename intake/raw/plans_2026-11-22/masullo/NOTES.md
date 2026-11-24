@@ -146,7 +146,12 @@ read 2026-11-24, about 22:00 UTC).
   - #7405 has PRs #7444 and #7446, reducing it to a per-zero Hilbert–Schmidt sum.
   - #7279 has PR #7458. #5571 has PR #7347, from the strip trace identity, itself open.
   - None of these uses anything in our record.
-- **What we can hand them.**
-  - The CM reading of the multiplicity bound (above), not on #7220.
-  - The two stale `Classical input:` docstrings.
-  - Both are comments, not closures. Drafts are in the session; not posted without Tom's yes.
+- **What we handed them** (Tom: "fine post it"; posted 2026-11-24 from the account `latticedefect`). Both are comments, not
+  closures.
+  - #7220, comment 7145754230.
+    - Before posting, a comment on #7220 already made the CM reading (Deuring; the lemma at `1/2` would bound the analytic ranks
+      of the curves `y² = x³ − n²x`).
+    - Ours adds: `M ≥ 2` unconditionally at `ℚ(i)` and `ℚ(√−3)` (Gross–Zagier and Kolyvagin applied to the rank-3 curves
+      `430336.d1`, `309123.a1`), and `M ≥ 3` numerically.
+    - It also names the Mordell curves `y² = x³ + k` as the family at `ℚ(√−3)`.
+  - #7349, comment 7145754635: the two `Classical input:` docstrings on theorems proved on their `main` (`585151b3`).
