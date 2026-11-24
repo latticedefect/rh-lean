@@ -119,3 +119,34 @@ it:
   - The CM reading is therefore new there: at `ℚ(√−3)` the multiplicity bound caps the central order of `L(E, s)` for every
     curve `y² = x³ + k`; at `ℚ(i)`, for every `y² = x³ − Dx`. With BSD that is a uniform rank bound in each family, which is
     open. It is not a closure.
+
+**Looking harder for something to hand them** (Tom: "yeah look harder try and help the out"; their tree and issue tracker
+read 2026-11-24, about 22:00 UTC).
+- **Their classical inputs.** Six docstrings begin `Classical input:`.
+  - Two of those theorems are proved on their `main`, with no `sorry` in their files or in the vendored proofs they call.
+    `#print axioms` is not checked, since their tree is not built here.
+    - `primitiveDirichletL_infinite_criticalZeros` (Hardy's theorem for primitive Dirichlet `L`, their #7320, through the
+      vendored `HardyCriticalLine`).
+    - `spectralHomogeneousTest_real_factorization` (Dixmier–Malliavin on `ℝ`, through the vendored
+      `FermatDixmierMalliavin`).
+  - `traceClass_blockSums_tails_of_bddAbove`. Their text: in the trace class, a family whose finite sums are bounded in trace
+    norm is unconditionally summable; it is cited to Bessaga–Pełczyński with cotype 2.
+    - It has a short gliding-hump proof. Bounded subset sums make `Yⱼ x → 0` and `Yⱼ* y → 0` (greedy signs and the
+      parallelogram law), so the blocks escape every finite-rank corner. Compressing to orthogonal corners and norming each
+      corner gives finite sums of trace norm `≥ Nε/2`.
+    - Their PR #7459, opened 21:49 UTC by another contributor, proves it by this argument. Nothing to add.
+  - `spectralLineJet_rational_critical_zero_count` (#6742): it feeds the refutation of (10.3.1.18) through close pairs of
+    distinct critical-line `ζ` zeros. That is `liminf` of the gaps `= 0`, which needs Selberg's density; Hardy–Littlewood's
+    `≫ T` is not enough.
+    - Taking a field `F ≠ ℚ` does not help: with `ζ_F` a product of Dirichlet `L`-functions, coincidences between factors are
+      not excluded, so the distinct count stays linear.
+  - Baker–Wüstholz (#7371) and Meyer (#7365) are long theorems.
+- **The stated gaps are worked as we read.**
+  - The lines half has its own issue (#7453).
+  - #7405 has PRs #7444 and #7446, reducing it to a per-zero Hilbert–Schmidt sum.
+  - #7279 has PR #7458. #5571 has PR #7347, from the strip trace identity, itself open.
+  - None of these uses anything in our record.
+- **What we can hand them.**
+  - The CM reading of the multiplicity bound (above), not on #7220.
+  - The two stale `Classical input:` docstrings.
+  - Both are comments, not closures. Drafts are in the session; not posted without Tom's yes.
