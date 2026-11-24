@@ -1388,6 +1388,57 @@ Its `ternary_goldbach_large_of_hypotheses` gives every odd `n ≥ 10²⁷` from 
 - Not shown: no Lean proof of von Koch's pointwise bound or of the short-interval prime from RH is in the record; the circle
   method is not in the record.
 
+## Even Goldbach from the odd proof (quick tests in `scratch/`; Tom: "hey we have the plat goldback proof can we get the even")
+
+Outside status, searched 2026-11-23: binary Goldbach is open.
+- The 2026 claims (arXiv 2611.09007, an SSRN preprint) are not refereed, and no Lean proof is reported.
+- It is verified to `4·10¹⁸` (Oliveira e Silva, Herzog, Pardi 2014). That computation is calr3's `BinaryGoldbachInput`.
+- What GRH is known to give:
+  - every even `n ≤ N` except `O(N^{1/2+ε})` of them is a sum of two primes (Hardy–Littlewood 1924);
+  - every even `n` is two primes plus at most 7 powers of 2 (Heath-Brown–Puchta 2002).
+
+- **Lean quick test** (`scratch/EvenFour.lean`, `.out`; `RH.GoldbachInput`, Mathlib only, standard axioms; calr3's
+  `IsSumOfThreePrimes`, `IsSumOfTwoPrimes`, `Statement` and `TernaryGoldbachFrom` copied word for word).
+  - `four_of_ternary`: odd Goldbach (`Statement`) gives every even `n ≥ 8` as a sum of four primes.
+  - `two_or_four_of_ternary`: it gives every even `n ≥ 4` as two primes (`4`, `6`) or four.
+  - `four_of_ternaryFrom`: odd Goldbach from `C` gives every even `n ≥ C + 3` as four primes.
+    - calr3 proves `ternary_goldbach_large_of_hypotheses : PlattGRH → TernaryGoldbachFrom (10 ^ 27)`, and
+      `plattGRH_of_everyCharacter` gives `PlattGRH`.
+    - So `EveryCharacter` gives every even `n ≥ 10²⁷ + 3` as four primes, with no computation.
+    - Not joined: calr3's theorem is not imported.
+  - `ternary_of_binary`: the door runs the other way. Binary Goldbach gives odd Goldbach (`n = (n − 3) + 3`), so the even
+    statement is the stronger one.
+- **Why the proof stops at three primes, measured** (`scratch/even_barrier.py`, `.out`).
+  - Setup: `N = 2¹²…2²¹`, exact on a grid of `4N` points (Parseval checked to `1e-16`). `S(α) = Σ_{p≤N} log p e(pα)`.
+  - Arcs: major is `|α − b/q| ≤ P/(qN)` with `q ≤ P`; the rest is minor.
+    - Two sizes: `P = N^{1/4}` (what is reached without GRH) and `P = √N/4` (the size GRH allows).
+    - The main terms are the major-arc parts. At `N = 2²¹` they match Hardy–Littlewood's `𝔖(n)n` to within 0.5 %.
+  - Odd: the minor part of `r₃(n)` is at most `sup_minor|S| · ∫_minor|S|²`. `R3` is that bound over the smallest main term
+    on `[N/2, N]`; below 1 proves every odd `n` there a sum of three primes.
+    - `P = √N/4`: `2.75` at `2¹²`, `0.98` at `2¹⁷`, `0.44` at `2²¹`.
+    - `P = N^{1/4}`: still `4.3` at `2²¹`, as Helfgott's unconditional arcs need `n ≥ 10²⁷`.
+  - Even: the only general bound on the minor part of `r₂(n)` is `∫_minor|S|²` (Parseval). That is about `0.7 N log(N/P)`,
+    against a main term of about `N`.
+    - `R2` (that bound over the smallest main term) goes `5.7 → 9.4` with `P = √N/4` and `6.4 → 13.3` with `P = N^{1/4}`.
+    - It grows with `N` at both sizes. A larger `P` only lowers it to `log(N/P) ≥ ½ log N`.
+  - What the minor arcs actually do at each `n`:
+    - At `2²¹` (`P = √N/4`), the largest |minor part| / main part over even `n ∈ [N/2, N]` is `0.030`, about `300×` below the
+      Parseval bound. The cancellation is in the numbers.
+    - No theorem gives it at a single `n`: it is a correlation of primes at that `n`, and the zeros of `L`-functions do not
+      control it.
+  - What GRH-sized arcs do give: `Σ_n |minor part|² = ∫_minor|S|⁴`.
+    - So at most `1.05·10⁻⁴·N` of the `n` could fail at `2²¹`, and the fraction falls with `N`.
+    - That is the "almost all even `n`" theorem, never "every `n`".
+- **The other reading: calr3's `BinaryGoldbachInput`.**
+  - It is a computation over about `2·10¹⁸` even numbers. `native_decide` is banned, and the kernel cannot check that many.
+  - What would shrink it is a smaller analytic range for odd Goldbach than `10²⁷`:
+    - Full GRH (what `EveryCharacter` gives, not only Platt's finite part) allows the `√N`-sized arcs measured above.
+    - Deshouillers–Effinger–te Riele–Zinoviev (1997) reach about `10²⁰` that way.
+    - Below that range the input is still binary Goldbach up to the prime gaps (`0.88 √n log n` under RH).
+  - The record has neither the GRH circle method nor the RH prime-gap bound in Lean.
+- **Not shown.** No route from GRH to binary Goldbach is known, and none was found here. "Every even `n ≥ 4` is two primes"
+  needs the per-`n` minor-arc cancellation measured above, and nothing in the record states it.
+
 ## Twin primes over `𝔽_q[t]`: Frobenius cycles up the tower, and the modular error terms (quick tests in `scratch/`; Tom: "just for twin primes can you actually check should be modular and the cycles towers")
 
 Searched first: the record's towers (`RH.IcosianTower`, `RH.TowerCycle`, `RH.TowerDilation`) and cycles (`wilson_cycles`, the Ihara
