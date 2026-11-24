@@ -93,7 +93,7 @@ it:
 | #7220, multiplicity half (`…_multiplicity_bounded`) | One `M` bounding the multiplicity of every zero of every chosen Hecke `L`-function of `F` | Over `ℚ`: a height-independent bound for the multiplicities of the `ζ` zeros, open also on RH. Quick test below: at `ℚ(i)` and `ℚ(√−3)` central orders 3 occur. Open. |
 | #7241 (`…_traceCauchy_compact_block_series`; reduced upstream to a Mellin-weighted jet-norm majorant) | Block traces against any fixed compact operator summable over the zeros | Its docstring names clusters of zeros. My reading: a summable majorant needs polynomial control of the biorthogonal vectors at close zeros, so a lower bound for zero spacing, which is not known even with GRH. The record has nothing (0 hits for nuclear, trace class, simple zero, multiplicity). |
 | #7336 (`…_other_prime_shift_minima`; degree ≤ 2 settled upstream) | A polynomial inhomogeneous lower bound for the phases of an infinite-order Hecke character at separated record centres, degree ≥ 3 | The phase enters as a product of logarithms, not a linear form with algebraic coefficients, so Baker does not apply. Open; 0 hits for Baker, Liouville, linear form in the record. |
-| #7279 (Theorem 7.1.2.3, not stated) | The same arithmetic condition; `ERRATA.md` I210 gives a `ℚ(i)` example | Quick test below, consistent with the condition, decides nothing. |
+| #7279 (Theorem 7.1.2.3, not stated) | The same arithmetic condition; `ERRATA.md` I210 gives a `ℚ(i)` example | Quick test below, consistent with the condition, decides nothing. Superseded on their thread: a comment there verifies `‖mα − β‖ > 1/(100(1+|m|)²)` for `1 ≤ |m| ≤ 10¹⁰⁰` in exact integer arithmetic. |
 | #7404, #7405, #7406 (their isolation files) | A projective kernel for convolution after spectral projection; nuclearity for `0 ≤ s ≤ 1` at positive width; the geometric rectangles Cauchy | Functional analysis on their own spaces; the record has none of it, and a proof would have to be written in their tree. Not attempted. |
 | #7351, #7352, #7353 (§12.3, a heading), #7354 | Steps the draft does not state | Nothing to close without a statement from the author. |
 | Classical inputs #6742, #7371, #7365 | Selberg-type count (distinct `ζ` zeros on the line not `O(T)`); `log p / log q` not Liouville (Baker–Wüstholz); Meyer's coinvariants | Not in the record. For #6742 the record has only the upper count `RH.Thesis.Xi.xi_zeroCount` (`≤ C R log R`). |
@@ -112,3 +112,10 @@ it:
   - Method: record minima for `1 ≤ |m| ≤ 10⁹`, exact in 64-bit fixed point, the smallest rechecked at 50 digits.
   - Closest approach: `m = 172 896 883`, `|1 − ξ e^{…}| = 9.78·10⁻¹¹`, exponent `log(1/‖·‖)/log m = 1.31`.
   - Every other record past `|m| = 10⁴` has exponent at most 1.24 (`m = 46 653`, fixed point).
+  - Their issue #7279 already has the rigorous check to `|m| ≤ 10¹⁰⁰` (`c = 1/100`, `d = 2`), so this adds nothing there.
+- **Their threads against the two tests** (#7220, #7279, #7336, read 2026-11-24 for these points only).
+  - #7220 says unbounded central vanishing over the Hecke characters of one field is not known. It has no mention of elliptic
+    curves or ranks.
+  - The CM reading is therefore new there: at `ℚ(√−3)` the multiplicity bound caps the central order of `L(E, s)` for every
+    curve `y² = x³ + k`; at `ℚ(i)`, for every `y² = x³ − Dx`. With BSD that is a uniform rank bound in each family, which is
+    open. It is not a closure.
