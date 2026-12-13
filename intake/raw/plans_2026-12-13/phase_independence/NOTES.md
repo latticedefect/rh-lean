@@ -6,8 +6,10 @@ make sure in rh-lean", then "what if it is phi that connects them phi^e using th
 Nothing here is committed. Build: `sh intake/raw/plans_2026-12-13/phase_independence/build.sh` (repository root, about 30 s
 once `Vendor.Whole.Nov16.TouchStep` and `Vendor.Whole.Nov07.KerrComplexTime` are built). It compiles
 `RH.PrimeDimensions` (read from `intake/raw/plans_2026-11-21/prime_dimensions`, Mathlib only), `OAIStatements`,
-`PhaseIndependence`, `PrimeTouch`, `GoldenWick` into `.lake/phase_independence_scratch/`, then prints `#print axioms` for every
-theorem (`axioms.out`). Outputs: `*.out`. 60 theorems, 0 `sorry`, every one on `[propext, Classical.choice, Quot.sound]`.
+`PhaseIndependence`, `PrimeTouch`, `GoldenWick`, `Joins` into `.lake/phase_independence_scratch/` (with `RH.GeometricClock`,
+`RH.CrossThread`, `RH.GoldenResidue` read from their folders; see the header of `build.sh` for the lake modules it needs), then
+prints `#print axioms` for every theorem (`axioms.out`). Outputs: `*.out`. 69 theorems, 0 `sorry`, every one on
+`[propext, Classical.choice, Quot.sound]`.
 
 ## OpenAI's statements (the hypotheses)
 
@@ -119,6 +121,19 @@ Cited from ym_gap, not restated: `YangMills.BisectorWick.case_five` (`q₅ = φ�
 `θ` with `towerRung λ n = 2·2^{5ⁿ} cos(2·5ⁿ θ)` on every layer). Half the golden gap, `m₅/2 = log φ`, is the record's golden
 touch (`RH.KerrComplexTime.golden_touch`).
 
+## The joins wired (`Joins.lean`; Tom: "Wire tested joins")
+
+From `CONNECTIONS.md` §1–§3, each applying a record theorem (all `std`):
+- `golden_touch_eq_regulator`: the golden Kerr touch (`RH.KerrComplexTime.golden_touch`) is `Units.regulator ℚ(√5)`
+  (`RH.GoldenResidue.regulator_K`). Doors `golden_regulator_pi_of_logIndependence` and `golden_residue_pi_of_logIndependence`
+  (`RH.GoldenResidue.residue`, scaled by the algebraic `2/√5`; helper `sqrt_five_mem_qbar`): under `OAILogIndependence` the
+  regulator, and the residue `2 log φ/√5 = L(1, χ₅)`, are each algebraically independent of `π` over `ℚ`.
+- `no_finite_frobenius`: no finite family of lengths generates the prime logarithms over `ℤ`; `no_single_frobenius_of_no_finite`
+  proves the statement of `RH.GeometricClock.no_single_frobenius` (stated as `type_of%` of it) from it.
+- `theta5_never_aligned` (`RH.CrossThread.never_aligned` at `θ₅`), `two_sqrt_five_cos_theta5`, `theta5_rung_deficit_pos` (the
+  rung deficit `4·5ˣ − (2√5ˣ cos(xθ₅))²` is positive at every `x ≥ 1`; `RH.ExponentEveryLevel.dk_cos` turns it into
+  `4·5ˣ − dk 2 5 x²`, read, not compiled here, as its file imports the FLT tree).
+
 ## Steps of the brief
 
 1. Prime touches: done (`touch_prime`, `prime_touches_of_piPrimeLogs`, `prime_touches_real_of_piPrimeLogs`), with the scaling
@@ -211,9 +226,14 @@ transcendental, not a polynomial in `e`, `π` or `log φ`. The only relations am
 
 - `OAIStatements.lean` (`RH.PhaseIndependence`, 4 defs), `PhaseIndependence.lean` (39 theorems, 2 defs; imports
   `Vendor.Whole.Nov07.KerrComplexTime`), `PrimeTouch.lean` (7 theorems, 1 def; imports `PrimeDimensions`,
-  `Vendor.Whole.Nov16.TouchStep`), `GoldenWick.lean` (14 theorems, 1 def; imports `PhaseIndependence`), `build.sh`, `*.out`,
+  `Vendor.Whole.Nov16.TouchStep`), `GoldenWick.lean` (14 theorems, 1 def; imports `PhaseIndependence`), `Joins.lean`
+  (9 theorems; imports `GoldenWick`, `PrimeTouch`, `CrossThread`, `GoldenResidue`, `GeometricClock`), `build.sh`, `*.out`,
   `axioms.out`.
 - `scratch/lindep_try.py`, `scratch/lindep_try.out`: the quick test before the receipt.
+- `CONNECTIONS.md`: where this folder joins the record (golden touch = regulator of `ℚ(√5)` and its residue; `ζ` not finitely
+  many Frobenius lengths; the exponent ladder of a never-closing twist; the holonomy door on the Frobenius = Hecke objects and
+  on curves over `F_q`), with quick tests `scratch/joins_try.lean`, `scratch/finite_frobenius_try.lean`,
+  `scratch/delta_angles_try.py` (each with its `.out`).
 - Generator `compute/sage/phase_independence_lindep/phase_independence_lindep.py`, receipt
   `compute/receipts/2026-12-13_phase_independence_lindep/`.
 
