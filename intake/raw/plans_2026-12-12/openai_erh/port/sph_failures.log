@@ -31,3 +31,41 @@ error: Ports/GrhCompact/Lib/SiegelWeil/Formula/SiegelSets.lean:53:41: Unknown id
 error: Lean exited with code 1
 - Lib.SiegelWeil.Formula.SiegelSets
 error: build failed
+== Lib.PadicComparison.Duality.IntegrationOverLine (lake exit 1)
+✖ [8972/8972] Building Lib.PadicComparison.Duality.IntegrationOverLine (30s)
+error: Ports/GrhCompact/Lib/PadicComparison/Duality/IntegrationOverLine.lean:202:17: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Sigma.mk` has 2 explicit field, but only 1 was provided
+error: Ports/GrhCompact/Lib/PadicComparison/Duality/IntegrationOverLine.lean:202:18: Application type mismatch: The argument
+error: Ports/GrhCompact/Lib/PadicComparison/Duality/IntegrationOverLine.lean:204:66: Invalid field `hom`: The environment does not contain `Subtype.hom`, so it is not possible to project the field `hom` from an expression
+error: Lean exited with code 1
+- Lib.PadicComparison.Duality.IntegrationOverLine
+error: build failed
+== Lib.SiegelWeil.OneVector.OneVector (lake exit 1)
+✖ [8972/8973] Building Lib.SiegelWeil.OneVector.OneVector (22s)
+error: Ports/GrhCompact/Lib/SiegelWeil/OneVector/OneVector.lean:66:10: typeclass instance problem is stuck
+error: Lean exited with code 1
+- Lib.SiegelWeil.OneVector.OneVector
+error: build failed
+== Lib.Cohomology.ProjectiveLine.NormalizationPullback (lake exit 1)
+✖ [8997/8997] Building Lib.Cohomology.ProjectiveLine.NormalizationPullback (38s)
+error: Ports/GrhCompact/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean:381:8: Unknown identifier `ψ`
+error: Ports/GrhCompact/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean:382:2: No goals to be solved
+error: Ports/GrhCompact/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean:501:72: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Sigma.mk` has 2 explicit field, but only 1 was provided
+error: Ports/GrhCompact/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean:501:73: Application type mismatch: The argument
+error: Ports/GrhCompact/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean:503:71: Function expected at
+error: Lean exited with code 1
+- Lib.Cohomology.ProjectiveLine.NormalizationPullback
+error: build failed
+== Lib.Cohomology.PointClass.LinePointClass (lake exit 1)
+✖ [8839/8839] Building Lib.Cohomology.PointClass.LinePointClass (29s)
+error: Ports/GrhCompact/Lib/Cohomology/PointClass/LinePointClass.lean:122:11: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: Lean exited with code 1
+- Lib.Cohomology.PointClass.LinePointClass
+error: build failed
+== Lib.Cohomology.PointClass.GaloisRep (lake exit 1)
+✖ [8959/8959] Building Lib.Cohomology.PointClass.GaloisRep (48s)
+error: Ports/GrhCompact/Lib/Cohomology/PointClass/GaloisRep.lean:156:50: No goals to be solved
+error: Ports/GrhCompact/Lib/Cohomology/PointClass/GaloisRep.lean:283:13: Unknown identifier `baseChange_eq_lTensor`
+error: Ports/GrhCompact/Lib/Cohomology/PointClass/GaloisRep.lean:283:4: Type mismatch: After simplification, term
+error: Lean exited with code 1
+- Lib.Cohomology.PointClass.GaloisRep
+error: build failed

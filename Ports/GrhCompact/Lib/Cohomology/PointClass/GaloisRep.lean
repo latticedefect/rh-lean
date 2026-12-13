@@ -2,6 +2,7 @@ import Lib.Shimura.Eigenspace.EigenQuotient
 import Lib.PadicComparison.HodgeTate.HodgeTateVectors
 import Lib.General.Geometry.Lefschetz
 import Lib.Cohomology.PointClass.ProjectivePointClass
+import Lib.PortShim -- PORT: LinearMap.baseChange_eq_lTensor is our LinearMap.baseChange_eq_ltensor (shim)
 
 /-! Known result: Hodge–Tate images of point classes are non-zero and detect degrees of zero-cycles.
 Only non-vanishing and linear independence of the distinct point classes are proved, without duality
@@ -153,7 +154,7 @@ lemma linearIndepOn_hodgeTateMap_pointClass {p k} [Field k] [EmbeddedInQpBar p k
     simp_rw [restrictToPairs_map, ← l, ← hodgeTateMap_map, E _ _ _ hs, map_zero, map_sum]
     exact sum_eq_zero fun y h ↦ (P (hs.2.1 _ h)).elim fun ζ a ↦ by
       rw [← sum_singleton (pointClass d), ← J (j.app _ y) {y} ⟨fun _ h ↦ by
-        cases mem_singleton.1 h; simp [constMap]; rfl, fun K _ x e ↦
+        cases mem_singleton.1 h; simp [constMap]; try rfl, fun K _ x e ↦ -- PORT: our simp [constMap] already closes this goal, so their rfl is kept under try
         ⟨y, mem_singleton_self y, hj (e.trans (j.naturality_apply _ y).symm)⟩⟩,
         not_ne_iff.1
         (oU .rfl _ (_ ≫ ζ.1) (toIsField _) ⟨_, ·, by simp [← a]; rfl⟩)]
