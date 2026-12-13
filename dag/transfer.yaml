@@ -25025,6 +25025,10 @@ transfers:
     node: RH_Stitch_TransferStep_widen_core_of_ge_three
     stage: verified
     note: "unit52 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit52): `theorem solution : type_of% @RH.Stitch.TransferStep.widen_core_of_ge_three_vendored`, compiled once in module Vendor.Nov09.LevelThreeWire; lake build ok"
+  - source: (none — DAG composition) :: P2MW.S_RH_Stitch_TransferStep_widen_core_ge_three.solution
+    node: RH_Stitch_TransferStep_widen_core_ge_three
+    stage: verified
+    note: "the widening step from n = 3 on, closed from RiemannHypothesis (Tom 2026-12-13: 'wire RH root to the port's riemannHypothesis'): RH.ConnectLeeYang.widen_core_iff_riemannHypothesis applied to RH.OpenAIERH.riemannHypothesis (Vendor.Whole.Dec12.OpenaiErh.ERHDoors: OpenAI's Main theorem from the port, door (a)), restricted to n ≥ 3; not generated from a source; lake build ok; RH.riemann_hypothesis on [propext, Classical.choice, Quot.sound]"
   - source: (none — DAG composition) :: P2MW.S_RH_Stitch_TransferStep_widen_core.solution
     node: RH_Stitch_TransferStep_widen_core
     stage: verified

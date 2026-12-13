@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit52 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Stitch_TransferStep_widen_core_ge_three
 import Definitions.Def_RH_Thesis_Transfer
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Data.Real.Basic
@@ -15,7 +17,7 @@ open RH.Thesis
 /-- The widening step from `n = 3` on: for every natural number `n ≥ 3` with photon-free positivity at level `n` (`PFLevel n`), `0 ≤ weilForm n g` for every window `g` of level `n + 1` with zero pole moment. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — that door's hypothesis for `n ≥ 3`, what the case `n = 2` leaves of it. -/
 @[blueprint "thm:rh-stitch-transferstep-widen-core-ge-three"]
 theorem widen_core_ge_three (n : ℕ) (hn : 3 ≤ n) (h : RH.Thesis.Transfer.PFLevel (n : ℝ)) :
-    ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g := by sorry
+    ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g := by p2m_exact_reverting @P2MW.S_RH_Stitch_TransferStep_widen_core_ge_three.solution
 
 end
 
