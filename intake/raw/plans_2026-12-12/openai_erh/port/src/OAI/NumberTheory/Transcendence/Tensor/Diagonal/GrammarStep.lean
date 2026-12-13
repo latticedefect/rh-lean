@@ -302,6 +302,7 @@ theorem width_mono : Monotone (width t s) := by
   intro x y h
   unfold width
   gcongr
+  all_goals norm_num  -- PORT: our `gcongr` leaves its numeric side goal
 
 theorem start_width (r) : s.B (t+1) ≤ width t s r := by
   simpa [width] using width_mono t s (Nat.zero_le r)
@@ -310,6 +311,7 @@ theorem area_mono : Monotone (area m s) := by
   intro x y h
   unfold area
   gcongr
+  all_goals norm_num  -- PORT: our `gcongr` leaves its numeric side goal
 
 theorem cap_mono : Monotone (p.cap t s) := by
   intro x y h

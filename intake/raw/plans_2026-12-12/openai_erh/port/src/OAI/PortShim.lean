@@ -5,6 +5,9 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+public import Mathlib.Data.Complex.Basic
 
 /-!
 # PORT: names that openai/math's pin (Lean v4.34.1, Mathlib d13f23b7) has and this repository's (v4.33.1, 0df444a) lacks
@@ -43,7 +46,21 @@ theorem prod_le_one₀ {ι R : Type*} [CommMonoidWithZero R] [Preorder R] [ZeroL
     {f : ι → R} {s : Finset ι} (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ 1) : ∏ i ∈ s, f i ≤ 1 :=
   prod_le_one h0 h1
 
+-- PORT: their `Finset.one_le_prod₀`, our `Finset.one_le_prod`.
+theorem one_le_prod₀ {ι R : Type*} [CommMonoidWithZero R] [Preorder R] [ZeroLEOneClass R] [PosMulMono R]
+    {f : ι → R} {s : Finset ι} (hf : ∀ i ∈ s, 1 ≤ f i) : 1 ≤ ∏ i ∈ s, f i :=
+  one_le_prod hf
+
 end Finset
+
+-- PORT: their `MvPolynomial.monomial_mul_monomial`, our `MvPolynomial.monomial_mul`.
+theorem MvPolynomial.monomial_mul_monomial {σ R : Type*} [CommSemiring R] {s s' : σ →₀ ℕ} {a b : R} :
+    MvPolynomial.monomial s a * MvPolynomial.monomial s' b = MvPolynomial.monomial (s + s') (a * b) :=
+  MvPolynomial.monomial_mul
+
+-- PORT: their `Complex.isIntegral_I`, absent at our pin; `I⁴ = 1`.
+theorem Complex.isIntegral_I (R : Type*) [CommRing R] [Algebra R ℂ] : IsIntegral R Complex.I :=
+  IsIntegral.of_pow (n := 4) (by norm_num) (by rw [Complex.I_pow_four]; exact isIntegral_one)
 
 -- PORT: their `AddSubgroup.isClosed_of_discreteTopology`, our `AddSubgroup.isClosed_of_discrete`.
 theorem AddSubgroup.isClosed_of_discreteTopology {G : Type*} [AddGroup G] [TopologicalSpace G]

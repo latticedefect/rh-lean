@@ -294,7 +294,7 @@ theorem balance_pid (q : s.pid) :
     split_ifs with h <;> simp [h, credit, zeroAmt]
   · rw [show ((hits x i v q).card : ℤ) = ∑ _ ∈ hits x i v q, (1 : ℤ) by simp]
     rw [hits, Finset.sum_filter]
-    simp [Fintype.sum_prod_type, post, charge, postAt_apply, oneAmt, -Fintype.sum_option]
+    simp [Fintype.sum_prod_type, post, charge, postAt_apply, oneAmt, -Fintype.sum_option, -Finset.sum_boole]  -- PORT: our `Finset.sum_boole` is `simp`
     refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => ?_
     exact if_congr Iff.rfl rfl rfl
 

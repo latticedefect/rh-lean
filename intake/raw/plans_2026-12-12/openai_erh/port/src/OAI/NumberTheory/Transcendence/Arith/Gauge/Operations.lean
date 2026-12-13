@@ -191,7 +191,12 @@ private lemma tensor_eq : tensor v g h = fun z => ⨆ r : Candidates v g h, r.va
 private lemma tensor_bdd (z : V ⊗[K] W) :
     BddAbove (Set.range (fun r : Candidates v g h => r.val z)) := by
   induction z with
-  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
+  | zero =>  -- PORT: our `TensorProduct.induction_on` has a zero case; `r 0 = 0` from `smul` at 0
+    refine ⟨0, ?_⟩
+    rintro _ ⟨r, rfl⟩
+    have h := r.2.1.smul 0 0
+    simp at h
+    simp [h]
   | tmul x y => exact ⟨g x * h y, by rintro _ ⟨r, rfl⟩; exact r.2.2 ..⟩
   | add x y hx hy =>
     obtain ⟨a, ha⟩ := hx
@@ -228,7 +233,10 @@ theorem le_mul_tensor {r : V ⊗[K] W → ℝ} (hr : IsSeminorm v r)
   rcases hC.eq_or_lt with rfl | hC
   · simp only [zero_mul] at hb ⊢
     induction z with
-    | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
+    | zero =>  -- PORT: our `TensorProduct.induction_on` has a zero case; `r 0 = 0` from `smul` at 0
+      have h := hr.smul 0 0
+      simp at h
+      simp [h]
     | tmul x y => exact hb ..
     | add x y hx hy => exact (hr.add_le ..).trans (add_nonpos hx hy)
   rw [← inv_mul_le_iff₀ hC]

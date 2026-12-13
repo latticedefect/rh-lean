@@ -6,6 +6,7 @@ public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
+public import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 /-!
 # ℓ¹ norm of a multivariate polynomial
@@ -229,7 +230,7 @@ scoped instance [NormedCommRing R] : NormedCommRing (MvPolynomial σ R) where
     rw [dist_eq_norm] at h
     apply sub_eq_zero.mp
     ext d
-    rw [AddMonoidAlgebra.coeff_zero]
+    rw [MvPolynomial.coeff_zero]  -- PORT: their `AddMonoidAlgebra.coeff_zero`; our `ext` gives `MvPolynomial.coeff`
     exact norm_eq_zero.mp ((norm_coeff_le d (p - q)).trans_eq h |>.antisymm (norm_nonneg _))
 
 variable [SeminormedCommRing R]

@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 ML = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..', '.lake', 'packages', 'mathlib'))
 RENAME = {'Mathlib.Analysis.Normed.Module.Seminorm.Basic': 'Mathlib.Analysis.Seminorm'}
-SHIM_NAMES = [r'\bite_eq_left\b', r'\bite_eq_right\b', r'\bdite_eq_left\b', r'\bdite_eq_right\b', r'\bFinset\.prod_le_prod₀\b', r'(?<![\w.])prod_le_prod₀\b', r'\bfinprod_le_finprod₀\b', r'\blogDeriv_fun_mul\b', r'\blogDeriv_fun_prod\b', r'\bprod_le_one₀\b', r'\bisClosed_of_discreteTopology\b', r'\bmapDomain_apply_of_injective\b']
+SHIM_NAMES = [r'\bite_eq_left\b', r'\bite_eq_right\b', r'\bdite_eq_left\b', r'\bdite_eq_right\b', r'\bFinset\.prod_le_prod₀\b', r'(?<![\w.])prod_le_prod₀\b', r'\bfinprod_le_finprod₀\b', r'\blogDeriv_fun_mul\b', r'\blogDeriv_fun_prod\b', r'\bprod_le_one₀\b', r'\bisClosed_of_discreteTopology\b', r'\bmapDomain_apply_of_injective\b', r'\bone_le_prod₀\b', r'\bmonomial_mul_monomial\b', r'\bisIntegral_I\b']
 EDITS = [
     ('OAI/NumberTheory/Transcendence/Arith/Galois.lean',
      "@[expose] public section\nnoncomputable section\n",
@@ -93,6 +93,30 @@ EDITS = [
     ('OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Coefficient.lean',
      '/-- Extract a coefficient with the exponent before the polynomial. -/\npublic abbrev coeff (m : σ →₀ ℕ) (p : MvPolynomial σ R) : R :=\n  AddMonoidAlgebra.coeff p m\n',
      "-- PORT: their `abbrev coeff (m) (p) := AddMonoidAlgebra.coeff p m` is Mathlib's `MvPolynomial.coeff` on our pin.\n"),
+    ('OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Norm.lean',
+     '    rw [AddMonoidAlgebra.coeff_zero]\n',
+     '    rw [MvPolynomial.coeff_zero]  -- PORT: their `AddMonoidAlgebra.coeff_zero`; our `ext` gives `MvPolynomial.coeff`\n'),
+    ('OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean',
+     '  unfold width\n  gcongr\n',
+     '  unfold width\n  gcongr\n  all_goals norm_num  -- PORT: our `gcongr` leaves its numeric side goal\n'),
+    ('OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean',
+     '  unfold area\n  gcongr\n',
+     '  unfold area\n  gcongr\n  all_goals norm_num  -- PORT: our `gcongr` leaves its numeric side goal\n'),
+    ('OAI/NumberTheory/Transcendence/Arith/Gauge/Operations.lean',
+     '  induction z with\n  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case\n  | tmul x y => exact ⟨g x * h y',
+     '  induction z with\n  | zero =>  -- PORT: our `TensorProduct.induction_on` has a zero case; `r 0 = 0` from `smul` at 0\n    refine ⟨0, ?_⟩\n    rintro _ ⟨r, rfl⟩\n    have h := r.2.1.smul 0 0\n    simp at h\n    simp [h]\n  | tmul x y => exact ⟨g x * h y'),
+    ('OAI/NumberTheory/Transcendence/Arith/Gauge/Operations.lean',
+     '    induction z with\n    | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case\n    | tmul x y => exact hb ..',
+     '    induction z with\n    | zero =>  -- PORT: our `TensorProduct.induction_on` has a zero case; `r 0 = 0` from `smul` at 0\n      have h := hr.smul 0 0\n      simp at h\n      simp [h]\n    | tmul x y => exact hb ..'),
+    ('OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean',
+     '  convert hv using 1\n  · ring\n  · unfold cost; ring_nf\n',
+     '  convert hv using 1\n  · unfold cost; ring_nf  -- PORT: our `convert` orders the two goals the other way\n  · ring\n'),
+    ('OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostPacket.lean',
+     '    simp [Fintype.sum_prod_type, post, charge, postAt_apply, oneAmt, -Fintype.sum_option]\n',
+     '    simp [Fintype.sum_prod_type, post, charge, postAt_apply, oneAmt, -Fintype.sum_option, -Finset.sum_boole]  -- PORT: our `Finset.sum_boole` is `simp`\n'),
+    ('OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Exchange/TagPressure.lean',
+     '  simp [Mask.Tap, Sum.forall, Mask.tapSig, Mask.tapLoc, ha]\n',
+     '  simp [Mask.Tap, Sum.forall, Mask.tapSig, Mask.tapLoc, ha]\n  exact fun _ _ b => (he b.1).elim b.2  -- PORT: our `simp` leaves the empty sigma type; `he` makes it vacuous\n'),
 ]
 IMP = re.compile(r'^((?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?)(\S+)(.*)$')
 def exists(mod):

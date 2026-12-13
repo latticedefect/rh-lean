@@ -117,6 +117,7 @@ private lemma peel (i : ι) (a : Pair) (ha : ∀ j, (M i).head j = a)
   intro Y _ V f _
   rw [mask, maskSide, addTaps_embeds_iff, addTap_embeds_iff]
   simp [Mask.Tap, Sum.forall, Mask.tapSig, Mask.tapLoc, ha]
+  exact fun _ _ b => (he b.1).elim b.2  -- PORT: our `simp` leaves the empty sigma type; `he` makes it vacuous
 
 -- Move that exchange system through the remaining family.
 -- Same Yoneda argument and row swap as press_masks_masks_comm.

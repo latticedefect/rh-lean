@@ -2,6 +2,7 @@ module
 
 public import OAI.NumberTheory.Transcendence.Arith.Place.Product
 public import Mathlib.NumberTheory.Height.NumberField
+public import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 /-! # Height budgets and denominators in number fields
 
