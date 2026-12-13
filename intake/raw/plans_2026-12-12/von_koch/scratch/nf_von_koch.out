@@ -1,0 +1,8 @@
+Q(i): disc -4; (1) max |a(n)log n - sum| (n<=300) = 2.78e-17; (2) max |log N(lcm) - psi_K| (x<=60) = 5.55e-17; (3) max |psi_K - psi - psi_chi| = 0.00e+00
+    (4) psi_K(10^6) = 998750.8; max |psi_K(x)-x|/(sqrt x log**_sage_const_2  x) on jumps: all x>=3 0.6800, x>=10^5 0.00984
+Q(sqrt5): disc 5; (1) max |a(n)log n - sum| (n<=300) = 1.39e-17; (2) max |log N(lcm) - psi_K| (x<=60) = 5.55e-17; (3) max |psi_K - psi - psi_chi| = 0.00e+00
+    (4) psi_K(10^6) = 999730.8; max |psi_K(x)-x|/(sqrt x log**_sage_const_2  x) on jumps: all x>=3 0.6800, x>=10^5 0.00965
+Q(sqrt-3): disc -3; (1) max |a(n)log n - sum| (n<=300) = 1.39e-17; (2) max |log N(lcm) - psi_K| (x<=60) = 3.47e-18; (3) max |psi_K - psi - psi_chi| = 0.00e+00
+    (4) psi_K(10^6) = 1000301.6; max |psi_K(x)-x|/(sqrt x log**_sage_const_2  x) on jumps: all x>=3 0.9095, x>=10^5 0.00863
+Q(cbrt2): disc -108; (1) 2.78e-17; (2) 2.78e-17; (3) n/a
+    (4) psi_K(10^6) = 999012.6; max |psi_K(x)-x|/(sqrt x log**_sage_const_2  x) on jumps: all x>=3 0.5780, x>=10^5 0.01935

@@ -198,3 +198,49 @@ What is still open:
 - The number-field side (OpenAI's ERH): the `lcm` identity for ideals of norm `≤ x` (`log N(lcm) = ψ_K(x)`) is
   combinatorial and buildable. ERH ⟺ `ψ_K(x) = x + O(√x log² x)` needs a Landau door and an explicit formula for `ζ_K`;
   the record has neither for general `K`.
+
+## The number-field side (Tom: "Number-field side")
+
+**Searched first.**
+- Mathlib at the pin has `NumberField.dedekindZeta` only as the L-series of the ideal counts, plus the class-number residue
+  at `1`. It has no continuation and no Euler product.
+- OpenAI's `CriticalLine` (in the record as `RH.OpenAIERH.CriticalLine`, `../openai_erh/ERHDefs.lean`) supplies, for every
+  number field, an entire `g` with `g(1) ≠ 0` and `g = (s − 1) ζ_K` on `Re s > 1`, and ERH for its strip zeros.
+- The record's Mellin toolkit (`RH.Collab.Mellin`: `mellinCont`, `differentiableOn_mellinCont`, `LSeries_eq_mellinCont`,
+  `eventually_eq_zero_of_deriv_eq_mul`, `zetaSing`) is general, not specific to `ζ`.
+
+**Files** (compiled into `.lake/von_koch_scratch/` by `build_nf.sh`):
+
+| file | Lean | statement |
+|---|---|---|
+| `NFIdealsDefs` | `idealCount`, `vonMangoldtK`, `psiK`, `lcmIdeal` | `a(n) = #{I : N(I) = n}`; `Λ_K(n) = Σ log N(P)` over primes with `N(P)^k = n`; `ψ_K(x)`; the lcm (infimum) of the nonzero ideals of norm `≤ x` |
+| `NFLcm` | **`log_absNorm_lcmIdeal`** | `log N(lcm_x) = ψ_K(x)` for `x ≥ 1`: the number-field form of `log lcm(1..N) = ψ(N)`; the lcm is `Π_P P^{⌊log x / log N(P)⌋}` |
+| `NFConv` | **`idealCount_mul_log`** | `a(n) log n = Σ_{d ∣ n} Λ_K(d) a(n/d)`: unique factorization of ideals as a convolution |
+| `NFZeta` | `LSeriesSummable_idealCount`, `LSeriesSummable_of_convolution`, **`deriv_eq_of_convolution`** | `ζ_K` and `L(Λ_K)` converge absolutely on `Re s > 1`; every `g = (s − 1)ζ_K` there has `g' = g (1/(s − 1) − L(Λ_K))`, i.e. `−ζ_K'/ζ_K = L(Λ_K)` |
+| `NFDoor` | **`ne_zero_of_psum_bound`** | the analytic door for any Dirichlet series: if `g` is entire, `g(1) ≠ 0`, `g' = g (1/(s−1) − L(Λ))` on `Re > 1`, and `Σ_{n ≤ x}(Λ(n) − 1) = O(x^{½+ε})`, then `g ≠ 0` on `Re > ½ + ε` (from the record's Mellin toolkit) |
+| `NFVonKoch` | `PsiBoundK`, `LcmBoundK`, `lcmBoundK_iff_psiBoundK`, `psum_isBigO` | von Koch's bound for `K` in the `ψ` and lcm forms, which are the same |
+| | **`ne_zero_of_lcmBoundK`** | **von Koch's door for every number field**: `|log N(lcm_x) − x| ≤ C √x log² x` keeps every entire continuation of `(s − 1)ζ_K` with `g(1) ≠ 0` zero-free on `Re s > ½` |
+| | `zeroFree_of_lcmBoundK` | with OpenAI's `CriticalLine` for the continuation alone, the lcm bound gives the zero-free half-plane |
+
+The proofs of `NFLcm`, `NFConv` and `NFZeta` were filled by three Opus agents, one file each, against statements and
+skeletons written and compiled here first. `NFDoor` and `NFVonKoch` were written here.
+
+**Quick test** (`scratch/nf_von_koch.sage` → `.out`, Sage, 57 s; not a receipt), for `ℚ(i)`, `ℚ(√5)`, `ℚ(√−3)` and `ℚ(∛2)`:
+- the convolution identity holds for `n ≤ 300` to `3·10⁻¹⁷`;
+- `log N(lcm) = ψ_K` holds at `x = 2, 5, 12, 30, 60`, with the lcm taken by brute force over all ideals, to `6·10⁻¹⁷`;
+- for the three quadratic fields, `ψ_K(x) = ψ(x) + ψ(x, χ_D)` exactly (error 0), because `ζ_K = ζ · L(χ_D)`;
+- `max |ψ_K(x) − x| / (√x log² x)` is below 0.02 for `10⁵ ≤ x ≤ 10⁶` in all four (0.68–0.91 over all `x ≥ 3`, at small `x`).
+
+**Structure.**
+- **The lcm.** The lcm of the ideals of norm `≤ x` is the number-field counterpart of the lcm of the effective divisors of
+  degree `≤ n` on a curve. Primes `P` with `N(P) = p^f` play the role of places of degree `f`. Its log-norm is `ψ_K(x)`
+  exactly as the divisor's degree is `Σ_{m ≤ n} N_m`.
+- **Quadratic fields.** `Λ_K(n) = Λ(n)(1 + χ_D(n))`: split primes count twice, inert primes enter at `p²`, and the Frobenius
+  splitting is the character.
+
+**Not built.**
+- **The converse, ERH ⇒ the lcm bound.** This is the arithmetic content of OpenAI's theorem: the lcm of the ideals of norm
+  `≤ x` has log-norm `x + O(√x log² x)` for every number field. It needs the explicit formula for `ζ_K` (zero counting,
+  truncated Perron); neither the record nor Mathlib has it. For quadratic `K` it would follow from `ψ_K = ψ + ψ_χ` and the
+  record's `RH.ExplicitPull.psi_grh_bound` at the conductors `1` and `|D|`, once the outside tree is back in the checkout.
+- **The other half of ERH from the bound.** `Re s < ½` needs the functional equation of `ζ_K`, which is not in Mathlib.
