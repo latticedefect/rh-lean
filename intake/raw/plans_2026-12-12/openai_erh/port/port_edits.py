@@ -110,7 +110,7 @@ EDITS = [
      '    induction z with\n    | zero =>  -- PORT: our `TensorProduct.induction_on` has a zero case; `r 0 = 0` from `smul` at 0\n      have h := hr.smul 0 0\n      simp at h\n      simp [h]\n    | tmul x y => exact hb ..'),
     ('OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean',
      '  convert hv using 1\n  · ring\n  · unfold cost; ring_nf\n',
-     '  convert hv using 1\n  · unfold cost; ring_nf  -- PORT: our `convert` orders the two goals the other way\n  · ring\n'),
+     '  convert hv using 1\n  all_goals first | rfl | ring1 | (unfold cost; ring_nf)  -- PORT: our `convert` also leaves an `LE` instance equation, and orders the goals differently\n'),
     ('OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostPacket.lean',
      '    simp [Fintype.sum_prod_type, post, charge, postAt_apply, oneAmt, -Fintype.sum_option]\n',
      '    simp [Fintype.sum_prod_type, post, charge, postAt_apply, oneAmt, -Fintype.sum_option, -Finset.sum_boole]  -- PORT: our `Finset.sum_boole` is `simp`\n'),

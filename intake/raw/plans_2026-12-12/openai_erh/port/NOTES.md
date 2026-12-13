@@ -38,6 +38,13 @@ This is the precedent of `../../glued_genus/grh_port/` and `plans_2026-11-21/alp
   - `macro` in `ExtendedRiemannHypothesis/Resonance/Geometry/Tactic`.
 
   They sit in the cones of `ArithmeticBound` and `GainLowerBound`.
+  - `Tensor/Diagonal/BoundCore` and `Tensor/Diagonal/Bound` were read end to end before node 3.
+    - `BoundCore`'s `opaque evalBundle` has a value and only blocks evaluation of huge numbers during unfolding; it is not
+      an axiom.
+    - `Bound` is a `meta` tactic, `diag_bound`, that builds proof terms from `BoundCore`'s lemmas; the kernel checks them.
+      It does no IO and changes nothing in the environment.
+    - Flag: `Bound` uses `partial def` (`num?`, the mutual `derive`) in that tactic code. CLAUDE.md bans `partial def` in
+      filed proofs. Here it is compile-time code; no proof term contains it.
 - 12 files raise `maxHeartbeats`, and 3 set a `backward` option.
 
 ## Build
@@ -69,6 +76,15 @@ restartable and writes `build_status.txt`, `build_times.tsv` and `build_failures
 - The shim's `ite_eq_*` / `dite_eq_*` take the `Decidable` instance as an implicit argument, as core's `if_pos` does, with
   their argument names `t`, `e`. Their goals carry classical instances that our instance search would not find. The shim
   also has `logDeriv_fun_mul`, `logDeriv_fun_prod` (our `logDeriv_mul`, `logDeriv_prod`).
+- Node 3 needed more of the same kinds of repair:
+  - shim names `Finset.prod_le_one₀`, `Finset.one_le_prod₀`, `AddSubgroup.isClosed_of_discreteTopology`,
+    `Finsupp.mapDomain_apply_of_injective`, `MvPolynomial.monomial_mul_monomial`, `Complex.isIntegral_I`;
+  - `IsNonarchimedean.apply_natCast_le_one` / `apply_intCast_le_one` take no side-condition arguments on our pin;
+  - their one-argument monoid `Finset.prod_le_prod` is our `prod_le_prod'`;
+  - `Mathlib.Analysis.Normed.Module.Seminorm.Basic` is our `Mathlib.Analysis.Seminorm`;
+  - their abbrev `MvPolynomial.coeff` is Mathlib's on our pin, so it is dropped;
+  - tactic drift: `gcongr` side goals, `convert` goal order and an extra `LE` instance goal, `Finset.sum_boole` being
+    `simp`, an empty sigma type left by `simp`, and `IsSeminorm` zero cases proved from `smul` at 0.
 - No statement or definition is edited.
 
 ## Progress, node by node
@@ -84,3 +100,8 @@ restartable and writes `build_status.txt`, `build_times.tsv` and `build_failures
    the 184 carry 55 `-- PORT:` lines. Their `heckeCriticalStrip_of_criticalLine : CriticalLine → HeckeCriticalStrip` and
    `artinCriticalStrip_of_criticalLine : CriticalLine → ArtinCriticalStrip` depend on axioms
    `[propext, Classical.choice, Quot.sound]` (`.lake/oai_port_scratch/CheckStrip.lean`).
+4. **`ArithmeticBound`: discharged in the port.** 488/488 modules build: its 487 and the shim. 134 of the 487 carry 154
+   `-- PORT:` lines. Their `OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound : ArithmeticBound` depends on
+   axioms `[propext, Classical.choice, Quot.sound]` (`.lake/oai_port_scratch/CheckArith.lean`). The first attempt ran 10
+   jobs and the machine ran out of memory, with other sessions building too. `build.py` is now run with 4 jobs.
+5. `GainLowerBound`: not started. 557 files; three of the compile-time-code files are in its cone.
