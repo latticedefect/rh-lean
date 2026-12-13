@@ -79,3 +79,38 @@ Exact `ψ` from a sieve to `10⁷`, the sup over each `[N, N+1)` taken at its tw
 - `max (x − ψ(x))/√x = 1.125` (at `x = 4`).
 
 Consistent with the bound; it says nothing about the asymptotic.
+
+## The function-field reading (Tom: "we're not trying to solve Riemann its already proved we are hunting for shtukas and deep underlying number theory")
+
+Read as structure rather than as a door, von Koch's `lcm` criterion is the shadow over `ℚ` of an exact function-field
+identity. Its error term is the record's exponent ladder (`a^x + b^x`, `ab = ℓ`, the rung on the exponent), summed over the
+rungs.
+
+- **Over a curve `C/F_q`.** Let `L_n` be the lcm of all effective divisors of degree `≤ n`, i.e. `Σ_v ⌊n/deg v⌋ v`. Then
+  `deg L_n = Σ_{m ≤ n} #C(F_{q^m})`. With Frobenius eigenvalues in pairs `a, b = q/a` (`Fr·Ver = q`, the record's
+  `ESWeilDatum`), the error is exact:
+  `deg L_n − Σ_{m ≤ n}(q^m + 1) = −Σ_{m ≤ n} Σ_pairs (a^m + b^m)`, i.e. minus the ladder summed over the rungs `m ≤ n`.
+  Weil, `|a| = √q` (the light cone), makes it `O(√(q^n))` with no `log²`: von Koch with `x = q^n`. The record has
+  Stepanov's bound for hyperelliptic curves, `|q − #{y² = f(x)}| < 5 deg f · √q` over every `F_q` with `q > 6 deg f`
+  (`riemann_hypothesis_hec_vendored`, `Vendor/Nov01/RiemannHypothesisHEC.lean:577`). Applied over `F_{q^m}` for all large
+  `m`, it gives `|a| = √q`; that step is not in Lean.
+- **Over `ℚ`.** The same shape with the zeros as eigenvalues: `ψ(x) − x = −Σ_ρ x^ρ/ρ`. The pair `x^ρ + x^{1−ρ}` with product
+  `x` is the paper's "spin cell" `tr Ψ_k(x)` (p.16), with the rung `x` continuous. Spec `ℤ` has no curve and no Frobenius,
+  which is why the shtuka question is what supplies `a, b` there.
+
+Quick test (`scratch/ff_von_koch.sage` → `.out`, `scratch/ff_angles.sage` → `.out`; Sage, 6 s; not receipts):
+- **`F_q[t]` (genus 0).** `deg lcm(all monic polynomials of degree ≤ n) = q + q² + ⋯ + q^n` exactly, for
+  `q = 2, 3, 4, 5, 7` and `n ≤ 30` (from the irreducible counts), and by brute-force lcm for `q = 2, n ≤ 7` and `q = 3, n ≤ 4`.
+  Genus 0 has no eigenvalues, so the error is zero.
+- **The curve `y² = x⁵ + 2x + 1` over `F_3` (genus 2).** All four `|α|/√3 = 1`, in 2 pairs with `ab = 3`.
+  - For `n = 2, 4, …, 14` the error equals minus the ladder sum exactly: 8, 0, 53, −225, 188, 0, 3788.
+  - `|error|/√(3^n)` stays at or below 2.78. The Weil bound `2g Σ q^{m/2}` allows 9.46.
+  - The zeros at `n = 4, 12` are cancellations in the sum. The angles (0.7727π, 0.5352π) are not rational, and the curve is
+    not supersingular.
+- **The golden field showed up unasked.** The curve's `T = Fr + Ver` satisfies `t² + 3t + 1 = 0` (discriminant 5). Its
+  eigenvalues are `−φ²` and `−φ⁻²`, so `ℤ[T] = ℤ[φ]`: this Jacobian has real multiplication by the golden ring. The curve
+  was picked as the first squarefree quintic tried, not for this. Not followed further; the record's golden route is
+  `ℚ(√5)` (`RH.Golden`, the icosian levels).
+
+Not built: a Lean statement of the function-field identity (`deg L_n = Σ_{m ≤ n} N_m`, and its error as the ladder sum). Its
+bound would come from the record's HEC theorem.

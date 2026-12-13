@@ -1,0 +1,16 @@
+(a) q = 2: deg lcm(monic polys of degree <= n) == q + ... + q^n for n <= 30: True
+(a) q = 3: deg lcm(monic polys of degree <= n) == q + ... + q^n for n <= 30: True
+(a) q = 4: deg lcm(monic polys of degree <= n) == q + ... + q^n for n <= 30: True
+(a) q = 5: deg lcm(monic polys of degree <= n) == q + ... + q^n for n <= 30: True
+(a) q = 7: deg lcm(monic polys of degree <= n) == q + ... + q^n for n <= 30: True
+(a) brute force q = 2, n <= 7: lcm degree == q + ... + q^n
+(a) brute force q = 3, n <= 4: lcm degree == q + ... + q^n
+(b) curve y^2 = x^5 + 2*x + 1 over F_3, genus 2; |alpha_i| / sqrt q = [1.0, 1.0, 1.0, 1.0]
+    Frobenius pairs (a, q/a): 2  a*b = q for each: True
+    n =  2: deg L_n = 22, error = 8, minus the ladder sum over rungs = 8.000000, |error| / sqrt(q^n) = 2.6667, Weil bound / sqrt(q^n) = 6.3094
+    n =  4: deg L_n = 124, error = 0, minus the ladder sum over rungs = -0.000000, |error| / sqrt(q^n) = 0.0000, Weil bound / sqrt(q^n) = 8.4125
+    n =  6: deg L_n = 1151, error = 53, minus the ladder sum over rungs = 53.000000, |error| / sqrt(q^n) = 1.9630, Weil bound / sqrt(q^n) = 9.1136
+    n =  8: deg L_n = 9623, error = -225, minus the ladder sum over rungs = -225.000000, |error| / sqrt(q^n) = 2.7778, Weil bound / sqrt(q^n) = 9.3473
+    n = 10: deg L_n = 88770, error = 188, minus the ladder sum over rungs = 188.000000, |error| / sqrt(q^n) = 0.7737, Weil bound / sqrt(q^n) = 9.4252
+    n = 12: deg L_n = 797172, error = 0, minus the ladder sum over rungs = -0.000000, |error| / sqrt(q^n) = 0.0000, Weil bound / sqrt(q^n) = 9.4511
+    n = 14: deg L_n = 7178254, error = 3788, minus the ladder sum over rungs = 3788.000000, |error| / sqrt(q^n) = 1.7321, Weil bound / sqrt(q^n) = 9.4598
