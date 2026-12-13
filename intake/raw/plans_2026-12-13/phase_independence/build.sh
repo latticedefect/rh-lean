@@ -13,15 +13,14 @@
 # Congruence691, Cyclotomic16, Rank16Reduction, Rank16Holonomy, Rank16Count, Rank16MassGap, UnitaryTransfer), shtuka_rungs'
 # ShtukaFamily and ShtukaRungs, openai_erh's ERHNodes and ERHDoors and alpoge_statements' Compare and CompareKerr (against the
 # tree's Vendor.Whole.Dec12.OpenaiErh.ERHDefs, which ShtukaRungs imports: the copies built earlier against the bare ERHDefs
-# would declare RH.OpenAIERH.CriticalLine twice). Already built elsewhere: .lake/shtuka_rungs_scratch (SSGenus, MyersPerry;
-# shtuka_rungs/build.sh), .lake/glued_genus_scratch (HeckeTouch, Ladder, KerrOrbits, GenusHalfStep, ErgoTemp; glued_genus's
-# script), .lake/intake_build_fltram, _bram, _ymnewer, .lake/alpoge_scratch (KerrOfRH), OpenAI's port in .lake/oai_port_scratch
-# (plans_2026-12-12/openai_erh/port/build.py; its Comparison.CriticalLine is compiled there by this script if missing) and the
-# tree modules Vendor.Whole.Dec12.OpenaiErh.* (`lake build`). This folder's build goes first on the search path (the
-# glued_genus scratch holds older copies of OAIStatements and PhaseIndependence); the port goes before the lake path (the
-# tree's OAIPort lib, `.lake/build/lib/lean/OAI/`, is partly built, and Lean takes the first root holding an `OAI` folder) and
-# before openai_erh_scratch (the file system is case-insensitive: openai_erh_scratch/oai would answer for `OAI.*`), and
-# openai_erh_scratch goes last (its Vendor/ folder would hide the tree's).
+# would declare RH.OpenAIERH.CriticalLine twice; the tree's ERHDefs is now aliases of the port's definitions). Already built
+# elsewhere: .lake/shtuka_rungs_scratch (SSGenus, MyersPerry; shtuka_rungs/build.sh), .lake/glued_genus_scratch (HeckeTouch,
+# Ladder, KerrOrbits, GenusHalfStep, ErgoTemp; glued_genus's script), .lake/intake_build_fltram, _bram, _ymnewer,
+# .lake/alpoge_scratch (KerrOfRH), and in the tree (`lake build` each): Vendor.Whole.Dec12.OpenaiErh.*, and OpenAI's port
+# (the OAIPort lib, Ports/OpenaiErh) modules OAI.NumberTheory.ExtendedRiemannHypothesis.{Comparison.CriticalLine,
+# LFunction.CriticalStrip, Primes.Theorem, Primes.Digit.Exists, Activation.Theorem}. This folder's build goes first on the
+# search path (the glued_genus scratch holds older copies of OAIStatements and PhaseIndependence). No port or openai_erh
+# scratch is on the path: their `OAI` and `Vendor` folders would answer for the tree's (the file system is case-insensitive).
 # Outputs: <module>.out, axioms.out.
 # Usage (repository root): sh intake/raw/plans_2026-12-13/phase_independence/build.sh
 cd "$(dirname "$0")/../../../.."
@@ -30,8 +29,7 @@ D=intake/raw/plans_2026-12-13/phase_independence
 B=.lake/phase_independence_scratch
 mkdir -p $B
 P="$R/$B:$R/.lake/shtuka_rungs_scratch:$R/.lake/glued_genus_scratch:$R/.lake/intake_build_fltram:$R/.lake/intake_build_bram"
-P="$P:$R/.lake/oai_port_scratch:\$LEAN_PATH:$R/.lake/intake_build_ymnewer:$R/.lake/alpoge_scratch"
-P="$P:$R/.lake/openai_erh_scratch/oai:$R/.lake/openai_erh_scratch"
+P="$P:\$LEAN_PATH:$R/.lake/intake_build_ymnewer:$R/.lake/alpoge_scratch"
 dep() { # dep <folder under intake/raw> <module> <memory cap in MB>
   lake env sh -c "LEAN_PATH=$P lean -M $3 -j 2 --root=intake/raw/$1 -o $B/$2.olean -i $B/$2.ilean intake/raw/$1/$2.lean" \
     > $B/$2.log 2>&1
@@ -40,12 +38,6 @@ dep() { # dep <folder under intake/raw> <module> <memory cap in MB>
 dep plans_2026-11-08/golden_residue GoldenResidue 10000
 dep plans_2026-12-12/glued_genus GluedGenus 16000
 dep plans_2026-12-13/rank16_holonomy Rank16Defs 10000
-PS=intake/raw/plans_2026-12-12/openai_erh/port/src; PO=$R/.lake/oai_port_scratch
-CL=OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/CriticalLine
-if [ ! -f $PO/$CL.olean ]; then
-  lake env sh -c "LEAN_PATH=$PO:\$LEAN_PATH lean -M 16000 --tstack=400000 -DautoImplicit=false --root=$PS -o $PO/$CL.olean -i $PO/$CL.ilean $PS/$CL.lean" > /dev/null 2>&1
-  echo "== port $CL (compiled into .lake/oai_port_scratch): exit $?"
-fi
 for M in OAIStatements PhaseIndependence PrimeTouch GoldenWick PhaseJoins AngleValuation DeltaAngles; do
   t0=$(date +%s)
   lake env sh -c "LEAN_PATH=$P lean -M 10000 -j 2 --root=$D -o $B/$M.olean -i $B/$M.ilean $D/$M.lean" > $D/$M.out 2>&1
