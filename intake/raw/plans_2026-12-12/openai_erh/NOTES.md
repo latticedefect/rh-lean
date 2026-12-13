@@ -41,10 +41,13 @@ This follows Tom's rule for outside proofs:
 | `ERHDoors.lean` | the ideals and primes of `𝓞 ℚ` (`cardinality_ideals_rat`, `dedekindZeta_rat`, `absNorm_prime`, `primeEquiv`); doors (a), Hecke → Dirichlet, (b), Dirichlet → RH, Masullo at every `K`; the doors applied to the nodes | `ERHDoors.out`: empty |
 | `GoldenDoor.lean` | door (c) at `RH.GoldenResidue.K` | `GoldenDoor.out`: empty |
 | `RootCheck.lean` | door (b) typed by `type_of% @RH.generalized_riemann_hypothesis` | `RootCheck.out`: empty |
-| `Axioms.out` | `#print axioms` for all 24 declarations | 14 on `[propext, Classical.choice, Quot.sound]`; the 4 nodes and the 6 node applications add `sorryAx` |
+| `Axioms.out` | `#print axioms` for every theorem of the folder (75) | 59 on `[propext, Classical.choice, Quot.sound]`; the 8 nodes (`ERHNodes`, `ERHUnder`) and their 8 applications add `sorryAx` |
 | `scratch/` | quick tests: `ratzeta_try.lean`, `eulerfactors_port_try.lean` (their definitions compile as is), `hecke_door_try.lean` | — |
 | `ERHUnder.lean` | their four inputs of Theorem 1.1 as nodes; their `critical_line_of_comparison` to our `CriticalLine` and to RH | `ERHUnder.out`: the four `sorry` warnings |
 | `port_layer.py` | compiles their 40-module statement layer from `sources/lean` on our pin (three `-- PORT:` edits) | their modules under `.lake/openai_erh_scratch/oai/` |
+| `CountJoin`, `LevelJoin`, `AlpoLevel`, `GmJoin`, `ExcessJoin` | the join of their Frobenius-class count with Dirichlet characters and Alpöge's level (`NODES.md`) | each `.out` empty |
+| `OneSitePrice`, `ManySitePrice`, `ManySiteLevelZ` | LevelZ in their tensor prices (`NODES.md`) | each `.out` empty |
+| `ARITHMETIC_BOUND.md`, `reading/` | their `ArithmeticBound` proof read in four parts, set against these files | — |
 
 ## The chain, from Lean
 
@@ -379,10 +382,13 @@ through the cusp positivity.
 - **What separates them, all explicit.** The prime powers (`powerPart`), the primes dividing `N` under primitive characters
   (`boundary`), and the main terms `y·L′/L(1, ·)` and `Gz`.
 
-**What it said before it was written.** Alpöge's `(Level.cyc ψ).Gm` and OpenAI's `primeWeight` sums for `K` = the fixed
-field of `ker ψ` are the same Frobenius-class count up to normalisation. A Lean door would state that equality, so that OpenAI's `Excess`
-and Alpöge's `WindowBound` read as the two opposite inequalities on it. Through the shtuka, the count is the trace of Hecke
-on the level's Eisenstein part. Not written; it needs `alpo_skeleton` rebuilt next to the ported layer.
+**The excess itself, in characters** (`ExcessJoin.lean`, standard axioms; Tom: "write the door from BandExcess to the
+character sums"). On `ℚ(ζ_N)`, once `N b² < X` (every large scale), `s.Excess σ_a⁻¹` holds iff for every `t ∈ H`:
+`log q / φ(N) + b / m ≤ Re(φ(N)⁻¹ Σ_χ χ(a)⁻¹ Σ_{p ∈ core.primes (t / X)} χ(p) dLog p)`
+(`excess_iff_charSums_of_large`). So OpenAI's lower bound is written on the same character sums as the rest of the join,
+with their weight `dLog` and a band of primes in place of Alpöge's Riesz weight and `p ≤ y`. Moving between the two weights
+and cut-offs is not written.
+- Through the shtuka, the count is the trace of Hecke on the level's Eisenstein part. That is a reading.
 
 ## LevelZ inside the tensor geometry (Tom: "like why are we not using the tensor geometry to proove this", "Start it")
 

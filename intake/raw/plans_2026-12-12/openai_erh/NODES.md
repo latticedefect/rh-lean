@@ -146,6 +146,25 @@ They sit in their own namespaces, with Mathlib imports only.
   - `cyc_o`: the level's order is `ord ψ.χ`.
   - `sumLamChi_of`: Alpöge's sum is ours plus `boundary`.
 
+### The prime excess in characters (`ExcessJoin.lean`; Tom: "write the door from BandExcess to the character sums")
+
+No `sorry`; all 4 theorems are on `[propext, Classical.choice, Quot.sound]` (`ExcessJoin.out` empty). They are stated on
+OpenAI's ported `Band`, `Scale`, `BandExcess` and `Scale.Excess` (`Primes/Excess.lean`), at `K = ℚ(ζ_N)`.
+- `bandWeight_eq_charSums`: if the band's primes at `t` are prime to `N`, the band weight of `primeWeight σ_a` is
+  `φ(N)⁻¹ Σ_χ χ(a)⁻¹ Σ_{p ∈ B.primes t} χ(p) dLog p`. It applies `primeWeight_eq_charSums` to the band's primes.
+- `excess_iff_charSums`: if every band of the scale has only primes prime to `N`, then `s.Excess σ_a⁻¹` holds iff, for every
+  `t ∈ H`, `log q / φ(N) + b / m ≤ Re(φ(N)⁻¹ Σ_χ χ(a)⁻¹ Σ_{p ∈ core.primes (t / X)} χ(p) dLog p)`. Their `[K : ℚ]` is
+  `φ(N)` by Mathlib's `IsCyclotomicExtension.Rat.finrank`.
+- `bandPrimes_coprime_of_large`: if `N b² < X`, every prime in every band of the scale exceeds `N`. The core and `H` lie in
+  `[1/b, b]`, so `p ≥ X / b²`.
+- `excess_iff_charSums_of_large`: the iff when `N b² < X`, with no coprimality hypothesis. `X = m² b¹⁰⁰` with `m = b^J`, so
+  this holds at every large scale for a fixed `N`.
+
+**What it gives.** OpenAI's `PrimeTarget` (frequently, an excess at one Galois `K`) and `ArithmeticBound` (eventually, the
+excess forces the gain down) read at `ℚ(ζ_N)` as statements about one band inequality on Dirichlet character sums with
+OpenAI's weight `dLog p = (p − 1)/p² · log p`. The trivial character carries the main term, about `core.logLength / φ(N)`;
+the rest has to supply `b / m`. That split is a reading, not a theorem here.
+
 ## LevelZ in OpenAI's tensor geometry (`OneSitePrice.lean`, namespace `RH.OpenAIERH.Tensor`; Tom: "Start it")
 
 No `sorry`; all 8 theorems are on `[propext, Classical.choice, Quot.sound]`. It is stated on OpenAI's ported `FlexPrice`

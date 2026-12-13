@@ -83,8 +83,10 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       critical_line_of_comparison; OPEN here: dedekindZeta_criticalLine, heckeCriticalStrip_of_criticalLine, heckeOfDirichlet,
       and their four inputs PrimeTarget, HasDigitPrimes, ArithmeticBound, GainLowerBound (all proved in their tree); joins: their
       Frobenius-class count = Dirichlet character sums (CountJoin, LevelJoin) = Alpöge's Gm at Level.cyc plus named terms
-      (GmJoin.gm_cyc_eq); with plans_2026-12-13/twin_gold_fqt (RH.TwinGoldFqt.windowed_pole, dictionary): the pole argument
-      of Lichtman's F_q[T] twin primes and the windowed Landau step are one statement in two coordinates (α = q^ρ, x = q^s)
+      (GmJoin.gm_cyc_eq); their prime excess Scale.Excess σ_a⁻¹ on ℚ(ζ_N) is a band inequality on those character sums with
+      weight dLog at every t ∈ H, once N b² < X (ExcessJoin.excess_iff_charSums_of_large); with plans_2026-12-13/twin_gold_fqt
+      (RH.TwinGoldFqt.windowed_pole, dictionary): the pole argument of Lichtman's F_q[T] twin primes and the windowed Landau
+      step are one statement in two coordinates (α = q^ρ, x = q^s)
     ← RH.ProfileZ.everyCharacter_of_profiles (intake, standard axioms): natural-number distance profiles with the level's
       twisted inequalities on windows, OPEN (profile_on_windows); exact by sz_eq_sum_moebius (Sz = Σ μ(j) Sl(x/j)), and
       riemannHypothesis_of_moebius_bound: a one-sided bound on that smoothed Möbius sum gives RH through the sealed GzDoor

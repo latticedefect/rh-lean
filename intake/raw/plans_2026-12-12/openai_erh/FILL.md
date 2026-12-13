@@ -76,7 +76,9 @@ What the pieces say:
     Riesz-weighted cumulative sum, above its main term at one point `x`. `BandExcess` needs an unweighted sum over a union
     of short multiplicative intervals (total log length about `log q`), above its main term by `b⁵¹X^{−1/2}`, at every
     dilation in `H`, at scales `b = q^k`. A search of the indexes for persistent, band or short-interval excess found
-    nothing.
+    nothing. On `ℚ(ζ_N)` the target is now a Lean statement on character sums: `ExcessJoin.excess_iff_charSums_of_large`
+    rewrites `s.Excess σ_a⁻¹` as `log q / φ(N) + b / m ≤ Re(φ(N)⁻¹ Σ_χ χ(a)⁻¹ Σ_{p in the band} χ(p) dLog p)` at every
+    `t ∈ H` (standard axioms). (P2) is unchanged.
   - **(P3)** for `K ≠ ℚ`: Frobenius-weighted prime sums, `FrobAnalytic K`, and Hecke `L`-functions of cyclic
     subextensions. None of these is in the record.
 
