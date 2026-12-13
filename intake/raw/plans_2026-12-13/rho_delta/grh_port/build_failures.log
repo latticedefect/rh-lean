@@ -1,0 +1,384 @@
+== Lib.Adelic.Hecke.ClassMean (exit 1, 52 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Adelic/Hecke/ClassMean.lean:55:17: error: Application type mismatch: The argument
+  a
+has type
+  G
+of sort `Type u_1` but is expected to have type
+  ?m.72 ∈ Γ
+of sort `Prop` in the application
+  And.intro a
+== Lib.Adelic.Adeles.LocalComponents (exit 1, 64 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Adelic/Adeles/LocalComponents.lean:73:2: error(lean.unknownIdentifier): Unknown constant `IsConcreteLE.le_iff`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Adelic/Adeles/LocalComponents.lean:75:80: error: `grind` failed
+case grind
+E : Type u_1
+inst : Field E
+inst_1 : NumberField E
+n : Type u_2
+inst_2 : Fintype n
+inst_3 : NumberField.IsCMField E
+S T : Set (FinPlace E)
+h : S ⊆ T
+h_1 : ¬supportedOn n S ≤ supportedOn n T
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] NumberField E
+    [prop] NumberField.IsCMField E
+    [prop] S ⊆ T
+    [prop] ¬supportedOn n S ≤ supportedOn n T
+    [prop] (S ⊆ T) = ∀ x ∈ S, x ∈ T
+  [eqc] True propositions
+    [prop] CharZero E
+    [prop] NumberField E
+    [prop] NumberField.IsCMField E
+    [prop] S ⊆ T
+    [prop] (S ⊆ T) = ∀ x ∈ S, x ∈ T
+    [prop] ∀ x ∈ S, x ∈ T
+  [eqc] False propositions
+    [prop] supportedOn n S ≤ supportedOn n T
+  [ematch] E-matching patterns
+    [thm] Set.subset_def: [@LE.le _ _ #1 #0]
+    [thm] local_0: [@Membership.mem `[IsDedekindDomain.HeightOneSpectrum
+           (NumberField.RingOfIntegers
+             E)] `[Set
+           (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E))] `[Set.instMembership] `[S] #1]
+    [thm] local_0: [@Membership.mem `[IsDedekindDomain.HeightOneSpectrum
+           (NumberField.RingOfIntegers
+             E)] `[Set
+           (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E))] `[Set.instMembership] `[T] #1]
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] Set.subset_def ↦ 1
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Adelic/Adeles/LocalComponents.lean:80:80: error: `grind` failed
+case grind.1.1.1.1.1
+E : Type u_1
+inst : Field E
+inst_1 : NumberField E
+n : Type u_2
+inst_2 : Fintype n
+inst_3 : NumberField.IsCMField E
+S : Set (FinPlace E)
+h : ¬supportedOn n (S ∪ star ⁻¹' S)ᶜ = trivialOn n S
+w : Gf E n
+h_1 : (w ∈ supportedOn n (S ∪ star ⁻¹' S)ᶜ) = (w ∉ trivialOn n S)
+left : w ∈ supportedOn n (S ∪ star ⁻¹' S)ᶜ
+right : w ∉ trivialOn n S
+w_1 : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers E)
+h_4 : ¬(w_1 ∈ S → (atPlace w_1) w = 1)
+w_2 : n
+h_5 : ¬∀ (j : n), ↑((atPlace w_1) w) w_2 j = ↑1 w_2 j
+w_3 : n
+h_7 : ¬↑((atPlace w_1) w) w_2 w_3 = ↑1 w_2 w_3
+left_1 : star (star w_1) ∈ (S ∪ star ⁻¹' S)ᶜ
+right_1 : star (star w_1) ∉ S ∪ star ⁻¹' S
+w_4 : n
+h_9 : ¬∀ (j : n), ↑((atPlace (star w_1)) w) w_4 j = ↑1 w_4 j
+w_5 : n
+h_11 : ¬↑((atPlace (star w_1)) w) w_4 w_5 = ↑1 w_4 w_5
+left_2 : star (star (star w_1)) ∈ (S ∪ star ⁻¹' S)ᶜ
+right_2 : star (star (star w_1)) ∉ S ∪ star ⁻¹' S
+w_6 : n
+h_13 : ¬∀ (j : n), ↑((atPlace (star (star w_1))) w) w_6 j = ↑1 w_6 j
+w_7 : n
+h_15 : ¬↑((atPlace (star (star w_1))) w) w_6 w_7 = ↑1 w_6 w_7
+left_3 : star (star (star (star w_1))) ∈ (S ∪ star ⁻¹' S)ᶜ
+right_3 : star (star (star (star w_1))) ∉ S ∪ star ⁻¹' S
+w_8 : n
+h_17 : ¬∀ (j : n), ↑((atPlace (star (star (star w_1)))) w) w_8 j = ↑1 w_8 j
+w_9 : n
+h_19 : ¬↑((atPlace (star (star (star w_1)))) w) w_8 w_9 = ↑1 w_8 w_9
+== Lib.DiscreteSeries.Bruhat.FloorGroups (exit 1, 63 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean:104:78: error(lean.unknownIdentifier): Unknown constant `IsConcreteLE.le_iff`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean:124:69: error: `grind` failed
+case grind
+A : Type
+inst : CommRing A
+inst_1 : StarRing A
+𝔰 : Shape
+T : 𝔰.Form A
+l : ℕ
+h : ¬unipotentBelow l ≤ besselU
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬unipotentBelow l ≤ besselU
+  [eqc] False propositions
+    [prop] unipotentBelow l ≤ besselU
+  [ematch] E-matching patterns
+    [thm] Set.subset_def: [@LE.le _ _ #1 #0]
+    [thm] mem_unipotentBelow: [@Membership.mem (@Subtype (Units _ _) _) (Subgroup (@Subtype (Units _ _) _) _) _ (@unipotentBelow #6 #5 #4 #3 #2 #1) #0]
+    [thm] mem_besselU: [@Membership.mem (@Subtype (Units _ _) _) (Subgroup (@Subtype (Units _ _) _) _) _ (@besselU #5 #4 #3 #1 #2) #0]
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean:126:79: error: `grind` failed
+case grind
+A : Type
+inst : CommRing A
+inst_1 : StarRing A
+𝔰 : Shape
+T : 𝔰.Form A
+l j : ℕ
+h : ¬unipotentBelow j ≤ unitriGroup l
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬unipotentBelow j ≤ unitriGroup l
+  [eqc] False propositions
+    [prop] unipotentBelow j ≤ unitriGroup l
+  [ematch] E-matching patterns
+    [thm] Set.subset_def: [@LE.le _ _ #1 #0]
+    [thm] mem_unipotentBelow: [@Membership.mem (@Subtype (Units _ _) _) (Subgroup (@Subtype (Units _ _) _) _) _ (@unipotentBelow #6 #5 #4 #3 #2 #1) #0]
+    [thm] mem_unitriGroup: [@Membership.mem (@Subtype (Units _ _) _) (Subgroup (@Subtype (Units _ _) _) _) _ (@unitriGroup #6 #5 #4 #3 #2 #1) #0]
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean:128:54: error: `grind` failed
+case grind
+A : Type
+inst : CommRing A
+inst_1 : StarRing A
+𝔰 : Shape
+T : 𝔰.Form A
+h : ¬Antitone unitriGroup
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬Antitone unitriGroup
+  [eqc] False propositions
+    [prop] Antitone unitriGroup
+  [ematch] E-matching patterns
+    [thm] mem_unitriGroup: [@Membership.mem (@Subtype (Units _ _) _) (Subgroup (@Subtype (Units _ _) _) _) _ (@unitriGroup #6 #5 #4 #3 #2 #1) #0]
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean:130:44: error: `grind` failed
+case grind
+A : Type
+inst : CommRing A
+inst_1 : StarRing A
+𝔰 : Shape
+T : 𝔰.Form A
+h : ¬Antitone GT
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬Antitone GT
+  [eqc] False propositions
+    [prop] Antitone GT
+  [ematch] E-matching patterns
+    [thm] mem_floorGroup: [@Membership.mem (@Subtype (Units _ _) _) (Subgroup (@Subtype (Units _ _) _) _) _ (@GT #6 #5 #4 #3 #2 #1) #0]
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean:132:49: error: `grind` failed
+case grind
+A : Type
+inst : CommRing A
+inst_1 : StarRing A
+𝔰 : Shape
+T : 𝔰.Form A
+h : ¬GT 0 = ⊤
+⊢ False
+== Lib.General.Algebra.FittingDuality (exit 1, 52 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/FittingDuality.lean:242:11: error(lean.unknownIdentifier): Unknown constant `IsConcreteLE.le_iff`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/FittingDuality.lean:242:4: error: `grind` failed
+case grind.1.2.2.1.2.1.2.2.2.2.2.1.2
+R ι : Type
+inst : CommRing R
+inst_1 : Fintype ι
+N : Submodule R (ι → R)
+J : Type u_1
+inst_2 : LinearOrder J
+I : Finset J
+v : J → ι → R
+r : J → R
+e : J
+s : Finset J
+h_1 : ∀ x ∈ s, x < e
+ih :
+  (∀ j ∈ s, ∀ (K : Submodule R (ι → R)), N ≤ K → (∀ x ∈ s, x < j → v x ∈ K) → r j • v j ∈ K) →
+    ∃ K, N ≤ K ∧ (∀ x ∈ s, v x ∈ K) ∧ ∀ d ∈ fittingIdeal K, d * s.prod r ∈ fittingIdeal N
+h :
+  (∀ (K : Submodule R (ι → R)), N ≤ K → (∀ a ∈ s, v a ∈ K) → r e • v e ∈ K) ∧
+    ∀ a ∈ s, ∀ (K : Submodule R (ι → R)), N ≤ K → (e < a → v e ∈ K) → (∀ a_4 ∈ s, a_4 < a → v a_4 ∈ K) → r a • v a ∈ K
+a : Submodule R (ι → R)
+h_2 : N ≤ a
+h_3 : ∀ x ∈ s, v x ∈ a
+h_4 : ∀ d ∈ fittingIdeal a, d * s.prod r ∈ fittingIdeal N
+h_5 :
+  ¬N ≤ a ⊔ R ∙ v e ∨
+    (¬∀ a_1 ∈ s, v a_1 ∈ a ⊔ R ∙ v e) ∨ ¬∀ d ∈ fittingIdeal (a ⊔ R ∙ v e), d * (insert e s).prod r ∈ fittingIdeal N
+h_6 : ¬∀ a_1 ∈ s, v a_1 ∈ a ⊔ R ∙ v e
+w : J
+h_8 : ¬(w ∈ s → v w ∈ a ⊔ R ∙ v e)
+w_1 : Submodule R (ι → R)
+left : N ≤ w_1
+left_1 : ∀ x ∈ s, v x ∈ w_1
+right_1 : ∀ d ∈ fittingIdeal w_1, d * s.prod r ∈ fittingIdeal N
+h_11 : r w • v w ∈ a
+w_2 : J
+h_13 : ¬(w_2 ∈ s → v w_2 ∈ a ⊔ R ∙ v e)
+h_14 : r e • v e ∈ a
+w_3 : J
+h_16 : ¬(w_3 ∈ s → w_3 < w → v w_3 ∈ a ⊔ R ∙ v e)
+h_17 : r e • v e ∈ w_1
+h_18 : r w • v w ∈ w_1
+h_19 : r w_3 • v w_3 ∈ a
+h_20 : r w_2 • v w_2 ∈ a
+h_21 : r w_2 • v w_2 ∈ w_1
+w_4 : J
+h_23 : ¬(w_4 ∈ s → w_4 < w_2 → v w_4 ∈ a ⊔ R ∙ v e)
+h_24 : r w_3 • v w_3 ∈ w_1
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ∀ x ∈ s, x < e
+    [prop] (∃ j, ¬(j ∈ s → ∀ (K : Submodule R (ι → R)), N ≤ K → (∃ x, ¬(x ∈ s → x < j → v x ∈ K)) ∨ r j • v j ∈ K)) ∨
+          ∃ K, N ≤ K ∧ (∀ x ∈ s, v x ∈ K) ∧ ∀ d ∈ fittingIdeal K, d * s.prod r ∈ fittingIdeal N
+    [prop] (∀ (K : Submodule R (ι → R)), N ≤ K → (∃ a, ¬(a ∈ s → v a ∈ K)) ∨ r e • v e ∈ K) ∧
+          ∀ a ∈ s,
+            ∀ (K : Submodule R (ι → R)),
+              N ≤ K → (e < a → v e ∈ K) → (∃ a_4, ¬(a_4 ∈ s → a_4 < a → v a_4 ∈ K)) ∨ r a • v a ∈ K
+    [prop] N ≤ a
+    [prop] ∀ x ∈ s, v x ∈ a
+    [prop] ∀ d ∈ fittingIdeal a, d * s.prod r ∈ fittingIdeal N
+    [prop] ¬N ≤ a ⊔ R ∙ v e ∨
+          (¬∀ a_1 ∈ s, v a_1 ∈ a ⊔ R ∙ v e) ∨
+            ¬∀ d ∈ fittingIdeal (a ⊔ R ∙ v e), d * (insert e s).prod r ∈ fittingIdeal N
+    [prop] N ≤ a ⊔ R ∙ v e → (∃ a_2, ¬(a_2 ∈ s → v a_2 ∈ a ⊔ R ∙ v e)) ∨ r e • v e ∈ a ⊔ R ∙ v e
+    [prop] N ≤ a → (∃ a_2, ¬(a_2 ∈ s → v a_2 ∈ a)) ∨ r e • v e ∈ a
+    [prop] a ≤ a ⊔ R ∙ v e
+    [prop] e ∈ s → v e ∈ a
+    [prop] e ∈ s → e < e
+    [prop] e ∈ s → N ≤ a → (e < e → v e ∈ a) → (∃ a_4, ¬(a_4 ∈ s → a_4 < e → v a_4 ∈ a)) ∨ r e • v e ∈ a
+    [prop] e ∈ s →
+          N ≤ a ⊔ R ∙ v e →
+            (e < e → v e ∈ a ⊔ R ∙ v e) → (∃ a_4, ¬(a_4 ∈ s → a_4 < e → v a_4 ∈ a ⊔ R ∙ v e)) ∨ r e • v e ∈ a ⊔ R ∙ v e
+    [prop] ¬∀ a_1 ∈ s, v a_1 ∈ a ⊔ R ∙ v e
+    [prop] ¬(w ∈ s → v w ∈ a ⊔ R ∙ v e)
+    [prop] w ∈ s → w < e
+    [prop] w ∈ s → N ≤ a → (e < w → v e ∈ a) → (∃ a_4, ¬(a_4 ∈ s → a_4 < w → v a_4 ∈ a)) ∨ r w • v w ∈ a
+    [prop] w ∈ s →
+          N ≤ a ⊔ R ∙ v e →
+== Lib.General.Algebra.ZerosCostDegree (exit 1, 87 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/ZerosCostDegree.lean:164:62: error: Invalid field notation: `DFunLike.coe` (coerced from `MvPowerSeries.pderiv`) has a parameter with expected type
+  MvPowerSeries ?σ ?R
+but it cannot be used
+
+Note: Field notation cannot refer to parameter `a` by name because that constant was coerced to a function
+
+Hint: Consider rewriting this application without field notation (e.g., `C.f x` instead of `x.f`)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/ZerosCostDegree.lean:165:43: warning: This simp argument is unused:
+  F.coeff_pderiv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +singlePass [← mul_prod_erase' _ i]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/ZerosCostDegree.lean:175:34: error: unsolved goals
+σ R : Type
+inst✝ : CommRing R
+f g : MvPolynomial σ R
+i : σ
+⊢ ∑ x ∈ f.support, (coeff x f * x.prod fun x x_1 ↦ ↑x_1 !) * (MvPowerSeries.coeff x) (sorry ()) =
+    ∑ m ∈ f.support, (coeff m f * m.prod fun x x_1 ↦ ↑x_1 !) * coeff m ((pderiv i) g)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/ZerosCostDegree.lean:175:43: warning: This simp argument is unused:
+  MvPowerSeries.pderiv_coe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Lib.Cohomology.Etale.BijectiveComparisons (exit 1, 41 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Etale/BijectiveComparisons.lean:166:85: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Sigma.mk` has 2 explicit field, but only 1 was provided
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Etale/BijectiveComparisons.lean:166:86: error: Application type mismatch: The argument
+  y
+has type
+  (fun X ↦ X) (E.obj x✝)
+but is expected to have type
+  C
+in the application
+  Sigma.mk y
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Etale/BijectiveComparisons.lean:167:39: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Sigma.mk` has 2 explicit field, but only 1 was provided
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Etale/BijectiveComparisons.lean:167:40: error: Application type mismatch: The argument
+  (ConcreteCategory.hom (v.app x1✝)) x2✝
+has type
+  (fun X ↦ X) ((c.φ ⋙ E).obj x1✝)
+but is expected to have type
+  C
+in the application
+  Sigma.mk ((ConcreteCategory.hom (v.app x1✝)) x2✝)
+== Lib.Shimura.ThetaNormality.NormalGeneration (exit 1, 57 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean:46:13: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `MonoidWithZeroHom.mk` has 3 explicit field, but only 2 were provided
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean:46:17: error: Application type mismatch: The argument
+  StrictMono.monotone k
+has type
+  Monotone ⇑g
+but is expected to have type
+  ZeroHom.toFun ?m.620 1 = 1
+in the application
+  MonoidWithZeroHom.mk ?m.620 ⋯
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean:47:36: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `MonoidWithZeroHom.mk` has 3 explicit field, but only 2 were provided
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean:47:40: error: Application type mismatch: The argument
+  StrictMono.monotone k
+has type
+  Monotone ⇑g
+but is expected to have type
+  ZeroHom.toFun ?m.681 1 = 1
+in the application
+  MonoidWithZeroHom.mk ?m.681 ⋯
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean:174:72: error: Application type mismatch: The argument
+  k i
+has type
+  x✝¹ ∈
+    Submodule.comap (↑↥v.valuationSubring (LinearMap.proj 0) ∘ₗ ↑↥v.valuationSubring (thetaShift (x✝² • B + B) ↑i))
+      (v.leSubmodule (B.thetaNorm v f ^ x✝² * B.thetaNorm v f))
+but is expected to have type
+  v ((fun z ↦ Complex.exp (-(((x✝² • B + B + B) ↑i) z + ((x✝² • B + B + B) ↑i) ↑i / 2))) 0) ≤
+    B.thetaNorm v f ^ x✝² * B.thetaNorm v f
+in the application
+  mul_le_mul' (k i)
+== Lib.General.LinearAlgebra.SmoothMatrices (exit 1, 90 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/LinearAlgebra/SmoothMatrices.lean:38:28: error(lean.unknownIdentifier): Unknown constant `IsConcreteLE.not_le_iff_exists`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/LinearAlgebra/SmoothMatrices.lean:37:13: error: Tactic `rcases` failed: `left✝ : ⨅ m,
+      comap S.subtype
+        ((((Algebra.lmul ℂ ((↥p →ₗ[ℂ] ↥p) × End ℂ V'))
+                (Sum.elim (fun a ↦ (A (k a), A' (j a))) (fun b ↦ (0, A' b.fst - A' b.snd.fst)) m)).genEigenspace
+            (χ m))
+          ⊤) ≤
+    (trace ℂ ↥(⨅ i, maxGenEigenspace (A (k i)) (θ i)) ∘ₗ
+        { toFun := fun x ↦ (x.1.1 * A b).restrict ⋯, map_add' := ⋯, map_smul' := ⋯ }).ker →
+  False` is not an inductive datatype
+== Lib.PadicHodge.WachKisin.HodgeFrame (exit 1, 74 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/PadicHodge/WachKisin/HodgeFrame.lean:286:59: error(lean.unknownIdentifier): Unknown identifier `order_zero_of_isUnit`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/PadicHodge/WachKisin/HodgeFrame.lean:283:33: error: unsolved goals
+p : ℕ
+inst✝ : ThePrime p
+c : Chart
+n N : ℕ
+e : p ^ n * c.e = N
+s : ↥c.S
+⊢ (↑N +
+        ((PowerSeries.map (residue (WittFq c.f)))
+            (c.seriesEquiv.symm ((c.φ ^ n) (c.seriesEquiv ↑c.unitSeries)))).order).toNat =
+    N
+== Lib.General.LinearAlgebra.BlockDiagonalDet (exit 1, 105 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/LinearAlgebra/BlockDiagonalDet.lean:29:60: error: invalid `▸` notation, the equality
+  U.norm_inv z
+has type 
+  ‖↑↑z⁻¹‖ = ‖↑↑z‖
+but neither side of the equality is mentioned in the type
+  False
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/LinearAlgebra/BlockDiagonalDet.lean:30:35: warning: aesop: failed to prove the goal after exhaustive search.
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/LinearAlgebra/BlockDiagonalDet.lean:30:35: error: could not synthesize default value for parameter 'ha' using tactics
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/LinearAlgebra/BlockDiagonalDet.lean:30:35: error: unsolved goals
+n : Type
+inst : Fintype n
+ε : n → ℤˣ
+g : ↥(USign ε)
+inst_1 : Nonempty n
+k : ↥(maxCompactU ε)
+z : ↥(USign ε)
+hz : (↑↑z).PosDef
+right : g = ↑k * z ∧ ∃ a, ∃ (b : a ∈ unitaryLie (signMatrix ε)), expU ⟨a, b⟩ = z
+this : ∀ (x : n), Real.cosh (Real.log (⋯.eigenvalues x)) = (⋯.eigenvalues x + (⋯.eigenvalues x)⁻¹) / 2
+fwd : IsStrictlyPositive ↑↑z
+⊢ 0 ≤ ↑?m.148
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/LinearAlgebra/BlockDiagonalDet.lean:30:34: error: Application type mismatch: The argument
+  CFC.inv_nonneg_of_nonneg ?m.148 (?m.166 (PosDef.isStrictlyPositive hz))
+has type
+  0 ≤ ↑?m.148⁻¹
+but is expected to have type
+  ‖?m.139‖ ∈ resolventSet ℝ ?m.139
+in the application
+  norm_mem_spectrum_of_nonneg ?m.140 (CFC.inv_nonneg_of_nonneg ?m.148 (?m.166 (PosDef.isStrictlyPositive hz)))
