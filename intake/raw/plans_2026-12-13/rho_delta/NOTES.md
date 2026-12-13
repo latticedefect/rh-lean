@@ -117,10 +117,11 @@ the hours of builds the port still needs. Options:
 |---|---|
 | `AdmissibleFields.out` | the 13 theorems' axiom lines from the intake compile; the Lean is in the tree, `Vendor/Whole/Dec13/RhoDelta/AdmissibleFields.lean` |
 | (in the tree) `Vendor/Whole/Dec13/RhoDelta/Fabric.lean` | the fabric, 20 theorems (section "`Fabric.lean`, in the tree") |
-| `build.sh` | compiles `AdmissibleFields.lean`; says how to run the port |
-| `grh_port/src/` | the 423 copied modules (20 `-- PORT:` lines) |
-| `grh_port/MANIFEST.sha256`, `LICENSE`, `NOTICE`, `ATTRIBUTION.md` | provenance |
-| `grh_port/build.py`, `build_status.txt`, `build_times.tsv`, `build_failures.log` | the port's build and its first pass |
+| `Axioms.lean`, `axioms.out` | the axioms of `AdmissibleFields` and `Fabric` (33 theorems) |
+| `AxiomsPort.lean`, `axioms_port.out` | the axioms of grh-compact's four attaching theorems, from the tree's GrhCompact build |
+| (in the tree) `Ports/GrhCompact/` | the cone of `sphericalCompat_std`: 504 modules, 118 `-- PORT:` lines, with `LICENSE`, `NOTICE`, `ATTRIBUTION.md` |
+| `grh_port/MANIFEST.sha256` | the copied files' hashes, before the repairs |
+| `grh_port/build_status.txt`, `build_times.tsv`, `build_failures.log` | the first pass (its `build.py` is retired); the tree's runs are in `../../plans_2026-12-12/openai_erh/port/sph_status.txt`, `sph_failures.log` |
 
 ## Handoff (2026-12-13)
 

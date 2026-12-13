@@ -378,7 +378,7 @@ lemma multihomIdeal_eq_top_iff {a c q} : multihomIdeal (e.symm a) ⊥ (algebraMa
     .trans ?_ (@exists_unit_smul_unimodularRow (.of _) _).choose_spec, range_comp,
     (injective_of_mono _).mem_set_image] <;>
     simp [multihomIdeal, ← MvPolynomial.eval₂_eq', testUnitLocus]
-  exact ψ.1.hom.map_one
+  try exact ψ.1.hom.map_one -- PORT: our simp on line 380 already closes this case (the goal ψ.1.hom 1 = 1), so ψ is not in scope here; kept as a no-op
   use fun k ↦ h.elim ?_, by aesop
   choose x r using ((IsUnit.dvd (by simp_all [multihomIdeal])).imp <| affinePt_eq_map (𝟙 _) <| q ·)
   use ⟨ofHom (.comp (MvPolynomial.aeval x) e.symm)⟩, by simp [affineToLines, testSpec.asAlgHom, *]
@@ -498,7 +498,7 @@ lemma isGood_principal_open a :
     ≫ toRange _))).1 (R (isAffinelyCovered_reprBy _))))).1 (R isAffinelyCovered_projLinePow :)).2
     ((D.isGood_iff_of_isCohomEquiv _ (Q.isCohomEquiv_constToZeros · .locallyConstant rfl)).1
     ((D.isClosedClass_isGood.2 _ (shortExact_nsmul_abCoker (N := relFreeAb _)).2 L).1 L)))
-  exact by_cases (fun k ↦ ((I ⊥).pullToTests.exists_notMem_eq_top (c := ⟨q.1⟩) fun h ↦
+  exact by_cases (fun k ↦ ((I ⊥).pullToTests.exists_notMem_eq_top (c := ⟨_, q.1⟩) fun h ↦ -- PORT: Functor.Elements is a Sigma type at our pin (their structure has implicit obj): ⟨x⟩ is ⟨_, x⟩
     M.ne_top (eq_top_mono (sup_le (le_sup_left.trans h) k) q.2)).imp fun _ ↦
     .imp_right fun H c f u ↦ .inl <| (multihomIdeal_eq_top_iff e).1 <| H (.mk (obj := g c) _)
     ⟨g.map f, rfl⟩ u) (by peel (Q.whisker g).exists_notMem_eq_top ·; tauto)

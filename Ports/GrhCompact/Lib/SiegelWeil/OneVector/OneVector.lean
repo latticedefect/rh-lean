@@ -60,7 +60,7 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
   choose Ω hΩ b v u using exists_fundDomain_prod ι (codifferent E 1) (.mk0 (differentIdeal ℤ
     (𝓞 R))⁻¹ (by simp)) (fun a ↦ by
     simp [mem_inv_iff, ← algebraMap_mem_Ô, forall_ψf_mul_eq_one, mul_comm a,
-     ← @IsIntegralClosure.isIntegral_iff _ ℤ, ← isIntegral_algebraMap_iff (A := R) (B := E), R,
+     ← @IsIntegralClosure.isIntegral_iff _ ℤ, ← isIntegral_algebraMap_iff (A := R) (B := E) (algebraMap R E).injective, R, -- PORT: their isIntegral_algebraMap_iff takes [FaithfulSMul A B]; ours takes (hAB : Injective (algebraMap A B))
      mul_comm (ι a).2.1, codifferent,
       differentIdeal_eq_differentIdeal_mul_differentIdeal ℤ (𝓞 R) (𝓞 E)]
     exact Ideal.map_le_iff_le_comap (K := (Subalgebra.toSubmodule ⟨_, @coe_mem_Ô E _ _⟩).comap

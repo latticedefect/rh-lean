@@ -8,7 +8,7 @@ step of the descent hypothesis `QuadraticDescent` (`../UnitaryTransfer.lean`, `.
 `src/` holds the 80 files of the import cone of `Lib.ClassField.Chebotarev.FrobeniusFilter` (638 KB) from
 lsernau/grh-lean @ `72fead102f663d5c7a407964a13dc0cf9d977207`, folder `grh-compact/src/`. The repository's `NOTICE`:
 "a rewriting of Levent Alpöge's Lean proof", Copyright 2026 Anthropic, PBC, Apache-2.0 (licence and notice in
-`../sources/grh-compact/`). Paths are kept, so module names stand (`Lib.…`). `MANIFEST.sha256` lists the files as copied,
+`../upstream/grh-compact/`). Paths are kept, so module names stand (`Lib.…`). `MANIFEST.sha256` lists the files as copied,
 before the repairs. The cone was computed from import lines (`grh-compact/src` is 794 files; the rest was fetched into a
 session scratchpad and not copied).
 

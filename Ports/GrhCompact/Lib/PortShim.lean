@@ -80,3 +80,8 @@ theorem Finset.prod_lt_prod_of_nonempty₀ {ι R : Type*} [CommMonoidWithZero R]
     [PosMulStrictMono R] [Nontrivial R] {f g : ι → R} {s : Finset ι} (hf : ∀ i ∈ s, 0 < f i)
     (hfg : ∀ i ∈ s, f i < g i) (h_ne : s.Nonempty) :
     ∏ i ∈ s, f i < ∏ i ∈ s, g i := Finset.prod_lt_prod_of_nonempty hf hfg h_ne
+
+/-- Their `LinearMap.baseChange_eq_lTensor : (f.baseChange A : A ⊗ M → A ⊗ N) = f.lTensor A`; ours
+`LinearMap.baseChange_eq_ltensor` (same statement, `LinearAlgebra/TensorProduct/Tower.lean` at both pins; renamed at theirs
+2026-09-28). -/
+alias LinearMap.baseChange_eq_lTensor := LinearMap.baseChange_eq_ltensor

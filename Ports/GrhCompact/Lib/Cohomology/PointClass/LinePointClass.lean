@@ -119,9 +119,10 @@ lemma projSpace.exists_hodgeTateMap_pointClass_line : ∃ η, hodgeTateMap 1 (po
       erw [desc_of, desc_of, desc_of, IsUnit.unit_spec]
       simp [A, charTwist, pointOrTorus, AddEquiv.ulift, -AddMonoidAlgebra.coe_algebraMap,
         -Bool.cond_eq_ite]
-      erw [AddMonoidAlgebra.lift_single]
-      simp [-AddMonoidAlgebra.coe_algebraMap]
-      erw [AlgHom.commutes, teichmullerLift_epsTilt]; rfl)))]
+      try erw [AddMonoidAlgebra.lift_single] -- PORT: our simp on lines 120-121 already rewrites AddMonoidAlgebra.lift of single, so this erw finds no occurrence; kept as a no-op
+      try simp [-AddMonoidAlgebra.coe_algebraMap] -- PORT: our simp on lines 120-121 already reaches this normal form; kept as a no-op
+      try erw [AlgHom.commutes] -- PORT: our simp on lines 120-121 already applied AlgHom.commutes; kept as a no-op
+      erw [teichmullerLift_epsTilt]; try rfl)))] -- PORT: at our pin this rewrite closes the goal by rfl, so their final rfl is kept under try
   have m A ψ := @relFreeAb.mk_eq_zero _ _ _ (offPoints {affinePoint 0 0}) A _ ((offPoints _).map ψ
     (a := (stdChart k 1 1).point)
     fun K ψ h ⟨_, rfl, e⟩ ↦ by have := h.nontrivial; simpa using (mk_mem_stdChart_iff ..).1 ⟨_, e⟩)

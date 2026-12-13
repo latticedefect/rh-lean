@@ -246,13 +246,13 @@ field of level `N` in characteristic `q'`. The theorem says Frobenius on those p
   - Brandt reciprocity (`BalancedAt (brandtGenus R) p`) is not proved. The record has the fibre-mass lemma
     (`Vendor/Nov06/FibreMass.lean`) it would come from.
 
-### Set against the outside Lean (`sources/`)
+### Set against the outside Lean (`upstream/`)
 
 Levent Alpöge's tree, the suggested model (`Row0b`), is not in this checkout. `.lake/alpo` and
 `plans_2026-11-21/alpo_topshape/src/` were gitignored and are gone after the re-clone. `alpo_formalism/TOPG_AUDIT.md`
 describes `Row0b` as `r : G E Ω →* GL (Fin a) (Q̄_l)` with continuity and local–global compatibility away from `l`.
 Instead the model here is `lsernau/grh-lean`'s `grh-compact`, which its `NOTICE` calls a rewriting of Alpöge's proof
-(`sources/SOURCES.md`).
+(`upstream/SOURCES.md`).
 - **Same:** their `GalRep ℓ E m := Gal(Ω/E) →* GL m (PadicAlgCl ℓ)` is ours (Mathlib's `PadicAlgCl`). Continuity is not
   in their definition and is the first clause of `Attached`, as here.
 - **Different:**
@@ -854,7 +854,7 @@ all places, the product formula used as a bound:
 - `RH.LevelZ` (`plans_2026-11-21/level_z`) is the door: an integer system with (a) collapse, (b) nonzero, (c) size gives RH
   through Siegel's lemma. Its construction node `system_on_windows` is a `sorry`. Its Vandermonde quick test meets (a) and
   (b) by construction and (c) only linearly.
-- OpenAI's ERH paper (`sources/SOURCES.md`; `main.tex` 211–297, read) opens with the same inequality,
+- OpenAI's ERH paper (`upstream/SOURCES.md`; `main.tex` 211–297, read) opens with the same inequality,
   `r Σ_{p≤M} log p ≤ log|n| ≤ D` ("the product formula for ℚ"), and the same Vandermonde auxiliary (one integer vanishing
   at every `p ≤ M`, because columns `t` and `t^p` agree mod `p`). It then replaces the integer by a tensor priced at every
   place.
