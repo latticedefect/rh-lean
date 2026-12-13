@@ -7,7 +7,8 @@ In the tree (Tom: "move it into the tree"; CLAUDE.md "The loop"):
 - `OAIStatements` and `PhaseIndependence` are filed by unit 64 (`0f170d508`): `Vendor.Dec13.OAIStatements`,
   `Vendor.Dec13.PhaseIndependence` (node theorems renamed `_vendored`), the definitions in `Definitions.Def_U64_OAIStatements`
   and `Definitions.Def_U64_PhaseIndependence`, and the node theorems under their own names in
-  `Theorems.Thm_RH_PhaseIndependence_<name>`. Their `.lean` files here are the unit's source.
+  `Theorems.Thm_RH_PhaseIndependence_<name>`. Their `.lean` sources are retired from this folder (`git rm`); they are in git
+  history at `6ce172894`, the commit unit 64 vendored, and the ledger names that path@commit.
 - `PrimeTouch`, `GoldenWick`, `PhaseJoins`, `AngleValuation`, `DeltaAngles`, `ShtukaWire`: `git mv` to
   `Vendor/Whole/Dec13/PhaseIndependence/`, modules `Vendor.Whole.Dec13.PhaseIndependence.<File>`. Only import lines changed:
   `PhaseIndependence` → `Vendor.Dec13.PhaseIndependence` plus the `Theorems.Thm_RH_PhaseIndependence_*` each file uses by name,
@@ -18,12 +19,15 @@ In the tree (Tom: "move it into the tree"; CLAUDE.md "The loop"):
   `Vendor/Whole/Nov20/KerrOfRH/`), and each other by tree name. Each built with `lake build`, one target at a time.
   `Axioms.lean` here prints their 89 theorems from the tree (`axioms.out`): 83 on `[propext, Classical.choice, Quot.sound]`, the
   six `τ(p)` values (`tau_five` … `tau_nineteen`, `decide +kernel`) on `[propext]` alone. `build.sh` rebuilds them and reruns it.
-- Nothing of this folder's Lean is compiled from here any more; the `*.out` files are compile outputs from before the move.
+- Nothing of this folder's Lean is compiled from here any more; the compile logs from before the move (`*.out`) are retired
+  with the sources.
 
 On the intake map (Tom: "make sure its wired and intergrated into the theoroms and dag"): the six moved modules are rows of
 `scripts/intake_modules.tsv` under their tree names (root `.`), read by `scripts/intake_graph.py graph` into
 `dag/intake_graph.jsonl` (105 rows, with edges to `RH.CrossThread.never_aligned`, `RH.GoldenResidue.regulator_K`,
-`RH.PrimeDimensions.log_primes_independent`, …); `OAIStatements` and `PhaseIndependence` are on the DAG itself through unit 64.
+`RH.PrimeDimensions.log_primes_independent`, …); `OAIStatements` and `PhaseIndependence` are on the DAG itself through unit 64,
+and their rows name `Vendor.Dec13.OAIStatements` and `Vendor.Dec13.PhaseIndependence` (38 rows, the unit's non-node theorems
+and the `_vendored` nodes).
 `dag/viewer/index.html` regenerated; `dag/STATE.md` §5 has the folder's row. `Joins.lean` was renamed `PhaseJoins.lean` earlier
 (the module name `Joins` is `plans_2026-11-07/brandt_joins`'s).
 
@@ -341,8 +345,8 @@ transcendental, not a polynomial in `e`, `π` or `log φ`. The only relations am
 
 ## Files
 
-- Here: `OAIStatements.lean` (`RH.PhaseIndependence`, 4 defs) and `PhaseIndependence.lean` (39 theorems, 2 defs), the source unit
-  64 files; `Axioms.lean`, `axioms.out`, `build.sh`, `*.out` (compile outputs from before the move).
+- Here: `Axioms.lean`, `axioms.out`, `build.sh`. `OAIStatements.lean` (4 defs) and `PhaseIndependence.lean` (39 theorems, 2 defs)
+  are filed by unit 64 (`Vendor/Dec13/`, `Definitions/Def_U64_*`, `Theorems/Thm_RH_PhaseIndependence_*`).
 - In `Vendor/Whole/Dec13/PhaseIndependence/`: `PrimeTouch.lean` (7 theorems, 1 def), `GoldenWick.lean` (14 theorems, 1 def),
   `PhaseJoins.lean` (9 theorems), `AngleValuation.lean` (12 theorems, 1 def), `DeltaAngles.lean` (17 theorems, 3 defs),
   `ShtukaWire.lean` (30 theorems, 2 defs, 1 structure).
