@@ -147,3 +147,54 @@ What is a hypothesis and not built:
 
 The numbers match the quick test: for `y² = x⁵ + 2x + 1` over `F_3`, `scratch/ff_von_koch.out` has the error equal to minus
 the ladder sum at every `n` tested (`lcmDeg_sub_eq_ladder`) and `|E_n|/3^{n/2} ≤ 2.78` (`lcmBound_of_stepanov`).
+
+## Lefschetz and `hfix` closed, and von Koch for every curve (Tom: "close the Lefschetz and hfix hypotheses"; "why not use the newer openAI rh proof or consolidated over all levels and go from there and expand and generalize")
+
+**Searched first.** The record's function-field layer (`Vendor/P2M`, `AlgebraicCurve.*`, 133 theorems) proves, for every
+curve `F/k` over a finite field (`IsCurveOver`, essentially of finite type, `ConstantsAreBase`):
+- the divisor recursion `n A_n = Σ_{r ≤ n} N_r A_{n−r}` (`card_effectiveDivisors_mul_eq_sum`);
+- the `L`-polynomial with its functional equation (`exists_LPolynomial_of_finite`);
+- that `N_r` counts the Frobenius-fixed places of the geometric curve (`finite_fixedPoints_…_eq_sum_divisors`);
+- both halves of Bombieri's bound (`sum_divisors_mul_card_places_lt_of_even`, `exists_sub_le_sum_divisors_mul_card_places`).
+
+Also `instIsCurveOverRatFunc`; and at every modular level, the FLT tree's Weil polynomial
+(`ModularCurve.exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt`). OpenAI's release in
+the record (`../openai_erh/`) is ERH for Dedekind zeta of every number field, held as nodes; it does not reach curves over
+finite fields.
+
+**A correction.** `lcmDeg_bound_of_stepanov` first asked for `hfix` at every `m ≥ 1`. No finite Frobenius system satisfies
+that: the points over `F_{q^M}` see `F_{q^m}` only for `m ∣ M`. It now asks for `m ≤ n` only, with one constant for all `n`
+and all systems.
+
+**Files.** Compiled into `.lake/von_koch_scratch/`:
+- the record's curve modules (189), then the Bombieri closure (265 in all), by `build_par.py` (6 jobs; about 7 min each
+  pass, none failed);
+- `FFVonKoch`, by `build_ff.sh`;
+- `FFLefschetz`, `FFFrobenius`, `FFCurves`, `FFWire` and `FFAllCurves`, by `build_wire.sh`.
+
+The proofs of `FFLefschetz` (the log-derivative) and `FFFrobenius` (the fixed points) were filled by two Opus agents,
+one file each, against statements and skeletons written and compiled here first. No statement was changed.
+
+| file | Lean | statement |
+|---|---|---|
+| `FFLefschetz` | `lefschetz_of_LPolynomial` | the divisor recursion and the `L`-polynomial give `2g` eigenvalues (reciprocal roots of `L`), with product `q^g` and `N_r = q^r + 1 − Σ α^r` |
+| `FFFrobenius` | `natCard_fixed_frob_iterate` | on the points of `y² = f(x)` over `K`, `#K = p^M`, the Frobenius `frob^m` fixes exactly the points over `F_{p^m}` (`m ∣ M`): `#{y² = f(x) over GaloisField p m} + 1` |
+| `FFVonKoch` | `LefschetzMS`, `lightConeMS_of_lcmBound`, `lcmBound_iff_lightConeMS`, `lightConeMS_of_norm_le`, `norm_le_of_powerSum_le_progression` | the criterion with Lefschetz as a multiset (no pairing needed), and power sums bounded along a progression |
+| `FFCurves` | `lefschetz` | **Lefschetz closed for every curve**: from the record's `L`-polynomial and recursion |
+| | `pointCount_eq_fixedPoints` | **`hfix` closed for every curve**: `N_r` is the number of Frobenius-fixed places of the geometric curve (the record's theorem) |
+| | `lcmDegPlaces_eq_sum_pointCount`, `lcmBound_iff_lightCone` | the `lcm` identity in places, and von Koch's criterion, for every curve |
+| `FFWire` | `fixCount_frob` | **`hfix` closed for `y² = f(x)`** |
+| | `hyperelliptic_lcmDeg_bound` | the `lcm` bound for `y² = f(x)` of odd degree `≥ 3` over `F_p`, with no hypothesis (Stepanov) |
+| | `lefschetz_hyperelliptic`, `lightCone_hyperelliptic` | Lefschetz and the light cone for the concrete counts, from one bridge `HyperellipticModel` |
+| `FFAllCurves` | `lightCone` | **Weil for every curve**: every Lefschetz eigenvalue has `|α| = √q`, from the record's Bombieri bounds |
+| | `lcmDegPlaces_bound` | **von Koch for every curve over every finite field**: `deg lcm_n = Σ_{m ≤ n}(q^m + 1) + O(q^{n/2})` |
+
+What is still open:
+- `HyperellipticModel`: the function field `F_p(x)[y]/(y² − f)` as a curve in the record's sense, with its places matched
+  to the points of `y² = f(x)`. Only the concrete counts `#{y² = f(x)}` need it. For every curve given as a function field,
+  nothing is open.
+- The modular curves at every level as instances: the modular function field over `F_p` would need the record's
+  `IsCurveOver` instance; the FLT tree states it over an algebraically closed field.
+- The number-field side (OpenAI's ERH): the `lcm` identity for ideals of norm `≤ x` (`log N(lcm) = ψ_K(x)`) is
+  combinatorial and buildable. ERH ⟺ `ψ_K(x) = x + O(√x log² x)` needs a Landau door and an explicit formula for `ζ_K`;
+  the record has neither for general `K`.

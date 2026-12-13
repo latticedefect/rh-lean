@@ -197,6 +197,37 @@ theorem norm_le_of_powerSum_le {ι : Type*} [Fintype ι] (α : ι → ℂ) {C R 
   have : (k : ℂ) ≠ 0 := by exact_mod_cast hk.ne'
   exact this h0
 
+/-- **Along a progression.** If `‖Σ_i α_i^{Mj}‖ ≤ C R^{Mj}` for all large `j`, every `‖α_i‖ ≤ R`: apply
+`norm_le_of_powerSum_le` to the `α_i^M`, absorbing the finitely many small `j` into the constant. -/
+theorem norm_le_of_powerSum_le_progression {ι : Type*} [Fintype ι] (α : ι → ℂ) {M : ℕ} (hM : 0 < M) {C R : ℝ}
+    (hR : 0 < R) {j0 : ℕ} (h : ∀ j, j0 ≤ j → ‖∑ i, α i ^ (M * j)‖ ≤ C * R ^ (M * j)) (i : ι) : ‖α i‖ ≤ R := by
+  set β : ι → ℂ := fun i => α i ^ M with hβ
+  have hR' : 0 < R ^ M := pow_pos hR M
+  set K : ℝ := |C| + ∑ j ∈ Finset.range j0, ‖∑ i, β i ^ j‖ / (R ^ M) ^ j with hK
+  have hsum0 : 0 ≤ ∑ j ∈ Finset.range j0, ‖∑ i, β i ^ j‖ / (R ^ M) ^ j :=
+    sum_nonneg fun _ _ => div_nonneg (norm_nonneg _) (pow_pos hR' _).le
+  have hb : ∀ j, 1 ≤ j → ‖∑ i, β i ^ j‖ ≤ K * (R ^ M) ^ j := by
+    intro j _
+    have e : ∑ i, β i ^ j = ∑ i, α i ^ (M * j) := by simp only [hβ, ← pow_mul]
+    have hRj : 0 < (R ^ M) ^ j := pow_pos hR' j
+    by_cases hj0 : j0 ≤ j
+    · rw [e]
+      calc ‖∑ i, α i ^ (M * j)‖ ≤ C * R ^ (M * j) := h j hj0
+        _ ≤ |C| * (R ^ M) ^ j := by
+            rw [← pow_mul]; exact mul_le_mul_of_nonneg_right (le_abs_self C) (pow_pos hR _).le
+        _ ≤ K * (R ^ M) ^ j := mul_le_mul_of_nonneg_right (by linarith) hRj.le
+    · push Not at hj0
+      have hterm : ‖∑ i, β i ^ j‖ / (R ^ M) ^ j ≤ ∑ j ∈ Finset.range j0, ‖∑ i, β i ^ j‖ / (R ^ M) ^ j :=
+        Finset.single_le_sum (f := fun j => ‖∑ i, β i ^ j‖ / (R ^ M) ^ j)
+          (fun _ _ => div_nonneg (norm_nonneg _) (pow_pos hR' _).le) (Finset.mem_range.2 hj0)
+      have e2 : ‖∑ i, β i ^ j‖ = (‖∑ i, β i ^ j‖ / (R ^ M) ^ j) * (R ^ M) ^ j := by
+        field_simp
+      rw [e2]
+      exact mul_le_mul_of_nonneg_right (by linarith [abs_nonneg C]) hRj.le
+  have hβi := norm_le_of_powerSum_le β hR' hb i
+  simp only [hβ, norm_pow] at hβi
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) hR.le hM.ne').1 hβi
+
 /-- A pair with `ab = q` and both `|a|, |b| ≤ √q` is on the light cone: `|a| = |b| = √q`. -/
 theorem lightCone_of_pair {a b : ℂ} {q : ℝ} (hq : 0 < q) (hab : a * b = q) (ha : ‖a‖ ≤ Real.sqrt q)
     (hb : ‖b‖ ≤ Real.sqrt q) : ‖a‖ = Real.sqrt q ∧ ‖b‖ = Real.sqrt q := by
@@ -394,29 +425,198 @@ theorem lightCone_of_stepanov (q d : ℕ) (hq : 2 ≤ q) (hd3 : 3 ≤ d) (hodd :
   lightCone_of_lcmBound (by exact_mod_cast (show 1 ≤ q by omega)) hL
     (lcmBound_of_stepanov q d hq hd3 hodd F hcard f hdeg) i
 
-/-- **The `lcm` of a Frobenius system whose point counts are those of `y² = f_m(x)`.** If `#Fix(σ^m)` is the projective
-count over `F_m` for every `m ≥ 1`, the degree of the `lcm` of the effective divisors of degree `≤ n` is
-`Σ_{m ≤ n} (q^m + 1) + O(q^{n/2})`. -/
-theorem lcmDeg_bound_of_stepanov {X : Type*} [Fintype X] [DecidableEq X] (σ : X → X) (q d : ℕ) (hq : 2 ≤ q)
-    (hd3 : 3 ≤ d) (hodd : Odd d)
+/-- **The `lcm` of a Frobenius system whose point counts are those of `y² = f_m(x)`.** One constant `C` serves every `n`
+and every finite Frobenius system `σ` whose fixed points of `σ^m` are the projective points over `F_m` for `m ≤ n` (a curve's
+points over `F_{q^M}` see `F_{q^m}` only for `m ∣ M`, so `σ` depends on `n`): the degree of the `lcm` of the effective
+divisors of degree `≤ n` is `Σ_{m ≤ n} (q^m + 1) + O(q^{n/2})`. -/
+theorem lcmDeg_bound_of_stepanov (q d : ℕ) (hq : 2 ≤ q) (hd3 : 3 ≤ d) (hodd : Odd d)
     (F : ℕ → Type) [∀ m, Field (F m)] [∀ m, Fintype (F m)] [∀ m, DecidableEq (F m)]
     (hcard : ∀ m, 1 ≤ m → Fintype.card (F m) = q ^ m)
-    (f : ∀ m, Polynomial (F m)) (hdeg : ∀ m, 1 ≤ m → (f m).natDegree = d)
-    (hfix : ∀ m, 1 ≤ m → fixCount σ m = affCount (f m) + 1) :
-    ∃ C : ℝ, ∀ n, 1 ≤ n →
+    (f : ∀ m, Polynomial (F m)) (hdeg : ∀ m, 1 ≤ m → (f m).natDegree = d) :
+    ∃ C : ℝ, ∀ n, 1 ≤ n → ∀ (X : Type) [Fintype X] [DecidableEq X] (σ : X → X),
+      (∀ m ∈ Icc 1 n, fixCount σ m = affCount (f m) + 1) →
       ‖(lcmDeg σ n : ℂ) - ∑ m ∈ Icc 1 n, (((q : ℝ) : ℂ) ^ m + 1)‖ ≤ C * Real.sqrt q ^ n := by
   obtain ⟨C, hC⟩ := lcmBound_of_stepanov q d hq hd3 hodd F hcard f hdeg
-  refine ⟨C, fun n hn => ?_⟩
+  refine ⟨C, fun n hn X _ _ σ hfix => ?_⟩
   have e : (lcmDeg σ n : ℂ) - ∑ m ∈ Icc 1 n, (((q : ℝ) : ℂ) ^ m + 1)
       = lcmError q (fun m => affCount (f m) + 1) n := by
     rw [lcmDeg_eq_sum_fixCount, lcmError]
     push_cast
     rw [← sum_sub_distrib]
     refine sum_congr rfl fun m hm => ?_
-    rw [hfix m (mem_Icc.1 hm).1]
+    rw [hfix m hm]
     push_cast
     ring
   rw [e]
   exact hC n hn
+
+/-! ## Lefschetz as a multiset: `2g` eigenvalues with product `q^g` -/
+
+/-- Lefschetz data as the record's `L`-polynomial gives it: a multiset `S` of `2g` Frobenius eigenvalues with product `q^g`
+and `N_m = q^m + 1 − Σ_{α ∈ S} α^m` for every `m ≥ 1`. No pairing is needed. -/
+def LefschetzMS (q : ℝ) (N : ℕ → ℕ) (g : ℕ) (S : Multiset ℂ) : Prop :=
+  S.card = 2 * g ∧ S.prod = (q : ℂ) ^ g ∧ ∀ m, 1 ≤ m → (N m : ℂ) = (q : ℂ) ^ m + 1 - (S.map (· ^ m)).sum
+
+/-- With multiset data the `lcm`'s error is minus the power sums over the rungs. -/
+theorem lcmError_eq_powerSums {q : ℝ} {N : ℕ → ℕ} {g : ℕ} {S : Multiset ℂ} (h : LefschetzMS q N g S) (n : ℕ) :
+    lcmError q N n = -∑ m ∈ Icc 1 n, (S.map (· ^ m)).sum := by
+  unfold lcmError
+  rw [← sum_neg_distrib]
+  refine sum_congr rfl fun m hm => ?_
+  rw [h.2.2 m (mem_Icc.1 hm).1]
+  ring
+
+/-- A multiset's power sums as a sum over the indices of its list. -/
+theorem sum_get_pow (S : Multiset ℂ) (m : ℕ) :
+    ∑ i : Fin S.toList.length, S.toList.get i ^ m = (S.map (· ^ m)).sum := by
+  have h1 : ∑ i : Fin S.toList.length, S.toList.get i ^ m = (List.ofFn fun i => S.toList.get i ^ m).sum :=
+    List.sum_ofFn.symm
+  have h2 : (List.ofFn fun i => S.toList.get i ^ m) = S.toList.map (· ^ m) := by
+    conv_rhs => rw [← List.ofFn_get S.toList]
+    rw [List.map_ofFn]
+    rfl
+  rw [h1, h2, ← Multiset.sum_coe, ← Multiset.map_coe, Multiset.coe_toList]
+
+/-- Nonnegative reals at most `c ≥ 0` have product at most `c^card`. -/
+theorem prod_le_pow_card_of_le (s : Multiset ℝ) {c : ℝ} (hc : 0 ≤ c) :
+    (∀ x ∈ s, 0 ≤ x) → (∀ x ∈ s, x ≤ c) → s.prod ≤ c ^ s.card := by
+  induction s using Multiset.induction_on with
+  | empty => intro _ _; simp
+  | cons b u ih =>
+    intro h0 hle
+    rw [Multiset.prod_cons, Multiset.card_cons, pow_succ]
+    have hb : b ∈ b ::ₘ u := Multiset.mem_cons_self b u
+    have hu := ih (fun x hx => h0 x (Multiset.mem_cons_of_mem hx)) (fun x hx => hle x (Multiset.mem_cons_of_mem hx))
+    have hu0 : 0 ≤ u.prod := Multiset.prod_nonneg fun x hx => h0 x (Multiset.mem_cons_of_mem hx)
+    calc b * u.prod ≤ c * c ^ u.card := mul_le_mul (hle b hb) hu hu0 hc
+      _ = c ^ u.card * c := by ring
+
+/-- Nonnegative reals at most `c > 0` whose product is `c^card` are all `c`. -/
+theorem eq_of_prod_eq_pow (s : Multiset ℝ) {c : ℝ} (hc : 0 < c) :
+    (∀ x ∈ s, 0 ≤ x) → (∀ x ∈ s, x ≤ c) → s.prod = c ^ s.card → ∀ x ∈ s, x = c := by
+  induction s using Multiset.induction_on with
+  | empty => intro _ _ _; simp
+  | cons a t ih =>
+    intro h0 hle hprod
+    have ha : a ∈ a ::ₘ t := Multiset.mem_cons_self a t
+    have ha0 : 0 ≤ a := h0 a ha
+    have hac : a ≤ c := hle a ha
+    have ht0 : ∀ x ∈ t, 0 ≤ x := fun x hx => h0 x (Multiset.mem_cons_of_mem hx)
+    have htc : ∀ x ∈ t, x ≤ c := fun x hx => hle x (Multiset.mem_cons_of_mem hx)
+    have hpt : t.prod ≤ c ^ t.card := prod_le_pow_card_of_le t hc.le ht0 htc
+    rw [Multiset.prod_cons, Multiset.card_cons, pow_succ] at hprod
+    have hcp : 0 < c ^ t.card := pow_pos hc _
+    have hac' : a = c := by
+      by_contra hne
+      have hlt : a < c := lt_of_le_of_ne hac hne
+      have : a * t.prod < c ^ t.card * c := by
+        calc a * t.prod ≤ a * c ^ t.card := mul_le_mul_of_nonneg_left hpt ha0
+          _ < c * c ^ t.card := mul_lt_mul_of_pos_right hlt hcp
+          _ = c ^ t.card * c := by ring
+      linarith
+    have htp : t.prod = c ^ t.card := by
+      rw [hac'] at hprod
+      have : c * t.prod = c * c ^ t.card := by linarith
+      exact mul_left_cancel₀ hc.ne' this
+    intro x hx
+    rcases Multiset.mem_cons.1 hx with rfl | hx
+    · exact hac'
+    · exact ih ht0 htc htp x hx
+
+/-- **Inside the cone with product `q^g` is on the cone.** If every one of the `2g` eigenvalues has `|α| ≤ √q` and their
+product is `q^g`, every `|α| = √q`. -/
+theorem lightConeMS_of_norm_le {q : ℝ} (hq : 1 ≤ q) {N : ℕ → ℕ} {g : ℕ} {S : Multiset ℂ}
+    (hL : LefschetzMS q N g S) (hle : ∀ x ∈ S, ‖x‖ ≤ Real.sqrt q) : ∀ α ∈ S, ‖α‖ = Real.sqrt q := by
+  have hR : 0 < Real.sqrt q := Real.sqrt_pos.2 (by linarith)
+  set R := Real.sqrt q
+  have hpn : ∀ T : Multiset ℂ, (T.map (‖·‖)).prod = ‖T.prod‖ := by
+    intro T
+    induction T using Multiset.induction_on with
+    | empty => simp
+    | cons a t ih => simp [ih]
+  have hprod : (S.map (‖·‖)).prod = R ^ (S.map (‖·‖)).card := by
+    rw [Multiset.card_map, hL.1, hpn, hL.2.1, norm_pow, Complex.norm_real, Real.norm_of_nonneg (by linarith),
+      pow_mul, Real.sq_sqrt (by linarith)]
+  intro x hx
+  have := eq_of_prod_eq_pow (S.map (‖·‖)) hR (fun y hy => by
+      obtain ⟨z, -, rfl⟩ := Multiset.mem_map.1 hy; exact norm_nonneg z)
+    (fun y hy => by obtain ⟨z, hz, rfl⟩ := Multiset.mem_map.1 hy; exact hle z hz) hprod
+  exact this ‖x‖ (Multiset.mem_map_of_mem _ hx)
+
+/-- **The implication, multiset form.** If the `lcm`'s error is `O(q^{n/2})`, every eigenvalue is on the light cone
+`|α| = √q`: the power sums are `O(q^{m/2})`, so every `|α| ≤ √q` (`norm_le_of_powerSum_le`), and the product of the `2g`
+norms is `q^g = (√q)^{2g}`. -/
+theorem lightConeMS_of_lcmBound {q : ℝ} (hq : 1 ≤ q) {N : ℕ → ℕ} {g : ℕ} {S : Multiset ℂ}
+    (hL : LefschetzMS q N g S) (hB : LcmBound q N) : ∀ α ∈ S, ‖α‖ = Real.sqrt q := by
+  obtain ⟨C, hC⟩ := hB
+  have hR : 0 < Real.sqrt q := Real.sqrt_pos.2 (by linarith)
+  have hR1 : 1 ≤ Real.sqrt q := by rw [show (1 : ℝ) = Real.sqrt 1 by simp]; exact Real.sqrt_le_sqrt hq
+  set R := Real.sqrt q
+  let α : Fin S.toList.length → ℂ := fun i => S.toList.get i
+  have hpow : ∀ m, 1 ≤ m → ‖∑ j, α j ^ m‖ ≤ (2 * |C|) * R ^ m := by
+    intro m hm
+    obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by omega⟩
+    rw [sum_get_pow]
+    have hstep : (S.map (· ^ (n + 1))).sum = -(lcmError q N (n + 1) - lcmError q N n) := by
+      rw [lcmError_succ, hL.2.2 (n + 1) (by omega)]
+      ring
+    rw [hstep, norm_neg]
+    have h1 : ‖lcmError q N (n + 1)‖ ≤ |C| * R ^ (n + 1) :=
+      (hC (n + 1) (by omega)).trans (mul_le_mul_of_nonneg_right (le_abs_self C) (by positivity))
+    have h2 : ‖lcmError q N n‖ ≤ |C| * R ^ (n + 1) := by
+      rcases Nat.eq_zero_or_pos n with rfl | hn
+      · simp [lcmError]; positivity
+      · calc ‖lcmError q N n‖ ≤ |C| * R ^ n :=
+              (hC n hn).trans (mul_le_mul_of_nonneg_right (le_abs_self C) (by positivity))
+          _ ≤ |C| * R ^ (n + 1) :=
+              mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hR1 (by omega)) (abs_nonneg C)
+    calc ‖lcmError q N (n + 1) - lcmError q N n‖ ≤ ‖lcmError q N (n + 1)‖ + ‖lcmError q N n‖ := norm_sub_le _ _
+      _ ≤ (2 * |C|) * R ^ (n + 1) := by linarith
+  have hle : ∀ x ∈ S, ‖x‖ ≤ R := by
+    intro x hx
+    have hxl : x ∈ S.toList := Multiset.mem_toList.2 hx
+    obtain ⟨i, hi⟩ := List.get_of_mem hxl
+    have := norm_le_of_powerSum_le α hR hpow i
+    change ‖S.toList.get i‖ ≤ R at this
+    rwa [hi] at this
+  exact lightConeMS_of_norm_le hq hL hle
+
+/-- **The converse, multiset form.** -/
+theorem lcmBound_of_lightConeMS {q : ℝ} (hq : 1 < q) {N : ℕ → ℕ} {g : ℕ} {S : Multiset ℂ}
+    (hL : LefschetzMS q N g S) (h : ∀ α ∈ S, ‖α‖ ≤ Real.sqrt q) : LcmBound q N := by
+  have hR1 : 1 < Real.sqrt q := by rw [show (1 : ℝ) = Real.sqrt 1 by simp]; exact Real.sqrt_lt_sqrt (by norm_num) hq
+  set R := Real.sqrt q
+  refine ⟨S.card * (R / (R - 1)), fun n _ => ?_⟩
+  rw [lcmError_eq_powerSums hL, norm_neg]
+  have hm : ∀ m, ‖(S.map (· ^ m)).sum‖ ≤ S.card * R ^ m := by
+    intro m
+    calc ‖(S.map (· ^ m)).sum‖ ≤ ((S.map (· ^ m)).map (‖·‖)).sum := norm_multiset_sum_le _
+      _ ≤ ((S.map (· ^ m)).map fun _ => R ^ m).sum := by
+          refine Multiset.sum_map_le_sum_map _ _ fun y hy => ?_
+          obtain ⟨z, hz, rfl⟩ := Multiset.mem_map.1 hy
+          rw [norm_pow]
+          exact pow_le_pow_left₀ (norm_nonneg z) (h z hz) m
+      _ = S.card * R ^ m := by simp
+  calc ‖∑ m ∈ Icc 1 n, (S.map (· ^ m)).sum‖ ≤ ∑ m ∈ Icc 1 n, (S.card : ℝ) * R ^ m :=
+        (norm_sum_le _ _).trans (sum_le_sum fun m _ => hm m)
+    _ = S.card * ∑ m ∈ Icc 1 n, R ^ m := by rw [mul_sum]
+    _ ≤ S.card * (R ^ (n + 1) / (R - 1)) := mul_le_mul_of_nonneg_left (sum_pow_le hR1 n) (by positivity)
+    _ = S.card * (R / (R - 1)) * R ^ n := by rw [pow_succ]; ring
+
+/-- **Von Koch's criterion, multiset form.** -/
+theorem lcmBound_iff_lightConeMS {q : ℝ} (hq : 1 < q) {N : ℕ → ℕ} {g : ℕ} {S : Multiset ℂ}
+    (hL : LefschetzMS q N g S) : LcmBound q N ↔ ∀ α ∈ S, ‖α‖ = Real.sqrt q :=
+  ⟨fun hB => lightConeMS_of_lcmBound hq.le hL hB,
+    fun h => lcmBound_of_lightConeMS hq hL fun α hα => (h α hα).le⟩
+
+/-- **Weil for the curve from Stepanov, multiset form.** -/
+theorem lightConeMS_of_stepanov (q d : ℕ) (hq : 2 ≤ q) (hd3 : 3 ≤ d) (hodd : Odd d)
+    (F : ℕ → Type) [∀ m, Field (F m)] [∀ m, Fintype (F m)] [∀ m, DecidableEq (F m)]
+    (hcard : ∀ m, 1 ≤ m → Fintype.card (F m) = q ^ m)
+    (f : ∀ m, Polynomial (F m)) (hdeg : ∀ m, 1 ≤ m → (f m).natDegree = d)
+    {g : ℕ} {S : Multiset ℂ} (hL : LefschetzMS q (fun m => affCount (f m) + 1) g S) :
+    ∀ α ∈ S, ‖α‖ = Real.sqrt q :=
+  lightConeMS_of_lcmBound (by exact_mod_cast (show 1 ≤ q by omega)) hL
+    (lcmBound_of_stepanov q d hq hd3 hodd F hcard f hdeg)
 
 end RH.FFVonKoch
