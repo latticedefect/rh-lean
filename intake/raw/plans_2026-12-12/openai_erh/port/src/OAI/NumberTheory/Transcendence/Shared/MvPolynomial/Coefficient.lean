@@ -9,9 +9,7 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- Extract a coefficient with the exponent before the polynomial. -/
-public abbrev coeff (m : σ →₀ ℕ) (p : MvPolynomial σ R) : R :=
-  AddMonoidAlgebra.coeff p m
+-- PORT: their `abbrev coeff (m) (p) := AddMonoidAlgebra.coeff p m` is Mathlib's `MvPolynomial.coeff` on our pin.
 
 public theorem coeff_add_apply (m : σ →₀ ℕ) (p q : MvPolynomial σ R) :
     coeff m (p + q) = coeff m p + coeff m q := by

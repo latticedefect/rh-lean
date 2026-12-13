@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
+public import Mathlib.Analysis.Seminorm  -- PORT: their Mathlib.Analysis.Normed.Module.Seminorm.Basic
 
 public import Mathlib.Analysis.Normed.Module.Basic
 

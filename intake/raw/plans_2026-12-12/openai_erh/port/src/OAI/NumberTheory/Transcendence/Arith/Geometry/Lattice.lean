@@ -2,6 +2,7 @@ module
 
 public import OAI.NumberTheory.Transcendence.Arith.Geometry.MinimaBasic
 public import Mathlib.Algebra.Module.ZLattice.Covolume
+public import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 /-!
 # Geometry of numbers interface

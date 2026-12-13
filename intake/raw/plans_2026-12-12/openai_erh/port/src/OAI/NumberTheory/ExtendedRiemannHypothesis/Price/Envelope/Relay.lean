@@ -64,7 +64,7 @@ private lemma relay_le (htp : H.tpUpper) (hp : BelowCost H p)
   let k := fun i => (f i : K)
   have hk (i) : K.subtype (k i) = R.k i := (map_intCast _ _).trans (hf i)
   have hk_le : p.val (A.L.prod B.L) k ≤ ↑(r * Real.log 2) := by
-    have hi (i) : v (k i) ≤ 1 := p.ultra.apply_intCast_le_one (by simp) (map_one v) (by simp)
+    have hi (i) : v (k i) ≤ 1 := p.ultra.apply_intCast_le_one  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)
     refine (upper hp _ hi).trans (htp ?_)
     rw [show K.subtype ∘ k = R.k from funext hk]
     exact R.budget

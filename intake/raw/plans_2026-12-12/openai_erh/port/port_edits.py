@@ -12,8 +12,8 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 ML = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..', '.lake', 'packages', 'mathlib'))
-RENAME = {}
-SHIM_NAMES = [r'\bite_eq_left\b', r'\bite_eq_right\b', r'\bdite_eq_left\b', r'\bdite_eq_right\b', r'\bFinset\.prod_le_prod₀\b', r'(?<![\w.])prod_le_prod₀\b', r'\bfinprod_le_finprod₀\b', r'\blogDeriv_fun_mul\b', r'\blogDeriv_fun_prod\b']
+RENAME = {'Mathlib.Analysis.Normed.Module.Seminorm.Basic': 'Mathlib.Analysis.Seminorm'}
+SHIM_NAMES = [r'\bite_eq_left\b', r'\bite_eq_right\b', r'\bdite_eq_left\b', r'\bdite_eq_right\b', r'\bFinset\.prod_le_prod₀\b', r'(?<![\w.])prod_le_prod₀\b', r'\bfinprod_le_finprod₀\b', r'\blogDeriv_fun_mul\b', r'\blogDeriv_fun_prod\b', r'\bprod_le_one₀\b', r'\bisClosed_of_discreteTopology\b', r'\bmapDomain_apply_of_injective\b']
 EDITS = [
     ('OAI/NumberTheory/Transcendence/Arith/Galois.lean',
      "@[expose] public section\nnoncomputable section\n",
@@ -57,6 +57,42 @@ EDITS = [
     ('OAI/NumberTheory/Transcendence/Arith/Artin/EulerMultiplicity.lean',
      "    simp [sub_eq_add_neg, reverse_X]\n    exact neg_mul _ _\n",
      "    simp [sub_eq_add_neg, reverse_X]  -- PORT: their next line `exact neg_mul _ _`; our `simp` closes the goal\n"),
+    ('OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Tag/Valuation.lean',
+     '  refine le_antisymm (hv.apply_natCast_le_one (by simp) (map_one v)) ?_\n',
+     '  refine le_antisymm (hv.apply_natCast_le_one) ?_  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)\n'),
+    ('OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Tag/Valuation.lean',
+     '        hv.apply_intCast_le_one (by simp) (map_one v) v.map_neg\n',
+     '        hv.apply_intCast_le_one  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)\n'),
+    ('OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Tag/ArtinHasse.lean',
+     '  exact hv.apply_intCast_le_one (by simp) (map_one v) v.map_neg\n',
+     '  exact hv.apply_intCast_le_one  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)\n'),
+    ('OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Relay.lean',
+     'p.ultra.apply_intCast_le_one (by simp) (map_one v) (by simp)\n',
+     'p.ultra.apply_intCast_le_one  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)\n'),
+    ('OAI/NumberTheory/Transcendence/Arith/Place/Budget.lean',
+     '      (w.isNonarchimedean.apply_natCast_le_one (map_zero_le w.abv 1) (map_one w.abv))\n',
+     '      (w.isNonarchimedean.apply_natCast_le_one)  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)\n'),
+    ('OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Sector/Kernel.lean',
+     '    simple a a φ (fun _ => p.ultra.apply_natCast_le_one (by simp) (by simp)) U le_rfl\n',
+     '    simple a a φ (fun _ => p.ultra.apply_natCast_le_one) U le_rfl  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)\n'),
+    ('OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Tag/Contraction.lean',
+     "  refine law.kernel a' b φ (fun _ => p.ultra.apply_natCast_le_one (by simp) (by simp))\n",
+     "  refine law.kernel a' b φ (fun _ => p.ultra.apply_natCast_le_one)  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)\n"),
+    ('OAI/NumberTheory/ExtendedRiemannHypothesis/Price/View/API.lean',
+     '  exact p.ultra.apply_intCast_le_one (by simp) (map_one v) (by simp)\n',
+     '  exact p.ultra.apply_intCast_le_one  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)\n'),
+    ('OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchLocal.lean',
+     '  exact Finset.prod_le_prod fun v _ => (hr v).card\n',
+     "  exact Finset.prod_le_prod' fun v _ => (hr v).card  -- PORT: their one-argument monoid `Finset.prod_le_prod` is our `prod_le_prod'`\n"),
+    ('OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean',
+     '  refine (Finset.prod_le_prod (fun i _ => (P i).data_card (p.bits w))).trans ?_\n',
+     "  refine (Finset.prod_le_prod' (fun i _ => (P i).data_card (p.bits w))).trans ?_  -- PORT: their one-argument monoid `Finset.prod_le_prod` is our `prod_le_prod'`\n"),
+    ('OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Hasse.lean',
+     '    exact Finset.prod_le_prod fun _ _ => Nat.choose_le_two_pow _ _\n',
+     "    exact Finset.prod_le_prod' fun _ _ => Nat.choose_le_two_pow _ _  -- PORT: their one-argument monoid `Finset.prod_le_prod` is our `prod_le_prod'`\n"),
+    ('OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Coefficient.lean',
+     '/-- Extract a coefficient with the exponent before the polynomial. -/\npublic abbrev coeff (m : σ →₀ ℕ) (p : MvPolynomial σ R) : R :=\n  AddMonoidAlgebra.coeff p m\n',
+     "-- PORT: their `abbrev coeff (m) (p) := AddMonoidAlgebra.coeff p m` is Mathlib's `MvPolynomial.coeff` on our pin.\n"),
 ]
 IMP = re.compile(r'^((?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?)(\S+)(.*)$')
 def exists(mod):

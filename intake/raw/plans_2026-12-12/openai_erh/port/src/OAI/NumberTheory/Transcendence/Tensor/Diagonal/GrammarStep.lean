@@ -88,7 +88,7 @@ theorem arity [SparseGenus] : p.rate * ∑ s, (desc P s).k ≤ volume p.q c := b
 theorem data_count [SparseGenus] (hv : volume p.q c ≤ N) :
     Fintype.card (Data P w) ≤ 2^(2 * p.bits w * N) := by
   rw [Fintype.card_pi]
-  refine (Finset.prod_le_prod (fun i _ => (P i).data_card (p.bits w))).trans ?_
+  refine (Finset.prod_le_prod' (fun i _ => (P i).data_card (p.bits w))).trans ?_  -- PORT: their one-argument monoid `Finset.prod_le_prod` is our `prod_le_prod'`
   rw [Finset.prod_pow_eq_pow_sum, ← Finset.mul_sum]
   apply Nat.pow_le_pow_right (by decide)
   apply Nat.mul_le_mul_left

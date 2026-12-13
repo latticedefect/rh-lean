@@ -58,7 +58,7 @@ public theorem Laws.contract [AddCommMonoid B] (law : Laws p)
     · simpa [Function.comp_def, f, U, a'] using hsum l e
   have hf (l) (e) := (hs l e).summable.hasFiniteSupport_of_discreteTopology
   rw [← add_zero (a'.pressure p), ← EReal.coe_zero]
-  refine law.kernel a' b φ (fun _ => p.ultra.apply_natCast_le_one (by simp) (by simp))
+  refine law.kernel a' b φ (fun _ => p.ultra.apply_natCast_le_one)  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)
     U hl ?_ hf ?_ ?_
   · exact View.pure_eq b.degreeView_separates (fun _ _ _ h => hr h.2.1) (fun _ _ _ h => h.2.2)
   · intro l e

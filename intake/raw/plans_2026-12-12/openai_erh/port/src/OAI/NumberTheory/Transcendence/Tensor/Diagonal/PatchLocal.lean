@@ -3,6 +3,7 @@ module
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 /-!
 # Local rules and open partition functions
@@ -55,7 +56,7 @@ theorem LocalRule.card_states [Finite V] {r : V → LocalRule}
   let := Fintype.ofFinite V
   rw [Nat.card_pi, pow_mul, Nat.card_eq_fintype_card (α := V),
     ← Finset.card_univ, ← Finset.prod_const]
-  exact Finset.prod_le_prod fun v _ => (hr v).card
+  exact Finset.prod_le_prod' fun v _ => (hr v).card  -- PORT: their one-argument monoid `Finset.prod_le_prod` is our `prod_le_prod'`
 
 theorem LocalRule.abs_prod_wt [Fintype V] {r : V → LocalRule}
     {w : ℕ} (hr : ∀ v, (r v).Small w) (s : ∀ v, (r v).state) :

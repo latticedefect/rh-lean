@@ -254,6 +254,6 @@ public theorem integral {v : AbsoluteValue K ℝ} (hv : IsNonarchimedean v)
   have he := congrArg (fun z => v (φ z)) h
   simp only [eq_intCast, map_mul, ha, map_intCast, hvd, mul_one] at he
   rw [he]
-  exact hv.apply_intCast_le_one (by simp) (map_one v) v.map_neg
+  exact hv.apply_intCast_le_one  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.ArtinHasse

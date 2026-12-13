@@ -5,6 +5,7 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Rate
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Push
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Coeff
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Basic
+public import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 /-!
 # Elementary properties of good weights

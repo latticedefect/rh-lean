@@ -98,7 +98,7 @@ variable (n k)
 theorem choose_le_two_pow : n.choose k ≤ 2 ^ n.degree := by
   by_cases h : k ≤ n
   · rw [degree_apply, ← Finset.prod_pow_eq_pow_sum, choose_of_support_subset _ _ (support_mono h)]
-    exact Finset.prod_le_prod fun _ _ => Nat.choose_le_two_pow _ _
+    exact Finset.prod_le_prod' fun _ _ => Nat.choose_le_two_pow _ _  -- PORT: their one-argument monoid `Finset.prod_le_prod` is our `prod_le_prod'`
   simp [choose_eq_zero_iff.mpr h]
 
 theorem choose_add_single (i : σ) :

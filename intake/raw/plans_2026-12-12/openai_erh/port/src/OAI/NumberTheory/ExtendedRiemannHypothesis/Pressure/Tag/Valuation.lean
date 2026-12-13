@@ -27,7 +27,7 @@ variable {K : Type*} [Field K]
 
 lemma av_natCast_of_not_dvd (hp : p.Prime) {v : AbsoluteValue K ℝ}
     (hv : IsNonarchimedean v) (hv' : v p < 1) {n : ℕ} (hn : ¬p ∣ n) : v n = 1 := by
-  refine le_antisymm (hv.apply_natCast_le_one (by simp) (map_one v)) ?_
+  refine le_antisymm (hv.apply_natCast_le_one) ?_  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)
   by_contra! hvn
   obtain ⟨a, b, hab⟩ := (hp.coprime_iff_not_dvd.mpr hn).isCoprime
   have h : (a : K) * p + (b : K) * n = 1 := by
@@ -39,7 +39,7 @@ lemma av_natCast_of_not_dvd (hp : p.Prime) {v : AbsoluteValue K ℝ}
     _ < 1 := by
       simp only [map_mul, max_lt_iff]
       have hbnd (z : ℤ) : v z ≤ 1 :=
-        hv.apply_intCast_le_one (by simp) (map_one v) v.map_neg
+        hv.apply_intCast_le_one  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)
       exact ⟨(mul_le_of_le_one_left (v.nonneg _) (hbnd a)).trans_lt hv',
         (mul_le_of_le_one_left (v.nonneg _) (hbnd b)).trans_lt hvn⟩
 

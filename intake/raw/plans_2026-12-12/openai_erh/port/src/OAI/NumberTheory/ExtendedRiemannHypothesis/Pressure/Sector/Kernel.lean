@@ -70,7 +70,7 @@ theorem repeat_rate [Finite L] (a : Graded K L X I)
   have supp (l d d') (h : a.coeff l d * φ (U l d d') ≠ 0) : d = d' :=
     by_contra fun hne => h (off _ _ _ hne)
   let T : Transform v a a 0 ℕ Unit :=
-    simple a a φ (fun _ => p.ultra.apply_natCast_le_one (by simp) (by simp)) U le_rfl
+    simple a a φ (fun _ => p.ultra.apply_natCast_le_one) U le_rfl  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)
       (View.pure_eq a.degreeView_separates (fun _ _ _ h => h.2.1) (fun _ _ _ h => h.2.2))
       (fun l d' => (Set.finite_singleton d').subset fun d h => supp _ _ _ h)
       (fun l d' => by rw [finsum_eq_single _ d' (fun d => off l d d')]; simp [U])

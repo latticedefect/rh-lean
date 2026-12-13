@@ -170,7 +170,7 @@ lemma exists_nat_denom_all {R : FinPlace K → ℝ}
   · obtain ⟨n, hn⟩ := dvd_finprod hdF w
     rw [hn, Nat.cast_mul, map_mul, mul_right_comm]
     exact (mul_le_of_le_one_left (w.abv.nonneg _) (hd' w)).trans
-      (w.isNonarchimedean.apply_natCast_le_one (map_zero_le w.abv 1) (map_one w.abv))
+      (w.isNonarchimedean.apply_natCast_le_one)  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)
 
 end FinPlace
 

@@ -3,6 +3,8 @@ module
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Analysis.Calculus.LogDeriv
+public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
+public import Mathlib.Data.Finsupp.Basic
 
 /-!
 # PORT: names that openai/math's pin (Lean v4.34.1, Mathlib d13f23b7) has and this repository's (v4.33.1, 0df444a) lacks
@@ -36,7 +38,22 @@ theorem prod_le_prod₀ {ι R : Type*} [CommMonoidWithZero R] [Preorder R] [Zero
     ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i :=
   prod_le_prod h0 h1
 
+-- PORT: their `Finset.prod_le_one₀`, our `Finset.prod_le_one`.
+theorem prod_le_one₀ {ι R : Type*} [CommMonoidWithZero R] [Preorder R] [ZeroLEOneClass R] [PosMulMono R]
+    {f : ι → R} {s : Finset ι} (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ 1) : ∏ i ∈ s, f i ≤ 1 :=
+  prod_le_one h0 h1
+
 end Finset
+
+-- PORT: their `AddSubgroup.isClosed_of_discreteTopology`, our `AddSubgroup.isClosed_of_discrete`.
+theorem AddSubgroup.isClosed_of_discreteTopology {G : Type*} [AddGroup G] [TopologicalSpace G]
+    [IsTopologicalAddGroup G] [T2Space G] {H : AddSubgroup G} [DiscreteTopology H] : IsClosed (H : Set G) :=
+  AddSubgroup.isClosed_of_discrete
+
+-- PORT: their `Finsupp.mapDomain_apply_of_injective`, our `Finsupp.mapDomain_apply`.
+theorem Finsupp.mapDomain_apply_of_injective {α β M : Type*} [AddCommMonoid M] {f : α → β}
+    (hf : Function.Injective f) (x : α →₀ M) (a : α) : Finsupp.mapDomain f x (f a) = x a :=
+  Finsupp.mapDomain_apply hf x a
 
 -- PORT: their `finprod_le_finprod₀`, our `finprod_le_finprod`.
 theorem finprod_le_finprod₀ {α M : Type*} [CommMonoidWithZero M] [PartialOrder M] [ZeroLEOneClass M] [PosMulMono M]

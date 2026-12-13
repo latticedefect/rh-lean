@@ -1,6 +1,7 @@
 module
 
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.SeriesBlocks
+public import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 /-!
 # Extracting a block of power-series variables (right block outermost)

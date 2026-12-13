@@ -51,7 +51,7 @@ theorem val_le_of_ires (p : FlexPrice S v) [Finite X] [Finite Y]
 theorem integral_bot (p : FlexPrice S v) : ∀ a ∈ (⊥ : Subring K), v a ≤ 1 := by
   intro a ha
   obtain ⟨n, rfl⟩ := Subring.mem_bot.mp ha
-  exact p.ultra.apply_intCast_le_one (by simp) (map_one v) (by simp)
+  exact p.ultra.apply_intCast_le_one  -- PORT: our lemma takes no side conditions (type classes give f 0, f 1)
 
 end FlexPrice
 
