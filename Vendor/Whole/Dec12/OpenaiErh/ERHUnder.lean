@@ -1,13 +1,17 @@
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine
 import Vendor.Whole.Dec12.OpenaiErh.ERHDoors
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Exists
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Theorem
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.UnboundedGain
 
 /-!
 # Under OpenAI's Theorem 1.1: their four inputs as nodes
 
-Their `critical_line_of_comparison` (`Comparison/CriticalLine.lean`, compiled here from their text by `build.sh`, standard
-axioms) proves their `CriticalLine` from four inputs, each a theorem of their tree. Here each input is an open node with
-their statement, and `criticalLine_of_inputs` carries the four to our `RH.OpenAIERH.CriticalLine` (the same proposition:
-`criticalLine_iff`, by `Iff.rfl`), hence to `RiemannHypothesis` through door (a).
+Their `critical_line_of_comparison` (`Comparison/CriticalLine.lean`, in the `OAIPort` library) proves their `CriticalLine`
+from four inputs, each a theorem of their tree. Here each input is a node with their statement, applied from their proof in
+the `OAIPort` library, and `criticalLine_of_inputs` carries the four to our `RH.OpenAIERH.CriticalLine` (the same
+proposition: `criticalLine_iff`, by `Iff.rfl`), hence to `RiemannHypothesis` through door (a).
 -/
 
 set_option autoImplicit false
@@ -16,24 +20,24 @@ namespace RH.OpenAIERH.Under
 
 open OAI.NumberTheory.ExtendedRiemannHypothesis
 
-/-- Open node: their `Primes.PrimeTarget`. If `CriticalLine` fails, some Galois number field `K` with their `Chebotarev K`
+/-- Their `Primes.PrimeTarget`, applied from their proof in the `OAIPort` library. If `CriticalLine` fails, some Galois number field `K` with their `Chebotarev K`
 has, for every prime `q`, a Galois element `h` and scale parameters `P` with prime excess `s.Excess h` at arbitrarily large
 scales `s`. On the proof path: the zero side of their comparison (a zero off the line forces prime excess). -/
-theorem primeTarget : Primes.PrimeTarget := by sorry
+theorem primeTarget : Primes.PrimeTarget := _root_.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget
 
-/-- Open node: their `HasDigitPrimes`. Every number field has a `DigitPrime` (a principal prime over a rational prime `q`
+/-- Their `HasDigitPrimes`, applied from their proof in the `OAIPort` library. Every number field has a `DigitPrime` (a principal prime over a rational prime `q`
 with balanced generators of its powers and bounded representatives modulo them) with `q` as large as wanted. On the proof
 path: the digits of their comparison. -/
-theorem hasDigitPrimes : HasDigitPrimes := by sorry
+theorem hasDigitPrimes : HasDigitPrimes := _root_.OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitPrimes
 
-/-- Open node: their `ArithmeticBound`. For a Galois field with `Chebotarev K` and a digit prime there are cold prices `H`,
+/-- Their `ArithmeticBound`, applied from their proof in the `OAIPort` library. For a Galois field with `Chebotarev K` and a digit prime there are cold prices `H`,
 `J` such that, under prime excess at large scales, the gain per lane of every admissible configuration is bounded. On the
 proof path: the arithmetic side of their comparison. -/
-theorem arithmeticBound : ArithmeticBound := by sorry
+theorem arithmeticBound : ArithmeticBound := _root_.OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound
 
-/-- Open node: their `GainLowerBound`. For every digit prime with `q ≥ 10⁶` and all prices, admissible configurations exist
+/-- Their `GainLowerBound`, applied from their proof in the `OAIPort` library. For every digit prime with `q ≥ 10⁶` and all prices, admissible configurations exist
 with arbitrarily large gain at all large scales. On the proof path: the construction side of their comparison. -/
-theorem gainLowerBound : GainLowerBound := by sorry
+theorem gainLowerBound : GainLowerBound := _root_.OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound
 
 /-- Their `CriticalLine` is ours, by definition. -/
 theorem criticalLine_iff : RH.OpenAIERH.CriticalLine ↔ CriticalLine := Iff.rfl
