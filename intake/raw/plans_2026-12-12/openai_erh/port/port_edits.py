@@ -11,7 +11,7 @@ Prints the Mathlib imports it could not resolve.
 """
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, 'src')
+SRC = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..', 'Ports', 'OpenaiErh'))  # the OAIPort lean_lib (2026-12-13; was ./src)
 ML = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..', '.lake', 'packages', 'mathlib'))
 RENAME = {'Mathlib.Analysis.Normed.Module.Seminorm.Basic': 'Mathlib.Analysis.Seminorm'}
 SHIM_NAMES = [r'\bite_eq_left\b', r'\bite_eq_right\b', r'\bdite_eq_left\b', r'\bdite_eq_right\b', r'\bFinset\.prod_le_prod₀\b', r'(?<![\w.])prod_le_prod₀\b', r'\bfinprod_le_finprod₀\b', r'\blogDeriv_fun_mul\b', r'\blogDeriv_fun_prod\b', r'\bprod_le_one₀\b', r'\bisClosed_of_discreteTopology\b', r'\bmapDomain_apply_of_injective\b', r'\bone_le_prod₀\b', r'\bmonomial_mul_monomial\b', r'\bisIntegral_I\b']
@@ -144,6 +144,9 @@ EDITS = [
     ('OAI/Probability/Perceptron/Interpolation/FiniteOverlap.lean',
      "    filter_upwards [ha] with ω hω\n    simp [hω, hx]\n  · rw [ite_eq_right hx]\n",
      "    filter_upwards [ha] with ω hω\n    change (a ω = x ∧ v ω = y) = (v ω = y)  -- PORT: our simp cannot read the goal `{ω | …} ω = {ω | …} ω` that filter_upwards leaves (function expected at instance transparency); their second branch already uses `change` this way\n    simp [hω, hx]\n  · rw [ite_eq_right hx]\n"),
+    ('OAI/Probability/Perceptron/Cascade/PoissonLaplace.lean',
+     "  unfold countablePoissonLaw\n  infer_instance\n",
+     "  unfold countablePoissonLaw\n  rw [Measure.isProbabilityMeasure_map_iff measureSum_measurable.aemeasurable]  -- PORT: their pin has an unconditional instance IsProbabilityMeasure (map f μ) (their Measure.map is a Dirac measure when f is not AEMeasurable and μ ≠ 0); ours is 0 there and needs AEMeasurable f μ, here from this file's measureSum_measurable\n  infer_instance\n"),
 ]
 IMP = re.compile(r'^((?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?)(\S+)(.*)$')
 def exists(mod):

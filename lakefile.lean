@@ -37,6 +37,26 @@ lean_lib «Vendor» where
 lean_lib «Definitions» where
   globs := #[.andSubmodules `Definitions]
 
+/-- grh-compact's cone of `sphericalCompat_std` (lsernau/grh-lean @72fead10, `grh-compact/src`, Apache-2.0), under its own
+module names `Lib.*`, repaired for this pin with `-- PORT:` lines (Tom 2026-12-13: the ports in their own libraries, built
+only when targeted). Options are grh-compact's lakefile's. Notes: intake/raw/plans_2026-12-13/rho_delta/NOTES.md. -/
+lean_lib «GrhCompact» where
+  srcDir := "Ports/GrhCompact"
+  globs := #[.submodules `Lib]
+  leanOptions := #[⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩, ⟨`maxSynthPendingDepth, (3 : Nat)⟩,
+    ⟨`maxHeartbeats, (4000000 : Nat)⟩]
+  moreLeanArgs := #["--tstack=400000"]
+
+/-- OpenAI's ERH proof (openai/math @0a7d702b, `lean/`, Apache-2.0), under its own module names `OAI.*`, repaired for
+this pin with `-- PORT:` lines (Tom 2026-12-13: the ports in their own libraries, built only when targeted). Options are
+theirs. Notes: intake/raw/plans_2026-12-12/openai_erh/port/NOTES.md. -/
+lean_lib «OAIPort» where
+  srcDir := "Ports/OpenaiErh"
+  globs := #[.submodules `OAI]
+  leanOptions := #[⟨`autoImplicit, false⟩]
+  moreLeanArgs := #["--tstack=400000"]
+
+
 lean_lib «Theorems» where
   globs := #[.andSubmodules `Theorems]
 
