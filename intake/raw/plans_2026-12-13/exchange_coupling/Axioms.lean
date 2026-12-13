@@ -22,3 +22,9 @@ import Vendor.Whole.Dec13.ExchangeCoupling.ExchangeCoupling
 #print axioms RH.ExchangeCoupling.abs_lam16_le
 #print axioms RH.ExchangeCoupling.coupling16_near_limit
 #print axioms RH.ExchangeCoupling.coupling16_tendsto
+#print axioms RH.ExchangeCoupling.mass_rank16
+#print axioms RH.ExchangeCoupling.piEpiD_eq_691
+#print axioms RH.ExchangeCoupling.exchange_two_691
+#print axioms RH.ExchangeCoupling.gap_dvd_691
+#print axioms RH.ExchangeCoupling.ramanujan_691_two_three
+#print axioms RH.ExchangeCoupling.coupling16_two_691
