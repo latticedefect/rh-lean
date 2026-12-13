@@ -28,7 +28,7 @@ This follows Tom's rule for outside proofs:
 
 ## Files and build
 
-`sh intake/raw/plans_2026-12-12/openai_erh/build.sh` takes about 7 min (mostly the kernel checks of `Rung32` and `Split32`), plus about 2 min the
+`sh intake/raw/plans_2026-12-12/openai_erh/build.sh` takes about 13 min (mostly the kernel checks of `Rung32`, `Split32` and `Isometry32`), plus about 2 min the
 first time for their layer and 2.5 min for the record's Dickson port.
 - The `lake build` of this checkout is absent, so the script compiles three record files into `.lake/openai_erh_scratch/` under
   their own module names: `Def_RH_Golden_Chi5`, `S_RH_riemann_hypothesis_of_zeta_ne_zero` and `GoldenResidue`.
@@ -50,7 +50,7 @@ first time for their layer and 2.5 min for the record's Dickson port.
 | `OneSitePrice`, `ManySitePrice`, `ManySiteLevelZ` | LevelZ in their tensor prices (`NODES.md`) | each `.out` empty |
 | `CodeTensor` | the code chain `RM(1, n)` as the `n`-th tensor power of the `ℤ/2` hole, priced (`NODES.md`) | `.out` empty |
 | `DoublingChain` | the doubling Z₂ → E8: Kerr rung horizons as the Frobenius pair, ergosphere, flip, code (`NODES.md`) | `.out` empty |
-| `ConstructionA`, `Rung32`, `Split32` | Construction A with a certified basis, in general; the two rank-32 codes and their even unimodular lattices; the split between them (`NODES.md`). the kernel checks take most of `build.sh`'s 7 minutes | each `.out` empty |
+| `ConstructionA`, `Rung32`, `Split32`, `Isometry32` | Construction A with a certified basis, in general; the two rank-32 codes and their even unimodular lattices; the split between the codes, and between the lattices (`NODES.md`). the kernel checks take most of `build.sh`'s 13 minutes | each `.out` empty |
 | `ConstructionE8` | E8 from the rung-3 code: Construction A of `RM(1, 3)` isometric to `ℤ⁸` with `CartanMatrix.E₈` (`NODES.md`) | `.out` empty |
 | `FrobTorus` | the record's Huppert II.8.4 (Dickson port, compiled as module `Dickson`) at the rungs `q = 2^m − 1`: the Frobenius inversion doubles the torus to `D` (`NODES.md`) | `.out` empty |
 | `ARITHMETIC_BOUND.md`, `reading/` | their `ArithmeticBound` proof read in four parts, set against these files | — |
@@ -514,7 +514,10 @@ Hamming, Golay, Reed, Construction A, gluing, doubling, Leech, black hole).
     The invariant is the fourth point of every three: `RM(2, 5)` has one, checked by the kernel over all `2^16` words, and
     the quadratic-residue code has none at `0, 1, 2`, by 29 certificate words.
   - `rung32_kerr`, `rung32_frob_torus`: rung 32 has the pair `{1, 31}`, and the Frobenius inversion doubles the torus to 32.
-  - Not shown: whether the two rank-32 lattices are isometric. Distinct codes can give isometric lattices.
+  - `Isometry32.rank32_lattices_not_isometric` (Tom: "Test lattice isometry"): the two lattices are not isometric, though
+    their codes have the same weight distribution and so the lattices have the same theta series. The quadratic-residue code
+    has no weight-4 word (kernel, all `2^16` words), so its norm-4 vectors are the frame `±2eᵢ`. An isometry then is a
+    signed permutation and would make the codes equivalent.
 - `m = 7` was not tested for equivalence: the span is too large for this script.
 
 ## Under their Theorem 1.1 (Tom: "we don't care we care about the stuk'as underneath it")

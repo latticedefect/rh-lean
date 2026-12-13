@@ -319,3 +319,18 @@ proved equal to the formulas (`rmGen_eq`, `qrGen_eq`).
 - `qr_cert_ok`, `not_fourthPoint_qr`: the quadratic-residue code does not. At `0, 1, 2`, each of the other 29 coordinates is
   missed by an explicit weight-8 word through them (`scratch/split32_data.py`).
 - `rank32_codes_differ`: no permutation of the 32 coordinates carries `RM(2, 5)` onto the quadratic-residue code.
+
+### The two rank-32 lattices are not isometric (`Isometry32.lean`; Tom: "Test lattice isometry")
+
+No `sorry`; every theorem is on `[propext, Classical.choice, Quot.sound]` (`Isometry32.out` empty). The two lattices are
+even unimodular of rank 32. Their codes have the same weight distribution, `1, 620, 13888, 36518, 13888, 620, 1` at
+weights `0, 8, …, 32` (quick test, `scratch/iso32_test.py`), so the lattices have the same theta series.
+- `qrGen_eq_V`, `vecMul_mask_eq`, `qr_enum_0` … `qr_enum_15`, `qr_enum`, `qr_no_weight4`: the quadratic-residue code has no
+  word of weight 4. The kernel checks all `2^16` words in a basis of 16 of its generators (rows 0 to 14 and the all-ones
+  row), in 16 chunks.
+- `frameV`, `frameV_mem`, `qr_root`: so the vectors of dot square 4 in its Construction A are exactly the frame `±2eᵢ`.
+- `liftZ`, `liftZ_mem`: a word lifts to a lattice vector.
+- `rank32_lattices_not_isometric`: suppose an additive bijection between the two lattices preserves the dot product. It
+  sends each frame vector `2eᵢ` of the first to `±2e_{π i}`, with `π` injective, so it is a signed permutation of
+  coordinates. Reducing mod 2, `π` carries `RM(2, 5)` onto the quadratic-residue code, which `rank32_codes_differ` rules
+  out.
