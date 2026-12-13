@@ -5100,3 +5100,7 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   the wineberge"): the alternating corrections `φ⁻³ − φ⁻¹¹ + φ⁻¹⁹ − ⋯` sum exactly to `φ/7 = (φ/2) sech(4 log φ) = 0.2311477`
   (the expansion of the time dilation of the boost `4 log φ`; `φ⁴ + φ⁻⁴ = 7`). It misses the Z-pole `0.23122 ± 0.00003` by 2.4σ
   and lies under the lowest point of the running curve (which rises above `M_Z` and below it), so no scale reaches it at leading log.
+- TEST + NEG (2026-12-13, receipt `compute/receipts/2026-12-13_neighbour_exchange_coupling`; Tom: "Neighbour exchange is
+  coupling"): the rank-16 genus's equilibrium one-way exchange flux `π_E π_D · gap16(p)/N(p)` (mass weights by reciprocity,
+  `π_E π_D = 0.242586`) runs 0.2293 (p = 2), 0.2392 (p = 3), 0.2422 (p = 5) → 0.2426. Its range contains the measured
+  running of `sin²θ_W` (0.2312 → 0.2387), but no prime matches: p = 2 is 64σ under the Z pole, p = 3 is 3.2σ over low energy.
