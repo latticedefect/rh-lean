@@ -112,5 +112,38 @@ Quick test (`scratch/ff_von_koch.sage` → `.out`, `scratch/ff_angles.sage` → 
   was picked as the first squarefree quintic tried, not for this. Not followed further; the record's golden route is
   `ℚ(√5)` (`RH.Golden`, the icosian levels).
 
-Not built: a Lean statement of the function-field identity (`deg L_n = Σ_{m ≤ n} N_m`, and its error as the ladder sum). Its
-bound would come from the record's HEC theorem.
+The Lean statement is built in the next section.
+
+## Von Koch over a function field in Lean (`FFVonKoch.lean`; Tom: "Yes, build it", "and the implication")
+
+`FFVonKoch.lean` (namespace `RH.FFVonKoch`) is compiled by `build_ff.sh` into `.lake/von_koch_scratch/`, 8 s once the
+record's Stepanov closure is there (10 modules, about 1.5 min cold). `FFVonKoch.out`: no errors, no warnings.
+`FFAxioms.out`: all 14 theorems are on `[propext, Classical.choice, Quot.sound]`, and `lcm_multiplicity` on `[propext]`.
+
+| Lean | statement |
+|---|---|
+| `fixCount σ m`, `lcmDeg σ n` | for a finite set with a map `σ` (Frobenius), the points fixed by `σ^m`, and `Σ_x ⌊n / minimalPeriod σ x⌋` |
+| `lcm_multiplicity` | at a place of degree `d ≥ 1`, the largest multiplicity in an effective divisor of degree `≤ n` is `⌊n/d⌋` |
+| **`lcmDeg_eq_sum_fixCount`** | `deg lcm_n = Σ_{m ≤ n} #Fix(σ^m)`, unconditional: the `lcm` is the sum of the point counts |
+| `rung a b m`, `Lefschetz q N a b` | `a^m + b^m` (the same expression as `RH.ExponentLadder.pw`); pairs with `ab = q` and `N_m = q^m + 1 − Σ_i rung` |
+| **`lcmDeg_sub_eq_ladder`** | `deg lcm_n − Σ_{m ≤ n}(q^m + 1) = −Σ_{m ≤ n} Σ_i (a_i^m + b_i^m)`: the error is the ladder over the rungs |
+| `norm_le_of_powerSum_le` | if `‖Σ_i α_i^m‖ ≤ C R^m` for all `m ≥ 1`, every `‖α_i‖ ≤ R` (at the largest root `α`, `(1 − t) Σ_i 1/(1 − α_i t/α)` tends to the number of roots equal to `α` and also to 0) |
+| `lightCone_of_pair` | `ab = q` with `|a|, |b| ≤ √q` gives `|a| = |b| = √q` |
+| **`lightCone_of_lcmBound`** | **the implication**: `‖E_n‖ ≤ C q^{n/2}` for all `n ≥ 1` puts every pair on the light cone |
+| `lcmBound_of_lightCone`, **`lcmBound_iff_lightCone`** | the converse, and von Koch's criterion for the curve as an iff (`q > 1`) |
+| `not_square_of_odd`, `affCount_bound` | odd degree is never a square; the record's `RH.Thesis.RHCurves.riemann_hypothesis_hec` for `y² = f(x)` of odd degree |
+| **`lcmBound_of_stepanov`** | for `y² = f_m(x)` over fields with `q^m` elements, odd degree `d ≥ 3`, the projective counts `#{y² = f_m(x)} + 1` have `‖E_n‖ ≤ C q^{n/2}` |
+| **`lightCone_of_stepanov`** | with Lefschetz data for those counts, every Frobenius pair is on the light cone: Weil's RH for the curve, from Stepanov's count through the `lcm` |
+| `lcmDeg_bound_of_stepanov` | for a Frobenius system whose fixed-point counts are those counts (`hfix`), `deg lcm_n = Σ_{m ≤ n}(q^m + 1) + O(q^{n/2})` |
+
+What is a hypothesis and not built:
+- `Lefschetz`: the existence of the Frobenius pairs, i.e. the rationality of the curve's zeta function. The record has it
+  at the scheme level (`RH.P2M.WeilConjectures.weil_conjectures_curves`, which also gives `‖a‖ = q^{1/2}` directly). It is
+  not tied here to the concrete counts `#{y² = f(x)}`.
+- `hfix`: that the `q`-Frobenius on the points of `y² = f(x)` over `F_{q^M}` fixes exactly the points over `F_{q^m}`
+  (`m ∣ M`), counted by the fields `F_m`.
+- The bridge `rung = RH.ExponentLadder.pw`: the same expression, not checked by Lean, because the ladder's file needs the
+  83-module `HeckeTwoTrace` closure.
+
+The numbers match the quick test: for `y² = x⁵ + 2x + 1` over `F_3`, `scratch/ff_von_koch.out` has the error equal to minus
+the ladder sum at every `n` tested (`lcmDeg_sub_eq_ladder`) and `|E_n|/3^{n/2} ≤ 2.78` (`lcmBound_of_stepanov`).
