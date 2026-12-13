@@ -1,0 +1,70 @@
+# port — OpenAI's ERH proof, compiled on our pin
+
+Tom, 2026-12-13, relayed by the top session: "just copy them over and fix", "why not just take the so what and put them a
+hypothesis", "and solve the real thing". This replaces the rule of `../NOTES.md` that their tree is never imported or built.
+The plan: port and build the proofs of the four inputs of their Theorem 1.1 node by node, smallest first. These are the
+open nodes of `../ERHUnder.lean`: `PrimeTarget`, `HasDigitPrimes`, `ArithmeticBound`, `GainLowerBound`. Then close the
+roots through the existing doors.
+
+## What was copied, and from where
+
+`src/OAI/` holds the import cone of their `ExtendedRiemannHypothesis/Main.lean`: 1080 files, 199,518 lines, 10 MB. It comes
+from openai/math @ `0a7d702ba75db81ba09de7600adeefcd637588c1`, folder `lean/`, Apache-2.0 (`LICENSE`, copied from
+`lean/LICENSE`; the repository has no NOTICE). Paths are kept, so module names stand (`OAI.…`). `MANIFEST.sha256` lists the
+files as copied, before the repairs. `cone.py` computed the cone from import lines (`cone_*.txt`, one list per node) and made
+the copy. The checkout was a blobless sparse clone in a session scratchpad, not committed.
+
+| node | their proof | cone files | cone lines |
+|---|---|---|---|
+| `HasDigitPrimes` | `Primes/Digit/Exists.lean` `hasDigitPrimes` | 61 | 15,742 |
+| `PrimeTarget` | `Primes/Theorem.lean` `Primes.primeTarget` | 168 | 34,437 |
+| `HeckeCriticalStrip` (the GRH door) | `LFunction/CriticalStrip.lean` | 184 | 36,061 |
+| `ArithmeticBound` | `Activation/Theorem.lean` `arithmeticBound` | 487 | 100,401 |
+| `GainLowerBound` | `Comparison/UnboundedGain.lean` `gainLowerBound` | 557 | 94,387 |
+| all of `Main.lean` | | 1080 | 199,518 |
+
+The cone is 630 ERH files, 377 Transcendence files and 73 others (`LinearAlgebra.SpectralBooks`, `Analysis.AffineBernstein`,
+`Probability.Perceptron`). Outside their tree it imports only Mathlib and Lean. Their other dependencies and their `patches/`
+(for those dependencies) are not needed.
+
+CLAUDE.md asks that a file be read end to end before it is pulled in. These files were not read: Tom asked for the copy.
+This is the precedent of `../../glued_genus/grh_port/` and `plans_2026-11-21/alpo_topshape`.
+- In place of reading, every file was scanned (`cone.py`). There is no `sorry`, `axiom`, `native_decide`, `implemented_by`,
+  `@[extern`, `unsafe`, `#eval`, `run_cmd` or `initialize`.
+- Five files run code at compile time. They are read end to end before their node is built:
+  - `opaque` in `Transcendence/Tensor/Diagonal/BoundCore`;
+  - `syntax` / `elab` in `Transcendence/Shared/GenericPoint`, `Transcendence/Tensor/Diagonal/Bound` and
+    `Transcendence/Arith/Scl`;
+  - `macro` in `ExtendedRiemannHypothesis/Resonance/Geometry/Tactic`.
+
+  They sit in the cones of `ArithmeticBound` and `GainLowerBound`.
+- 12 files raise `maxHeartbeats`, and 3 set a `backward` option.
+
+## Build
+
+`lake env /usr/bin/python3 -I intake/raw/plans_2026-12-12/openai_erh/port/build.py [jobs] [root module]...` compiles the
+cone of the given modules into `.lake/oai_port_scratch/`, in import order, with their option `autoImplicit=false`. It is
+restartable and writes `build_status.txt`, `build_times.tsv` and `build_failures.log`. Their pin is Lean v4.34.1 / Mathlib
+`d13f23b7`; ours is v4.33.1 / `0df444a`. The module system works on ours.
+
+## Repairs (`port_edits.py`, idempotent; every change marked `-- PORT:`)
+
+- `src/OAI/PortShim.lean`: names their pin has and ours lacks, each proved from ours. These are `ite_eq_left` / `ite_eq_right`
+  (`if_pos` / `if_neg`), `dite_eq_left` / `dite_eq_right` (`dif_pos` / `dif_neg`), `Finset.prod_le_prod₀`
+  (`Finset.prod_le_prod`) and `finprod_le_finprod₀` (`finprod_le_finprod`). A file that uses one gets
+  `public import OAI.PortShim`.
+- Mathlib modules renamed between the pins: `Mathlib.Basic.X` is ours `Mathlib.Data.X`.
+- Proof-text edits (`EDITS`):
+  - `Arith/Galois.lean`: `set_option backward.isDefEq.respectTransparency false`, because the `Algebra ℚ` diamond on
+    intermediate fields of `ℂ` unifies on their pin and not at instance transparency on ours. The kernel still checks
+    every proof. Also `qPart_bot`, whose simp set differs.
+  - `Arith/Thesis/LocalHaar.lean`: `eLpNorm_one_eq_lintegral_enorm` takes no argument on our pin; our `MemLp` is a pair;
+    our `Lp.eLpNorm_le_of_ae_tendsto` takes no measurability of the limit; a `conv` leaves no side goal.
+- No statement or definition is edited.
+
+## Progress, node by node
+
+1. **`HasDigitPrimes`: discharged in the port.** 62/62 modules build: its 61 and the shim. 24 of the 61 carry 30
+   `-- PORT:` lines: 22 shim imports, 2 module renames and 6 proof repairs. Their
+   `OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitPrimes : HasDigitPrimes` depends on axioms
+   `[propext, Classical.choice, Quot.sound]` (`.lake/oai_port_scratch/CheckDigit.lean`).
