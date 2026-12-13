@@ -22,3 +22,16 @@ import Vendor.Whole.Dec13.BoostRotation.BoostRotation
 #print axioms RH.BoostRotation.goldenRatio_le_two_sqrt_two
 #print axioms RH.BoostRotation.level23_golden
 #print axioms RH.BoostRotation.rank16_gap_angles
+#print axioms RH.BoostRotation.su2Char_zero
+#print axioms RH.BoostRotation.su2Char_one
+#print axioms RH.BoostRotation.boostChar_zero
+#print axioms RH.BoostRotation.boostChar_one
+#print axioms RH.BoostRotation.su2Char_succ_succ
+#print axioms RH.BoostRotation.boostChar_succ_succ
+#print axioms RH.BoostRotation.su2Char_mul_sin
+#print axioms RH.BoostRotation.abs_su2Char_le
+#print axioms RH.BoostRotation.heckePow_rotation
+#print axioms RH.BoostRotation.heckePow_boost
+#print axioms RH.BoostRotation.heckePow_vacuum
+#print axioms RH.BoostRotation.vacuum_eq_boostChar
+#print axioms RH.BoostRotation.long_range_decay

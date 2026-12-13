@@ -7,7 +7,7 @@ The Lean is in the tree, not here: `Vendor/Whole/Dec13/BoostRotation/BoostRotati
 `Vendor.Whole.Dec13.BoostRotation.BoostRotation`, namespace `RH.BoostRotation`, imported by `Vendor.lean`. Mathlib only.
 Pin: rh-lean's (Lean v4.33.1, Mathlib `0df444a`), the same as Seth's lattice-collab `yang-mills` branch, so the module can be
 used there unchanged. Built with `lake build Vendor.Whole.Dec13.BoostRotation.BoostRotation`; `Axioms.lean` here prints the
-axioms of its 22 theorems into `axioms.out`: every one is `[propext, Classical.choice, Quot.sound]`, no `sorry`.
+axioms of its 35 theorems into `axioms.out`: every one is `[propext, Classical.choice, Quot.sound]`, no `sorry`.
 
 ## What it says
 
@@ -27,6 +27,24 @@ A step of degree `q + 1` whose other eigenvalues obey Ramanujan's bound `|λ| �
 | `rank16_gap_angles` | the rank-16 genus, `q = p¹¹`, given Deligne: `(1+p+p²+p³)(1 + p¹¹ − τ(p))` = ladder × `2√(p¹¹)(cosh η − cos θ_p)` > 0 |
 
 `gap_ge` at `q = 3` is ym_gap's `ClassCount.strong_gap`, `(√3 − 1)²`.
+
+## Range `k`: the harmonics (added 2026-12-13)
+
+Tom: "so weak coupling must be longer range stuka to stukah coupling maybe by wave or dimensional mismatch harmonics";
+"Yes, add it".
+
+| Theorem | Statement |
+|---|---|
+| `heckePow` | gluing `k` times at one prime: Hecke's recursion `a_{k+2} = λ a_{k+1} − q a_k` (`T_{p^k}` on an eigenvector) |
+| `su2Char`, `su2Char_succ_succ`, `su2Char_mul_sin` | the character of the spin-`k/2` representation of `SU(2)` at the rotation by `θ`, `Σ_j cos((k − 2j)θ)`; its recursion; Weyl's formula `χ_k(θ) sin θ = sin((k + 1)θ)` |
+| `heckePow_rotation` | matter at range `k`: `a_k = √q^k χ_k(θ)`, the `k`-th harmonic of the angle |
+| `boostChar`, `heckePow_boost`, `heckePow_vacuum`, `vacuum_eq_boostChar` | the vacuum at range `k`: `1 + q + ⋯ + q^k = √q^k B_k(η)`, the same harmonic of the boost |
+| `abs_su2Char_le`, `long_range_decay` | at range `k`, under Ramanujan, matter against the vacuum is `≤ (k + 1) e^{−kη}`: the decay rate per gluing is the rapidity |
+
+The characters `χ_k` are the functions Seth's 2D transfer is diagonal in (`YMCentre/Toy2D`), so range-`k` coupling of the
+shtuka and spin-`k/2` harmonics of the gauge link are the same functions of the angle. Not proved here: Sato–Tate for `Δ`
+(its angles are Haar-distributed on the classes of `SU(2)`, the `β = 0` Wilson link), and anything about a long-range class
+model at weak coupling, which stays open.
 
 ## What it does not do
 

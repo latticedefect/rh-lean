@@ -20,6 +20,12 @@ special relativity at the rapidity `η = ½ log q`:
 * **ym_gap's contraction is the squared time dilation**: `κ = 4q/(q + 1)² = sech² η` (`kappa_eq_sech_sq`);
 * **the gap is the lag between the two angles**: `(q + 1) − λ = 2√q (cosh η − cos θ)` (`gap_eq`), at least
   `(√q − 1)²` (`gap_ge`, ym_gap's `strong_gap` at `q = 3`), positive for `q ≠ 1` (`gap_pos`).
+* **range `k`, the harmonics** (Tom: "longer range stuka to stukah coupling maybe by wave or dimensional mismatch
+  harmonics"; "Yes, add it"): gluing `k` times at one prime (Hecke at `p^k`, `heckePow`) on matter gives `√q^k χ_k(θ)`, with
+  `χ_k` the character of the spin-`k/2` representation of `SU(2)` at the rotation by `θ` (`heckePow_rotation`, Weyl's formula
+  `χ_k(θ) sin θ = sin((k + 1)θ)`, `su2Char_mul_sin`); on the vacuum it gives `1 + q + ⋯ + q^k = √q^k B_k(η)`, the same harmonic
+  of the boost (`heckePow_vacuum`, `vacuum_eq_boostChar`); at long range matter decays against the vacuum at the rapidity per
+  gluing, `≤ (k + 1) e^{−kη}` (`long_range_decay`).
 
 Instances: level 23 at `q = 2` (`η = ½ log 2`, velocity `1/3`), where the top matter eigenvalue is the golden ratio
 `φ = 2√2 cos θ`, decay `φ/3` and contraction `(φ/3)²` (`level23_golden`); the rank-16 genus, `q = p¹¹`, where
@@ -222,5 +228,196 @@ theorem rank16_gap_angles {p : ℕ} (hp : p.Prime) {τ : ℝ} (hD : |τ| ≤ 2 *
     have hle : τ ≤ 2 * √((p : ℝ) ^ 11) := le_trans (le_abs_self τ) hD
     have := gap_pos hq hq1 hle
     exact mul_pos hladder (by linarith)
+
+/-! ## Range `k`: the harmonics
+
+Gluing `k` times at one prime is the Hecke operator at `p^k`. On an eigenvector its value follows Hecke's recursion
+`a_{k+2} = λ a_{k+1} − q a_k`. For matter (`λ = 2√q cos θ`) the value is `√q^k` times the character of the spin-`k/2`
+representation of `SU(2)` at the rotation by `θ`, the `k`-th harmonic of the angle; for the vacuum (`λ = q + 1`) it is `√q^k`
+times the same harmonic of the boost. At long range every matter mode decays against the vacuum at the rate `η` per gluing.
+-/
+
+/-- **Gluing `k` times at one prime**: Hecke's recursion `a₀ = 1`, `a₁ = λ`, `a_{k+2} = λ a_{k+1} − q a_k`
+(`T_{p^{k+2}} = T_p T_{p^{k+1}} − p^w T_{p^k}` on an eigenvector, `q = p^w`). -/
+noncomputable def heckePow (q lam : ℝ) : ℕ → ℝ
+  | 0 => 1
+  | 1 => lam
+  | k + 2 => lam * heckePow q lam (k + 1) - q * heckePow q lam k
+
+/-- **The character of the spin-`k/2` representation of `SU(2)` at the rotation by `θ`**: the trace of
+`diag(e^{i(k − 2j)θ})_{j ≤ k}`, `Σ_j cos((k − 2j)θ)`. -/
+noncomputable def su2Char (k : ℕ) (θ : ℝ) : ℝ :=
+  ∑ j ∈ Finset.range (k + 1), cos (((k : ℝ) - 2 * j) * θ)
+
+/-- The same harmonic at the boost `η` (the angle made imaginary): `Σ_j cosh((k − 2j)η)`. -/
+noncomputable def boostChar (k : ℕ) (η : ℝ) : ℝ :=
+  ∑ j ∈ Finset.range (k + 1), cosh (((k : ℝ) - 2 * j) * η)
+
+theorem su2Char_zero (θ : ℝ) : su2Char 0 θ = 1 := by simp [su2Char]
+
+theorem su2Char_one (θ : ℝ) : su2Char 1 θ = 2 * cos θ := by
+  simp only [su2Char, Finset.sum_range_succ, Finset.sum_range_zero]
+  push_cast
+  rw [show ((1 : ℝ) - 2 * 1) * θ = -θ by ring, cos_neg]
+  ring_nf
+
+theorem boostChar_zero (η : ℝ) : boostChar 0 η = 1 := by simp [boostChar]
+
+theorem boostChar_one (η : ℝ) : boostChar 1 η = 2 * cosh η := by
+  simp only [boostChar, Finset.sum_range_succ, Finset.sum_range_zero]
+  push_cast
+  rw [show ((1 : ℝ) - 2 * 1) * η = -η by ring, cosh_neg]
+  ring_nf
+
+/-- The harmonics obey the rotation's recursion: `χ_{k+2} = 2 cos θ χ_{k+1} − χ_k`. -/
+theorem su2Char_succ_succ (k : ℕ) (θ : ℝ) :
+    su2Char (k + 2) θ = 2 * cos θ * su2Char (k + 1) θ - su2Char k θ := by
+  have key : ∀ j : ℕ, 2 * cos θ * cos ((((k + 1 : ℕ) : ℝ) - 2 * j) * θ) =
+      cos ((((k + 2 : ℕ) : ℝ) - 2 * j) * θ) + cos (((k : ℝ) - 2 * j) * θ) := by
+    intro j
+    push_cast
+    rw [show ((k : ℝ) + 2 - 2 * j) * θ = ((k : ℝ) + 1 - 2 * j) * θ + θ by ring,
+      show ((k : ℝ) - 2 * j) * θ = ((k : ℝ) + 1 - 2 * j) * θ - θ by ring, cos_add, cos_sub]
+    ring
+  have h1 : 2 * cos θ * su2Char (k + 1) θ =
+      ∑ j ∈ Finset.range (k + 2), cos ((((k + 2 : ℕ) : ℝ) - 2 * j) * θ) +
+      ∑ j ∈ Finset.range (k + 2), cos (((k : ℝ) - 2 * j) * θ) := by
+    unfold su2Char
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl (fun j _ => key j)
+  have h2 : ∑ j ∈ Finset.range (k + 2), cos (((k : ℝ) - 2 * j) * θ) =
+      su2Char k θ + cos (((k : ℝ) - 2 * ((k + 1 : ℕ) : ℝ)) * θ) := by
+    rw [Finset.sum_range_succ]; rfl
+  have h3 : su2Char (k + 2) θ = ∑ j ∈ Finset.range (k + 2), cos ((((k + 2 : ℕ) : ℝ) - 2 * j) * θ) +
+      cos ((((k + 2 : ℕ) : ℝ) - 2 * ((k + 2 : ℕ) : ℝ)) * θ) := by
+    unfold su2Char; rw [Finset.sum_range_succ]
+  have h4 : cos ((((k + 2 : ℕ) : ℝ) - 2 * ((k + 2 : ℕ) : ℝ)) * θ) =
+      cos (((k : ℝ) - 2 * ((k + 1 : ℕ) : ℝ)) * θ) := by
+    push_cast; congr 1; ring
+  rw [h1, h2, h3, h4]; ring
+
+/-- The boost's harmonics obey the boost's recursion: `B_{k+2} = 2 cosh η B_{k+1} − B_k`. -/
+theorem boostChar_succ_succ (k : ℕ) (η : ℝ) :
+    boostChar (k + 2) η = 2 * cosh η * boostChar (k + 1) η - boostChar k η := by
+  have key : ∀ j : ℕ, 2 * cosh η * cosh ((((k + 1 : ℕ) : ℝ) - 2 * j) * η) =
+      cosh ((((k + 2 : ℕ) : ℝ) - 2 * j) * η) + cosh (((k : ℝ) - 2 * j) * η) := by
+    intro j
+    push_cast
+    rw [show ((k : ℝ) + 2 - 2 * j) * η = ((k : ℝ) + 1 - 2 * j) * η + η by ring,
+      show ((k : ℝ) - 2 * j) * η = ((k : ℝ) + 1 - 2 * j) * η - η by ring, cosh_add, cosh_sub]
+    ring
+  have h1 : 2 * cosh η * boostChar (k + 1) η =
+      ∑ j ∈ Finset.range (k + 2), cosh ((((k + 2 : ℕ) : ℝ) - 2 * j) * η) +
+      ∑ j ∈ Finset.range (k + 2), cosh (((k : ℝ) - 2 * j) * η) := by
+    unfold boostChar
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl (fun j _ => key j)
+  have h2 : ∑ j ∈ Finset.range (k + 2), cosh (((k : ℝ) - 2 * j) * η) =
+      boostChar k η + cosh (((k : ℝ) - 2 * ((k + 1 : ℕ) : ℝ)) * η) := by
+    rw [Finset.sum_range_succ]; rfl
+  have h3 : boostChar (k + 2) η = ∑ j ∈ Finset.range (k + 2), cosh ((((k + 2 : ℕ) : ℝ) - 2 * j) * η) +
+      cosh ((((k + 2 : ℕ) : ℝ) - 2 * ((k + 2 : ℕ) : ℝ)) * η) := by
+    unfold boostChar; rw [Finset.sum_range_succ]
+  have h4 : cosh ((((k + 2 : ℕ) : ℝ) - 2 * ((k + 2 : ℕ) : ℝ)) * η) =
+      cosh (((k : ℝ) - 2 * ((k + 1 : ℕ) : ℝ)) * η) := by
+    push_cast; congr 1; ring
+  rw [h1, h2, h3, h4]; ring
+
+/-- **Weyl's character formula for `SU(2)`**: `χ_k(θ) sin θ = sin((k + 1)θ)`. -/
+theorem su2Char_mul_sin (θ : ℝ) (k : ℕ) : su2Char k θ * sin θ = sin (((k : ℝ) + 1) * θ) := by
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    match k, ih with
+    | 0, _ => simp [su2Char_zero]
+    | 1, _ =>
+      rw [su2Char_one]; push_cast
+      rw [show ((1 : ℝ) + 1) * θ = θ + θ by ring, sin_add]; ring
+    | k + 2, ih =>
+      rw [su2Char_succ_succ, sub_mul, mul_assoc, ih (k + 1) (by omega), ih k (by omega)]
+      push_cast
+      rw [show ((k : ℝ) + 2 + 1) * θ = ((k : ℝ) + 1 + 1) * θ + θ by ring,
+        show ((k : ℝ) + 1) * θ = ((k : ℝ) + 1 + 1) * θ - θ by ring, sin_add, sin_sub]
+      ring
+
+/-- Each harmonic is at most its dimension: `|χ_k(θ)| ≤ k + 1`. -/
+theorem abs_su2Char_le (k : ℕ) (θ : ℝ) : |su2Char k θ| ≤ k + 1 := by
+  unfold su2Char
+  calc |∑ j ∈ Finset.range (k + 1), cos (((k : ℝ) - 2 * j) * θ)|
+      ≤ ∑ j ∈ Finset.range (k + 1), |cos (((k : ℝ) - 2 * j) * θ)| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _j ∈ Finset.range (k + 1), (1 : ℝ) := Finset.sum_le_sum (fun j _ => abs_cos_le_one _)
+    _ = k + 1 := by simp
+
+/-- **Matter at range `k`**: gluing `k` times at one prime on a rotation `λ = 2√q cos θ` gives `√q^k χ_k(θ)`, the `k`-th
+harmonic of the angle (the spin-`k/2` character of `SU(2)`). -/
+theorem heckePow_rotation {q : ℝ} (hq : 0 ≤ q) (θ : ℝ) (k : ℕ) :
+    heckePow q (2 * √q * cos θ) k = √q ^ k * su2Char k θ := by
+  have hss : √q ^ 2 = q := sq_sqrt hq
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    match k, ih with
+    | 0, _ => simp [heckePow, su2Char_zero]
+    | 1, _ => simp only [heckePow, su2Char_one]; ring
+    | k + 2, ih =>
+      simp only [heckePow]
+      rw [ih (k + 1) (by omega), ih k (by omega), su2Char_succ_succ]
+      linear_combination (√q ^ k * su2Char k θ) * hss
+
+/-- **The vacuum at range `k`**: gluing `k` times on a boost `λ = 2√q cosh η` gives `√q^k B_k(η)`. -/
+theorem heckePow_boost {q : ℝ} (hq : 0 ≤ q) (η : ℝ) (k : ℕ) :
+    heckePow q (2 * √q * cosh η) k = √q ^ k * boostChar k η := by
+  have hss : √q ^ 2 = q := sq_sqrt hq
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    match k, ih with
+    | 0, _ => simp [heckePow, boostChar_zero]
+    | 1, _ => simp only [heckePow, boostChar_one]; ring
+    | k + 2, ih =>
+      simp only [heckePow]
+      rw [ih (k + 1) (by omega), ih k (by omega), boostChar_succ_succ]
+      linear_combination (√q ^ k * boostChar k η) * hss
+
+/-- The vacuum at range `k` counts: `1 + q + ⋯ + q^k`. -/
+theorem heckePow_vacuum (q : ℝ) (k : ℕ) : heckePow q (q + 1) k = ∑ j ∈ Finset.range (k + 1), q ^ j := by
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    match k, ih with
+    | 0, _ => simp [heckePow]
+    | 1, _ => simp [heckePow, Finset.sum_range_succ]; ring
+    | k + 2, ih =>
+      simp only [heckePow]
+      rw [ih (k + 1) (by omega), ih k (by omega)]
+      simp only [Finset.sum_range_succ]
+      ring
+
+/-- **The vacuum is the boost's harmonic**: `1 + q + ⋯ + q^k = √q^k B_k(η)` at `η = ½ log q`. -/
+theorem vacuum_eq_boostChar {q : ℝ} (hq : 0 < q) (k : ℕ) :
+    ∑ j ∈ Finset.range (k + 1), q ^ j = √q ^ k * boostChar k (rapidity q) := by
+  rw [← heckePow_vacuum, ← heckePow_boost hq.le, ← vacuum_eq hq]
+
+/-- **Matter decays against the vacuum at the rapidity per gluing**: under Ramanujan, at range `k`,
+`|a_k| / (1 + q + ⋯ + q^k) ≤ (k + 1) e^{−kη}`. -/
+theorem long_range_decay {q lam : ℝ} (hq : 0 < q) (hR : |lam| ≤ 2 * √q) (k : ℕ) :
+    |heckePow q lam k| / heckePow q (q + 1) k ≤ (k + 1) * exp (-(k * rapidity q)) := by
+  obtain ⟨θ, hθ⟩ := angle_of_ramanujan hq hR
+  have hs : 0 < √q := sqrt_pos.2 hq
+  have hsk : 0 < √q ^ k := pow_pos hs k
+  have hvac : q ^ k ≤ heckePow q (q + 1) k := by
+    rw [heckePow_vacuum, Finset.sum_range_succ]
+    have : 0 ≤ ∑ j ∈ Finset.range k, q ^ j := Finset.sum_nonneg (fun j _ => pow_nonneg hq.le j)
+    linarith
+  have hqk : 0 < q ^ k := pow_pos hq k
+  have hexp : exp (k * rapidity q) = √q ^ k := by
+    rw [← exp_rapidity hq, ← exp_nat_mul]
+  have hqsq : q ^ k = √q ^ k * √q ^ k := by
+    rw [← mul_pow, mul_self_sqrt hq.le]
+  rw [hθ, heckePow_rotation hq.le, abs_mul, abs_of_pos hsk, exp_neg, hexp]
+  rw [div_le_iff₀ (lt_of_lt_of_le hqk hvac)]
+  calc √q ^ k * |su2Char k θ| ≤ √q ^ k * (k + 1) := by
+        exact mul_le_mul_of_nonneg_left (abs_su2Char_le k θ) hsk.le
+    _ = (k + 1) * (√q ^ k)⁻¹ * q ^ k := by
+        rw [hqsq]; field_simp
+    _ ≤ (k + 1) * (√q ^ k)⁻¹ * heckePow q (q + 1) k := by
+        apply mul_le_mul_of_nonneg_left hvac
+        positivity
 
 end RH.BoostRotation
