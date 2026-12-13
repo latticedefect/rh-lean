@@ -1,0 +1,24 @@
+{
+ "unit": "unit66",
+ "why": "Tom 2026-12-13 ('can you fix the widen core that was pretty importatn for the geometry with dimensional change'): unit 66 files the live path's open statement widen_core_ge_three as a consequence of RiemannHypothesis, through RH.ConnectLeeYang.widen_core_iff_riemannHypothesis; the tie-out unit 65 left out.",
+ "tom": "Tom 2026-12-13: 'can you fix the widen core that was pretty importatn for the geometry with dimensional change'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Dec13.TieOutWiden",
+   "file": "plans_2026-12-13/rh_tie_out/TieOutWiden.lean",
+   "why": "the widening step at every n >= 3 from RiemannHypothesis"
+  }
+ ],
+ "namespace_renames": {},
+ "triage": [],
+ "drop": [
+  "IN_DAG",
+  "IN_MATHLIB",
+  "COPY"
+ ],
+ "bundle_prefix": "Def_U66_",
+ "chapter": "c70_unit66_widen_from_rh",
+ "title": "Unit 66: the widening step from RH (2026-12-13)",
+ "intro": "From intake/raw plans\\_2026-12-13/rh\\_tie\\_out: the live path's open statement, the widening step at every n at least 3, from RiemannHypothesis through the record's equivalence of the step with RH."
+}
