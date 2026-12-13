@@ -75,3 +75,68 @@ with horizons `r₋ = ½`, `r₊ = (D − 1)/2`.
 `cusp_on_spin_circle` extends to the roots); `kerr_complex_time/KerrComplexTime.lean` (`foldKerr_horizons` is the same
 statement as `DoublingChain.rung_horizons`); the FLT tree's `ssFrobMatrixC` and `Def_ModularCurve_CharLFrobeniusGeomLevel`
 (Frobenius and Verschiebung on places).
+
+# The shtuka at every dimension — `ShtukaFamily.lean`
+
+Tom (relayed by the top session, 2026-12-13): "can you change the shutka at every dimension", "and show it a one object that
+changed based on dimension e.g. gravity compression", and the mass gap at every dimension ("Yes, add it").
+`ShtukaFamily.lean` (`RH.ShtukaFamily`, 41 theorems, all `[propext, Classical.choice, Quot.sound]` or less, no `sorry`,
+`ShtukaFamily.out`). It imports `E8Holonomy`, `UnitaryTransfer` (glued_genus) and `Rank16Holonomy`, `Rank16MassGap`
+(rank16_holonomy) and was checked against their built modules (`.lake/glued_genus_scratch`, `.lake/von_koch_scratch`).
+Its place in the tree is `Vendor/Whole/Dec13/ShtukaRungs/ShtukaFamily.lean`, after those eight modules are moved there
+(CLAUDE.md, raw into the tree).
+
+## The one object
+
+`Shtuka k`: a glued genus of rank `8k`, with at least one class, in which every class has `photonCount (8k) p`
+neighbours at every prime `p` (Kneser's count, the one hypothesis of the structure). `shtukaOne` is `rank8`; `shtukaTwo`
+is `rank16 nbrOdd`, whose Kneser count at odd `p` comes from the Chenevier–Lannes spectrum (`CLSpectrum`) and at 2 from
+the measured table.
+
+- **The count, proved.** `photonCount n p = 1 + p + ⋯ + p^{n−2} + p^{n/2−1}`. Over every finite field with `q` elements,
+  `F^{m+1} ⊕ F^{m+1}` with `Q(x, y) = x · y` has `(q − 1) · photonCount (2(m + 1)) q` nonzero isotropic vectors
+  (`isotropic_count`, by the recursion `W(m+1, c) = Σ_{a,b} W(m, c − ab)` and the fibre counts `2q − 1`, `q − 1` of
+  `ab = c`), so `photonCount n p` isotropic lines over `F_p` (`photonCount_isotropic`). 135 at `n = 8, p = 2`; 32895 at
+  `n = 16, p = 2`.
+- **The photon at every dimension, no further hypothesis.** The constant vector has eigenvalue `photonCount (8k) p`
+  (`photon_eigen`), and `R_n = ⊕_{j<n−1} εʲ ⊕ ε^{n/2−1}` is continuous with those Frobenius traces (`hasGaloisRep_photon`,
+  `photon_woven`): the extra character sits at the ladder's centre `n/2 − 1`.
+- **Gravity compression.** At every `σ ∈ Gal(ℚ̄/ℚ)`, `tr R_{8(k+1)}(σ) = χ⁴ tr R_{8k}(σ) + (1 + χ + χ² + χ³) +
+  (χ^{8k+3} + ⋯ + χ^{8k+6})` (`photon_compress_character`, from `photonPoly_compress` in any commutative semiring): up
+  eight dimensions is the boost by `ε⁴` with four new modes at each end; down is compression. A matter block
+  `ρ ⊗ (εᵃ ⊕ ⋯ ⊕ ε^{a+3})` moves to `a + 4` under the boost (`matterBlock_boost`); `Δ` enters at 16 as `a = 0`
+  (`mu16_eq_block`). That the true matter at `n + 8` is the boosted block is a hypothesis wherever it is used.
+- **The mass gap.** `|λ| ≤ photonCount` for every eigenvalue (`abs_eigen_le`: nonnegative counts, row sums the photon
+  count), so `gap ≥ 0` (`gap_nonneg`); on a connected neighbour graph (`Connected`, Kneser's strong approximation, a
+  node) an eigenvector at the photon's eigenvalue is constant (`const_of_top`) and every photon-free eigenvalue is
+  strictly below (`eigen_lt_of_connected`). Rank 8 has only the photon (`rank8_only_photon`). Rank 16 is
+  `massGap_rank16_lattice` with `gap16 p = (1 + p + p² + p³)(1 + p¹¹ − τ(p))`, `gap16 2 = 31095 = 691 · 45`
+  (`massGap_two`). A boosted block with the photon's edges has `gap_{n+8} = p⁴ gap_n` (`gap_compress`).
+- **Matter at every dimension.** `globalHolonomy_of_unitary_member` applies `globalHolonomy_of_unitary` to every member.
+  `globalHolonomy_of_5040`: the descent `QuadraticDescent (8k) ℓ`, a unitary transfer with grh-compact's theorem in the
+  form it is proved (`UnitaryHolonomy5040`: over `ℚ(√-D, ζ₅₀₄₀)`, the CM fields of `WeilData` contain `ζ₅₀₄₀`), and the one
+  node `Twist5040 ℓ G` (a representation of `Gal(ℚ̄/ℚ(√-D, ζ₅₀₄₀))` with the genus's traces gives one of
+  `Gal(ℚ̄/ℚ(√-D))`), the same at every dimension, give `GlobalHolonomy`.
+- **Top theorems.** `shtuka_every_dimension` (photon eigenvalue, isotropic count, `R_{8k}`, compression character, gap
+  bounds, and `GlobalHolonomy` from the named nodes), `shtuka_one` (`rank8`, `globalHolonomy_rank8`, only the photon),
+  `shtuka_two` (`rank16`, `GlobalHolonomy` from `DeligneDelta`), `massGap_every_dimension`.
+
+## Where ERH works and where the touch needs Deligne
+
+- **ERH (RH at `ℚ`) works on the zeros, never on the touch.** `photon_zero_lines`: under `RiemannHypothesis`, every zero of
+  the photon factor `ζ(s − j)` in its strip has `Re s = j + ½`, a ladder of critical lines, the centre on `(n − 1)/2`, the
+  outer horizon of rung `n`. In `ShtukaRungs`, `half_on_both_sides` uses `CriticalLine` only for the strip zeros of
+  `ζ_K`. Nothing in the photon, the gap or `GlobalHolonomy` uses ERH.
+- **The touch needs Deligne (Ramanujan for the matter block), not ERH.** `gap16_ge_touch` takes
+  `|τ(p)| ≤ 2p^{11/2}` as hypothesis and gives `gap16 p ≥ (1 + p + p² + p³)(p^{11/2} − 1)² > 0`; the lattice alone gives
+  only `gap16 p ≥ 0` (`tau_le_of_spectrum`, the weak bound `τ(p) ≤ 1 + p¹¹`). On `ssGenus` (`ShtukaRungs.shtuka_rungs`)
+  the touch comes from `ramanujan_ssGenus`, whose Weil input is the FLT statement
+  `ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt` (Weil's bound for the
+  curve, weight 2). `DeligneDelta` (the existence of `ρ_Δ`, used by `shtuka_two`) is not the bound: the bound is purity.
+
+## Open nodes
+
+`Connected` (strong approximation, for strict positivity), `QuadraticDescent (8k) ℓ`, the unitary transfer over every
+`ℚ(√-D)`, grh-compact's theorem over `ℚ(√-D, ζ₅₀₄₀)` (`UnitaryHolonomy5040`), `Twist5040`; at rank 16 `CLSpectrum` and
+`DeligneDelta ℓ`; for the touch, Ramanujan for each matter block. For `k ≥ 3` the classes are not known: a member is data
+with Kneser's count. The rank-24 matter parameters are not stated: no Chenevier–Lannes source is in `literature/`.
