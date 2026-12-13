@@ -63,6 +63,9 @@ restartable and writes `build_status.txt`, `build_times.tsv` and `build_failures
   - `Arith/Relative.lean`, `Arith/Local/FiniteLevel.lean`: the same `Algebra ℚ` diamond, so the same option.
   - `Arith/Local/Adic.lean`: our `HenselianLocalRing.TFAE` lists the class at index 0, so their `.out 1 2` is ours
     `.out 0 1`.
+  - `Arith/Artin/EulerMultiplicity.lean`: our `simp` closes a goal before their final `exact`.
+- Tensor-product inductions (`| tmul`, `| add`, no `| zero`) get `| zero => simp`: our `TensorProduct.induction_on` has a
+  zero case. This is applied automatically, in `Artin/HomBaseChange`, `Artin/Blocks` and `Gauge/Operations`.
 - The shim's `ite_eq_*` / `dite_eq_*` take the `Decidable` instance as an implicit argument, as core's `if_pos` does, with
   their argument names `t`, `e`. Their goals carry classical instances that our instance search would not find. The shim
   also has `logDeriv_fun_mul`, `logDeriv_fun_prod` (our `logDeriv_mul`, `logDeriv_prod`).
@@ -77,3 +80,7 @@ restartable and writes `build_status.txt`, `build_times.tsv` and `build_failures
 2. **`PrimeTarget`: discharged in the port.** 169/169 modules build: its 168 and the shim. 51 of the 168 carry 57
    `-- PORT:` lines. Their `OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget : Primes.PrimeTarget` depends
    on axioms `[propext, Classical.choice, Quot.sound]` (`.lake/oai_port_scratch/CheckPrime.lean`).
+3. **`HeckeCriticalStrip` (the GRH door) and `ArtinCriticalStrip`: proved in the port.** 185/185 modules build. 46 of
+   the 184 carry 55 `-- PORT:` lines. Their `heckeCriticalStrip_of_criticalLine : CriticalLine → HeckeCriticalStrip` and
+   `artinCriticalStrip_of_criticalLine : CriticalLine → ArtinCriticalStrip` depend on axioms
+   `[propext, Classical.choice, Quot.sound]` (`.lake/oai_port_scratch/CheckStrip.lean`).

@@ -3,6 +3,8 @@
    when that file exists.
 2. A file that uses a name of SHIM_NAMES gets `public import OAI.PortShim` after its last import line.
 3. EDITS: (file under src/, their text, ours), each new text carrying a `-- PORT:` comment.
+4. A structured `induction ... with` whose alternatives are `tmul` and `add` and no `zero` (tensor-product induction:
+   our principle has a zero case, theirs does not) gets `| zero => simp`.
 Usage: python3 -I intake/raw/plans_2026-12-12/openai_erh/port/port_edits.py
 Prints the Mathlib imports it could not resolve.
 """
@@ -40,6 +42,21 @@ EDITS = [
     ('OAI/NumberTheory/Transcendence/Arith/Local/FiniteLevel.lean',
      "@[expose] public section\n",
      "@[expose] public section\n\n-- PORT: the `Algebra ℚ` diamond on intermediate fields of `ℂ`, as in `Arith/Galois.lean`.\nset_option backward.isDefEq.respectTransparency false\n"),
+    ('OAI/NumberTheory/Transcendence/Arith/Artin/HomBaseChange.lean',
+     "    induction x with\n    | add x y ih ih' =>\n      rw [map_add, LinearMap.add_comp",
+     "    induction x with\n    | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case\n    | add x y ih ih' =>\n      rw [map_add, LinearMap.add_comp"),
+    ('OAI/NumberTheory/Transcendence/Arith/Artin/HomBaseChange.lean',
+     "  induction x with\n  | add x y ih ih' => simp [ih, ih']\n  | tmul c f =>",
+     "  induction x with\n  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case\n  | add x y ih ih' => simp [ih, ih']\n  | tmul c f =>"),
+    ('OAI/NumberTheory/Transcendence/Arith/Artin/HomBaseChange.lean',
+     "  induction x with\n  | add x y ih ih' => simp [ih, ih']\n  | tmul c v =>",
+     "  induction x with\n  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case\n  | add x y ih ih' => simp [ih, ih']\n  | tmul c v =>"),
+    ('OAI/NumberTheory/Transcendence/Arith/Artin/HomBaseChange.lean',
+     "  induction v with\n  | add v w ih ih' =>",
+     "  induction v with\n  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case\n  | add v w ih ih' =>"),
+    ('OAI/NumberTheory/Transcendence/Arith/Artin/EulerMultiplicity.lean',
+     "    simp [sub_eq_add_neg, reverse_X]\n    exact neg_mul _ _\n",
+     "    simp [sub_eq_add_neg, reverse_X]  -- PORT: their next line `exact neg_mul _ _`; our `simp` closes the goal\n"),
 ]
 IMP = re.compile(r'^((?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?)(\S+)(.*)$')
 def exists(mod):
@@ -71,6 +88,24 @@ for d, _, fs in os.walk(SRC):
             lines = t.split('\n')
             lines.insert(last_imp + 1, 'public import OAI.PortShim  -- PORT: names of their pin missing at ours')
             t = '\n'.join(lines)
+        L = t.split('\n'); out = []; i = 0
+        while i < len(L):
+            out.append(L[i])
+            m = re.match(r'^(\s*).*\binduction\b.*\bwith\s*$', L[i])
+            if m:
+                j = i + 1; alts = []; ind = None
+                while j < len(L) and L[j].lstrip().startswith('|'):
+                    k = len(L[j]) - len(L[j].lstrip())
+                    if ind is None: ind = k
+                    if k == ind:
+                        mm = re.match(r'^\s*\|\s*(\w+)', L[j]); alts.append(mm.group(1) if mm else '')
+                    j += 1
+                    while j < len(L) and L[j].strip() and (len(L[j]) - len(L[j].lstrip())) > (ind or 0):
+                        j += 1
+                if 'tmul' in alts and 'add' in alts and 'zero' not in alts:
+                    out.append(' ' * ind + '| zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case')
+            i += 1
+        t = '\n'.join(out)
         for (ef, a, b) in EDITS:
             if ef == rel and b not in t:
                 assert t.count(a) == 1, (ef, a)

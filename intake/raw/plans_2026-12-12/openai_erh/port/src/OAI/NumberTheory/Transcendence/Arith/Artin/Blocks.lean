@@ -205,6 +205,7 @@ theorem post_baseChangeHomEquiv (T : B.Hom C) (x : L ⊗[k] A.Hom B) :
       (A.baseChangeHomEquiv B L x) =
     A.baseChangeHomEquiv C L (LinearMap.baseChange L (post A T) x) := by
   induction x with
+  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
   | add x y ih ih' => simp [ih,ih']
   | tmul c p =>
     apply IntertwiningMap.ext

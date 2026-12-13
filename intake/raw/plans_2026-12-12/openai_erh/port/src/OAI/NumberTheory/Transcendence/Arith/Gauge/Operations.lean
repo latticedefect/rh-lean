@@ -191,6 +191,7 @@ private lemma tensor_eq : tensor v g h = fun z => ⨆ r : Candidates v g h, r.va
 private lemma tensor_bdd (z : V ⊗[K] W) :
     BddAbove (Set.range (fun r : Candidates v g h => r.val z)) := by
   induction z with
+  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
   | tmul x y => exact ⟨g x * h y, by rintro _ ⟨r, rfl⟩; exact r.2.2 ..⟩
   | add x y hx hy =>
     obtain ⟨a, ha⟩ := hx
@@ -227,6 +228,7 @@ theorem le_mul_tensor {r : V ⊗[K] W → ℝ} (hr : IsSeminorm v r)
   rcases hC.eq_or_lt with rfl | hC
   · simp only [zero_mul] at hb ⊢
     induction z with
+    | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
     | tmul x y => exact hb ..
     | add x y hx hy => exact (hr.add_le ..).trans (add_nonpos hx hy)
   rw [← inv_mul_le_iff₀ hC]
@@ -324,12 +326,14 @@ theorem evalRight_tmul (f : W →ₗ[K] K) (x : V) (y : W) :
 theorem evalLeft_right (f : V →ₗ[K] K) (l : W →ₗ[K] K) (z : V ⊗[K] W) :
     l (evalLeft f z) = f (evalRight l z) := by
   induction z with
+  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
   | tmul => simp [mul_comm]
   | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem sum_evalLeft {ι : Type*} [Fintype ι] (b : Basis ι K V) (z : V ⊗[K] W) :
     ∑ i, (b i ⊗ₜ evalLeft (b.coord i) z) = z := by
   induction z with
+  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
   | tmul =>
     simp only [evalLeft_tmul, Basis.coord_apply, ← TensorProduct.smul_tmul,
       ← TensorProduct.sum_tmul, Basis.sum_repr]
@@ -339,6 +343,7 @@ theorem sum_evalLeft {ι : Type*} [Fintype ι] (b : Basis ι K V) (z : V ⊗[K] 
 theorem sum_evalRight {ι : Type*} [Fintype ι] (b : Basis ι K W) (z : V ⊗[K] W) :
     ∑ i, (evalRight (b.coord i) z ⊗ₜ b i) = z := by
   induction z with
+  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
   | tmul =>
     simp only [evalRight_tmul, Basis.coord_apply, TensorProduct.smul_tmul,
       ← TensorProduct.tmul_sum, Basis.sum_repr]

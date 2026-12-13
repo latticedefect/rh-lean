@@ -214,8 +214,7 @@ lemma localPoly_char :
   have reverse_X : reverse (X : Polynomial qbar) = 1 := by rw [← mul_one X, reverse_X_mul, reverse_one]
   split
   · rw [pow_one,reverse_add_C]
-    simp [sub_eq_add_neg, reverse_X]
-    exact neg_mul _ _
+    simp [sub_eq_add_neg, reverse_X]  -- PORT: their next line `exact neg_mul _ _`; our `simp` closes the goal
   · simp [reverse_one]
 
 end Artin

@@ -38,6 +38,7 @@ def tensorHom : L ⊗[k] (A.Hom B) →ₗ[L] (A.baseChange L).Hom (B.baseChange 
   toFun x := ⟨A.tensorHomLinear B L x, by
     intro g
     induction x with
+    | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
     | add x y ih ih' =>
       rw [map_add, LinearMap.add_comp, ih, ih', LinearMap.comp_add]
     | tmul c f =>
@@ -56,6 +57,7 @@ private theorem tensorHom_coeff (x : L ⊗[k] A.Hom B) (i : ι) (v : A.V) :
       (equivFinsuppOfBasisLeft b x i) v := by
   change equivFinsuppOfBasisLeft b (A.tensorHomLinear B L x (1 ⊗ₜ v)) i = _
   induction x with
+  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
   | add x y ih ih' => simp [ih, ih']
   | tmul c f =>
     rw [tensorHomLinear_tmul, LinearMap.smul_apply, LinearMap.baseChange_tmul,
@@ -67,6 +69,7 @@ private theorem coeff_rho (g : G) (x : L ⊗[k] B.V) (i : ι) :
     equivFinsuppOfBasisLeft b ((B.baseChange L).ρ g x) i =
       B.ρ g (equivFinsuppOfBasisLeft b x i) := by
   induction x with
+  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
   | add x y ih ih' => simp [ih, ih']
   | tmul c v =>
     rw [baseChange_ρ, LinearMap.baseChange_tmul, equivFinsuppOfBasisLeft_apply_tmul_apply,
@@ -108,6 +111,7 @@ theorem tensorHom_bijective : Function.Bijective (A.tensorHom B L) := by
   refine ⟨x, DFunLike.ext _ _ fun v => ?_⟩
   change L ⊗[k] A.V at v
   induction v with
+  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
   | add v w ih ih' => rw [map_add, map_add, ih, ih']
   | tmul c v =>
     rw [show c ⊗ₜ[k] v = c • ((1 : L) ⊗ₜ[k] v) by simp [smul_tmul'], map_smul, map_smul]
