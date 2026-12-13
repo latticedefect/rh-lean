@@ -46,6 +46,16 @@ shtuka and spin-`k/2` harmonics of the gauge link are the same functions of the 
 (its angles are Haar-distributed on the classes of `SU(2)`, the `β = 0` Wilson link), and anything about a long-range class
 model at weak coupling, which stays open.
 
+## Prior work: ym_gap had the core first
+
+ym_gap (latticedefect/ym_gap, its own pin, Lean 4.32.0) proved the first part on 2026-11-23, from Tom's "glueballs and
+angles weinberg weak dilation": `LadderGap.contraction_eq_sech` (the contraction `2√q/(q + 1)` is `sech(½ log q)`), and
+`WickAngle` (`wickAngle q = gd(½ log q)`, the Gudermannian; `cos_wickAngle_eq_sech`; `heckeSpan_ge`, `one_lt_heckeSpan`;
+`no_integer_rung`: no integer `q` has `sin²(wickAngle q)` strictly between `1/9` and `1/4`, where every measured `sin²θ_W`
+lies). Its `PLAN.md` Γ2 states the rotation cost `q + 1 − 2√q cos θ ≥ (√q − 1)²`. This module restates that part on rh-lean's
+pin (the one lattice-collab uses) so it can be imported here and there; new here are the harmonics (`heckePow_rotation`,
+`su2Char_mul_sin`, `vacuum_eq_boostChar`, `long_range_decay`) and the rank-16 genus join (`rank16_gap_angles`).
+
 ## What it does not do
 
 These are identities of the walk. They do not touch the open step of the Yang–Mills gap: ym_gap's `ClassDefect`
