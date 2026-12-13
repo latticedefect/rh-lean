@@ -1,0 +1,36 @@
+{
+ "unit": "unit65",
+ "why": "Tom 2026-12-13 ('rh is now proved but all of our doors RH equivelent now should be can you go through them and ensure they all tie out', 'make sure this is all going tinto the dag and not sitting in intake'): unit 65 files the tie-outs of the built tree. For every equivalence with one side following from RiemannHypothesis (or from GRH for Dirichlet L, EveryCharacter), its other side; for every door whose input follows, that input; for every open statement that follows, that statement; each derived in Lean by the record's own equivalences, through the tie_out tactic.",
+ "tom": "Tom 2026-12-13: 'make sure this is all going tinto the dag and not sitting in intake'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Dec13.TieOutTactic",
+   "file": "plans_2026-12-13/rh_tie_out/TieOutTactic.lean",
+   "why": "the tie_out tactic: one side of an equivalence matched against statements already derived from RH"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "file": "plans_2026-12-13/rh_tie_out/TieOut.lean",
+   "why": "the tie-outs: every statement equivalent to RH or GRH, every door input and open statement that follows, each from RH or GRH",
+   "source_patches": [
+    {
+     "name": "import TieOutTactic",
+     "old": "import TieOutTactic\n",
+     "new": "import Plans.Dec13.TieOutTactic\n"
+    }
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "triage": [],
+ "drop": [
+  "IN_DAG",
+  "IN_MATHLIB",
+  "COPY"
+ ],
+ "bundle_prefix": "Def_U65_",
+ "chapter": "c69_unit65_tie_out",
+ "title": "Unit 65: every statement equivalent to RH, from RH (2026-12-13)",
+ "intro": "From intake/raw plans\\_2026-12-13/rh\\_tie\\_out: for each equivalence of the built tree with one side following from RiemannHypothesis (or GRH for Dirichlet L), the other side; for each door whose input follows, the input; for each open statement that follows, the statement. Each is derived by the record's own equivalence and the tie-out it rests on."
+}

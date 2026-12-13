@@ -1,0 +1,2 @@
+tieOut: 226 equivalences read, 89 tied or consistent, 67 known statements; 360 rows → intake/raw/plans_2026-12-13/rh_tie_out/scratch/partial.jsonl
+lake env sh -c "LEAN_PATH=$PWD/$O:\$LEAN_PATH lean $D/scratch/partial.lean"  17.30s user 21.15s system 38% cpu 1:39.91 total
