@@ -75,13 +75,17 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       in OpenAI's prices (intake RH.OpenAIERH.Tensor, plans_2026-12-12/openai_erh/, standard axioms): LevelZ is the one-site
       case (OneSitePrice.levelZ_price: p-adic price drop of Z = v_p(Z) log p, product formula caps the total at log|Z|); on many
       sites each block's collapse survives the sum up to W(s) log n (ManySiteLevelZ.levelZ_manySite); the many-site upper
-      bound is OpenAI's ArithmeticBound (open here, proved in their tree)
+      bound is OpenAI's ArithmeticBound, proved here on our pin, standard axioms (openai_erh/port/, d6cd2f384)
     ← RH.OpenAIERH (intake, plans_2026-12-12/openai_erh/, every door standard axioms): OpenAI's ERH (openai/math @0a7d702b,
       Dec 12 release) on our pin, their definitions and 40-module statement layer compiled as text (sources/, port_layer.py);
       dirichletCriticalLine_of_heckeCriticalStrip + generalizedRH_of_dirichletCriticalLine reach this root (RootCheck types it
       by the root constant), CriticalLine.riemannHypothesis reaches RH, Under.criticalLine_of_inputs is their
-      critical_line_of_comparison; OPEN here: dedekindZeta_criticalLine, heckeCriticalStrip_of_criticalLine, heckeOfDirichlet,
-      and their four inputs PrimeTarget, HasDigitPrimes, ArithmeticBound, GainLowerBound (all proved in their tree); joins: their
+      critical_line_of_comparison; their proof cone (1080 files) is ported in openai_erh/port/ (copied, -- PORT: repairs):
+      HasDigitPrimes (6daf6a9ff), PrimeTarget (f7e18a635) and ArithmeticBound (d6cd2f384) are proved here on our pin, standard
+      axioms, and so are their strip doors heckeCriticalStrip_of_criticalLine and artinCriticalStrip_of_criticalLine (7c936f8bb);
+      OPEN here: GainLowerBound, the one input left, hence dedekindZeta_criticalLine, and our heckeOfDirichlet; their
+      FormalConjectures.lean proves GRH for primitive Dirichlet characters directly (through cyclotomic Artin L), so once
+      GainLowerBound is in it may close this root without heckeOfDirichlet; joins: their
       Frobenius-class count = Dirichlet character sums (CountJoin, LevelJoin) = Alpöge's Gm at Level.cyc plus named terms
       (GmJoin.gm_cyc_eq); their prime excess Scale.Excess σ_a⁻¹ on ℚ(ζ_N) is a band inequality on those character sums with
       weight dLog at every t ∈ H, once N b² < X (ExcessJoin.excess_iff_charSums_of_large); with plans_2026-12-13/twin_gold_fqt
