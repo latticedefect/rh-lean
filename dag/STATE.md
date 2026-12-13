@@ -46,10 +46,12 @@ RiemannHypothesis (Mathlib)
                   λ_n² times the zero side of g(λ_n ·) with every zero moved to ½ + λ_n(ρ − ½) (weilForm_eq_moved; the edge
                   term at n + 1 vanishes, autocorr_edge_eq_zero): on the line the zeros only speed up, each off-line pair is
                   pushed out in both partners (scaleAbout_swap) and pays −B², B = ∫ h sinh(λδt) sin(λγt)
-                from RH (intake RH.TieOut, plans_2026-12-13/rh_tie_out/, kernel-checked): the tied side of
-                  RH.Stitch.TransferStep.widen_core_iff is this statement without its 3 ≤ n and PFLevel n hypotheses, so it
-                  needs RH and nothing more; every statement the record proves equivalent to RH is derived the same way
-                  (trial over 279 of 563 modules: 66 tied, 23 consistent, 33 doors tie, no clash), filed as unit 65
+                from RH (RH.TieOut, plans_2026-12-13/rh_tie_out/, kernel-checked): the tied side of
+                  RH.ConnectLeeYang.widen_core_iff_riemannHypothesis gives this statement, so it needs RH and nothing more
+                  (in the run, built.jsonl; filed with the next re-run); every statement the record proves equivalent to RH
+                  is derived the same way: of 467 equivalences 118 tied and 39 consistent; of 607 doors 80 tie and 13 tie
+                  given a prime parameter; no refuted statement (VacuousDoors included) follows from RH; DAG unit 65:
+                  279 nodes Theorems/Thm_RH_TieOut_*, 68 more in Vendor.Dec13.TieOut (TIE_OUT.md)
 
 GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the comparator's GRH_for_comparator)
  └ RH.generalized_riemann_hypothesis   OPEN (by sorry), the second root (Tom 2026-11-21)

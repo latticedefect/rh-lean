@@ -61,11 +61,29 @@ One-way doors whose input RH gives classically but the record does not reach: th
 `KerrModeMap.riemannHypothesis_of_hecke_bound` (from `mirror_on_line`). The others need objects to exist (Brandt certificate
 sequences, ground states, Lee–Yang / Ising approximant families).
 
-## The full run
+## The full run and the DAG
 
-`TieOutBuilt.lean` over all 563 modules (`lake build $(cat built_modules.txt)`: 12,553 jobs ok, run with
-`LEAN_NUM_THREADS=4`; the default parallelism ran the machine out of memory once). Its `built.jsonl`, `TieOut.lean` and
-`TIE_OUT.md` are written when it finishes; unit 65 is filed from `TieOut.lean`.
+`TieOutBuilt.lean` over all 563 modules (`lake build $(cat built_modules.txt)`: 12,553 jobs ok, `LEAN_NUM_THREADS=4`; the
+default parallelism ran the machine out of memory once). 3 min 16 s once each match attempt has its own heartbeat budget
+(`budgeted`, caught with `tryCatchRuntimeEx`; without it one `isDefEq` ran for over 25 minutes). Results in `built.jsonl`,
+rendered in `TIE_OUT.md`:
+- **equivalences:** 467 read; 118 tied, 39 consistent; 310 not about RH. Of the 168 the indexes flag `equiv`, 146 tie and
+  none read fails; 22 are in intake modules not read here. Against the text sort: Lean ties 138 of its 169; 3 it listed do
+  not tie in Lean (`LeechLock.bwLockOnLine_iff`, `leechLockOnLine_iff`, `PencilGaps.evenSectorPositive_iff_exists_eichlerGram`:
+  neither side matched); Lean ties 19 it missed.
+- **doors:** 607 read; 80 tie, 13 tie given a prime parameter, 111 partial, 371 one-way, 32 no input.
+- **open statements:** `RH.Stitch.TransferStep.widen_core_ge_three` from RH (through
+  `ConnectLeeYang.widen_core_iff_riemannHypothesis`), `RH.generalized_riemann_hypothesis` from `EveryCharacter`; `goldenRH`
+  from GRH by `TieOutHand`; `windowRealisation_tower`, `sonin_trace_identity`, `eps_form_bound` do not follow.
+- **clashes:** none; `run_intake.py VacuousDoors` ran the 49 refutations of the VACUOUS doors on top of the built
+  tie-outs: no refuted statement follows from RH.
+
+DAG: unit 65 (`file_unit.py` stage, freeze, record; `lake build` of the 279 statements, 13,113 jobs ok) filed the 347
+theorems of `TieOut.lean` that compile from text: 279 nodes `Theorems/Thm_RH_TieOut_*` with solutions, and 68 that state
+definitions living only in `Vendor/Whole/` modules, compiled in `Vendor/Dec13/TieOut.lean` (the pipeline's helper rule).
+`TieOut.pruned.txt`: 8 kernel-checked tie-outs whose printed statement does not read back from text (printer, not
+mathematics). Not filed yet: those 8 and the open-statement tie-outs (`Open.…widen_core_ge_three`; the GRH root and
+`goldenRH` would be helpers), which the fixed run writes; a re-run of unit 65 from the 349-theorem source adds them.
 
 ## Looked up for the Mertens bound (Tom: "should be in ymgap repo on github", then "Prove it here")
 

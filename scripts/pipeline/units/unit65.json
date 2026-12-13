@@ -1,0 +1,1718 @@
+{
+ "unit": "unit65",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-12-13 ('rh is now proved but all of our doors RH equivelent now should be can you go through them and ensure they all tie out', 'make sure this is all going tinto the dag and not sitting in intake'): unit 65 files the tie-outs of the built tree. For every equivalence with one side following from RiemannHypothesis (or from GRH for Dirichlet L, EveryCharacter), its other side; for every door whose input follows, that input; for every open statement that follows, that statement; each derived in Lean by the record's own equivalences, through the tie_out tactic.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Dec13.TieOutTactic",
+   "file": "plans_2026-12-13/rh_tie_out/TieOutTactic.lean",
+   "plan": "intake/raw/plans_2026-12-13/rh_tie_out/TieOutTactic.lean",
+   "plan_commit": "2d13b6646",
+   "section": "(whole file; commit 2d13b6646, the tie_out tactic: one side of an equivalence matched against statements already derived from RH)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "file": "plans_2026-12-13/rh_tie_out/TieOut.lean",
+   "plan": "intake/raw/plans_2026-12-13/rh_tie_out/TieOut.lean",
+   "plan_commit": "",
+   "section": "(whole file; commit , the tie-outs: every statement equivalent to RH or GRH, every door input and open statement that follows, each from RH or GRH)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import TieOutTactic",
+     "old": "import TieOutTactic\n",
+     "new": "import Plans.Dec13.TieOutTactic\n"
+    }
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {},
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Bootstrap.Winding.rh_iff_winding_bound",
+   "rh": "RH.TieOut.Bootstrap.Winding.rh_iff_winding_bound",
+   "id": "RH_TieOut_Bootstrap_Winding_rh_iff_winding_bound"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.BoundGivesHeat.rh_iff_ramanujanBound",
+   "rh": "RH.TieOut.BoundGivesHeat.rh_iff_ramanujanBound",
+   "id": "RH_TieOut_BoundGivesHeat_rh_iff_ramanujanBound"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Bridge.DeBruijn.realRooted_zero_iff_rh",
+   "rh": "RH.TieOut.Bridge.DeBruijn.realRooted_zero_iff_rh",
+   "id": "RH_TieOut_Bridge_DeBruijn_realRooted_zero_iff_rh"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.ConnectLeeYang.rh_iff_realRooted_approximants",
+   "rh": "RH.TieOut.ConnectLeeYang.rh_iff_realRooted_approximants",
+   "id": "RH_TieOut_ConnectLeeYang_rh_iff_realRooted_approximants"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis",
+   "rh": "RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis",
+   "id": "RH_TieOut_ConnectLeeYang_widen_core_iff_riemannHypothesis"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound",
+   "rh": "RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound",
+   "id": "RH_TieOut_Connections_WidenShell_posAt_succ_iff_crossBound"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell",
+   "rh": "RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell",
+   "id": "RH_TieOut_Connections_WidenShell_posAt_succ_iff_crossBound_of_shell"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Connections.Wire.widen_core_iff_allLevels",
+   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_allLevels",
+   "id": "RH_TieOut_Connections_Wire_widen_core_iff_allLevels"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Connections.Wire.widen_core_iff_curveTowerLimit",
+   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_curveTowerLimit",
+   "id": "RH_TieOut_Connections_Wire_widen_core_iff_curveTowerLimit"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Connections.Wire.widen_core_iff_lambdaT_le_zero",
+   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_lambdaT_le_zero",
+   "id": "RH_TieOut_Connections_Wire_widen_core_iff_lambdaT_le_zero"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Connections.Wire.widen_core_iff_li_nonneg",
+   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_li_nonneg",
+   "id": "RH_TieOut_Connections_Wire_widen_core_iff_li_nonneg"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Connections.Wire.widen_core_iff_rungDefinite_all",
+   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_rungDefinite_all",
+   "id": "RH_TieOut_Connections_Wire_widen_core_iff_rungDefinite_all"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Connections.Wire.widen_core_iff_rungMap_all",
+   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_rungMap_all",
+   "id": "RH_TieOut_Connections_Wire_widen_core_iff_rungMap_all"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Connections.Wire.widen_core_iff_thesisRH",
+   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_thesisRH",
+   "id": "RH_TieOut_Connections_Wire_widen_core_iff_thesisRH"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Connections.Wire.widen_core_iff_weilHodgeIndex",
+   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_weilHodgeIndex",
+   "id": "RH_TieOut_Connections_Wire_widen_core_iff_weilHodgeIndex"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four",
+   "rh": "RH.TieOut.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four",
+   "id": "RH_TieOut_ConnesVSQuad_Wire_rh_iff_no_badRung_lt_four"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg",
+   "rh": "RH.TieOut.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg",
+   "id": "RH_TieOut_ConnesVSQuad_Wire_rh_iff_weilPairing_nonneg"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Counting.B.rh_iff_floor_ge_flips",
+   "rh": "RH.TieOut.Counting.B.rh_iff_floor_ge_flips",
+   "id": "RH_TieOut_Counting_B_rh_iff_floor_ge_flips"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Counting.D.rh_iff_count",
+   "rh": "RH.TieOut.Counting.D.rh_iff_count",
+   "id": "RH_TieOut_Counting_D_rh_iff_count"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.DimensionCollapse.rh_iff_d4Lines",
+   "rh": "RH.TieOut.DimensionCollapse.rh_iff_d4Lines",
+   "id": "RH_TieOut_DimensionCollapse_rh_iff_d4Lines"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.DimensionCollapse.rh_iff_e8Lines",
+   "rh": "RH.TieOut.DimensionCollapse.rh_iff_e8Lines",
+   "id": "RH_TieOut_DimensionCollapse_rh_iff_e8Lines"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower",
+   "rh": "RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower",
+   "id": "RH_TieOut_DoorDeBruijn_LiXi_thesisRH_iff_li_poly_lower"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower",
+   "rh": "RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower",
+   "id": "RH_TieOut_DoorDeBruijn_LiXi_thesisRH_iff_li_subexp_lower"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.EisensteinPoint.rh_iff_eisenstein_points",
+   "rh": "RH.TieOut.EisensteinPoint.rh_iff_eisenstein_points",
+   "id": "RH_TieOut_EisensteinPoint_rh_iff_eisenstein_points"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.FoldOrbits.foldStep_iff_rh",
+   "rh": "RH.TieOut.FoldOrbits.foldStep_iff_rh",
+   "id": "RH_TieOut_FoldOrbits_foldStep_iff_rh"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.FoldOrbits.noSplit_iff_rh",
+   "rh": "RH.TieOut.FoldOrbits.noSplit_iff_rh",
+   "id": "RH_TieOut_FoldOrbits_noSplit_iff_rh"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.FoldOrbits.orbitFoldStep_iff_foldStep",
+   "rh": "RH.TieOut.FoldOrbits.orbitFoldStep_iff_foldStep",
+   "id": "RH_TieOut_FoldOrbits_orbitFoldStep_iff_foldStep"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.FoldOrbits.rh_iff_no_badRung",
+   "rh": "RH.TieOut.FoldOrbits.rh_iff_no_badRung",
+   "id": "RH_TieOut_FoldOrbits_rh_iff_no_badRung"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.FoldStepChase.foldStepAt_four_iff_quasiRH",
+   "rh": "RH.TieOut.FoldStepChase.foldStepAt_four_iff_quasiRH",
+   "id": "RH_TieOut_FoldStepChase_foldStepAt_four_iff_quasiRH"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.FoldStepChase.foldStepAt_four_iff_uniform",
+   "rh": "RH.TieOut.FoldStepChase.foldStepAt_four_iff_uniform",
+   "id": "RH_TieOut_FoldStepChase_foldStepAt_four_iff_uniform"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.FoldStepChase.foldStepAt_iff_abscissa",
+   "rh": "RH.TieOut.FoldStepChase.foldStepAt_iff_abscissa",
+   "id": "RH_TieOut_FoldStepChase_foldStepAt_iff_abscissa"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.FoldStepChase.foldStep_iff_abscissa",
+   "rh": "RH.TieOut.FoldStepChase.foldStep_iff_abscissa",
+   "id": "RH_TieOut_FoldStepChase_foldStep_iff_abscissa"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.FoldStepChase.rungs_definite_iff_zeroFree",
+   "rh": "RH.TieOut.FoldStepChase.rungs_definite_iff_zeroFree",
+   "id": "RH_TieOut_FoldStepChase_rungs_definite_iff_zeroFree"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.GhostParity.rh_iff_ghost_free",
+   "rh": "RH.TieOut.GhostParity.rh_iff_ghost_free",
+   "id": "RH_TieOut_GhostParity_rh_iff_ghost_free"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Helicity.rh_iff_no_antiAligned",
+   "rh": "RH.TieOut.Helicity.rh_iff_no_antiAligned",
+   "id": "RH_TieOut_Helicity_rh_iff_no_antiAligned"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.HodgeRealisation.rh_iff_nonempty_hodgeRealisation",
+   "rh": "RH.TieOut.HodgeRealisation.rh_iff_nonempty_hodgeRealisation",
+   "id": "RH_TieOut_HodgeRealisation_rh_iff_nonempty_hodgeRealisation"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.HorizonWindow.rh_iff_zero_horizons_coincide",
+   "rh": "RH.TieOut.HorizonWindow.rh_iff_zero_horizons_coincide",
+   "id": "RH_TieOut_HorizonWindow_rh_iff_zero_horizons_coincide"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Hub.leaf_iff_mathlibRH",
+   "rh": "RH.TieOut.Hub.leaf_iff_mathlibRH",
+   "id": "RH_TieOut_Hub_leaf_iff_mathlibRH"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Hub.leaf_iff_photonFree",
+   "rh": "RH.TieOut.Hub.leaf_iff_photonFree",
+   "id": "RH_TieOut_Hub_leaf_iff_photonFree"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Hub.leaf_iff_selfAdjoint",
+   "rh": "RH.TieOut.Hub.leaf_iff_selfAdjoint",
+   "id": "RH_TieOut_Hub_leaf_iff_selfAdjoint"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Hub.leaf_iff_stability",
+   "rh": "RH.TieOut.Hub.leaf_iff_stability",
+   "id": "RH_TieOut_Hub_leaf_iff_stability"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.LineCount.riemannHypothesis_iff_count",
+   "rh": "RH.TieOut.LineCount.riemannHypothesis_iff_count",
+   "id": "RH_TieOut_LineCount_riemannHypothesis_iff_count"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Paths.Casimir.rh_iff_casimir_floor",
+   "rh": "RH.TieOut.Paths.Casimir.rh_iff_casimir_floor",
+   "id": "RH_TieOut_Paths_Casimir_rh_iff_casimir_floor"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Paths.Scattering.rh_iff_casimir_parabola",
+   "rh": "RH.TieOut.Paths.Scattering.rh_iff_casimir_parabola",
+   "id": "RH_TieOut_Paths_Scattering_rh_iff_casimir_parabola"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Paths.Scattering.rh_iff_resonances_quarter",
+   "rh": "RH.TieOut.Paths.Scattering.rh_iff_resonances_quarter",
+   "id": "RH_TieOut_Paths_Scattering_rh_iff_resonances_quarter"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Paths.Scattering.rh_iff_resonances_re_le_quarter",
+   "rh": "RH.TieOut.Paths.Scattering.rh_iff_resonances_re_le_quarter",
+   "id": "RH_TieOut_Paths_Scattering_rh_iff_resonances_re_le_quarter"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Paths.Scattering.rh_iff_zeta_two_mul",
+   "rh": "RH.TieOut.Paths.Scattering.rh_iff_zeta_two_mul",
+   "id": "RH_TieOut_Paths_Scattering_rh_iff_zeta_two_mul"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Paths.Shedding.leaf_iff_shed",
+   "rh": "RH.TieOut.Paths.Shedding.leaf_iff_shed",
+   "id": "RH_TieOut_Paths_Shedding_leaf_iff_shed"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Plans.DoorWiden.pfLevel_iff_all_cuts",
+   "rh": "RH.TieOut.Plans.DoorWiden.pfLevel_iff_all_cuts",
+   "id": "RH_TieOut_Plans_DoorWiden_pfLevel_iff_all_cuts"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Plans.Stitches.leaf_iff_definite_double",
+   "rh": "RH.TieOut.Plans.Stitches.leaf_iff_definite_double",
+   "id": "RH_TieOut_Plans_Stitches_leaf_iff_definite_double"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.RiemannRochAttack.exists_weilRR_iff_rh",
+   "rh": "RH.TieOut.RiemannRochAttack.exists_weilRR_iff_rh",
+   "id": "RH_TieOut_RiemannRochAttack_exists_weilRR_iff_rh"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.RiemannRochAttack.h1_nonneg_iff_rh",
+   "rh": "RH.TieOut.RiemannRochAttack.h1_nonneg_iff_rh",
+   "id": "RH_TieOut_RiemannRochAttack_h1_nonneg_iff_rh"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.RiemannRochAttack.rr_any_eff_iff_rh",
+   "rh": "RH.TieOut.RiemannRochAttack.rr_any_eff_iff_rh",
+   "id": "RH_TieOut_RiemannRochAttack_rr_any_eff_iff_rh"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.RiemannRochAttack.weilRRQ_iff_rh",
+   "rh": "RH.TieOut.RiemannRochAttack.weilRRQ_iff_rh",
+   "id": "RH_TieOut_RiemannRochAttack_weilRRQ_iff_rh"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Stitch.TransferStep.widen_core_iff",
+   "rh": "RH.TieOut.Stitch.TransferStep.widen_core_iff",
+   "id": "RH_TieOut_Stitch_TransferStep_widen_core_iff"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Thesis.BornHeight.nonempty_construction_iff",
+   "rh": "RH.TieOut.Thesis.BornHeight.nonempty_construction_iff",
+   "id": "RH_TieOut_Thesis_BornHeight_nonempty_construction_iff"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Thesis.GraphCasimir.casimir_im_eq_zero_iff",
+   "rh": "RH.TieOut.Thesis.GraphCasimir.casimir_im_eq_zero_iff",
+   "id": "RH_TieOut_Thesis_GraphCasimir_casimir_im_eq_zero_iff"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter",
+   "rh": "RH.TieOut.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter",
+   "id": "RH_TieOut_Thesis_GraphCasimir_rh_iff_casimir_ge_quarter"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three",
+   "rh": "RH.TieOut.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three",
+   "id": "RH_TieOut_WalkAngle_TwoPrimes_riemannHypothesis_iff_real_hecke_two_three"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.WardSpectral.spectral_iff_rh",
+   "rh": "RH.TieOut.WardSpectral.spectral_iff_rh",
+   "id": "RH_TieOut_WardSpectral_spectral_iff_rh"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.ZQSwitch.MagicMap.widen_core_iff_poincare",
+   "rh": "RH.TieOut.ZQSwitch.MagicMap.widen_core_iff_poincare",
+   "id": "RH_TieOut_ZQSwitch_MagicMap_widen_core_iff_poincare"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.ZQSwitch.OneWindow.mathlibRH_iff_energy",
+   "rh": "RH.TieOut.ZQSwitch.OneWindow.mathlibRH_iff_energy",
+   "id": "RH_TieOut_ZQSwitch_OneWindow_mathlibRH_iff_energy"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.ZQSwitch.OneWindow.rh_iff_bddBelow",
+   "rh": "RH.TieOut.ZQSwitch.OneWindow.rh_iff_bddBelow",
+   "id": "RH_TieOut_ZQSwitch_OneWindow_rh_iff_bddBelow"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.ZQSwitch.OneWindow.stability_iff_posSpan",
+   "rh": "RH.TieOut.ZQSwitch.OneWindow.stability_iff_posSpan",
+   "id": "RH_TieOut_ZQSwitch_OneWindow_stability_iff_posSpan"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.rh_iff_re_logDeriv_xi_nonneg",
+   "rh": "RH.TieOut.rh_iff_re_logDeriv_xi_nonneg",
+   "id": "RH_TieOut_rh_iff_re_logDeriv_xi_nonneg"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Bet.photonFree_iff_S3",
+   "rh": "RH.TieOut.Bet.photonFree_iff_S3",
+   "id": "RH_TieOut_Bet_photonFree_iff_S3"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Bootstrap.CriticalDuality.step_iff_no_critical_below",
+   "rh": "RH.TieOut.Bootstrap.CriticalDuality.step_iff_no_critical_below",
+   "id": "RH_TieOut_Bootstrap_CriticalDuality_step_iff_no_critical_below"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.FoldStepChase.above_iff_zeroFree",
+   "rh": "RH.TieOut.FoldStepChase.above_iff_zeroFree",
+   "id": "RH_TieOut_FoldStepChase_above_iff_zeroFree"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Hammer.WidenHammer.widen_iff_dilation",
+   "rh": "RH.TieOut.Hammer.WidenHammer.widen_iff_dilation",
+   "id": "RH_TieOut_Hammer_WidenHammer_widen_iff_dilation"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Hammer.WidenTwo.widenCore_two_iff",
+   "rh": "RH.TieOut.Hammer.WidenTwo.widenCore_two_iff",
+   "id": "RH_TieOut_Hammer_WidenTwo_widenCore_two_iff"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Bootstrap.Winding.riemannHypothesis_of_winding_bound.in0",
+   "rh": "RH.TieOut.Door.Bootstrap.Winding.riemannHypothesis_of_winding_bound.in0",
+   "id": "RH_TieOut_Door_Bootstrap_Winding_riemannHypothesis_of_winding_bound_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.BoundGivesHeat.riemannHypothesis_of_ramanujanBound.in0",
+   "rh": "RH.TieOut.Door.BoundGivesHeat.riemannHypothesis_of_ramanujanBound.in0",
+   "id": "RH_TieOut_Door_BoundGivesHeat_riemannHypothesis_of_ramanujanBound_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in0",
+   "rh": "RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in0",
+   "id": "RH_TieOut_Door_Connections_WidenShell_riemannHypothesis_of_crossBound_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in1",
+   "rh": "RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in1",
+   "id": "RH_TieOut_Door_Connections_WidenShell_riemannHypothesis_of_crossBound_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four.in0",
+   "rh": "RH.TieOut.Door.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four.in0",
+   "id": "RH_TieOut_Door_ConnesVSQuad_Wire_riemannHypothesis_of_weilPairing_nonneg_ge_four_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.DimensionCollapse.rh_of_strip.in0",
+   "rh": "RH.TieOut.Door.DimensionCollapse.rh_of_strip.in0",
+   "id": "RH_TieOut_Door_DimensionCollapse_rh_of_strip_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.DoorCascade.rh_of_curveTowerLimit.in0",
+   "rh": "RH.TieOut.Door.DoorCascade.rh_of_curveTowerLimit.in0",
+   "id": "RH_TieOut_Door_DoorCascade_rh_of_curveTowerLimit_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.DoorDeBruijn.LiXi.riemannHypothesis_of_li_poly_lower.in0",
+   "rh": "RH.TieOut.Door.DoorDeBruijn.LiXi.riemannHypothesis_of_li_poly_lower.in0",
+   "id": "RH_TieOut_Door_DoorDeBruijn_LiXi_riemannHypothesis_of_li_poly_lower_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.DoorDeBruijn.LiXi.riemannHypothesis_of_li_subexp_lower.in0",
+   "rh": "RH.TieOut.Door.DoorDeBruijn.LiXi.riemannHypothesis_of_li_subexp_lower.in0",
+   "id": "RH_TieOut_Door_DoorDeBruijn_LiXi_riemannHypothesis_of_li_subexp_lower_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.DoorDeBruijn.LiXi.thesisRH_of_li_poly_lower.in0",
+   "rh": "RH.TieOut.Door.DoorDeBruijn.LiXi.thesisRH_of_li_poly_lower.in0",
+   "id": "RH_TieOut_Door_DoorDeBruijn_LiXi_thesisRH_of_li_poly_lower_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.DoorDeBruijn.LiXi.thesisRH_of_li_subexp_lower.in0",
+   "rh": "RH.TieOut.Door.DoorDeBruijn.LiXi.thesisRH_of_li_subexp_lower.in0",
+   "id": "RH_TieOut_Door_DoorDeBruijn_LiXi_thesisRH_of_li_subexp_lower_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.FoldOrbits.rh_of_foldStep.in0",
+   "rh": "RH.TieOut.Door.FoldOrbits.rh_of_foldStep.in0",
+   "id": "RH_TieOut_Door_FoldOrbits_rh_of_foldStep_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.FoldOrbits.rh_of_rungDefinite.in0",
+   "rh": "RH.TieOut.Door.FoldOrbits.rh_of_rungDefinite.in0",
+   "id": "RH_TieOut_Door_FoldOrbits_rh_of_rungDefinite_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.FoldOrbits.zeta_ne_zero_of_rh.in0",
+   "rh": "RH.TieOut.Door.FoldOrbits.zeta_ne_zero_of_rh.in0",
+   "id": "RH_TieOut_Door_FoldOrbits_zeta_ne_zero_of_rh_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in0",
+   "rh": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in0",
+   "id": "RH_TieOut_Door_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_abscissa_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in1",
+   "rh": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in1",
+   "id": "RH_TieOut_Door_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_abscissa_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in0",
+   "rh": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in0",
+   "id": "RH_TieOut_Door_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_foldStepAt_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in1",
+   "rh": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in1",
+   "id": "RH_TieOut_Door_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_foldStepAt_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in0",
+   "rh": "RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in0",
+   "id": "RH_TieOut_Door_Hammer_DeBruijnWired_RH_Plans_FillM13_rh_of_lambdaT_le_zero_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in1",
+   "rh": "RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in1",
+   "id": "RH_TieOut_Door_Hammer_DeBruijnWired_RH_Plans_FillM13_rh_of_lambdaT_le_zero_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Horn.rh_of_hornLimit.in5",
+   "rh": "RH.TieOut.Door.Horn.rh_of_hornLimit.in5",
+   "id": "RH_TieOut_Door_Horn_rh_of_hornLimit_in5"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Hub.mathlibRH_imp_thesisRH.in0",
+   "rh": "RH.TieOut.Door.Hub.mathlibRH_imp_thesisRH.in0",
+   "id": "RH_TieOut_Door_Hub_mathlibRH_imp_thesisRH_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four.in0",
+   "rh": "RH.TieOut.Door.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four.in0",
+   "id": "RH_TieOut_Door_LevelThree_Band_Wire_riemannHypothesis_of_pfLevel_ge_four_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.OneSided.riemannHypothesis_of_photonFreePos.in0",
+   "rh": "RH.TieOut.Door.OneSided.riemannHypothesis_of_photonFreePos.in0",
+   "id": "RH_TieOut_Door_OneSided_riemannHypothesis_of_photonFreePos_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.OneSided.zeta_ne_zero_of_photonFreePos.in0",
+   "rh": "RH.TieOut.Door.OneSided.zeta_ne_zero_of_photonFreePos.in0",
+   "id": "RH_TieOut_Door_OneSided_zeta_ne_zero_of_photonFreePos_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Paths.FirstFailure.rh_of_allLevels.in0",
+   "rh": "RH.TieOut.Door.Paths.FirstFailure.rh_of_allLevels.in0",
+   "id": "RH_TieOut_Door_Paths_FirstFailure_rh_of_allLevels_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch.in4",
+   "rh": "RH.TieOut.Door.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch.in4",
+   "id": "RH_TieOut_Door_PencilGaps_Wire_riemannHypothesis_of_eichlerGram_sectors_no_harch_in4"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.PencilGaps.riemannHypothesis_of_eichlerGram_sectors.in4",
+   "rh": "RH.TieOut.Door.PencilGaps.riemannHypothesis_of_eichlerGram_sectors.in4",
+   "id": "RH_TieOut_Door_PencilGaps_riemannHypothesis_of_eichlerGram_sectors_in4"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.RungRoute.riemannHypothesis_of_rungMaps.in0",
+   "rh": "RH.TieOut.Door.RungRoute.riemannHypothesis_of_rungMaps.in0",
+   "id": "RH_TieOut_Door_RungRoute_riemannHypothesis_of_rungMaps_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Shot.rh_of_selfAdjoint.in0",
+   "rh": "RH.TieOut.Door.Shot.rh_of_selfAdjoint.in0",
+   "id": "RH_TieOut_Door_Shot_rh_of_selfAdjoint_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint.in0",
+   "rh": "RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint.in0",
+   "id": "RH_TieOut_Door_Shot_zeta_ne_zero_of_selfAdjoint_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in0",
+   "rh": "RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in0",
+   "id": "RH_TieOut_Door_Shot_zeta_ne_zero_of_selfAdjoint_of_noRealZero_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in1",
+   "rh": "RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in1",
+   "id": "RH_TieOut_Door_Shot_zeta_ne_zero_of_selfAdjoint_of_noRealZero_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Stitch.riemannHypothesis_of_widen_core.in0",
+   "rh": "RH.TieOut.Door.Stitch.riemannHypothesis_of_widen_core.in0",
+   "id": "RH_TieOut_Door_Stitch_riemannHypothesis_of_widen_core_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Thesis.Fib.zeta_ne_zero_of_golden_induction.in2",
+   "rh": "RH.TieOut.Door.Thesis.Fib.zeta_ne_zero_of_golden_induction.in2",
+   "id": "RH_TieOut_Door_Thesis_Fib_zeta_ne_zero_of_golden_induction_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Thesis.PhotonFree.zeta_ne_zero_of_photonFree.in0",
+   "rh": "RH.TieOut.Door.Thesis.PhotonFree.zeta_ne_zero_of_photonFree.in0",
+   "id": "RH_TieOut_Door_Thesis_PhotonFree_zeta_ne_zero_of_photonFree_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in0",
+   "rh": "RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in0",
+   "id": "RH_TieOut_Door_Thesis_Transfer_zeta_ne_zero_of_base_and_transfer_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in1",
+   "rh": "RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in1",
+   "id": "RH_TieOut_Door_Thesis_Transfer_zeta_ne_zero_of_base_and_transfer_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WalkAngle.TwoPrimes.riemannHypothesis_of_real_hecke_two_three.in0",
+   "rh": "RH.TieOut.Door.WalkAngle.TwoPrimes.riemannHypothesis_of_real_hecke_two_three.in0",
+   "id": "RH_TieOut_Door_WalkAngle_TwoPrimes_riemannHypothesis_of_real_hecke_two_three_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WardSpectral.rh_of_spectral.in0",
+   "rh": "RH.TieOut.Door.WardSpectral.rh_of_spectral.in0",
+   "id": "RH_TieOut_Door_WardSpectral_rh_of_spectral_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WeilParity.riemannHypothesis_of_sectors.in0",
+   "rh": "RH.TieOut.Door.WeilParity.riemannHypothesis_of_sectors.in0",
+   "id": "RH_TieOut_Door_WeilParity_riemannHypothesis_of_sectors_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.Window.leaf_of_thesisRH.in0",
+   "rh": "RH.TieOut.Door.Window.leaf_of_thesisRH.in0",
+   "id": "RH_TieOut_Door_Window_leaf_of_thesisRH_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_10.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_10.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_10_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_11.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_11.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_11_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_110.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_110.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_110_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_112.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_112.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_112_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_116.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_116.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_116_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_158.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_158.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_158_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_163.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_163.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_163_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_173.in5",
+   "rh": "RH.TieOut.Door.WiringAuto.door_173.in5",
+   "id": "RH_TieOut_Door_WiringAuto_door_173_in5"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_185.in5",
+   "rh": "RH.TieOut.Door.WiringAuto.door_185.in5",
+   "id": "RH_TieOut_Door_WiringAuto_door_185_in5"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_190.in7",
+   "rh": "RH.TieOut.Door.WiringAuto.door_190.in7",
+   "id": "RH_TieOut_Door_WiringAuto_door_190_in7"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_192.in5",
+   "rh": "RH.TieOut.Door.WiringAuto.door_192.in5",
+   "id": "RH_TieOut_Door_WiringAuto_door_192_in5"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_192.in6",
+   "rh": "RH.TieOut.Door.WiringAuto.door_192.in6",
+   "id": "RH_TieOut_Door_WiringAuto_door_192_in6"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_193.in5",
+   "rh": "RH.TieOut.Door.WiringAuto.door_193.in5",
+   "id": "RH_TieOut_Door_WiringAuto_door_193_in5"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_200.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_200.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_200_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_201.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_201.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_201_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_202.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_202.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_202_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_202.in5",
+   "rh": "RH.TieOut.Door.WiringAuto.door_202.in5",
+   "id": "RH_TieOut_Door_WiringAuto_door_202_in5"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_203.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_203.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_203_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_204.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_204.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_204_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_205.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_205.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_205_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_208.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_208.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_208_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_209.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_209.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_209_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_210.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_210.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_210_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_211.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_211.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_211_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_212.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_212.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_212_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_213.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_213.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_213_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_214.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_214.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_214_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_216.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_216.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_216_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_220.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_220.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_220_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_222.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_222.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_222_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_223.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_223.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_223_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_223.in5",
+   "rh": "RH.TieOut.Door.WiringAuto.door_223.in5",
+   "id": "RH_TieOut_Door_WiringAuto_door_223_in5"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_223.in6",
+   "rh": "RH.TieOut.Door.WiringAuto.door_223.in6",
+   "id": "RH_TieOut_Door_WiringAuto_door_223_in6"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_224.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_224.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_224_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_224.in5",
+   "rh": "RH.TieOut.Door.WiringAuto.door_224.in5",
+   "id": "RH_TieOut_Door_WiringAuto_door_224_in5"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_225.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_225.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_225_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_226.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_226.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_226_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_227.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_227.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_227_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_230.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_230.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_230_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_232.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_232.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_232_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_233.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_233.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_233_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_233.in3",
+   "rh": "RH.TieOut.Door.WiringAuto.door_233.in3",
+   "id": "RH_TieOut_Door_WiringAuto_door_233_in3"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_234.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_234.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_234_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_235.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_235.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_235_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_235.in3",
+   "rh": "RH.TieOut.Door.WiringAuto.door_235.in3",
+   "id": "RH_TieOut_Door_WiringAuto_door_235_in3"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_236.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_236.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_236_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_237.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_237.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_237_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_238.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_238.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_238_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_240.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_240.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_240_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_241.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_241.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_241_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_242.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_242.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_242_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_243.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_243.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_243_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_244.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_244.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_244_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_245.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_245.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_245_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_246.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_246.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_246_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_246.in3",
+   "rh": "RH.TieOut.Door.WiringAuto.door_246.in3",
+   "id": "RH_TieOut_Door_WiringAuto_door_246_in3"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_248.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_248.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_248_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_252.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_252.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_252_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_254.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_254.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_254_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_255.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_255.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_255_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_255.in3",
+   "rh": "RH.TieOut.Door.WiringAuto.door_255.in3",
+   "id": "RH_TieOut_Door_WiringAuto_door_255_in3"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_256.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_256.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_256_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_257.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_257.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_257_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_258.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_258.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_258_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_261.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_261.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_261_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_262.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_262.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_262_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_263.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_263.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_263_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_264.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_264.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_264_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_265.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_265.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_265_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_265.in3",
+   "rh": "RH.TieOut.Door.WiringAuto.door_265.in3",
+   "id": "RH_TieOut_Door_WiringAuto_door_265_in3"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_266.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_266.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_266_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_267.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_267.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_267_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_268.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_268.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_268_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_271.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_271.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_271_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_272.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_272.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_272_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_273.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_273.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_273_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_274.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_274.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_274_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_275.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_275.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_275_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_275.in3",
+   "rh": "RH.TieOut.Door.WiringAuto.door_275.in3",
+   "id": "RH_TieOut_Door_WiringAuto_door_275_in3"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_276.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_276.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_276_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_277.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_277.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_277_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_279.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_279.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_279_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_283.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_283.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_283_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_285.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_285.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_285_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_286.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_286.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_286_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_286.in3",
+   "rh": "RH.TieOut.Door.WiringAuto.door_286.in3",
+   "id": "RH_TieOut_Door_WiringAuto_door_286_in3"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_287.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_287.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_287_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_288.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_288.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_288_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_289.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_289.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_289_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_292.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_292.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_292_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_293.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_293.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_293_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_294.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_294.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_294_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_297.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_297.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_297_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_298.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_298.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_298_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_306.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_306.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_306_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_316.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_316.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_316_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_316.in1",
+   "rh": "RH.TieOut.Door.WiringAuto.door_316.in1",
+   "id": "RH_TieOut_Door_WiringAuto_door_316_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_326.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_326.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_326_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_326.in1",
+   "rh": "RH.TieOut.Door.WiringAuto.door_326.in1",
+   "id": "RH_TieOut_Door_WiringAuto_door_326_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_330.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_330.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_330_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_337.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_337.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_337_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_338.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_338.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_338_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_339.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_339.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_339_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_340.in7",
+   "rh": "RH.TieOut.Door.WiringAuto.door_340.in7",
+   "id": "RH_TieOut_Door_WiringAuto_door_340_in7"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_343.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_343.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_343_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_348.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_348.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_348_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_362.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_362.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_362_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_362.in1",
+   "rh": "RH.TieOut.Door.WiringAuto.door_362.in1",
+   "id": "RH_TieOut_Door_WiringAuto_door_362_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_372.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_372.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_372_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_382.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_382.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_382_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_382.in1",
+   "rh": "RH.TieOut.Door.WiringAuto.door_382.in1",
+   "id": "RH_TieOut_Door_WiringAuto_door_382_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_384.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_384.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_384_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_386.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_386.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_386_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_387.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_387.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_387_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_387.in1",
+   "rh": "RH.TieOut.Door.WiringAuto.door_387.in1",
+   "id": "RH_TieOut_Door_WiringAuto_door_387_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_390.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_390.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_390_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_393.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_393.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_393_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_395.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_395.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_395_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_396.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_396.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_396_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_397.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_397.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_397_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_398.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_398.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_398_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_399.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_399.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_399_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_402.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_402.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_402_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_413.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_413.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_413_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_421.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_421.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_421_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_421.in3",
+   "rh": "RH.TieOut.Door.WiringAuto.door_421.in3",
+   "id": "RH_TieOut_Door_WiringAuto_door_421_in3"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_422.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_422.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_422_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_426.in2",
+   "rh": "RH.TieOut.Door.WiringAuto.door_426.in2",
+   "id": "RH_TieOut_Door_WiringAuto_door_426_in2"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_437.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_437.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_437_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_453.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_453.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_453_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_473.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_473.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_473_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_477.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_477.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_477_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_497.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_497.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_497_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_497.in1",
+   "rh": "RH.TieOut.Door.WiringAuto.door_497.in1",
+   "id": "RH_TieOut_Door_WiringAuto_door_497_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_501.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_501.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_501_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_505.in4",
+   "rh": "RH.TieOut.Door.WiringAuto.door_505.in4",
+   "id": "RH_TieOut_Door_WiringAuto_door_505_in4"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_506.in4",
+   "rh": "RH.TieOut.Door.WiringAuto.door_506.in4",
+   "id": "RH_TieOut_Door_WiringAuto_door_506_in4"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_512.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_512.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_512_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_515.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_515.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_515_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_517.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_517.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_517_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_65.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_65.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_65_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_68.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_68.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_68_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_68.in1",
+   "rh": "RH.TieOut.Door.WiringAuto.door_68.in1",
+   "id": "RH_TieOut_Door_WiringAuto_door_68_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_7.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_7.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_7_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_72.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_72.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_72_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_72.in1",
+   "rh": "RH.TieOut.Door.WiringAuto.door_72.in1",
+   "id": "RH_TieOut_Door_WiringAuto_door_72_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_77.in5",
+   "rh": "RH.TieOut.Door.WiringAuto.door_77.in5",
+   "id": "RH_TieOut_Door_WiringAuto_door_77_in5"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_8.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_8.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_8_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_9.in0",
+   "rh": "RH.TieOut.Door.WiringAuto.door_9.in0",
+   "id": "RH_TieOut_Door_WiringAuto_door_9_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_96.in5",
+   "rh": "RH.TieOut.Door.WiringAuto.door_96.in5",
+   "id": "RH_TieOut_Door_WiringAuto_door_96_in5"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_96.in6",
+   "rh": "RH.TieOut.Door.WiringAuto.door_96.in6",
+   "id": "RH_TieOut_Door_WiringAuto_door_96_in6"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringAuto.door_97.in5",
+   "rh": "RH.TieOut.Door.WiringAuto.door_97.in5",
+   "id": "RH_TieOut_Door_WiringAuto_door_97_in5"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_S3.in0",
+   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_S3.in0",
+   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_S3_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_certified_gram_sectors.in16",
+   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_certified_gram_sectors.in16",
+   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_certified_gram_sectors_in16"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_d4Lines_explicit.in0",
+   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_d4Lines_explicit.in0",
+   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_d4Lines_explicit_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_dilationStep.in0",
+   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_dilationStep.in0",
+   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_dilationStep_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_e8Lines_explicit.in0",
+   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_e8Lines_explicit.in0",
+   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_e8Lines_explicit_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_oddLinearRealisation.in0",
+   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_oddLinearRealisation.in0",
+   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_oddLinearRealisation_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_orbitFoldStep.in0",
+   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_orbitFoldStep.in0",
+   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_orbitFoldStep_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_real_step.in0",
+   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_real_step.in0",
+   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_real_step_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in0",
+   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in0",
+   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_sevenEighths_and_low_rungs_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in1",
+   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in1",
+   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_sevenEighths_and_low_rungs_in1"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three.in0",
+   "rh": "RH.TieOut.Door.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three.in0",
+   "id": "RH_TieOut_Door_ZQSwitch_MagicMap_Wire_riemannHypothesis_of_poincare_ge_three_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.ZQSwitch.MagicMap.riemannHypothesis_of_poincare.in0",
+   "rh": "RH.TieOut.Door.ZQSwitch.MagicMap.riemannHypothesis_of_poincare.in0",
+   "id": "RH_TieOut_Door_ZQSwitch_MagicMap_riemannHypothesis_of_poincare_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.riemann_hypothesis_of_zeta_ne_zero.in0",
+   "rh": "RH.TieOut.Door.riemann_hypothesis_of_zeta_ne_zero.in0",
+   "id": "RH_TieOut_Door_riemann_hypothesis_of_zeta_ne_zero_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.riemannHypothesis_of_re_logDeriv_xi_nonneg.in0",
+   "rh": "RH.TieOut.Door.riemannHypothesis_of_re_logDeriv_xi_nonneg.in0",
+   "id": "RH_TieOut_Door_riemannHypothesis_of_re_logDeriv_xi_nonneg_in0"
+  },
+  {
+   "module": "Plans.Dec13.TieOut",
+   "src": "RH.TieOut.Door.sectors_no_harch.in0",
+   "rh": "RH.TieOut.Door.sectors_no_harch.in0",
+   "id": "RH_TieOut_Door_sectors_no_harch_in0"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {},
+ "imported_nodes": {}
+}

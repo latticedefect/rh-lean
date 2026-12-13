@@ -68,7 +68,7 @@ where fix (n : Name) : Name :=
 /-- A statement as Lean source: full names, typed coercions and binders, proofs printed. -/
 def ppStmt (e : Expr) : MetaM String := do
   withOptions (fun o => o |>.setBool `pp.fullNames true |>.setBool `pp.coercions.types true
-      |>.setBool `pp.funBinderTypes true |>.setBool `pp.proofs true) do
+      |>.setBool `pp.funBinderTypes true |>.setBool `pp.proofs true |>.setBool `pp.analyze true) do
     return (← ppExpr (sanitize 0 e)).pretty 110
 
 def baseText (grh : Bool) : String := if grh then "RH.AlpoClose.EveryCharacter" else "RiemannHypothesis"
@@ -76,7 +76,7 @@ def baseText (grh : Bool) : String := if grh then "RH.AlpoClose.EveryCharacter" 
 /-- The term proving a known statement, in source, under the base hypothesis `h`. -/
 def knownText (grh : Bool) (k : Known) : String :=
   let hk := if grh && !k.grh then "(RH.AlpoClose.riemannHypothesis_of_everyCharacter h)" else "h"
-  if k.decl.isAnonymous then (if hk == "h" then "h" else hk.drop 1 |>.dropEnd 1 |>.toString) else s!"{k.decl} {hk}"
+  if k.decl.isAnonymous then (if hk == "h" then "h" else hk.drop 1 |>.dropEnd 1 |>.toString) else s!"@{k.decl} {hk}"
 
 def thmText (dn : Name) (doc : String) (grh : Bool) (stmt : String) (tac : String) : String :=
   s!"/-- {doc} -/\ntheorem {dn} (h : {baseText grh}) :\n    {stmt.replace "\n" "\n    "} := by\n  {tac}\n"
@@ -302,7 +302,8 @@ def tieOut (stmts : Array (Name × Name)) (out : System.FilePath) (focus : Name 
   for (n, m) in stmts do
     unless focus m do continue
     let some ci := env.find? n | continue
-    let some v := ci.value? | continue
+    -- `ConstantInfo.value?` gives nothing for a theorem here: read the value off `thmInfo`
+    let some v := (match ci with | .thmInfo t => some t.value | .defnInfo d => some d.value | _ => none) | continue
     unless v.getUsedConstants.contains ``sorryAx do continue
     let mut done := false
     for grh in [false, true] do

@@ -145,16 +145,13 @@ w("- **partial**: some inputs follow, others do not.")
 w("- **one-way**: no input follows from RH in the record; the door's input is stronger than RH, or the record has no")
 w("  equivalence that reaches it. RH being true does not settle it.")
 w("- **no input**: the door has no input (its conclusion holds with side conditions only).\n")
-vac_tie = [n for n, (s, _, _) in ds.items() if n in vacuous and s in ("ties", "partial", "ties-given-params")]
-w(f"**Check against the VACUOUS doors** ({len(vacuous)} in `dag/ROUTES.md`, each with a hypothesis refuted in Lean): "
-  f"{sum(1 for n in vacuous if n in ds)} read; {len(vac_tie)} have an input that ties to RH"
-  + (" — see the list below; each is a clash between RH and the refutation unless the tied input is not the refuted one." if vac_tie else
-     ", so no refuted hypothesis is a consequence of RH.") + "\n")
-for n in vac_tie:
-    s, b, r = ds[n]
-    w(f"- `{n}`: {vacuous[n]}; inputs {r['inputs']}")
-if vac_tie:
-    w("")
+vac_run = runs.get("intake:VacuousDoors")
+vac_clash = [r for r in (vac_run or []) if r["kind"] == "clash"]
+w(f"**Check against the VACUOUS doors** ({len(vacuous)} in `dag/ROUTES.md`, each with a hypothesis refuted in Lean by a "
+  "theorem of `RH.VacuousDoors`): " + ("the refutations were run for clashes on top of the built tie-outs "
+  f"(`run_intake.py VacuousDoors`): {len(vac_clash)} refuted statement(s) follow from RH" + (", listed in §4." if vac_clash else
+  "; none follows from RH, so no refuted hypothesis is a consequence of RH.") if vac_run is not None else
+  "the refutations were not run (`run_intake.py VacuousDoors`).") + "\n")
 w("### 2a. Doors that tie\n")
 w("| door | base | inputs (each: from which known statement) |")
 w("|---|---|---|")
