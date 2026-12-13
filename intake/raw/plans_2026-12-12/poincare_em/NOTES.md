@@ -18,7 +18,9 @@ Mathlib already holds, plus one step with no argument:
    Mathlib's `Chebyshev.psi_eq_log_lcmUpto` (our `RH.PoincareEM.log_lcm_eq_psi`), and `ψ(N) − N = O(√N log² N) ⟺ RH` is von
    Koch / Schoenfeld, cited by the paper ([55], [47]) and not proved there. The record names this equivalence
    (`RH.DRHDoors.DeepRHZeta` "is equivalent to RH (von Koch)", `plans_2026-11-21/drh_challenge/NOTES.md:45`;
-   `LIVE_PROOF.md:141`) and says it has no Lean proof of von Koch in either direction (`plans_2026-11-22/hecke_touch/NOTES.md:1388`).
+   `LIVE_PROOF.md:141`). The direction "bound ⇒ RH" was already in the record, inside the sealed one-sided door
+   `RH.OneSided.riemannHypothesis_of_oneSided_sharp`; it is now stated in Mathlib's `ψ` and `lcm` and wired
+   (`RH.VonKoch.riemannHypothesis_of_lcmBound`, `../von_koch/`).
    The box's second equivalence, `RH ⟺ 2^{Z(Ξ)} ⊆ 𝕋`, is `‖2^z‖ = 1 ↔ Re z = 0` (`RH.PoincareEM.two_cpow_norm_eq_one_iff`):
    a renaming of `Re ρ = ½`. The box states equivalences; it does not claim either side.
 2. **The finite-stage statement (p.13, p.21) is the record's fold at ½.** The paper's centred prime-power factor
@@ -57,13 +59,13 @@ record gets *from* GRH; the paper writes it with `γ_k` real, i.e. with RH as in
 
 ## 2. What could be built from it
 
-One piece the record does not have: a **von Koch door in the `lcm` form**,
-`(∃ C, ∀ N ≥ 2, |log (Nat.lcmUpto N) − N| ≤ C √N (log N)²) → RiemannHypothesis`. Its open input is RH-equivalent; its pieces
-differ from `DeepRHZeta`'s (Abel summation of `Λ` instead of the Euler product). Mathlib at the pin has the parts it would
-start from: `Chebyshev.psi_eq_log_lcmUpto`, `LSeries_eq_mul_integral` (`Mathlib/NumberTheory/LSeries/SumCoeff.lean:137`,
-an `L`-series as `s ∫₁^∞ (Σ_{k≤t} f k) t^{−s−1} dt`), `LSeriesSummable_vonMangoldt`, and `LSeries_vonMangoldt_eq_deriv_riemannZeta_div`
-(`LSeries/Dirichlet.lean:436`, `L(Λ, s) = −ζ′(s)/ζ(s)` on `Re s > 1`). The missing work is the continuation of `−ζ′/ζ − s/(s−1)` to `Re s > ½` from the bound and the
-identity-theorem step. Not started; filed in `dag/backlog.tsv` as `no route`.
+A **von Koch door in the `lcm` form**, `LcmBound → RiemannHypothesis`. This reading first said it was the one piece not in
+the record. That was wrong about the substance: the analytic half is the sealed sharp one-sided door
+`RH.OneSided.riemannHypothesis_of_oneSided_sharp` (Landau), whose input von Koch's bound implies. The door is now built as a
+corollary of it, in `../von_koch/` (`RH.VonKoch`, standard axioms): `riemannHypothesis_of_lcmBound`,
+`riemannHypothesis_of_psiBound`, and the one-sided forms in Mathlib's `ψ`. Its input adds no new attack point.
+The converse (RH ⇒ the bound) is `RH.ExplicitPull.psi_grh_bound` at `q = 1` up to four small steps. It is not built, because
+the outside tree is absent from this checkout (`../von_koch/NOTES.md`).
 
 Nothing else in the paper reaches a door, a hypothesis or an open statement.
 
