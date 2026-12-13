@@ -21,7 +21,7 @@ For `ℓ ≠ q'` prime with `ℓ ∤ N`, the `ℓ`-Hecke set of the Eichler orde
 ramified exactly at `q'` contains `ℓ + 1` elements in pairwise distinct left cosets of `R̂^×`. Locally at `ℓ`, in a splitting
 `Λ₁ ⊗ ℤ_ℓ ≅ M₂(ℤ_ℓ)`, they are `[[ℓ, t], [0, 1]]` (`0 ≤ t < ℓ`) and `[[1, 0], [0, ℓ]]`, and `1` at every other place.
 This is `HeckeMatch.exists_primeHeckeSet_injective_cosets` (`plans_2026-11-07/weil_positivity/HeckeMatch.lean`), stated
-there with `sorry`; it is one of the two inputs of the record's match of the Brandt matrix at `ℓ` with the supersingular
+there without a proof; it is one of the two inputs of the record's match of the Brandt matrix at `ℓ` with the supersingular
 Hecke correspondence (`HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom`).
 
 Plan of the proof (each step from a proved FLT theorem):

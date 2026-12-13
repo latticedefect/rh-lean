@@ -516,3 +516,145 @@ FifthsCircle	intake/raw/plans_2026-11-21/fifths_circle/FifthsCircle.lean
 GeometricClock	intake/raw/plans_2026-11-21/geometric_clock/GeometricClock.lean					
 HconvLevels	intake/raw/plans_2026-11-21/hconv/HconvLevels.lean					
 HconvIwasawa	intake/raw/plans_2026-11-21/hconv/HconvIwasawa.lean					
+# glued_genus (plans_2026-12-12) and the intake modules it imports, in build order (2026-12-13, Tom: "why are these scratch and not incroporating into the the dag")
+GluedGenus	intake/raw/plans_2026-12-12/glued_genus/GluedGenus.lean					
+GenusHalfStep	intake/raw/plans_2026-12-12/glued_genus/GenusHalfStep.lean					
+E8Holonomy	intake/raw/plans_2026-12-12/glued_genus/E8Holonomy.lean					
+UnitaryTransfer	intake/raw/plans_2026-12-12/glued_genus/UnitaryTransfer.lean					
+Congruence691	intake/raw/plans_2026-12-12/glued_genus/Congruence691.lean					
+IndexTwo	intake/raw/plans_2026-12-12/glued_genus/IndexTwo.lean					
+Lib.General.LinearAlgebra.Base	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/LinearAlgebra/Base.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.LinearAlgebra.SubmersionZero	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/LinearAlgebra/SubmersionZero.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.LinearAlgebra.CommonEigenvectors	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/LinearAlgebra/CommonEigenvectors.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.GaloisRep.Pseudocharacter.SemisimpleReps	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/GaloisRep/Pseudocharacter/SemisimpleReps.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.GaloisRep.Pseudocharacter.FibreSum	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.GaloisCohomology.ContinuousCocycles	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.GaloisDefs	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/GaloisDefs.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.GaloisCohomology.CyclicClass	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/GaloisCohomology/CyclicClass.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Analysis.OstrowskiTaussky	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Analysis/OstrowskiTaussky.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.LocalDefs	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/LocalDefs.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Groups.RatModInt	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Groups/RatModInt.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Adeles.CoprimeValuation	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Adeles/CoprimeValuation.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.PadicHodge.Crystalline.NonUnitalUnits	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/PadicHodge/Crystalline/NonUnitalUnits.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Adeles.AdeleTopology	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Adeles/AdeleTopology.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Adeles.AdeleIdempotent	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Adeles/AdeleIdempotent.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.HeckeL.EulerProduct	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/HeckeL/EulerProduct.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Groups.ArtinDefs	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Groups/ArtinDefs.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Groups.ValuationPair	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Groups/ValuationPair.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.LinearAlgebra.ValuedMatrix	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/LinearAlgebra/ValuedMatrix.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.GaloisRep.Hilbert90.TameDescent	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/GaloisRep/Hilbert90/TameDescent.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Adeles.IdeleHilbert90	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Adeles/IdeleHilbert90.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.LinearAlgebra.PartialDerivComm	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/LinearAlgebra/PartialDerivComm.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Measure.SubgroupIntegral	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Measure/SubgroupIntegral.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Adeles.AdditiveCharDefs	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Adeles/AdditiveCharDefs.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Unitary.SpaceDefs	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Unitary/SpaceDefs.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Weil.Construction.SubmoduleNormedSpace	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Weil/Construction/SubmoduleNormedSpace.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Analysis.ZpowSum	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Analysis/ZpowSum.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.DiscreteSeries.CuspKernel.CircleMean	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/DiscreteSeries/CuspKernel/CircleMean.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.QuotientMeasure.PeriodicMean	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/QuotientMeasure/PeriodicMean.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.QuotientMeasure.Packing	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/QuotientMeasure/Packing.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.QuotientMeasure.Unimodular	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/QuotientMeasure/Unimodular.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Analysis.FundamentalDomain	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Analysis/FundamentalDomain.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Adeles.RationalPoints	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Adeles/RationalPoints.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.AdeleNorm	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/AdeleNorm.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Adeles.AdelicAbs	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Adeles/AdelicAbs.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.LinearAlgebra.ExtendColumns	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/LinearAlgebra/ExtendColumns.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.LinearAlgebra.AdelicRingDefs	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/LinearAlgebra/AdelicRingDefs.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Hecke.HeckeBasic	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Hecke/HeckeBasic.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.LinearAlgebra.ColumnLattices	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/LinearAlgebra/ColumnLattices.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Measure.HaarModulus	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Measure/HaarModulus.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Algebra.GeneralisedIndex	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Algebra/GeneralisedIndex.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Weil.DualPair.Kronecker	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Weil/DualPair/Kronecker.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Weil.GaussSum.LocalHomUnit	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Weil/GaussSum/LocalHomUnit.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Unitary.SpaceGram	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Unitary/SpaceGram.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Weil.Construction.GaussSumSign	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Weil/Construction/GaussSumSign.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Algebra.InertResidue	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Algebra/InertResidue.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Adeles.AdelicModulus	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Adeles/AdelicModulus.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Adeles.NormAbsValue	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Adeles/NormAbsValue.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Analysis.HolomorphicIntegral	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Analysis/HolomorphicIntegral.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.HeckeL.IdelicThetaSum	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/HeckeL/IdelicThetaSum.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.NumberTheory.Embeddings	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/NumberTheory/Embeddings.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Adeles.AdditiveCharBasic	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Adeles/AdditiveCharBasic.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Adeles.AdeleSelfDual	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Adeles/AdeleSelfDual.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Adeles.MatrixApprox	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Adeles/MatrixApprox.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.HeckeL.HeckeContinuation	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/HeckeL/HeckeContinuation.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.ProfiniteGalois	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/ProfiniteGalois.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.GaloisCohomology.DiscreteUnits	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/GaloisCohomology/DiscreteUnits.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.Adelic.Cartan.ProjectiveModules	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/Adelic/Cartan/ProjectiveModules.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.CyclotomicCharacter	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/CyclotomicCharacter.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.GaloisCohomology.CupProduct	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/GaloisCohomology/CupProduct.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.GreenbergWiles.ExtendCharacter	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/GreenbergWiles/ExtendCharacter.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Algebra.AdicRingHomExt	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Algebra/AdicRingHomExt.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.Places	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/Places.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.LocalFrobenius	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/LocalFrobenius.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.LocalExtension	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/LocalExtension.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.UnramifiedCharacters	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/UnramifiedCharacters.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.GaloisCohomology.SylowReduction	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/GaloisCohomology/SylowReduction.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.GaloisCohomology.CyclicNorm	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/GaloisCohomology/CyclicNorm.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.TameInertia	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/TameInertia.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.General.Algebra.RingActions	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/General/Algebra/RingActions.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.PadicHodge.PeriodRings.CpIntegers	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/PadicHodge/PeriodRings/CpIntegers.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.PadicDecomposition	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/PadicDecomposition.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.FrobeniusOnRoots	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/FrobeniusOnRoots.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Places.DecompositionLocal	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Places/DecompositionLocal.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.LocalDuality.RealPlaceSymbols	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/LocalDuality/RealPlaceSymbols.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Local.ArtinMapAtPlace	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Local/ArtinMapAtPlace.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Global.AlbertBrauerHasseNoether	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Global/AlbertBrauerHasseNoether.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Global.ArtinReciprocity	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Global/ArtinReciprocity.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Global.NormTheorems	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Global/NormTheorems.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+Lib.ClassField.Chebotarev.FrobeniusFilter	intake/raw/plans_2026-12-12/glued_genus/grh_port/src/Lib/ClassField/Chebotarev/FrobeniusFilter.lean		intake/raw/plans_2026-12-12/glued_genus/grh_port/src			
+FrobBridge	intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean					
+Intertwiner	intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean					
+Invariance	intake/raw/plans_2026-12-12/glued_genus/Invariance.lean					
+SignChoice	intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean					
+BrandtGenus	intake/raw/plans_2026-12-12/glued_genus/BrandtGenus.lean					
+ShtukaJoin	intake/raw/plans_2026-12-12/glued_genus/ShtukaJoin.lean					
+HeckeCosets	intake/raw/plans_2026-12-12/glued_genus/HeckeCosets.lean					
+HeckeJoin	intake/raw/plans_2026-12-12/glued_genus/HeckeJoin.lean					
+RamanujanFromWeil	intake/raw/plans_2026-11-19/flt_ramanujan/RamanujanFromWeil.lean					
+RamanujanOfToric	intake/raw/plans_2026-11-16/brandt_ramanujan/RamanujanOfToric.lean					
+FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_heckeOperatorsCommuteBar	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_heckeOperatorsCommuteBar.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_frobeniusQuadratic_JZero	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_frobeniusQuadratic_JZero.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_ssPlaces_finite	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_ssPlaces_finite.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_kroneckerCongruence	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_kroneckerCongruence.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_heckeAlphaCIntegral_unconditional	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_heckeAlphaCIntegral_unconditional.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+FLTInputs.ModularCurve_heckeBetaCIntegral_unconditional	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_heckeBetaCIntegral_unconditional.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
+BrandtRamanujanFLT	intake/raw/plans_2026-11-16/brandt_ramanujan/BrandtRamanujanFLT.lean					
+FLTDefs.Def_ModularCurve_PlaceWidthChar	intake/raw/plans_2026-11-19/flt_ramanujan/FLTDefs/Def_ModularCurve_PlaceWidthChar.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
+FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime	intake/raw/plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
+FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime	intake/raw/plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
+FLTWidthInputs.ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces	intake/raw/plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
+FLTWidthInputs.ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof	intake/raw/plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
+FLTWidthInputs.AlgebraicCurve_Divisor_correspondence_single	intake/raw/plans_2026-11-19/flt_ramanujan/FLTWidthInputs/AlgebraicCurve_Divisor_correspondence_single.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
+FLTRamanujanLevels	intake/raw/plans_2026-11-19/flt_ramanujan/FLTRamanujanLevels.lean					
+SSGenus	intake/raw/plans_2026-12-12/glued_genus/SSGenus.lean					
+Octavians	intake/raw/plans_2026-11-01/connect_groups/Octavians.lean					
+OctGenus	intake/raw/plans_2026-12-12/glued_genus/OctGenus.lean					
+Ladder	intake/raw/plans_2026-12-12/glued_genus/Ladder.lean					
+Designs	intake/raw/plans_2026-12-12/glued_genus/Designs.lean					
+Rank16Defs	intake/raw/plans_2026-12-13/rank16_holonomy/Rank16Defs.lean					
+Cyclotomic16	intake/raw/plans_2026-12-13/rank16_holonomy/Cyclotomic16.lean					
+Rank16Reduction	intake/raw/plans_2026-12-13/rank16_holonomy/Rank16Reduction.lean					
+Rank16Holonomy	intake/raw/plans_2026-12-13/rank16_holonomy/Rank16Holonomy.lean					
+Rank16Count	intake/raw/plans_2026-12-12/glued_genus/Rank16Count.lean					
+EvenOddTrace	intake/raw/plans_2026-11-17/ym_gap_newer/EvenOddTrace.lean					
+KerrOrbits	intake/raw/plans_2026-11-17/ym_gap_newer/KerrOrbits.lean					
+HeckeTouch	intake/raw/plans_2026-11-22/hecke_touch/HeckeTouch.lean					
+ErgoBand	intake/raw/plans_2026-11-22/hecke_touch/ErgoBand.lean					
+ErgoTemp	intake/raw/plans_2026-11-22/hecke_touch/ErgoTemp.lean					
+MyersPerry	intake/raw/plans_2026-12-12/glued_genus/MyersPerry.lean					
+OAIStatements	intake/raw/plans_2026-12-13/phase_independence/OAIStatements.lean					
+PhaseIndependence	intake/raw/plans_2026-12-13/phase_independence/PhaseIndependence.lean					
+Chirality	intake/raw/plans_2026-12-12/glued_genus/Chirality.lean					

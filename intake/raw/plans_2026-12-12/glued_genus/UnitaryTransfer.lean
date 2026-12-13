@@ -16,8 +16,8 @@ groups over CM fields. The chain, for each imaginary quadratic `E = ℚ(√-D)`:
    (`QuadraticDescent`, a hypothesis).
 
 Steps 1 and 2 compose to a representation over each `E` (`holonomyOver_of_transfer`, proved); with step 3 they give
-`GlobalHolonomy` (`globalHolonomy_of_unitary`, proved, with the descent as hypothesis). No `sorry`: the descent is the
-named hypothesis `QuadraticDescent`.
+`GlobalHolonomy` (`globalHolonomy_of_unitary`, proved, with the descent as hypothesis). The descent is the named
+hypothesis `QuadraticDescent`.
 For E8, steps 1 and 2 are `transfer_rank8`, proved: the representation is the cyclotomic one of `E8Holonomy`,
 restricted to `Gal(ℚ̄/E)`.
 -/

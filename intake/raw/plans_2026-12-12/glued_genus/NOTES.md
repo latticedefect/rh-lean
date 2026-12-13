@@ -883,6 +883,9 @@ all places, the product formula used as a bound:
 
 ## Route
 
+**On the map (2026-12-13; Tom: "why are these scratch and not incroporating into the the dag").** The folder is in `scripts/intake_modules.tsv`. That covers its 21 modules and the 120 intake modules it imports and that were not listed: grh-compact's 80-file Chebotarev port, the `flt_ramanujan`/`brandt_ramanujan` chain, `rank16_holonomy`, `phase_independence`, `KerrOrbits`, `HeckeTouch`/`ErgoBand`/`ErgoTemp` and `Octavians`. `scripts/intake_graph.py graph` read the theorem-bearing ones into `dag/intake_graph.jsonl` (412 rows added, none lost), and `scripts/viewer.py` drew them. `dag/STATE.md` §5 has the folder's row: what is proved, and the open inputs as attack points. The `Theorems/`, `Solutions/` and `Vendor/` filing (Prove2me, `scripts/pipeline/file_unit.py`, `vendor.py`) is not done: CLAUDE.md allows it only on Tom's word.
+
+
 `no route` to the roots: no door to `RH.riemann_hypothesis` or the GRH root applies these results. The one door written is
 `toHalfStepFamily` (`GenusHalfStep.lean`). It applies `ward_rank16_two` and `balancedAt_rank16_two` to make the genus at
 2 a `YangMills.HalfStepFamily`, the shape of the Brandt levels. Of that family's results, `not_ramanujan_rank16_two`
