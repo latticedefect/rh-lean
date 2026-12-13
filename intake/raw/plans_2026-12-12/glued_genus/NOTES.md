@@ -884,10 +884,11 @@ all places, the product formula used as a bound:
 ## Route
 
 **In the tree (2026-12-13; Tom: "no move from intake in the theory everything", "lets start wrapping up and getting
-everything commited and into the dag").** Units 64 and 65 (`scripts/pipeline/units/unit6{4,5}.spec.json`) file every
-Lean file of this folder and the 49 intake modules they import. Each module is `Vendor/<MonDD>/<Module>`, every theorem is
+everything commited and into the dag").** Units 64 and 67 (`scripts/pipeline/units/unit64.spec.json`, `unit67.spec.json`) file every
+Lean file of this folder and the 49 intake modules they import; the folder's Lean sources are retired (they are
+in git history at the commits the ledger names). Each module is `Vendor/<MonDD>/<Module>`, every theorem is
 a `Theorems/Thm_*` statement with a `Solutions/S_*` proof, and the definitions it uses are in `Definitions/Def_U64_*` and
-`Def_U65_*`; the descent imports grh-compact from `Ports/GrhCompact`. 518 statements: 516 on the standard axioms from the
+`Def_U67_*`; the descent imports grh-compact from `Ports/GrhCompact`. 518 statements: 516 on the standard axioms from the
 tree (`axioms_units64_65.out`); the 2 open are HeckeMatch's (G) `geomFibreCount` and its target, and HeckeMatch's (L4)
 applies `RH.GluedGenus.exists_primeHeckeSet_injective_cosets`. Other sessions import the names by
 `Theorems.Thm_<id>` and `Definitions.Def_U64_<Module>`.

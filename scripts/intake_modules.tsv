@@ -516,13 +516,7 @@ FifthsCircle	intake/raw/plans_2026-11-21/fifths_circle/FifthsCircle.lean
 Vendor.Whole.Nov21.GeometricClock.GeometricClock	Vendor/Whole/Nov21/GeometricClock/GeometricClock.lean		.			
 HconvLevels	intake/raw/plans_2026-11-21/hconv/HconvLevels.lean					
 HconvIwasawa	intake/raw/plans_2026-11-21/hconv/HconvIwasawa.lean					
-# glued_genus (plans_2026-12-12) and the intake modules it imports, in build order (2026-12-13, Tom: "why are these scratch and not incroporating into the the dag")
-GluedGenus	intake/raw/plans_2026-12-12/glued_genus/GluedGenus.lean					
-GenusHalfStep	intake/raw/plans_2026-12-12/glued_genus/GenusHalfStep.lean					
-E8Holonomy	intake/raw/plans_2026-12-12/glued_genus/E8Holonomy.lean					
-UnitaryTransfer	intake/raw/plans_2026-12-12/glued_genus/UnitaryTransfer.lean					
-Congruence691	intake/raw/plans_2026-12-12/glued_genus/Congruence691.lean					
-IndexTwo	intake/raw/plans_2026-12-12/glued_genus/IndexTwo.lean					
+# the intake modules glued_genus imported (glued_genus itself is in the tree, units 64 and 67), in build order (2026-12-13, Tom: "why are these scratch and not incroporating into the the dag")
 Lib.General.LinearAlgebra.Base	Ports/GrhCompact/Lib/General/LinearAlgebra/Base.lean		Ports/GrhCompact			
 Lib.General.LinearAlgebra.SubmersionZero	Ports/GrhCompact/Lib/General/LinearAlgebra/SubmersionZero.lean		Ports/GrhCompact			
 Lib.General.LinearAlgebra.CommonEigenvectors	Ports/GrhCompact/Lib/General/LinearAlgebra/CommonEigenvectors.lean		Ports/GrhCompact			
@@ -603,14 +597,6 @@ Lib.ClassField.Global.AlbertBrauerHasseNoether	Ports/GrhCompact/Lib/ClassField/G
 Lib.ClassField.Global.ArtinReciprocity	Ports/GrhCompact/Lib/ClassField/Global/ArtinReciprocity.lean		Ports/GrhCompact			
 Lib.ClassField.Global.NormTheorems	Ports/GrhCompact/Lib/ClassField/Global/NormTheorems.lean		Ports/GrhCompact			
 Lib.ClassField.Chebotarev.FrobeniusFilter	Ports/GrhCompact/Lib/ClassField/Chebotarev/FrobeniusFilter.lean		Ports/GrhCompact			
-FrobBridge	intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean					
-Intertwiner	intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean					
-Invariance	intake/raw/plans_2026-12-12/glued_genus/Invariance.lean					
-SignChoice	intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean					
-BrandtGenus	intake/raw/plans_2026-12-12/glued_genus/BrandtGenus.lean					
-ShtukaJoin	intake/raw/plans_2026-12-12/glued_genus/ShtukaJoin.lean					
-HeckeCosets	intake/raw/plans_2026-12-12/glued_genus/HeckeCosets.lean					
-HeckeJoin	intake/raw/plans_2026-12-12/glued_genus/HeckeJoin.lean					
 RamanujanFromWeil	intake/raw/plans_2026-11-19/flt_ramanujan/RamanujanFromWeil.lean					
 RamanujanOfToric	intake/raw/plans_2026-11-16/brandt_ramanujan/RamanujanOfToric.lean					
 FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
@@ -639,25 +625,18 @@ FLTWidthInputs.ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces	intake/raw/pla
 FLTWidthInputs.ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof	intake/raw/plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
 FLTWidthInputs.AlgebraicCurve_Divisor_correspondence_single	intake/raw/plans_2026-11-19/flt_ramanujan/FLTWidthInputs/AlgebraicCurve_Divisor_correspondence_single.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
 FLTRamanujanLevels	intake/raw/plans_2026-11-19/flt_ramanujan/FLTRamanujanLevels.lean					
-SSGenus	intake/raw/plans_2026-12-12/glued_genus/SSGenus.lean					
 Octavians	intake/raw/plans_2026-11-01/connect_groups/Octavians.lean					
-OctGenus	intake/raw/plans_2026-12-12/glued_genus/OctGenus.lean					
-Ladder	intake/raw/plans_2026-12-12/glued_genus/Ladder.lean					
-Designs	intake/raw/plans_2026-12-12/glued_genus/Designs.lean					
 Rank16Defs	intake/raw/plans_2026-12-13/rank16_holonomy/Rank16Defs.lean					
 Cyclotomic16	intake/raw/plans_2026-12-13/rank16_holonomy/Cyclotomic16.lean					
 Rank16Reduction	intake/raw/plans_2026-12-13/rank16_holonomy/Rank16Reduction.lean					
 Rank16Holonomy	intake/raw/plans_2026-12-13/rank16_holonomy/Rank16Holonomy.lean					
-Rank16Count	intake/raw/plans_2026-12-12/glued_genus/Rank16Count.lean					
 EvenOddTrace	intake/raw/plans_2026-11-17/ym_gap_newer/EvenOddTrace.lean					
 KerrOrbits	intake/raw/plans_2026-11-17/ym_gap_newer/KerrOrbits.lean					
 HeckeTouch	intake/raw/plans_2026-11-22/hecke_touch/HeckeTouch.lean					
 ErgoBand	intake/raw/plans_2026-11-22/hecke_touch/ErgoBand.lean					
 ErgoTemp	intake/raw/plans_2026-11-22/hecke_touch/ErgoTemp.lean					
-MyersPerry	intake/raw/plans_2026-12-12/glued_genus/MyersPerry.lean					
 OAIStatements	intake/raw/plans_2026-12-13/phase_independence/OAIStatements.lean					
 PhaseIndependence	intake/raw/plans_2026-12-13/phase_independence/PhaseIndependence.lean					
-Chirality	intake/raw/plans_2026-12-12/glued_genus/Chirality.lean					
 # phase_independence (plans_2026-12-13): the files after OAIStatements, PhaseIndependence (2026-12-13, Tom: "make sure its wired and intergrated into the theoroms and dag")
 PrimeTouch	intake/raw/plans_2026-12-13/phase_independence/PrimeTouch.lean					
 GoldenWick	intake/raw/plans_2026-12-13/phase_independence/GoldenWick.lean					
