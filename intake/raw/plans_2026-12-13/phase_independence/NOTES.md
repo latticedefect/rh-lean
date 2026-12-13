@@ -224,7 +224,7 @@ theorems where they exist. One theorem per join, and what it needs:
 - the GRH root: `GRHRoot`, with `grhRoot_eq` (`rfl` against the type of `RH.generalized_riemann_hypothesis`).
   `twists_of_grhRoot`: the Dirichlet characters mod 5040, the twists by which grh-compact's form leaves the matter undetermined
   (`Twist5040`), have no `L`-zero right of the line. It fixes no twist.
-- the whole picture: `ShtukaPicture` (17 fields, each docstring naming the hypotheses it uses), `shtuka_picture_of` (rank 16
+- the whole picture: `ShtukaPicture` (16 fields, each docstring naming the hypotheses it uses), `shtuka_picture_of` (rank 16
   woven either way, `DeligneBound`, `LehmerTau`, `CriticalLine`, the GRH root), `shtuka_picture` (`DeligneDelta`,
   `GainLowerBound`), `shtuka_picture_of_alpoge` (`DeligneDelta`, Alpöge's ERH), `shtuka_picture_5040` and
   `shtuka_picture_5040_of_alpoge` (the 5040 mend in place of `DeligneDelta`); `ShtukaPicture.innerHorizon`: from the picture, for
