@@ -1,0 +1,188 @@
+# NODES — OpenAI's extended Riemann hypothesis on our pin
+
+Tom, 2026-12-12:
+- "the openAI new reiman hypothesis should have some good stuff its stronger extends to Dedekind zeta functions over arbitrary
+  number fields & consequently, finite order Hecke L functions."
+- Then: "fetch their five definition files and rebuild it".
+
+**Source.** openai/math @ `0a7d702ba75db81ba09de7600adeefcd637588c1`. It pins Lean v4.34.1 and Mathlib `d13f23b7`. We do not
+import or build it.
+- `Main.lean` is in `../glued_genus/sources/openai-erh/`.
+- `EulerFactors.lean`, `Rational.lean`, `CriticalStrip.lean` and `Comparison/CriticalLine.lean` are in `sources/`
+  (`sources/SOURCES.md`).
+
+**Their definitions** are in `ERHDefs.lean`, as their text: `CriticalLine`, `FinitePrime`, `IsLFunction`,
+`RegularOffCriticalLine`, `Ideles`, `HeckeCharacter`, `ideleSingle`, `IsUnramifiedAt`, `HasHeckeEulerFactors`,
+`HeckeCriticalStrip`, `inertiaInvariants`, `HasArtinEulerFactors` and `ArtinCriticalStrip`.
+- They compile on Mathlib `0df444a` unchanged.
+- The only edits are the `-- PORT:` lines: the namespace is `RH.OpenAIERH`, the `module` header is dropped, and their
+  `@[expose] public section` is dropped.
+- `diff` against their files shows nothing else.
+
+## Open nodes (`ERHNodes.lean`, `by sorry`)
+
+| node | statement | theirs (file:line) |
+|---|---|---|
+| `dedekindZeta_criticalLine` | `CriticalLine` | `dedekindZeta_criticalLine`, `Main.lean:16`; proved there by `critical_line_of_comparison` (`Comparison/CriticalLine.lean:22`) from four inputs |
+| `heckeCriticalStrip_of_criticalLine` | `CriticalLine → HeckeCriticalStrip` | `heckeCriticalStrip_of_criticalLine`, `LFunction/CriticalStrip.lean:37`; proved there through their class field theory and `HeckeNonvanishing` (not fetched) |
+| `artinCriticalStrip_of_criticalLine` | `CriticalLine → ArtinCriticalStrip` | `artinCriticalStrip_of_criticalLine`, `LFunction/CriticalStrip.lean:40` |
+| `heckeOfDirichlet` | `HeckeOfDirichlet` (ours): every Dirichlet character `χ` mod `N` has a `HeckeCharacter ℚ` whose `HasHeckeEulerFactors` denominators are `1 − χ(p) p^{-s}` at every prime `(p)` of `𝓞 ℚ` with `p ∤ N` | none. This is the Dirichlet–Hecke correspondence over `ℚ`, classical. It is not in Mathlib at `0df444a`, and the record does not have it |
+
+Their `exists_heckeLFunction` (`Main.lean:30`) and `exists_artinLFunction` (`Main.lean:38`) are stated as in `Main.lean`. They
+are closed from the nodes exactly as `Main.lean` closes them, so the kernel checks that their statements are
+`HeckeCriticalStrip` and `ArtinCriticalStrip`.
+
+## Doors (proved, `[propext, Classical.choice, Quot.sound]`; `Axioms.out`)
+
+| door | from | to | file |
+|---|---|---|---|
+| (a) `CriticalLine.riemannHypothesis` (their name, `Rational.lean:85`; our proof) | `CriticalLine` at `K = ℚ` | `RiemannHypothesis`, the statement of `RH.riemann_hypothesis` | `ERHDoors.lean` |
+| `dirichletCriticalLine_of_heckeCriticalStrip` | `HeckeCriticalStrip` at `K = ℚ`, `HeckeOfDirichlet` | `DirichletCriticalLine` | `ERHDoors.lean` |
+| (b) `generalizedRH_of_dirichletCriticalLine` | `DirichletCriticalLine` | the statement of `RH.generalized_riemann_hypothesis` (word for word `RH.AlpoClose.EveryCharacter`) | `ERHDoors.lean` |
+| (b) on the root constant, `generalized_riemann_hypothesis_of_dirichletCriticalLine` | `DirichletCriticalLine` | `type_of% @RH.generalized_riemann_hypothesis` | `RootCheck.lean` |
+| `riemannHypothesis_of_dirichletCriticalLine` | `DirichletCriticalLine` at the character mod `1` | `RiemannHypothesis` | `ERHDoors.lean` |
+| `dedekindZeta_zeros_re_of_criticalLine` | `CriticalLine` at `K` | Masullo's Dedekind target at every `K : Type` | `ERHDoors.lean` |
+| (c) `golden_dedekindZeta_zeros_re_of_criticalLine` | `CriticalLine` | the conclusion of `RH.MasulloGolden.golden_dedekindZeta_zeros_re` at `K = RH.GoldenResidue.K` | `GoldenDoor.lean` |
+
+**The doors applied to the nodes.** Each of these has axiom line `[propext, sorryAx, Classical.choice, Quot.sound]`, with
+`sorryAx` only through the nodes.
+- `riemannHypothesis` (their name, `Main.lean:24`): uses `dedekindZeta_criticalLine`.
+- `dirichletCriticalLine_of_nodes` and `generalizedRH_of_nodes`: use `dedekindZeta_criticalLine`,
+  `heckeCriticalStrip_of_criticalLine` and `heckeOfDirichlet`.
+- `golden_dedekindZeta_zeros_re_of_node`: uses `dedekindZeta_criticalLine`.
+
+## Under their Theorem 1.1 (`ERHUnder.lean`, namespace `RH.OpenAIERH.Under`)
+
+Tom, 2026-12-12: "we don't care we care about the stuk'as underneath it".
+
+Their statement layer (40 modules, `sources/SOURCES.md`) is compiled on our pin by `port_layer.py` under their own module
+names, so the nodes below are their constants. Their door `critical_line_of_comparison`
+(`Comparison/CriticalLine.lean:22`) is compiled from their text and is on the standard axioms.
+
+| node (`by sorry`) | statement (theirs) | their proof (not read; size of its import closure in their ERH folder) |
+|---|---|---|
+| `primeTarget` | `Primes.PrimeTarget`: `¬ CriticalLine →` some Galois `K` with `Chebotarev K` has, for every prime `q`, a Galois element `h` and parameters `P` with `s.Excess h` at arbitrarily large scales | `Primes/Theorem.lean:123`; 45 modules, 5,244 lines, 17 Transcendence modules imported directly |
+| `hasDigitPrimes` | `HasDigitPrimes`: every number field has a `DigitPrime` over arbitrarily large rational primes `q` | `Primes/Digit/Exists.lean:128`; 8 modules, 728 lines |
+| `arithmeticBound` | `ArithmeticBound`: there are cold prices `H`, `J` such that, under prime excess at large scales, every admissible configuration has `gain ≤ B` | `Activation/Theorem.lean:109`; 289 modules, 35,879 lines, 43 Transcendence modules |
+| `gainLowerBound` | `GainLowerBound`: for every digit prime with `q ≥ 10⁶` and every pair of cold prices, admissible configurations exist with arbitrarily large gain at all large scales | `Comparison/UnboundedGain.lean:32`; 427 modules, 54,247 lines, 21 Transcendence modules |
+
+**Doors.**
+- Proved, `[propext, Classical.choice, Quot.sound]`:
+  - `criticalLine_iff : RH.OpenAIERH.CriticalLine ↔ CriticalLine`, by `Iff.rfl`.
+  - `criticalLine_of_inputs`: the four inputs give our `CriticalLine`, by `critical_line_of_comparison`.
+  - `riemannHypothesis_of_inputs`: the four inputs give `RiemannHypothesis`, through door (a).
+- Applied to the nodes: `criticalLine_of_nodes` and `riemannHypothesis_of_nodes`. Their `sorryAx` comes only through the four
+  nodes.
+- So `dedekindZeta_criticalLine` reduces to these four nodes.
+
+## The join (`CountJoin.lean`, namespace `RH.OpenAIERH.Join`; Tom: "Write the join")
+
+The join is stated on `ℚ(ζ_N)` (`Kc N = CyclotomicField N ℚ`), using Mathlib's `galEquivZMod` (`galPow`, `σ_a ζ = ζ^a`)
+and OpenAI's ported `mass`, `primeWeight` and `IsFrob`.
+
+No `sorry`: all 13 theorems are on `[propext, Classical.choice, Quot.sound]` (`Axioms.out`, `CountJoin.out` empty).
+
+| theorem | statement | proof |
+|---|---|---|
+| `isFrob_iff` | at `p ∤ N`, `IsFrob v g ↔ g = σ_p` for every place `v` over `p` | Mathlib: `AlgHom.IsArithFrobAt.apply_of_pow_eq_one`, `galEquivZMod_smul_of_pow_eq`, `pow_inj_mod`, `ramificationIdx_eq_of_not_dvd`, `IsArithFrobAt.exists_of_isInvariant` |
+| `sum_weight_pPlaces` | `Σ_{v ∣ p} deg v / [K:ℚ] = 1` | a bijection `pPlaces K p ≃ (p).primesOver (𝓞 K)`, then `Ideal.sum_ramification_inertia_eq_finrank` and `RingOfIntegers.rank` |
+
+Helper lemmas: `card_quot_under`, `isArithFrobAt_iff` (Mathlib's `IsArithFrobAt` is the second half of their `IsFrob`),
+`galEquivZMod_eq_of_frob`, `mem_pPlaces_iff_liesOver`, `sum_deg_pPlaces`.
+
+**Proved from those.**
+- `mass_galPow`: `mass g p = 1` at `g = σ_p`, else `0`.
+- `mass_eq_charSum`: `mass σ_a p = φ(N)⁻¹ Σ_χ χ(a)⁻¹ χ(p)`.
+- `frobCount_eq_charSums`: for any weights, OpenAI's Frobenius-class count is `φ(N)⁻¹ Σ_χ χ(a)⁻¹ · Σ_p χ(p) w(p)`.
+- `primeWeight_eq_charSums`: the same with `w = dLog`, OpenAI's own weight.
+- `frobRiesz_eq_sumLamChi`: with the Riesz weight, those character sums are the prime part of Alpöge's `sumLamChi`.
+
+**Proved outright.** `sumLamChi_eq_prime_add`: `sumLamChi` is its prime part plus the higher prime powers. It is on the
+standard axioms.
+
+### At one level (`LevelJoin.lean`; Tom: "Yes, do it")
+
+No `sorry`; all 8 theorems are on `[propext, Classical.choice, Quot.sound]`.
+
+**The definition.** For `χ` mod `N`, `levelMass χ a p` is OpenAI's count of the Frobenius class of `a` in the fixed field of
+`ker χ`. It is computed on `ℚ(ζ_N)` as the masses of the `σ_b` with `χ b = χ a`.
+
+**The theorems.**
+- `levelMass_eq`: at `p ∤ N`, the count is `[χ p = χ a]`.
+- `indicator_eq_powSum`, `levelMass_eq_powSum`: by orthogonality on `⟨χ⟩`, it is `(ord χ)⁻¹ Σ_{j<ord χ} χʲ(a)⁻¹ χʲ(p)`.
+- `levelCount_eq`: against any weights, OpenAI's level count is the average of the level's character sums.
+- `sum_rieszPrimes_eq_primeRiesz`: over the primes `≤ y` prime to `N`, a character's Riesz sum is the prime part of
+  Alpöge's `sumLamChi`.
+- `levelRiesz_eq`, `levelRiesz_eq_zpowers`: at the split class `a = 1` with the Riesz weight, OpenAI's level count is
+  `(ord χ)⁻¹ Σ_{φ ∈ ⟨χ⟩} primeRiesz φ y`. The sum runs over the characters of `Level.ofSub (Subgroup.zpowers χ)`, which is
+  Alpöge's `Level.cyc ψ` when `χ = ψ.χ`.
+- `sum_range_pow_eq_sum_zpowers`: the powers `χʲ`, `j < ord χ`, run once over `⟨χ⟩`.
+
+**Not covered.**
+- Alpöge's level passes to the primitive characters inducing the powers (`PChar.of`). At primes `p ∤ N` their values are
+  those of the `χʲ`. At the finitely many `p ∣ N` the primitive values can be nonzero, so his sums differ from these by those
+  primes. That difference is not written here.
+- His `Gm` adds the weights `(3·ord + 1)⁻¹`, takes real parts, uses `Gz` for the trivial character and includes the prime
+  powers (`sumLamChi_eq_prime_add`).
+- The Lean files are not joined by `import`, because his skeleton's imports need LeanArchitect, which is not built here.
+  `sumLamChi` is restated here, and the level is matched to `Level.ofSub` by its definition.
+
+### Alpöge's exact count (`AlpoLevel.lean`, `GmJoin.lean`; Tom: "Yes, close it")
+
+**`AlpoLevel.lean`.** Alpöge's `PChar`, `Level`, `Level.Gm`, `Level.ofSub`, `Level.cyc`, `gChiL` and `sumLamChi`, with `Gz`,
+`Sz`. It is the record's text:
+- `alpo_skeleton/Skeleton.lean:26–194`, which `diff` shows identical;
+- `gz_door/GzDoor.lean:108–113`.
+They sit in their own namespaces, with Mathlib imports only.
+
+**`GmJoin.lean`.** No `sorry`; all 6 theorems are on `[propext, Classical.choice, Quot.sound]`.
+- **`gm_cyc_eq`.** At `Level.cyc ψ`, with `o = ord ψ.χ`:
+  `Gm y = Gz y + (3o + 1)⁻¹ · Re(o · levelCount − primeRiesz 1 y + Σ_{χ' ∈ ⟨ψ.χ⟩, χ' ≠ 1} (powerPart χ' + boundary χ' +
+  y·L′/L(1, χ'*)))`. Here `levelCount` is OpenAI's split-class Frobenius count at the level.
+- **The steps.**
+  - `pchar_of_apply_coprime`: primitive values at `n ∤ N` are the `χ'(n)`.
+  - `pchar_of_injective`.
+  - `sum_Nt_cyc`: the level's characters are `⟨ψ.χ⟩ ∖ {1}`, each once.
+  - `cyc_o`: the level's order is `ord ψ.χ`.
+  - `sumLamChi_of`: Alpöge's sum is ours plus `boundary`.
+
+## LevelZ in OpenAI's tensor geometry (`OneSitePrice.lean`, namespace `RH.OpenAIERH.Tensor`; Tom: "Start it")
+
+No `sorry`; all 8 theorems are on `[propext, Classical.choice, Quot.sound]`. It is stated on OpenAI's ported `FlexPrice`
+(`Price/Defs.lean`). An integer `Z` is the one-site tensor `scalar Z` on `oneSite S`.
+
+- `price_scalar`, `real_scalar`: the price of `c` at a place `v` is `log v(c)` plus the price of `1` (their scalar law).
+- `log_padic_int`, `drop_eq`: the `p`-adic price drop of `Z` is exactly `v_p(Z) log p`.
+- `price_drop`: `p^m ∣ Z` gives a drop of at least `m log p`. This is LevelZ's collapse (a) as a price.
+- `sum_factorization_log_le`, `total_drop_le`: over any finite set of primes the total drop is at most `log |Z|`. This is the
+  product formula, LevelZ's size side (c).
+- `levelZ_price`: `Σ mult_p log p ≤ Σ drop_p ≤ log |Z|`. This is the record's `sum_mult_log_le_log_abs` as a statement about
+  their prices of a one-site tensor.
+
+### Many sites (`ManySitePrice.lean`; Tom: "Yes, many sites")
+
+No `sorry`; all 11 theorems are on `[propext, Classical.choice, Quot.sound]`. They are stated on OpenAI's `Price` and its
+direct-sum law.
+- `soft_zero`, `le_soft`, `soft_le`: their LogSumExp is the maximum at width `0`. At width `w` it lies between the largest
+  price `M` and `M + w log n`.
+- `price_blocks_singleton`: at one site, a sum of blocks costs exactly its largest block (`W {a} = 0`).
+- `price_blocks_le`, `le_price_blocks`: on sites `s`, a sum of `n` blocks costs at least its largest block and at most that
+  plus `W(s) log n`.
+- `integer_sum_exceeds_max`: the integer's archimedean size has no such law. `|1 + 1| = 2` costs `log 2` over its largest
+  term.
+- Helpers: `expBot_nonneg`, `expBot_coe`, `scaleBot_coe`, `scaleBot_bot`.
+
+### Many-site LevelZ (`ManySiteLevelZ.lean`; Tom: "Build it")
+
+No `sorry`; all 5 theorems are on `[propext, Classical.choice, Quot.sound]`. The setting is `p`-adic, where OpenAI's prices
+live: `FlexPrice` asks a non-archimedean `v`; cold prices use the trivial one.
+- `smul_int_le`: `p^m ∣ Z ≠ 0` lowers the price of `Z • U` by `m log p`.
+- `sum_blocks_ne_zero`: a sum of blocks with some nonzero block is nonzero.
+- `manySite_drop`: a sum of blocks `Σ Z_i • U_i` on sites `s`, with `p^{m_i} ∣ Z_i` and `U_i` priced at most `B`, is priced at
+  most `B − (min_i m_i) log p + W(s) log n`.
+- `manySite_drop_singleton`: at one site, at most `B − (min_i m_i) log p`, with no loss.
+- `levelZ_manySite`: over primes `T`, the total drop is at least `Σ_p (min_i m_{p,i}) log p − |T| W(s) log n`. This is
+  LevelZ's arithmetic side for many sites.
+
+**Not proved here.** The opposite inequality, an upper bound on the total drop, is for one site the product formula
+(`total_drop_le`) and for many sites OpenAI's `ArithmeticBound`, an open node (`ERHUnder.lean`).

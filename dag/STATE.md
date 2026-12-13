@@ -72,6 +72,19 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       (a) collapse p^{mult p} ∣ Z, (b) Z ≠ 0, (c) log|Z| ≤ m·main + m x^{1/2+ε}), OPEN (system_on_windows); N4 in its one slot
       quick tests (level_z/NOTES.md): integer and Gaussian Vandermondes have linear excess (best 0.0083 x, 0.047 x); a smooth
       distance profile Π d^{R(d)} reaches ≈ 0.03 √(s x) at knot spacing s, and the optimal profile is the Möbius profile
+      in OpenAI's prices (intake RH.OpenAIERH.Tensor, plans_2026-12-12/openai_erh/, standard axioms): LevelZ is the one-site
+      case (OneSitePrice.levelZ_price: p-adic price drop of Z = v_p(Z) log p, product formula caps the total at log|Z|); on many
+      sites each block's collapse survives the sum up to W(s) log n (ManySiteLevelZ.levelZ_manySite); the many-site upper
+      bound is OpenAI's ArithmeticBound (open here, proved in their tree)
+    ← RH.OpenAIERH (intake, plans_2026-12-12/openai_erh/, every door standard axioms): OpenAI's ERH (openai/math @0a7d702b,
+      Dec 12 release) on our pin, their definitions and 40-module statement layer compiled as text (sources/, port_layer.py);
+      dirichletCriticalLine_of_heckeCriticalStrip + generalizedRH_of_dirichletCriticalLine reach this root (RootCheck types it
+      by the root constant), CriticalLine.riemannHypothesis reaches RH, Under.criticalLine_of_inputs is their
+      critical_line_of_comparison; OPEN here: dedekindZeta_criticalLine, heckeCriticalStrip_of_criticalLine, heckeOfDirichlet,
+      and their four inputs PrimeTarget, HasDigitPrimes, ArithmeticBound, GainLowerBound (all proved in their tree); joins: their
+      Frobenius-class count = Dirichlet character sums (CountJoin, LevelJoin) = Alpöge's Gm at Level.cyc plus named terms
+      (GmJoin.gm_cyc_eq); with plans_2026-12-13/twin_gold_fqt (RH.TwinGoldFqt.windowed_pole, dictionary): the pole argument
+      of Lichtman's F_q[T] twin primes and the windowed Landau step are one statement in two coordinates (α = q^ρ, x = q^s)
     ← RH.ProfileZ.everyCharacter_of_profiles (intake, standard axioms): natural-number distance profiles with the level's
       twisted inequalities on windows, OPEN (profile_on_windows); exact by sz_eq_sum_moebius (Sz = Σ μ(j) Sl(x/j)), and
       riemannHypothesis_of_moebius_bound: a one-sided bound on that smoothed Möbius sum gives RH through the sealed GzDoor

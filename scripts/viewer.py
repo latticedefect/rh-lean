@@ -119,6 +119,7 @@ AREAS = [
 ]
 OTHER = 'Other'
 AREA_OF_PREFIX = {
+    'RH.OpenAIERH': 0, 'OAI': 0, 'RH.TwinGoldFqt': 9,
     'RH.OverlapGap': 1,
     'RH.GroundExists': 1,
     'RH.CodeHodge': 6, 'RH.HammingHodge': 6, 'RH.TwoSheets': 6, 'RH.GoldenCodes': 6,
