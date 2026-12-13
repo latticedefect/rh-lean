@@ -6,3 +6,7 @@
 'RH.NFExplicit.zero_density' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'RH.NFExplicit.explicit_formula' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'RH.NFExplicit.lcmBoundK_of_criticalLine' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.NFGolden.gaussSum_chi5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.NFGolden.rootNumber_chi5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.NFGolden.heckeFE_gGolden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.NFGolden.heckeFE_golden' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -20,15 +20,25 @@ Poincaré-sphere paper's `lcm` criterion.
 `completed`: at `s = −2`, Mathlib's `Γ(−1) = 0` makes the product `0` while `Λ_K(3) ≠ 0`. It now holds at the non-integer
 `s`, where every factor is regular; the integers are discrete, so nothing is lost.
 
-`NFGolden.lean` (`RH.NFGolden`): the first node fill, `HeckeFE` for `ℚ(√5)` from the record's `dedekindZeta_eq` and
-Mathlib's two functional equations. Being filled by an Opus agent on its skeleton.
+`NFGolden.lean` (`RH.NFGolden`): **the first node fill, done.** `HeckeFE` holds at `ℚ(√5)` for every continuation,
+OpenAI's included (`heckeFE_golden`), on standard axioms (`Axioms.out`). An Opus agent filled it on the skeleton written here.
+- `gGolden = (s − 1) ζ(s) L(χ₅, s)` continues `(s − 1) ζ_{ℚ(√5)}`, using the record's `dedekindZeta_eq` and `zetaReg`.
+- `completed_gGolden`: off the integers, `Λ_{ℚ(√5)} = ξ(s) · 5^{s/2} Λ(χ₅, s)`.
+- `gaussSum_chi5`: the Gauss sum of the golden character is exactly `√5`:
+  `e(1/5) − e(2/5) − e(3/5) + e(4/5) = 2cos(2π/5) − 2cos(4π/5)`, via Mathlib's `cos(π/5) = (1 + √5)/4`. Hence
+  `rootNumber_chi5 = 1`.
+- `heckeFE_gGolden`: Mathlib's `completedRiemannZeta_one_sub` and `completedLFunction_one_sub` for the primitive even `χ₅`,
+  with `5^{(1−s)/2} · 5^{s−½} = 5^{s/2}`.
+- `eq_gGolden`: every continuation is `gGolden`, by the identity theorem.
+
+At `ℚ(√5)` the open input `HeckeFE` is closed. `FiniteOrder` and the two nodes remain.
 
 ## The chain, node by node
 
 | node | statement | status | what it needs, and where the pieces are |
 |---|---|---|---|
 | `IsContinuation`, `ERH` | OpenAI's four clauses, split | definitions | their `CriticalLine` (`RH.NFVonKoch.OpenAICriticalLine`) |
-| `HeckeFE K g` | `Λ_K(1 − s) = Λ_K(s)`, `Λ_K = |d_K|^{s/2} Γ_ℝ^{r₁} Γ_ℂ^{r₂} g/(s − 1)` | **open input** (Hecke 1917) | Not in Mathlib or the record for general `K`. For abelian `K` it follows from the Dirichlet functional equations (Mathlib: `completedRiemannZeta_one_sub`, `DirichletCharacter.completedLFunction_one_sub`) once `ζ_K = Π_χ L(χ)` is known. The record has that factorization at `ℚ(√5)` (`RH.GoldenResidue.dedekindZeta_eq`, `Vendor/Whole/Nov08/GoldenResidue.lean:1151`): **the first fill** |
+| `HeckeFE K g` | `Λ_K(1 − s) = Λ_K(s)`, `Λ_K = |d_K|^{s/2} Γ_ℝ^{r₁} Γ_ℂ^{r₂} g/(s − 1)` | **open input** (Hecke 1917) | Not in Mathlib or the record for general `K`. For abelian `K` it follows from the Dirichlet functional equations (Mathlib: `completedRiemannZeta_one_sub`, `DirichletCharacter.completedLFunction_one_sub`) once `ζ_K = Π_χ L(χ)` is known. **Closed at `ℚ(√5)`** (`RH.NFGolden.heckeFE_golden`), from the record's `RH.GoldenResidue.dedekindZeta_eq` |
 | `FiniteOrder g` | `|g(s)| ≤ C exp(C|s| log(|s| + 2))` | **open input** | Hecke's integral representation, or for abelian `K` the growth of `ζ` and `L(χ)` in vertical strips (not in Mathlib at the pin) |
 | `zero_density` | `#{ρ : |γ − t| ≤ 1} ≤ C log(|t| + 2)` | **node, `sorry`** | Jensen's formula (Mathlib `Analysis/Complex/JensenFormula.lean`) on discs around `2 + it`, with `FiniteOrder`, `HeckeFE` and Stirling for `Γ` |
 | `explicit_formula` | `ψ_K(x) = x − Σ_{|γ| ≤ x} x^ρ/ρ + O(log² x)` | **node, `sorry`** | truncated Perron for `−ζ_K'/ζ_K` (not in Mathlib; the record's PNT+ copy `thesis_rh/lean_rh_final/PrimeNumberTheoremAnd/PerronFormula.lean` has the smoothed kernel `x^s/(s(s+1))`, on Lean v4.28), rectangles and residues (Mathlib `integral_boundary_rect_eq_zero_of_differentiableOn`; PNT+ `ResidueCalcOnRectangles.lean`), and `ζ_K'/ζ_K = Σ_{|γ − t| ≤ 1} 1/(s − ρ) + O(log |t|)` (Hadamard; PNT+'s `HadamardFactorization.lean` is a stub). The template is the outside tree's `explicit_formula_closed` for Dirichlet characters, used by `RH.ExplicitPull` |
