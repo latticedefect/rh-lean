@@ -80,7 +80,7 @@ statement as `DoublingChain.rung_horizons`); the FLT tree's `ssFrobMatrixC` and 
 
 Tom (relayed by the top session, 2026-12-13): "can you change the shutka at every dimension", "and show it a one object that
 changed based on dimension e.g. gravity compression", and the mass gap at every dimension ("Yes, add it").
-`ShtukaFamily.lean` (`RH.ShtukaFamily`, 41 theorems, all `[propext, Classical.choice, Quot.sound]` or less, no `sorry`,
+`ShtukaFamily.lean` (`RH.ShtukaFamily`, 42 theorems, all `[propext, Classical.choice, Quot.sound]` or less, no `sorry`,
 `ShtukaFamily.out`). It imports `E8Holonomy`, `UnitaryTransfer` (glued_genus) and `Rank16Holonomy`, `Rank16MassGap`
 (rank16_holonomy) and was checked against their built modules (`.lake/glued_genus_scratch`, `.lake/von_koch_scratch`).
 Its place in the tree is `Vendor/Whole/Dec13/ShtukaRungs/ShtukaFamily.lean`, after those eight modules are moved there
@@ -127,6 +127,9 @@ the measured table.
   the photon factor `ζ(s − j)` in its strip has `Re s = j + ½`, a ladder of critical lines, the centre on `(n − 1)/2`, the
   outer horizon of rung `n`. In `ShtukaRungs`, `half_on_both_sides` uses `CriticalLine` only for the strip zeros of
   `ζ_K`. Nothing in the photon, the gap or `GlobalHolonomy` uses ERH.
+- **The touch as boost against rotation.** `gap16_boost`: under Deligne's bound, `τ(p) = 2p^{11/2} cos θ_p` and
+  `gap16 p = (1 + p + p² + p³) · 2√(p¹¹)(cosh η − cos θ_p) > 0`, `η = ½ log p¹¹` the photon's rapidity
+  (`RH.BoostRotation.rank16_gap_angles`, in the tree).
 - **The touch needs Deligne (Ramanujan for the matter block), not ERH.** `gap16_ge_touch` takes
   `|τ(p)| ≤ 2p^{11/2}` as hypothesis and gives `gap16 p ≥ (1 + p + p² + p³)(p^{11/2} − 1)² > 0`; the lattice alone gives
   only `gap16 p ≥ 0` (`tau_le_of_spectrum`, the weak bound `τ(p) ≤ 1 + p¹¹`). On `ssGenus` (`ShtukaRungs.shtuka_rungs`)

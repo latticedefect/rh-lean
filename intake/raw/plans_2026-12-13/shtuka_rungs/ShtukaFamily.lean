@@ -2,6 +2,7 @@ import E8Holonomy
 import UnitaryTransfer
 import Rank16Holonomy
 import Rank16MassGap
+import Vendor.Whole.Dec13.BoostRotation.BoostRotation
 
 /-!
 # The shtuka at every dimension
@@ -438,6 +439,21 @@ theorem gap16_ge_touch (p : ℕ) (hp : 2 ≤ p) (hDel : |(tau p : ℝ)| ≤ 2 * 
   have : 0 < (Real.sqrt ((p : ℝ) ^ 11) - 1) ^ 2 := by nlinarith
   positivity
 
+/-- **The rank-16 gap as a boost against a rotation.** With Ramanujan for `Δ` at a prime `p` (`|τ(p)| ≤ 2 p^{11/2}`,
+Deligne), `τ(p) = 2 p^{11/2} cos θ_p` for a real angle `θ_p`, and the gap is the ladder factor times the lag between the
+photon's rapidity `η = ½ log p¹¹` and that angle: `gap16 p = (1 + p + p² + p³) · 2√(p¹¹) (cosh η − cos θ_p)`, positive
+(`RH.BoostRotation.rank16_gap_angles`, through `angle_of_ramanujan` and `gap_eq`). On the proof path it is the touch of
+`gap16_ge_touch` read as hyperbolic against circular angle. -/
+theorem gap16_boost (p : ℕ) (hp : p.Prime) (hDel : |(tau p : ℝ)| ≤ 2 * Real.sqrt ((p : ℝ) ^ 11)) :
+    ∃ θ : ℝ, (tau p : ℝ) = 2 * Real.sqrt ((p : ℝ) ^ 11) * Real.cos θ ∧
+      (gap16 p : ℝ) = (1 + p + p ^ 2 + p ^ 3) *
+        (2 * Real.sqrt ((p : ℝ) ^ 11) * (Real.cosh (RH.BoostRotation.rapidity ((p : ℝ) ^ 11)) - Real.cos θ)) ∧
+      0 < (gap16 p : ℝ) := by
+  have hg : (gap16 p : ℝ) = (1 + p + p ^ 2 + p ^ 3) * (1 + (p : ℝ) ^ 11 - tau p) := by
+    rw [gap16, N16_sub_mu16]; push_cast; ring
+  obtain ⟨θ, hθ, heq, hpos⟩ := RH.BoostRotation.rank16_gap_angles hp hDel
+  exact ⟨θ, hθ, hg.trans heq, hg ▸ hpos⟩
+
 /-- **The gap under compression.** If the matter character at dimension `8(k + 1)` is `x⁴` times the one at `8k` plus the
 same edge modes as the photon (`hM`, a hypothesis on the true matter), the gap is multiplied by `x⁴` (`p⁴` at a Frobenius
 element). -/
@@ -637,6 +653,7 @@ end RH.ShtukaFamily
 #print axioms RH.ShtukaFamily.massGap_two
 #print axioms RH.ShtukaFamily.gap_of_touch
 #print axioms RH.ShtukaFamily.gap16_ge_touch
+#print axioms RH.ShtukaFamily.gap16_boost
 #print axioms RH.ShtukaFamily.gap_compress
 #print axioms RH.ShtukaFamily.globalHolonomy_of_unitary_member
 #print axioms RH.ShtukaFamily.exists_zeta5040

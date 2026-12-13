@@ -1,4 +1,4 @@
-import Alpoge.ExtendedRiemannHypothesis
+import Vendor.Whole.Dec13.AlpogeStatements.ExtendedRiemannHypothesis
 import ERHDoors
 
 /-!

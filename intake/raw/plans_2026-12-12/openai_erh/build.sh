@@ -12,8 +12,11 @@
 # Output: ERHDefs.out, ERHNodes.out, ERHDoors.out, GoldenDoor.out, RootCheck.out, ERHUnder.out, CountJoin.out, LevelJoin.out,
 # AlpoLevel.out, GmJoin.out, OneSitePrice.out, ManySitePrice.out, ManySiteLevelZ.out, ExcessJoin.out, CodeTensor.out, DoublingChain.out, FrobTorus.out, ConstructionE8.out, ConstructionA.out, Rung32.out, Split32.out, Isometry32.out,
 # Axioms.out.
+# ERHDefs, AlpoLevel and ConstructionA are in the tree (Vendor/Whole/Dec12/OpenaiErh/, built by lake); the files here import
+# them by their tree names, so lake's path must precede this folder's scratch on LEAN_PATH.
 # Usage (repository root): sh intake/raw/plans_2026-12-12/openai_erh/build.sh
 set -e
+echo "superseded: this folder's Lean is in the tree (NOTES.md, In the tree); no scratch builds (CLAUDE.md)" >&2; exit 1
 cd "$(dirname "$0")/../../../.."
 D=intake/raw/plans_2026-12-12/openai_erh
 O=.lake/openai_erh_scratch
@@ -34,12 +37,12 @@ fi
 python3 -I $D/port_layer.py $O/oai OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine
 sed -e '/^import Architect$/d' -e '/^@\[blueprint/d' Theorems/Thm_RH_generalized_riemann_hypothesis.lean > $O/RootGRH.lean
 lake env lean --root=$O -o $O/RootGRH.olean -i $O/RootGRH.ilean $O/RootGRH.lean > $O/RootGRH.log 2>&1 || { cat $O/RootGRH.log; exit 1; }
-for m in ERHDefs ERHNodes ERHDoors; do
+for m in ERHNodes ERHDoors; do
   t0=$(date +%s)
   lake env sh -c "LEAN_PATH=$LP lean --root=$D -o $O/$m.olean -i $O/$m.ilean $D/$m.lean" > $D/$m.out 2>&1 || { cat $D/$m.out; exit 1; }
   echo "== $m: $(( $(date +%s) - t0 )) s"
 done
-for m in GoldenDoor RootCheck ERHUnder CountJoin LevelJoin AlpoLevel GmJoin OneSitePrice ManySitePrice ManySiteLevelZ ExcessJoin CodeTensor DoublingChain FrobTorus ConstructionE8 ConstructionA Rung32 Split32 Isometry32; do
+for m in GoldenDoor RootCheck ERHUnder CountJoin LevelJoin GmJoin OneSitePrice ManySitePrice ManySiteLevelZ ExcessJoin CodeTensor DoublingChain FrobTorus ConstructionE8 Rung32 Split32 Isometry32; do
   t0=$(date +%s)
   lake env sh -c "LEAN_PATH=$LP lean --root=$D -o $O/$m.olean -i $O/$m.ilean $D/$m.lean" > $D/$m.out 2>&1 || { cat $D/$m.out; exit 1; }
   echo "== $m: $(( $(date +%s) - t0 )) s"

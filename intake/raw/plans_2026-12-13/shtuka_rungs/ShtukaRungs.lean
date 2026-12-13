@@ -1,11 +1,11 @@
 import SSGenus
 import MyersPerry
 import E8Holonomy
-import DoublingChain
-import ConstructionE8
-import FrobTorus
-import Isometry32
-import ERHDefs
+import Vendor.Whole.Dec12.OpenaiErh.DoublingChain
+import Vendor.Whole.Dec12.OpenaiErh.ConstructionE8
+import Vendor.Whole.Dec12.OpenaiErh.FrobTorus
+import Vendor.Whole.Dec12.OpenaiErh.Isometry32
+import Vendor.Whole.Dec12.OpenaiErh.ERHDefs
 
 /-!
 # The rungs on the shtuka

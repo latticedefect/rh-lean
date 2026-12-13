@@ -26,6 +26,25 @@ This follows Tom's rule for outside proofs:
   Transcendence tree and the paper;
 - `LFunction/Hecke.lean` and `FinitePlace.lean`, which were checked out, but only their declaration lines were listed.
 
+## In the tree (2026-12-13)
+
+Seventeen files moved raw (`git mv`, CLAUDE.md "The loop") to `Vendor/Whole/Dec12/OpenaiErh/<File>.lean`, modules
+`Vendor.Whole.Dec12.OpenaiErh.<File>`, names unchanged: `ERHDefs`, `AlpoLevel`, `ConstructionA`, `CountJoin`, `LevelJoin`,
+`GmJoin`, `OneSitePrice`, `ManySitePrice`, `ManySiteLevelZ`, `ExcessJoin`, `CodeTensor`, `DoublingChain`, `FrobTorus`,
+`ConstructionE8`, `Rung32`, `Split32`, `Isometry32`. Only import lines changed: bare names became tree names; OpenAI's
+modules (`OAI.…`) are imported verbatim from the port's lean_lib `OAIPort` (`Ports/OpenaiErh`), which replaces
+`port_layer.py`'s 40-module statement layer; `FrobTorus` imports the tree's Dickson (`Vendor.Oct31.Dickson`, whose
+namespace is `RH.CFSG…`; inside `namespace RH.…` the file's `CFSG.…` names resolve to it). Each was built as its own lake
+target, in dependency order (`tree_build.log`); `scripts/mk_roots.sh` puts them in `Vendor.lean`; `AxiomsTree.lean` prints
+every theorem's axioms from the tree (`AxiomsTree.out`, run with `lake env lean`).
+
+Still here, and why:
+- `ERHNodes` holds four `by sorry` nodes (`dedekindZeta_criticalLine`, `heckeCriticalStrip_of_criticalLine`,
+  `artinCriticalStrip_of_criticalLine`, `heckeOfDirichlet`); `ERHDoors` and `GoldenDoor` apply them and `RootCheck` imports
+  `ERHDoors`. The rho-delta session closes the nodes from the port's theorems; then these four move.
+- `ERHUnder` holds the four input nodes of OpenAI's Theorem 1.1; the rho-delta session closes and moves it.
+- `build.sh` and `port_layer.py` were the scratch build; they are superseded (no scratch builds).
+
 ## Files and build
 
 `sh intake/raw/plans_2026-12-12/openai_erh/build.sh` takes about 13 min (mostly the kernel checks of `Rung32`, `Split32` and `Isometry32`), plus about 2 min the

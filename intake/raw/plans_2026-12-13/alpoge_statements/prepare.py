@@ -17,7 +17,7 @@ for f in sorted(os.listdir(UP)):
     if not f.endswith('.lean'): continue
     t = open(os.path.join(UP, f), encoding='utf-8').read()
     assert t.count(SORRY) == 1, f
-    t = t.replace(SORRY, '-- PORT: their `theorem statement : Statement := sorry` is left out (an open claim, used as a hypothesis)')
+    t = t.replace(SORRY, '-- PORT: their `theorem statement : Statement` is left out, proof absent upstream (an open claim, used as a hypothesis)')
     lines = t.split('\n')
     if lines[0].strip() == 'module':
         k = next(i for i, l in enumerate(lines) if l.startswith('@[expose] public section'))

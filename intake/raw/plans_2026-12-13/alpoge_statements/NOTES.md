@@ -19,6 +19,18 @@ OpenAI's. What the release is, and how it meets rh-lean, is in `COMPARE.md`.
 - The release has no shtuka file or definition. `AbsoluteShtuka.lean` is not in it. The only "absolute" names are
   `absoluteLogHeight` and Mathlib's `AbsoluteValue`.
 
+## In the tree (2026-12-13)
+
+The 41 statement files moved raw (`git mv`, CLAUDE.md "The loop") from `src/Alpoge/` to
+`Vendor/Whole/Dec13/AlpogeStatements/<File>.lean`, modules `Vendor.Whole.Dec13.AlpogeStatements.<File>`; every name is
+unchanged (`Alpoge.<File>.…`). Each was built as its own lake target (`tree_build.log`), and `scripts/mk_roots.sh` puts them
+in `Vendor.lean`. One change before the move: the `-- PORT:` comment on the omitted upstream theorem no longer contains the
+word `sorry` (`scripts/forbidden-scan.sh` greps `Vendor/` for it, comments included); `prepare.py` writes the same text.
+`Axioms.lean` here imports the 41 tree modules and prints each `Statement`'s axioms (`Axioms.out`, run with
+`lake env lean`). `Compare.lean` imports the tree module; it and `CompareKerr.lean` stay in this folder until the OAI port
+(`openai_erh/port`, rho-delta's) is in the tree, and `axioms.sh` still checks them that way (`Axioms_scratch.out`, the
+earlier run). `src/Alpoge/` no longer exists; `prepare.py` and `build.py` describe how the tree files were derived.
+
 ## What was built
 
 `prepare.py` writes `src/Alpoge/<File>.lean` from `upstream/`. `build.py` compiles them, 4 at a time, into
