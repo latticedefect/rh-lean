@@ -6,10 +6,19 @@ make sure in rh-lean", then "what if it is phi that connects them phi^e using th
 Build: `sh intake/raw/plans_2026-12-13/phase_independence/build.sh` (repository root, about 10 minutes, every `lean` capped at
 `-M 10000 -j 2`; the header of `build.sh` lists the lake modules it needs). It compiles six intake modules read from their
 folders (`RH.PrimeDimensions`, `RH.GeometricClock`, `RH.CrossThread`, `RH.GoldenResidue`, `RH.GluedGenus`, and `Rank16Defs` of
-`RH.Rank16Holonomy`) and this folder's `OAIStatements`, `PhaseIndependence`, `PrimeTouch`, `GoldenWick`, `Joins`,
+`RH.Rank16Holonomy`) and this folder's `OAIStatements`, `PhaseIndependence`, `PrimeTouch`, `GoldenWick`, `PhaseJoins`,
 `AngleValuation`, `DeltaAngles` into `.lake/phase_independence_scratch/`, then prints `#print axioms` for every theorem
 (`axioms.out`). Outputs: `*.out`. 93 theorems, 0 `sorry`; 87 on `[propext, Classical.choice, Quot.sound]` and the six `τ(p)` values
 (`tau_five` … `tau_nineteen`, `decide +kernel`) on `[propext]` alone.
+
+On the intake map since 2026-12-13 (Tom: "make sure its wired and intergrated into the theoroms and dag"): the seven modules
+are rows of `scripts/intake_modules.tsv` (`OAIStatements`, `PhaseIndependence` added by the glued_genus session; `PrimeTouch`,
+`GoldenWick`, `PhaseJoins`, `AngleValuation`, `DeltaAngles`), compiled into `.lake/intake_build/` and read by
+`scripts/intake_graph.py graph` into `dag/intake_graph.jsonl` (93 rows, with edges to `RH.CrossThread.never_aligned`,
+`RH.GoldenResidue.regulator_K`, `RH.PrimeDimensions.log_primes_independent`, …); `dag/viewer/index.html` regenerated (area
+"Zeta and xi, analytic"); `dag/STATE.md` §5 has the folder's row, and its §1 lines on `no_single_frobenius` and on the
+prime-dimension torus are extended in place. `Joins.lean` was renamed `PhaseJoins.lean` for this (the module name `Joins` is
+`plans_2026-11-07/brandt_joins`'s).
 
 ## OpenAI's statements (the hypotheses)
 
@@ -121,7 +130,7 @@ Cited from ym_gap, not restated: `YangMills.BisectorWick.case_five` (`q₅ = φ�
 `θ` with `towerRung λ n = 2·2^{5ⁿ} cos(2·5ⁿ θ)` on every layer). Half the golden gap, `m₅/2 = log φ`, is the record's golden
 touch (`RH.KerrComplexTime.golden_touch`).
 
-## The joins wired (`Joins.lean`; Tom: "Wire tested joins")
+## The joins wired (`PhaseJoins.lean`; Tom: "Wire tested joins")
 
 From `CONNECTIONS.md` §1–§3, each applying a record theorem (all `std`):
 - `golden_touch_eq_regulator`: the golden Kerr touch (`RH.KerrComplexTime.golden_touch`) is `Units.regulator ℚ(√5)`
@@ -253,7 +262,7 @@ transcendental, not a polynomial in `e`, `π` or `log φ`. The only relations am
 
 - `OAIStatements.lean` (`RH.PhaseIndependence`, 4 defs), `PhaseIndependence.lean` (39 theorems, 2 defs; imports
   `Vendor.Whole.Nov07.KerrComplexTime`), `PrimeTouch.lean` (7 theorems, 1 def; imports `PrimeDimensions`,
-  `Vendor.Whole.Nov16.TouchStep`), `GoldenWick.lean` (14 theorems, 1 def; imports `PhaseIndependence`), `Joins.lean`
+  `Vendor.Whole.Nov16.TouchStep`), `GoldenWick.lean` (14 theorems, 1 def; imports `PhaseIndependence`), `PhaseJoins.lean`
   (9 theorems; imports `GoldenWick`, `PrimeTouch`, `CrossThread`, `GoldenResidue`, `GeometricClock`), `AngleValuation.lean`
   (12 theorems, 1 def; imports `PhaseIndependence`), `DeltaAngles.lean` (12 theorems, 2 defs; imports `AngleValuation`,
   `Rank16Defs`), `build.sh`, `*.out`, `axioms.out`.

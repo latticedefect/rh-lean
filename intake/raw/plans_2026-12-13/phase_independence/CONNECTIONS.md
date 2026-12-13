@@ -1,7 +1,7 @@
 # Where phase_independence connects in the record
 
 Tom, 2026-12-13: "look through the dag and th eintake and see where this work is impactful to be connected". Then "Wire tested
-joins": the tested joins of §1–§3 are now in `Joins.lean` (built by `build.sh`, standard axioms); the scratch files remain as
+joins": the tested joins of §1–§3 are now in `PhaseJoins.lean` (built by `build.sh`, standard axioms); the scratch files remain as
 the quick tests that preceded it.
 
 This is a reading of the record against the results of this folder (`PhaseIndependence`, `PrimeTouch`, `GoldenWick`): the
@@ -41,7 +41,7 @@ a circle quantity. Under the door the golden residue and `π` are algebraically 
 picture is the real/imaginary split of the quadratic fields. Classical (cited): Baker's theorem makes `L(1, χ)` transcendental for
 every nonprincipal `χ`, unconditionally.
 
-Wired: `Joins.lean` (`golden_touch_eq_regulator`, `golden_regulator_pi_of_logIndependence`,
+Wired: `PhaseJoins.lean` (`golden_touch_eq_regulator`, `golden_regulator_pi_of_logIndependence`,
 `golden_residue_pi_of_logIndependence`). Node: extend to `ℚ(√2), ℚ(√3)` (ym_gap's `case_two`, `case_three`) when their regulators are in Lean.
 
 ## 2. `ζ` is not one Frobenius, nor finitely many: the number-field side of the dictionary
@@ -54,7 +54,7 @@ Record:
   function-field coordinate (one `q`) and the number-field coordinate.
 - `RH.TouchStep.frequency_eq_touch`: `log n = 2·touch(n + 1)`, the prime sum's frequencies are twice the touches.
 
-Tested (`scratch/finite_frobenius_try.lean`), wired in `Joins.lean` with `no_single_frobenius_of_no_finite` (the record's
+Tested (`scratch/finite_frobenius_try.lean`), wired in `PhaseJoins.lean` with `no_single_frobenius_of_no_finite` (the record's
 statement recovered), unconditional: `no_finite_frobenius`: no finite family of lengths
 `c₁, …, c_k` has every `log p` in `ℤc₁ + … + ℤc_k`. It uses `log_primes_linearIndependent` (this folder's `PrimeTouch`), a
 finite-dimensional span and the infinitude of primes. It contains `no_single_frobenius`.
@@ -77,7 +77,7 @@ Record:
   `sin(kθ) ≠ 0` for `k ≥ 1`; `aligned_iff_dvd`, `cycle_iff_aligned`; `RH.TowerCycle.tower_cycle` (rational twists `π/(2·5ⁿ)`
   that do line up).
 
-Tested (`scratch/joins_try.lean`), wired in `Joins.lean`, unconditional:
+Tested (`scratch/joins_try.lean`), wired in `PhaseJoins.lean`, unconditional:
 - `theta5_never_aligned`: `sin(kθ₅) ≠ 0` for `k ≥ 1`. This is `never_aligned` with its hypothesis discharged by
   `theta5_div_pi_irrational`.
 - `theta5_rung_deficit_pos`: `4·5ˣ − (2√5ˣ cos(xθ₅))² > 0` for `x ≥ 1`, and `two_sqrt_five_cos_theta5` (`2√5 cos θ₅ = 2`).

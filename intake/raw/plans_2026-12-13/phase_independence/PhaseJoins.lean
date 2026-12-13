@@ -6,7 +6,7 @@ import GoldenResidue
 import GeometricClock
 
 /-!
-# Joins: the phase results applied to the record's golden field, clocks and twists
+# PhaseJoins: the phase results applied to the record's golden field, clocks and twists
 
 Tom, 2026-12-13: "Wire tested joins" (from `CONNECTIONS.md` §1–§3).
 
