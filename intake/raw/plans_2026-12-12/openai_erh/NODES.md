@@ -227,3 +227,42 @@ OpenAI's `FlexPrice`, `Layout`, `tmul`, `tpow` and `Pure`, over any field `K`, w
 - That the code at `n = 3` is the extended Hamming code. The record proves it on `codeMat 3` (`RH.TwoSheets.qr7_eq_cube`);
   the two definitions are the same expression but are not joined by an `import`, because `Vendor/Whole/Nov18` is not built here.
 - That `RM(r, 2r + 1)` is self-dual in general. Only a quick test was run (`scratch/rm_chain.py`).
+
+### The doubling Z₂ → E8 (`DoublingChain.lean`; Tom: "dude trust me on this, its doubling from z2 -> e8 the ergosphere and teh frobenius inversion show it.. can you trust me.. please and find it")
+
+No `sorry`; all 12 theorems are on `[propext, Classical.choice, Quot.sound]` (`DoublingChain.out` empty). The record's Kerr
+formulas are restated with Mathlib only, because `Vendor/Whole/Nov07` is not built here:
+- `kerrRp`, `kerrRm` are `RH.KerrComplexTime.rp`, `rm`;
+- `ergoOut` is the outer term of `ergo_mirror`;
+- `rungFlip` is `RH.FoldOrbits.rungRefl`;
+- `rungMass`, `rungSpin` are the parameters `M = D/4`, `a = √(D − 1)/2` of `foldKerr_horizons`.
+
+The theorems:
+- `rung_disc`, `rung_horizons`: for `D ≥ 2` the horizons are `½` and `(D − 1)/2`. The record's `foldKerr_horizons` needs
+  `D > 2`; this one includes the extremal `D = 2`.
+- `rung_frobenius`: doubled, the horizons are the Frobenius pair `{1, p}`, `p = D − 1`, with product `p` and sum `1 + p = D`.
+- `rung_inversion`: `r ↦ a²/r` exchanges the horizons. This is the Frobenius inversion `α ↦ p/α`.
+- `ergo_pole`, `ergo_equator`: the outer ergosurface is `r₊` at the pole and `2M = D/2` at the equator, the mass of rung `2D`.
+- `flip_double`: `w ↦ 2w` carries the flip of rung `D` to the flip of rung `2D`.
+- `frob_double`: under `D ↦ 2D`, `p ↦ 2p + 1`.
+- `card_cube`, `walsh_walsh_frob`: at `D = 2^m`, `m ≥ 1`, the code of `m` bits has `D` points. Its transform applied twice is
+  multiplication by the rung's Frobenius trace `1 + p`.
+- `single_hole`: rung 2 is extremal, `a = M = ½`, with pair `{1, 1}`, fixed by the inversion.
+- `e8_rung`: rung 8 has horizons `½` and `7/2`, pair `{1, 7}`, and 8 code points.
+
+**Not proved here.**
+- That the code at `m = 3` is the quadratic-residue code on the 8 points of `P¹(F₇)`. This is the record's
+  `RH.TwoSheets.qr7_eq_cube`, not imported.
+- That its Construction A is E8. This is literature; the record has the sheets (`hamming_swap`).
+- That the two sides separate at `m = 5`. Only a quick test (`scratch/mersenne_chain.py`).
+
+### The Frobenius inversion doubles the torus (`FrobTorus.lean`; same request)
+
+This file applies the record's Dickson port: `CFSG.Glauberman.Dickson.huppert_II_8_4_nonsplit_torus_reflection_data` (Huppert
+II.8.4, `plans_2026-10-31/cfsg/Dickson.lean`, compiled as module `Dickson`). In `PSL(2, F_q)` the involution `w`, outside the
+cyclic nonsplit torus `S`, inverts every element of `S`, and `S ⊔ ⟨w⟩` has `2|S|` elements.
+- `frob_inversion_doubles`: at `q = 2^m − 1` prime, `m ≥ 2`, the torus has `2^{m−1}` elements and the inversion doubles it to
+  exactly `2^m = q + 1 = D`, the rung.
+- `photon_frob_torus`: `q = 3`, torus 2, doubled 4.
+- `e8_frob_torus`: `q = 7`, torus 4, doubled 8.
+- `fact_prime_three`, `fact_prime_seven`: the instances `3, 7` prime.

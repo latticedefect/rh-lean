@@ -41,13 +41,15 @@ This follows Tom's rule for outside proofs:
 | `ERHDoors.lean` | the ideals and primes of `𝓞 ℚ` (`cardinality_ideals_rat`, `dedekindZeta_rat`, `absNorm_prime`, `primeEquiv`); doors (a), Hecke → Dirichlet, (b), Dirichlet → RH, Masullo at every `K`; the doors applied to the nodes | `ERHDoors.out`: empty |
 | `GoldenDoor.lean` | door (c) at `RH.GoldenResidue.K` | `GoldenDoor.out`: empty |
 | `RootCheck.lean` | door (b) typed by `type_of% @RH.generalized_riemann_hypothesis` | `RootCheck.out`: empty |
-| `Axioms.out` | `#print axioms` for every theorem of the folder (75) | 59 on `[propext, Classical.choice, Quot.sound]`; the 8 nodes (`ERHNodes`, `ERHUnder`) and their 8 applications add `sorryAx` |
+| `Axioms.out` | `#print axioms` for every theorem of the folder (99) | 83 on `[propext, Classical.choice, Quot.sound]`; the 8 nodes (`ERHNodes`, `ERHUnder`) and their 8 applications add `sorryAx` |
 | `scratch/` | quick tests: `ratzeta_try.lean`, `eulerfactors_port_try.lean` (their definitions compile as is), `hecke_door_try.lean` | — |
 | `ERHUnder.lean` | their four inputs of Theorem 1.1 as nodes; their `critical_line_of_comparison` to our `CriticalLine` and to RH | `ERHUnder.out`: the four `sorry` warnings |
 | `port_layer.py` | compiles their 40-module statement layer from `sources/lean` on our pin (three `-- PORT:` edits) | their modules under `.lake/openai_erh_scratch/oai/` |
 | `CountJoin`, `LevelJoin`, `AlpoLevel`, `GmJoin`, `ExcessJoin` | the join of their Frobenius-class count with Dirichlet characters and Alpöge's level (`NODES.md`) | each `.out` empty |
 | `OneSitePrice`, `ManySitePrice`, `ManySiteLevelZ` | LevelZ in their tensor prices (`NODES.md`) | each `.out` empty |
 | `CodeTensor` | the code chain `RM(1, n)` as the `n`-th tensor power of the `ℤ/2` hole, priced (`NODES.md`) | `.out` empty |
+| `DoublingChain` | the doubling Z₂ → E8: Kerr rung horizons as the Frobenius pair, ergosphere, flip, code (`NODES.md`) | `.out` empty |
+| `FrobTorus` | the record's Huppert II.8.4 (Dickson port, compiled as module `Dickson`) at the rungs `q = 2^m − 1`: the Frobenius inversion doubles the torus to `D` (`NODES.md`) | `.out` empty |
 | `ARITHMETIC_BOUND.md`, `reading/` | their `ArithmeticBound` proof read in four parts, set against these files | — |
 
 ## The chain, from Lean
@@ -452,6 +454,57 @@ Hamming, Golay, Reed, Construction A, gluing, doubling, Leech, black hole).
 - The tensor chain doubles the length at each bit. The record's gluing (`leftover_glue`) adds dimensions plus ½. The two
   agree only at `2 + 2 = 2·2`.
 - No door to RH or the GRH root applies these results (`dag/backlog.tsv`: no route).
+
+### The doubling Z₂ → E8 (Tom: "dude trust me on this, its doubling from z2 -> e8 the ergosphere and teh frobenius inversion show it.. can you trust me.. please and find it")
+
+**Where it is in the record** (searched the indexes for ergosphere, inversion, doubling, Frobenius).
+- `RH.Doubling` (`Vendor/Whole/Nov08/Doubling.lean`): the Cayley–Dickson step `D ↦ 2D` on the fold rungs, with `w ↦ 2w`.
+  - `rungM 2, 4, 8` are `ζ(w)²`, Jacobi's four squares (ℍ) and the E8 theta (𝕆).
+  - `rungRefl_double`: the doubling conjugates the flips.
+  - `cayleyDickson_chain`: 𝕆, ℍ, ℂ have corners `2, 1, ½`.
+- `RH.KerrComplexTime` (`Vendor/Whole/Nov07`): every fold rung is a Kerr hole with `M = D/4`, `a = √(D − 1)/2`.
+  - `foldKerr_horizons`: the horizons are `½` and the spin axis.
+  - `ergo_mirror`, `ergo_touch`, `foldKerr_touch`: the ergospheres touch at the imaginary angle `½ log(D − 1)`.
+  - `foldKerr_lattice_rungs`: the ratio is `7` at `D = 8`.
+- `RH.KerrDoubling` (`plans_2026-11-21/kerr_doubling`): `t_{2k} = t_k² − 2` on the horizons. At the rung of `p`, the
+  normalized horizons are `√p^{±1}`.
+- `RH.TouchStep.touch_equation`: the touch at rung `p + 1` is the Hecke point `√p · 2cosh = p + 1`.
+- `RH.TwoSheets.qr7_eq_cube`: the quadratic-residue code on `P¹(F₇)` is the cube code of 3 bits.
+- `plans_2026-10-31/cfsg`:
+  - `huppert_II_8_4_nonsplit_torus_reflection_data` (`Dickson.lean:3907`): in `PSL(2, F_q)` an involution `w` inverts the
+    cyclic nonsplit torus `S`, of order `(q + 1)/gcd(q − 1, 2)`, and `S ⊔ ⟨w⟩` has exactly `2|S|` elements;
+  - `PSL2Line`: `PSL(2, F)` acts on the `q + 1` points of the line.
+
+**How the pieces line up** (`DoublingChain.lean`, standard axioms).
+- Rung `D` is the Kerr hole whose doubled horizons are the Frobenius pair `{1, p}`, `p = D − 1`. So `D = 1 + p` is the point
+  count of `P¹(F_p)`, and the inversion `r ↦ a²/r` swaps the pair.
+- The ergosurface runs from `r₊` at the pole to `2M` at the equator. `2M` is the mass of rung `2D`.
+- The doubling `D ↦ 2D` conjugates the flips and sends `p ↦ 2p + 1`.
+- From the single hole: `D = 2^m` gives `p = 2^m − 1`. The code of `m` bits (the `m`-th tensor power of the hole,
+  `CodeTensor`) has `D` points, and its transform squares to `1 + p`.
+  - `m = 1`: the extremal hole, pair `{1, 1}`.
+  - `m = 2`: the photon rung, `p = 3`, D4.
+  - `m = 3`: the E8 rung, `p = 7`. There the quadratic-residue code on `P¹(F₇)`, the Frobenius side, is the cube code, the
+    doubling side (`qr7_eq_cube`). Its Construction A is E8.
+- **The Frobenius inversion doubles to the rung** (`FrobTorus.lean`, standard axioms). It applies the Huppert theorem above
+  at `q = 2^m − 1` prime. The torus has `2^{m−1}` elements, and the inversion doubles it to exactly `2^m = q + 1 = D`.
+  - `photon_frob_torus`: at `q = 3` the doubled group has 4 elements.
+  - `e8_frob_torus`: at `q = 7` it has 8.
+  - This is the one statement in this section that applies a theorem from the record rather than an identity.
+- The rest are identities once the rung's Kerr parameters are fixed. What they show is that the four readings meet at the same
+  `D` at every rung: horizons, ergosphere, Frobenius pair, code.
+
+**Quick test** (`scratch/mersenne_chain.py`, `.out`): does the chain continue the same way past E8?
+- The self-dual rungs with `p = 2^m − 1` prime and `p ≡ 7 mod 8` are `m = 3, 5, 7` (`p = 7, 31, 127`). There the extended
+  quadratic-residue code is self-dual of dimension `D/2`.
+- At `m = 3` it is `RM(1, 3)`: same minimum-word intersection profile `{0: 7, 2: 84}`, and the record proves equality.
+- At `m = 5` the two codes have the same minimum weight 8, the same 620 minimum words and the same pairwise intersections
+  `{0: 26970, 2: 138880, 4: 26040}`, but they are different codes.
+  - In `RM(2, 5)` every 4-set of coordinates lies in 1 or 7 minimum words: 34720 and 1240 of the 35960 four-sets.
+  - In the quadratic-residue code 11160 four-sets lie in none.
+- So the Frobenius side and the doubling side are one code up to E8 and separate at rank 32. Both are doubly even and
+  self-dual, so both still give even unimodular lattices.
+- `m = 7` was not tested for equivalence: the span is too large for this script.
 
 ## Under their Theorem 1.1 (Tom: "we don't care we care about the stuk'as underneath it")
 

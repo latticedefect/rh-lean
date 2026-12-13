@@ -1,0 +1,14 @@
+m=2 D=4 p=3 prime=True p%8=3
+m=3 D=8 p=7 prime=True p%8=7 extQR dim=4 self_dual=True
+   extQR: dmin=4 count=14 intersections={0: 7, 2: 84}
+   RM(1,3): dmin=4 count=14 intersections={0: 7, 2: 84}
+   same invariant: True
+m=4 D=16 p=15 prime=False p%8=7
+m=5 D=32 p=31 prime=True p%8=7 extQR dim=16 self_dual=True
+   extQR: dmin=8 count=620 intersections={0: 26970, 2: 138880, 4: 26040}
+   RM(2,5): dmin=8 count=620 intersections={0: 26970, 2: 138880, 4: 26040}
+   same invariant: True
+m=6 D=64 p=63 prime=False p%8=7
+m=7 D=128 p=127 prime=True p%8=7 extQR dim=64 self_dual=True (span too large for this test)
+4-subset multiplicities, extQR(31): {0: 11160, 1: 12400, 2: 7440, 3: 3720, 4: 1240}
+4-subset multiplicities, RM(2,5):   {0: 0, 1: 34720, 7: 1240}
