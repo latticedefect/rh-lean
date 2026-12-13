@@ -283,7 +283,7 @@ lemma weierstrass_division n {N} (e : p ^ n * c.e = N) s : ∃! r : (WittFq c.f)
     g ≠ 0 ∧ g.order.toNat = N := by simp [frobE, order_mul, ← pow_mul, -RingHom.coe_pow, e, by
     simpa using congrArg C ((residue_eq_zero_iff (p : WittFq c.f)).2 (irreducible p).1),
     IsUnit.ne_zero, ((c.φ ^ n) c.z).ext (a2 :=
-    c.z ^ p ^ n) (by simp [↓coe_φ_pow, z_eq_teichmuller]), order_zero_of_isUnit]
+    c.z ^ p ^ n) (by simp [↓coe_φ_pow, z_eq_teichmuller]), order_zero_of_unit] -- PORT: PowerSeries.order_zero_of_isUnit is order_zero_of_unit at our pin
   simpa [← map_dvd_iff c.seriesEquiv.symm, ← aeval_algHom_apply, dvd_def, sub_eq_iff_eq_add,
     aeval_def X, eval₂_C_X_eq_coe, ExistsUnique, mem_degreeLT] using (@exists_isWeierstrassDivision
     _ _ _ _ _ ((irreducible p).maximalIdeal_eq.substr inferInstance) h).rec fun _ ⟨_, H⟩ ↦

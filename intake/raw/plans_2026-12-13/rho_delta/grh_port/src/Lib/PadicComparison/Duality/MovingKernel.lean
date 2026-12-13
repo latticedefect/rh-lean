@@ -60,7 +60,7 @@ lemma exists_move_kernel (K : TorsionCoeff g) (hQ : ∀ c m, m.IsMaximal → ∃
   have E : IsLocallyEverything _ (((L x').topLocus ⊓ ((L x).topLocus ⊔ J.topLocus)).preimage
     (L _).topLocus.ι) := fun c y m M ↦ (hQ c m M).elim
     fun _ ⟨f, k⟩ ↦ have n T := k ▸ map_eq T f ▸ Ideal.map_eq_bot_iff_le_ker _
-    by cases not_or_of_imp fun a b ↦ M.ne_top (eq_top_mono ((n _).1 (congr(I.I (.mk $(z _ ((n _).2
+    by cases not_or_of_imp fun a b ↦ M.ne_top (eq_top_mono ((n _).1 (congr(I.I (.mk _ $(z _ ((n _).2 -- PORT: their Functor.Elements is a structure with constructor Functor.Elements.mk {obj : C} (val : F.obj obj); ours is F.Elements := Σ c : C, F.obj c, so .mk is Sigma.mk (fst : C) (snd : F.obj fst) with the object explicit
       b)))) ▸ (n (L _)).2 a))
       y.2) <;> peel exists_notMem_eq_top _ ‹_› <;> use Subtype.prop _, by tauto
   refine ((relFreeAb.isCohomEquiv_of_le inf_le_left (K.zariski_descent E)).bijective_totalH.2

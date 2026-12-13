@@ -43,8 +43,8 @@ lemma exists_arc {S ι} [IsLocallyNoetherian S] [Finite ι] η (hη :
   let := ofValuation V.valuation
   let := (algebraMap _ V).comp f
   refine have ⟨g, k⟩ := (@isRankLeOne_iff_mulArchimedean ℂ).2 ⟨valuation_surjective.forall₂.2 ?_⟩
-    ⟨i, .map ⟨g, k.monotone⟩ (valuation ℂ), ((isEquiv_iff_valuationSubring ..).1
-    (isEquiv_map_self_of_strictMono ⟨g, k.monotone⟩ k.injective · · |>.trans
+    ⟨i, .map g k.monotone (valuation ℂ), ((isEquiv_iff_valuationSubring ..).1 -- PORT: Valuation.map takes (f : Γ₀ →*₀ Γ'₀) (hf : Monotone f) at our pin
+    (isEquiv_map_self_of_strictMono g k · · |>.trans -- PORT: isEquiv_map_self_of_strictMono takes (f) (H : StrictMono f) at our pin
       (valuation ℂ).vle_iff_le.symm)).trans
     V.valuationSubring_valuation ▸ ⟨specMap (this.comp (e.toRingHom.comp (algebraMap O _))) ≫
     fromSpecStalk .., map_comp_assoc .. ▸ congr(Spec.map (ofHom $(RingHom.ext ((aeval_C ..).trans <|
@@ -161,6 +161,7 @@ lemma HasGoodReduction.mem_of_mem_normBall (k : g ∈ G.normBall f) : g ∈ M :=
   by_cases (by grind [!G.thetaNorm_pos, thetaNorm_zero, zero_mem]) (G.exists_smul_thetaNorm_eq
   hf · le Z Hf Hg s |>.rec fun _ ⟨_, H, E, _⟩ ↦ E ▸ M.smul_mem ⟨_, by simp_all [G.thetaNorm_pos]⟩ H)
 
+attribute [local instance_reducible] Valuation.valuationSubring in -- PORT: their Mathlib 56a00585 has @[instance_reducible] def Valuation.valuationSubring, ours a plain def; without it simp cannot type-check v.leSubmodule (a Submodule over ↥v.integer) as the comap's Submodule over ↥v.valuationSubring, so Submodule.mem_comap never fires in the simpa below
 include hf Z Hf dv in
 /-- Assume good reduction, and let f be a theta function for (L, χ) and also for a lattice L₀
 containing r⁻¹L. Then the r-th power of the ball of radius ‖f‖ is the ball of radius ‖f^r‖

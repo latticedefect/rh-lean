@@ -1,4 +1,5 @@
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+import OAI.PortShim2  -- PORT: their charFun_map_eq_charFun_map_inner_one (no lemma with that statement at our pin)
 
 /-! # Determining a sphere measure from half-line projections -/
 

@@ -1,5 +1,6 @@
 import Lib.Cohomology.Etale.ConnectedComponents
 import Lib.Cohomology.Hodge.HodgeSite
+import Lib.PortShim -- PORT: HasUniqueDiv (grh-compact's pin) is IsAddTorsionFree at ours
 
 /-! Known result: Cup product with a degree-two class and closed supports, for mod-ℓ cohomology as
 Ext. Only the formal set-up is given here, for Ext on test rings, namely ℓ-torsion coefficient
@@ -407,7 +408,7 @@ protected def TorsionCoeff.onElements : TorsionCoeff (elementsProj X ⋙ g) := �
   fun Y U k a y ↦ ((hasUnivPoints_reprBy_elements a).isCohomEquiv_incl_iff ⟨fun b ↦ {f |
   ⟨⟨_, rfl⟩⟩ ∈ U.preimage (pointMap y) (X.elementsMk b (X.map f.1 a.2))}, fun g _ ↦
   ((U.preimage _).2
-  (Functor.Elements.homMk (y := X.elementsMk _ _) g (by simp [reprBy, reprFunctor])) ·)⟩
+  (CategoryOfElements.homMk _ (X.elementsMk _ _) g (by simp [reprBy, reprFunctor])) ·)⟩ -- PORT: their Functor.Elements.homMk {x y : F.Elements} (f : x.obj ⟶ y.obj) (hf : F.map f x.val = y.val := by cat_disch) : x ⟶ y is our CategoryOfElements.homMk (x y : F.Elements) (f : x.1 ⟶ y.1) (hf : F.map f x.snd = y.snd) : x ⟶ y (x y explicit)
   (by ext @⟨d, x⟩ ⟨_ : _ ⟶ d, rfl : X.map _ _ = x⟩; rfl)).1
   (IsCohomDense.isCohomEquiv (M.zariski_descent fun b f ↦ (k (X.elementsMk b (X.map f.1 a.2))
   (Y.map ⟨_, rfl⟩ y) · · |>.imp fun _ ↦ .imp_right fun h b f ↦ congr($(Y.4 ..) _ ∈ _).ge ∘

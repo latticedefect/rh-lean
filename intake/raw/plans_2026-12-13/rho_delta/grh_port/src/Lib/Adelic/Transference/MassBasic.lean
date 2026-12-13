@@ -171,7 +171,7 @@ instance Space.hasFiniteType_of_isLevel {K} [l : IsLevel K] : HasFiniteType V.Γ
   c).of_surjective (⟦·.1.out⟧) (Quot.ind (h · |> fun ⟨_, o, e⟩ ↦
   ⟨⟨_, _, e, rfl⟩, .symm ((DoubleCoset.eq ..).2 ⟨_, o, (mk_out_eq_mul ..).imp' _ (⟨·.2, ·⟩)⟩)⟩)),
   (ConjAct.toConjAct ·⁻¹ |> l.isCompact.preimage_smul |>.inter_left
-    V.Γf.isClosed_of_discreteTopology
+    (Subgroup.isClosed_of_discrete (H := V.Γf)) -- PORT: their instance Subgroup.isClosed_of_discreteTopology {U} [T1Space G] is our Subgroup.isClosed_of_discrete {H} [T2Space G]
   |>.finite (.mono ⟨mod_cast inferInstance⟩ inf_le_left)), l.2, l.isCompact⟩
 
 lemma mem_stdRatPoints_iff {g} : g ∈ (stdSpace E' n).Γf ↔ ∀ i j,

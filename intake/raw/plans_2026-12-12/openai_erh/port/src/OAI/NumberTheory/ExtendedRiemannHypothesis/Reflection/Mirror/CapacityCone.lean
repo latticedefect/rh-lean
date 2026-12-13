@@ -1,7 +1,7 @@
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Pages
 import OAI.NumberTheory.Transcendence.Tensor.Flat.Defs
 import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.MeanWidth
-public import OAI.PortShim  -- PORT: names of their pin missing at ours
+import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 noncomputable section
 

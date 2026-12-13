@@ -70,7 +70,7 @@ lemma isCocompact_ratBessel : (Y.ratBessel.subgroupOf Y.besselGroup).Cocpt := by
   refine ⟨_, (K.mul (hD.image_auto Y.inclX)).preimage_val, fun g ↦ ?_⟩
   have s := Y.inclX_mem_ratBessel (hδ (p g))
   have hn := Y.mem_unipotent.1 (inv_mem (u (⟨_, s.2⟩ * g))); set n := V.ratCoordMatrix _
-  have a i k := WellFounded.fix_eq (@Finite.to_wellFoundedLT _ _ (.lift Y.gradeOf)) (fun i γ ↦
+  have a i k := WellFounded.fix_eq (@Finite.to_wellFoundedLT _ _ (.lift Y.gradeOf)).wf (fun i γ ↦ -- PORT: their WellFoundedLT α is @WellFounded α (· < ·) (Order/RelClasses.lean at 56a00585); ours is IsWellFounded α (· < ·), whose .wf is the WellFounded that WellFounded.fix_eq takes
     ite (-Y.gradeOf k ≤ -Y.gradeOf i) (diagonal 1 i k) (q (∑ l,
     (n - 1) i l * dite (Y.gradeOf l < _) ((↑) ∘ γ l) fun _ ↦ 0))) i
   have t i k h := a i k ▸ ite_eq_left h
@@ -127,7 +127,7 @@ lemma integral_besselMeasure_eq_of_mean {q} [Fintype q] (v : q ↪ {l // Y.grade
     have := @v.2.subsingleton _ _ _ ⟨by simp [reindex_equiv Y.indexEquiv]; omega⟩
     simp [row, e, (v _).2, vecMulVec_apply, Y.vecMul_J_apply, stringReversal, gradedGram,
       ← mul_assoc, Y.c.2, sum_prod_type, sum_subsingleton _ k.1, ← map_mul]
-  have o : IsClosed ((stdSpace ..).Γ.comap p).carrier := isClosed_of_discreteTopology.preimage hp
+  have o : IsClosed ((stdSpace ..).Γ.comap p).carrier := isClosed_of_discrete.preimage hp -- PORT: their instance Subgroup.isClosed_of_discreteTopology {U} [T1Space G] is our Subgroup.isClosed_of_discrete {H} [T2Space G]
   refine (exists_integral_quotMeasure_push _ _ _ hp (⟨_, hX ·⟩) hΓ).imp' _ fun κ H φ f M hi hc k fp
     l l' ↦ .trans (sub_eq_zero.1 ((integral_sub ?_ ?_).symm.trans
     (integral_quotMeasure_eq_zero_of_mean _ ?_ ?_ (mem_comap.2 ∘ hΓ ·) (_root_.ratVectors ..).qms

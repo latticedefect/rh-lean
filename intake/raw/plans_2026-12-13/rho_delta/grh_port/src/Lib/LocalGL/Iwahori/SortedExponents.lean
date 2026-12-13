@@ -1,4 +1,5 @@
 import Lib.LocalGL.Iwahori.IwahoriInjective
+import Lib.PortShim -- PORT: WithZero.inv_exp is our WithZero.exp_neg reversed (shim, not simp)
 
 /-! Part of: Exponents, U-operators and spherical vectors at pro-p Iwahori level; conjugacy in I t I
 (known result; see Lib.LocalGL.Tadic.ChainLemma).

@@ -63,7 +63,7 @@ lemma ModuliPoint.exists_finite_reps D ν {𝔪} (h : 𝔪 ≠ 0) : ∃ (κ : Ty
   (axiomOfChoice (exists_ball_family <| rangeSplitting φ ·)).elim fun f H ↦
     ⟨_, f, (finite_isSignedFrame_classes
     (isOpen_congruenceGL_span h)).subset fun _ ⟨a, e⟩ ↦ ⟨_, ⟨_, a.isSignedFrame⟩, e⟩, fun a ↦
-    have ⟨_, ⟨z, rfl⟩, _, h, e⟩ := DoubleCoset.eq.1 (apply_rangeSplitting φ ⟨_, a, rfl⟩).symm
+    have ⟨_, ⟨z, rfl⟩, _, h, e⟩ := (DoubleCoset.eq ..).1 (apply_rangeSplitting φ ⟨_, a, rfl⟩).symm -- PORT: DoubleCoset.eq takes (H K) (a b) explicitly at our pin
     ⟨_, ((H _).2.2.1 ⟨_, _, realVecAction z ∘ a.P, a.isSignedFrame.mul z h.1, a.isReflection.conj _⟩
       e.symm).imp fun _ ↦ .imp_right (⟨z, · ▸ by simpa [isLevelIso_iff, mul_assoc]⟩)⟩⟩
 

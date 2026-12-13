@@ -1,5 +1,6 @@
 import Lib.Shimura.HeckeTower.WildType
 import Lib.Shimura.Transfer.MarkedPairs
+import Lib.PortShim -- PORT: Set.equivOfEq (their name; ours spells it differently, see PortShim)
 
 /-! Known result: the simple trace formula, with the Hecke trace on a definite group and the
 vanishing of non-elliptic terms. Here the group is a definite unitary similitude group, the level is

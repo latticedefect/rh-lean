@@ -3,6 +3,7 @@ import Mathlib.Data.Finset.Lattice.Lemmas
 import Mathlib.Data.Real.Basic  -- PORT: their Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
 
 /-!
 # Intersecting submodularity of diagonal prices

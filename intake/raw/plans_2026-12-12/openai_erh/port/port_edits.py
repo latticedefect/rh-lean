@@ -1,7 +1,8 @@
 """Applies the port's repairs to src/ in place, each marked `-- PORT:`. Idempotent: a repair already applied is skipped.
 1. A Mathlib import that does not exist at this repository's pin is renamed by RENAME, or Mathlib.Basic.X -> Mathlib.Data.X
    when that file exists.
-2. A file that uses a name of SHIM_NAMES gets `public import OAI.PortShim` after its last import line.
+2. A file that uses a name of SHIM_NAMES gets `public import OAI.PortShim` (plain `import` in a file outside the module
+   system) after its last import line.
 3. EDITS: (file under src/, their text, ours), each new text carrying a `-- PORT:` comment.
 4. A structured `induction ... with` whose alternatives are `tmul` and `add` and no `zero` (tensor-product induction:
    our principle has a zero case, theirs does not) gets `| zero => simp`.
@@ -14,6 +15,8 @@ SRC = os.path.join(HERE, 'src')
 ML = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..', '.lake', 'packages', 'mathlib'))
 RENAME = {'Mathlib.Analysis.Normed.Module.Seminorm.Basic': 'Mathlib.Analysis.Seminorm'}
 SHIM_NAMES = [r'\bite_eq_left\b', r'\bite_eq_right\b', r'\bdite_eq_left\b', r'\bdite_eq_right\b', r'\bFinset\.prod_le_prod₀\b', r'(?<![\w.])prod_le_prod₀\b', r'\bfinprod_le_finprod₀\b', r'\blogDeriv_fun_mul\b', r'\blogDeriv_fun_prod\b', r'\bprod_le_one₀\b', r'\bisClosed_of_discreteTopology\b', r'\bmapDomain_apply_of_injective\b', r'\bone_le_prod₀\b', r'\bmonomial_mul_monomial\b', r'\bisIntegral_I\b']
+# names stated in src/OAI/PortShim2.lean (a plain file; its users are outside the module system)
+SHIM2_NAMES = [r'\bMeasurable\.of_eval\b', r'\bFinset\.sum_sq_eq_zero_iff\b']
 EDITS = [
     ('OAI/NumberTheory/Transcendence/Arith/Galois.lean',
      "@[expose] public section\nnoncomputable section\n",
@@ -117,6 +120,30 @@ EDITS = [
     ('OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Exchange/TagPressure.lean',
      '  simp [Mask.Tap, Sum.forall, Mask.tapSig, Mask.tapLoc, ha]\n',
      '  simp [Mask.Tap, Sum.forall, Mask.tapSig, Mask.tapLoc, ha]\n  exact fun _ _ b => (he b.1).elim b.2  -- PORT: our `simp` leaves the empty sigma type; `he` makes it vacuous\n'),
+    ('OAI/LinearAlgebra/SpectralBooks/SphereProjections.lean',
+     "import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic\n",
+     "import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic\nimport OAI.PortShim2  -- PORT: their charFun_map_eq_charFun_map_inner_one (no lemma with that statement at our pin)\n"),
+    ('OAI/LinearAlgebra/SpectralBooks/TriangleDensity.lean',
+     "((gaussianAbsProfile_smooth.continuous_iteratedDeriv n (by simp)).comp\n",
+     "((gaussianAbsProfile_smooth.continuous_iteratedDeriv n (by exact_mod_cast le_top)).comp  -- PORT: their simp proves ↑n ≤ ∞; ours makes no progress there (with this file's imports); exact_mod_cast le_top does, as at line 165\n"),
+    ('OAI/NumberTheory/ExtendedRiemannHypothesis/Reflection/Mirror/CapacityVertical.lean',
+     "      ((LipschitzWith.dist_right o).comp hf.lipschitzWith).ae_differentiableAt\n",
+     "      ((LipschitzWith.dist_right o).comp hf.lipschitz).ae_differentiableAt  -- PORT: their Isometry.lipschitzWith (2026-08-16 rename) is our Isometry.lipschitz\n"),
+    ('OAI/Probability/Perceptron/Variational/Trial.lean',
+     "  unfold sphereLaw\n  infer_instance\n",
+     "  unfold sphereLaw\n  rw [Measure.isProbabilityMeasure_map_iff (by fun_prop)]  -- PORT: their pin has an unconditional instance IsProbabilityMeasure (map f μ) (their Measure.map is a Dirac measure when f is not AEMeasurable and μ ≠ 0); our Measure.map is 0 there, so ours needs AEMeasurable f μ\n  infer_instance\n"),
+    ('OAI/NumberTheory/Transcendence/Shared/Grid/Mv.lean',
+     '  exact hm (by simp [mvL, coeff_monomial, h])\n',
+     "  exact hm (by simp [mvL, coeff_sum, coeff_monomial, h])  -- PORT: their `coeff` is their reducible `abbrev coeff (m) (p) := AddMonoidAlgebra.coeff p m`, so the simp lemma AddMonoidAlgebra.coeff_sum (simp at both pins) reaches it; ours is Mathlib's def `MvPolynomial.coeff`, whose `coeff_sum` is not simp\n"),
+    ('OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/Crossing.lean',
+     "  convert hq using 1\n  · ring\n  · unfold cost; ring_nf\n",
+     "  convert hq using 1\n  · rfl  -- PORT: our `convert` also leaves the `LE` instance equation `Real.instPreorder.toLE = Real.instLE` as its first goal (e'_2); their two bullets then meet their goals in their order\n  · ring\n  · unfold cost; ring_nf\n"),
+    ('OAI/Probability/Perceptron/Variational/CovarianceMatrix.lean',
+     "  ⟨(Measure.pi (fun _ : Fin n => μ)).map gramCovariance,\n    inferInstance⟩\n",
+     "  ⟨(Measure.pi (fun _ : Fin n => μ)).map gramCovariance,\n    Measure.isProbabilityMeasure_map gramCovariance_continuous.measurable.aemeasurable⟩  -- PORT: their pin has an unconditional instance IsProbabilityMeasure (map f μ) (Typeclasses/Probability.lean:123; their Measure.map is a Dirac measure when f is not AEMeasurable); ours is the theorem Measure.isProbabilityMeasure_map (hf : AEMeasurable f μ), so the instance is given with gramCovariance's measurability\n"),
+    ('OAI/Probability/Perceptron/Interpolation/FiniteOverlap.lean',
+     "    filter_upwards [ha] with ω hω\n    simp [hω, hx]\n  · rw [ite_eq_right hx]\n",
+     "    filter_upwards [ha] with ω hω\n    change (a ω = x ∧ v ω = y) = (v ω = y)  -- PORT: our simp cannot read the goal `{ω | …} ω = {ω | …} ω` that filter_upwards leaves (function expected at instance transparency); their second branch already uses `change` this way\n    simp [hω, hx]\n  · rw [ite_eq_right hx]\n"),
 ]
 IMP = re.compile(r'^((?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?)(\S+)(.*)$')
 def exists(mod):
@@ -146,7 +173,13 @@ for d, _, fs in os.walk(SRC):
         body = re.sub(r'/-.*?-/', '', t, flags=re.S)
         if 'import OAI.PortShim' not in t and any(re.search(s, body) for s in SHIM_NAMES) and last_imp >= 0:
             lines = t.split('\n')
-            lines.insert(last_imp + 1, 'public import OAI.PortShim  -- PORT: names of their pin missing at ours')
+            kw = 'public import' if t.lstrip().startswith('module') else 'import'  # PORT-tool: `public import` only in module files
+            lines.insert(last_imp + 1, kw + ' OAI.PortShim  -- PORT: names of their pin missing at ours')
+            t = '\n'.join(lines)
+        body = re.sub(r'/-.*?-/', '', t, flags=re.S)
+        if rel != os.path.join('OAI', 'PortShim2.lean') and 'import OAI.PortShim2' not in t and any(re.search(x, body) for x in SHIM2_NAMES) and last_imp >= 0:
+            lines = t.split('\n')
+            lines.insert(last_imp + 1, 'import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)')
             t = '\n'.join(lines)
         L = t.split('\n'); out = []; i = 0
         while i < len(L):

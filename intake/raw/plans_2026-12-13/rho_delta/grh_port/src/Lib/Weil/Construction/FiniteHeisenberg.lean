@@ -1,4 +1,5 @@
 import Lib.Weil.Construction.AdelicHeisenberg
+import Lib.PortShim -- PORT: WithZero.inv_exp is our WithZero.exp_neg reversed (shim, not simp)
 
 /-! Part of: Adelic Weil representation of a unitary group and the invariant theta functional (known
 result; see Lib.Weil.DualPair.PairSplitting).

@@ -1,7 +1,7 @@
 import Mathlib
 import OAI.Probability.Perceptron.Variational.HeatLogBCF
 import OAI.Probability.Perceptron.Variational.CovarianceMatrix
-public import OAI.PortShim  -- PORT: names of their pin missing at ours
+import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 namespace OAI
 

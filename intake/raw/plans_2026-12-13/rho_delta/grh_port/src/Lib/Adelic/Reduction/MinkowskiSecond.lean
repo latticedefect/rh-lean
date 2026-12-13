@@ -1,5 +1,6 @@
 import Lib.GaloisRep.BaseChange.OrbitClassSum
 import Lib.Adelic.Witt.SpaceOperations
+import Lib.PortShim -- PORT: MonoidHom.tendsto_coe_cofinite_of_isDiscrete is …_of_discrete at our pin
 
 /-! Known result: adelic points of unitary groups, levels and Haar measures. Here a hermitian space
 comes with an adelic frame to a fixed diagonal form that is the identity at all finite places. Hence

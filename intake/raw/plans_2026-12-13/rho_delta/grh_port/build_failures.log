@@ -382,3 +382,1365 @@ but is expected to have type
   ‖?m.139‖ ∈ resolventSet ℝ ?m.139
 in the application
   norm_mem_spectrum_of_nonneg ?m.140 (CFC.inv_nonneg_of_nonneg ?m.148 (?m.166 (PosDef.isStrictlyPositive hz)))
+== Lib.General.Groups.CompactMean (exit 1, 10 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Groups/CompactMean.lean:24:15: error: Invalid projection: Projections cannot be used on functions, and
+  eq ⊥ ⊤
+has function type
+  ∀ (a b : ?m.32), DoubleCoset.mk ⊥ ⊤ a = DoubleCoset.mk ⊥ ⊤ b ↔ ∃ h ∈ ⊥, ∃ k ∈ ⊤, b = h * a * k
+== Lib.General.Algebra.ZerosCostDegree (exit 1, 19 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/ZerosCostDegree.lean:164:61: error: Application type mismatch: The argument
+  (pderiv i) ?m.38
+has type
+  MvPolynomial σ ?m.34
+but is expected to have type
+  MvPowerSeries σ R
+in the application
+  ((jet R) f) ((pderiv i) ?m.38)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/ZerosCostDegree.lean:175:34: error: unsolved goals
+σ R : Type
+inst✝ : CommRing R
+f g : MvPolynomial σ R
+i : σ
+⊢ ∑ x ∈ f.support, (coeff x f * (x + fun₀ | i => 1).prod fun x x_1 ↦ ↑x_1 !) * coeff (x + fun₀ | i => 1) g =
+    ∑ m ∈ f.support, (coeff m f * m.prod fun x x_1 ↦ ↑x_1 !) * coeff m ((pderiv i) g)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/ZerosCostDegree.lean:175:43: warning: This simp argument is unused:
+  MvPowerSeries.pderiv_coe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Lib.Cohomology.Hodge.CupProduct (exit 1, 36 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Hodge/CupProduct.lean:47:62: error: could not synthesize default value for parameter 'h₂' using tactics
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Hodge/CupProduct.lean:47:62: error: Tactic `rfl` failed: The left-hand side
+  [∀ (S : ShortComplex (AbFunctor C)), S.ShortExact → (S.map (abTensor.obj F)).ShortExact,
+      ∀ (S : ShortComplex (AbFunctor C)), S.Exact → (S.map (abTensor.obj F)).Exact, (abTensor.obj F).PreservesHomology,
+      Limits.PreservesFiniteLimits (abTensor.obj F) ∧ Limits.PreservesFiniteColimits (abTensor.obj F)][4]?
+is not definitionally equal to the right-hand side
+  some ?m.69
+
+C C' : Type 1
+inst✝⁷ : Category.{0, 1} C
+inst✝⁶ : Category.{0, 1} C'
+M N N' F F' G G' : AbFunctor C
+a : ?m.10
+b : ?m.11
+e : ?m.12
+n : ?m.13
+A : Type ?u.22
+inst✝⁵ : Category.{?u.23, ?u.22} A
+Φ Ψ : AbFunctor C ⥤ AbFunctor C'
+inst✝⁴ : IsExactFunctor Φ
+inst✝³ : IsExactFunctor Ψ
+f : N ⟶ F
+R : Type ?u.47
+inst✝² : Ring R
+inst✝¹ : CoeffAction R F
+S : ShortComplex (AbFunctor C)
+h : S.ShortExact
+inst✝ : HasFlatValues F
+⊢ [∀ (S : ShortComplex (AbFunctor C)), S.ShortExact → (S.map (abTensor.obj F)).ShortExact,
+        ∀ (S : ShortComplex (AbFunctor C)), S.Exact → (S.map (abTensor.obj F)).Exact,
+        (abTensor.obj F).PreservesHomology,
+        Limits.PreservesFiniteLimits (abTensor.obj F) ∧ Limits.PreservesFiniteColimits (abTensor.obj F)][4]? =
+    some ?m.69
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Hodge/CupProduct.lean:49:32: error(lean.invalidField): Invalid field notation: Type of
+  e
+is not known; cannot resolve field `map`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `Abelianization.map`
+  • `AbstractCompletion.map`
+  • `AbstractMeasure.map`
+  • `AccPt.map`
+  • `AddCommute.map`
+  • `AddCon.map`
+  • `AddConjClasses.map`
+  • `AddIrreducible.map`
+  • `AddMonoidAlgebra.map`
+  • `AddSemiconjBy.map`
+  • `AddSubgroup.map`
+  • `AddSubmonoid.map`
+  • `AddSubsemigroup.map`
+  • `AddUnits.map`
+  • `AddValuation.map`
+  • `AdicCompletion.map`
+  • `AdjoinRoot.map`
+  • `AffineSubspace.map`
+  • `AlgebraicIndependent.map`
+  • `Array.map`
+  • `Associated.map`
+  • `BaseIO.map`
+  • `Behrend.map`
+  • `BinaryTree.map`
+  • `BooleanSubalgebra.map`
+  • `ByteArray.map`
+  • `CStarMatrix.map`
+  • `Cardinal.map`
+  • `Cauchy.map`
+  • `CliffordAlgebra.map`
+  • `ClosedSubmodule.map`
+  • `ClusterPt.map`
+  • `Codisjoint.map`
+  • `Commute.map`
+  • `CompactCoherentification.map`
+  • `CompleteOrthogonalIdempotents.map`
+  • `CompleteSublattice.map`
+  • `Computation.map`
+  • `Con.map`
+  • `ConjClasses.map`
+  • `ContT.map`
+  • `ContinuousCohomology.map`
+== Lib.PadicComparison.Crystalline.TestGenericFibre (exit 1, 15 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/PadicComparison/Crystalline/TestGenericFibre.lean:78:11: error(lean.unknownIdentifier): Unknown identifier `HasUniqueDiv`
+
+Note: It is not possible to treat `HasUniqueDiv` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/PadicComparison/Crystalline/TestGenericFibre.lean:101:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Module.Flat ℤ ↑B.1
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/PadicComparison/Crystalline/TestGenericFibre.lean:107:54: error: overloaded, errors 
+  107:63 overloaded, errors 
+    failed to synthesize instance of type class
+      DFunLike (∀ (x : ?m.313), ?m.354 x) ?m.310 ?m.311
+    
+    Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+    
+    Type mismatch
+      AlgHom.ext fun x ↦
+        Exists.elim (IsLocalizedModule.surj ℤ⁰ (toAlgHom ℤ T (?m.354 x)).toLinearMap ?m.346) fun x_1 c ↦ ?m.352
+    has type
+      ?m.317 = ?m.318
+    of sort `Prop` but is expected to have type
+      ?m.307 →+* WittVector ?m.303 ?m.304
+    of sort `Type (max ?u.152 ?u.153)`
+    
+    108:36 Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+      x
+    has type `ℕ` which is not a one-constructor inductive type.
+    
+    108:36 Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+      x
+    has type `ℕ` which is not a one-constructor inductive type.
+    
+    107:67 Application type mismatch: The argument
+      fun x ↦ Exists.elim (IsLocalizedModule.surj ℤ⁰ (toAlgHom ℤ T (?m.364 x)).toLinearMap ?m.356) fun x_1 c ↦ ?m.362
+    has type
+      ∀ (x : ?m.329), ?m.370 x
+    but is expected to have type
+      AlgHom.comp ?m.327 includeLeft = AlgHom.comp ?m.328 includeLeft
+    in the application
+      Algebra.TensorProduct.ext fun x ↦
+        Exists.elim (IsLocalizedModule.surj ℤ⁰ (toAlgHom ℤ T (?m.364 x)).toLinearMap ?m.356) fun x_1 c ↦ ?m.362
+    
+    107:67 Application type mismatch: The argument
+      fun x ↦ Exists.elim (IsLocalizedModule.surj ℤ⁰ (toAlgHom ℤ T (?m.360 x)).toLinearMap ?m.352) fun x_1 c ↦ ?m.358
+    has type
+      ∀ (x : ?m.325), ?m.366 x
+    but is expected to have type
+      (TensorProduct.mk ?m.309 ?m.314 ?m.315).compr₂ₛₗ ?m.323 = (TensorProduct.mk ?m.309 ?m.314 ?m.315).compr₂ₛₗ ?m.324
+    in the application
+      TensorProduct.ext fun x ↦
+        Exists.elim (IsLocalizedModule.surj ℤ⁰ (toAlgHom ℤ T (?m.360 x)).toLinearMap ?m.352) fun x_1 c ↦ ?m.358
+    
+    108:61 Type mismatch
+      zsmul_right_injective (coe_ne_zero n) ?m.360
+    has type
+      ?m.358 = ?m.359
+    but is expected to have type
+      x ∈ ?m.311 ↔ x ∈ ?m.312
+  
+  107:63 overloaded, errors 
+    failed to synthesize instance of type class
+      DFunLike (∀ (x : ?m.307), ?m.348 x) ?m.304 ?m.305
+    
+    Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+    
+    Type mismatch
+      AlgHom.ext fun x ↦
+        Exists.elim (IsLocalizedModule.surj ℤ⁰ (toAlgHom ℤ T (?m.348 x)).toLinearMap ?m.340) fun x_1 c ↦ ?m.346
+    has type
+      ?m.311 = ?m.312
+    of sort `Prop` but is expected to have type
+      ℕ
+    of sort `Type`
+    
+    108:36 Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+      x
+    has type `ℕ` which is not a one-constructor inductive type.
+    
+    108:36 Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+      x
+    has type `ℕ` which is not a one-constructor inductive type.
+== Lib.LocalGL.Green.CuspidalInnerProduct (exit 1, 19 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/LocalGL/Green/CuspidalInnerProduct.lean:56:97: error: unsolved goals
+k : Type u_1
+K : Type u_2
+inst✝⁴ : Field k
+inst✝³ : Finite k
+inst✝² : Field K
+inst✝¹ : Algebra k K
+T : MulChar K ℂ
+inst✝ : IsFaithfulMulChar K T
+Q : ℕ
+m : ?m.7
+x y z : K
+hQ : 2 ≤ Q
+hx : x ^ (Q - 1) = 1
+η : K → ℂ
+⊢ ∀ (a b : kˣ) (a_1 : kˣ),
+    (thetaChar T (Nat.card k) ((algebraMap k K) ↑a)) ((algebraMap k K) ↑a_1) *
+        (thetaChar T (Nat.card k) ((algebraMap k K) ↑b)) ((algebraMap k K) ↑a_1) =
+      { toMonoidHom := (thetaChar T (Nat.card k) ((algebraMap k K) ↑a)).comp ↑(algebraMap k K), map_nonunit' := ⋯ }
+          ↑a_1 *
+        { toMonoidHom := (thetaChar T (Nat.card k) ((algebraMap k K) ↑b)).comp ↑(algebraMap k K), map_nonunit' := ⋯ }
+          ↑a_1
+== Lib.PadicHodge.Crystalline.HodgeTateFrame (exit 1, 24 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/PadicHodge/Crystalline/HodgeTateFrame.lean:158:6: error: `grind` failed
+case grind
+p : ℕ
+inst : ThePrime p
+Γ : Type u_4
+R : Type u_5
+T : Type u_6
+inst_1 : Group Γ
+inst_2 : CommRing R
+inst_3 : AddCommGroup T
+inst_4 : Module R T
+inst_5 : Algebra ℤ_[p] R
+inst_6 : OverGp Γ p
+ρ : Representation R Γ T
+ι : Type u_7
+inst_7 : Fintype ι
+e : Basis ι R T
+inst_8 : Module ℤ_[p] T
+inst_9 : IsScalarTower ℤ_[p] R T
+h_1 : IsPotCrys ρ
+δ : R →ₐ[ℤ_[p]] PadicAlgCl p
+x_1 : ι
+y : Bcris ⊗[ℤ_[p]] T
+h : y ∈ fixedPeriods ρ Bcris (nearOne Γ)
+x_2 : FreeAddMonoid (Bcris × T)
+x : (x : ?m.490) → (x_5 : ?m.494 x) → ?m.495 x x_5
+x_3 : Γ
+h_2 : ∀ (i : ι), (toGp x_3) (δ ((e.repr ?m.521) i)) = δ ((e.repr ?m.521) i)
+x_4 : ι
+h_3 :
+  ¬∑ c,
+        (algebraMap (AlgebraicClosure ℚ_[p]) BdR) (δ ((toMatrix e e) (ρ x_3) x_4 c)) *
+          toGp x_3 •
+            ((liftBaseChangeEquiv Bcris)
+                (((IsScalarTower.toAlgHom ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR).toLinearMap ∘ₗ δ.toLinearMap).compLeft
+                    ι ∘ₗ
+                  ↑ℤ_[p] ↑e.equivFun))
+              ⟦x_2⟧ c =
+      ((liftBaseChangeEquiv Bcris)
+          (((IsScalarTower.toAlgHom ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR).toLinearMap ∘ₗ δ.toLinearMap).compLeft ι ∘ₗ
+            ↑ℤ_[p] ↑e.equivFun))
+        ((TensorProduct.map (DistribSMul.toLinearMap ℤ_[p] Bcris (toGp x_3)) (↑ℤ_[p] (ρ x_3))) ⟦x_2⟧) x_4
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ThePrime p
+    [prop] IsScalarTower ℤ_[p] R T
+    [prop] IsAdmissible ρ (nearOne Γ)
+    [prop] y ∈ fixedPeriods ρ Bcris (nearOne Γ)
+    [prop] ∀ (i : ι), (toGp x_3) (δ ((e.repr ?m.521) i)) = δ ((e.repr ?m.521) i)
+    [prop] ¬∑ c,
+              (algebraMap (AlgebraicClosure ℚ_[p]) BdR) (δ ((toMatrix e e) (ρ x_3) x_4 c)) *
+                toGp x_3 •
+                  ((liftBaseChangeEquiv Bcris)
+                      (((IsScalarTower.toAlgHom ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR).toLinearMap ∘ₗ
+                              δ.toLinearMap).compLeft
+                          ι ∘ₗ
+                        ↑ℤ_[p] ↑e.equivFun))
+                    ⟦x_2⟧ c =
+            ((liftBaseChangeEquiv Bcris)
+                (((IsScalarTower.toAlgHom ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR).toLinearMap ∘ₗ δ.toLinearMap).compLeft
+                    ι ∘ₗ
+                  ↑ℤ_[p] ↑e.equivFun))
+              ((TensorProduct.map (DistribSMul.toLinearMap ℤ_[p] Bcris (toGp x_3)) (↑ℤ_[p] (ρ x_3))) ⟦x_2⟧) x_4
+  [eqc] True propositions
+    [prop] Fact (Nat.Prime p)
+    [prop] Finite ι
+    [prop] ThePrime p
+    [prop] y ∈ fixedPeriods ρ Bcris (nearOne Γ)
+    [prop] SMulCommClass Gal(AlgebraicClosure ℚ_[p]/ℚ_[p]) ℤ_[p] Bcris
+    [prop] IsScalarTower ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR
+    [prop] IsScalarTower ℤ_[p] Bcris (ι → BdR)
+    [prop] IsScalarTower ℤ_[p] R T
+    [prop] RingHomInvPair (RingHom.id R) (RingHom.id R)
+    [prop] RingHomCompTriple (RingHom.id ℤ_[p]) (RingHom.id ℤ_[p]) (RingHom.id ℤ_[p])
+    [prop] LinearMap.CompatibleSMul T T ℤ_[p] R
+    [prop] LinearMap.CompatibleSMul T (ι → R) ℤ_[p] R
+    [prop] IsAdmissible ρ (nearOne Γ)
+    [prop] ∀ (i : ι), (toGp x_3) (δ ((e.repr ?m.521) i)) = δ ((e.repr ?m.521) i)
+  [eqc] False propositions
+== Lib.Adelic.Reduction.MinkowskiSecond (exit 1, 23 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Adelic/Reduction/MinkowskiSecond.lean:109:15: error(lean.invalidField): Invalid field `tendsto_coe_cofinite_of_isDiscrete`: The environment does not contain `MonoidHom.tendsto_coe_cofinite_of_isDiscrete`, so it is not possible to project the field `tendsto_coe_cofinite_of_isDiscrete` from an expression
+  W.ratEmbed
+of type `↥(U W.J) →* G E 1`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+== Lib.PortShim (exit 1, 8 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/PortShim.lean:12:6: error: `Valuation.mem_leSubmodule_iff` has already been declared
+== Lib.General.Algebra.ZerosCostDegree (exit 1, 16 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/ZerosCostDegree.lean:164:62: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommSemiring i
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/ZerosCostDegree.lean:165:43: error: Application type mismatch: The argument
+  F
+has type
+  MvPowerSeries ?m.29 R
+but is expected to have type
+  MvPowerSeries ?m.38 ?m.39
+in the application
+  MvPowerSeries.coeff_pderiv F
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/ZerosCostDegree.lean:165:20: warning: This simp argument is unused:
+  ← mul_prod_erase' _ i
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +singlePass [F.coeff_pderiv]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/ZerosCostDegree.lean:175:34: error: unsolved goals
+σ R : Type
+inst✝ : CommRing R
+f g : MvPolynomial σ R
+i : σ
+⊢ ∑ x ∈ f.support, (coeff x f * (x + fun₀ | i => 1).prod fun x x_1 ↦ ↑x_1 !) * coeff (x + fun₀ | i => 1) g =
+    ∑ m ∈ f.support, (coeff m f * m.prod fun x x_1 ↦ ↑x_1 !) * coeff m ((pderiv i) g)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/ZerosCostDegree.lean:175:43: warning: This simp argument is unused:
+  MvPowerSeries.pderiv_coe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Lib.Weil.Unramified.HeckeGL (exit 1, 12 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Weil/Unramified/HeckeGL.lean:23:18: error(lean.unknownIdentifier): Unknown constant `WithZero.inv_exp`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Weil/Unramified/HeckeGL.lean:68:72: error: Type mismatch
+  dite_eq_left y.property
+has type
+  dite (↑y ∈ LocInt w) ?m.52 ?m.53 = ?m.52 ⋯
+but is expected to have type
+  residueOrZero ↑y = (residue ↥(LocInt w)) y
+== Lib.Cohomology.Etale.RelativeChains (exit 1, 12 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Etale/RelativeChains.lean:36:2: error: cannot coerce
+  x
+to type
+  ?m.99
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Etale/RelativeChains.lean:36:44: error: unsolved goals
+C : Type 1
+inst✝ : Category.{0, 1} C
+V V' V'' : C ⥤ Type 1
+F M N : AbFunctor C
+U : Subfunctor V
+U' : Subfunctor V'
+U'' : Subfunctor V''
+α : M ⟶ N
+v : V'' ⟶ V'
+u : V' ⟶ V
+h : U'' ≤ U'.preimage v
+h' : U' ≤ U.preimage u
+x✝ : C
+⊢ ∀ (i : ?m.145 x✝),
+    (AddSubgroup.toIntSubmodule (FreeAbelianGroup.map Subtype.val).range).mkQ (FreeAbelianGroup.of i) =
+      (LinearMap.snd ℤ (FreeAbelianGroup (Subtype (?m.146 x✝)))
+            (FreeAbelianGroup (?m.145 x✝) ⧸ AddSubgroup.toIntSubmodule (FreeAbelianGroup.map Subtype.val).range) ∘ₗ
+          ↑?m.91)
+        (FreeAbelianGroup.of i)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Etale/RelativeChains.lean:36:71: error: Type mismatch
+  Module.Flat.of_retract x✝ ?m.141
+has type
+  ?m.141 ∘ₗ x✝ = LinearMap.id → Module.Flat ℤ (FreeAbelianGroup (?m.145 x✝¹))
+but is expected to have type
+  x✝ ∘ₗ (FreeAbelianGroup.map Subtype.val).toIntLinearMap = LinearMap.id → Module.Flat ℤ ↑((relFreeAb U).obj x✝¹)
+== Lib.Shimura.ThetaNormality.NormalGeneration (exit 1, 18 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean:47:38: error: Application type mismatch: The argument
+  g
+has type
+  ValueGroupWithZero ℂ →*₀ ℝ≥0
+of sort `Type` but is expected to have type
+  StrictMono ⇑?m.648
+of sort `Prop` in the application
+  isEquiv_map_self_of_strictMono ?m.648 g
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean:174:72: error: Application type mismatch: The argument
+  k i
+has type
+  x✝¹ ∈
+    Submodule.comap (↑↥v.valuationSubring (LinearMap.proj 0) ∘ₗ ↑↥v.valuationSubring (thetaShift (x✝² • B + B) ↑i))
+      (v.leSubmodule (B.thetaNorm v f ^ x✝² * B.thetaNorm v f))
+but is expected to have type
+  v ((fun z ↦ Complex.exp (-(((x✝² • B + B + B) ↑i) z + ((x✝² • B + B + B) ↑i) ↑i / 2))) 0) ≤
+    B.thetaNorm v f ^ x✝² * B.thetaNorm v f
+in the application
+  mul_le_mul' (k i)
+== Lib.LocalGL.Green.CuspidalInnerProduct (exit 1, 11 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/LocalGL/Green/CuspidalInnerProduct.lean:56:97: error: unsolved goals
+k : Type u_1
+K : Type u_2
+inst✝⁴ : Field k
+inst✝³ : Finite k
+inst✝² : Field K
+inst✝¹ : Algebra k K
+T : MulChar K ℂ
+inst✝ : IsFaithfulMulChar K T
+Q : ℕ
+m : ?m.7
+x y z : K
+hQ : 2 ≤ Q
+hx : x ^ (Q - 1) = 1
+η : K → ℂ
+⊢ ∀ (a b : kˣ) (a_1 : kˣ),
+    (thetaChar T (Nat.card k) ((algebraMap k K) ↑a)) ((algebraMap k K) ↑a_1) *
+        (thetaChar T (Nat.card k) ((algebraMap k K) ↑b)) ((algebraMap k K) ↑a_1) =
+      { toMonoidHom := (thetaChar T (Nat.card k) ((algebraMap k K) ↑a)).comp ↑(algebraMap k K), map_nonunit' := ⋯ }
+          ↑a_1 *
+        { toMonoidHom := (thetaChar T (Nat.card k) ((algebraMap k K) ↑b)).comp ↑(algebraMap k K), map_nonunit' := ⋯ }
+          ↑a_1
+== Lib.PadicHodge.Crystalline.HodgeTateFrame (exit 1, 14 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/PadicHodge/Crystalline/HodgeTateFrame.lean:158:6: error: `grind` failed
+case grind
+p : ℕ
+inst : ThePrime p
+Γ : Type u_4
+R : Type u_5
+T : Type u_6
+inst_1 : Group Γ
+inst_2 : CommRing R
+inst_3 : AddCommGroup T
+inst_4 : Module R T
+inst_5 : Algebra ℤ_[p] R
+inst_6 : OverGp Γ p
+ρ : Representation R Γ T
+ι : Type u_7
+inst_7 : Fintype ι
+e : Basis ι R T
+inst_8 : Module ℤ_[p] T
+inst_9 : IsScalarTower ℤ_[p] R T
+h_1 : IsPotCrys ρ
+δ : R →ₐ[ℤ_[p]] PadicAlgCl p
+x_1 : ι
+y : Bcris ⊗[ℤ_[p]] T
+h : y ∈ fixedPeriods ρ Bcris (nearOne Γ)
+x_2 : FreeAddMonoid (Bcris × T)
+x : (x : ?m.490) → (x_5 : ?m.494 x) → ?m.495 x x_5
+x_3 : Γ
+h_2 : ∀ (i : ι), (toGp x_3) (δ ((e.repr ?m.521) i)) = δ ((e.repr ?m.521) i)
+x_4 : ι
+h_3 :
+  ¬∑ c,
+        (algebraMap (AlgebraicClosure ℚ_[p]) BdR) (δ ((toMatrix e e) (ρ x_3) x_4 c)) *
+          toGp x_3 •
+            ((liftBaseChangeEquiv Bcris)
+                (((IsScalarTower.toAlgHom ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR).toLinearMap ∘ₗ δ.toLinearMap).compLeft
+                    ι ∘ₗ
+                  ↑ℤ_[p] ↑e.equivFun))
+              ⟦x_2⟧ c =
+      ((liftBaseChangeEquiv Bcris)
+          (((IsScalarTower.toAlgHom ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR).toLinearMap ∘ₗ δ.toLinearMap).compLeft ι ∘ₗ
+            ↑ℤ_[p] ↑e.equivFun))
+        ((TensorProduct.map (DistribSMul.toLinearMap ℤ_[p] Bcris (toGp x_3)) (↑ℤ_[p] (ρ x_3))) ⟦x_2⟧) x_4
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ThePrime p
+    [prop] IsScalarTower ℤ_[p] R T
+    [prop] IsAdmissible ρ (nearOne Γ)
+    [prop] y ∈ fixedPeriods ρ Bcris (nearOne Γ)
+    [prop] ∀ (i : ι), (toGp x_3) (δ ((e.repr ?m.521) i)) = δ ((e.repr ?m.521) i)
+    [prop] ¬∑ c,
+              (algebraMap (AlgebraicClosure ℚ_[p]) BdR) (δ ((toMatrix e e) (ρ x_3) x_4 c)) *
+                toGp x_3 •
+                  ((liftBaseChangeEquiv Bcris)
+                      (((IsScalarTower.toAlgHom ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR).toLinearMap ∘ₗ
+                              δ.toLinearMap).compLeft
+                          ι ∘ₗ
+                        ↑ℤ_[p] ↑e.equivFun))
+                    ⟦x_2⟧ c =
+            ((liftBaseChangeEquiv Bcris)
+                (((IsScalarTower.toAlgHom ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR).toLinearMap ∘ₗ δ.toLinearMap).compLeft
+                    ι ∘ₗ
+                  ↑ℤ_[p] ↑e.equivFun))
+              ((TensorProduct.map (DistribSMul.toLinearMap ℤ_[p] Bcris (toGp x_3)) (↑ℤ_[p] (ρ x_3))) ⟦x_2⟧) x_4
+  [eqc] True propositions
+    [prop] Fact (Nat.Prime p)
+    [prop] Finite ι
+    [prop] ThePrime p
+    [prop] y ∈ fixedPeriods ρ Bcris (nearOne Γ)
+    [prop] SMulCommClass Gal(AlgebraicClosure ℚ_[p]/ℚ_[p]) ℤ_[p] Bcris
+    [prop] IsScalarTower ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR
+    [prop] IsScalarTower ℤ_[p] Bcris (ι → BdR)
+    [prop] IsScalarTower ℤ_[p] R T
+    [prop] RingHomInvPair (RingHom.id R) (RingHom.id R)
+    [prop] RingHomCompTriple (RingHom.id ℤ_[p]) (RingHom.id ℤ_[p]) (RingHom.id ℤ_[p])
+    [prop] LinearMap.CompatibleSMul T T ℤ_[p] R
+    [prop] LinearMap.CompatibleSMul T (ι → R) ℤ_[p] R
+    [prop] IsAdmissible ρ (nearOne Γ)
+    [prop] ∀ (i : ι), (toGp x_3) (δ ((e.repr ?m.521) i)) = δ ((e.repr ?m.521) i)
+  [eqc] False propositions
+== Lib.Weil.Construction.FiniteHeisenberg (exit 1, 6 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Weil/Construction/FiniteHeisenberg.lean:46:46: error(lean.unknownIdentifier): Unknown constant `WithZero.inv_exp`
+== Lib.Adelic.Transference.MassBasic (exit 1, 23 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Adelic/Transference/MassBasic.lean:174:9: error(lean.invalidField): Invalid field `isClosed_of_discreteTopology`: The environment does not contain `Subgroup.isClosed_of_discreteTopology`, so it is not possible to project the field `isClosed_of_discreteTopology` from an expression
+  V.Γf
+of type `Subgroup (Gf E n)`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Adelic/Transference/MassBasic.lean:175:29: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DiscreteTopology ↥V.Γf.toSubmonoid
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+== Lib.Shimura.AbelianScheme.ThetaFamily (exit 1, 28 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/AbelianScheme/ThetaFamily.lean:78:42: error: could not synthesize default value for parameter 'h₁' using tactics
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/AbelianScheme/ThetaFamily.lean:78:42: error: Tactic `rfl` failed: The left-hand side
+  [IsLocalHom ?m.1191, ⇑?m.1191 '' ↑(maximalIdeal ?m.1185) ⊆ ↑(maximalIdeal ?m.1186),
+      Ideal.map ?m.1191 (maximalIdeal ?m.1185) ≤ maximalIdeal ?m.1186,
+      maximalIdeal ?m.1185 ≤ comap ?m.1191 (maximalIdeal ?m.1186),
+      comap ?m.1191 (maximalIdeal ?m.1186) = maximalIdeal ?m.1185][3]?
+is not definitionally equal to the right-hand side
+  some (Ideal.map ((algebraMap (↑L) D).comp (algebraMap R ↑L)) (maximalIdeal R) ≤ maximalIdeal D)
+
+R : Type
+inst✝⁴ : CommRing R
+inst✝³ : IsLocalRing R
+A B : Over (Spec (of R))
+inst✝² : IsAbelianScheme A
+inst✝¹ : IsAbelianScheme B
+f : A ⟶ B
+inst✝ : IsAdditive f
+h : LocallyQuasiFinite (Hom.left f)
+hf : Surjective (Hom.left f)
+G :
+  ∀ {T Y : Over (Spec (of R))} {P : MorphismProperty Scheme} [P.IsMultiplicative] [P.IsStableUnderBaseChange]
+    {x : T ⟶ B} (y : Y ⟶ B),
+    P (Hom.left x) →
+      P Y.hom → P (Hom.left (SemiCartesianMonoidalCategory.fst T Y ≫ x + SemiCartesianMonoidalCategory.snd T Y ≫ y))
+L : CommRingCat
+i : Spec L ⟶ B.left
+w✝ : IsOpenImmersion i
+y : Ideal ↑L
+isPrime✝ : y.IsPrime
+hx : i { asIdeal := y, isPrime := isPrime✝ } = ζ.left (closedPoint R)
+x✝ : IsFinite f.left
+τ : of R ⟶ L
+v : Spec.map τ = i ≫ B.hom
+algInst✝² : Algebra ↑(of R) ↑L := τ.hom'.toAlgebra
+q : Ideal ↑L
+a : q ∈ (Ideal.map (Hom.hom τ) ((𝟙_ (Over (Spec (of R)))).hom (closedPoint R)).asIdeal).minimalPrimes
+left✝ : q.IsPrime
+right✝² : Ideal.map (Hom.hom τ) ((𝟙_ (Over (Spec (of R)))).hom (closedPoint R)).asIdeal ≤ q
+right✝¹ :
+  ∀ ⦃y : Ideal ↑L⦄,
+    (fun q ↦ q.IsPrime ∧ Ideal.map (Hom.hom τ) ((𝟙_ (Over (Spec (of R)))).hom (closedPoint R)).asIdeal ≤ q) y →
+      y ≤ q → q ≤ y
+h✝ : a = ⋯
+right✝ : q ≤ { asIdeal := y, isPrime := isPrime✝ }.asIdeal
+D : Type := Localization.AtPrime q
+E : Ideal.map ((algebraMap (↑L) D).comp (algebraMap R ↑L)) (maximalIdeal R) = maximalIdeal D
+u : specOver R D ⟶ B
+fu : AlgebraicGeometry.Flat u.left
+hq :
+  IsPullback (pullback.fst f (SemiCartesianMonoidalCategory.snd A (specOver R D) ≫ u))
+    (pullback.snd f (SemiCartesianMonoidalCategory.snd A (specOver R D) ≫ u)) f
+    (SemiCartesianMonoidalCategory.snd A (specOver R D) ≫ u)
+P : CommRingCat
+φ : of D ⟶ P
+j : Spec P ⟶ A.left
+H : IsPullback j (Spec.map φ) f.left u.left
+algInst✝¹ : Algebra ↑(of D) ↑P := φ.hom'.toAlgebra
+algInst✝ : Algebra R ↑P := (φ.hom'.comp (algebraMap R D)).toAlgebra
+scalarTowerInst✝ : IsScalarTower R ↑(of D) ↑P := IsScalarTower.of_algebraMap_eq' (Eq.refl (algebraMap R ↑P))
+⊢ [IsLocalHom ?m.1191, ⇑?m.1191 '' ↑(maximalIdeal ?m.1185) ⊆ ↑(maximalIdeal ?m.1186),
+        Ideal.map ?m.1191 (maximalIdeal ?m.1185) ≤ maximalIdeal ?m.1186,
+        maximalIdeal ?m.1185 ≤ comap ?m.1191 (maximalIdeal ?m.1186),
+        comap ?m.1191 (maximalIdeal ?m.1186) = maximalIdeal ?m.1185][3]? =
+    some (Ideal.map ((algebraMap (↑L) D).comp (algebraMap R ↑L)) (maximalIdeal R) ≤ maximalIdeal D)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/AbelianScheme/ThetaFamily.lean:78:42: error: could not synthesize default value for parameter 'h₂' using tactics
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/AbelianScheme/ThetaFamily.lean:78:42: error: Tactic `rfl` failed: The left-hand side
+  [IsLocalHom ?m.1191, ⇑?m.1191 '' ↑(maximalIdeal ?m.1185) ⊆ ↑(maximalIdeal ?m.1186),
+      Ideal.map ?m.1191 (maximalIdeal ?m.1185) ≤ maximalIdeal ?m.1186,
+      maximalIdeal ?m.1185 ≤ comap ?m.1191 (maximalIdeal ?m.1186),
+      comap ?m.1191 (maximalIdeal ?m.1186) = maximalIdeal ?m.1185][1]?
+is not definitionally equal to the right-hand side
+  some (IsLocalHom (algebraMap ↑(of R) ↑(of D)))
+
+R : Type
+inst✝⁴ : CommRing R
+inst✝³ : IsLocalRing R
+A B : Over (Spec (of R))
+inst✝² : IsAbelianScheme A
+inst✝¹ : IsAbelianScheme B
+f : A ⟶ B
+== Lib.GLn.SchurModule.Interlacing (exit 1, 16 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/GLn/SchurModule/Interlacing.lean:41:49: warning: This simp argument is unused:
+  DFunLike.ite_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [X_pow_eq_monomial, Polynomial.coeff_mul_X_pow', Finsupp.ext_iff, apply_ite Polynomial.coeff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/GLn/SchurModule/Interlacing.lean:56:68: error: `grind` failed
+case grind
+Φ m R : Type
+inst : CommRing R
+c : m → Φ
+x : m
+l : Φ × ℕ →₀ ℕ
+f : MatrixPoly m R
+hf : f ∈ nabla R c (mapDomain (fun x_1 ↦ (c x, x_1)) (columnOrder.degree ((rowExpansion x) f)) + l)
+H :
+  (aevalTower
+        ((IsScalarTower.toAlgHom R (MvPolynomial ({ a // ¬a = x } × ℕ) (MvPolynomial (Φ × ℕ × ℕ) R))
+              (MvPolynomial ℕ (MvPolynomial ({ a // ¬a = x } × ℕ) (MvPolynomial (Φ × ℕ × ℕ) R)))).comp
+          (aeval (borelMul (c ∘ Subtype.val) (⇑C ∘ X) X)))
+        fun x_1 ↦ ∑ x_2 ∈ range (x_1 + 1), X x_2 * C (C (X (c x, x_2, x_1))))
+      ((rowExpansion x) f) =
+    C
+        (C
+          (∏ x_1 ∈ (columnOrder.degree ((rowExpansion x) f)).support,
+            X (c x, x_1, x_1) ^ (columnOrder.degree ((rowExpansion x) f)) x_1)) *
+      (C (C (∏ x ∈ l.support, X (x.1, x.2, x.2) ^ l x)) * (MvPolynomial.map ↑(aeval X)) ((rowExpansion x) f))
+h :
+  IsRegular
+    (C
+      (∏ x_1 ∈ (columnOrder.degree ((rowExpansion x) f)).support,
+        X (c x, x_1, x_1) ^ (columnOrder.degree ((rowExpansion x) f)) x_1))
+i : ℕ →₀ ℕ
+h_1 : ¬((rowExpansion x) f).coeff i = 0
+h_2 : ¬i = columnOrder.degree ((rowExpansion x) f)
+h_3 : ¬columnOrder.toSyn i ≤ columnOrder.toSyn (columnOrder.degree ((rowExpansion x) f))
+w : ℕ
+h_4 : ¬i w = (columnOrder.degree ((rowExpansion x) f)) w
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] f ∈ nabla R c (mapDomain (fun x_1 ↦ (c x, x_1)) (columnOrder.degree ((rowExpansion x) f)) + l)
+    [prop] (aevalTower
+              ((IsScalarTower.toAlgHom R
+                    (AddMonoidAlgebra (AddMonoidAlgebra R (Φ × ℕ × ℕ →₀ ℕ)) ({ a // ¬a = x } × ℕ →₀ ℕ))
+                    (AddMonoidAlgebra
+                      (AddMonoidAlgebra (AddMonoidAlgebra R (Φ × ℕ × ℕ →₀ ℕ)) ({ a // ¬a = x } × ℕ →₀ ℕ))
+                      (ℕ →₀ ℕ))).comp
+                (aeval (borelMul (c ∘ Subtype.val) (⇑C ∘ X) X)))
+              fun x_1 ↦ ∑ x_2 ∈ range (x_1 + 1), X x_2 * C (C (X (c x, x_2, x_1))))
+            ((rowExpansion x) f) =
+          C
+              (C
+                (∏ x_1 ∈ (columnOrder.degree ((rowExpansion x) f)).support,
+                  X (c x, x_1, x_1) ^ (columnOrder.degree ((rowExpansion x) f)) x_1)) *
+            (C (C (∏ x ∈ l.support, X (x.1, x.2, x.2) ^ l x)) * (MvPolynomial.map ↑(aeval X)) ((rowExpansion x) f))
+    [prop] IsRegular
+          (C
+            (∏ x_1 ∈ (columnOrder.degree ((rowExpansion x) f)).support,
+              X (c x, x_1, x_1) ^ (columnOrder.degree ((rowExpansion x) f)) x_1))
+    [prop] ¬((rowExpansion x) f).coeff i = 0
+    [prop] ¬i = columnOrder.degree ((rowExpansion x) f)
+    [prop] ¬columnOrder.toSyn i ≤ columnOrder.toSyn (columnOrder.degree ((rowExpansion x) f))
+    [prop] ∃ a, ¬i a = (columnOrder.degree ((rowExpansion x) f)) a
+    [prop] i ∈ MvPolynomial.support ((rowExpansion x) f) →
+          columnOrder.toSyn i ≤ columnOrder.toSyn (columnOrder.degree ((rowExpansion x) f))
+    [prop] (i ∈ MvPolynomial.support ((rowExpansion x) f)) = ¬coeff i ((rowExpansion x) f) = 0
+    [prop] ¬i w = (columnOrder.degree ((rowExpansion x) f)) w
+  [eqc] True propositions
+    [prop] IsRegular
+          (C
+            (∏ x_1 ∈ (columnOrder.degree ((rowExpansion x) f)).support,
+              X (c x, x_1, x_1) ^ (columnOrder.degree ((rowExpansion x) f)) x_1))
+    [prop] f ∈ nabla R c (mapDomain (fun x_1 ↦ (c x, x_1)) (columnOrder.degree ((rowExpansion x) f)) + l)
+    [prop] IsScalarTower R (AddMonoidAlgebra (AddMonoidAlgebra R (Φ × ℕ × ℕ →₀ ℕ)) ({ a // ¬a = x } × ℕ →₀ ℕ))
+          (AddMonoidAlgebra (AddMonoidAlgebra (AddMonoidAlgebra R (Φ × ℕ × ℕ →₀ ℕ)) ({ a // ¬a = x } × ℕ →₀ ℕ))
+            (ℕ →₀ ℕ))
+    [prop] RingHomClass
+          (AddMonoidAlgebra R ({ a // ¬a = x } × ℕ →₀ ℕ) →ₐ[R]
+== Lib.Shimura.ThetaNormality.NormalGeneration (exit 1, 19 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean:174:72: error: Application type mismatch: The argument
+  k i
+has type
+  x✝¹ ∈
+    Submodule.comap (↑↥v.valuationSubring (LinearMap.proj 0) ∘ₗ ↑↥v.valuationSubring (thetaShift (x✝² • B + B) ↑i))
+      (v.leSubmodule (B.thetaNorm v f ^ x✝² * B.thetaNorm v f))
+but is expected to have type
+  v ((fun z ↦ Complex.exp (-(((x✝² • B + B + B) ↑i) z + ((x✝² • B + B + B) ↑i) ↑i / 2))) 0) ≤
+    B.thetaNorm v f ^ x✝² * B.thetaNorm v f
+in the application
+  mul_le_mul' (k i)
+== Lib.General.Algebra.JetChainRule (exit 1, 5 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/JetChainRule.lean:17:71: error: Application type mismatch: The argument
+  i
+has type
+  σ
+but is expected to have type
+  Type ?u.24
+in the application
+  @pderiv ?m.14 i
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/JetChainRule.lean:17:85: error: Application type mismatch: The argument
+  i
+has type
+  σ
+but is expected to have type
+  Type ?u.26
+in the application
+  @pderiv ?m.16 i
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/JetChainRule.lean:18:53: error: `simp` made no progress
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/JetChainRule.lean:29:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommSemiring k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/JetChainRule.lean:30:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommSemiring k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/JetChainRule.lean:30:10: error: Application type mismatch: The argument
+  i
+has type
+  ι
+but is expected to have type
+  Type ?u.42
+in the application
+  @pderiv ?m.38 i
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/JetChainRule.lean:32:48: error: failed to synthesize
+  T2Space ?X
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/JetChainRule.lean:33:59: error: Tactic `apply` failed: could not unify the conclusion of `MvPolynomial.induction_on Q`
+  ?m.93 Q
+with the goal
+  ?f ↑Q = ?g ↑Q
+
+Note: The full type of `MvPolynomial.induction_on Q` is
+  (∀ (a : R), ?m.93 (MvPolynomial.C a)) →
+    (∀ (p q : MvPolynomial ι R), ?m.93 p → ?m.93 q → ?m.93 (p + q)) →
+      (∀ (p : MvPolynomial ι R) (n : ι), ?m.93 p → ?m.93 (p * MvPolynomial.X n)) → ?m.93 Q
+
+σ : Type u_1
+R : Type u_2
+inst✝¹ : CommRing R
+ι : Type u_3
+inst✝ : Fintype ι
+a : ι → MvPowerSeries σ R
+ha : HasSubst a
+k : Type u_4
+F : MvPowerSeries ι R
+this✝ : UniformSpace R := ⊥
+this :
+  HasSubst ?m.73 →
+    ∀ [inst : UniformSpace ?m.74] [DiscreteUniformity ?m.74] [inst_2 : UniformSpace ?m.71] [DiscreteUniformity ?m.71],
+      Continuous (subst ?m.73)
+Q : MvPolynomial ι R
+⊢ ?f ↑Q = ?g ↑Q
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/General/Algebra/JetChainRule.lean:41:70: error: unsolved goals
+case mul_X
+ι κ R : Type
+inst✝² : CommRing R
+inst✝¹ : Fintype ι
+inst✝ : Fintype κ
+M : Matrix ι κ R
+P : MvPolynomial κ R
+⊢ ∀ (p : MvPolynomial κ R) (n : κ),
+    (∀ (F : MvPowerSeries ι R),
+        ∑ m ∈ p.support,
+            (MvPolynomial.coeff m p * m.prod fun x x_1 ↦ ↑x_1.factorial) *
+              (coeff m) (subst (fun x ↦ ∑ i, M x i • X i) F) =
+          ∑ m ∈ ((MvPolynomial.bind₁ fun x ↦ ∑ t, M t x • MvPolynomial.X t) p).support,
+            (MvPolynomial.coeff m ((MvPolynomial.bind₁ fun x ↦ ∑ t, M t x • MvPolynomial.X t) p) *
+                m.prod fun x x_1 ↦ ↑x_1.factorial) *
+              (coeff m) F) →
+== Lib.PadicHodge.Crystalline.HodgeTateFrame (exit 1, 11 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/PadicHodge/Crystalline/HodgeTateFrame.lean:159:6: error: `grind` failed
+case grind
+p : ℕ
+inst : ThePrime p
+Γ : Type u_4
+R : Type u_5
+T : Type u_6
+inst_1 : Group Γ
+inst_2 : CommRing R
+inst_3 : AddCommGroup T
+inst_4 : Module R T
+inst_5 : Algebra ℤ_[p] R
+inst_6 : OverGp Γ p
+ρ : Representation R Γ T
+ι : Type u_7
+inst_7 : Fintype ι
+e : Basis ι R T
+inst_8 : Module ℤ_[p] T
+inst_9 : IsScalarTower ℤ_[p] R T
+h_1 : IsPotCrys ρ
+δ : R →ₐ[ℤ_[p]] PadicAlgCl p
+x_1 : ι
+y : Bcris ⊗[ℤ_[p]] T
+h : y ∈ fixedPeriods ρ Bcris (nearOne Γ)
+x_2 : FreeAddMonoid (Bcris × T)
+x : (x : ?m.490) → (x_5 : ?m.494 x) → ?m.495 x x_5
+x_3 : Γ
+h_2 : ∀ (i : ι), (toGp x_3) (δ ((e.repr ?m.521) i)) = δ ((e.repr ?m.521) i)
+x_4 : ι
+h_3 :
+  ¬∑ c,
+        (algebraMap (AlgebraicClosure ℚ_[p]) BdR) (δ ((toMatrix e e) (ρ x_3) x_4 c)) *
+          toGp x_3 •
+            ((liftBaseChangeEquiv Bcris)
+                (((IsScalarTower.toAlgHom ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR).toLinearMap ∘ₗ δ.toLinearMap).compLeft
+                    ι ∘ₗ
+                  ↑ℤ_[p] ↑e.equivFun))
+              ⟦x_2⟧ c =
+      ((liftBaseChangeEquiv Bcris)
+          (((IsScalarTower.toAlgHom ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR).toLinearMap ∘ₗ δ.toLinearMap).compLeft ι ∘ₗ
+            ↑ℤ_[p] ↑e.equivFun))
+        ((TensorProduct.map (DistribSMul.toLinearMap ℤ_[p] Bcris (toGp x_3)) (↑ℤ_[p] (ρ x_3))) ⟦x_2⟧) x_4
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ThePrime p
+    [prop] IsScalarTower ℤ_[p] R T
+    [prop] IsAdmissible ρ (nearOne Γ)
+    [prop] y ∈ fixedPeriods ρ Bcris (nearOne Γ)
+    [prop] ∀ (i : ι), (toGp x_3) (δ ((e.repr ?m.521) i)) = δ ((e.repr ?m.521) i)
+    [prop] ¬∑ c,
+              (algebraMap (AlgebraicClosure ℚ_[p]) BdR) (δ ((toMatrix e e) (ρ x_3) x_4 c)) *
+                toGp x_3 •
+                  ((liftBaseChangeEquiv Bcris)
+                      (((IsScalarTower.toAlgHom ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR).toLinearMap ∘ₗ
+                              δ.toLinearMap).compLeft
+                          ι ∘ₗ
+                        ↑ℤ_[p] ↑e.equivFun))
+                    ⟦x_2⟧ c =
+            ((liftBaseChangeEquiv Bcris)
+                (((IsScalarTower.toAlgHom ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR).toLinearMap ∘ₗ δ.toLinearMap).compLeft
+                    ι ∘ₗ
+                  ↑ℤ_[p] ↑e.equivFun))
+              ((TensorProduct.map (DistribSMul.toLinearMap ℤ_[p] Bcris (toGp x_3)) (↑ℤ_[p] (ρ x_3))) ⟦x_2⟧) x_4
+  [eqc] True propositions
+    [prop] Fact (Nat.Prime p)
+    [prop] Finite ι
+    [prop] ThePrime p
+    [prop] y ∈ fixedPeriods ρ Bcris (nearOne Γ)
+    [prop] SMulCommClass Gal(AlgebraicClosure ℚ_[p]/ℚ_[p]) ℤ_[p] Bcris
+    [prop] IsScalarTower ℤ_[p] (AlgebraicClosure ℚ_[p]) BdR
+    [prop] IsScalarTower ℤ_[p] Bcris (ι → BdR)
+    [prop] IsScalarTower ℤ_[p] R T
+    [prop] RingHomInvPair (RingHom.id R) (RingHom.id R)
+    [prop] RingHomCompTriple (RingHom.id ℤ_[p]) (RingHom.id ℤ_[p]) (RingHom.id ℤ_[p])
+    [prop] LinearMap.CompatibleSMul T T ℤ_[p] R
+    [prop] LinearMap.CompatibleSMul T (ι → R) ℤ_[p] R
+    [prop] IsAdmissible ρ (nearOne Γ)
+    [prop] ∀ (i : ι), (toGp x_3) (δ ((e.repr ?m.521) i)) = δ ((e.repr ?m.521) i)
+  [eqc] False propositions
+== Lib.DiscreteSeries.Theta.LocalThetaCorrespondence (exit 1, 12 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/DiscreteSeries/Theta/LocalThetaCorrespondence.lean:66:5: error(lean.unknownIdentifier): Unknown constant `LinearMap.coe_add`
+== Lib.Adelic.CuspForms.RealConvolution (exit 1, 27 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Adelic/CuspForms/RealConvolution.lean:70:34: error(lean.unknownIdentifier): Unknown identifier `one_le_prod₀`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Adelic/CuspForms/RealConvolution.lean:70:28: error: `simp` made no progress
+== Lib.Cohomology.Duality.Contraction (exit 1, 26 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Duality/Contraction.lean:411:3: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Functor.Elements.homMk`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Duality/Contraction.lean:419:63: error: Function expected at
+  TorsionCoeff.onElements
+but this term has type
+  TorsionCoeff (elementsProj ?m.71 ⋙ ?m.76)
+
+Note: Expected a function because this term is being applied to the argument
+  _
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Duality/Contraction.lean:421:18: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Duality/Contraction.lean:423:81: error: Tactic `tauto` failed
+
+case h.h.h.h.h
+C C' : Type 1
+inst✝³ : Category.{0, 1} C
+inst✝² : Category.{0, 1} C'
+F G M✝ N : AbFunctor C
+α : M✝ ⟶ N
+X E : C ⥤ Type 1
+φ : C' ⥤ C
+F' N' : AbFunctor C'
+c : Comparison F F'
+A : Type
+inst✝¹ : CommRing A
+ℓ : ℕ
+inst✝ : InvertsPrime A ℓ
+g : C ⥤ TestOver A
+ι : C ⥤ CommRingCat
+I✝¹ : IdealFamily ι
+Θ : Theory g
+I✝ : IdealFamily (ringOf g)
+M : TorsionCoeff g
+a : X.Elements
+I : Ideal ↑((ringOf (elementsProj X ⋙ g)).obj a)
+x : ↑(sorry.F.obj (Opposite.unop (Opposite.op a)))
+h :
+  ∀ (d : X.Elements) (f : Opposite.unop (Opposite.op a) ⟶ d),
+    { down := f } ∈ (killingMaps (ringOf (elementsProj X ⋙ g)) I).obj d → (ConcreteCategory.hom (sorry.F.map f)) x = 0
+m✝ : Ideal ↑((ringOf (elementsProj X ⋙ g)).obj a)
+a✝² : m✝.IsMaximal
+a✝¹ : I ≤ m✝
+a✝ : ↑((ringOf (elementsProj X ⋙ g)).obj a)
+p✝ : a✝ ∉ m✝
+this :
+  ∀ (d : C) (f : (elementsProj X).obj a ⟶ d),
+    IsUnit ((ConcreteCategory.hom ((ringOf g).map f)) a✝) → (ConcreteCategory.hom (Θ.F.map f)) sorry = 0
+⊢ ∀ (d : X.Elements) (f : a ⟶ d),
+    IsUnit ((ConcreteCategory.hom ((ringOf (elementsProj X ⋙ g)).map f)) a✝) →
+      (ConcreteCategory.hom (sorry.F.map f)) x = 0
+== Lib.Shimura.IntegralModel.NeatLevel (exit 1, 7 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/IntegralModel/NeatLevel.lean:205:67: error: unsolved goals
+case h
+E : Type
+inst✝³ : Field E
+inst✝² : NumberField E
+inst✝¹ : IsCMField E
+n : Type
+inst✝ : Fintype n
+x : GL n (𝔸f E)
+s : ℚˣ
+u : (𝔸f ℚ)ˣ
+hu : ∀ (v : FinPlace ℚ), Valued.v (↑u v) = 1
+h : (↑x)ᴴ * ↑x = (finAdeleIncl ℚ E) ↑(principalIdele s * u) • 1
+ν : (↥(Ô ℚ))ˣ := (Ô ℚ).unitsEquivUnitsType ⟨u, ⋯⟩
+h✝ : |↑s| = ↑s
+⊢ (↑|(Algebra.norm ℚ) ↑s|)⁻¹ • ↑↑s • (finAdeleIncl ℚ E) ↑u • 1 = (finAdeleIncl ℚ E) ↑u • 1
+
+case h
+E : Type
+inst✝³ : Field E
+inst✝² : NumberField E
+inst✝¹ : IsCMField E
+n : Type
+inst✝ : Fintype n
+x : GL n (𝔸f E)
+s : ℚˣ
+u : (𝔸f ℚ)ˣ
+hu : ∀ (v : FinPlace ℚ), Valued.v (↑u v) = 1
+h : (↑x)ᴴ * ↑x = (finAdeleIncl ℚ E) ↑(principalIdele s * u) • 1
+ν : (↥(Ô ℚ))ˣ := (Ô ℚ).unitsEquivUnitsType ⟨u, ⋯⟩
+h✝ : |↑s| = -↑s
+⊢ (↑|(Algebra.norm ℚ) ↑s|)⁻¹ • ↑↑s • (finAdeleIncl ℚ E) ↑u • 1 = -((finAdeleIncl ℚ E) ↑u • 1)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/IntegralModel/NeatLevel.lean:233:26: error(lean.unknownIdentifier): Unknown identifier `isIntegral_ratCast_iff`
+== Lib.Shimura.ThetaNormality.NormalGeneration (exit 1, 19 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean:174:72: error: Application type mismatch: The argument
+  k i
+has type
+  x✝¹ ∈
+    Submodule.comap (↑↥v.valuationSubring (LinearMap.proj 0) ∘ₗ ↑↥v.valuationSubring (thetaShift (x✝² • B + B) ↑i))
+      (v.leSubmodule (B.thetaNorm v f ^ x✝² * B.thetaNorm v f))
+but is expected to have type
+  v ((fun z ↦ Complex.exp (-(((x✝² • B + B + B) ↑i) z + ((x✝² • B + B + B) ↑i) ↑i / 2))) 0) ≤
+    B.thetaNorm v f ^ x✝² * B.thetaNorm v f
+in the application
+  mul_le_mul' (k i)
+== Lib.CM.LocalHeight.IntegralParameter (exit 1, 24 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/CM/LocalHeight/IntegralParameter.lean:54:51: error(lean.unknownIdentifier): Unknown constant `List.sum_le_length_nsmul`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/CM/LocalHeight/IntegralParameter.lean:52:74: error: unsolved goals
+p : ℕ
+hp : Fact (Nat.Prime p)
+n K : ℕ
+hn : (p.digits n).length ≤ K
+this : 1 < p
+⊢ n ≤ n - (p.digits n).sum + (p - 1) * K ∧ n - (p.digits n).sum ≤ n
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/CM/LocalHeight/IntegralParameter.lean:72:49: error: Application type mismatch: The argument
+  taylorVia ι f
+has type
+  K⟦X⟧
+of sort `Type u_1` but is expected to have type
+  Type ?u.28
+of sort `Type (?u.28 + 1)` in the application
+  @derivative (taylorVia ι f)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/CM/LocalHeight/IntegralParameter.lean:73:5: error: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+ι : ℂ →+* K
+inst✝ : CharZero K
+f : ℂ → ℂ
+⊢ ∀ (n : ℕ), (coeff n) (sorry ()) * ↑n ! = ι (iteratedDeriv n (deriv f) 0)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/CM/LocalHeight/IntegralParameter.lean:73:14: warning: This simp argument is unused:
+  coeff_derivative
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [iteratedDeriv_succ', factorial, field]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/CM/LocalHeight/IntegralParameter.lean:73:32: warning: This simp argument is unused:
+  iteratedDeriv_succ'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_derivative, factorial, field]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/CM/LocalHeight/IntegralParameter.lean:73:53: warning: This simp argument is unused:
+  factorial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_derivative, iteratedDeriv_succ', field]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/CM/LocalHeight/IntegralParameter.lean:87:9: error: Application type mismatch: The argument
+  taylorVia ι C.translatedWp
+has type
+  K⟦X⟧
+of sort `Type u_1` but is expected to have type
+  Type ?u.27
+of sort `Type (?u.27 + 1)` in the application
+  @derivative (taylorVia ι C.translatedWp)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/CM/LocalHeight/IntegralParameter.lean:88:80: error: unsolved goals
+d : ℕ
+C : CMLattice d
+K : Type u_1
+inst✝¹ : Field K
+ι : ℂ →+* K
+inst✝ : CharZero K
+⊢ sorry () =
+    2 * (map ι) (taylorAtZero C.translatedWpDeriv) + PowerSeries.C (ι C.a₁) * (map ι) (taylorAtZero C.translatedWp)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/CM/LocalHeight/IntegralParameter.lean:89:28: warning: This simp argument is unused:
+  funext C.deriv_translatedWp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := fun_prop)
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/CM/LocalHeight/IntegralParameter.lean:92:9: error: Application type mismatch: The argument
+  taylorVia ι C.translatedWpDeriv
+has type
+  K⟦X⟧
+of sort `Type u_1` but is expected to have type
+  Type ?u.27
+of sort `Type (?u.27 + 1)` in the application
+  @derivative (taylorVia ι C.translatedWpDeriv)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/CM/LocalHeight/IntegralParameter.lean:93:92: error: unsolved goals
+d : ℕ
+C : CMLattice d
+K : Type u_1
+== Lib.PadicComparison.Duality.MovingKernel (exit 1, 18 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/PadicComparison/Duality/MovingKernel.lean:63:69: error: Could not generate congruence between
+  ?m.519
+and
+  ?m.530
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/PadicComparison/Duality/MovingKernel.lean:63:79: error: Application type mismatch: The argument
+  Sigma.mk (↑(t (cons x' q')) x✝¹)
+has type
+  ?m.524 (↑(t (cons x' q')) x✝¹) → Sigma ?m.524
+but is expected to have type
+  X.Elements
+in the application
+  I.I (Sigma.mk (↑(t (cons x' q')) x✝¹))
+== Lib.Cohomology.ProperBaseChange.PointwiseTests (exit 1, 124 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/ProperBaseChange/PointwiseTests.lean:52:34: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Sigma.mk` has 2 explicit field, but only 1 was provided
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/ProperBaseChange/PointwiseTests.lean:52:35: error: Application type mismatch: The argument
+  ↑x
+has type
+  (fun X ↦ X) (Functor.obj ?m.70 U✝) × (fun X ↦ X) ((reprFunctor.obj (Opposite.op ?m.77)).obj U✝)
+but is expected to have type
+  CommRingCat
+in the application
+  Sigma.mk ↑x
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/ProperBaseChange/PointwiseTests.lean:55:23: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Sigma.mk` has 2 explicit field, but only 1 was provided
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/ProperBaseChange/PointwiseTests.lean:55:24: error: Application type mismatch: The argument
+  ↑a
+has type
+  (fun X ↦ X) (X.obj T) × (fun X ↦ X) ((reprFunctor.obj (Opposite.op ?m.117)).obj T)
+but is expected to have type
+  CommRingCat
+in the application
+  Sigma.mk ↑a
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/ProperBaseChange/PointwiseTests.lean:55:34: error: Invalid argument name `obj` for function `Sigma.mk`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `α`: o̵b̵j̵α̲
+  • `β`: o̵b̵j̵β̲
+  • `fst`: o̵b̵j̵f̲s̲t̲
+  • `snd`: o̵b̵j̵s̲n̲d̲
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/ProperBaseChange/PointwiseTests.lean:63:12: error: Application type mismatch: The argument
+  x.property
+has type
+  ↑x ∈ (I.pullToTests.botLocus.preimage (toUnit (testOfPoint A X ⋙ reprBy c))).obj x✝
+but is expected to have type
+  ⟨?m.417, ⋯⟩ ∈ W.obj (testIncl.obj (κ.φ.obj x✝))
+in the application
+  ⟨⟨?m.417, ⋯⟩, ⋯⟩
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/ProperBaseChange/PointwiseTests.lean:67:9: error: Invalid argument name `obj` for function `Sigma.mk`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `α`: o̵b̵j̵α̲
+  • `β`: o̵b̵j̵β̲
+  • `fst`: o̵b̵j̵f̲s̲t̲
+  • `snd`: o̵b̵j̵s̲n̲d̲
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/ProperBaseChange/PointwiseTests.lean:80:4: error: Application type mismatch: The argument
+  IsProperOver.isCohomEquiv_field_extension hs InvertsPrime.isUnit_prime ?m.1265 ?m.1266 ?m.1267 ?m.1273 ?m.1279 n
+has type
+  Bijective
+    ⇑(H.map (locConstCoeff { carrier := ZMod ℓ, str := (ZMod.commRing ℓ).toAddCommGroup })
+        (freeAb.map (mapOnTests (baseChangeTransition s ?m.1264 ?m.1265))) n)
+but is expected to have type
+  Bijective
+    (equivShrink
+        ((HomologicalComplex.quasiIso (AbFunctor TestRing) (ComplexShape.up ℤ)).Q.obj
+            ((CochainComplex.singleFunctor (AbFunctor TestRing) 0).obj
+              (freeAb.obj (testIncl ⋙ baseChangeOf s (ofHom (?m.671 k))))) ⟶
+          (HomologicalComplex.quasiIso (AbFunctor TestRing) (ComplexShape.up ℤ)).Q.obj
+            ((shiftFunctor (HomologicalComplex (AbFunctor TestRing) (ComplexShape.up ℤ)) ↑n).obj
+              ((CochainComplex.singleFunctor (AbFunctor TestRing) 0).obj
+                (locConstCoeff { carrier := ZMod ℓ, str := (ZMod.commRing ℓ).toAddCommGroup }))))).1
+in the application
+  (Comparison.bijective_iff_of_comm_sq (w φ n) ?m.1242 (AddEquiv.bijective e)).mpr
+    (IsProperOver.isCohomEquiv_field_extension hs InvertsPrime.isUnit_prime ?m.1265 ?m.1266 ?m.1267 ?m.1273 ?m.1279 n)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/ProperBaseChange/PointwiseTests.lean:45:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (4000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+== Lib.Shimura.TraceFormula.MarkedEqDefinite (exit 1, 15 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/TraceFormula/MarkedEqDefinite.lean:34:70: error(lean.unknownIdentifier): Unknown constant `Set.equivOfEq`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/TraceFormula/MarkedEqDefinite.lean:33:14: error: unsolved goals
+Γ : Type u_1
+X : Type u_2
+inst✝¹ : Group Γ
+inst✝ : MulAction Γ X
+F : orbitRel.Quotient Γ X → ℂ
+π : X → Set X
+hm : ∀ (p : X), p ∈ π p
+hπ : ∀ (z : Γ) {p q : X}, p ∈ π q → π (z • p) = z • π q
+h0 :
+  ∀ (s : X),
+    F ⟦s⟧ ≠ 0 → stabilizer Γ s ≤ ⊥ ∧ (π s ∩ Function.support fun x ↦ F ⟦x⟧).Finite ∧ ∑ᶠ (p : X) (_ : p ∈ π s), F ⟦p⟧ = 0
+m : ∀ (p q : X), p ∈ π q ↔ π (1 • p) = 1 • π q
+S : (Function.support F).Finite
+c : orbitRel.Quotient Γ X
+l : c ∈ S.toFinset
+x✝ : ∀ (x1 : Γ) (x2 : X), π (x1 • x2) = x1 • π x2
+left✝ : stabilizer Γ (Quotient.out c) ≤ ⊥
+T : (π (Quotient.out c) ∩ Function.support fun x ↦ F ⟦x⟧).Finite
+h✝ : ∑ᶠ (p : X) (_ : p ∈ π (Quotient.out c)), F ⟦p⟧ = 0
+p : X
+h : p ∈ π (Quotient.out c) ∩ Function.support fun x ↦ F ⟦x⟧
+⊢ F ⟦p⟧ / ↑(Nat.card ↑{s | (s ∈ π (Quotient.out c) ∩ Function.support fun x ↦ F ⟦x⟧) ∧ ⟦s⟧ = ⟦p⟧}) = F ⟦p⟧ / ?m.187
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Shimura/TraceFormula/MarkedEqDefinite.lean:28:78: error: unsolved goals
+Γ : Type u_1
+X : Type u_2
+inst✝¹ : Group Γ
+inst✝ : MulAction Γ X
+F : orbitRel.Quotient Γ X → ℂ
+π : X → Set X
+hm : ∀ (p : X), p ∈ π p
+hπ : ∀ (z : Γ) {p q : X}, p ∈ π q → π (z • p) = z • π q
+h0 :
+  ∀ (s : X),
+    F ⟦s⟧ ≠ 0 → stabilizer Γ s ≤ ⊥ ∧ (π s ∩ Function.support fun x ↦ F ⟦x⟧).Finite ∧ ∑ᶠ (p : X) (_ : p ∈ π s), F ⟦p⟧ = 0
+m : ∀ (p q : X), p ∈ π q ↔ π (1 • p) = 1 • π q
+S : (Function.support F).Finite
+c : orbitRel.Quotient Γ X
+l : c ∈ S.toFinset
+x✝ : ∀ (x1 : Γ) (x2 : X), π (x1 • x2) = x1 • π x2
+left✝ : stabilizer Γ (Quotient.out c) ≤ ⊥
+T : (π (Quotient.out c) ∩ Function.support fun x ↦ F ⟦x⟧).Finite
+h : ∑ᶠ (p : X) (_ : p ∈ π (Quotient.out c)), F ⟦p⟧ = 0
+⊢ ∑ a ∈ S.toFinset with (Setoid.comap (fun c ↦ π (Quotient.out c)) (orbitRel Γ (Set X))) a c, F a = 0
+== Lib.Adelic.CuspForms.CuspStep (exit 1, 17 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Adelic/CuspForms/CuspStep.lean:103:22: error(lean.unknownIdentifier): Unknown identifier `prod_le_prod₀`
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Adelic/CuspForms/CuspStep.lean:104:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∏ x ∈ ?m.968, ?m.970 x * ?m.971 x
+in the target expression
+  ?m.964 < ?m.963
+
+E n : Type
+inst✝³ : Field E
+inst✝² : CMType E
+inst✝¹ : Fintype n
+s : n → ℤˣ
+V : Space E n s
+F : G E s → ℂ
+B : ℕ
+e : GInf E s → ℂ
+hF : V.IsForm e F
+he : IsCuspKernel B e
+N : ℕ
+inst✝ : NeZero N
+hN' : ↑N ∈ differentIdeal ℤ (𝓞 E)
+M : ℕ
+hM : M ≠ 0
+hK : HasLevel F (principalLevel n ↑M)
+δ : ℝ
+h0 : 0 < δ
+h1 : δ ≤ 1
+g : G E s
+C : ℝ
+c : ∀ (x : GInf E s), dist x 1 ≤ δ → ‖F (g * (x, 1)) - F g‖ ≤ C
+W : Space E n s := V.move g
+κ : ℝ := cuspConst E n N
+z : 1 ≤ κ
+h✝ : W.firstMinimum < (δ / (↑M * κ ^ 2)) ^ Fintype.card n
+q : κ = cuspConst E n N
+u : 0 ≤ δ / (↑M * κ ^ 2) * κ
+v : δ / (↑M * κ ^ 2) * κ ≤ 1
+p : 0 < rootDiscr E
+Y : Matrix n n E
+x : n → ℤ
+hx : (2 ^ ∑ i, x i) ^ ↑(2 * numInfPlaces E) ≤ (κ ^ Fintype.card n) ^ (2 * numInfPlaces E)
+d : Y.det ≠ 0
+hy :
+  ∀ (j : n),
+    have v := ↑W.x⁻¹ *ᵥ ⇑toAdele ∘ Y j;
+    (∀ (i : n), (v i).2 ∈ Ô E) ∧ ‖WithLp.toLp 2 fun p ↦ (v p.2).1 p.1‖ ≤ 2 ^ x j
+ξ : n → E
+hξ : ξ ∈ W.baseLattice
+h₀ : ¬ξ = 0
+h : ‖W.archCoords ξ‖ < (δ / (↑M * κ ^ 2)) ^ Fintype.card n
+P : Nonempty n
+I : ∀ (f : E ≃+* E), LinearIndependent E fun i ↦ f.mapMatrix Y i
+Z : Option n → ↑{y | y ∈ W.baseLattice ∧ y ≠ 0} := Option.elim' ⟨ξ, ⋯⟩ fun j ↦ ⟨Y j, ⋯⟩
+l : Option n → ℝ := fun o ↦ ‖W.archCoords ↑(Z o)‖
+σ : Fin (Fintype.card n + 1) ≃ Option n
+m : Fin (Fintype.card n + 1) → ℝ := fun x ↦ l (σ x)
+μ : Monotone m
+⊢ ?m.964 < ?m.963
+== Lib.GaloisRep.BaseChange.TwistedTraceSum (exit 1, 10 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/GaloisRep/BaseChange/TwistedTraceSum.lean:111:50: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  forall_prop_decidable fun a ↦ x✝ ∈ ∅
+inferred
+  instDecidableNot
+== Lib.Weil.Periods.BesselIntegral (exit 1, 14 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Weil/Periods/BesselIntegral.lean:73:35: error: Application type mismatch: The argument
+  Finite.to_wellFoundedLT
+has type
+  WellFoundedLT ι
+but is expected to have type
+  WellFounded ?m.340
+in the application
+  WellFounded.fix_eq Finite.to_wellFoundedLT
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Weil/Periods/BesselIntegral.lean:64:78: error: unsolved goals
+E ι X : Type
+inst✝³ : Field E
+inst✝² : CMType E
+inst✝¹ : Fintype ι
+inst✝ : Fintype X
+s✝ : ℕ
+ε : ι → ℤˣ
+N : E
+V : Space E ι ε
+Y : Grading V N X s✝
+A : Set (𝔸 E)
+hA : IsCompact A
+q : 𝔸 E → E
+hq : ∀ (g : 𝔸 E), toAdele (q g) + g ∈ A
+D : Set (G E 1)
+hD : IsCompact D
+δ : G E 1 → G E 1
+hδ : ∀ (g : G E 1), δ g ∈ (stdSpace E X).Γ
+hd : ∀ (g : G E 1), δ g * g ∈ D
+p : ↥Y.besselGroup →* G E 1
+left✝ : Continuous ⇑p
+u : ∀ (r : ↥Y.besselGroup), ↑r * (Y.inclX (p r))⁻¹ ∈ Y.unipotent
+x :
+  (∀ (a : G E 1), p ⟨Y.inclX a, ⋯⟩ = a) ∧
+    (∀ (r : ↥Y.besselGroup), ↑r ∈ Y.unipotent ↔ p r = 1) ∧
+      ∀ (r : ↥Y.besselGroup), ↑r ∈ Y.ratBessel → p r ∈ (stdSpace E X).Γ
+w✝ : Set (G E ε)
+K : IsCompact w✝
+H :
+  ∀ (g : G E ε) (r : ↥(unitriangular (fun x ↦ -Y.gradeOf x) E)),
+    ↑↑(V.toRatCoords g⁻¹) * (↑↑r).map ⇑toAdele ∈ (insert 0 (insert 1 A)).matrix →
+      ∃ γ, V.ratEmbed γ * g ∈ w✝ ∧ ↑γ ∈ unitriangular (fun x ↦ -Y.gradeOf x) E
+g : ↥Y.besselGroup
+s : Y.inclX (δ (p g)) ∈ Y.ratBessel
+n : Matrix ι ι (𝔸 E) :=
+  V.ratCoordMatrix (↑(⟨Y.inclX (δ (p g)), ⋯⟩ * g) * (Y.inclX (p (⟨Y.inclX (δ (p g)), ⋯⟩ * g)))⁻¹)⁻¹
+hn : HasDegreeGe Y.gradeOf Y.gradeOf 1 (n - 1)
+⊢ ∃ γ ∈ Y.ratBessel.subgroupOf Y.besselGroup, γ * g ∈ Subtype.val ⁻¹' (w✝ * ⇑Y.inclX '' D)
+Try these:
+  [apply] [grind
+    =] for pattern: [@gradeOf #9 #10 #5 #11 #8 #7 #6 #4 #3 #2 #1 (@stringReversal _ _ _ _ _ _ #5 #4 #3 #2 #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HMul.hMul `[ℤ] `[ℤ] `[ℤ] `[instHMul] `[-1] (@gradeOf #9 #10 #5 #11 #8 #7 #6 #4 #3 #2 #1 #0)]
+  [apply] [grind .] for pattern: [@gradeOf #9 #10 #5 #11 #8 #7 #6 #4 #3 #2 #1 #0]
+Try these:
+  [apply] [grind
+    =] for pattern: [@gradeOf #11 #10 #9 #8 #7 #6 #5 #4 #3 #2 #0 (@DFunLike.coe (Equiv (Sum _ (Fin _)) _) (Sum _ (Fin _)) _ _ (@indexEquiv _ _ _ _ _ #4 #2 #3 _ #9 #0) (@Sum.inl _ (Fin _) #1))]
+  [apply] [grind!
+    .] for pattern: [@DFunLike.coe (Equiv (Sum #11 (Fin #9)) #10) (Sum _ (Fin _)) _ _ (@indexEquiv _ #8 #7 #6 #5 #4 #2 #3 _ #9 #0) (@Sum.inl _ (Fin _) #1)]
+Try this:
+  [apply] [grind =] for pattern: [@Finset.sum #5 #4 #2 #3 #1]
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Weil/Periods/BesselIntegral.lean:130:57: error(lean.unknownIdentifier): Unknown identifier `isClosed_of_discreteTopology.preimage`
+== Lib.Cohomology.Hodge.GrothendieckSymbol (exit 1, 14 s)
+/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-12-13/rho_delta/grh_port/src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean:168:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?g (∑ x ∈ ?s, ?f x)
+in the target expression
+  ∃ x,
+    ((ConcreteCategory.hom
+            (((abTensor.obj (moduleCoeff (exteriorAlg ⋙ forget₂ (AlgCat k) (ModuleCat k)))).map (freeAb.map G.ι)).app
+              c))
+          x =
+        ∑ x,
+          (-1) ^ ↑x •
+            match (ConcreteCategory.hom ((reindexWitness Q x.succAbove).app c)) ⟨val✝, t⟩ with
+            | ⟨((v, x), l), property⟩ =>
+              ((-1) ^ d •
+                  (det fun x ↦ init (l x).down) •
+                    (ConcreteCategory.hom (volumeForm.app c)) (FreeAbelianGroup.of v)) ⊗ₜ[ℤ]
+                FreeAbelianGroup.of x) ∧
+      (AddCommGrpCat.Hom.hom (exteriorAlg.mulPairing.app c))
+          ((AddCommGrpCat.Hom.hom
+              (((abTensor.obj (moduleCoeff (exteriorAlg ⋙ forget₂ (AlgCat k) (ModuleCat k)))).map ω).app c))
+            x) =
+        (det fun x ↦ (val✝.2 x).down) •
+          (ConcreteCategory.hom (volumeForm.app c)) (FreeAbelianGroup.of ((ConcreteCategory.hom (f.app c)) val✝.1))
+
+case refine_2
+k : Type
+inst✝¹ : Field k
+d : ℕ
+inst✝ : CharZero k
+ω : sqZeroExt ⋙ freeAb.obj unimodular.toFunctor ⟶ hodgeCoeff
+x✝¹ :
+  (∀ (c : HodgeTest k) (v : unimodular.toFunctor.obj (sqZeroExt.obj c)),
+      ∃ w,
+        TrivSqZeroExt.fst ((↑v).down 0) • w = TrivSqZeroExt.snd ((↑v).down 0) ∧
+          (ConcreteCategory.hom (ω.app c)) (FreeAbelianGroup.of v) = { down := (ExteriorAlgebra.ι ↑c.baseAlg) w }) ∧
+    symbolClass = ⋯.extClass.comp (mk₀ ω) ⋯
+hω :
+  ∀ (c : HodgeTest k) (v : unimodular.toFunctor.obj (sqZeroExt.obj c)),
+    ∃ w,
+      TrivSqZeroExt.fst ((↑v).down 0) • w = TrivSqZeroExt.snd ((↑v).down 0) ∧
+        (ConcreteCategory.hom (ω.app c)) (FreeAbelianGroup.of v) = { down := (ExteriorAlgebra.ι ↑c.baseAlg) w }
+e₁ : symbolClass = ⋯.extClass.comp (mk₀ ω) ⋯
+G : Subfunctor (sqZeroExt ⋙ affineSpace k 1) := unimodular.whisker sqZeroExt
+f : sqZeroExt ⋙ (affineSpace k d ⊗ affineSpace k 1) ⟶ sqZeroExt ⋙ affineSpace k d.succ :=
+  sqZeroExt.whiskerLeft (affineSpace.snoc k d)
+Q : Subfunctor
+  (sqZeroExt ⋙ (affineSpace k d ⊗ affineSpace k 1) ⊗
+    { obj := fun x ↦ x.baseAlg, map := fun {X Y} x ↦ x.fst, map_id := ⋯, map_comp := ⋯ } ⋙ affineSpace k d.succ) :=
+  jouanolouRel f ⊓ { obj := fun x ↦ {(x_2, l) | x_2.2 ∈ G.obj x ∨ l.down (last d) = 0}, map := ⋯ }
+T :
+  ∀ {B : Ab} {c : HodgeTest k} {x : (sqZeroExt ⋙ affineSpace k 1).obj c} {a b : ↑B},
+    (x ∉ G.obj c → a = b) → a ⊗ₜ[ℤ] relFreeAb.mk G x = b ⊗ₜ[ℤ] relFreeAb.mk G x
+y : abCoker (boundary Q d) ⟶ (abTensor.flip.obj (relFreeAb G)).obj hodgeCoeff
+H :
+  abCoker.π (boundary Q d) ≫ y =
+      desc
+          (fun c x ↦
+            match x with
+            | ⟨((v, x), l), t⟩ =>
+              (if a : x ∈ G.obj c then 0 else FreeAbelianGroup.of ⟨(v, fun x ↦ { down := init (l x).down }), ⋯⟩) ⊗ₜ[ℤ]
+                relFreeAb.mk G x)
+          ⋯ ≫
+        (abTensor.flip.obj (relFreeAb G)).map
+            (abCoker.π (boundary (jouanolouRel (𝟙 (sqZeroExt ⋙ affineSpace k d))) d) ≫
+              detCocycle (𝟙 (sqZeroExt ⋙ affineSpace k d)) volumeForm) ≫
+          ((-1) ^ d • 𝟙 ((abTensor.flip.obj (relFreeAb G)).obj hodgeCoeff)) ∧
+    (_root_.H.map ((abTensor.flip.obj (relFreeAb G)).obj hodgeCoeff)
+          (sqZeroExt.whiskerLeft (relFreeAb.prod unimodular unimodular)) d)
+        ((push ((abTensor.flip.obj (relFreeAb G)).obj (relFreeAb (unimodular.whisker sqZeroExt)))
+            ((-1) ^ d • 𝟙 ((abTensor.flip.obj (relFreeAb G)).obj hodgeCoeff)) d)
+          (mapExactFunctor (abTensor.flip.obj (relFreeAb G))
+            ((cocycleClass ⋯) (detCocycle (𝟙 (sqZeroExt ⋙ affineSpace k d)) volumeForm)))) =
+      (cocycleClass ⋯) y
+z :
+  { X₁ := abCoker (boundary Q (d + 1)), X₂ := freeAb.obj (witnessed Q d), X₃ := abCoker (boundary Q d),
+        f := cokerBoundary Q d, g := abCoker.π (boundary Q d), zero := ⋯ }.X₁ ⟶
+    moduleCoeff (exteriorAlg ⋙ forget₂ (AlgCat k) (ModuleCat k))
+h :
+  (∀ (A : HodgeTest k)
+      (s :
+        ↑({ X₁ := abCoker (boundary Q (d + 1)), X₂ := freeAb.obj (witnessed Q d), X₃ := abCoker (boundary Q d),

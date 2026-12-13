@@ -53,4 +53,4 @@ lemma HasLeadingTerm.leadingCoeff_mem_nabla (hf :
       (by grind [columnOrder_lt_of_eq_above j]))) _ ?_ ?_).2.symm.trans
       ((congrArg (AddMonoidAlgebra.coeff · _) H).trans ?_)))
     (by simpa using .monomial (.prod (by simp))) <;> simp_all [leadingCoeff, ↓prod_add_index',
-    pow_add, ↓prod_mapDomain_index, ← C_mul', lt_iff_le_and_ne] <;> grind [columnOrder.le_degree]
+    pow_add, ↓prod_mapDomain_index, ← C_mul', lt_iff_le_and_ne, ← MvPolynomial.coeff.eq_1] <;> grind [columnOrder.le_degree] -- PORT: MvPolynomial's coefficient at grh-compact's pin is AddMonoidAlgebra.coeff p m (coeff_C_mul : (C a * p).coeff m = a * p.coeff m); ours is the def MvPolynomial.coeff m p := AddMonoidAlgebra.coeff p m (coeff_C_mul : coeff m (C a * p) = a * coeff m p); ← coeff.eq_1 rewrites theirs to ours

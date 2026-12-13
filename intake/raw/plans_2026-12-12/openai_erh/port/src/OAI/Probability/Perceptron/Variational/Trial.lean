@@ -109,6 +109,7 @@ instance (N : ℕ) : IsProbabilityMeasure (unitSphereLaw (N + 1)) := by
 
 instance (N : ℕ) : IsProbabilityMeasure (sphereLaw (N + 1)) := by
   unfold sphereLaw
+  rw [Measure.isProbabilityMeasure_map_iff (by fun_prop)]  -- PORT: their pin has an unconditional instance IsProbabilityMeasure (map f μ) (their Measure.map is a Dirac measure when f is not AEMeasurable and μ ≠ 0); our Measure.map is 0 there, so ours needs AEMeasurable f μ
   infer_instance
 
 lemma continuous_patternField {α : ℝ} {N : ℕ} (a : Fin (patternCount α N)) :

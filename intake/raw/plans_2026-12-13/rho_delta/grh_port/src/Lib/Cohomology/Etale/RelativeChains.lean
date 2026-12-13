@@ -32,7 +32,7 @@ lemma relFreeAb.mem_of_mk_mem {A} (S : AddSubgroup (relFreeAb U A)) (h : ∀ y, 
     ∀ s, s ∈ S := Quot.ind (·.induction_on S.zero_mem h (fun _ ↦ neg_mem) fun _ _ ↦ add_mem)
 
 instance : HasFlatValues (relFreeAb U) := ⟨fun _ ↦ (((map Subtype.val
-  ).toIntLinearMap.exact_map_mkQ_range.split_tfae'.out 2 1 rfl rfl).1 ⟨mk_surjective, (lift (extend
+  ).toIntLinearMap.exact_map_mkQ_range.split_tfae'.out 1 0 rfl rfl).1 ⟨mk_surjective, (lift (extend -- PORT: List.TFAE.out counts from 1 at grh-compact's pin, from 0 at ours
   (↑) of 0)).toIntLinearMap, (basis _).ext (by simp [basis])⟩).2.elim (.of_retract · _)⟩
 
 /-- For set-valued functors X, Y, the map ℤ[X × Y] → ℤ[X] ⊗ ℤ[Y] sending [(x, y)] to [x] ⊗ [y]. -/

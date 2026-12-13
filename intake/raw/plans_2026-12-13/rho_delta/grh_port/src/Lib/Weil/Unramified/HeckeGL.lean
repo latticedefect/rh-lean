@@ -1,5 +1,6 @@
 import Lib.Adelic.Unitary.CongruenceLevel
 import Lib.Adelic.Adeles.AdelicModulus
+import Lib.PortShim -- PORT: WithZero.inv_exp is our WithZero.exp_neg reversed (shim, not simp)
 
 /-! Part of: Commutativity of the spherical Hecke algebra of GL_n; Eichler commutation relation
 (known result; see Lib.General.LinearAlgebra.ColumnLattices).
@@ -65,7 +66,8 @@ def residueOrZero (x : LocField w) : ResField w := if h : v x ≤ 1 then residue
 `residueOrZero` of the matrix z. -/
 abbrev residueKer (z : Matrix m n (LocField w)) := (z.map residueOrZero).mulVecLin.ker
 
-lemma residueOrZero_coe y : residueOrZero y.1 = residue (LocInt w) y := dite_eq_left y.2
+lemma residueOrZero_coe y : residueOrZero y.1 = residue (LocInt w) y := by -- PORT: dite_eq_left y.2 does not unify the membership y.2 with the condition v y ≤ 1 at our pin; unfolded
+  simp only [residueOrZero]; exact dif_pos (show v y.1 ≤ 1 from y.2) -- PORT: dite_eq_left y.2 does not unify the membership y.2 with the condition v y ≤ 1 at our pin; unfolded
 
 @[simp] lemma residueOrZero_eq_zero {x : LocField w} : residueOrZero x = 0 ↔ v x ≠ 1 := by
   fun_cases residueOrZero x; erw [residue_eq_iff_valuation_sub_lt_one]; simp; all_goals grind

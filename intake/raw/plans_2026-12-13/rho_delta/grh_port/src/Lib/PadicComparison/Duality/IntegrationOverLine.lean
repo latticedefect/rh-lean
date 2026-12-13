@@ -1,4 +1,5 @@
 import Lib.PadicComparison.Duality.MovingKernel
+import Lib.PortShim -- PORT: Functor.Elements.obj/val/mk (their structure's names; ours is a Σ-type)
 
 /-! Part of: Comparison of cohomology theories by duality: a diagonal kernel on products of P¹
 (known result; see Lib.Cohomology.ProjectiveLine.NormalizationPullback).

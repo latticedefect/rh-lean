@@ -1,4 +1,5 @@
 import Lib.PadicComparison.Completion.RootSystems
+import Lib.PortShim -- PORT: HasUniqueDiv (grh-compact's pin) is IsAddTorsionFree at ours
 
 /-! Part of: Crystalline comparison: p-adic étale cohomology with good reduction is crystalline
 (known result; see Lib.PadicComparison.Crystalline.CrystallineClasses).

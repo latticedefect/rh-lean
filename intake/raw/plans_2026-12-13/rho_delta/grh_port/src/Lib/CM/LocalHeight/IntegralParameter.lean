@@ -51,7 +51,7 @@ formula. -/
 lemma padicValNat_factorial_mem_Icc (hn : n < p ^ K) : ↑(padicValNat p n !) ∈
     Set.Icc ((n : ℝ) / (p - 1) - K) (n / (p - 1)) := have := hp.1.one_lt; by
   simp_all [div_le_iff₀', le_div_iff₀', ← cast_pred this.le, ← digits_length_le_iff]; norm_cast
-  grw [mul_add, sub_one_mul_padicValNat_factorial, List.sum_le_length_nsmul _ (p - 1), hn] <;>
+  grw [mul_add, sub_one_mul_padicValNat_factorial, List.sum_le_card_nsmul _ (p - 1), hn] <;> -- PORT: their List.sum_le_length_nsmul (to_additive of prod_le_pow_length) is our List.sum_le_card_nsmul (of prod_le_pow_card), same statement
     grind [→ digits_lt_base]
 
 lemma rpow_le_norm_factorial :
@@ -69,7 +69,7 @@ namespace CMLattice
 @[simp ↓] lemma constantCoeff_taylorVia f :
     constantCoeff (taylorVia ι f) = ι (f 0) := congr(ι $constantCoeff_taylorAtZero)
 
-lemma derivative_taylorVia [CharZero K] f : d⁄dX (taylorVia ι f) = taylorVia ι (deriv f) := ext
+lemma derivative_taylorVia [CharZero K] f : d⁄dX _ (taylorVia ι f) = taylorVia ι (deriv f) := ext -- PORT: PowerSeries.derivative (notation d⁄dX) takes R explicitly at our pin (variable (R) in), implicitly at theirs
     (by simp [coeff_derivative, iteratedDeriv_succ', factorial, field])
 
 attribute [local simp] CMLattice.derivative_taylorVia map_ofNat taylorVia sub_eq_add_neg
@@ -84,12 +84,12 @@ lemma taylorVia_curve_eq : taylorVia ι C.translatedWpDeriv ^ 2 + .C (ι C.a₁)
   simpa (disch := fun_prop) using congr(map ι $(C.taylorAtZero_congr @C.weierstrass_equation))
 
 @[simp] lemma derivative_taylorVia_translatedWp [CharZero K] :
-    d⁄dX (taylorVia ι C.translatedWp) = 2 *
+    d⁄dX _ (taylorVia ι C.translatedWp) = 2 * -- PORT: PowerSeries.derivative (notation d⁄dX) takes R explicitly at our pin (variable (R) in), implicitly at theirs
   taylorVia ι C.translatedWpDeriv + .C (ι C.a₁) * taylorVia ι C.translatedWp := by
   simp (disch := fun_prop) [funext C.deriv_translatedWp]
 
 @[simp] lemma derivative_taylorVia_translatedWpDeriv [CharZero K] :
-    d⁄dX (taylorVia ι C.translatedWpDeriv) =
+    d⁄dX _ (taylorVia ι C.translatedWpDeriv) = -- PORT: PowerSeries.derivative (notation d⁄dX) takes R explicitly at our pin (variable (R) in), implicitly at theirs
   1 + 3 * taylorVia ι C.translatedWp ^ 2 - .C (ι C.a₁) * taylorVia ι C.translatedWpDeriv := by
   simp (disch := fun_prop) [← neg_mul, C.taylorAtZero_congr @C.deriv_translatedWpDeriv_eq]
 
@@ -299,7 +299,7 @@ lemma CMLattice.taylorVia_translatedWp_mem_phiSeriesRing : taylorVia ιₚ C.tra
 
 /-- The ring 𝔬[[φ]] of integral power series in φ, viewed as series in z over ℂ_p, is stable
 under d/dz. -/
-lemma CMLattice.deriv_mem_phiSeriesRing : f ∈ C.phiSeriesRing → d⁄dX f ∈ C.phiSeriesRing :=
+lemma CMLattice.deriv_mem_phiSeriesRing : f ∈ C.phiSeriesRing → d⁄dX _ f ∈ C.phiSeriesRing := -- PORT: PowerSeries.derivative (notation d⁄dX) takes R explicitly at our pin (variable (R) in), implicitly at theirs
   fun ⟨_, e⟩ ↦ by aesop (add 1% [taylorVia_translatedWp_mem_phiSeriesRing,
   C.isSeriesGenerator_translatedWpDeriv.generator_mem,
   C.isSeriesGenerator_translatedWpDeriv.smul_mem, norm_a₁_le_one, (by simp [derivative_subst,

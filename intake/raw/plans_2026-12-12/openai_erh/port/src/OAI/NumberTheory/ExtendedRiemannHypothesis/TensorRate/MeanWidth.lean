@@ -1,7 +1,7 @@
 import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Width
 import OAI.LinearAlgebra.SpectralBooks.TriangleWidth
 import OAI.LinearAlgebra.SpectralBooks.MinkowskiSupport
-public import OAI.PortShim  -- PORT: names of their pin missing at ours
+import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 /-!
 # Mean width on arbitrary finite sets

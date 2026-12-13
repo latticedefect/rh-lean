@@ -4,6 +4,7 @@ import Lib.PadicComparison.Duality.IntegrationOverLine
 import Lib.Cohomology.Kunneth.LerayHirschBasis
 import Lib.Cohomology.PointClass.LocusEquations
 import Lib.Cohomology.PointClass.HomogeneousCoords
+import Lib.PortShim -- PORT: HasUniqueDiv (grh-compact's pin) is IsAddTorsionFree at ours
 
 /-! Known result: The Kummer sequence, the Chern class of O(1) and the projective line formula
 (tilted O/p coefficients). Here the formula H(P¹×S) = H(S) ⊕ H(S)·η is given in Leray–Hirsch form

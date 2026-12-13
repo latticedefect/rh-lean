@@ -1,6 +1,7 @@
 import Mathlib
 import OAI.Probability.Perceptron.Model
-public import OAI.PortShim  -- PORT: names of their pin missing at ours
+import OAI.PortShim  -- PORT: names of their pin missing at ours
+import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
 
 namespace OAI
 
@@ -304,6 +305,7 @@ lemma measureReal_atom_inter_of_ae_const {Ω X Y : Type*} [MeasurableSpace Ω] [
   · rw [ite_eq_left hx]
     apply measureReal_congr
     filter_upwards [ha] with ω hω
+    change (a ω = x ∧ v ω = y) = (v ω = y)  -- PORT: our simp cannot read the goal `{ω | …} ω = {ω | …} ω` that filter_upwards leaves (function expected at instance transparency); their second branch already uses `change` this way
     simp [hω, hx]
   · rw [ite_eq_right hx]
     convert (show μ.real ∅ = 0 from measureReal_empty) using 1

@@ -26,6 +26,6 @@ lemma sq_le_norm_det_blockDiagPart [Nonempty n] :
     simp [blockDiagPart_eq, inv_mat, hz.1.eq, ← ext_iff], norm_mem_unitary_mul, mem_iff,
     ← maxCompactU.coe_inv, IsHermitian.cfc, -conjStarAlgAut_apply, -ofReal_mul]
   have ⟨⟨i, _⟩, j, _⟩ := hz.1.spectrum_real_eq_range_eigenvalues ▸ And.intro
-    (norm_mem_spectrum_of_nonneg z.1.1) (spectrum.inv₀_mem (norm_inv z ▸
-    norm_mem_spectrum_of_nonneg _ (CFC.inv_nonneg_of_nonneg _)))
+    (norm_mem_spectrum_of_nonneg (a := z.1.1)) (spectrum.inv₀_mem (norm_inv z ▸ -- PORT: norm_mem_spectrum_of_nonneg takes a implicitly at our pin
+    norm_mem_spectrum_of_nonneg (CFC.inv_nonneg_of_nonneg _))) -- PORT: norm_mem_spectrum_of_nonneg takes a implicitly at our pin
   grw [← subset_univ {i, j}, (by simp : ∀ a, ‖a‖ ≤ ‖a‖ + ‖a‖⁻¹)] <;> grind [one_le_cosh, sq]

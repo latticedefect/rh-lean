@@ -57,7 +57,7 @@ theorem support_mvL {m : B →₀ ℕ} (hm : m ∈ (mvL z i).support) :
   classical
   by_contra! h
   rw [mem_support_iff] at hm
-  exact hm (by simp [mvL, coeff_monomial, h])
+  exact hm (by simp [mvL, coeff_sum, coeff_monomial, h])  -- PORT: their `coeff` is their reducible `abbrev coeff (m) (p) := AddMonoidAlgebra.coeff p m`, so the simp lemma AddMonoidAlgebra.coeff_sum (simp at both pins) reaches it; ours is Mathlib's def `MvPolynomial.coeff`, whose `coeff_sum` is not simp
 
 theorem degreeOf_mvL (b : B) : degreeOf b (mvL z i) < n := by
   have hn : 0 < n := Fintype.card_pos_iff.mpr ⟨i b⟩

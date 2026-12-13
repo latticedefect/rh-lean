@@ -161,7 +161,7 @@ omit [Fintype Φ] [∀ τ, Fintype (n τ)] in
 
 lemma jet_monomial : jet R (monomial α a) F = a * (α.prod fun _ : σ ↦ (↑·!)) * F.coeff α := by aesop
 
-@[local simp↓] lemma jet_mul_X : jet R (f * X i) F = jet R f (pderiv i F) := by -- PORT: pderiv is a bundled Derivation at our pin (no field notation)
+@[local simp↓] lemma jet_mul_X : jet R (f * X i) F = jet R f (MvPowerSeries.pderiv R i F) := by -- PORT: MvPowerSeries.pderiv is a bundled Derivation at our pin (no field notation)
   simp +singlePass [← mul_prod_erase' _ i, F.coeff_pderiv]; simp!; grind
 
 /-- The Fock pairing of the monomial a·y^α with a polynomial g over R equals α! · a ·

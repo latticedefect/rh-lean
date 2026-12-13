@@ -75,7 +75,7 @@ lemma finite_flat_of_quasiFinite {R} [CommRing R] [IsLocalRing R] {A B}
     [pullback.hom_ext_iff, ← assoc]) fun _ c b e ↦ ⟨hq.lift (b - c ≫ fst ..) c (by simp [← e]), by
     simp⟩ : IsPullback _ (pullback.snd .. ≫ fst .. + pullback.fst ..) (_ + _) f).map (Over.forget
     _)) ⟨⟨G u hf ((flat_and_surjective_SpecMap_iff _).2 (@.of_flat_of_isLocalHom _ _ _ _ (_)
-    _ _ (by simpa using! fu.comp _ B.3) (((local_hom_TFAE _).out 3 1).1 E.le))).2, by
+    _ _ (by simpa using! fu.comp _ B.3) (((local_hom_TFAE _).out 2 0).1 E.le))).2, by -- PORT: List.TFAE.out counts from 1 at grh-compact's pin, from 0 at ours
     simpa [add_comm, ↓← comp_left] using comp (β_ A _).1.1 _ (hg := G f fu inferInstance)⟩,
     by simpa using .of_comp _ B.hom⟩ (of_isPullback ((hq.map _).of_right' H) (Spec_iff.2 ?_)))
   apply_rules +allowSynthFailures [of_free, free_of_maximalIdeal_rTensor_injective,

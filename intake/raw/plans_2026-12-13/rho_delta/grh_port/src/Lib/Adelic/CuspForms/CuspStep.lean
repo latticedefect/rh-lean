@@ -1,5 +1,6 @@
 import Lib.Adelic.CuspForms.Petersson
 import Lib.Weil.MixedModel.AdaptedSplitting
+import Lib.PortShim -- PORT: Finset.prod_le_prod₀ (their name; ours spells it differently, see PortShim)
 
 /-! Part of: Cusp forms: rapid decay, finite dimension, Poincaré series; algebraic modular forms
 (known result; see Lib.Adelic.CuspForms.Petersson).

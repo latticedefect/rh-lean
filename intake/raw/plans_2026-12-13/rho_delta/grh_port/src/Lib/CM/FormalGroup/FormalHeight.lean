@@ -134,7 +134,7 @@ split in ℚ(√−d).
 Known result: Height of the formal group of a CM curve. -/
 lemma CMLattice.one_le_norm_coeff_translatedWp_nonsplit {d p} [PrimeSevenModEight d] [pp :
   Fact p.Prime] [PadicPlace p] (C : CMLattice d) (h : ∀ f ∈ C.phiSeriesRing, ‖coeff
-  (p - 1) (d⁄dX f)‖ < 1) : 1 ≤ ‖coeff (p - 1) (taylorVia ιₚ C.translatedWp)‖ ∧ chiK d p ≠ 1 := by
+  (p - 1) (d⁄dX _ f)‖ < 1) : 1 ≤ ‖coeff (p - 1) (taylorVia ιₚ C.translatedWp)‖ ∧ chiK d p ≠ 1 := by -- PORT: PowerSeries.derivative (notation d⁄dX) takes R explicitly at our pin (variable (R) in), implicitly at theirs
   obtain ⟨⟨L, _, -, -, -, e, -, H⟩, s, j : p - 1 ≠ 0, ⟨u, _⟩ : X ^ 2 ∣ taylorVia ιₚ C.translatedWp,
     m, hm⟩ := C.exists_log_theta, sqrt_neg_mem_quadInt d, pp.1.pred_pos.ne', by simp [X_pow_dvd_iff,
     ↓forall_lt_succ_right, translatedWp], pp.1.odd_of_ne_two fun e ↦ (norm_lt_one_of_eq_mul_add_mul
@@ -143,7 +143,7 @@ lemma CMLattice.one_le_norm_coeff_translatedWp_nonsplit {d p} [PrimeSevenModEigh
     C.isSeriesGenerator_translatedWpDeriv.generator_mem)) norm_p_lt_one).ne (norm_disc_eq_one ..)
   apply (iff_self_and.2 fun t k ↦ (h _ (H _ (subset_closure ⟨_, s, rfl⟩)).2.2).not_ge ?_).1
   by_contra!; set x := taylorVia ιₚ _
-  have e (n : ℕ) : d⁄dX (x ^ n * d⁄dX x) + ((-(n + 1) * ιₚ C.a₁ ^ 2) • x ^ (n + 1) +
+  have e (n : ℕ) : d⁄dX _ (x ^ n * d⁄dX _ x) + ((-(n + 1) * ιₚ C.a₁ ^ 2) • x ^ (n + 1) + -- PORT: PowerSeries.derivative (notation d⁄dX) takes R explicitly at our pin (variable (R) in), implicitly at theirs
       (-4 * n - 2 : ℂ_[p]) • x ^ n) = .C ↑(4 * n + 6) * x ^ (n + 2) := by cases n <;> simp [x,
     two_mul, smul_eq_C_mul, map_ofNat] <;> grind [taylorVia_curve_eq]
   suffices ∀ n ≤ m, ‖(x ^ n).coeff (p - 1)‖ < 1 by simpa [*, mul_pow, ← pow_mul, coeff_X_pow_mul',

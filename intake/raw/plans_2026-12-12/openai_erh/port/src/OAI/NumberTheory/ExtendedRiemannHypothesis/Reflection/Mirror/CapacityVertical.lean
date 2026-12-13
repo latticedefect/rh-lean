@@ -85,7 +85,7 @@ public lemma vertical (hf : Isometry f) (o : X)
   have hU : IsOpen U := isOpen_lt continuous_const (by fun_prop)
   have hE : Dense E :=
     Measure.dense_of_ae (μ := volume)
-      ((LipschitzWith.dist_right o).comp hf.lipschitzWith).ae_differentiableAt
+      ((LipschitzWith.dist_right o).comp hf.lipschitz).ae_differentiableAt  -- PORT: their Isometry.lipschitzWith (2026-08-16 rename) is our Isometry.lipschitz
   have hF : IsClosed F :=
     isClosed_le continuous_const (continuous_const.dist
       (hf.continuous.comp (continuous_id.add continuous_const)))

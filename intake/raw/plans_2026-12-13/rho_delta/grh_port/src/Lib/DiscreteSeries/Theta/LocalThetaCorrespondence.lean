@@ -1,6 +1,7 @@
 import Lib.DiscreteSeries.Theta.HoweArgument
 import Lib.Weil.Fock.OscillatorPair
 import Lib.DiscreteSeries.Rigidity.KernelFixes
+import Lib.PortShim -- PORT: LinearMap.coe_add (simp at their pin; no simp lemma with that statement at ours)
 
 /-! Known result: Theta correspondence of discrete series for real unitary dual pairs, and joint
 harmonics. Only matched parameters with large gaps are treated, on Fock space. The joint harmonic

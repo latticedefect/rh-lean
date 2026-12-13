@@ -1,5 +1,6 @@
 import Lib.Cohomology.ProjectiveLine.LineChernClass
 import Lib.Cohomology.ProperBaseChange.FieldExtension
+import Lib.PortShim -- PORT: Functor.Elements.obj/val/mk (their structure's names; ours is a Σ-type)
 
 /-! Part of: Proper base change; invariance under extension of algebraically closed fields (known
 result; see Lib.Cohomology.ProperBaseChange.ProperBaseChange).
@@ -49,10 +50,10 @@ lemma IdealFamily.isDetectedAtPoints_of_proper (I : IdealFamily _) [InvertsPrime
   @IsProperOver X ⟨ℤ⟩ p) {F} (β : locConstAlong (testOfPoint A X) ⟶ F) (hβ : ∀ a,
   I.pullToTests.I a = ⊥ → Bijective (β a)) (hΓ : IsCohomDense F I.pullToTests.botLocus) :
   IsDetectedAtPoints (testOfPoint A X) F := let W : Subfunctor (baseChangeOf _ (zIsInitial.to _)) :=
-    ⟨_, fun f x ↦ @I.botLocus.map ⟨x.1⟩ _ ⟨f, rfl⟩ ⟨⟩⟩
+    ⟨_, fun f x ↦ @I.botLocus.map ⟨_, x.1⟩ _ ⟨f, rfl⟩ ⟨⟩⟩ -- PORT: Functor.Elements is a Sigma type at our pin (their structure has implicit obj): ⟨x⟩ is ⟨_, x⟩, .mk (obj := C) v is ⟨C, v⟩
   have ⟨h, T, a, ha⟩ := hX.baseChange _
   let s := W.ι ≫ fibreProd.snd ..
-  have k {C} f := @I.2 ⟨a.1⟩ (.mk (obj := C) ((baseChangeOf ..).map f a).1) ⟨f, rfl⟩
+  have k {C} f := @I.2 ⟨_, a.1⟩ ⟨C, ((baseChangeOf ..).map f a).1⟩ ⟨f, rfl⟩ -- PORT: Functor.Elements is a Sigma type at our pin (their structure has implicit obj): ⟨x⟩ is ⟨_, x⟩, .mk (obj := C) v is ⟨C, v⟩
   have hs : IsProperOver s := ⟨(by convert h · ·.1 ·.1; exact Subtype.ext_iff), _, ⟨_, (k (ofHom
     _)).symm.trans (map_quotient_self _)⟩, fun O z i ↦ (ha O z.1 i).elim fun u e ↦ ⟨ofHom
     (Ideal.Quotient.lift _ _ fun _ b ↦ Subtype.ext (((k _).trans (e ▸ z.2)).le (le_comap_map b))),

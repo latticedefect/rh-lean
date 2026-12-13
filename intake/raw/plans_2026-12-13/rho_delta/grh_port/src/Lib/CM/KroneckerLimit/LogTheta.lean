@@ -143,17 +143,17 @@ of pairs (ιδ, ι(δδ̄)), δ ∈ 𝓞_K, the series φ(az), exp(NL − L(az))
 𝔬[[φ]]. -/
 lemma CMLattice.exists_log_theta {p : ℕ} {d} [Fact p.Prime] [PrimeSevenModEight d] (C :
   CMLattice d) [PadicPlace p] : ∃ L L₂, L.constantCoeff = 0 ∧ coeff 1 L = 0 ∧ taylorVia ιₚ C.θ =
-  expSubst (-L) ∧ d⁄dX (d⁄dX L) = .C L₂
+  expSubst (-L) ∧ d⁄dX _ (d⁄dX _ L) = .C L₂ -- PORT: PowerSeries.derivative (notation d⁄dX) takes R explicitly at our pin (variable (R) in), implicitly at theirs
   + taylorVia ιₚ C.translatedWp ∧ ‖ιₚ (.I * √d) * L₂‖ ≤ 1 ∧ ∀ x ∈ normPairClosure d, rescale x.1
   (taylorVia ιₚ C.translatedWpDeriv) ∈ C.phiSeriesRing ∧ expSubst (x.2 • L) * rescale x.1
-  (taylorVia ιₚ C.θ) ∈ C.phiSeriesRing ∧ d⁄dX (x.2 • L - rescale x.1 L) ∈ C.phiSeriesRing := by
+  (taylorVia ιₚ C.θ) ∈ C.phiSeriesRing ∧ d⁄dX _ (x.2 • L - rescale x.1 L) ∈ C.phiSeriesRing := by -- PORT: PowerSeries.derivative (notation d⁄dX) takes R explicitly at our pin (variable (R) in), implicitly at theirs
   let θ := taylorVia ιₚ C.θ
   obtain ⟨h, t, ⟨Z⟩, i, L, hL0, e⟩ := fun z h ↦ congr(deriv (deriv $(funext
     (@C.theta_add_mul_theta_sub _ z h)) ·) 0), by simpa [self_eq_neg] using deriv_comp_neg C.θ 0,
     C.isSeriesGenerator_translatedWpDeriv.exists_subst_inverse, θ.inv_mul_cancel
     (by aesop), ((⟨.mk fun n ↦ coeff n.pred · / n, by simp, PowerSeries.ext (by simp [field,
-    coeff_derivative])⟩) : ∀ f : ℂ_[p]⟦X⟧, ∃ L, L.constantCoeff = 0 ∧ d⁄dX L = f)
-    (-d⁄dX θ * θ⁻¹)
+    coeff_derivative])⟩) : ∀ f : ℂ_[p]⟦X⟧, ∃ L, L.constantCoeff = 0 ∧ d⁄dX _ L = f) -- PORT: PowerSeries.derivative (notation d⁄dX) takes R explicitly at our pin (variable (R) in), implicitly at theirs
+    (-d⁄dX _ θ * θ⁻¹) -- PORT: PowerSeries.derivative (notation d⁄dX) takes R explicitly at our pin (variable (R) in), implicitly at theirs
   simp (disch := fun_prop) [deriv_comp_const_add, deriv_comp_const_sub] at h
   ring_nf at h
   refine have hθ := by apply inv_unique i (derivative.ext ..) <;>

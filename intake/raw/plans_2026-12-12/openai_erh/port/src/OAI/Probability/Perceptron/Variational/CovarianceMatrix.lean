@@ -1,6 +1,6 @@
 import Mathlib
 import OAI.Probability.Perceptron.Model
-public import OAI.PortShim  -- PORT: names of their pin missing at ours
+import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 namespace OAI
 
@@ -170,7 +170,7 @@ def gramReplicaLaw {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [IsProbabilityMeasure μ] (n : ℕ) : ProbabilityMeasure (CovarianceMatrix (Fin n)) :=
   ⟨(Measure.pi (fun _ : Fin n => μ)).map gramCovariance,
-    inferInstance⟩
+    Measure.isProbabilityMeasure_map gramCovariance_continuous.measurable.aemeasurable⟩  -- PORT: their pin has an unconditional instance IsProbabilityMeasure (map f μ) (Typeclasses/Probability.lean:123; their Measure.map is a Dirac measure when f is not AEMeasurable); ours is the theorem Measure.isProbabilityMeasure_map (hf : AEMeasurable f μ), so the instance is given with gramCovariance's measurability
 
 lemma freshPattern_moment_tendsto_of_gram_laws
     {E : ℕ → Type*} [∀ N, NormedAddCommGroup (E N)] [∀ N, InnerProductSpace ℝ (E N)]

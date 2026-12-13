@@ -108,7 +108,7 @@ lemma Space.isSampleTotal_twisted_trace {E n} [Field E] [CMType E] [Fintype n] (
   exact ⟨∑ i, ∑ γ ∈ _, .single (_, γ) _, (trace_eq_weighted_sum (·.out) _ (LinearMap.domRestrict
     (Submodule.subtype _) _) (le_antisymm (fun _ ⟨φ, e⟩ ↦ e ▸ ⟨⟨φ.1.2.2, by simp⟩, (congr($(φ.2
     ·).1))⟩) fun F h ↦ ⟨⟨⟨F, mem_smoothFunctions_of_eigen _ oL h.2, h.1.1⟩, (Subtype.ext <| h.2 ·)⟩,
-    rfl⟩) σ _ (by simp [*, mul_assoc]) (D := ∅) ((ite_eq_left id).mpr <| N le_rfl · |>.trans
+    rfl⟩) σ _ (by simp [*, mul_assoc]) (D := ∅) ((if_pos id).mpr <| N le_rfl · |>.trans -- PORT: their core ite_eq_left {c : Prop} {h : Decidable c} (hc : c) {α} {t e : α} : ite c t e = t (Lean v4.35.0 Init/Core.lean:1179) is our core if_pos (same statement, Init/Core.lean:1178); the ite_eq_left in scope here, the shim in Lib.General.LinearAlgebra.Base, takes [Decidable c] and synthesizes forall_prop_decidable instead of the goal's instDecidableNot
       (by simp))
     (fun _ ↦ by simpa [-map_mul, asAlgebraHom_eq_sum_support] using! congr($(C _).1)) hσ).2.trans
     (by simp [j, ρ, ← hτ, hs,

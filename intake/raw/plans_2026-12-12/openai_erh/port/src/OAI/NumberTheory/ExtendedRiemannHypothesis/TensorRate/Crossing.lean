@@ -217,6 +217,7 @@ public theorem crossing [Finite S] (x y z w : S) (t u δ : ℝ)
   refine le_of_mul_le_mul_right ?_ hnp
   rw [add_mul (max _ _), div_mul_cancel₀ _ hnp.ne', max_mul_of_nonneg _ _ hnp.le]
   convert hq using 1
+  · rfl  -- PORT: our `convert` also leaves the `LE` instance equation `Real.instPreorder.toLE = Real.instLE` as its first goal (e'_2); their two bullets then meet their goals in their order
   · ring
   · unfold cost; ring_nf
 

@@ -44,12 +44,12 @@ instance : (abTensor F).Additive := ⟨abTensor_hom_ext fun _ _ _ ↦ tmul_add .
 
 instance : (abTensor.flip F).Additive := ⟨abTensor_hom_ext fun _ _ _ ↦ add_tmul ..⟩
 
-instance [HasFlatValues F] : IsExactFunctor (abTensor F) := (((abTensor F).exact_tfae.out 2 4 :).1
+instance [HasFlatValues F] : IsExactFunctor (abTensor F) := (((abTensor F).exact_tfae.out 1 3 :).1 -- PORT: List.TFAE.out counts from 1 at grh-compact's pin, from 0 at ours (their .out 2 4)
   fun _ e ↦ (exact_of_app (HasFlatValues.flat · |>.lTensor_exact _
   (exact_of_shortComplex_exact (e.map ((evaluation ..) _))))).2).rec fun _ _ ↦ ⟨⟩
 
 instance [HasFlatValues F] : IsExactFunctor (abTensor.flip F) := (((abTensor.flip
-  F).exact_tfae.out 2 4 :).1 fun _ e ↦ (exact_of_app (HasFlatValues.flat · |>.rTensor_exact _
+  F).exact_tfae.out 1 3 :).1 fun _ e ↦ (exact_of_app (HasFlatValues.flat · |>.rTensor_exact _ -- PORT: List.TFAE.out counts from 1 at grh-compact's pin, from 0 at ours (their .out 2 4)
   (exact_of_shortComplex_exact (e.map ((evaluation ..) _))))).2).rec fun _ _ ↦ ⟨⟩
 
 attribute [local simp] mapExactFunctor_mapExactFunctor Comparison.pull H.map H.push

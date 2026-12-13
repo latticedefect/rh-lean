@@ -154,7 +154,7 @@ theorem even_moments_zero_of_gaussianAbsProfile {X : Type*} [TopologicalSpace X]
     u p.2 ^ n * iteratedDeriv n gaussianAbsProfile (p.1 * u p.2)
   have hc (n : ℕ) : Continuous (K n) :=
     ((hu.comp continuous_snd).pow n).mul
-      ((gaussianAbsProfile_smooth.continuous_iteratedDeriv n (by simp)).comp
+      ((gaussianAbsProfile_smooth.continuous_iteratedDeriv n (by exact_mod_cast le_top)).comp  -- PORT: their simp proves ↑n ≤ ∞; ours makes no progress there (with this file's imports); exact_mod_cast le_top does, as at line 165
         (continuous_fst.mul (hu.comp continuous_snd)))
   have hz (n : ℕ) : ∀ t : ℝ, ∫ x, w x * K n (t,x) ∂μ = 0 := by
     induction n with

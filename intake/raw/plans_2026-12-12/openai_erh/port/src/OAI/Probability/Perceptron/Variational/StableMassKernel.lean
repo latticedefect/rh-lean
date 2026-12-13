@@ -1,6 +1,7 @@
 import Mathlib
 import OAI.Probability.Perceptron.Cascade.StableCascade
-public import OAI.PortShim  -- PORT: names of their pin missing at ours
+import OAI.PortShim  -- PORT: names of their pin missing at ours
+import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
 
 namespace OAI
 

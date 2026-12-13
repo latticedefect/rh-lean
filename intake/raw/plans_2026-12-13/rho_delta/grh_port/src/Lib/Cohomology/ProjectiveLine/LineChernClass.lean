@@ -1,4 +1,5 @@
 import Lib.Cohomology.Duality.Contraction
+import Lib.PortShim -- PORT: HasUniqueDiv (grh-compact's pin) is IsAddTorsionFree at ours
 
 /-! Part of: Kummer sequence, Chern class of O(1), projective line formula (tilted O/p coefficients)
 (known result; see Lib.Cohomology.ProjectiveLine.NormalizationPullback).

@@ -199,6 +199,7 @@ instance [h : StablyUnram E] : Nontrivial (InfinitePlace E) :=
   h.1.rec fun _ h ↦ by grind [finrank_eq_two_mul_card_infinitePlace, one_lt_card_iff_nontrivial,
   (totient_mul_totient_le_finrank _ 1 rfl .one h).trans' (by decide +kernel : 3 ≤ _)]
 
+attribute [local implicit_reducible] Rat.castHom in -- PORT: their Rat.castHom is @[implicit_reducible] (Mathlib/Data/Rat/Cast/CharZero.lean:52 at 56a00585), ours is a plain def; without it the instance DivisionRing.toRatAlgebra : Algebra ℚ ℚ (from finIdeleAbs_principalIdele at E = ℚ) does not unify with Algebra.id ℚ, so simp's Algebra.norm_self leaves Algebra.norm ℚ ↑s
 /-- If xᴴx = a·1 with a a finite idele of ℚ, then x is a unitary similitude, and x is a frame
 for the scalar form c·1 whenever the rational number c equals the module |a|. -/
 lemma mem_GU (a : (𝔸f ℚ)ˣ) (h : xᴴ * x.1 = finAdeleIncl ℚ E a • 1) :
@@ -230,7 +231,7 @@ lemma isSignedFrameFor_one (g : Gf E n) : IsSignedFrameFor g.1 1 1 :=
   ⟨⟨1, by simpa [U] using g.2⟩, by simpa using .one⟩
 
 lemma IsFrameFor.exists_intCast_eq (h : x ∈ GUPlus E n) : IsFrameFor ((c : E) • 1) x → ∃ z : ℤ, z =
-  c | ⟨_, e⟩ => by simpa [isIntegral_ratCast_iff] using fun i ↦
+  c | ⟨_, e⟩ => by simpa [IsIntegral.ratCast_iff] using fun i ↦ -- PORT: their isIntegral_ratCast_iff (2026-07-14 rename of IsIntegral.ratCast_iff) is our IsIntegral.ratCast_iff : IsIntegral ℤ ↑q ↔ IsIntegral ℤ q
     congr($(gram_inv_of_gram_eq e) i i ∈ Ô E).mp (sum_mem (by
   simp [mul_mem, h.2, -coe_units_inv, star_eq_adeleMap]))
 

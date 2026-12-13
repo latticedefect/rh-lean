@@ -54,7 +54,7 @@ lemma thetaChar_eq_apply_norm_pow {m r a} (h : 2 ≤ m) (e : m = Q ^ r) (o : x ^
 k^×, inverse to a ↦ θ_a restricted to k, with θ_a taken for Q = |k|. -/
 noncomputable def charName : MulChar k ℂ ≃* kˣ := .symm (.ofBijective (F := _ →* _)
     (.mk' (fun a ↦ ⟨(thetaChar T (.card k) (algebraMap k K a)).comp (algebraMap k K), by simp⟩) (by
-    simp [MulChar.ext_iff, thetaChar_mul T Finite.one_lt_card])) (((injective_iff_map_eq_one
+    intro a b; ext x; simp [thetaChar_mul T Finite.one_lt_card]; rfl)) (((injective_iff_map_eq_one -- PORT: simp leaves MulChar.mk applications at our pin; ext and rfl close them
   _).2 fun a h ↦ (thetaChar_spec T Finite.one_lt_card (algebraMap_pow_card_pred_eq_one a)).elim
   fun e ⟨p, q⟩ ↦ by rw [← Nat.card_units, ← IsCyclic.exponent_eq_card, ((isPrimitiveRoot_exp _
   NeZero.out).pow_eq_one_iff_dvd e).2 (Monoid.exponent_dvd_of_forall_pow_eq_one _)] at q <;> cases e
