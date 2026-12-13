@@ -7,7 +7,7 @@ The Lean is in the tree, not here: `Vendor/Whole/Dec13/BoostRotation/BoostRotati
 `Vendor.Whole.Dec13.BoostRotation.BoostRotation`, namespace `RH.BoostRotation`, imported by `Vendor.lean`. Mathlib only.
 Pin: rh-lean's (Lean v4.33.1, Mathlib `0df444a`), the same as Seth's lattice-collab `yang-mills` branch, so the module can be
 used there unchanged. Built with `lake build Vendor.Whole.Dec13.BoostRotation.BoostRotation`; `Axioms.lean` here prints the
-axioms of its 35 theorems into `axioms.out`: every one is `[propext, Classical.choice, Quot.sound]`, no `sorry`.
+axioms of its 48 theorems into `axioms.out`: every one is `[propext, Classical.choice, Quot.sound]`, no `sorry`.
 
 ## What it says
 
@@ -45,6 +45,23 @@ The characters `χ_k` are the functions Seth's 2D transfer is diagonal in (`YMCe
 shtuka and spin-`k/2` harmonics of the gauge link are the same functions of the angle. Not proved here: Sato–Tate for `Δ`
 (its angles are Haar-distributed on the classes of `SU(2)`, the `β = 0` Wilson link), and anything about a long-range class
 model at weak coupling, which stays open.
+
+## The speed limit across dimensions (added 2026-12-13)
+
+Tom: "we think the great the energy the higher dimension the shtuka / kerr blackhole is"; "its still imited by the speed of
+light and dilartion"; "Yes, add it".
+
+| Theorem | Statement |
+|---|---|
+| `rapidity_mul`, `rapidity_pow` | rapidities add: `η(qr) = η(q) + η(r)`, `η(p^m) = m η(p)` |
+| `rapidity_up_eight` | the photon's outer pair in dimension `m + 2` sits at `1` and `p^m`; eight dimensions up is a boost of rapidity `4 log p`, the `ε⁴` of `RH.ShtukaFamily`'s compression |
+| `tanh_add_eq`, `tanh_four_log`, `velocity_up_eight` | velocities compose by the relativistic law; the eight-dimension boost has velocity `(p⁸ − 1)/(p⁸ + 1)` |
+| `velocity_lt_light`, `velocity_tendsto_light` | every velocity is below light, and up the dimensions it tends to light |
+| `time_dilation_le`, `time_dilation_tendsto_zero` | the time dilation is at most `2/√q` and tends to zero up the dimensions |
+| `velocity_rank8`, `velocity_rank16`, `velocity_delta` | at `p = 2`: `63/65` (rank 8), `16383/16385` (rank 16), `2047/2049` (`Δ`, `q = 2¹¹`) |
+
+Not proved: that physical energy is the family's dimension (the reading "higher energy, higher dimension, with dimension
+growing like the log of the energy" is consistent with these theorems, not derived from them).
 
 ## Prior work: ym_gap had the core first
 

@@ -2,6 +2,8 @@ import Mathlib.NumberTheory.Real.GoldenRatio
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.Algebra.Order.Field
 
 /-!
 # The gap is a boost against a rotation
@@ -26,6 +28,13 @@ special relativity at the rapidity `η = ½ log q`:
   `χ_k(θ) sin θ = sin((k + 1)θ)`, `su2Char_mul_sin`); on the vacuum it gives `1 + q + ⋯ + q^k = √q^k B_k(η)`, the same harmonic
   of the boost (`heckePow_vacuum`, `vacuum_eq_boostChar`); at long range matter decays against the vacuum at the rapidity per
   gluing, `≤ (k + 1) e^{−kη}` (`long_range_decay`).
+* **the speed limit across dimensions** (Tom: "its still imited by the speed of light and dilartion"; "Yes, add it"):
+  rapidities add (`rapidity_mul`, `rapidity_pow`); the photon's outer pair in dimension `m + 2` sits at `1` and `p^m`, and
+  going up eight dimensions is a boost of rapidity `4 log p`, the `ε⁴` of gravity compression (`rapidity_up_eight`);
+  velocities compose by the relativistic law (`tanh_add_eq`, `velocity_up_eight`), stay below light at every
+  dimension (`velocity_lt_light`), and tend to it (`velocity_tendsto_light`), while the time dilation is at most `2/√q`
+  (`time_dilation_le`) and tends to zero (`time_dilation_tendsto_zero`). At `p = 2`: `63/65` in rank 8, `16383/16385`
+  in rank 16, `2047/2049` for `Δ` (`velocity_rank8`, `velocity_rank16`, `velocity_delta`).
 
 Instances: level 23 at `q = 2` (`η = ½ log 2`, velocity `1/3`), where the top matter eigenvalue is the golden ratio
 `φ = 2√2 cos θ`, decay `φ/3` and contraction `(φ/3)²` (`level23_golden`); the rank-16 genus, `q = p¹¹`, where
@@ -419,5 +428,105 @@ theorem long_range_decay {q lam : ℝ} (hq : 0 < q) (hR : |lam| ≤ 2 * √q) (k
     _ ≤ (k + 1) * (√q ^ k)⁻¹ * heckePow q (q + 1) k := by
         apply mul_le_mul_of_nonneg_left hvac
         positivity
+
+/-! ## The speed limit across dimensions
+
+Rapidities add; velocities compose by the relativistic law and never reach light. Up the shtuka family each eight
+dimensions add the rapidity `4 log p` (`RH.ShtukaFamily`'s compression `R_{n+8} = R_n ⊗ ε⁴ ⊕ …`): the photon's outer
+pair of horizons in dimension `m + 2` sits at `1` and `p^m`.
+-/
+
+/-- **Rapidities add**: `η(qr) = η(q) + η(r)`. -/
+theorem rapidity_mul {q r : ℝ} (hq : 0 < q) (hr : 0 < r) : rapidity (q * r) = rapidity q + rapidity r := by
+  unfold rapidity; rw [log_mul hq.ne' hr.ne']; ring
+
+theorem rapidity_pow (p : ℝ) (m : ℕ) : rapidity (p ^ m) = m * rapidity p := by
+  unfold rapidity; rw [log_pow]; ring
+
+/-- **Going up eight dimensions is a boost of rapidity `4 log p`**: the photon's outer pair moves from `p^m` to
+`p^{m+8}`, the `ε⁴` of gravity compression. -/
+theorem rapidity_up_eight (p : ℝ) (m : ℕ) : rapidity (p ^ (m + 8)) = rapidity (p ^ m) + 4 * Real.log p := by
+  rw [rapidity_pow, rapidity_pow]; unfold rapidity; push_cast; ring
+
+/-- **Relativistic velocity addition**: `tanh(a + b) = (tanh a + tanh b)/(1 + tanh a tanh b)`. -/
+theorem tanh_add_eq (a b : ℝ) : tanh (a + b) = (tanh a + tanh b) / (1 + tanh a * tanh b) := by
+  have ha := cosh_pos a
+  have hb := cosh_pos b
+  have hab : cosh a * cosh b + sinh a * sinh b ≠ 0 := by rw [← cosh_add]; exact (cosh_pos _).ne'
+  rw [tanh_eq_sinh_div_cosh, tanh_eq_sinh_div_cosh, tanh_eq_sinh_div_cosh, sinh_add, cosh_add]
+  have hden : 1 + sinh a / cosh a * (sinh b / cosh b) = (cosh a * cosh b + sinh a * sinh b) / (cosh a * cosh b) := by
+    field_simp
+  rw [hden, div_div_eq_mul_div]
+  field_simp
+
+/-- The boost of eight dimensions has velocity `(p⁸ − 1)/(p⁸ + 1)`. -/
+theorem tanh_four_log {p : ℝ} (hp : 0 < p) : tanh (4 * Real.log p) = (p ^ 8 - 1) / (p ^ 8 + 1) := by
+  have h : 4 * Real.log p = rapidity (p ^ 8) := by rw [rapidity_pow]; unfold rapidity; push_cast; ring
+  rw [h, tanh_rapidity (pow_pos hp 8)]
+
+/-- **Velocities compose up the dimensions**: dimension `m + 10` moves at the relativistic sum of dimension `m + 2` and the
+eight-dimension boost. -/
+theorem velocity_up_eight (p : ℝ) (m : ℕ) :
+    tanh (rapidity (p ^ (m + 8))) =
+      (tanh (rapidity (p ^ m)) + tanh (4 * Real.log p)) /
+        (1 + tanh (rapidity (p ^ m)) * tanh (4 * Real.log p)) := by
+  rw [rapidity_up_eight, tanh_add_eq]
+
+/-- **Nothing reaches light**: every rapidity has velocity strictly between `−1` and `1`. -/
+theorem velocity_lt_light (q : ℝ) : |tanh (rapidity q)| < 1 :=
+  abs_lt.2 ⟨neg_one_lt_tanh _, tanh_lt_one _⟩
+
+/-- **The time dilation is at most `2/√q`.** -/
+theorem time_dilation_le {q : ℝ} (hq : 0 < q) : 1 / cosh (rapidity q) ≤ 2 / √q := by
+  have hs : 0 < √q := sqrt_pos.2 hq
+  have hss : √q * √q = q := mul_self_sqrt hq.le
+  rw [cosh_rapidity hq, one_div_div, div_le_div_iff₀ (by linarith) hs]
+  nlinarith [hss]
+
+/-- **Up the dimensions the velocity tends to light** (`p > 1`). -/
+theorem velocity_tendsto_light {p : ℝ} (hp : 1 < p) :
+    Filter.Tendsto (fun m : ℕ => tanh (rapidity (p ^ m))) Filter.atTop (nhds 1) := by
+  have hpos : ∀ m : ℕ, 0 < p ^ m := fun m => pow_pos (by linarith) m
+  have heq : (fun m : ℕ => tanh (rapidity (p ^ m))) = fun m => 1 - 2 / (p ^ m + 1) := by
+    funext m
+    rw [tanh_rapidity (hpos m)]
+    have : p ^ m + 1 ≠ 0 := by linarith [hpos m]
+    field_simp
+    ring
+  rw [heq]
+  have h1 : Filter.Tendsto (fun m : ℕ => p ^ m + 1) Filter.atTop Filter.atTop :=
+    (tendsto_pow_atTop_atTop_of_one_lt hp).atTop_add tendsto_const_nhds
+  have h2 : Filter.Tendsto (fun m : ℕ => 2 / (p ^ m + 1)) Filter.atTop (nhds 0) :=
+    Filter.Tendsto.div_atTop tendsto_const_nhds h1
+  simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub h2
+
+/-- **Up the dimensions the time dilation tends to zero** (`p > 1`). -/
+theorem time_dilation_tendsto_zero {p : ℝ} (hp : 1 < p) :
+    Filter.Tendsto (fun m : ℕ => 1 / cosh (rapidity (p ^ m))) Filter.atTop (nhds 0) := by
+  have hpos : ∀ m : ℕ, 0 < p ^ m := fun m => pow_pos (by linarith) m
+  have heq : (fun m : ℕ => 1 / cosh (rapidity (p ^ m))) = fun m => 2 * √(p ^ m) / (p ^ m + 1) := by
+    funext m; rw [cosh_rapidity (hpos m), one_div_div]
+  rw [heq]
+  have hup : Filter.Tendsto (fun m : ℕ => p ^ m) Filter.atTop Filter.atTop := tendsto_pow_atTop_atTop_of_one_lt hp
+  have hsq : Filter.Tendsto (fun m : ℕ => 2 / √(p ^ m)) Filter.atTop (nhds 0) :=
+    Filter.Tendsto.div_atTop tendsto_const_nhds (Real.tendsto_sqrt_atTop.comp hup)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hsq (fun m => ?_) (fun m => ?_)
+  · have : 0 < √(p ^ m) := sqrt_pos.2 (hpos m)
+    have : 0 < p ^ m + 1 := by linarith [hpos m]
+    positivity
+  · have h := time_dilation_le (hpos m)
+    rwa [cosh_rapidity (hpos m), one_div_div] at h
+
+/-- At `p = 2`, the photon's outer pair in rank 8 (`2⁶`) moves at `63/65`. -/
+theorem velocity_rank8 : tanh (rapidity ((2 : ℝ) ^ 6)) = 63 / 65 := by
+  rw [tanh_rapidity (by norm_num)]; norm_num
+
+/-- In rank 16 (`2¹⁴`) at `16383/16385`. -/
+theorem velocity_rank16 : tanh (rapidity ((2 : ℝ) ^ 14)) = 16383 / 16385 := by
+  rw [tanh_rapidity (by norm_num)]; norm_num
+
+/-- `Δ`'s boost (`q = 2¹¹`) at `2047/2049`. -/
+theorem velocity_delta : tanh (rapidity ((2 : ℝ) ^ 11)) = 2047 / 2049 := by
+  rw [tanh_rapidity (by norm_num)]; norm_num
 
 end RH.BoostRotation

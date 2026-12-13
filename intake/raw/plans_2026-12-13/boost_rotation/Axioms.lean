@@ -35,3 +35,16 @@ import Vendor.Whole.Dec13.BoostRotation.BoostRotation
 #print axioms RH.BoostRotation.heckePow_vacuum
 #print axioms RH.BoostRotation.vacuum_eq_boostChar
 #print axioms RH.BoostRotation.long_range_decay
+#print axioms RH.BoostRotation.rapidity_mul
+#print axioms RH.BoostRotation.rapidity_pow
+#print axioms RH.BoostRotation.rapidity_up_eight
+#print axioms RH.BoostRotation.tanh_add_eq
+#print axioms RH.BoostRotation.tanh_four_log
+#print axioms RH.BoostRotation.velocity_up_eight
+#print axioms RH.BoostRotation.velocity_lt_light
+#print axioms RH.BoostRotation.time_dilation_le
+#print axioms RH.BoostRotation.velocity_tendsto_light
+#print axioms RH.BoostRotation.time_dilation_tendsto_zero
+#print axioms RH.BoostRotation.velocity_rank8
+#print axioms RH.BoostRotation.velocity_rank16
+#print axioms RH.BoostRotation.velocity_delta
