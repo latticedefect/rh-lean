@@ -1,5 +1,6 @@
 import Lib.ClassField.Places.UnramifiedCharacters
 import Lib.CM.LocalHeight.IsogenyIntegrality
+import Lib.PortShim -- PORT: MvPowerSeries.inv_pow (their name; stated in PortShim, not simp)
 
 /-! Known result: Kronecker's first limit formula. It is stated here with the discriminant, as a
 real limit from the right for any lattice. Rows are compared with integrals by the mean value

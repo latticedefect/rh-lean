@@ -1,5 +1,6 @@
 import Lib.Weil.Unramified.HeckeTransfer
 import Lib.SiegelWeil.Formula.ZeroTermHeight
+import Lib.PortShim -- PORT: Finset.prod_lt_prod_of_nonempty₀ is our Finset.prod_lt_prod_of_nonempty (shim)
 
 /-! Part of: Siegel–Weil formula in the convergent range (known result; see
 Lib.SiegelWeil.Formula.SiegelWeilFormula).

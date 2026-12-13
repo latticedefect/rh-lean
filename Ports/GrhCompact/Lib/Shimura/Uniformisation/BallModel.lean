@@ -143,7 +143,7 @@ lemma exists_ball_family {ν} (o : ModuliPoint E D.Index ν) : ∃ f : AnalyticF
   ((f.ballPoint o.P q).act g α).IsLevelIso (levelGU D.Index D.𝔑) z (f.ballPoint o.P (K q))) ∧ ∀ t,
   (localTerm α z.1.charpoly μ).eval t = (localTerm α z.1.charpoly μ).eval 0 * (1 - t • K).det := by
   have ⟨_, _, _, ⟨β, S⟩, r₀⟩ := o
-  obtain ⟨T, hH⟩ := ite_eq_left rfl ▸ S.2 _, S.1.isHermitian_map
+  obtain ⟨T, hH⟩ := if_pos rfl ▸ S.2 _, S.1.isHermitian_map -- PORT: their core ite_eq_left {c} {h : Decidable c} (hc : c) is our core if_pos; the Base.lean shim ite_eq_left takes [Decidable c] and gets stuck on a metavariable instance
   obtain ⟨u₀, hu₀, rfl⟩ := exists_eq_formReflection hH T r₀
   have ⟨e, hS, he, he₀⟩ := exists_ball_chart hH rfl hu₀
   have hn y hy (h : (e (star y)).1 = 0) := by
@@ -154,7 +154,7 @@ lemma exists_ball_family {ν} (o : ModuliPoint E D.Index ν) : ∃ f : AnalyticF
   refine ⟨f, h0, by simp [hf _ h0, *], ?_, fun {k α z j} hz hμ R ↦ ?_⟩
   rintro ⟨_, _, P, ⟨_, s⟩, h⟩ ⟨⟩
   cases by simpa using s.conj_eq_smul S (y := 1) ⟨one_pos, 1, by simp⟩
-  obtain ⟨u, hu, rfl⟩ := exists_eq_formReflection hH (ite_eq_left rfl ▸ s.2 _ :) h
+  obtain ⟨u, hu, rfl⟩ := exists_eq_formReflection hH (if_pos rfl ▸ s.2 _ :) h -- PORT: their core ite_eq_left {c} {h : Decidable c} (hc : c) is our core if_pos; the Base.lean shim ite_eq_left takes [Decidable c] and gets stuck on a metavariable instance
   have k := mt (hn u (by aesop)) hu.not_gt
   have ⟨b, hb⟩ : ∃ b, (1, b) = (e (star u)).1⁻¹ • e (star u) := by simp [k]
   have m : b ∈ f.U := hU.ge (by simpa [*, inv_mul_eq_div, div_div, mul_conj] using hu.1)

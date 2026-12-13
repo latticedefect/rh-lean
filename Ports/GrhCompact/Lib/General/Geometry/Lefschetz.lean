@@ -51,7 +51,7 @@ lemma ReducedClosure.exists_lift (σ : A → _) (f : ∀ _, _ ⟶ _) (h : ∀ a 
   F j (σ a)) : ∃ g, (∀ j, g ≫ C.proj j = f j) ∧ ∀ a, C'.point a ≫ g = C.point (σ a) :=
   have ⟨g, e⟩ := exists_lift_of_dense_preimage _ (lift f).1 (C'.isSeparatingFamily.2.mono
     (forall_mem_range.2 fun a ↦ ⟨_, congr($((C.4 (σ a)).trans (by aesop : _ = _ ≫ _)).1 _)⟩))
-  have G j : homMk g (by simpa using e =≫ hom _) ≫ _ = _ := lift_comp_π f _ ▸ ext (e =≫ _)
+  have G j : homMk g (by simpa using e =≫ hom _) ≫ _ = _ := Pi.lift_π f _ ▸ ext (e =≫ _) -- PORT: their Pi.lift_comp_π (2026-08-17 rename) is our Pi.lift_π, same statement
   ⟨_, G, fun _ ↦ C.hom_ext (by simp [*])⟩
 
 variable {R : CommRingCat} {W Z : Over (Spec R)} [IsProper W.hom] [IsSeparated Z.hom]
