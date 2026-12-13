@@ -11,6 +11,7 @@
 # Output: ShtukaRungs.out.
 # Usage (repository root): sh intake/raw/plans_2026-12-13/shtuka_rungs/build.sh
 set -e
+echo "superseded: ShtukaRungs and ShtukaFamily are in the tree (NOTES.md, In the tree); no scratch builds (CLAUDE.md)" >&2; exit 1
 cd "$(dirname "$0")/../../../.."
 R=$PWD
 D=intake/raw/plans_2026-12-13/shtuka_rungs

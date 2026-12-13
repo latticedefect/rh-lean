@@ -143,3 +143,16 @@ the measured table.
 `ℚ(√-D)`, grh-compact's theorem over `ℚ(√-D, ζ₅₀₄₀)` (`UnitaryHolonomy5040`), `Twist5040`; at rank 16 `CLSpectrum` and
 `DeligneDelta ℓ`; for the touch, Ramanujan for each matter block. For `k ≥ 3` the classes are not known: a member is data
 with Kneser's count. The rank-24 matter parameters are not stated: no Chenevier–Lannes source is in `literature/`.
+
+## In the tree (2026-12-13)
+
+`ShtukaRungs.lean` and `ShtukaFamily.lean` moved raw (`git mv`, CLAUDE.md "The loop") to `Vendor/Whole/Dec13/ShtukaRungs/`,
+modules `Vendor.Whole.Dec13.ShtukaRungs.<File>`, and `rank16_holonomy/Rank16MassGap.lean` (not in unit 64) to
+`Vendor/Whole/Dec13/Rank16Holonomy/Rank16MassGap.lean`, once unit 64 (the glued genus and every intake file it imports) was
+on main. Only import lines changed: each bare intake import became unit 64's modules, the definitions from
+`Definitions.Def_U64_<Module>` (`GluedGenus`, `E8Holonomy`, `UnitaryTransfer`, `Rank16Defs`, `SSGenus`, `MyersPerry`,
+`Ladder`, `LatticeClasses`, the FLT input props) and each theorem used from its `Theorems.Thm_<id>` (names unchanged), with
+`import Mathlib` kept, since the intake modules had imported all of Mathlib through `GluedGenus`. The code chain and
+`ERHDefs` were already tree imports. Each was built as its own lake target; `Axioms.lean` here prints all 69 theorems (the two
+files and `Rank16MassGap`) from the tree, all `[propext, Classical.choice, Quot.sound]` (`Axioms.out`). `build.sh` and the
+`.out` files are the earlier scratch build.
