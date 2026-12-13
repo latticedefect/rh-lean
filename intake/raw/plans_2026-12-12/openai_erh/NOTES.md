@@ -38,6 +38,10 @@ namespace is `RH.CFSG…`; inside `namespace RH.…` the file's `CFSG.…` names
 target, in dependency order (`tree_build.log`); `scripts/mk_roots.sh` puts them in `Vendor.lean`; `AxiomsTree.lean` prints
 every theorem's axioms from the tree (`AxiomsTree.out`, run with `lake env lean`).
 
+`ERHDefs` is now aliases (`abbrev`, same names and arguments) of OpenAI's own definitions in the port
+(`OAI.NumberTheory.ExtendedRiemannHypothesis.Rational`, `…LFunction.EulerFactors`), not a copy of their text: the copies
+were different types from the port's, so the port's theorems could not close the nodes by `exact` (rho-delta's point).
+
 Still here, and why:
 - `ERHNodes` holds four `by sorry` nodes (`dedekindZeta_criticalLine`, `heckeCriticalStrip_of_criticalLine`,
   `artinCriticalStrip_of_criticalLine`, `heckeOfDirichlet`); `ERHDoors` and `GoldenDoor` apply them and `RootCheck` imports
