@@ -1,10 +1,10 @@
 -- VENDORED from intake/raw/plans_2026-12-12/glued_genus/Invariance.lean@5319d6615 (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Invariance): the module laid out at Gate A as Plans.Dec12.Invariance, minus the
 -- declarations frozen in [], namespaces {} applied, node theorems renamed `_vendored`.
--- Generator: scripts/pipeline/vendor.py unit65. Do not edit; regenerate.
+-- Generator: scripts/pipeline/vendor.py unit67. Do not edit; regenerate.
 import Vendor.Dec12.FrobBridge
 import Vendor.Dec12.Intertwiner
-import Definitions.Def_U65_FrobBridge
-import Definitions.Def_U65_Intertwiner
+import Definitions.Def_U67_FrobBridge
+import Definitions.Def_U67_Intertwiner
 import Theorems.Thm_RH_GluedGenus_isFrobeniusAt_iff
 import Theorems.Thm_RH_GluedGenus_isOpen_galE
 

@@ -1,9 +1,9 @@
 -- VENDORED from intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean@5319d6615 (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Intertwiner): the module laid out at Gate A as Plans.Dec12.Intertwiner, minus the
--- declarations frozen in ['Def_U65_Intertwiner'], namespaces {} applied, node theorems renamed `_vendored`.
--- Generator: scripts/pipeline/vendor.py unit65. Do not edit; regenerate.
+-- declarations frozen in ['Def_U67_Intertwiner'], namespaces {} applied, node theorems renamed `_vendored`.
+-- Generator: scripts/pipeline/vendor.py unit67. Do not edit; regenerate.
 import Vendor.Dec12.IndexTwo
 import Lib.GaloisRep.Pseudocharacter.SemisimpleReps
-import Definitions.Def_U65_Intertwiner
+import Definitions.Def_U67_Intertwiner
 import Theorems.Thm_RH_GluedGenus_HasGaloisRep_congr
 import Theorems.Thm_RH_GluedGenus_exists_extension_galE
 import Theorems.Thm_RH_GluedGenus_index_galE

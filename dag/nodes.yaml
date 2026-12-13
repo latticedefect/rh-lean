@@ -44853,7 +44853,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `(σ : Ω ≃ₐ[ℚ] Ω) (x : AlgebraicClosure ℚ) : (show AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ from toAbs σ) x = σ x`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.toAbs_apply @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.toAbs_apply @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-toabs-apply
   - id: RH_GluedGenus_mem_primeBelow
@@ -44861,7 +44861,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{A : ValuationSubring Ω} {z : Zbar} : z ∈ primeBelow A ↔ A.valuation (zΩ z) < 1`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.mem_primeBelow @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.mem_primeBelow @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-mem-primebelow
   - id: RH_GluedGenus_zΩ_intCast
@@ -44869,7 +44869,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `(n : ℤ) : zΩ (n : Zbar) = (n : Ω)`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.zΩ_intCast @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.zΩ_intCast @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-z-intcast
   - id: RH_GluedGenus_val_intCast_lt_one_iff
@@ -44877,7 +44877,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{A : ValuationSubring Ω} {v : FinPlace ℚ} (hA : IsPlaceOver A v) (n : ℤ) : A.valuation (n : Ω) < 1 ↔ (n : 𝓞 ℚ) ∈ v.asIdeal`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.val_intCast_lt_one_iff @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.val_intCast_lt_one_iff @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-val-intcast-lt-one-iff
   - id: RH_GluedGenus_under_primeBelow
@@ -44885,7 +44885,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{A : ValuationSubring Ω} {v : FinPlace ℚ} (hA : IsPlaceOver A v) (hp : v.q.Prime) : (primeBelow A).under ℤ = Ideal.span {(v.q : ℤ)}`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.under_primeBelow @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.under_primeBelow @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-under-primebelow
   - id: RH_GluedGenus_isFrobeniusAt_of_isFrob
@@ -44893,7 +44893,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{A : ValuationSubring Ω} {v : FinPlace ℚ} (hA : IsPlaceOver A v) (hp : v.q.Prime) {σ : Ω ≃ₐ[ℚ] Ω} (hσ : IsFrob A v.q σ) : IsFrobeniusAt (toAbs σ) v.q`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.isFrobeniusAt_of_isFrob @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.isFrobeniusAt_of_isFrob @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-isfrobeniusat-of-isfrob
   - id: RH_GluedGenus_chebotarev_frob
@@ -44901,7 +44901,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{W : Set (Field.absoluteGaloisGroup ℚ)} (hW : IsOpen W) (hne : W.Nonempty) (S : Finset ℕ) : ∃ p ∉ S, p.Prime ∧ ∃ σ ∈ W, IsFrobeniusAt σ p`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.chebotarev_frob @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.chebotarev_frob @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-chebotarev-frob
   - id: RH_GluedGenus_trace_eq_of_frob
@@ -44909,7 +44909,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{n ℓ : ℕ} [Fact ℓ.Prime] {a : ℕ → ℚ} {ρ₁ ρ₂ : Field.absoluteGaloisGroup ℚ →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)} {S₁ S₂ : Finset ℕ} (h₁ : Continuous fun σ => (ρ₁ σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (h₂ : Continuous fun σ => (ρ₂ σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (t₁ : ∀ p, p.Prime → p ∉ S₁ → ∀ σ, IsFrobeniusAt σ p → Matrix.trace (ρ₁ σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (t₂ : ∀ p, p.Prime → p ∉ S₂ → ∀ σ, IsFrobeniusAt σ p → Matrix.trace (ρ₂ σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (σ : Field.absoluteGaloisGroup ℚ) : Matrix.trace (ρ₁ σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = Matrix.trace (ρ₂ σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.trace_eq_of_frob @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge) :: RH.GluedGenus.trace_eq_of_frob @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-trace-eq-of-frob
   - id: RH_GluedGenus_conjE_surjective
@@ -44917,7 +44917,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `(hD : 0 < D) (g0 : Field.absoluteGaloisGroup ℚ) : Function.Surjective (conjE hD g0)`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Intertwiner) :: RH.GluedGenus.conjE_surjective @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Intertwiner) :: RH.GluedGenus.conjE_surjective @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-conje-surjective
   - id: RH_GluedGenus_isTraceNondeg_of_span_top
@@ -44925,7 +44925,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{G : Type} [Group G] {r : G →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)} (hirr : Submodule.span (PadicAlgCl ℓ) (Set.range fun g => (r g : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) = ⊤) : IsTraceNondeg r`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Intertwiner) :: RH.GluedGenus.isTraceNondeg_of_span_top @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Intertwiner) :: RH.GluedGenus.isTraceNondeg_of_span_top @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-istracenondeg-of-span-top
   - id: RH_GluedGenus_exists_intertwiner
@@ -44933,7 +44933,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `(hD : 0 < D) (g0 : Field.absoluteGaloisGroup ℚ) (ρ : galE D →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hss : IsTraceNondeg ρ) (ht : ∀ h, (ρ (conjE hD g0 h) : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)).trace = (ρ h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)).trace) : ∃ A : Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ), ∀ h, ρ (conjE hD g0 h) = A * ρ h * A⁻¹`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Intertwiner) :: RH.GluedGenus.exists_intertwiner @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Intertwiner) :: RH.GluedGenus.exists_intertwiner @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-exists-intertwiner
   - id: RH_GluedGenus_exists_B_of_span_top
@@ -44941,7 +44941,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `(hD : 0 < D) {g0 : Field.absoluteGaloisGroup ℚ} (ρ : galE D →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hirr : Submodule.span (PadicAlgCl ℓ) (Set.range fun h => (ρ h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) = ⊤) (A : Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hA : ∀ h, ρ (conjE hD g0 h) = A * ρ h * A⁻¹) : ∃ B : Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ), (∀ h, h ∈ galE D → extendOne ρ (g0 * h * g0⁻¹) = B * extendOne ρ h * B⁻¹) ∧ B * B = extendOne ρ (g0 * g0)`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Intertwiner) :: RH.GluedGenus.exists_B_of_span_top @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Intertwiner) :: RH.GluedGenus.exists_B_of_span_top @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-exists-b-of-span-top
   - id: RH_GluedGenus_exists_extension_of_irreducible
@@ -44949,7 +44949,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `(hD : 0 < D) {g0 : Field.absoluteGaloisGroup ℚ} (hg0 : g0 ∉ galE D) (ρ : galE D →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ : Continuous fun h => (ρ h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (hirr : Submodule.span (PadicAlgCl ℓ) (Set.range fun h => (ρ h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) = ⊤) (ht : ∀ h, (ρ (conjE hD g0 h) : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)).trace = (ρ h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)).trace) : ∃ ρ' : Field.absoluteGaloisGroup ℚ →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ), Continuous (fun σ => (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) ∧ ∀ h : galE D, ρ' h = ρ h`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Intertwiner) :: RH.GluedGenus.exists_extension_of_irreducible @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Intertwiner) :: RH.GluedGenus.exists_extension_of_irreducible @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-exists-extension-of-irreducible
   - id: RH_GluedGenus_isFrobeniusAt_conj
@@ -44957,7 +44957,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{σ : Field.absoluteGaloisGroup ℚ} {p : ℕ} (hp : p.Prime) (hσ : IsFrobeniusAt σ p) (g : Field.absoluteGaloisGroup ℚ) : IsFrobeniusAt (g * σ * g⁻¹) p`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/Invariance.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Invariance) :: RH.GluedGenus.isFrobeniusAt_conj @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Invariance.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/Invariance.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Invariance) :: RH.GluedGenus.isFrobeniusAt_conj @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Invariance.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-isfrobeniusat-conj
   - id: RH_GluedGenus_eq_of_frob_galE
@@ -44965,7 +44965,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{X : Type*} [TopologicalSpace X] [T2Space X] {D : ℕ} {f₁ f₂ : galE D → X} (h₁ : Continuous f₁) (h₂ : Continuous f₂) (S : Finset ℕ) (h : ∀ p, p.Prime → p ∉ S → ∀ σ : galE D, IsFrobeniusAt σ p → f₁ σ = f₂ σ) : f₁ = f₂`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/Invariance.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Invariance) :: RH.GluedGenus.eq_of_frob_galE @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Invariance.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/Invariance.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Invariance) :: RH.GluedGenus.eq_of_frob_galE @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Invariance.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-eq-of-frob-gale
   - id: RH_GluedGenus_trace_conj_invariant
@@ -44973,7 +44973,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{ι : Type} [Fintype ι] [DecidableEq ι] {ℓ D : ℕ} [Fact ℓ.Prime] (hD : 0 < D) (g0 : Field.absoluteGaloisGroup ℚ) (ρ : galE D →* Matrix.GeneralLinearGroup ι (PadicAlgCl ℓ)) (hρ : Continuous fun h => (ρ h : Matrix ι ι (PadicAlgCl ℓ))) (a : ℕ → ℚ) (htr : ∀ p, p.Prime → ¬ p ∣ 2 * D * ℓ → ∀ σ : galE D, IsFrobeniusAt σ p → Matrix.trace (ρ σ : Matrix ι ι (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (h : galE D) : Matrix.trace (ρ (conjE hD g0 h) : Matrix ι ι (PadicAlgCl ℓ)) = Matrix.trace (ρ h : Matrix ι ι (PadicAlgCl ℓ))`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/Invariance.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Invariance) :: RH.GluedGenus.trace_conj_invariant @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Invariance.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/Invariance.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Invariance) :: RH.GluedGenus.trace_conj_invariant @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Invariance.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-trace-conj-invariant
   - id: RH_GluedGenus_exists_extension_of_frob
@@ -44981,7 +44981,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{n ℓ D : ℕ} [Fact ℓ.Prime] (hD : 0 < D) {g0 : Field.absoluteGaloisGroup ℚ} (hg0 : g0 ∉ galE D) (ρ : galE D →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ : Continuous fun h => (ρ h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (hirr : Submodule.span (PadicAlgCl ℓ) (Set.range fun h => (ρ h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) = ⊤) (a : ℕ → ℚ) (htr : ∀ p, p.Prime → ¬ p ∣ 2 * D * ℓ → ∀ σ : galE D, IsFrobeniusAt σ p → Matrix.trace (ρ σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) : ∃ ρ' : Field.absoluteGaloisGroup ℚ →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ), Continuous (fun σ => (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) ∧ ∀ h : galE D, ρ' h = ρ h`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/Invariance.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Invariance) :: RH.GluedGenus.exists_extension_of_frob @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Invariance.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/Invariance.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Invariance) :: RH.GluedGenus.exists_extension_of_frob @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/Invariance.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-exists-extension-of-frob
   - id: RH_GluedGenus_isTraceNondeg_of_span_top'
@@ -44989,7 +44989,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{G : Type} [Group G] {r : G →* Matrix.GeneralLinearGroup n k} (hirr : Submodule.span k (Set.range fun g => (r g : Matrix n n k)) = ⊤) : IsTraceNondeg r`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.isTraceNondeg_of_span_top' @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.isTraceNondeg_of_span_top' @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-istracenondeg-of-span-top
   - id: RH_GluedGenus_sign_of_two_extensions
@@ -44997,7 +44997,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `[Nonempty n] {G : Type} [Group G] (K : Subgroup G) (hK : K.index = 2) (r₁ r₂ : G →* Matrix.GeneralLinearGroup n k) (hirr : Submodule.span k (Set.range fun κ : K => (r₁ κ : Matrix n n k)) = ⊤) (hss : IsTraceNondeg (r₂.comp K.subtype)) (ht : ∀ κ : K, (r₂ κ : Matrix n n k).trace = (r₁ κ : Matrix n n k).trace) : ∃ c : k, c * c = 1 ∧ ∀ σ, σ ∉ K → (r₂ σ : Matrix n n k).trace = c * (r₁ σ : Matrix n n k).trace`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.sign_of_two_extensions @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.sign_of_two_extensions @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-sign-of-two-extensions
   - id: RH_GluedGenus_exists_trace_ne_zero_of_span
@@ -45005,7 +45005,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `[Nonempty n] {G : Type} [Group G] (r : G →* Matrix.GeneralLinearGroup n k) (K : Subgroup G) (hirr : Submodule.span k (Set.range fun κ : K => (r κ : Matrix n n k)) = ⊤) (x : G) : ∃ κ : K, (r (x * κ) : Matrix n n k).trace ≠ 0`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.exists_trace_ne_zero_of_span @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.exists_trace_ne_zero_of_span @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-exists-trace-ne-zero-of-span
   - id: RH_GluedGenus_eq_of_frob_open
@@ -45013,7 +45013,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{X : Type*} [TopologicalSpace X] [T2Space X] {U : Subgroup (Field.absoluteGaloisGroup ℚ)} (hU : IsOpen (U : Set (Field.absoluteGaloisGroup ℚ))) {f₁ f₂ : U → X} (h₁ : Continuous f₁) (h₂ : Continuous f₂) (S : Finset ℕ) (h : ∀ p, p.Prime → p ∉ S → ∀ σ : U, IsFrobeniusAt σ p → f₁ σ = f₂ σ) : f₁ = f₂`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.eq_of_frob_open @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.eq_of_frob_open @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-eq-of-frob-open
   - id: RH_GluedGenus_sign_choice_two_fields
@@ -45021,7 +45021,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{n ℓ D D' : ℕ} [Fact ℓ.Prime] (hn : 0 < n) (hD : 0 < D) (hD' : 0 < D') (ρt : Field.absoluteGaloisGroup ℚ →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρt : Continuous fun σ => (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (ρ' : galE D' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ' : Continuous fun h => (ρ' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (a : ℕ → ℚ) (htr : ∀ p, p.Prime → ¬ p ∣ 2 * D * ℓ → ∀ σ, σ ∈ galE D → IsFrobeniusAt σ p → Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (htr' : ∀ p, p.Prime → ¬ p ∣ 2 * D' * ℓ → ∀ σ : galE D', IsFrobeniusAt σ p → Matrix.trace (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (hK : ((galE D).subgroupOf (galE D')).index = 2) (hirr : Submodule.span (PadicAlgCl ℓ) (Set.range fun κ : (galE D).subgroupOf (galE D') => (ρt ((κ : galE D') : Field.absoluteGaloisGroup ℚ) : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) = ⊤) (hss : IsTraceNondeg (ρ'.comp ((galE D).subgroupOf (galE D')).subtype)) : ∃ c : PadicAlgCl ℓ, c * c = 1 ∧ ∀ σ : galE D', (σ : Field.absoluteGaloisGroup ℚ) ∉ galE D → Matrix.trace (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = c * Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.sign_choice_two_fields @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.sign_choice_two_fields @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-sign-choice-two-fields
   - id: RH_GluedGenus_trace_eq_two_fields
@@ -45029,7 +45029,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{n ℓ D' D'' : ℕ} [Fact ℓ.Prime] (hD' : 0 < D') (hD'' : 0 < D'') (ρ' : galE D' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ' : Continuous fun h => (ρ' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (ρ'' : galE D'' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ'' : Continuous fun h => (ρ'' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (a : ℕ → ℚ) (htr' : ∀ p, p.Prime → ¬ p ∣ 2 * D' * ℓ → ∀ σ : galE D', IsFrobeniusAt σ p → Matrix.trace (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (htr'' : ∀ p, p.Prime → ¬ p ∣ 2 * D'' * ℓ → ∀ σ : galE D'', IsFrobeniusAt σ p → Matrix.trace (ρ'' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (σ : Field.absoluteGaloisGroup ℚ) (h' : σ ∈ galE D') (h'' : σ ∈ galE D'') : Matrix.trace (ρ' ⟨σ, h'⟩ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = Matrix.trace (ρ'' ⟨σ, h''⟩ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.trace_eq_two_fields @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.trace_eq_two_fields @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-trace-eq-two-fields
   - id: RH_GluedGenus_trace_eq_zero_of_sign_ne
@@ -45037,7 +45037,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{n ℓ D D' D'' : ℕ} [Fact ℓ.Prime] (hD' : 0 < D') (hD'' : 0 < D'') (ρt : Field.absoluteGaloisGroup ℚ →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (ρ' : galE D' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ' : Continuous fun h => (ρ' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (ρ'' : galE D'' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ'' : Continuous fun h => (ρ'' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (a : ℕ → ℚ) (htr' : ∀ p, p.Prime → ¬ p ∣ 2 * D' * ℓ → ∀ σ : galE D', IsFrobeniusAt σ p → Matrix.trace (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (htr'' : ∀ p, p.Prime → ¬ p ∣ 2 * D'' * ℓ → ∀ σ : galE D'', IsFrobeniusAt σ p → Matrix.trace (ρ'' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (c' c'' : PadicAlgCl ℓ) (hc' : ∀ σ : galE D', (σ : Field.absoluteGaloisGroup ℚ) ∉ galE D → Matrix.trace (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = c' * Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (hc'' : ∀ σ : galE D'', (σ : Field.absoluteGaloisGroup ℚ) ∉ galE D → Matrix.trace (ρ'' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = c'' * Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (hne : c' ≠ c'') (σ : Field.absoluteGaloisGroup ℚ) (h' : σ ∈ galE D') (h'' : σ ∈ galE D'') (hσ : σ ∉ galE D) : Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = 0`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.trace_eq_zero_of_sign_ne @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.trace_eq_zero_of_sign_ne @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-trace-eq-zero-of-sign-ne
   - id: RH_GluedGenus_sign_eq_of_span_three
@@ -45045,7 +45045,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{n ℓ D D' D'' : ℕ} [Fact ℓ.Prime] (hn : 0 < n) (hD' : 0 < D') (hD'' : 0 < D'') (ρt : Field.absoluteGaloisGroup ℚ →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (ρ' : galE D' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ' : Continuous fun h => (ρ' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (ρ'' : galE D'' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ'' : Continuous fun h => (ρ'' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (a : ℕ → ℚ) (htr' : ∀ p, p.Prime → ¬ p ∣ 2 * D' * ℓ → ∀ σ : galE D', IsFrobeniusAt σ p → Matrix.trace (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (htr'' : ∀ p, p.Prime → ¬ p ∣ 2 * D'' * ℓ → ∀ σ : galE D'', IsFrobeniusAt σ p → Matrix.trace (ρ'' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (c' c'' : PadicAlgCl ℓ) (hc' : ∀ σ : galE D', (σ : Field.absoluteGaloisGroup ℚ) ∉ galE D → Matrix.trace (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = c' * Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (hc'' : ∀ σ : galE D'', (σ : Field.absoluteGaloisGroup ℚ) ∉ galE D → Matrix.trace (ρ'' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = c'' * Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (x : Field.absoluteGaloisGroup ℚ) (hx' : x ∈ galE D') (hx'' : x ∈ galE D'') (hx : x ∉ galE D) (hirr : Submodule.span (PadicAlgCl ℓ) (Set.range fun κ : (galE D ⊓ galE D' ⊓ galE D'' : Subgroup (Field.absoluteGaloisGroup ℚ)) => (ρt κ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) = ⊤) : c' = c''`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.sign_eq_of_span_three @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.sign_eq_of_span_three @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-sign-eq-of-span-three
   - id: RH_GluedGenus_mem_galE_iff
@@ -45053,7 +45053,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{D : ℕ} {σ : Field.absoluteGaloisGroup ℚ} : σ ∈ galE D ↔ σ • sqrtNeg D = sqrtNeg D`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.mem_galE_iff @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.mem_galE_iff @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-mem-gale-iff
   - id: RH_GluedGenus_smul_sqrtNeg
@@ -45061,7 +45061,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `(σ : Field.absoluteGaloisGroup ℚ) (D : ℕ) : σ • sqrtNeg D = sqrtNeg D ∨ σ • sqrtNeg D = -sqrtNeg D`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.smul_sqrtNeg @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.smul_sqrtNeg @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-smul-sqrtneg
   - id: RH_GluedGenus_smul_sqrtNeg_of_not_mem
@@ -45069,7 +45069,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{D : ℕ} {σ : Field.absoluteGaloisGroup ℚ} (h : σ ∉ galE D) : σ • sqrtNeg D = -sqrtNeg D`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.smul_sqrtNeg_of_not_mem @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.smul_sqrtNeg_of_not_mem @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-smul-sqrtneg-of-not-mem
   - id: RH_GluedGenus_mem_galE_of_mul
@@ -45077,7 +45077,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{D D' D'' D''' s : ℕ} (hs : D * D' * D'' = s ^ 2 * D''') (hs0 : s ≠ 0) (σ : Field.absoluteGaloisGroup ℚ) (h : (σ • sqrtNeg D) * (σ • sqrtNeg D') * (σ • sqrtNeg D'') = sqrtNeg D * sqrtNeg D' * sqrtNeg D'') : σ ∈ galE D'''`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.mem_galE_of_mul @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.mem_galE_of_mul @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-mem-gale-of-mul
   - id: RH_GluedGenus_range_inf_eq_range_subgroupOf
@@ -45085,7 +45085,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{G α : Type*} [Group G] (f : G → α) (H H' : Subgroup G) : Set.range (fun κ : (H ⊓ H' : Subgroup G) => f κ) = Set.range (fun κ : H.subgroupOf H' => f ((κ : H') : G))`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.range_inf_eq_range_subgroupOf @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.range_inf_eq_range_subgroupOf @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-range-inf-eq-range-subgroupof
   - id: RH_GluedGenus_sign_eq_four_fields
@@ -45093,7 +45093,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{n ℓ D D' D'' D''' s : ℕ} [Fact ℓ.Prime] (hn : 0 < n) (hD : 0 < D) (hD' : 0 < D') (hD'' : 0 < D'') (hs : D * D' * D'' = s ^ 2 * D''') (ρt : Field.absoluteGaloisGroup ℚ →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (ρ' : galE D' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ' : Continuous fun h => (ρ' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (ρ'' : galE D'' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ'' : Continuous fun h => (ρ'' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (ρ''' : galE D''' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ''' : Continuous fun h => (ρ''' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (a : ℕ → ℚ) (htr' : ∀ p, p.Prime → ¬ p ∣ 2 * D' * ℓ → ∀ σ : galE D', IsFrobeniusAt σ p → Matrix.trace (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (htr'' : ∀ p, p.Prime → ¬ p ∣ 2 * D'' * ℓ → ∀ σ : galE D'', IsFrobeniusAt σ p → Matrix.trace (ρ'' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (htr''' : ∀ p, p.Prime → ¬ p ∣ 2 * D''' * ℓ → ∀ σ : galE D''', IsFrobeniusAt σ p → Matrix.trace (ρ''' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (c' c'' c''' : PadicAlgCl ℓ) (hc' : ∀ σ : galE D', (σ : Field.absoluteGaloisGroup ℚ) ∉ galE D → Matrix.trace (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = c' * Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (hc'' : ∀ σ : galE D'', (σ : Field.absoluteGaloisGroup ℚ) ∉ galE D → Matrix.trace (ρ'' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = c'' * Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (hc''' : ∀ σ : galE D''', (σ : Field.absoluteGaloisGroup ℚ) ∉ galE D → Matrix.trace (ρ''' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = c''' * Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (x : Field.absoluteGaloisGroup ℚ) (hx' : x ∈ galE D') (hx'' : x ∈ galE D'') (hx : x ∉ galE D) (hirr' : Submodule.span (PadicAlgCl ℓ) (Set.range fun κ : (galE D).subgroupOf (galE D') => (ρt ((κ : galE D') : Field.absoluteGaloisGroup ℚ) : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) = ⊤) (hirr'' : Submodule.span (PadicAlgCl ℓ) (Set.range fun κ : (galE D).subgroupOf (galE D'') => (ρt ((κ : galE D'') : Field.absoluteGaloisGroup ℚ) : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) = ⊤) : c' = c''`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.sign_eq_four_fields @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.sign_eq_four_fields @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-sign-eq-four-fields
   - id: RH_GluedGenus_eq_of_isSquare_mul
@@ -45101,7 +45101,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{D D' : ℕ} (hD : Squarefree D) (hD' : Squarefree D') (h : IsSquare (D * D')) : D = D'`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.eq_of_isSquare_mul @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.eq_of_isSquare_mul @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-eq-of-issquare-mul
   - id: RH_GluedGenus_exists_smul_ne_of_sq
@@ -45109,7 +45109,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{z : AlgebraicClosure ℚ} {q : ℚ} (hz : z ^ 2 = algebraMap ℚ (AlgebraicClosure ℚ) q) (hq : ¬ IsSquare q) : ∃ σ : Field.absoluteGaloisGroup ℚ, σ • z ≠ z`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.exists_smul_ne_of_sq @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.exists_smul_ne_of_sq @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-exists-smul-ne-of-sq
   - id: RH_GluedGenus_smul_sqrtNeg_eq_ite
@@ -45117,7 +45117,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `(σ : Field.absoluteGaloisGroup ℚ) (D : ℕ) : σ • sqrtNeg D = (if σ ∈ galE D then 1 else -1) * sqrtNeg D`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.smul_sqrtNeg_eq_ite @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.smul_sqrtNeg_eq_ite @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-smul-sqrtneg-eq-ite
   - id: RH_GluedGenus_smul_sqrtNeg_mul_of_iff
@@ -45125,7 +45125,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{D D' : ℕ} {σ : Field.absoluteGaloisGroup ℚ} (h : σ ∈ galE D ↔ σ ∈ galE D') : σ • (sqrtNeg D * sqrtNeg D') = sqrtNeg D * sqrtNeg D'`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.smul_sqrtNeg_mul_of_iff @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.smul_sqrtNeg_mul_of_iff @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-smul-sqrtneg-mul-of-iff
   - id: RH_GluedGenus_smul_sqrtNeg_mul_mul_of_iff
@@ -45133,7 +45133,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{D D' D'' : ℕ} {σ : Field.absoluteGaloisGroup ℚ} (h : σ ∈ galE D ↔ (σ ∈ galE D' ↔ σ ∈ galE D'')) : σ • (sqrtNeg D * sqrtNeg D' * sqrtNeg D'') = sqrtNeg D * sqrtNeg D' * sqrtNeg D''`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.smul_sqrtNeg_mul_mul_of_iff @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.smul_sqrtNeg_mul_mul_of_iff @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-smul-sqrtneg-mul-mul-of-iff
   - id: RH_GluedGenus_exists_not_three
@@ -45141,7 +45141,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{G : Type*} [Group G] (P Q R : G → Prop) (hP : ∀ g h, P (g * h) ↔ (P g ↔ P h)) (hQ : ∀ g h, Q (g * h) ↔ (Q g ↔ Q h)) (hR : ∀ g h, R (g * h) ↔ (R g ↔ R h)) {a b c s : G} (ha : ¬ P a) (hb : ¬ Q b) (hc : ¬ R c) (hs : ¬ (P s ↔ (Q s ↔ R s))) : ∃ x, ¬ P x ∧ ¬ Q x ∧ ¬ R x`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.exists_not_three @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.exists_not_three @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-exists-not-three
   - id: RH_GluedGenus_exists_mem_galE_not_mem
@@ -45149,7 +45149,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{D D' D'' : ℕ} (hD : 0 < D) (hD' : 0 < D') (hD'' : 0 < D'') (h1 : ¬ IsSquare (D * D')) (h2 : ¬ IsSquare (D * D'')) : ∃ x, x ∈ galE D' ∧ x ∈ galE D'' ∧ x ∉ galE D`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.exists_mem_galE_not_mem @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.exists_mem_galE_not_mem @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-exists-mem-gale-not-mem
   - id: RH_GluedGenus_exists_mem_galE_not_mem_of_squarefree
@@ -45157,7 +45157,7 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{D D' D'' : ℕ} (hD : Squarefree D) (hD' : Squarefree D') (hD'' : Squarefree D'') (h1 : D ≠ D') (h2 : D ≠ D'') : ∃ x, x ∈ galE D' ∧ x ∈ galE D'' ∧ x ∉ galE D`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.exists_mem_galE_not_mem_of_squarefree @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.exists_mem_galE_not_mem_of_squarefree @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-exists-mem-gale-not-mem-of-squarefree
   - id: RH_GluedGenus_sign_choice_pair
@@ -45165,6 +45165,6 @@ nodes:
     tier: Theorem
     statement: >-
       Lean statement: `{n ℓ D D' D'' D''' s : ℕ} [Fact ℓ.Prime] (hn : 0 < n) (hD : 0 < D) (hD' : 0 < D') (hD'' : 0 < D'') (hs : D * D' * D'' = s ^ 2 * D''') (ρt : Field.absoluteGaloisGroup ℚ →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρt : Continuous fun σ => (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (a : ℕ → ℚ) (htr : ∀ p, p.Prime → ¬ p ∣ 2 * D * ℓ → ∀ σ, σ ∈ galE D → IsFrobeniusAt σ p → Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (ρ' : galE D' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ' : Continuous fun h => (ρ' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (htr' : ∀ p, p.Prime → ¬ p ∣ 2 * D' * ℓ → ∀ σ : galE D', IsFrobeniusAt σ p → Matrix.trace (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (hK' : ((galE D).subgroupOf (galE D')).index = 2) (hirr' : Submodule.span (PadicAlgCl ℓ) (Set.range fun κ : (galE D).subgroupOf (galE D') => (ρt ((κ : galE D') : Field.absoluteGaloisGroup ℚ) : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) = ⊤) (hss' : IsTraceNondeg (ρ'.comp ((galE D).subgroupOf (galE D')).subtype)) (ρ'' : galE D'' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ'' : Continuous fun h => (ρ'' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (htr'' : ∀ p, p.Prime → ¬ p ∣ 2 * D'' * ℓ → ∀ σ : galE D'', IsFrobeniusAt σ p → Matrix.trace (ρ'' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (hK'' : ((galE D).subgroupOf (galE D'')).index = 2) (hirr'' : Submodule.span (PadicAlgCl ℓ) (Set.range fun κ : (galE D).subgroupOf (galE D'') => (ρt ((κ : galE D'') : Field.absoluteGaloisGroup ℚ) : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) = ⊤) (hss'' : IsTraceNondeg (ρ''.comp ((galE D).subgroupOf (galE D'')).subtype)) (ρ''' : galE D''' →* Matrix.GeneralLinearGroup (Fin n) (PadicAlgCl ℓ)) (hρ''' : Continuous fun h => (ρ''' h : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) (htr''' : ∀ p, p.Prime → ¬ p ∣ 2 * D''' * ℓ → ∀ σ : galE D''', IsFrobeniusAt σ p → Matrix.trace (ρ''' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = algebraMap ℚ (PadicAlgCl ℓ) (a p)) (hK''' : ((galE D).subgroupOf (galE D''')).index = 2) (hirr''' : Submodule.span (PadicAlgCl ℓ) (Set.range fun κ : (galE D).subgroupOf (galE D''') => (ρt ((κ : galE D''') : Field.absoluteGaloisGroup ℚ) : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) = ⊤) (hss''' : IsTraceNondeg (ρ'''.comp ((galE D).subgroupOf (galE D''')).subtype)) (hsq' : ¬ IsSquare (D * D')) (hsq'' : ¬ IsSquare (D * D'')) : ∃ c : PadicAlgCl ℓ, c * c = 1 ∧ (∀ σ : galE D', (σ : Field.absoluteGaloisGroup ℚ) ∉ galE D → Matrix.trace (ρ' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = c * Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ))) ∧ (∀ σ : galE D'', (σ : Field.absoluteGaloisGroup ℚ) ∉ galE D → Matrix.trace (ρ'' σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)) = c * Matrix.trace (ρt σ : Matrix (Fin n) (Fin n) (PadicAlgCl ℓ)))`.
-    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.sign_choice_pair @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit65)"
+    source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.sign_choice_pair @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-sign-choice-pair

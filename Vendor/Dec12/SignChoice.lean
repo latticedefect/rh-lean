@@ -1,6 +1,6 @@
 -- VENDORED from intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean@5319d6615 (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice): the module laid out at Gate A as Plans.Dec12.SignChoice, minus the
 -- declarations frozen in [], namespaces {} applied, node theorems renamed `_vendored`.
--- Generator: scripts/pipeline/vendor.py unit65. Do not edit; regenerate.
+-- Generator: scripts/pipeline/vendor.py unit67. Do not edit; regenerate.
 import Vendor.Dec12.Invariance
 import Theorems.Thm_RH_GluedGenus_index_galE
 import Theorems.Thm_RH_GluedGenus_isOpen_galE

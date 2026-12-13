@@ -1,0 +1,136 @@
+{
+ "unit": "unit67",
+ "why": "Tom 2026-12-13 ('no move from intake in the theory everything', 'lets start wrapping up and getting everything commited and into the dag'): unit 65 files the glued genus's descent (FrobBridge, Intertwiner, Invariance, SignChoice) on unit 64 and the grh-compact library in the tree, so the Chebotarev bridge, the intertwiner, the trace invariance and the sign choice are statements of the DAG.",
+ "tom": "Tom 2026-12-13: 'lets start wrapping up and getting everything commited and into the dag'",
+ "source_root": "intake/raw",
+ "namespace_renames": {},
+ "triage": [],
+ "drop": [
+  "IN_DAG",
+  "IN_MATHLIB",
+  "COPY"
+ ],
+ "import_units": [
+  "unit64"
+ ],
+ "import_bundles": [
+  "Def_U64_AlgebraicCurve_Divisor_correspondence_single",
+  "Def_U64_BrandtGenus",
+  "Def_U64_CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring",
+  "Def_U64_Congruence691",
+  "Def_U64_Cyclotomic16",
+  "Def_U64_Def_ModularCurve_PlaceWidthChar",
+  "Def_U64_Designs",
+  "Def_U64_E8Holonomy",
+  "Def_U64_ErgoBand",
+  "Def_U64_EvenOddTrace",
+  "Def_U64_GenusHalfStep",
+  "Def_U64_GluedGenus",
+  "Def_U64_HconvCore",
+  "Def_U64_HeckeMatch",
+  "Def_U64_HolonomyTrace",
+  "Def_U64_IndexTwo",
+  "Def_U64_KerrOrbits",
+  "Def_U64_Ladder",
+  "Def_U64_LatchClose",
+  "Def_U64_LatticeClasses",
+  "Def_U64_ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero",
+  "Def_U64_ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC",
+  "Def_U64_ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt",
+  "Def_U64_ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd",
+  "Def_U64_ModularCurve_frobeniusQuadratic_JZero",
+  "Def_U64_ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof",
+  "Def_U64_ModularCurve_heckeAlphaCIntegral_unconditional",
+  "Def_U64_ModularCurve_heckeBetaCIntegral_unconditional",
+  "Def_U64_ModularCurve_heckeOperatorsCommuteBar",
+  "Def_U64_ModularCurve_kroneckerCongruence",
+  "Def_U64_ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces",
+  "Def_U64_ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime",
+  "Def_U64_ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime",
+  "Def_U64_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull",
+  "Def_U64_ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt",
+  "Def_U64_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar",
+  "Def_U64_ModularCurve_ssPlaces_finite",
+  "Def_U64_MyersPerry",
+  "Def_U64_OAIStatements",
+  "Def_U64_OctGenus",
+  "Def_U64_PhaseIndependence",
+  "Def_U64_RamanujanFromWeil",
+  "Def_U64_RamanujanOfToric",
+  "Def_U64_Rank16Count",
+  "Def_U64_Rank16Defs",
+  "Def_U64_Rank16Reduction",
+  "Def_U64_SSGenus",
+  "Def_U64_TowerDoors",
+  "Def_U64_TraceConcentration",
+  "Def_U64_TraceDoubling",
+  "Def_U64_UnitaryTransfer",
+  "Def_U64_ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat",
+  "Def_U64_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure",
+  "Def_U64_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed",
+  "Def_U64_WalkEntropy",
+  "Def_U64_WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder"
+ ],
+ "extra_build": [
+  "work_unit64/w/build"
+ ],
+ "bundle_prefix": "Def_U67_",
+ "chapter": "c69_unit67_descent",
+ "title": "Unit 67: the descent of the glued genus (2026-12-13)",
+ "intro": "From intake/raw: plans\\_2026-12-12/glued\\_genus (FrobBridge, Intertwiner, Invariance, SignChoice), on unit 64 and the grh-compact library: Chebotarev in the Frobenius form of the genus, the intertwiner of two extensions, the invariance of the trace under conjugation, and the sign choice for the quadratic descent.",
+ "files": [
+  {
+   "module": "Plans.Dec12.FrobBridge",
+   "file": "plans_2026-12-12/glued_genus/FrobBridge.lean",
+   "why": "plans 2026-12-12/glued genus: FrobBridge",
+   "source_patches": [
+    {
+     "name": "import GluedGenus",
+     "old": "import GluedGenus\n",
+     "new": "import Plans.Dec12.GluedGenus\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.Intertwiner",
+   "file": "plans_2026-12-12/glued_genus/Intertwiner.lean",
+   "why": "plans 2026-12-12/glued genus: Intertwiner",
+   "source_patches": [
+    {
+     "name": "import IndexTwo",
+     "old": "import IndexTwo\n",
+     "new": "import Plans.Dec12.IndexTwo\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.Invariance",
+   "file": "plans_2026-12-12/glued_genus/Invariance.lean",
+   "why": "plans 2026-12-12/glued genus: Invariance",
+   "source_patches": [
+    {
+     "name": "import FrobBridge",
+     "old": "import FrobBridge\n",
+     "new": "import Plans.Dec12.FrobBridge\n"
+    },
+    {
+     "name": "import Intertwiner",
+     "old": "import Intertwiner\n",
+     "new": "import Plans.Dec12.Intertwiner\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.SignChoice",
+   "file": "plans_2026-12-12/glued_genus/SignChoice.lean",
+   "why": "plans 2026-12-12/glued genus: SignChoice",
+   "source_patches": [
+    {
+     "name": "import Invariance",
+     "old": "import Invariance\n",
+     "new": "import Plans.Dec12.Invariance\n"
+    }
+   ]
+  }
+ ]
+}

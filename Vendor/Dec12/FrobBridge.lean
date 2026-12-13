@@ -1,9 +1,9 @@
 -- VENDORED from intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean@5319d6615 (whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge): the module laid out at Gate A as Plans.Dec12.FrobBridge, minus the
--- declarations frozen in ['Def_U65_FrobBridge'], namespaces {} applied, node theorems renamed `_vendored`.
--- Generator: scripts/pipeline/vendor.py unit65. Do not edit; regenerate.
+-- declarations frozen in ['Def_U67_FrobBridge'], namespaces {} applied, node theorems renamed `_vendored`.
+-- Generator: scripts/pipeline/vendor.py unit67. Do not edit; regenerate.
 import Vendor.Dec12.GluedGenus
 import Lib.ClassField.Chebotarev.FrobeniusFilter
-import Definitions.Def_U65_FrobBridge
+import Definitions.Def_U67_FrobBridge
 import Theorems.Thm_RH_GluedGenus_algebraMap_restrictToZbar
 import Theorems.Thm_RH_GluedGenus_isFrobeniusAt_iff
 

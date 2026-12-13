@@ -1,13 +1,13 @@
 -- GENERATED statement from intake/raw/plans_2026-12-12/glued_genus/Invariance.lean@5319d6615 (whole file; commit 5319d6615, plans 2026-12-12/glued genus: Invariance) :: RH.GluedGenus.trace_conj_invariant
 -- (intake copy intake/raw/plans_2026-12-12/glued_genus/Invariance.lean; laid out at the pin as module Plans.Dec12.Invariance = config preamble + the copy with its recorded source patches).
--- Generator: scripts/pipeline/stubs_plan.py --units unit65 (Stage 2 spans; no namespace renames).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit67 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
 import P2M.Util
 import Solutions.S_RH_GluedGenus_trace_conj_invariant
 import Definitions.Def_U64_GluedGenus
 import Definitions.Def_U64_UnitaryTransfer
-import Definitions.Def_U65_Intertwiner
+import Definitions.Def_U67_Intertwiner
 import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Algebra.Field.Defs
