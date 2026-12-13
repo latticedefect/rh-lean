@@ -292,7 +292,7 @@ omit [Nonempty S] in
 lemma normalizedMeasure_map {A : Type*} [MeasurableSpace A] (μ : Measure S)
     {f : S → A} (hf : Measurable f) :
     (normalizedMeasure μ).map f = normalizedMeasure (μ.map f) := by
-  simp only [normalizedMeasure,Measure.map_smul _ hf.aemeasurable,
+  simp only [normalizedMeasure,Measure.map_smul _ _ f,  -- PORT: their `Measure.map_smul _ hf.aemeasurable`; their map_smul takes (c) {μ} {f} (hf : AEMeasurable f μ), ours (c) (μ) (f) and no hypothesis (our Measure.map is 0 off AEMeasurable f)
     Measure.map_apply hf MeasurableSet.univ,Set.preimage_univ]
 
 omit [Nonempty S] in

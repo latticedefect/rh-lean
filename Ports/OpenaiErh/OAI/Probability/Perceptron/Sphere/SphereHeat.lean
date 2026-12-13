@@ -59,9 +59,9 @@ lemma integral_exp_inner_stdGaussian {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (v : E) (a : ℝ) : (∫ x, Real.exp (a*inner ℝ v x) ∂stdGaussian E)=
       Real.exp (a^2*‖v‖^2/2) := by
-  have H := mgf_gaussianReal
+  have H := mgf_gaussianReal (HasLaw.map_eq  -- PORT: their mgf_gaussianReal takes (hX : HasLaw X (gaussianReal μ v) p), ours (hX : p.map X = gaussianReal μ v); their HasLaw pair is kept and its map_eq passed
     ⟨(innerSL ℝ v).continuous.measurable.aemeasurable,
-      IsGaussian.map_eq_gaussianReal (μ := stdGaussian E) (innerSL ℝ v)⟩ a
+      IsGaussian.map_eq_gaussianReal (μ := stdGaussian E) (innerSL ℝ v)⟩) a  -- PORT: closes `(HasLaw.map_eq`
   simp only [integral_strongDual_stdGaussian,variance_dual_stdGaussian,innerSL_apply_norm,Real.coe_toNNReal (‖v‖^2) (sq_nonneg ‖v‖),zero_mul,zero_add] at H
   change (∫ x, Real.exp (a*inner ℝ v x) ∂stdGaussian E)=Real.exp (‖v‖^2*a^2/2) at H
   convert H using 1

@@ -53,7 +53,7 @@ lemma unitSphereLaw_isometry_preserving {N : ℕ} (e : Spin N ≃ₗᵢ[ℝ] Spi
     MeasurePreserving (sphereIsometryMap e) (unitSphereLaw N) (unitSphereLaw N) := by
   refine ⟨sphereIsometryMap_measurable e,?_⟩
   unfold unitSphereLaw
-  rw [Measure.map_smul _ (sphereIsometryMap_measurable e).aemeasurable,
+  rw [Measure.map_smul _ _ (sphereIsometryMap e),  -- PORT: their `Measure.map_smul _ (sphereIsometryMap_measurable e).aemeasurable`; their map_smul takes (c) {μ} {f} (hf : AEMeasurable f μ), ours (c) (μ) (f) and no hypothesis (our Measure.map is 0 off AEMeasurable f)
     (sphereIsometryMap_preserving e).map_eq]
 
 lemma sphereLaw_isometry_preserving {N : ℕ} (e : Spin N ≃ₗᵢ[ℝ] Spin N) :

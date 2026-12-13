@@ -11,3 +11,17 @@ error: Ports/OpenaiErh/OAI/Probability/Perceptron/Sphere/SphereIsometryMap.lean:
 error: Lean exited with code 1
 - OAI.Probability.Perceptron.Sphere.SphereIsometryMap
 error: build failed
+== OAI.Probability.Perceptron.Sphere.SphereHeat (lake exit 1)
+✖ [8724/8725] Building OAI.Probability.Perceptron.Sphere.SphereHeat (5.9s)
+error: Ports/OpenaiErh/OAI/Probability/Perceptron/Sphere/SphereHeat.lean:63:4: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided
+error: Ports/OpenaiErh/OAI/Probability/Perceptron/Sphere/SphereHeat.lean:61:32: unsolved goals
+error: Lean exited with code 1
+- OAI.Probability.Perceptron.Sphere.SphereHeat
+error: build failed
+== OAI.Probability.Perceptron.Variational.MarkedTotalBiasedLaw (lake exit 1)
+✖ [8732/8732] Building OAI.Probability.Perceptron.Variational.MarkedTotalBiasedLaw (7.1s)
+error: Ports/OpenaiErh/OAI/Probability/Perceptron/Variational/MarkedTotalBiasedLaw.lean:295:50: Application type mismatch: The argument
+error: Ports/OpenaiErh/OAI/Probability/Perceptron/Variational/MarkedTotalBiasedLaw.lean:294:65: unsolved goals
+error: Lean exited with code 1
+- OAI.Probability.Perceptron.Variational.MarkedTotalBiasedLaw
+error: build failed

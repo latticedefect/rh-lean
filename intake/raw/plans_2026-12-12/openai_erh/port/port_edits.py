@@ -147,6 +147,15 @@ EDITS = [
     ('OAI/Probability/Perceptron/Cascade/PoissonLaplace.lean',
      "  unfold countablePoissonLaw\n  infer_instance\n",
      "  unfold countablePoissonLaw\n  rw [Measure.isProbabilityMeasure_map_iff measureSum_measurable.aemeasurable]  -- PORT: their pin has an unconditional instance IsProbabilityMeasure (map f μ) (their Measure.map is a Dirac measure when f is not AEMeasurable and μ ≠ 0); ours is 0 there and needs AEMeasurable f μ, here from this file's measureSum_measurable\n  infer_instance\n"),
+    ('OAI/Probability/Perceptron/Sphere/SphereIsometryMap.lean',
+     "  rw [Measure.map_smul _ (sphereIsometryMap_measurable e).aemeasurable,\n",
+     "  rw [Measure.map_smul _ _ (sphereIsometryMap e),  -- PORT: their `Measure.map_smul _ (sphereIsometryMap_measurable e).aemeasurable`; their map_smul takes (c) {μ} {f} (hf : AEMeasurable f μ), ours (c) (μ) (f) and no hypothesis (our Measure.map is 0 off AEMeasurable f)\n"),
+    ('OAI/Probability/Perceptron/Variational/MarkedTotalBiasedLaw.lean',
+     "  simp only [normalizedMeasure,Measure.map_smul _ hf.aemeasurable,\n",
+     "  simp only [normalizedMeasure,Measure.map_smul _ _ f,  -- PORT: their `Measure.map_smul _ hf.aemeasurable`; their map_smul takes (c) {μ} {f} (hf : AEMeasurable f μ), ours (c) (μ) (f) and no hypothesis (our Measure.map is 0 off AEMeasurable f)\n"),
+    ('OAI/Probability/Perceptron/Sphere/SphereHeat.lean',
+     "  have H := mgf_gaussianReal\n    ⟨(innerSL ℝ v).continuous.measurable.aemeasurable,\n      IsGaussian.map_eq_gaussianReal (μ := stdGaussian E) (innerSL ℝ v)⟩ a\n",
+     "  have H := mgf_gaussianReal (HasLaw.map_eq  -- PORT: their mgf_gaussianReal takes (hX : HasLaw X (gaussianReal μ v) p), ours (hX : p.map X = gaussianReal μ v); their HasLaw pair is kept and its map_eq passed\n    ⟨(innerSL ℝ v).continuous.measurable.aemeasurable,\n      IsGaussian.map_eq_gaussianReal (μ := stdGaussian E) (innerSL ℝ v)⟩) a  -- PORT: closes `(HasLaw.map_eq`\n"),
 ]
 IMP = re.compile(r'^((?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?)(\S+)(.*)$')
 def exists(mod):

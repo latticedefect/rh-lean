@@ -104,4 +104,38 @@ restartable and writes `build_status.txt`, `build_times.tsv` and `build_failures
    `-- PORT:` lines. Their `OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound : ArithmeticBound` depends on
    axioms `[propext, Classical.choice, Quot.sound]` (`.lake/oai_port_scratch/CheckArith.lean`). The first attempt ran 10
    jobs and the machine ran out of memory, with other sessions building too. `build.py` is now run with 4 jobs.
-5. `GainLowerBound`: not started. 557 files; three of the compile-time-code files are in its cone.
+5. **`GainLowerBound`: discharged in the tree.** Its cone (557 files, 559 modules with the two shims) builds 559/559 in
+   the tree's lean_lib `OAIPort` (see "In the tree"). Their `OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound :
+   GainLowerBound` depends on axioms `[propext, Classical.choice, Quot.sound]` (`Axioms.lean`, `axioms.out`, run with
+   `lake env lean` against the tree's build). The three compile-time-code files in its cone were read end to end before it was
+   built: `Resonance/Geometry/Tactic` (a macro expanding to `scl`), `Shared/GenericPoint` (a `filter_upwards`-style tactic
+   that preallocates metavariable slots; no IO, no environment change; `partial def` at elaboration only) and `Arith/Scl`
+   (the frontend of the `scl` solver: it builds proof terms from the `Asym`/`Rules` lemmas and `Classical.byContradiction`;
+   no IO, `addDecl`, axiom, `unsafe` or `implemented_by`; its submodules contain the same kind of compile-time code, none
+   of those calls either).
+   Repairs for this node (EDITS entries, each `-- PORT:`):
+   - names their pin has and ours does not, stated as theirs in `OAI/PortShim2.lean` (a plain file, imported by rule
+     `SHIM2_NAMES`): `charFun_map_eq_charFun_map_inner_one` (their proof), `Measurable.of_eval` (our `measurable_pi_lambda`),
+     `Finset.sum_sq_eq_zero_iff` (their proof);
+   - renames at the call site: `Isometry.lipschitzWith` (ours `Isometry.lipschitz`);
+   - their `Measure.map` is a Dirac measure when `f` is not a.e.-measurable, ours is `0`: so their unconditional instance
+     `IsProbabilityMeasure (map f μ)` is our `Measure.isProbabilityMeasure_map (hf : AEMeasurable f μ)` (Trial,
+     CovarianceMatrix, PoissonLaplace), and their `Measure.map_smul (c) {μ} {f} (hf)` is our `map_smul (c) (μ) (f)`
+     (SphereIsometryMap, MarkedTotalBiasedLaw); their `mgf_gaussianReal` takes `HasLaw`, ours its `map_eq` (SphereHeat);
+   - simp/elaboration drift: our `simp` cannot prove `↑n ≤ ∞` (TriangleDensity: `exact_mod_cast le_top`); our `convert`
+     leaves an extra `LE` instance goal (Crossing: `· rfl`); our `filter_upwards` leaves `{ω | …} ω = {ω | …} ω`
+     (FiniteOverlap: `change`, as their second branch does); our `coeff` is Mathlib's def, so `coeff_sum` is named
+     (Grid/Mv).
+   - `port_edits.py` rule 2 inserted `public import` into files outside the module system; it now inserts plain `import`
+     there (11 files corrected).
+   Nothing of their text is removed.
+
+## In the tree (2026-12-13)
+
+Tom: "no more working in scratch just jam it raw in the trees it just sits there dead", then for the ports "Own lean_libs".
+`src/OAI/**` (1082 files with the two shims) moved by `git mv` to `Ports/OpenaiErh/OAI/**` (commit e97c24673), under the
+same module names, as `lakefile.lean`'s `lean_lib OAIPort` (srcDir `Ports/OpenaiErh`, their option `autoImplicit=false`,
+`--tstack=400000`), built only when targeted. `LICENSE` is beside it. `port_edits.py` now edits `Ports/OpenaiErh`.
+`lake_cone.py <srcDir> <tag> <batch> <root>…` builds a cone with `lake build`, at most `batch` (≤ 4) unbuilt modules per
+call, in import order, logging `<tag>_status.txt` and `<tag>_failures.log`. `build.py` and `.lake/oai_port_scratch/` are
+retired; the scratch builds above (nodes 1-4) are being redone in the tree (their Main cone, 1080 modules).

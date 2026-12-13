@@ -84,10 +84,14 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       Dec 12 release) on our pin, their definitions and 40-module statement layer compiled as text (sources/, port_layer.py);
       dirichletCriticalLine_of_heckeCriticalStrip + generalizedRH_of_dirichletCriticalLine reach this root (RootCheck types it
       by the root constant), CriticalLine.riemannHypothesis reaches RH, Under.criticalLine_of_inputs is their
-      critical_line_of_comparison; their proof cone (1080 files) is ported in openai_erh/port/ (copied, -- PORT: repairs):
+      critical_line_of_comparison; their proof cone (1080 files) is ported (copied, -- PORT: repairs) and in the tree as lean_lib
+      OAIPort (Ports/OpenaiErh, e97c24673, built by targeted lake build):
       HasDigitPrimes (6daf6a9ff), PrimeTarget (f7e18a635) and ArithmeticBound (d6cd2f384) are proved here on our pin, standard
       axioms, and so are their strip doors heckeCriticalStrip_of_criticalLine and artinCriticalStrip_of_criticalLine (7c936f8bb);
-      OPEN here: GainLowerBound, the one input left, hence dedekindZeta_criticalLine, and our heckeOfDirichlet; their
+      GainLowerBound is proved in the tree (OAIPort, its cone 559/559 modules, gainLowerBound on the standard axioms
+      from the tree's build, openai_erh/port/axioms.out), so all four inputs are proved; dedekindZeta_criticalLine closes when
+      their Main cone (1080 modules) is built in the tree (in progress; the first three nodes were proved in the scratch build);
+      OPEN here: our heckeOfDirichlet; their
       FormalConjectures.lean proves GRH for primitive Dirichlet characters directly (through cyclotomic Artin L), so once
       GainLowerBound is in it may close this root without heckeOfDirichlet; joins: their
       Frobenius-class count = Dirichlet character sums (CountJoin, LevelJoin) = Alpöge's Gm at Level.cyc plus named terms
