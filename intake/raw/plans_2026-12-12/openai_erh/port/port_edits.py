@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 ML = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..', '.lake', 'packages', 'mathlib'))
 RENAME = {}
-SHIM_NAMES = [r'\bite_eq_left\b', r'\bite_eq_right\b', r'\bdite_eq_left\b', r'\bdite_eq_right\b', r'\bFinset\.prod_le_prod₀\b', r'(?<![\w.])prod_le_prod₀\b', r'\bfinprod_le_finprod₀\b']
+SHIM_NAMES = [r'\bite_eq_left\b', r'\bite_eq_right\b', r'\bdite_eq_left\b', r'\bdite_eq_right\b', r'\bFinset\.prod_le_prod₀\b', r'(?<![\w.])prod_le_prod₀\b', r'\bfinprod_le_finprod₀\b', r'\blogDeriv_fun_mul\b', r'\blogDeriv_fun_prod\b']
 EDITS = [
     ('OAI/NumberTheory/Transcendence/Arith/Galois.lean',
      "@[expose] public section\nnoncomputable section\n",
@@ -31,6 +31,15 @@ EDITS = [
     ('OAI/NumberTheory/Transcendence/Arith/Thesis/LocalHaar.lean',
      "    (fun n => (hfm n).aestronglyMeasurable) hm.aestronglyMeasurable (Eventually.of_forall htend)\n",
      "    (fun n => (hfm n).aestronglyMeasurable) (Eventually.of_forall htend)  -- PORT: our lemma takes no measurability of the limit\n"),
+    ('OAI/NumberTheory/Transcendence/Arith/Relative.lean',
+     "@[expose] public section\n",
+     "@[expose] public section\n\n-- PORT: the `Algebra ℚ` diamond on intermediate fields of `ℂ`, as in `Arith/Galois.lean`.\nset_option backward.isDefEq.respectTransparency false\n"),
+    ('OAI/NumberTheory/Transcendence/Arith/Local/Adic.lean',
+     "  ((HenselianLocalRing.TFAE R).out 1 2 rfl rfl).mp\n",
+     "  ((HenselianLocalRing.TFAE R).out 0 1 rfl rfl).mp  -- PORT: their `.out 1 2`; our list starts with the class\n"),
+    ('OAI/NumberTheory/Transcendence/Arith/Local/FiniteLevel.lean',
+     "@[expose] public section\n",
+     "@[expose] public section\n\n-- PORT: the `Algebra ℚ` diamond on intermediate fields of `ℂ`, as in `Arith/Galois.lean`.\nset_option backward.isDefEq.respectTransparency false\n"),
 ]
 IMP = re.compile(r'^((?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?)(\S+)(.*)$')
 def exists(mod):

@@ -60,6 +60,12 @@ restartable and writes `build_status.txt`, `build_times.tsv` and `build_failures
     every proof. Also `qPart_bot`, whose simp set differs.
   - `Arith/Thesis/LocalHaar.lean`: `eLpNorm_one_eq_lintegral_enorm` takes no argument on our pin; our `MemLp` is a pair;
     our `Lp.eLpNorm_le_of_ae_tendsto` takes no measurability of the limit; a `conv` leaves no side goal.
+  - `Arith/Relative.lean`, `Arith/Local/FiniteLevel.lean`: the same `Algebra ℚ` diamond, so the same option.
+  - `Arith/Local/Adic.lean`: our `HenselianLocalRing.TFAE` lists the class at index 0, so their `.out 1 2` is ours
+    `.out 0 1`.
+- The shim's `ite_eq_*` / `dite_eq_*` take the `Decidable` instance as an implicit argument, as core's `if_pos` does, with
+  their argument names `t`, `e`. Their goals carry classical instances that our instance search would not find. The shim
+  also has `logDeriv_fun_mul`, `logDeriv_fun_prod` (our `logDeriv_mul`, `logDeriv_prod`).
 - No statement or definition is edited.
 
 ## Progress, node by node
@@ -68,3 +74,6 @@ restartable and writes `build_status.txt`, `build_times.tsv` and `build_failures
    `-- PORT:` lines: 22 shim imports, 2 module renames and 6 proof repairs. Their
    `OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitPrimes : HasDigitPrimes` depends on axioms
    `[propext, Classical.choice, Quot.sound]` (`.lake/oai_port_scratch/CheckDigit.lean`).
+2. **`PrimeTarget`: discharged in the port.** 169/169 modules build: its 168 and the shim. 51 of the 168 carry 57
+   `-- PORT:` lines. Their `OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget : Primes.PrimeTarget` depends
+   on axioms `[propext, Classical.choice, Quot.sound]` (`.lake/oai_port_scratch/CheckPrime.lean`).

@@ -28,7 +28,8 @@ deps = {}
 for m, p in mods.items():
     ds = []
     with open(p, encoding='utf-8', errors='replace') as fh:
-        for l in fh:
+        text = re.sub(r'/-.*?-/', '', fh.read(), flags=re.S)  # header comments may come before the imports
+        for l in text.split('\n'):
             s = l.strip()
             if not s or s.startswith('--'): continue
             mm = IMP.match(l)

@@ -13,6 +13,9 @@ and use `galRelEquiv`.
 -/
 
 @[expose] public section
+
+-- PORT: the `Algebra ℚ` diamond on intermediate fields of `ℂ`, as in `Arith/Galois.lean`.
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 

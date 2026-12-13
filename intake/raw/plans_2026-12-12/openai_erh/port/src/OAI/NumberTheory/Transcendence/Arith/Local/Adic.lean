@@ -558,7 +558,7 @@ open Polynomial
 lemma exists_simple_lift {f : R[X]} (hf : f.Monic) (x : ResidueField R)
     (hx : aeval x f = 0) (hu : aeval x f.derivative ≠ 0) :
     ∃ y : R, f.eval y = 0 ∧ residue _ y = x :=
-  ((HenselianLocalRing.TFAE R).out 1 2 rfl rfl).mp
+  ((HenselianLocalRing.TFAE R).out 0 1 rfl rfl).mp  -- PORT: their `.out 1 2`; our list starts with the class
     (inferInstance : HenselianLocalRing R) f hf x hx hu
 
 lemma exists_root_of_unity_lift {n : ℕ} (hn : IsUnit (n : R)) (x : ResidueField R)
