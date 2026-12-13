@@ -118,9 +118,13 @@ the two valuations cannot be equal, and an inert `p` is impossible (a ramified `
 Nodes:
 - (a) Eigenvalues of integer Hecke or Brandt matrices are algebraic: roots of a monic integer characteristic polynomial, from
   `HalfStepFamily.count`. Then `cusp_real_angle` feeds `exp_angle_mem_qbar` on every level.
-- (b) The valuation lemma in Lean: in an imaginary quadratic field, if `αᾱ = p^m` with `m` odd and `p` unramified, then `α/ᾱ`
-  is not a root of unity, and such quotients at distinct primes are multiplicatively independent. With
-  `relation_iff_multiplicative` this gives the linear independence for `Δ` and for the golden matter in Lean.
+- (b) Wired (Tom: "Wire the valuation lemma for Delta's angles"): `AngleValuation.lean` proves
+  `heckeAngles_linearIndependent` for any finite family of Hecke values `tⱼ` at distinct prime powers `pⱼ^{mⱼ}` with
+  `pⱼ^{mⱼ} ∤ tⱼ²`, by embedding into `PadicAlgCl pⱼ` and comparing the norms of the Satake roots (no ideal theory);
+  `golden_matter_linearIndependent` is the receipt's check in Lean. `DeltaAngles.lean` applies it to `Δ` with the record's
+  `RH.Rank16Holonomy.tau`: `deltaAngles_lt_twenty_linearIndependent` (`π, θ₂, …, θ₁₉`, unconditional) and the door
+  `deltaAngles_lt_twenty_of_logIndependence`; `deltaAngles_linearIndependent_of` for any finite set of primes, given Ramanujan's
+  bound (Deligne) and `p⁶ ∤ τ(p)` there.
 
 ## 5. The same door on the function-field side: Frobenius angles of every curve over `F_q`
 

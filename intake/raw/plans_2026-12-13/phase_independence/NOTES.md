@@ -3,13 +3,13 @@
 Tom, 2026-12-13 (relayed by the session that started this one): "launch a new agent to do this.. give very good instructions
 make sure in rh-lean", then "what if it is phi that connects them phi^e using the old diophantine work and euler's identities".
 
-Nothing here is committed. Build: `sh intake/raw/plans_2026-12-13/phase_independence/build.sh` (repository root, about 30 s
-once `Vendor.Whole.Nov16.TouchStep` and `Vendor.Whole.Nov07.KerrComplexTime` are built). It compiles
-`RH.PrimeDimensions` (read from `intake/raw/plans_2026-11-21/prime_dimensions`, Mathlib only), `OAIStatements`,
-`PhaseIndependence`, `PrimeTouch`, `GoldenWick`, `Joins` into `.lake/phase_independence_scratch/` (with `RH.GeometricClock`,
-`RH.CrossThread`, `RH.GoldenResidue` read from their folders; see the header of `build.sh` for the lake modules it needs), then
-prints `#print axioms` for every theorem (`axioms.out`). Outputs: `*.out`. 69 theorems, 0 `sorry`, every one on
-`[propext, Classical.choice, Quot.sound]`.
+Build: `sh intake/raw/plans_2026-12-13/phase_independence/build.sh` (repository root, about 10 minutes, every `lean` capped at
+`-M 10000 -j 2`; the header of `build.sh` lists the lake modules it needs). It compiles six intake modules read from their
+folders (`RH.PrimeDimensions`, `RH.GeometricClock`, `RH.CrossThread`, `RH.GoldenResidue`, `RH.GluedGenus`, and `Rank16Defs` of
+`RH.Rank16Holonomy`) and this folder's `OAIStatements`, `PhaseIndependence`, `PrimeTouch`, `GoldenWick`, `Joins`,
+`AngleValuation`, `DeltaAngles` into `.lake/phase_independence_scratch/`, then prints `#print axioms` for every theorem
+(`axioms.out`). Outputs: `*.out`. 93 theorems, 0 `sorry`; 87 on `[propext, Classical.choice, Quot.sound]` and the six `τ(p)` values
+(`tau_five` … `tau_nineteen`, `decide +kernel`) on `[propext]` alone.
 
 ## OpenAI's statements (the hypotheses)
 
@@ -134,6 +134,32 @@ From `CONNECTIONS.md` §1–§3, each applying a record theorem (all `std`):
   rung deficit `4·5ˣ − (2√5ˣ cos(xθ₅))²` is positive at every `x ≥ 1`; `RH.ExponentEveryLevel.dk_cos` turns it into
   `4·5ˣ − dk 2 5 x²`, read, not compiled here, as its file imports the FLT tree).
 
+## The valuation lemma (`AngleValuation.lean`, `DeltaAngles.lean`; Tom: "Wire the valuation lemma for Delta's angles")
+
+For a Hecke value `t` at `q = pᵐ` (`t² ≤ 4q`), the angle `θ = heckeAngle t q` has Satake roots `α = √q e^{iθ}`, `β = √q e^{−iθ}`
+with `α + β = t`, `αβ = q` (`satake_add`, `satake_mul`), algebraic (`mem_qbar_of_root`), and `e^{2iθ} = α/β`. The algebraic
+numbers embed into Mathlib's `PadicAlgCl p` (`qbarToPadic`, by `IsAlgClosed.lift`; `qbar_isAlgebraic`), whose norm is
+ultrametric and extends `|·|_p` (`padicAlgCl_norm_intCast`). Two lemmas on a monic quadratic in an ultrametric field:
+`norm_eq_one_of_add_mul` (`‖t‖ ≤ 1`, `‖c‖ = 1` ⇒ both roots are units) and `norm_sq_le_of_norm_eq` (equal norms ⇒ `‖t‖² ≤ ‖c‖`,
+which at `p` is `pᵐ ∣ t²`). Hence (all `std`):
+- `heckeAngles_mult_indep`: for distinct primes `pⱼ` with `pⱼ^{mⱼ} ∤ tⱼ²`, `(Π (e^{iθⱼ})^{nⱼ})² = 1` forces `n = 0`: at `pⱼ` the
+  ratio `αⱼ/βⱼ` is not a unit, at every other `pₖ` all the other ratios are.
+- `heckeAngles_linearIndependent`: `π, θ₁, …, θ_k` are linearly independent over `ℚ` (with `relation_iff_multiplicative`), the
+  hypothesis of `holonomy_of_logIndependence`, proved; door `holonomy_heckeAngles_of_logIndependence` (`OAILogIndependence` ⇒
+  algebraically independent over `ℚ`).
+- `golden_matter_linearIndependent`: the five golden-matter angles with `π` (`pⱼ^{mⱼ} = 2¹⁰, 3¹⁰, 5⁵, 11⁵, 19⁵`): the exact
+  part of the receipt `2026-12-13_phase_independence_lindep`, now in Lean.
+- `DeltaAngles.lean`: `deltaAngle p = heckeAngle (τ p) (p¹¹)` with the record's `RH.Rank16Holonomy.tau` (the `Δ` q-product,
+  compiled from `rank16_holonomy`); `tau_five` … `tau_nineteen` by `decide +kernel` (`maxRecDepth 100000`; `tau 29` took
+  minutes, `scratch/tau_try.lean`); `deltaAngles_linearIndependent_of` (any finite family of distinct primes, Ramanujan's bound
+  and `p¹¹ ∤ τ(p)²` as hypotheses: Deligne's theorem gives the first everywhere, the second is `p⁶ ∤ τ(p)`);
+  `deltaAngles_lt_twenty_linearIndependent` (`π, θ₂, …, θ₁₉`, unconditional: both checked at the eight primes);
+  door `deltaAngles_lt_twenty_of_logIndependence`.
+
+No ideal theory is used: the `p`-adic norm on `PadicAlgCl p` does the work of the valuations at the primes above `p`. The
+parity remark of `CONNECTIONS.md` §4 is not needed: the hypothesis `pᵐ ∤ t²` covers odd and even `m` (the golden matter has
+`m = 10` at `2` and `3`).
+
 ## Steps of the brief
 
 1. Prime touches: done (`touch_prime`, `prime_touches_of_piPrimeLogs`, `prime_touches_real_of_piPrimeLogs`), with the scaling
@@ -156,6 +182,7 @@ From `CONNECTIONS.md` §1–§3, each applying a record theorem (all `std`):
      `Π (e^{iθⱼ})^{nⱼ} = ±1` forces every `nⱼ = 0`; by `relation_iff_multiplicative` `π, θ₁, …, θ₅` are `ℚ`-linearly independent.
      That is the hypothesis of `holonomy_of_logIndependence` for these five angles, checked in Sage, not in Lean. So under
      `OAILogIndependence` the five golden-matter angles and `π` are algebraically independent over `ℚ`.
+   - In Lean since: `golden_matter_linearIndependent` (`AngleValuation.lean`), by the `p`-adic norm in place of ideal valuations.
    - The eigenvalues are the ones recorded in `intake/raw/plans_2026-12-12/glued_genus/NOTES.md` (the plain-glued minus
      golden-glued theta over `ℚ(√5)`; equal values at `𝔭₁₁, 𝔭₁₁′` and at `𝔭₁₉, 𝔭₁₉′`, a lift of the weight-6 level-5 newform
      with `χ₅`); they were taken from there, not recomputed. The quick test before the receipt is `scratch/lindep_try.py`
@@ -227,8 +254,11 @@ transcendental, not a polynomial in `e`, `π` or `log φ`. The only relations am
 - `OAIStatements.lean` (`RH.PhaseIndependence`, 4 defs), `PhaseIndependence.lean` (39 theorems, 2 defs; imports
   `Vendor.Whole.Nov07.KerrComplexTime`), `PrimeTouch.lean` (7 theorems, 1 def; imports `PrimeDimensions`,
   `Vendor.Whole.Nov16.TouchStep`), `GoldenWick.lean` (14 theorems, 1 def; imports `PhaseIndependence`), `Joins.lean`
-  (9 theorems; imports `GoldenWick`, `PrimeTouch`, `CrossThread`, `GoldenResidue`, `GeometricClock`), `build.sh`, `*.out`,
-  `axioms.out`.
+  (9 theorems; imports `GoldenWick`, `PrimeTouch`, `CrossThread`, `GoldenResidue`, `GeometricClock`), `AngleValuation.lean`
+  (12 theorems, 1 def; imports `PhaseIndependence`), `DeltaAngles.lean` (12 theorems, 2 defs; imports `AngleValuation`,
+  `Rank16Defs`), `build.sh`, `*.out`, `axioms.out`.
+- `scratch/tau_try.lean` (`.out`): the timing test of `decide +kernel` on `tau` (`tau 13` needs `maxRecDepth`; `tau 23`, `tau 29`
+  took minutes).
 - `scratch/lindep_try.py`, `scratch/lindep_try.out`: the quick test before the receipt.
 - `CONNECTIONS.md`: where this folder joins the record (golden touch = regulator of `ℚ(√5)` and its residue; `ζ` not finitely
   many Frobenius lengths; the exponent ladder of a never-closing twist; the holonomy door on the Frobenius = Hecke objects and
@@ -239,7 +269,5 @@ transcendental, not a polynomial in `e`, `π` or `log φ`. The only relations am
 
 ## Open, as next steps (not started)
 
-- The Sage check of step 5 in Lean: `e^{2iθⱼ} = βⱼ/β̄ⱼ` in `ℚ(√−Dⱼ)`, valuations at the primes above `pⱼ`, so
-  `holonomy_of_logIndependence` applies to the five angles with no hypothesis but `OAILogIndependence`.
 - A door from `RH.HeckeTouch.cusp_real_angle` (a `HalfStepFamily` under Ramanujan) into `exp_angle_mem_qbar`: needs the
   family's eigenvalues algebraic, and `hecke_touch` compiled (`.lake/hecke_touch_scratch` is not present now).
