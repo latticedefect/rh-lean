@@ -41016,3 +41016,11 @@ nodes:
     source: "intake/raw/plans_2026-12-13/rh_tie_out/TieOut.lean (whole file; commit , the tie-outs: every statement equivalent to RH or GRH, every door input and open statement that follows, each from RH or GRH) :: RH.TieOut.Door.sectors_no_harch.in0 @  (intake copy intake/raw/plans_2026-12-13/rh_tie_out/TieOut.lean; unit65)"
     receipts: []
     blueprint: thm:rh-tieout-door-sectors-no-harch-in0
+  - id: RH_TieOut_Open_Stitch_TransferStep_widen_core_ge_three
+    name: RH.TieOut.Open.Stitch.TransferStep.widen_core_ge_three
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : RiemannHypothesis) (n : ℕ) (hn : 3 ≤ n) (hpf : RH.Thesis.Transfer.PFLevel (n : ℝ)) : ∀ g : ℝ → ℝ, RH.Thesis.IsWindow ((n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (n : ℝ) g`.
+    source: "intake/raw/plans_2026-12-13/rh_tie_out/TieOutWiden.lean (whole file; commit 20043e34d, the widening step at every n >= 3 from RiemannHypothesis) :: RH.TieOut.Open.Stitch.TransferStep.widen_core_ge_three @ 20043e34d (intake copy intake/raw/plans_2026-12-13/rh_tie_out/TieOutWiden.lean; unit66)"
+    receipts: []
+    blueprint: thm:rh-tieout-open-stitch-transferstep-widen-core-ge-three

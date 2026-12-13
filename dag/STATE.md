@@ -48,7 +48,7 @@ RiemannHypothesis (Mathlib)
                   pushed out in both partners (scaleAbout_swap) and pays −B², B = ∫ h sinh(λδt) sin(λγt)
                 from RH (RH.TieOut, plans_2026-12-13/rh_tie_out/, kernel-checked): the tied side of
                   RH.ConnectLeeYang.widen_core_iff_riemannHypothesis gives this statement, so it needs RH and nothing more
-                  (in the run, built.jsonl; filed with the next re-run); every statement the record proves equivalent to RH
+                  (DAG: RH.TieOut.Open.Stitch.TransferStep.widen_core_ge_three, unit 66); every statement the record proves equivalent to RH
                   is derived the same way: of 467 equivalences 118 tied and 39 consistent; of 607 doors 80 tie and 13 tie
                   given a prime parameter; no refuted statement (VacuousDoors included) follows from RH; DAG unit 65:
                   279 nodes Theorems/Thm_RH_TieOut_*, 68 more in Vendor.Dec13.TieOut (TIE_OUT.md)

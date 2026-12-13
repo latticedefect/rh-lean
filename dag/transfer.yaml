@@ -31281,3 +31281,7 @@ transfers:
     node: RH_TieOut_Door_sectors_no_harch_in0
     stage: verified
     note: "unit65 node (Tom 2026-12-13: 'make sure this is all going tinto the dag and not sitting in intake'); filed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit65): `theorem solution : type_of% @RH.TieOut.Door.sectors_no_harch.in0_vendored`, compiled once in module Vendor.Dec13.TieOut; lake build ok"
+  - source: "intake/raw/plans_2026-12-13/rh_tie_out/TieOutWiden.lean@20043e34d (whole file; commit 20043e34d, the widening step at every n >= 3 from RiemannHypothesis) (intake copy intake/raw/plans_2026-12-13/rh_tie_out/TieOutWiden.lean) :: RH.TieOut.Open.Stitch.TransferStep.widen_core_ge_three"
+    node: RH_TieOut_Open_Stitch_TransferStep_widen_core_ge_three
+    stage: verified
+    note: "unit66 node (Tom 2026-12-13: 'can you fix the widen core that was pretty importatn for the geometry with dimensional change'); filed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit66): `theorem solution : type_of% @RH.TieOut.Open.Stitch.TransferStep.widen_core_ge_three_vendored`, compiled once in module Vendor.Dec13.TieOutWiden; lake build ok"

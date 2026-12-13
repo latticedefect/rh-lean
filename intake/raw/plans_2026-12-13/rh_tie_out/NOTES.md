@@ -81,9 +81,11 @@ rendered in `TIE_OUT.md`:
 DAG: unit 65 (`file_unit.py` stage, freeze, record; `lake build` of the 279 statements, 13,113 jobs ok) filed the 347
 theorems of `TieOut.lean` that compile from text: 279 nodes `Theorems/Thm_RH_TieOut_*` with solutions, and 68 that state
 definitions living only in `Vendor/Whole/` modules, compiled in `Vendor/Dec13/TieOut.lean` (the pipeline's helper rule).
-`TieOut.pruned.txt`: 8 kernel-checked tie-outs whose printed statement does not read back from text (printer, not
-mathematics). Not filed yet: those 8 and the open-statement tie-outs (`Open.…widen_core_ge_three`; the GRH root and
-`goldenRH` would be helpers), which the fixed run writes; a re-run of unit 65 from the 349-theorem source adds them.
+Unit 66 (`TieOutWiden.lean`, Tom: "can you fix the widen core"): `RH.TieOut.Open.Stitch.TransferStep.widen_core_ge_three`,
+the live path's open statement from `RiemannHypothesis`, `widen_core_iff_riemannHypothesis.mpr h n (by omega)`, standard
+axioms, a node of the DAG. `TieOut.pruned.txt`: 8 kernel-checked tie-outs whose printed statement does not read back from text (printer, not
+mathematics). Not filed yet: those 8, and the GRH root and `goldenRH` tie-outs (helpers: their statements use `EveryCharacter`, defined
+only in `Vendor/Whole/Nov20/AlpoClose`).
 
 ## Looked up for the Mertens bound (Tom: "should be in ymgap repo on github", then "Prove it here")
 

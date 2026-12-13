@@ -1,0 +1,35 @@
+{
+ "unit": "unit66",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-12-13 ('can you fix the widen core that was pretty importatn for the geometry with dimensional change'): unit 66 files the live path's open statement widen_core_ge_three as a consequence of RiemannHypothesis, through RH.ConnectLeeYang.widen_core_iff_riemannHypothesis; the tie-out unit 65 left out.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Dec13.TieOutWiden",
+   "file": "plans_2026-12-13/rh_tie_out/TieOutWiden.lean",
+   "plan": "intake/raw/plans_2026-12-13/rh_tie_out/TieOutWiden.lean",
+   "plan_commit": "20043e34d",
+   "section": "(whole file; commit 20043e34d, the widening step at every n >= 3 from RiemannHypothesis)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {},
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Dec13.TieOutWiden",
+   "src": "RH.TieOut.Open.Stitch.TransferStep.widen_core_ge_three",
+   "rh": "RH.TieOut.Open.Stitch.TransferStep.widen_core_ge_three",
+   "id": "RH_TieOut_Open_Stitch_TransferStep_widen_core_ge_three"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {},
+ "imported_nodes": {}
+}
