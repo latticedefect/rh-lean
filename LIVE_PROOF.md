@@ -5079,3 +5079,13 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
 - PROVED (2026-11-21, intake `RH.HodgeKernel`, `plans_2026-11-21/hodge_kernel/`; no `sorry`, standard axioms): the Weil form is the
   pole-free form with the kernel of `ξ` removed (`weilForm_eq_H0`, `H0_kernel_self = −½`); its open inputs `HodgeIndex` and
   `RelPositive` are each equivalent to Weil positivity (`hodgeIndex_iff_stability`).
+
+### 2026-12-13 — the Weinberg angle as a walk count (Tom: "what if its walking.. hopping based on walk count based on class", "run the walk count test against the weinberg running"; receipt `compute/receipts/2026-12-13_weinberg_walk`)
+
+- NEG + TEST (2026-12-13, `compute/sage/weinberg_walk/`): the thesis's `sin²θ_W = Tr(B₂(167)³)/(3·7²) = 34/147` (Ch7 §7.6.2) as
+  a walk count that runs with the shtuka's dimension. Three rules fixed before the run (thesis `Tr(A³)/147`, return chance
+  `Tr(A³)/(hN³)`, matter share `(Tr(A³) − N³)/Tr(A³)`): on the genus at `p = 2` none is near 0.23 in rank 8 or 16 (16737, 1, 0;
+  2.4×10¹¹, 0.50008, 0.00016), so nothing runs like `sin²θ_W`; on the class graphs `B₂(N)`, primes `N < 400`, the closed
+  3-hop count takes 17 values with no drift in `N` (Eichler's trace formula), and 34 occurs at `N` = 103, 167, 223, 271. 34/147
+  is 0.0000725 from 0.23122 (2.4 × ±0.00003). Single-step version already refuted: ym_gap `WickAngle.no_integer_rung`. Rank 24
+  not run (Niemeier `T₂` spectrum not sourced).
