@@ -1,0 +1,226 @@
+import Mathlib.NumberTheory.Real.GoldenRatio
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+/-!
+# The gap is a boost against a rotation
+
+Tom, 2026-12-13: "it can't outrun so the lag is the mas gap between the angles.. phi"; "why we get the relatisitiv
+dilation invariance in here as well"; "Yes, prove it here should be on the same pin".
+
+A step of degree `q + 1` whose other eigenvalues `λ` obey Ramanujan's bound `|λ| ≤ 2√q` (the quaternion class walk of
+ym_gap, `ClassCount`, `Level23`; the rank-16 genus of rh-lean with `q = p¹¹`, `RH.Rank16Holonomy.gap16`) reads as
+special relativity at the rapidity `η = ½ log q`:
+
+* **the vacuum is a boost**: `q + 1 = 2√q cosh η` (`vacuum_eq`), velocity `tanh η = (q − 1)/(q + 1)` (`tanh_rapidity`);
+* **matter is a rotation**: under Ramanujan every `λ` is `2√q cos θ` for a real angle `θ` (`angle_of_ramanujan`);
+* **the decay per step is rotation over boost**: `λ/(q + 1) = cos θ / cosh η` (`decay_ratio`), at most the time-dilation
+  factor `1/γ = sech η = √(1 − v²)` (`decay_le_time_dilation`, `sech_rapidity_eq`), strictly below one when `q ≠ 1`;
+* **ym_gap's contraction is the squared time dilation**: `κ = 4q/(q + 1)² = sech² η` (`kappa_eq_sech_sq`);
+* **the gap is the lag between the two angles**: `(q + 1) − λ = 2√q (cosh η − cos θ)` (`gap_eq`), at least
+  `(√q − 1)²` (`gap_ge`, ym_gap's `strong_gap` at `q = 3`), positive for `q ≠ 1` (`gap_pos`).
+
+Instances: level 23 at `q = 2` (`η = ½ log 2`, velocity `1/3`), where the top matter eigenvalue is the golden ratio
+`φ = 2√2 cos θ`, decay `φ/3` and contraction `(φ/3)²` (`level23_golden`); the rank-16 genus, `q = p¹¹`, where
+`1 + p¹¹ − τ(p) = 2p^{11/2}(cosh η − cos θ_p)` given Deligne's bound (`rank16_gap_angles`).
+
+These are identities of the walk. They do not bear on the open weak-coupling step of the Yang–Mills gap (ym_gap's
+`ClassDefect`, Seth's `ScheduleOneSidedRPDecay`): there the class model must exist for the gauge theory itself.
+Mathlib only; the pin is rh-lean's (Lean v4.33.1, Mathlib `0df444a`), the same as lattice-collab's `yang-mills` branch.
+-/
+
+set_option autoImplicit false
+
+namespace RH.BoostRotation
+
+open Real
+
+/-- The rapidity of the vacuum at a step of degree `q + 1`: `η = ½ log q`. -/
+noncomputable def rapidity (q : ℝ) : ℝ := Real.log q / 2
+
+theorem exp_rapidity {q : ℝ} (hq : 0 < q) : exp (rapidity q) = √q := by
+  have h1 : 0 < exp (rapidity q) := exp_pos _
+  have h2 : exp (rapidity q) ^ 2 = q := by
+    rw [← exp_nat_mul, rapidity]
+    push_cast
+    rw [show (2 : ℝ) * (Real.log q / 2) = Real.log q by ring, exp_log hq]
+  rw [show √q = √(exp (rapidity q) ^ 2) by rw [h2], sqrt_sq h1.le]
+
+theorem exp_neg_rapidity {q : ℝ} (hq : 0 < q) : exp (-rapidity q) = (√q)⁻¹ := by
+  rw [exp_neg, exp_rapidity hq]
+
+/-- **The vacuum is a boost**: `cosh η = (q + 1)/(2√q)`. -/
+theorem cosh_rapidity {q : ℝ} (hq : 0 < q) : cosh (rapidity q) = (q + 1) / (2 * √q) := by
+  have hs : 0 < √q := sqrt_pos.2 hq
+  have hss : √q * √q = q := mul_self_sqrt hq.le
+  rw [cosh_eq, exp_rapidity hq, exp_neg_rapidity hq]
+  field_simp
+  nlinarith [hss]
+
+theorem sinh_rapidity {q : ℝ} (hq : 0 < q) : sinh (rapidity q) = (q - 1) / (2 * √q) := by
+  have hs : 0 < √q := sqrt_pos.2 hq
+  have hss : √q * √q = q := mul_self_sqrt hq.le
+  rw [sinh_eq, exp_rapidity hq, exp_neg_rapidity hq]
+  field_simp
+  nlinarith [hss]
+
+/-- The vacuum's degree is the boost: `q + 1 = 2√q cosh η`. -/
+theorem vacuum_eq {q : ℝ} (hq : 0 < q) : q + 1 = 2 * √q * cosh (rapidity q) := by
+  have hs : 0 < √q := sqrt_pos.2 hq
+  rw [cosh_rapidity hq]
+  field_simp
+
+/-- **The velocity of the boost**: `tanh η = (q − 1)/(q + 1)`. -/
+theorem tanh_rapidity {q : ℝ} (hq : 0 < q) : tanh (rapidity q) = (q - 1) / (q + 1) := by
+  have hs : 0 < √q := sqrt_pos.2 hq
+  rw [tanh_eq_sinh_div_cosh, sinh_rapidity hq, cosh_rapidity hq]
+  field_simp
+
+/-- **ym_gap's contraction is the squared time dilation**: `4q/(q + 1)² = sech² η`. -/
+theorem kappa_eq_sech_sq {q : ℝ} (hq : 0 < q) : 4 * q / (q + 1) ^ 2 = 1 / cosh (rapidity q) ^ 2 := by
+  have hs : 0 < √q := sqrt_pos.2 hq
+  have hss : √q ^ 2 = q := sq_sqrt hq.le
+  rw [cosh_rapidity hq, div_pow, one_div_div, mul_pow, hss]
+  ring
+
+/-- **The time-dilation factor**: `sech η = √(1 − v²)` with `v = tanh η = (q − 1)/(q + 1)`. -/
+theorem sech_rapidity_eq {q : ℝ} (hq : 0 < q) :
+    1 / cosh (rapidity q) = √(1 - ((q - 1) / (q + 1)) ^ 2) := by
+  have hs : 0 < √q := sqrt_pos.2 hq
+  have hq1 : 0 < q + 1 := by linarith
+  have hpos : 0 ≤ 1 / cosh (rapidity q) := (one_div_pos.2 (cosh_pos _)).le
+  have hsq : (1 / cosh (rapidity q)) ^ 2 = 1 - ((q - 1) / (q + 1)) ^ 2 := by
+    rw [div_pow, one_pow, ← kappa_eq_sech_sq hq]
+    field_simp
+    ring
+  rw [← hsq, sqrt_sq hpos]
+
+theorem rapidity_ne_zero {q : ℝ} (hq : 0 < q) (h1 : q ≠ 1) : rapidity q ≠ 0 := by
+  unfold rapidity
+  have : Real.log q ≠ 0 := log_ne_zero_of_pos_of_ne_one hq h1
+  intro h; apply this; linarith
+
+theorem one_lt_cosh_rapidity {q : ℝ} (hq : 0 < q) (h1 : q ≠ 1) : 1 < cosh (rapidity q) :=
+  one_lt_cosh.2 (rapidity_ne_zero hq h1)
+
+/-- **Ramanujan makes matter a rotation**: `|λ| ≤ 2√q` gives a real angle with `λ = 2√q cos θ`. -/
+theorem angle_of_ramanujan {q lam : ℝ} (hq : 0 < q) (hR : |lam| ≤ 2 * √q) :
+    ∃ θ : ℝ, lam = 2 * √q * cos θ := by
+  have hs : 0 < 2 * √q := by have := sqrt_pos.2 hq; linarith
+  refine ⟨arccos (lam / (2 * √q)), ?_⟩
+  have h1 : -1 ≤ lam / (2 * √q) := by
+    rw [le_div_iff₀ hs]; have := neg_abs_le lam; linarith
+  have h2 : lam / (2 * √q) ≤ 1 := by
+    rw [div_le_iff₀ hs]; have := le_abs_self lam; linarith
+  rw [cos_arccos h1 h2]
+  field_simp
+
+/-- **The decay per step is rotation over boost**: `2√q cos θ/(q + 1) = cos θ / cosh η`. -/
+theorem decay_ratio {q : ℝ} (hq : 0 < q) (θ : ℝ) :
+    2 * √q * cos θ / (q + 1) = cos θ / cosh (rapidity q) := by
+  have hs : 0 < √q := sqrt_pos.2 hq
+  have hq1 : 0 < q + 1 := by linarith
+  rw [cosh_rapidity hq]
+  field_simp
+
+/-- **No mode outruns the time dilation**: under Ramanujan, `|λ|/(q + 1) ≤ sech η`. -/
+theorem decay_le_time_dilation {q lam : ℝ} (hq : 0 < q) (hR : |lam| ≤ 2 * √q) :
+    |lam| / (q + 1) ≤ 1 / cosh (rapidity q) := by
+  have hq1 : 0 < q + 1 := by linarith
+  have hc : 1 / cosh (rapidity q) = 2 * √q / (q + 1) := by
+    rw [cosh_rapidity hq, one_div_div]
+  rw [hc]
+  exact div_le_div_of_nonneg_right hR hq1.le
+
+/-- The time-dilation factor is below one away from `q = 1`. -/
+theorem time_dilation_lt_one {q : ℝ} (hq : 0 < q) (h1 : q ≠ 1) : 1 / cosh (rapidity q) < 1 := by
+  have := one_lt_cosh_rapidity hq h1
+  rw [div_lt_one (by linarith)]
+  exact this
+
+/-- **The gap is the lag between the two angles**: `(q + 1) − 2√q cos θ = 2√q (cosh η − cos θ)`. -/
+theorem gap_eq {q : ℝ} (hq : 0 < q) (θ : ℝ) :
+    (q + 1) - 2 * √q * cos θ = 2 * √q * (cosh (rapidity q) - cos θ) := by
+  rw [mul_sub, ← vacuum_eq hq]
+
+/-- The smallest gap, at `θ = 0`: `(q + 1) − λ ≥ (√q − 1)²` under `λ ≤ 2√q`. -/
+theorem gap_ge {q lam : ℝ} (hq : 0 < q) (hR : lam ≤ 2 * √q) : (√q - 1) ^ 2 ≤ (q + 1) - lam := by
+  have hss : √q ^ 2 = q := sq_sqrt hq.le
+  nlinarith [hss]
+
+/-- **The gap is positive** away from `q = 1`. -/
+theorem gap_pos {q lam : ℝ} (hq : 0 < q) (h1 : q ≠ 1) (hR : lam ≤ 2 * √q) : 0 < (q + 1) - lam := by
+  have hs : √q ≠ 1 := by
+    intro h; apply h1
+    have := sq_sqrt hq.le; rw [h] at this; linarith
+  have hpos : 0 < (√q - 1) ^ 2 := by
+    have : √q - 1 ≠ 0 := sub_ne_zero.2 hs
+    positivity
+  linarith [gap_ge hq hR]
+
+/-! ## Level 23: the golden angle -/
+
+theorem cosh_rapidity_two : cosh (rapidity 2) = 3 / (2 * √2) := by
+  rw [cosh_rapidity (by norm_num)]; norm_num
+
+/-- At `q = 2` the vacuum moves at velocity `1/3`. -/
+theorem tanh_rapidity_two : tanh (rapidity 2) = 1 / 3 := by
+  rw [tanh_rapidity (by norm_num)]; norm_num
+
+theorem goldenRatio_le_two_sqrt_two : goldenRatio ≤ 2 * √2 := by
+  have h2 : 1 < √2 := by
+    rw [show (1 : ℝ) = √1 by simp]
+    exact sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have := goldenRatio_lt_two
+  linarith
+
+/-- **Level 23, `q = 2`**: the golden ratio is a rotation, `φ = 2√2 cos θ`; its decay per step is `φ/3 = cos θ/cosh η`;
+its contraction `(φ/3)²` is below the time dilation `sech² η = 8/9`; and its gap is `3 − φ = 2√2 (cosh η − cos θ) > 0`. -/
+theorem level23_golden :
+    ∃ θ : ℝ, goldenRatio = 2 * √2 * cos θ ∧ goldenRatio / 3 = cos θ / cosh (rapidity 2) ∧
+      (goldenRatio / 3) ^ 2 < 1 / cosh (rapidity 2) ^ 2 ∧ 1 / cosh (rapidity 2) ^ 2 = 8 / 9 ∧
+      3 - goldenRatio = 2 * √2 * (cosh (rapidity 2) - cos θ) ∧ 0 < 3 - goldenRatio := by
+  have hR : |goldenRatio| ≤ 2 * √2 := by
+    rw [abs_of_pos goldenRatio_pos]; exact goldenRatio_le_two_sqrt_two
+  obtain ⟨θ, hθ⟩ := angle_of_ramanujan (q := 2) (by norm_num) hR
+  have hk : 1 / cosh (rapidity 2) ^ 2 = 8 / 9 := by
+    rw [← kappa_eq_sech_sq (by norm_num)]; norm_num
+  refine ⟨θ, hθ, ?_, ?_, hk, ?_, ?_⟩
+  · have := decay_ratio (q := 2) (by norm_num) θ
+    rw [← hθ] at this
+    rw [← this]; norm_num
+  · rw [hk]
+    have h0 := goldenRatio_pos
+    have h2 := goldenRatio_lt_two
+    nlinarith
+  · have := gap_eq (q := 2) (by norm_num) θ
+    rw [← hθ] at this
+    rw [← this]; norm_num
+  · linarith [goldenRatio_lt_two]
+
+/-! ## The rank-16 genus: Δ's angle against the photon's boost -/
+
+/-- **Rank 16, `q = p¹¹`**: given Deligne's bound `|τ(p)| ≤ 2 p^{11/2}`, `τ(p)` is a rotation `2√(p¹¹) cos θ_p`, and the
+gap of the genus walk `(1 + p + p² + p³)(1 + p¹¹ − τ(p))` is the ladder factor times `2√(p¹¹)(cosh η − cos θ_p)`, `η = ½ log p¹¹`,
+positive for every prime. -/
+theorem rank16_gap_angles {p : ℕ} (hp : p.Prime) {τ : ℝ} (hD : |τ| ≤ 2 * √((p : ℝ) ^ 11)) :
+    ∃ θ : ℝ, τ = 2 * √((p : ℝ) ^ 11) * cos θ ∧
+      (1 + p + p ^ 2 + p ^ 3) * (1 + (p : ℝ) ^ 11 - τ) =
+        (1 + p + p ^ 2 + p ^ 3) * (2 * √((p : ℝ) ^ 11) * (cosh (rapidity ((p : ℝ) ^ 11)) - cos θ)) ∧
+      0 < (1 + p + p ^ 2 + p ^ 3) * (1 + (p : ℝ) ^ 11 - τ) := by
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
+  have hq : (0 : ℝ) < (p : ℝ) ^ 11 := by positivity
+  have hq1 : (p : ℝ) ^ 11 ≠ 1 := by
+    have : (1 : ℝ) < (p : ℝ) ^ 11 := one_lt_pow₀ hp1 (by norm_num)
+    linarith
+  obtain ⟨θ, hθ⟩ := angle_of_ramanujan hq hD
+  refine ⟨θ, hθ, ?_, ?_⟩
+  · rw [hθ, show 1 + (p : ℝ) ^ 11 - 2 * √((p : ℝ) ^ 11) * cos θ
+        = ((p : ℝ) ^ 11 + 1) - 2 * √((p : ℝ) ^ 11) * cos θ by ring, gap_eq hq θ]
+  · have hladder : (0 : ℝ) < 1 + p + p ^ 2 + p ^ 3 := by positivity
+    have hle : τ ≤ 2 * √((p : ℝ) ^ 11) := le_trans (le_abs_self τ) hD
+    have := gap_pos hq hq1 hle
+    exact mul_pos hladder (by linarith)
+
+end RH.BoostRotation
