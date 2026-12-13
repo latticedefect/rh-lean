@@ -1,10 +1,13 @@
 import Mathlib
-import DeltaAngles
-import PrimeTouch
-import Rank16Count
+import Vendor.Whole.Dec13.PhaseIndependence.DeltaAngles
+import Vendor.Whole.Dec13.PhaseIndependence.PrimeTouch
+import Vendor.Dec12.Rank16Count
+import Theorems.Thm_RH_GluedGenus_clSpectrum_of_count
+import Theorems.Thm_RH_GluedGenus_eigenvalue_rank8
+import Theorems.Thm_RH_Rank16Holonomy_cyclotomicAt
 import ShtukaFamily
 import ShtukaRungs
-import CompareKerr
+import Vendor.Whole.Dec13.AlpogeStatements.CompareKerr
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine
 import OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.CriticalStrip
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem

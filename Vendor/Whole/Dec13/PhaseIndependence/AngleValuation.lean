@@ -1,5 +1,8 @@
 import Mathlib
-import PhaseIndependence
+import Vendor.Dec13.PhaseIndependence
+import Theorems.Thm_RH_PhaseIndependence_heckeAngle_spec
+import Theorems.Thm_RH_PhaseIndependence_holonomy_of_logIndependence
+import Theorems.Thm_RH_PhaseIndependence_relation_iff_multiplicative
 
 /-!
 # AngleValuation: Hecke angles at distinct primes are linearly independent over `π`

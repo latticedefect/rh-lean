@@ -1,0 +1,64 @@
+import Vendor.Whole.Dec13.PhaseIndependence.PrimeTouch
+import Vendor.Whole.Dec13.PhaseIndependence.GoldenWick
+import Vendor.Whole.Dec13.PhaseIndependence.PhaseJoins
+import Vendor.Whole.Dec13.PhaseIndependence.AngleValuation
+import Vendor.Whole.Dec13.PhaseIndependence.DeltaAngles
+#print axioms RH.PhaseIndependence.touch_prime
+#print axioms RH.PhaseIndependence.prime_touches_of_piPrimeLogs
+#print axioms RH.PhaseIndependence.prime_touches_real_of_piPrimeLogs
+#print axioms RH.PhaseIndependence.log_primes_linearIndependent
+#print axioms RH.PhaseIndependence.pi_I_log_primes_linearIndependent
+#print axioms RH.PhaseIndependence.piPrimeLogs_of_logIndependence
+#print axioms RH.PhaseIndependence.prime_touches_of_logIndependence
+#print axioms RH.PhaseIndependence.sqrt_five_pos
+#print axioms RH.PhaseIndependence.one_div_sqrt_five_mem
+#print axioms RH.PhaseIndependence.tanh_log_goldenRatio
+#print axioms RH.PhaseIndependence.cos_theta5
+#print axioms RH.PhaseIndependence.tanh_log_goldenRatio_eq_cos_theta5
+#print axioms RH.PhaseIndependence.theta5_add_arcsin
+#print axioms RH.PhaseIndependence.theta5_eq_arctan_two
+#print axioms RH.PhaseIndependence.golden_kerr_touch_tanh
+#print axioms RH.PhaseIndependence.exp_theta5_mem_qbar
+#print axioms RH.PhaseIndependence.theta5_div_pi_not_rat
+#print axioms RH.PhaseIndependence.theta5_div_pi_irrational
+#print axioms RH.PhaseIndependence.golden_wick_linearIndependent
+#print axioms RH.PhaseIndependence.golden_wick_qbar_of_logIndependence
+#print axioms RH.PhaseIndependence.golden_wick_of_logIndependence
+#print axioms RH.PhaseIndependence.golden_touch_eq_regulator
+#print axioms RH.PhaseIndependence.golden_regulator_pi_of_logIndependence
+#print axioms RH.PhaseIndependence.sqrt_five_mem_qbar
+#print axioms RH.PhaseIndependence.golden_residue_pi_of_logIndependence
+#print axioms RH.PhaseIndependence.no_finite_frobenius
+#print axioms RH.PhaseIndependence.no_single_frobenius_of_no_finite
+#print axioms RH.PhaseIndependence.theta5_never_aligned
+#print axioms RH.PhaseIndependence.two_sqrt_five_cos_theta5
+#print axioms RH.PhaseIndependence.theta5_rung_deficit_pos
+#print axioms RH.PhaseIndependence.norm_eq_one_of_add_mul
+#print axioms RH.PhaseIndependence.norm_sq_le_of_norm_eq
+#print axioms RH.PhaseIndependence.padicAlgCl_norm_intCast
+#print axioms RH.PhaseIndependence.qbar_isAlgebraic
+#print axioms RH.PhaseIndependence.satake_add
+#print axioms RH.PhaseIndependence.satake_mul
+#print axioms RH.PhaseIndependence.mem_qbar_of_root
+#print axioms RH.PhaseIndependence.satake_root_eq
+#print axioms RH.PhaseIndependence.heckeAngles_mult_indep
+#print axioms RH.PhaseIndependence.heckeAngles_linearIndependent
+#print axioms RH.PhaseIndependence.holonomy_heckeAngles_of_logIndependence
+#print axioms RH.PhaseIndependence.golden_matter_linearIndependent
+#print axioms RH.PhaseIndependence.tau_five
+#print axioms RH.PhaseIndependence.tau_seven
+#print axioms RH.PhaseIndependence.tau_eleven
+#print axioms RH.PhaseIndependence.tau_thirteen
+#print axioms RH.PhaseIndependence.tau_seventeen
+#print axioms RH.PhaseIndependence.tau_nineteen
+#print axioms RH.PhaseIndependence.deltaAngles_linearIndependent_of
+#print axioms RH.PhaseIndependence.primesLtTwenty_prime
+#print axioms RH.PhaseIndependence.primesLtTwenty_injective
+#print axioms RH.PhaseIndependence.tau_primesLtTwenty
+#print axioms RH.PhaseIndependence.deltaAngles_lt_twenty_linearIndependent
+#print axioms RH.PhaseIndependence.deltaAngles_lt_twenty_of_logIndependence
+#print axioms RH.PhaseIndependence.tau_sq_le_of_deligne
+#print axioms RH.PhaseIndependence.not_dvd_tau_sq
+#print axioms RH.PhaseIndependence.delta_touch_of_deligne
+#print axioms RH.PhaseIndependence.delta_phases_of_deligne_lehmer
+#print axioms RH.PhaseIndependence.delta_phases_algebraic

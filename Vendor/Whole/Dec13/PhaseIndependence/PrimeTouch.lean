@@ -1,7 +1,11 @@
 import Mathlib
-import PhaseIndependence
+import Vendor.Dec13.PhaseIndependence
 import Vendor.Whole.Nov21.PrimeDimensions.PrimeDimensions
 import Vendor.Whole.Nov16.TouchStep
+import Theorems.Thm_RH_PhaseIndependence_algebraicIndependent_mul_const
+import Theorems.Thm_RH_PhaseIndependence_algebraicIndependent_real_of_complex
+import Theorems.Thm_RH_PhaseIndependence_negI_ne_zero
+import Theorems.Thm_RH_PhaseIndependence_rat_of_qbar
 
 /-!
 # PrimeTouch: the touch angles of the prime rungs and `π`

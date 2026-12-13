@@ -3264,6 +3264,11 @@ import Vendor.Whole.Dec13.AlpogeStatements.ZilberPinkHeights
 import Vendor.Whole.Dec13.BoostRotation.BoostRotation
 import Vendor.Whole.Dec13.ClassGaugeBridge.ClassGaugeBridge
 import Vendor.Whole.Dec13.ExchangeCoupling.ExchangeCoupling
+import Vendor.Whole.Dec13.PhaseIndependence.AngleValuation
+import Vendor.Whole.Dec13.PhaseIndependence.DeltaAngles
+import Vendor.Whole.Dec13.PhaseIndependence.GoldenWick
+import Vendor.Whole.Dec13.PhaseIndependence.PhaseJoins
+import Vendor.Whole.Dec13.PhaseIndependence.PrimeTouch
 import Vendor.Whole.Dec13.Rank16Holonomy.Rank16MassGap
 import Vendor.Whole.Dec13.RhoDelta.AdmissibleFields
 import Vendor.Whole.Dec13.RhoDelta.Fabric

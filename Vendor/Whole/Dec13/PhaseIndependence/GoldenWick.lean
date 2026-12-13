@@ -1,5 +1,14 @@
 import Mathlib
-import PhaseIndependence
+import Vendor.Dec13.PhaseIndependence
+import Theorems.Thm_RH_PhaseIndependence_algebraicIndependent_mul_const
+import Theorems.Thm_RH_PhaseIndependence_algebraicIndependent_real_of_complex
+import Theorems.Thm_RH_PhaseIndependence_exp_angle_mem_qbar
+import Theorems.Thm_RH_PhaseIndependence_exp_log_goldenRatio_complex
+import Theorems.Thm_RH_PhaseIndependence_isAlgebraic_goldenRatio
+import Theorems.Thm_RH_PhaseIndependence_negI_ne_zero
+import Theorems.Thm_RH_PhaseIndependence_rat_of_qbar
+import Theorems.Thm_RH_PhaseIndependence_euler_bridge
+import Theorems.Thm_RH_PhaseIndependence_log_goldenRatio_pos
 
 /-!
 # GoldenWick: the golden Wick pair `log φ`, `θ₅ = arccos(1/√5)` against the circle

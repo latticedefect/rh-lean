@@ -1,9 +1,13 @@
 import Mathlib
-import GoldenWick
-import PrimeTouch
+import Vendor.Whole.Dec13.PhaseIndependence.GoldenWick
+import Vendor.Whole.Dec13.PhaseIndependence.PrimeTouch
 import Vendor.Whole.Nov21.CrossThread.CrossThread
-import GoldenResidue
+import Vendor.Whole.Nov08.GoldenResidue
 import Vendor.Whole.Nov21.GeometricClock.GeometricClock
+import Theorems.Thm_RH_PhaseIndependence_algebraicIndependent_rat_mul
+import Theorems.Thm_RH_PhaseIndependence_algebraicIndependent_real_of_complex
+import Theorems.Thm_RH_PhaseIndependence_golden_twist_of_logIndependence
+import Theorems.Thm_RH_PhaseIndependence_isAlgebraic_of_quadratic
 
 /-!
 # PhaseJoins: the phase results applied to the record's golden field, clocks and twists

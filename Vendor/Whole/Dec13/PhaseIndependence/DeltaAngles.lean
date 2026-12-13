@@ -1,6 +1,9 @@
 import Mathlib
-import AngleValuation
-import Rank16Defs
+import Vendor.Whole.Dec13.PhaseIndependence.AngleValuation
+import Vendor.Dec13.Rank16Defs
+import Theorems.Thm_RH_PhaseIndependence_heckeAngle_spec
+import Theorems.Thm_RH_Rank16Holonomy_tau_three
+import Theorems.Thm_RH_Rank16Holonomy_tau_two
 
 /-!
 # DeltaAngles: the Satake angles of Ramanujan's `Δ` are linearly independent over `π`
