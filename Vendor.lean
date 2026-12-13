@@ -3269,6 +3269,7 @@ import Vendor.Whole.Dec13.PhaseIndependence.DeltaAngles
 import Vendor.Whole.Dec13.PhaseIndependence.GoldenWick
 import Vendor.Whole.Dec13.PhaseIndependence.PhaseJoins
 import Vendor.Whole.Dec13.PhaseIndependence.PrimeTouch
+import Vendor.Whole.Dec13.PhaseIndependence.ShtukaWire
 import Vendor.Whole.Dec13.Rank16Holonomy.Rank16MassGap
 import Vendor.Whole.Dec13.RhoDelta.AdmissibleFields
 import Vendor.Whole.Dec13.RhoDelta.Fabric

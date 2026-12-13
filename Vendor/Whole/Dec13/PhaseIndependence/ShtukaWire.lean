@@ -5,8 +5,8 @@ import Vendor.Dec12.Rank16Count
 import Theorems.Thm_RH_GluedGenus_clSpectrum_of_count
 import Theorems.Thm_RH_GluedGenus_eigenvalue_rank8
 import Theorems.Thm_RH_Rank16Holonomy_cyclotomicAt
-import ShtukaFamily
-import ShtukaRungs
+import Vendor.Whole.Dec13.ShtukaRungs.ShtukaFamily
+import Vendor.Whole.Dec13.ShtukaRungs.ShtukaRungs
 import Vendor.Whole.Dec13.AlpogeStatements.CompareKerr
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine
 import OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.CriticalStrip

@@ -3,6 +3,7 @@ import Vendor.Whole.Dec13.PhaseIndependence.GoldenWick
 import Vendor.Whole.Dec13.PhaseIndependence.PhaseJoins
 import Vendor.Whole.Dec13.PhaseIndependence.AngleValuation
 import Vendor.Whole.Dec13.PhaseIndependence.DeltaAngles
+import Vendor.Whole.Dec13.PhaseIndependence.ShtukaWire
 #print axioms RH.PhaseIndependence.touch_prime
 #print axioms RH.PhaseIndependence.prime_touches_of_piPrimeLogs
 #print axioms RH.PhaseIndependence.prime_touches_real_of_piPrimeLogs
@@ -62,3 +63,33 @@ import Vendor.Whole.Dec13.PhaseIndependence.DeltaAngles
 #print axioms RH.PhaseIndependence.delta_touch_of_deligne
 #print axioms RH.PhaseIndependence.delta_phases_of_deligne_lehmer
 #print axioms RH.PhaseIndependence.delta_phases_algebraic
+#print axioms RH.PhaseIndependence.Shtuka.grhRoot_eq
+#print axioms RH.PhaseIndependence.Shtuka.e8Neighbours_photon
+#print axioms RH.PhaseIndependence.Shtuka.rank8_photon
+#print axioms RH.PhaseIndependence.Shtuka.rank8_rung_touch
+#print axioms RH.PhaseIndependence.Shtuka.rank16_woven
+#print axioms RH.PhaseIndependence.Shtuka.rank16_woven_5040
+#print axioms RH.PhaseIndependence.Shtuka.rank16_cusp_below_photon
+#print axioms RH.PhaseIndependence.Shtuka.sqrt_pow_eleven
+#print axioms RH.PhaseIndependence.Shtuka.gap16_of_deligne
+#print axioms RH.PhaseIndependence.Shtuka.delta_on_spin_circle
+#print axioms RH.PhaseIndependence.Shtuka.delta_on_inner_horizon
+#print axioms RH.PhaseIndependence.Shtuka.zerosTouch_of_rh
+#print axioms RH.PhaseIndependence.Shtuka.criticalLine_of_gain
+#print axioms RH.PhaseIndependence.Shtuka.riemannHypothesis_of_criticalLine
+#print axioms RH.PhaseIndependence.Shtuka.strips_of_criticalLine
+#print axioms RH.PhaseIndependence.Shtuka.zerosTouch_of_alpoge
+#print axioms RH.PhaseIndependence.Shtuka.strips_of_alpoge
+#print axioms RH.PhaseIndependence.Shtuka.zeroLines_of_alpoge
+#print axioms RH.PhaseIndependence.Shtuka.half_of_alpoge
+#print axioms RH.PhaseIndependence.Shtuka.zerosTouch_of_gain
+#print axioms RH.PhaseIndependence.Shtuka.strips_of_gain
+#print axioms RH.PhaseIndependence.Shtuka.zeroLines_of_gain
+#print axioms RH.PhaseIndependence.Shtuka.half_of_gain
+#print axioms RH.PhaseIndependence.Shtuka.twists_of_grhRoot
+#print axioms RH.PhaseIndependence.Shtuka.ShtukaPicture.innerHorizon
+#print axioms RH.PhaseIndependence.Shtuka.shtuka_picture_of
+#print axioms RH.PhaseIndependence.Shtuka.shtuka_picture
+#print axioms RH.PhaseIndependence.Shtuka.shtuka_picture_of_alpoge
+#print axioms RH.PhaseIndependence.Shtuka.shtuka_picture_5040
+#print axioms RH.PhaseIndependence.Shtuka.shtuka_picture_5040_of_alpoge
