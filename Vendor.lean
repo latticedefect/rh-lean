@@ -3192,6 +3192,7 @@ import Vendor.Whole.Dec13.AlpogeStatements.VojtaConjecture
 import Vendor.Whole.Dec13.AlpogeStatements.ZilberPinkConjecture
 import Vendor.Whole.Dec13.AlpogeStatements.ZilberPinkHeights
 import Vendor.Whole.Dec13.BoostRotation.BoostRotation
+import Vendor.Whole.Dec13.ClassGaugeBridge.ClassGaugeBridge
 import Vendor.Whole.Dec13.ExchangeCoupling.ExchangeCoupling
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS

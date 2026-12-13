@@ -1,0 +1,49 @@
+== strong coupling: Haar / Sato-Tate ==
+Z(0) = 1.570796326794897   pi/2 = 1.570796326794897   (Lean classZ_zero)
+decayRatio 1 0 = -2.906e-18   (Lean decayRatio_zero: 0)
+decayRatio 2 0 = +2.819e-18   (Lean decayRatio_zero: 0)
+decayRatio 3 0 = -1.177e-18   (Lean decayRatio_zero: 0)
+decayRatio 4 0 = -1.391e-18   (Lean decayRatio_zero: 0)
+decayRatio 5 0 = -3.711e-18   (Lean decayRatio_zero: 0)
+
+== r1 against I2(2b)/I1(2b), quadrature convergence, Lean bounds ==
+beta =   0.00: r1 = -0.000000000000  I2/I1 = 0.000000000000  diff = -2.9e-18  N->2N = +8.7e-19  Lean [0.0000, 0.0000] ok  beta(1 - r1) = 0.000000
+beta =   0.01: r1 = 0.004999916669  I2/I1 = 0.004999916669  diff = -3.5e-18  N->2N = +8.7e-19  Lean [0.0000, 0.0067] ok  beta(1 - r1) = 0.009950
+beta =   0.10: r1 = 0.049916874446  I2/I1 = 0.049916874446  diff = -6.9e-18  N->2N = +6.9e-18  Lean [0.0000, 0.0667] ok  beta(1 - r1) = 0.095008
+beta =   0.25: r1 = 0.123717928278  I2/I1 = 0.123717928278  diff = -2.8e-17  N->2N = +0.0e+00  Lean [0.0000, 0.1667] ok  beta(1 - r1) = 0.219071
+beta =   0.50: r1 = 0.240193723870  I2/I1 = 0.240193723870  diff = -2.8e-17  N->2N = +0.0e+00  Lean [0.0000, 0.3333] ok  beta(1 - r1) = 0.379903
+beta =   1.00: r1 = 0.433127426722  I2/I1 = 0.433127426722  diff = +0.0e+00  N->2N = +0.0e+00  Lean [0.0000, 0.6667] ok  beta(1 - r1) = 0.566873
+beta =   1.50: r1 = 0.567923649307  I2/I1 = 0.567923649307  diff = +0.0e+00  N->2N = +0.0e+00  Lean [0.3333, 1.0000] ok  beta(1 - r1) = 0.648115
+beta =   2.00: r1 = 0.658047267359  I2/I1 = 0.658047267359  diff = -1.1e-16  N->2N = +0.0e+00  Lean [0.5000, 1.0000] ok  beta(1 - r1) = 0.683905
+beta =   3.00: r1 = 0.762726075749  I2/I1 = 0.762726075749  diff = -1.1e-16  N->2N = +0.0e+00  Lean [0.6667, 1.0000] ok  beta(1 - r1) = 0.711822
+beta =   4.00: r1 = 0.819249410356  I2/I1 = 0.819249410356  diff = +0.0e+00  N->2N = +0.0e+00  Lean [0.7500, 1.0000] ok  beta(1 - r1) = 0.723002
+beta =   5.00: r1 = 0.854185308324  I2/I1 = 0.854185308324  diff = -1.1e-16  N->2N = +0.0e+00  Lean [0.8000, 1.0000] ok  beta(1 - r1) = 0.729073
+beta =   6.90: r1 = 0.893431758528  I2/I1 = 0.893431758528  diff = -1.1e-16  N->2N = +0.0e+00  Lean [0.8551, 1.0000] ok  beta(1 - r1) = 0.735321
+beta =   8.00: r1 = 0.907814845881  I2/I1 = 0.907814845881  diff = +3.3e-16  N->2N = +0.0e+00  Lean [0.8750, 1.0000] ok  beta(1 - r1) = 0.737481
+beta =  10.00: r1 = 0.925987748583  I2/I1 = 0.925987748583  diff = -3.3e-16  N->2N = +0.0e+00  Lean [0.9000, 1.0000] ok  beta(1 - r1) = 0.740123
+beta =  13.00: r1 = 0.942884916743  I2/I1 = 0.942884916743  diff = +1.1e-16  N->2N = -2.2e-16  Lean [0.9231, 1.0000] ok  beta(1 - r1) = 0.742496
+beta =  16.00: r1 = 0.953503151453  I2/I1 = 0.953503151453  diff = +6.7e-16  N->2N = +0.0e+00  Lean [0.9375, 1.0000] ok  beta(1 - r1) = 0.743950
+beta =  20.00: r1 = 0.962740435362  I2/I1 = 0.962740435362  diff = -1.1e-16  N->2N = +2.2e-16  Lean [0.9500, 1.0000] ok  beta(1 - r1) = 0.745191
+beta =  30.00: r1 = 0.975105941882  I2/I1 = 0.975105941882  diff = +2.2e-16  N->2N = -1.1e-16  Lean [0.9667, 1.0000] ok  beta(1 - r1) = 0.746822
+max |r1 - I2/I1| = 6.66e-16;  max |r1(N) - r1(2N)| = 2.22e-16;  increasing on grid: True
+
+== beta*(q): r1(beta*) = sech(log q / 2) = 2 sqrt q/(q + 1) ==
+q = 2             sech = 0.9428090416  beta* = 12.98256951  Lean [1.414214, 17.485281) ok  plaquette beta_W = 2 beta* = 25.965139  4D aligned beta_W = beta*/3 = 4.327523  check I2/I1 at beta* = 0.9428090416
+q = 3             sech = 0.8660254038  beta* = 5.45638135  Lean [1.299038, 7.464102) ok  plaquette beta_W = 2 beta* = 10.912763  4D aligned beta_W = beta*/3 = 1.818794  check I2/I1 at beta* = 0.8660254038
+q = 5             sech = 0.7453559925  beta* = 2.78013892  Lean [1.118034, 3.927051) ok  plaquette beta_W = 2 beta* = 5.560278  4D aligned beta_W = beta*/3 = 0.926713  check I2/I1 at beta* = 0.7453559925
+q = 7             sech = 0.6614378278  beta* = 2.02329226  Lean [0.992157, 2.953667) ok  plaquette beta_W = 2 beta* = 4.046585  4D aligned beta_W = beta*/3 = 0.674431  check I2/I1 at beta* = 0.6614378278
+q = 11            sech = 0.5527707984  beta* = 1.43271289  Lean [0.829156, 2.235990) ok  plaquette beta_W = 2 beta* = 2.865426  4D aligned beta_W = beta*/3 = 0.477571  check I2/I1 at beta* = 0.5527707984
+q = 2^11 (Delta)  sech = 0.0441726052  beta* = 0.08846036  Lean [0.066259, 1.046214) ok  plaquette beta_W = 2 beta* = 0.176921  4D aligned beta_W = beta*/3 = 0.029487  check I2/I1 at beta* = 0.0441726052
+q = 2^14          sech = 0.0156240464  beta* = 0.03125318  Lean [0.023436, 1.015872) ok  plaquette beta_W = 2 beta* = 0.062506  4D aligned beta_W = beta*/3 = 0.010418  check I2/I1 at beta* = 0.0156240464
+beta* decreasing in q: True
+
+== beta*(2) against the SU(2) crossover beta_W ~ 2.30 (time extent 4) ==
+plaquette, beta_W = 2 beta': beta_W = 25.965139, relative to 2.30: +1028.9%
+4D link, six aligned staples, beta_W = beta'/3: beta_W = 4.327523, relative to 2.30: +88.2%
+at beta_W = 2.30 the one-link beta' is kappa * 1.15 with kappa in [0, 6], so beta' <= 6.90; r1(6.90) = 0.893432 against sech(log 2 / 2) = 0.942809
+
+wall time 0.41 s
+
+== post hoc: the q matched at beta_W = 2.30 ==
+plaquette, beta' = 1.15: r1 = 0.479279, q with sech(log q / 2) = r1: 15.3482
+4D link, six aligned staples, beta' = 6.90: r1 = 0.893432, q with sech(log q / 2) = r1: 2.6311

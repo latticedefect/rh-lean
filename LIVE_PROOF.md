@@ -5104,3 +5104,9 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   coupling"): the rank-16 genus's equilibrium one-way exchange flux `π_E π_D · gap16(p)/N(p)` (mass weights by reciprocity,
   `π_E π_D = 0.242586`) runs 0.2293 (p = 2), 0.2392 (p = 3), 0.2422 (p = 5) → 0.2426. Its range contains the measured
   running of `sin²θ_W` (0.2312 → 0.2387), but no prime matches: p = 2 is 64σ under the Z pole, p = 3 is 3.2σ over low energy.
+- TEST + NEG (2026-12-13, receipt `compute/receipts/2026-12-13_class_gauge_bridge`; Tom: "Yes, build it"): the one-link SU(2)
+  class law `e^{2β cos θ} sin²θ` has spin-½ ratio `r1(β) = I₂(2β)/I₁(2β)` (to 6.7e−16), and the coupling `β*(q)` with
+  `r1(β*) = sech(½ log q)` is 12.98 (q = 2), 5.456 (3), 2.780 (5), 2.023 (7), 1.433 (11), 0.0885 (Δ, 2¹¹), 0.0313 (2¹⁴), inside
+  the Lean bounds of `RH.ClassGaugeBridge.couplingStar_bounds`. NEG: `β*(2)` is not the SU(2) deconfinement crossover
+  `β_W ≈ 2.30` (time extent 4): 25.97 in the plaquette normalisation, 4.33 for a 4D link with all six staples aligned. At the
+  crossover every link sits below `β*(2)` (`r1 ≤ 0.8934 < 0.9428`).
