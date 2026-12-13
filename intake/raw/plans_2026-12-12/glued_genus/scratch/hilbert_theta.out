@@ -1,0 +1,20 @@
+120 unit icosians: closed under multiplication, all of norm 1
+J has Z-rank 8
+  form alpha=1, beta=0: det 1, even, vectors of norm 2: 240
+  form alpha=1, beta=1: det 1, even, vectors of norm 2: 240
+  form alpha=2, beta=-1: det 1, even, vectors of norm 2: 240
+E8 form on J: f(a + b*phi) = 1 * a + 0 * b
+elements of norm 2 found: 600
+J vectors with Tr(N) <= 24 : 932521
+coset tables built (33.4s)
+  max distance from an integer: 0.01256627543705857
+  max distance from an integer: 0.03328663003293052
+theta series done (34.0s)
+all Q(v) in 2*Z[phi] (golden): True
+all Q(v) in 2*Z[phi] (plain):  True
+check golden: nonzero vectors with Tr(Q) <= 12: 2572920
+check golden: nonzero vectors with Tr(Q) <= 14: 14668920
+check golden: nonzero vectors with Tr(Q) <= 16: 66265920
+check plain: nonzero vectors with Tr(Q) <= 12: 2563200
+check plain: nonzero vectors with Tr(Q) <= 14: 14841360
+check plain: nonzero vectors with Tr(Q) <= 16: 66395160

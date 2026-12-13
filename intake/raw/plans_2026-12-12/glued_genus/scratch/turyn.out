@@ -1,0 +1,5 @@
+Hamming: 16 words {0: 1, 4: 14, 8: 1}
+side by side (E8^3 code): 4096 words {0: 1, 4: 42, 8: 591, 12: 2828, 16: 591, 20: 42, 24: 1}
+Turyn twist:              4096 words {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+Golay's distribution is {0:1, 8:759, 12:2576, 16:759, 24:1}
+python3 turyn.py  0.01s user 0.00s system 79% cpu 0.017 total

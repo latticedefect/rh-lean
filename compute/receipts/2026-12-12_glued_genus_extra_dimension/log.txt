@@ -1,0 +1,26 @@
+E8 done (0.1 s)
+Leech shell norm 4: 196560 vectors (0.2 s)
+Leech shell norm 6: 16773120 vectors (2.1 s)
+check E8 shell sizes are 240 sigma_3(n): True
+check E8 degree 2 vanishes on shells 1..5: True
+check E8 degree 4 vanishes on shells 1..5: True
+check E8 degree 6 vanishes on shells 1..5: True
+check E8 degree 8 proportional to tau(1..5): True
+check E8+E8 shell sizes are 480 sigma_7(n): True
+check E8+E8 degree 2 vanishes on shells 1..3: True
+check E8+E8 degree 4 proportional to tau(1..3): True
+check E8+E8 roots are exactly 3-designs: True
+check D16+ roots are exactly 3-designs: True
+check Leech norm-4 shell has 196560 vectors (the description reproduces the minimal vectors): True
+check Leech norm-6 shell has 16773120 vectors: True
+check Leech norm-4 distribution against v is the receipt's (1, 4600, 47104, 93150, ...): True
+check Leech degree 2 vanishes on norms 4 and 6: True
+check Leech degree 4 vanishes on norms 4 and 6: True
+check Leech degree 6 vanishes on norms 4 and 6: True
+check Leech degree 8 vanishes on norms 4 and 6: True
+check Leech degree 10 vanishes on norms 4 and 6: True
+check Leech degree 12 proportional to Delta^2 = q^2 - 48 q^3: True
+/Users/tomblackburn/Developer/rh-lean/compute/sage/glued_genus_extra_dimension/glued_genus_extra_dimension.py:260: DeprecationWarning: Use sage.version.version instead.
+See https://github.com/sagemath/sage/issues/39015 for details.
+  f"- sage: {version()}\n- machine: {platform.platform()}\n- repo commit: {commit} (the proposal and script "
+receipt written to compute/receipts/2026-12-12_glued_genus_extra_dimension (verdict: positive)

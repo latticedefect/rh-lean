@@ -1,0 +1,9 @@
+'RH.GluedGenus.e8RootsDbl_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GluedGenus.e8_inner_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GluedGenus.e8_inner_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GluedGenus.e8_double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GluedGenus.e8_isDesignDelsarte_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GluedGenus.e8_not_isDesignDelsarte_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GluedGenus.e8_moment_eight_e1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GluedGenus.e8_not_isDesign_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env lean $D/Designs.lean  285.63s user 152.72s system 94% cpu 7:43.05 total

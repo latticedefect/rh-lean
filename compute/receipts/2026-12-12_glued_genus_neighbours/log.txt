@@ -1,0 +1,24 @@
+E8: rank 8, det 1, even True, positive definite True
+E8+E8: rank 16, det 1, even True, positive definite True
+D16+: rank 16, det 1, even True, positive definite True
+|Aut E8| = 696729600
+theta E8: vectors of norm 2, 4, 6: [240, 2160, 6720]
+|Aut E8+E8| = 970864271032320000
+theta E8+E8: vectors of norm 2, 4, 6: [480, 61920, 1050240]
+|Aut D16+| = 685597979049984000
+theta D16+: vectors of norm 2, 4, 6: [480, 61920, 1050240]
+E8: 135 2-neighbours, root counts [240], by class {'E8': 135} (0.2 s)
+E8+E8: 32895 2-neighbours, root counts [480], by class {'E8+E8': 14670, 'D16+': 18225} (176.8 s)
+D16+: 32895 2-neighbours, root counts [480], by class {'E8+E8': 12870, 'D16+': 20025} (173.6 s)
+T_2 = [(14670, 18225), (12870, 20025)]  eigenvalues [1800, 32895]
+check (b) |Aut E8| = 696729600: True
+check (b) |Aut E8+E8| = 2*696729600^2: True
+check (b) |Aut D16+| = 2^15*16!: True
+check (e) theta E8 = 240, 2160, 6720: True
+check (e) theta E8+E8 = 480, 61920, 1050240: True
+check (e) theta D16+ = 480, 61920, 1050240: True
+check (a) E8 has 135 2-neighbours, all E8: True
+check (a) every rank-16 class has 32895 2-neighbours, all classified: True
+check (c) n(i,j)|Aut j| = n(j,i)|Aut i|: True
+check (d) T_2 eigenvalues 1800 and 32895: True
+receipt written to compute/receipts/2026-12-12_glued_genus_neighbours (verdict: positive)

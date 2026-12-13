@@ -1,0 +1,12 @@
+sets built: E8 240, icosians 120, Leech 196560 (0.6 s)
+exact strengths: 7 11 11 (0.7 s)
+check Leech rows have one inner-product distribution: True
+check (a) E8 strength 7, S_8 != 0: True
+check (a) 600-cell strength 11, S_12 != 0: True
+check (a) Leech strength 11, S_12 != 0: True
+check (b) random-direction test gives 7, 11, 11: True
+check (c) no harmonic invariant in degrees 1..11, one in degree 12: True
+/Users/tomblackburn/Developer/rh-lean/compute/sage/glued_genus_designs/glued_genus_designs.py:192: DeprecationWarning: Use sage.version.version instead.
+See https://github.com/sagemath/sage/issues/39015 for details.
+  f"- sage: {version()}\n- machine: {platform.platform()}\n- repo commit: {commit} (the proposal and script "
+receipt written to compute/receipts/2026-12-12_glued_genus_designs (verdict: positive)

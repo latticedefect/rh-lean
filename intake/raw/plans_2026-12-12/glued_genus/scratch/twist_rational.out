@@ -1,0 +1,13 @@
+120 unit icosians: closed under multiplication, all of norm 1
+J has Z-rank 8
+  form alpha=1, beta=0: det 1, even, vectors of norm 2: 240
+  form alpha=1, beta=1: det 1, even, vectors of norm 2: 240
+  form alpha=2, beta=-1: det 1, even, vectors of norm 2: 240
+E8 form on J: f(a + b*phi) = 1 * a + 0 * b
+elements of norm 2 found: 600
+twists without sqrt5:   24  give Leech: False
+twists with sqrt5:   96  give Leech: False
+twists with sqrt5:  480  give Leech: True
+example golden twist written with phi: h = (phi^-2 + i - phi^2 k)/2 -> True
+primes < 2000 where 'sqrt5 exists mod p' and 'p = +-1 mod 5' disagree: []
+conjugation sqrt5 -> -sqrt5 sends phi to -1/2*r5 + 1/2 = -1/phi: True

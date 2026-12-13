@@ -1,0 +1,9 @@
+'chebotarev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dense_of_mostFrobenii' depends on axioms: [propext, Classical.choice, Quot.sound]
+@chebotarev : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] [inst_2 : Algebra K Ω] {W : Set Gal(Ω/K)},
+  IsOpen W →
+    W.Nonempty →
+      ∀ {S : Set (FinPlace K)},
+        S.Finite →
+          ∃ v ∉ S,
+            Nat.Prime v.q ∧ ∃ A, IsPlaceOver A v ∧ ∃ σ ∈ W, IsFrob A v.q σ ∧ ∀ (τ : Gal(Ω/K)), IsFrob A v.q τ → τ ∈ W
