@@ -5096,3 +5096,7 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   80.37). The leading-log running (checked: 0.23862 at `μ → 0` against 0.23867) crosses it at `μ* ≈ 3.7–3.8` GeV, in the
   charmonium region; evidence only if the picture fixes that scale on its own. The fixed eight-dimension correction
   `φ⁻³ − φ⁻¹¹ = 0.231043` misses the Z pole by 5.9σ.
+- TEST (2026-12-13, same receipt; Tom: "go back to boosted and dilation yes you will get + - alternatiing", "it will converge to
+  the wineberge"): the alternating corrections `φ⁻³ − φ⁻¹¹ + φ⁻¹⁹ − ⋯` sum exactly to `φ/7 = (φ/2) sech(4 log φ) = 0.2311477`
+  (the expansion of the time dilation of the boost `4 log φ`; `φ⁴ + φ⁻⁴ = 7`). It misses the Z-pole `0.23122 ± 0.00003` by 2.4σ
+  and lies under the lowest point of the running curve (which rises above `M_Z` and below it), so no scale reaches it at leading log.
