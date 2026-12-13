@@ -13,6 +13,8 @@ prime touches, the golden touch and its Wick partner `θ₅`, the Hecke angles `
 Sage). For them `build.sh`'s scratch directory also holds `CrossThread`, `GoldenResidue` and `PrimeDimensions`, compiled from
 their own folders, which were not edited; `Vendor.Whole.Nov16.LightCone`,
 `Theorems.Thm_RH_Thesis_GraphCasimir_casimir_im_eq_zero_iff` and `Definitions.Def_RH_Golden_Chi5` were built with `lake build`.
+The Lean quick tests `scratch/joins_try.lean` and `scratch/finite_frobenius_try.lean` are removed (no Lean under `scratch/`); they
+are in git history at `4f9c1e2d5`, their `.out` files stay, and what they tested is wired in `PhaseJoins.lean`.
 
 Ordered by what each join exposes, structure first.
 

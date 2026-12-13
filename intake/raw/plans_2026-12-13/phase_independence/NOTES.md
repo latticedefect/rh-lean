@@ -171,7 +171,7 @@ which at `p` is `pᵐ ∣ t²`). Hence (all `std`):
   part of the receipt `2026-12-13_phase_independence_lindep`, now in Lean.
 - `DeltaAngles.lean`: `deltaAngle p = heckeAngle (τ p) (p¹¹)` with the record's `RH.Rank16Holonomy.tau` (the `Δ` q-product,
   compiled from `rank16_holonomy`); `tau_five` … `tau_nineteen` by `decide +kernel` (`maxRecDepth 100000`; `tau 29` took
-  minutes, `scratch/tau_try.lean`); `deltaAngles_linearIndependent_of` (any finite family of distinct primes, Ramanujan's bound
+  minutes, `scratch/tau_try.out`); `deltaAngles_linearIndependent_of` (any finite family of distinct primes, Ramanujan's bound
   and `p¹¹ ∤ τ(p)²` as hypotheses: Deligne's theorem gives the first everywhere, the second is `p⁶ ∤ τ(p)`);
   `deltaAngles_lt_twenty_linearIndependent` (`π, θ₂, …, θ₁₉`, unconditional: both checked at the eight primes);
   door `deltaAngles_lt_twenty_of_logIndependence`. At every finite set of primes, Deligne and Lehmer:
@@ -350,12 +350,17 @@ transcendental, not a polynomial in `e`, `π` or `log φ`. The only relations am
 - In `Vendor/Whole/Dec13/PhaseIndependence/`: `PrimeTouch.lean` (7 theorems, 1 def), `GoldenWick.lean` (14 theorems, 1 def),
   `PhaseJoins.lean` (9 theorems), `AngleValuation.lean` (12 theorems, 1 def), `DeltaAngles.lean` (17 theorems, 3 defs),
   `ShtukaWire.lean` (30 theorems, 2 defs, 1 structure).
-- `scratch/tau_try.lean` (`.out`): the timing test of `decide +kernel` on `tau` (`tau 13` needs `maxRecDepth`; `tau 23`, `tau 29`
+- The three Lean quick tests that were in `scratch/` are removed (CLAUDE.md: no Lean under `scratch/`); they are in git history
+  at `4f9c1e2d5`, and their outputs stay: `tau_try` (`decide +kernel` on `RH.Rank16Holonomy.tau` up to 29, now `tau_five` …
+  `tau_nineteen` in `DeltaAngles`), `joins_try` (the three joins of `CONNECTIONS.md`, now in `PhaseJoins`) and
+  `finite_frobenius_try` (no finite family of lengths generates the prime logarithms, now `no_finite_frobenius` in `PhaseJoins`),
+  each with its `.out`.
+- `scratch/tau_try.out`: the timing test of `decide +kernel` on `tau` (`tau 13` needs `maxRecDepth`; `tau 23`, `tau 29`
   took minutes).
 - `scratch/lindep_try.py`, `scratch/lindep_try.out`: the quick test before the receipt.
 - `CONNECTIONS.md`: where this folder joins the record (golden touch = regulator of `ℚ(√5)` and its residue; `ζ` not finitely
   many Frobenius lengths; the exponent ladder of a never-closing twist; the holonomy door on the Frobenius = Hecke objects and
-  on curves over `F_q`), with quick tests `scratch/joins_try.lean`, `scratch/finite_frobenius_try.lean`,
+  on curves over `F_q`), with quick tests `scratch/joins_try`, `scratch/finite_frobenius_try` (Lean removed, `.out` kept),
   `scratch/delta_angles_try.py` (each with its `.out`).
 - Generator `compute/sage/phase_independence_lindep/phase_independence_lindep.py`, receipt
   `compute/receipts/2026-12-13_phase_independence_lindep/`.
