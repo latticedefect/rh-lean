@@ -1,5 +1,5 @@
-import ERHDoors
-import RootGRH
+import Vendor.Whole.Dec12.OpenaiErh.ERHDoors
+import Theorems.Thm_RH_generalized_riemann_hypothesis
 
 /-!
 # Door (b) lands on the GRH root itself

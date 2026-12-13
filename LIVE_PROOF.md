@@ -5079,3 +5079,28 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
 - PROVED (2026-11-21, intake `RH.HodgeKernel`, `plans_2026-11-21/hodge_kernel/`; no `sorry`, standard axioms): the Weil form is the
   pole-free form with the kernel of `ξ` removed (`weilForm_eq_H0`, `H0_kernel_self = −½`); its open inputs `HodgeIndex` and
   `RelPositive` are each equivalent to Weil positivity (`hodgeIndex_iff_stability`).
+
+### 2026-12-13 — the Weinberg angle as a walk count (Tom: "what if its walking.. hopping based on walk count based on class", "run the walk count test against the weinberg running"; receipt `compute/receipts/2026-12-13_weinberg_walk`)
+
+- NEG + TEST (2026-12-13, `compute/sage/weinberg_walk/`): the thesis's `sin²θ_W = Tr(B₂(167)³)/(3·7²) = 34/147` (Ch7 §7.6.2) as
+  a walk count that runs with the shtuka's dimension. Three rules fixed before the run (thesis `Tr(A³)/147`, return chance
+  `Tr(A³)/(hN³)`, matter share `(Tr(A³) − N³)/Tr(A³)`): on the genus at `p = 2` none is near 0.23 in rank 8 or 16 (16737, 1, 0;
+  2.4×10¹¹, 0.50008, 0.00016), so nothing runs like `sin²θ_W`; on the class graphs `B₂(N)`, primes `N < 400`, the closed
+  3-hop count takes 17 values with no drift in `N` (Eichler's trace formula), and 34 occurs at `N` = 103, 167, 223, 271. 34/147
+  is 0.0000725 from 0.23122 (2.4 × ±0.00003). Single-step version already refuted: ym_gap `WickAngle.no_integer_rung`. Rank 24
+  not run (Niemeier `T₂` spectrum not sourced).
+
+- TEST + NEG (2026-12-13, receipt `compute/receipts/2026-12-13_weinberg_phi_running`; Tom: "would it be a phi^?", "it doesn't ahve
+  the vaccume corrections", "they will be higher dimenasional fix phi^"): `φ⁻³ = √5 − 2 = 0.236068` is not a measured
+  `sin²θ_W` (16σ from the low-energy 0.23867, about 160σ from the Z-pole 0.23122; with it `M_W = M_Z √2/φ = 79.70` GeV against
+  80.37). The leading-log running (checked: 0.23862 at `μ → 0` against 0.23867) crosses it at `μ* ≈ 3.7–3.8` GeV, in the
+  charmonium region; evidence only if the picture fixes that scale on its own. The fixed eight-dimension correction
+  `φ⁻³ − φ⁻¹¹ = 0.231043` misses the Z pole by 5.9σ.
+- TEST (2026-12-13, same receipt; Tom: "go back to boosted and dilation yes you will get + - alternatiing", "it will converge to
+  the wineberge"): the alternating corrections `φ⁻³ − φ⁻¹¹ + φ⁻¹⁹ − ⋯` sum exactly to `φ/7 = (φ/2) sech(4 log φ) = 0.2311477`
+  (the expansion of the time dilation of the boost `4 log φ`; `φ⁴ + φ⁻⁴ = 7`). It misses the Z-pole `0.23122 ± 0.00003` by 2.4σ
+  and lies under the lowest point of the running curve (which rises above `M_Z` and below it), so no scale reaches it at leading log.
+- TEST + NEG (2026-12-13, receipt `compute/receipts/2026-12-13_neighbour_exchange_coupling`; Tom: "Neighbour exchange is
+  coupling"): the rank-16 genus's equilibrium one-way exchange flux `π_E π_D · gap16(p)/N(p)` (mass weights by reciprocity,
+  `π_E π_D = 0.242586`) runs 0.2293 (p = 2), 0.2392 (p = 3), 0.2422 (p = 5) → 0.2426. Its range contains the measured
+  running of `sin²θ_W` (0.2312 → 0.2387), but no prime matches: p = 2 is 64σ under the Z pole, p = 3 is 3.2σ over low energy.

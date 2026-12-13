@@ -1,8 +1,10 @@
 import Vendor.Whole.Dec12.OpenaiErh.ERHDefs
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Main
+import OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.CriticalStrip
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
 
 /-!
-# OpenAI's extended Riemann hypothesis: the open nodes
+# OpenAI's extended Riemann hypothesis: the nodes
 
 Their statements, on their definitions (`ERHDefs.lean`), taken as the specification:
 - `dedekindZeta_criticalLine : CriticalLine`, their Theorem 1.1;
@@ -38,20 +40,19 @@ def HeckeOfDirichlet : Prop :=
       IsUnit ((Ideal.absNorm v.asIdeal : ℕ) : ZMod N) →
         D v s = 1 - χ ((Ideal.absNorm v.asIdeal : ℕ) : ZMod N) * (Ideal.absNorm v.asIdeal : ℂ) ^ (-s)
 
-/-- Open node: `CriticalLine`, their `dedekindZeta_criticalLine` (Theorem 1.1). -/
-theorem dedekindZeta_criticalLine : CriticalLine := by sorry
+/-- `CriticalLine`, their `dedekindZeta_criticalLine` (Theorem 1.1), applied from their proof in the `OAIPort` library. -/
+theorem dedekindZeta_criticalLine : CriticalLine :=
+  OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine
 
-/-- Open node: `CriticalLine` gives `HeckeCriticalStrip`, their `heckeCriticalStrip_of_criticalLine` (Corollary 1.2, Hecke
-part). On the proof path: it carries the Dedekind node to every finite-order Hecke `L`-function, hence to the GRH root. -/
-theorem heckeCriticalStrip_of_criticalLine (h : CriticalLine) : HeckeCriticalStrip := by sorry
+/-- `CriticalLine` gives `HeckeCriticalStrip`, their `heckeCriticalStrip_of_criticalLine` (Corollary 1.2, Hecke part),
+applied from the `OAIPort` library. On the proof path: it carries the Dedekind node to every finite-order Hecke `L`-function, hence to the GRH root. -/
+theorem heckeCriticalStrip_of_criticalLine (h : CriticalLine) : HeckeCriticalStrip :=
+  OAI.NumberTheory.ExtendedRiemannHypothesis.heckeCriticalStrip_of_criticalLine h
 
-/-- Open node: `CriticalLine` gives `ArtinCriticalStrip`, their `artinCriticalStrip_of_criticalLine` (Corollary 1.2, Artin
-part). Not on a route to our roots. -/
-theorem artinCriticalStrip_of_criticalLine (h : CriticalLine) : ArtinCriticalStrip := by sorry
-
-/-- Open node: `HeckeOfDirichlet`, the Dirichlet–Hecke correspondence over `ℚ` in the form the door to
-`DirichletCriticalLine` needs. -/
-theorem heckeOfDirichlet : HeckeOfDirichlet := by sorry
+/-- `CriticalLine` gives `ArtinCriticalStrip`, their `artinCriticalStrip_of_criticalLine` (Corollary 1.2, Artin part),
+applied from the `OAIPort` library. Not on a route to our roots. -/
+theorem artinCriticalStrip_of_criticalLine (h : CriticalLine) : ArtinCriticalStrip :=
+  OAI.NumberTheory.ExtendedRiemannHypothesis.artinCriticalStrip_of_criticalLine h
 
 section Main
 

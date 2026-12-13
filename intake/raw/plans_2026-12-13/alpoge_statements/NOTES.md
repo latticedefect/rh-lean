@@ -27,9 +27,9 @@ unchanged (`Alpoge.<File>.…`). Each was built as its own lake target (`tree_bu
 in `Vendor.lean`. One change before the move: the `-- PORT:` comment on the omitted upstream theorem no longer contains the
 word `sorry` (`scripts/forbidden-scan.sh` greps `Vendor/` for it, comments included); `prepare.py` writes the same text.
 `Axioms.lean` here imports the 41 tree modules and prints each `Statement`'s axioms (`Axioms.out`, run with
-`lake env lean`). `Compare.lean` imports the tree module; it and `CompareKerr.lean` stay in this folder until the OAI port
-(`openai_erh/port`, rho-delta's) is in the tree, and `axioms.sh` still checks them that way (`Axioms_scratch.out`, the
-earlier run). `src/Alpoge/` no longer exists; `prepare.py` and `build.py` describe how the tree files were derived.
+`lake env lean`). `Compare.lean` moved into the tree beside them (`Vendor/Whole/Dec13/AlpogeStatements/Compare.lean`) once `ERHDoors` was
+there; `Axioms.lean` prints its six theorems too. `CompareKerr.lean` followed once `KerrOfRH` was in the
+tree (`Vendor.Whole.Nov20.KerrOfRH.KerrOfRH`). `Axioms_scratch.out` is the earlier scratch run of both. `src/Alpoge/` no longer exists; `prepare.py` and `build.py` describe how the tree files were derived.
 
 ## What was built
 

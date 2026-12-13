@@ -247,11 +247,13 @@ Hecke and Artin strips (`strips`), and the Dedekind side of the inner horizon (`
 Build (`build.sh`): the chain E8Holonomy, Congruence691, Cyclotomic16, Rank16Reduction, Rank16Holonomy, Rank16Count,
 Rank16MassGap, UnitaryTransfer, shtuka_rungs' ShtukaFamily and ShtukaRungs, openai_erh's ERHNodes and ERHDoors and
 alpoge_statements' Compare and CompareKerr are compiled here from their folders. The last four are recompiled because
-ShtukaRungs now imports the tree's `Vendor.Whole.Dec12.OpenaiErh.ERHDefs`; the copies in `.lake/openai_erh_scratch/` and
-`.lake/alpoge_scratch/` were built on the bare `ERHDefs` and would declare `RH.OpenAIERH.CriticalLine` twice. Prerequisites:
-the tree's `Vendor.Whole.Dec12.OpenaiErh.*` (`lake build`), `SSGenus` and `MyersPerry` in `.lake/shtuka_rungs_scratch/`,
-glued_genus' scratch, the FLT and ym builds, `KerrOfRH` in `.lake/alpoge_scratch/`, the port in `.lake/oai_port_scratch/` (its
-`Comparison.CriticalLine` is compiled there if missing). The search-path order matters: see the header of `build.sh`.
+ShtukaRungs now imports the tree's `Vendor.Whole.Dec12.OpenaiErh.ERHDefs` (since `af662a974` aliases of the port's
+definitions); the copies in `.lake/openai_erh_scratch/` and `.lake/alpoge_scratch/` were built on the bare `ERHDefs` and would
+declare `RH.OpenAIERH.CriticalLine` twice. Prerequisites: in the tree, `Vendor.Whole.Dec12.OpenaiErh.*` and the five port
+modules ShtukaWire imports (the `OAIPort` lib, `Ports/OpenaiErh`; `LFunction.CriticalStrip` was built here with
+`lake build`); `SSGenus` and `MyersPerry` in `.lake/shtuka_rungs_scratch/`, glued_genus' scratch, the FLT and ym builds,
+`KerrOfRH` in `.lake/alpoge_scratch/`. No port or openai_erh scratch is on the search path; the order matters: see the header
+of `build.sh`.
 `ShtukaWire` is not yet on the intake map: `scripts/intake_graph.py` puts only `.lake/intake_build/` on the path.
 
 ## Steps of the brief

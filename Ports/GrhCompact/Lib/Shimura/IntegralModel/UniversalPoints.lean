@@ -168,7 +168,7 @@ images of the non-zero 𝔪-torsion classes and of the P_i under the model. -/
   y := by simp [pointOf]
 
 @[reassoc (attr := simp)] lemma ThetaObject.pointOf_proj i : y.pointOf Q ≫ proj i =
-  (Q i).left ≫ y.toFamily.left := congrArg Hom.left (Pi.lift_comp_π ..)
+  (Q i).left ≫ y.toFamily.left := congrArg Hom.left (Pi.lift_π ..) -- PORT: their Pi.lift_comp_π (2026-08-17 rename) is our Pi.lift_π, same statement
 
 /-- For a = (x, ℓ, P), a chosen complex point over R of the fibre power of the family: an object
 modelled on (x, ℓ), with its non-zero 𝔪-torsion points and the points P. -/

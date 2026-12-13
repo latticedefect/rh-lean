@@ -63,3 +63,20 @@ abbrev Set.equivOfEq {α : Type*} {s t : Set α} (h : s = t) : s ≃ t := Equiv.
 theorem Finset.prod_le_prod₀ {ι R : Type*} [CommMonoidWithZero R] [Preorder R] [ZeroLEOneClass R] [PosMulMono R]
     {f g : ι → R} {s : Finset ι} (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ g i) :
     ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i := Finset.prod_le_prod h0 h1
+
+/-- Their `MvPowerSeries.inv_pow : φ⁻¹ ^ n = (φ ^ n)⁻¹` (`@[simp]` at grh-compact's pin, `RingTheory/MvPowerSeries/Inverse.lean`);
+at ours no lemma has this statement. Not `@[simp]` here, so our simp set is unchanged; their files only switch it off
+(`simp [-MvPowerSeries.inv_pow]`), which on a non-simp lemma is a warning. Their proof, with `simp` for the zero case (their
+`inv_one` comes from an instance their pin defines). -/
+protected theorem MvPowerSeries.inv_pow {σ k : Type*} [Field k] (φ : MvPowerSeries σ k) :
+    ∀ n : ℕ, φ⁻¹ ^ n = (φ ^ n)⁻¹
+  | 0 => by rw [pow_zero, pow_zero]; simp
+  | n + 1 => by rw [pow_succ', pow_succ, MvPowerSeries.inv_pow, MvPowerSeries.mul_inv_rev]
+
+/-- Their `Finset.prod_lt_prod_of_nonempty₀ (hf : ∀ i ∈ s, 0 < f i) (hfg : ∀ i ∈ s, f i < g i) (h_ne : s.Nonempty)`;
+ours `Finset.prod_lt_prod_of_nonempty` (same statement and argument names, in
+`Algebra/Order/BigOperators/GroupWithZero/Finset.lean` at both pins; their unprimed name is the ordered-group lemma). -/
+theorem Finset.prod_lt_prod_of_nonempty₀ {ι R : Type*} [CommMonoidWithZero R] [PartialOrder R] [ZeroLEOneClass R]
+    [PosMulStrictMono R] [Nontrivial R] {f g : ι → R} {s : Finset ι} (hf : ∀ i ∈ s, 0 < f i)
+    (hfg : ∀ i ∈ s, f i < g i) (h_ne : s.Nonempty) :
+    ∏ i ∈ s, f i < ∏ i ∈ s, g i := Finset.prod_lt_prod_of_nonempty hf hfg h_ne

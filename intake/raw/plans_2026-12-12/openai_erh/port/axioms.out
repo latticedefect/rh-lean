@@ -1,1 +1,33 @@
 'OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.heckeCriticalStrip_of_criticalLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.artinCriticalStrip_of_criticalLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.OpenAIERH.Under.primeTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.hasDigitPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.arithmeticBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.gainLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.criticalLine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.criticalLine_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.riemannHypothesis_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.criticalLine_of_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.riemannHypothesis_of_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]

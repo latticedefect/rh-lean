@@ -5,14 +5,18 @@ import Vendor.Whole.Dec12.OpenaiErh.ConstructionE8
 import Vendor.Whole.Dec12.OpenaiErh.CountJoin
 import Vendor.Whole.Dec12.OpenaiErh.DoublingChain
 import Vendor.Whole.Dec12.OpenaiErh.ERHDefs
+import Vendor.Whole.Dec12.OpenaiErh.ERHDoors
+import Vendor.Whole.Dec12.OpenaiErh.ERHNodes
 import Vendor.Whole.Dec12.OpenaiErh.ExcessJoin
 import Vendor.Whole.Dec12.OpenaiErh.FrobTorus
 import Vendor.Whole.Dec12.OpenaiErh.GmJoin
+import Vendor.Whole.Dec12.OpenaiErh.GoldenDoor
 import Vendor.Whole.Dec12.OpenaiErh.Isometry32
 import Vendor.Whole.Dec12.OpenaiErh.LevelJoin
 import Vendor.Whole.Dec12.OpenaiErh.ManySiteLevelZ
 import Vendor.Whole.Dec12.OpenaiErh.ManySitePrice
 import Vendor.Whole.Dec12.OpenaiErh.OneSitePrice
+import Vendor.Whole.Dec12.OpenaiErh.RootCheck
 import Vendor.Whole.Dec12.OpenaiErh.Rung32
 import Vendor.Whole.Dec12.OpenaiErh.Split32
 
@@ -77,6 +81,25 @@ import Vendor.Whole.Dec12.OpenaiErh.Split32
 #print axioms RH.OpenAIERH.Tensor.walsh_walsh_frob
 #print axioms RH.OpenAIERH.Tensor.single_hole
 #print axioms RH.OpenAIERH.Tensor.e8_rung
+#print axioms RH.OpenAIERH.absNorm_span_natCast
+#print axioms RH.OpenAIERH.eq_span_of_absNorm_eq
+#print axioms RH.OpenAIERH.cardinality_ideals_rat
+#print axioms RH.OpenAIERH.dedekindZeta_rat
+#print axioms RH.OpenAIERH.absNorm_prime
+#print axioms RH.OpenAIERH.zeta_ne_zero_of_rat
+#print axioms RH.OpenAIERH.CriticalLine.riemannHypothesis
+#print axioms RH.OpenAIERH.dirichletCriticalLine_of_heckeCriticalStrip
+#print axioms RH.OpenAIERH.generalizedRH_of_dirichletCriticalLine
+#print axioms RH.OpenAIERH.riemannHypothesis_of_dirichletCriticalLine
+#print axioms RH.OpenAIERH.dedekindZeta_zeros_re_of_criticalLine
+#print axioms RH.OpenAIERH.riemannHypothesis
+#print axioms RH.OpenAIERH.dirichletCriticalLine_of_nodes
+#print axioms RH.OpenAIERH.generalizedRH_of_nodes
+#print axioms RH.OpenAIERH.dedekindZeta_criticalLine
+#print axioms RH.OpenAIERH.heckeCriticalStrip_of_criticalLine
+#print axioms RH.OpenAIERH.artinCriticalStrip_of_criticalLine
+#print axioms RH.OpenAIERH.exists_heckeLFunction
+#print axioms RH.OpenAIERH.exists_artinLFunction
 #print axioms RH.OpenAIERH.Join.bandWeight_eq_charSums
 #print axioms RH.OpenAIERH.Join.excess_iff_charSums
 #print axioms RH.OpenAIERH.Join.bandPrimes_coprime_of_large
@@ -90,6 +113,8 @@ import Vendor.Whole.Dec12.OpenaiErh.Split32
 #print axioms RH.OpenAIERH.Join.cyc_o
 #print axioms RH.OpenAIERH.Join.sumLamChi_of
 #print axioms RH.OpenAIERH.Join.gm_cyc_eq
+#print axioms RH.OpenAIERH.golden_dedekindZeta_zeros_re_of_criticalLine
+#print axioms RH.OpenAIERH.golden_dedekindZeta_zeros_re_of_node
 #print axioms RH.OpenAIERH.Tensor.qrGen_eq_V
 #print axioms RH.OpenAIERH.Tensor.vecMul_mask_eq
 #print axioms RH.OpenAIERH.Tensor.qr_enum_0
@@ -146,6 +171,7 @@ import Vendor.Whole.Dec12.OpenaiErh.Split32
 #print axioms RH.OpenAIERH.Tensor.sum_factorization_log_le
 #print axioms RH.OpenAIERH.Tensor.total_drop_le
 #print axioms RH.OpenAIERH.Tensor.levelZ_price
+#print axioms RH.OpenAIERH.generalized_riemann_hypothesis_of_dirichletCriticalLine
 #print axioms RH.OpenAIERH.Tensor.rmGen_eq
 #print axioms RH.OpenAIERH.Tensor.rm_orth
 #print axioms RH.OpenAIERH.Tensor.rm_W

@@ -1,4 +1,4 @@
-import ERHNodes
+import Vendor.Whole.Dec12.OpenaiErh.ERHNodes
 import Solutions.S_RH_riemann_hypothesis_of_zeta_ne_zero
 import Mathlib.NumberTheory.NumberField.DedekindZeta
 import Mathlib.NumberTheory.LSeries.Dirichlet
@@ -274,20 +274,21 @@ theorem dedekindZeta_zeros_re_of_criticalLine (h : CriticalLine)
 
 /-! ## The doors applied to the nodes -/
 
-/-- Their `riemannHypothesis`: `RiemannHypothesis` from the node `dedekindZeta_criticalLine` through door (a). -/
+/-- Their `riemannHypothesis`: `RiemannHypothesis` from `dedekindZeta_criticalLine` (OpenAI's Main theorem, from the port)
+through door (a). -/
 theorem riemannHypothesis : RiemannHypothesis :=
   CriticalLine.riemannHypothesis dedekindZeta_criticalLine
 
-/-- `DirichletCriticalLine` from the nodes `dedekindZeta_criticalLine`, `heckeCriticalStrip_of_criticalLine` and
-`heckeOfDirichlet`. -/
-theorem dirichletCriticalLine_of_nodes : DirichletCriticalLine :=
-  dirichletCriticalLine_of_heckeCriticalStrip (heckeCriticalStrip_of_criticalLine dedekindZeta_criticalLine)
-    heckeOfDirichlet
+/-- `DirichletCriticalLine` from the closed nodes `dedekindZeta_criticalLine` and `heckeCriticalStrip_of_criticalLine`
+(the port's theorems) and the open input `HeckeOfDirichlet`, taken as hypothesis. -/
+theorem dirichletCriticalLine_of_nodes (hHD : HeckeOfDirichlet) : DirichletCriticalLine :=
+  dirichletCriticalLine_of_heckeCriticalStrip (heckeCriticalStrip_of_criticalLine dedekindZeta_criticalLine) hHD
 
-/-- The GRH root's statement from the nodes through the Hecke door and door (b). -/
-theorem generalizedRH_of_nodes :
+/-- The GRH root's statement from the closed nodes and the open input `HeckeOfDirichlet` (hypothesis), through the Hecke
+door and door (b). -/
+theorem generalizedRH_of_nodes (hHD : HeckeOfDirichlet) :
     ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
       1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0 :=
-  generalizedRH_of_dirichletCriticalLine dirichletCriticalLine_of_nodes
+  generalizedRH_of_dirichletCriticalLine (dirichletCriticalLine_of_nodes hHD)
 
 end RH.OpenAIERH

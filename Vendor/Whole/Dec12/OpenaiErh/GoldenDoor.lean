@@ -1,4 +1,4 @@
-import ERHDoors
+import Vendor.Whole.Dec12.OpenaiErh.ERHDoors
 import Vendor.Whole.Nov08.GoldenResidue
 
 /-!
@@ -24,7 +24,7 @@ theorem golden_dedekindZeta_zeros_re_of_criticalLine (h : CriticalLine) (f : ℂ
     (s : ℂ) (h0 : 0 < s.re) (h1 : s.re < 1) (hord : 0 < meromorphicOrderAt f s) : s.re = 1 / 2 :=
   dedekindZeta_zeros_re_of_criticalLine h K f hf hfK s h0 h1 hord
 
-/-- Masullo's Dedekind target at `K = ℚ(√5)` from the open node `dedekindZeta_criticalLine` through door (c). -/
+/-- Masullo's Dedekind target at `K = ℚ(√5)` from `dedekindZeta_criticalLine` (OpenAI's Main theorem, from the port) through door (c). -/
 theorem golden_dedekindZeta_zeros_re_of_node (f : ℂ → ℂ)
     (hf : MeromorphicOn f Set.univ) (hfK : ∀ s : ℂ, 1 < s.re → f s = dedekindZeta K s)
     (s : ℂ) (h0 : 0 < s.re) (h1 : s.re < 1) (hord : 0 < meromorphicOrderAt f s) : s.re = 1 / 2 :=

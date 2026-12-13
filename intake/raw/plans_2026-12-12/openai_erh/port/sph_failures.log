@@ -1,0 +1,33 @@
+== Lib.General.Geometry.Lefschetz (lake exit 1)
+✖ [8877/8878] Building Lib.General.Geometry.Lefschetz (21s)
+error: Ports/GrhCompact/Lib/General/Geometry/Lefschetz.lean:54:60: Unknown identifier `lift_comp_π`
+error: Lean exited with code 1
+- Lib.General.Geometry.Lefschetz
+error: build failed
+== Lib.PadicComparison.Duality.MovingKernel (lake exit 1)
+✖ [8764/8766] Building Lib.PadicComparison.Duality.MovingKernel (18s)
+error: Ports/GrhCompact/Lib/PadicComparison/Duality/MovingKernel.lean:63:80: Function expected at
+error: Lean exited with code 1
+- Lib.PadicComparison.Duality.MovingKernel
+error: build failed
+== Lib.Shimura.Uniformisation.BallModel (lake exit 1)
+✖ [8911/8912] Building Lib.Shimura.Uniformisation.BallModel (23s)
+error: Ports/GrhCompact/Lib/Shimura/Uniformisation/BallModel.lean:146:20: typeclass instance problem is stuck
+error: Ports/GrhCompact/Lib/Shimura/Uniformisation/BallModel.lean:147:19: Tactic `subst` failed: 'reflection✝' occurs at
+error: Lean exited with code 1
+- Lib.Shimura.Uniformisation.BallModel
+error: build failed
+== Lib.CM.KroneckerLimit.LogTheta (lake exit 1)
+✖ [8836/8836] Building Lib.CM.KroneckerLimit.LogTheta (14s)
+error: Ports/GrhCompact/Lib/CM/KroneckerLimit/LogTheta.lean:160:19: Unknown constant `MvPowerSeries.inv_pow`
+error: Ports/GrhCompact/Lib/CM/KroneckerLimit/LogTheta.lean:160:19: Unknown constant `MvPowerSeries.inv_pow`
+error: Ports/GrhCompact/Lib/CM/KroneckerLimit/LogTheta.lean:162:7: Unknown constant `MvPowerSeries.inv_pow`
+error: Lean exited with code 1
+- Lib.CM.KroneckerLimit.LogTheta
+error: build failed
+== Lib.SiegelWeil.Formula.SiegelSets (lake exit 1)
+✖ [8953/8954] Building Lib.SiegelWeil.Formula.SiegelSets (11s)
+error: Ports/GrhCompact/Lib/SiegelWeil/Formula/SiegelSets.lean:53:41: Unknown identifier `prod_lt_prod_of_nonempty₀`
+error: Lean exited with code 1
+- Lib.SiegelWeil.Formula.SiegelSets
+error: build failed

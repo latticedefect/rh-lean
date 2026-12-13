@@ -1,0 +1,13 @@
+r = |Aut D16+|/|Aut E8+E8| = 0.706173  (12870/18225 = 0.706173, measured at p = 2)
+pi_E = 0.413893, pi_D = 0.586107, pi_E*pi_D = 0.242586
+p =  2: gap = 31095, N = 32895, one-way flux = 0.229311, two-way = 0.458623
+p =  3: gap = 7075840, N = 7176640, one-way flux = 0.239178, two-way = 0.478357
+p =  5: gap = 7616434176, N = 7629472656, one-way flux = 0.242171, two-way = 0.484342
+p =  7: gap = 790937395200, N = 791261075200, one-way flux = 0.242486, two-way = 0.484973
+p = 11: gap = 417695503104000, N = 417724836428736, one-way flux = 0.242569, two-way = 0.485137
+p = 13: gap = 4265343112826880, N = 4265491147256080, one-way flux = 0.242577, two-way = 0.485154
+limit p -> infinity: pi_E*pi_D = 0.24258556884986
+measured sin^2 theta_W: low energy 0.23867 +- 0.00016; Z pole (MS-bar) 0.23122 +- 0.00003; on-shell 0.22321
+  p = 2 vs Z pole: -0.001909 = -63.6 sigma
+  p = 3 vs low energy: +0.000508 = +3.2 sigma
+python3 -I $D/neighbour_exchange_coupling.py  0.01s user 0.01s system 79% cpu 0.027 total
