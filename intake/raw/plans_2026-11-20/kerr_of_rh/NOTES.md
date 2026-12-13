@@ -9,10 +9,14 @@ Given any `h : RiemannHypothesis` (from anyone's proof), `kerrPicture_of_rh h` i
 `(kerrPicture_of_rh h).zero_horizons_coincide` (etc.) is each field alone. `kerrPicture_iff_rh` is the picture as
 one equivalence with the root. `kerrPicture_of_everyCharacter` gives it from GRH for Dirichlet characters.
 
-Check: `LEAN_NUM_THREADS=4 lake env lean intake/raw/plans_2026-11-20/kerr_of_rh/KerrOfRH.lean` (repository root;
-about 8 s; no output, exit 0). Every import is a built module (`Vendor.Whole.*`, `Theorems.*`), so no `test.sh` is
-needed. The axiom lines come from `scratch/KerrOfRH_axioms.lean` (the file plus `#print axioms`), saved in
-`axioms.out`.
+In the tree since 2026-12-13 (CLAUDE.md "The loop"; moved by the phase_independence session, whose ShtukaWire uses it through
+alpoge_statements' CompareKerr): `Vendor/Whole/Nov20/KerrOfRH/KerrOfRH.lean`, module `Vendor.Whole.Nov20.KerrOfRH.KerrOfRH`
+(`git mv`; no line changed, every import was already a built module). Its importers TopKerr (`plans_2026-11-21/alpo_topshape`)
+and PhysicsOfRH (`plans_2026-11-22/physics_of_rh`) import it by that name; CompareKerr follows with its own move.
+
+Check: `lake build Vendor.Whole.Nov20.KerrOfRH.KerrOfRH` (about 8 s). `Axioms.lean` (this folder) imports it and prints
+`#print axioms` for its 9 theorems, `lake env lean intake/raw/plans_2026-11-20/kerr_of_rh/Axioms.lean`, saved in
+`axioms.out`: all `[propext, Classical.choice, Quot.sound]`.
 
 ## Fields and their Lean sources
 

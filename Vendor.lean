@@ -3453,6 +3453,7 @@ import Vendor.Whole.Nov19.PinnedReading
 import Vendor.Whole.Nov19.SecondDiffDoor
 import Vendor.Whole.Nov20.AlpoClose
 import Vendor.Whole.Nov20.GzDoor
+import Vendor.Whole.Nov20.KerrOfRH.KerrOfRH
 import Vendor.Whole.Nov20.StepanovM5
 import Vendor.Whole.Nov21.CrossThread.CrossThread
 import Vendor.Whole.Nov21.GeometricClock.GeometricClock
