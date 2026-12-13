@@ -75,11 +75,20 @@ def discharge (g : MVarId) : MetaM Bool := do
     catch _ => s.restore
   return false
 
+/-- Run `x` within its own budget of `n` thousand heartbeats; running out, or any error, counts as no result (the state
+is restored). -/
+def budgeted {α : Type} (n : Nat) (x : MetaM (Option α)) : MetaM (Option α) := do
+  let s ← saveState
+  -- `tryCatchRuntimeEx`: a heartbeat timeout is a runtime exception, which plain `try … catch` passes on
+  tryCatchRuntimeEx
+    (withCurrHeartbeats <| withTheReader Core.Context (fun c => { c with maxHeartbeats := n * 1000 }) x)
+    (fun _ => do s.restore; return none)
+
 /-- Prove `goal` from the known statement `k`, given `hk : base of k`: open `j` leading binders of `k.stmt` as
 metavariables (`j = 0, 1, …`), match the body with `goal` up to instances; left-over Prop binders are discharged. -/
 def matchKnown (hk : Expr) (k : Known) (mkGoal : MetaM (Expr × Array Expr)) : MetaM (Option (Expr × Array Expr)) := do
   for j in [0:arity k.stmt + 1] do
-    let r? ← withNewMCtxDepth do
+    let r? ← budgeted 50000 <| withNewMCtxDepth do
       -- the goal, with its witnesses (metavariables the match must fix) at this depth
       let (goal, ws) ← mkGoal
       unless keyMatch (headKey (bodyAfter j k.stmt)) (headKey goal) do return none

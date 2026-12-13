@@ -135,6 +135,7 @@ def tieOut (stmts : Array (Name × Name)) (out : System.FilePath) (focus : Name 
     while changed && round < 40 do
       changed := false
       round := round + 1
+      IO.eprintln s!"tieOut: base {baseName grh}, round {round}, {tied.size} of {iffs.size} equivalences tied or consistent"
       for (c, m) in iffs do
         if tied.contains c then continue
         let some ci := env.find? c | continue
@@ -184,6 +185,7 @@ def tieOut (stmts : Array (Name × Name)) (out : System.FilePath) (focus : Name 
       rows := rows.push (m, row [("kind", jstr "iff"), ("name", jstr c.toString), ("module", jstr m.toString),
         ("status", jstr (status.getD c "neither side known"))])
   -- the doors, and the clashes (statements concluding `¬ P` or `False`)
+  IO.eprintln s!"tieOut: equivalences done ({tied.size} of {iffs.size}); doors and clashes next"
   for (d, m) in stmts do
     unless focus m do continue
     let some ci := env.find? d | continue
