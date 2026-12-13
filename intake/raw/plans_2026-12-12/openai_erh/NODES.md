@@ -254,7 +254,7 @@ The theorems:
 - That the code at `m = 3` is the quadratic-residue code on the 8 points of `P¹(F₇)`. This is the record's
   `RH.TwoSheets.qr7_eq_cube`, not imported.
 - That its Construction A is E8 is now proved: `ConstructionE8.constructionA_e8`, below.
-- That the two sides separate at `m = 5`. Only a quick test (`scratch/mersenne_chain.py`).
+- That the two sides separate at `m = 5` is now proved: `Split32.rank32_codes_differ`, below.
 
 ### The Frobenius inversion doubles the torus (`FrobTorus.lean`; same request)
 
@@ -282,3 +282,40 @@ checks are `decide +kernel`, run by the kernel.
 - `phi_mem`, `phi_injective`, `phi_surjective`: the eight vectors are a basis of `cA`.
 - `gram_phi`, `constructionA_e8`: `cA` with half the dot product is isometric to `ℤ⁸` with the form `E₈`. `det E₈ = 1`
   (Mathlib's `CartanMatrix.E₈_det`), so the lattice is even and unimodular.
+
+### The rank-32 rung (`ConstructionA.lean`, `Rung32.lean`, `Split32.lean`; Tom: "Rank-32 rung", "move and build everything here")
+
+No `sorry`; every theorem is on `[propext, Classical.choice, Quot.sound]` (each `.out` empty). The finite checks are
+`decide +kernel`.
+
+**`ConstructionA.lean`** generalizes the E8 argument to any binary code given by generator rows `gen`.
+- `rowCode`, `constrA`: the code, and its Construction A.
+- `rowCode_orth`, `constrA_even_dot`: pairwise orthogonal generators give a self-orthogonal code, so Construction A has even
+  dot products.
+- `constrA_iso`: a basis `B` with `red B = W gen`, `B Bᵀ = 2G`, `Ginv G = 1` and `Bᵀ Ginv B = 2` makes Construction A, with
+  half the dot product, isometric to `ℤⁿ` with the form `G`.
+- `gram_even`: `G = U + Uᵀ` makes the form even.
+- `det_isUnit`: `det G = ±1`.
+
+**`Rung32.lean`**: the two codes of length 32. The matrices are written by `scratch/rung32_lean.py`, and the literals are
+proved equal to the formulas (`rmGen_eq`, `qrGen_eq`).
+- `rmGenF`: `RM(2, 5)`, one row per monomial of degree at most 2 on `F₂⁵`. This is the doubling side.
+- `qrGenF`: the extended quadratic-residue code on `P¹(F₃₁)`: the 31 translates of `{0} ∪ nonresidues` and the all-ones
+  word. This is the Frobenius side.
+- `rm_lattice`, `qr_lattice`: each Construction A is isometric to `ℤ³²` with an even form of determinant `±1`. Both are even
+  unimodular lattices of rank 32.
+- `rung32_kerr`: rung 32 has horizons `½` and `31/2`, the Frobenius pair `{1, 31}`.
+- `rung32_frob_torus`: in `PSL(2, F₃₁)` the Frobenius inversion doubles the 16-element torus to exactly 32.
+
+**`Split32.lean`**: the two codes are different.
+- `FourthPoint C`: for any three distinct coordinates, some fourth lies in every weight-8 word through the three. It is
+  invariant under permuting coordinates.
+- `rm_enum_0` … `rm_enum_15`, `rm_enum`: the kernel checks all `2^16` words of `RM(2, 5)`, written as bitmasks, in 16 chunks
+  of `2^12` (about 8 minutes). Each weight-8 word is closed under
+  `x, y, z ↦ x ⊕ y ⊕ z`.
+- `testBit_wordOfF`, `vecMul_rm_eq`, `exists_vecNat`, `card_filter_range`: these tie the bitmasks to the code's words and
+  weights.
+- `rm_minword_closed`, `fourthPoint_rm`: so `RM(2, 5)` has `FourthPoint`, with fourth point `x ⊕ y ⊕ z`.
+- `qr_cert_ok`, `not_fourthPoint_qr`: the quadratic-residue code does not. At `0, 1, 2`, each of the other 29 coordinates is
+  missed by an explicit weight-8 word through them (`scratch/split32_data.py`).
+- `rank32_codes_differ`: no permutation of the 32 coordinates carries `RM(2, 5)` onto the quadratic-residue code.

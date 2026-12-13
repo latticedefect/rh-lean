@@ -28,7 +28,8 @@ This follows Tom's rule for outside proofs:
 
 ## Files and build
 
-`sh intake/raw/plans_2026-12-12/openai_erh/build.sh` takes about 40 s, plus about 2 min the first time, for their layer.
+`sh intake/raw/plans_2026-12-12/openai_erh/build.sh` takes about 7 min (mostly the kernel checks of `Rung32` and `Split32`), plus about 2 min the
+first time for their layer and 2.5 min for the record's Dickson port.
 - The `lake build` of this checkout is absent, so the script compiles three record files into `.lake/openai_erh_scratch/` under
   their own module names: `Def_RH_Golden_Chi5`, `S_RH_riemann_hypothesis_of_zeta_ne_zero` and `GoldenResidue`.
 - It also builds `RootGRH`, which is the GRH root file less its `import Architect` and `@[blueprint` lines, because
@@ -41,7 +42,7 @@ This follows Tom's rule for outside proofs:
 | `ERHDoors.lean` | the ideals and primes of `𝓞 ℚ` (`cardinality_ideals_rat`, `dedekindZeta_rat`, `absNorm_prime`, `primeEquiv`); doors (a), Hecke → Dirichlet, (b), Dirichlet → RH, Masullo at every `K`; the doors applied to the nodes | `ERHDoors.out`: empty |
 | `GoldenDoor.lean` | door (c) at `RH.GoldenResidue.K` | `GoldenDoor.out`: empty |
 | `RootCheck.lean` | door (b) typed by `type_of% @RH.generalized_riemann_hypothesis` | `RootCheck.out`: empty |
-| `Axioms.out` | `#print axioms` for every theorem of the folder (111) | 95 on `[propext, Classical.choice, Quot.sound]`; the 8 nodes (`ERHNodes`, `ERHUnder`) and their 8 applications add `sorryAx` |
+| `Axioms.out` | `#print axioms` for every theorem of the folder | all on `[propext, Classical.choice, Quot.sound]` except the 8 nodes (`ERHNodes`, `ERHUnder`) and their 8 applications, which add `sorryAx` |
 | `scratch/` | quick tests: `ratzeta_try.lean`, `eulerfactors_port_try.lean` (their definitions compile as is), `hecke_door_try.lean` | — |
 | `ERHUnder.lean` | their four inputs of Theorem 1.1 as nodes; their `critical_line_of_comparison` to our `CriticalLine` and to RH | `ERHUnder.out`: the four `sorry` warnings |
 | `port_layer.py` | compiles their 40-module statement layer from `sources/lean` on our pin (three `-- PORT:` edits) | their modules under `.lake/openai_erh_scratch/oai/` |
@@ -49,6 +50,7 @@ This follows Tom's rule for outside proofs:
 | `OneSitePrice`, `ManySitePrice`, `ManySiteLevelZ` | LevelZ in their tensor prices (`NODES.md`) | each `.out` empty |
 | `CodeTensor` | the code chain `RM(1, n)` as the `n`-th tensor power of the `ℤ/2` hole, priced (`NODES.md`) | `.out` empty |
 | `DoublingChain` | the doubling Z₂ → E8: Kerr rung horizons as the Frobenius pair, ergosphere, flip, code (`NODES.md`) | `.out` empty |
+| `ConstructionA`, `Rung32`, `Split32` | Construction A with a certified basis, in general; the two rank-32 codes and their even unimodular lattices; the split between them (`NODES.md`). the kernel checks take most of `build.sh`'s 7 minutes | each `.out` empty |
 | `ConstructionE8` | E8 from the rung-3 code: Construction A of `RM(1, 3)` isometric to `ℤ⁸` with `CartanMatrix.E₈` (`NODES.md`) | `.out` empty |
 | `FrobTorus` | the record's Huppert II.8.4 (Dickson port, compiled as module `Dickson`) at the rungs `q = 2^m − 1`: the Frobenius inversion doubles the torus to `D` (`NODES.md`) | `.out` empty |
 | `ARITHMETIC_BOUND.md`, `reading/` | their `ArithmeticBound` proof read in four parts, set against these files | — |
@@ -506,6 +508,13 @@ Hamming, Golay, Reed, Construction A, gluing, doubling, Leech, black hole).
   - In the quadratic-residue code 11160 four-sets lie in none.
 - So the Frobenius side and the doubling side are one code up to E8 and separate at rank 32. Both are doubly even and
   self-dual, so both still give even unimodular lattices.
+- **Proved in Lean since** (Tom: "Rank-32 rung", "move and build everything here"; `NODES.md`):
+  - `Rung32.rm_lattice`, `qr_lattice`: both Construction A lattices are even unimodular of rank 32.
+  - `Split32.rank32_codes_differ`: no permutation of the coordinates carries `RM(2, 5)` onto the quadratic-residue code.
+    The invariant is the fourth point of every three: `RM(2, 5)` has one, checked by the kernel over all `2^16` words, and
+    the quadratic-residue code has none at `0, 1, 2`, by 29 certificate words.
+  - `rung32_kerr`, `rung32_frob_torus`: rung 32 has the pair `{1, 31}`, and the Frobenius inversion doubles the torus to 32.
+  - Not shown: whether the two rank-32 lattices are isometric. Distinct codes can give isometric lattices.
 - `m = 7` was not tested for equivalence: the span is too large for this script.
 
 ## Under their Theorem 1.1 (Tom: "we don't care we care about the stuk'as underneath it")
