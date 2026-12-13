@@ -40,6 +40,12 @@ The octonion genus (`OctGenus.octGenus`, `G₂` over `ℤ`): one class of weight
 eigenvalue plus one (`holonomy_octGenus`; the zero weight of the quasi-minuscule coroot, receipt
 `2026-12-13_glued_genus_g2_hecke`). Cited, not checked here: class number one, and `Aut` of the octavians = `G₂(𝔽₂)`.
 
+Rank 16 (`Rank16Count.globalHolonomy_rank16_of_count`): `GlobalHolonomy (rank16 nbrOdd)` from Ward and reciprocity,
+the `D16⁺`-neighbour count of `E8 ⊕ E8` at odd `p` (`CountCL`, measured at 2), and Deligne's `ρ_Δ` (`DeligneDelta`,
+cited). It goes through `plans_2026-12-13/rank16_holonomy`'s `globalHolonomy_rank16_of_nodes`. `ρ_Δ` has no source on the
+standard axioms here. Alpöge's `Row0b` is not in this checkout, grh-compact needs a `GL₂`-to-unitary transfer, and
+OpenAI's weight-`k` attachment assumes weight 2 (`DelTwo`).
+
 Open inputs of the rank-16 door `globalHolonomy_rank16_of_unitary`: the transfer and grh-compact's theorem over every
 imaginary quadratic field (hypothesis `h`), and the descent node.
 

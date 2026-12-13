@@ -566,6 +566,150 @@ the top of its own spin clears the half-integers.
   quasi-minuscule coroot (`OctGenus.holonomy_octGenus`, receipt `2026-12-13_glued_genus_g2_hecke`). The rank-8 photon is
   `p³·(tr[7] + tr[1]) = p³·tr[7] + p³`. So at the same centre `3` the orthogonal genus adds `p³` and `G₂` subtracts `1`.
 
+### The rank-16 holonomy from the genus and `ρ_Δ` (`Rank16Count.lean`, 5 theorems, standard axioms; Tom: "build the rank 16 holonomy from the genus and the stucka")
+
+**Already in the record, not redone here.** `plans_2026-12-13/rank16_holonomy` (commit e58ddee4f, another session) proves
+`globalHolonomy_rank16_of_nodes`, on the standard axioms:
+- **Proved there:** the cyclotomic pieces (the `[7] ⊕ [1]` part as `ε⁴ ⊕ ⋯ ⊕ ε¹⁰ ⊕ ε⁷`, and `ε⁰ ⊕ ⋯ ⊕ ε¹⁴ ⊕ ε⁷` for the
+  constants), with `cyclotomicAt` proved.
+- **Built there:** the representation `ρ_Δ ⊗ (1 ⊕ ε ⊕ ε² ⊕ ε³)` from a given `ρ_Δ`.
+- **Its two nodes:** `CLSpectrum nbrOdd` (the Chenevier–Lannes spectrum at odd `p`) and `DeligneDelta ℓ`
+  (Deligne's `ρ_Δ`).
+
+**New here: the spectrum from the genus's own count.**
+- `CountCL nbrOdd`: at every odd `p`, the number of `p`-neighbours of `E8 ⊕ E8` that are `D16⁺` is
+  `405·(1 + p + p² + p³)(1 + p¹¹ − τ(p))/691`.
+- **`clSpectrum_of_count`:** `WardBalanced16` (Ward and reciprocity, `Congruence691`) and `CountCL` give `CLSpectrum`.
+  The constants have eigenvalue `d16Neighbours p = N16 p`. The cusp eigenvalue is `N − 691·t(p)` (`cuspEigen_rank16`),
+  which is `mu16 p` by `N16_sub_mu16`.
+- **`globalHolonomy_rank16_of_count`:** `WardBalanced16`, `CountCL` and `DeligneDelta ℓ` give
+  `GlobalHolonomy (rank16 nbrOdd)`.
+- **`count_two`:** the formula gives `18225` at `p = 2`, the record's measured count (`nbr16Two 0 1`).
+- **`count_three`:** the prediction at `p = 3` is `4147200` `D16⁺`-neighbours out of `d16Neighbours 3 = 7176640`. It
+  is not tested.
+
+**`ρ_Δ`: no source on the standard axioms.**
+- **(a) Alpöge's `Row0b`.** It is proved in his tree (Harris–Lan–Taylor–Thorne / Scholze; proof
+  `galoisRepresentations_of_thetaLift tLiftK`), but its import cone is 66,168 modules (`alpo_topshape/NOTES.md`), and
+  neither that source nor its build is in this checkout. Using it for `Δ` would also need, in neither tree:
+  - the cyclic base change of `Δ` to `ℚ(√−D)`;
+  - its cuspidality and regular-algebraic polarization;
+  - the descent's index-2 hypotheses (open, see "The sign at the inert primes").
+- **(b) grh-compact.** It proves `SphericalCompat` (representations attached to eigenforms on definite unitary groups
+  over CM fields), but only 3 of its 794 files are fetched. Reaching `Δ` from it needs a transfer from `GL₂` over `ℚ` to
+  a definite unitary group, which neither tree has.
+- **(b′) OpenAI's `openai/math`** (Tom: "we have the openAI gh"). Read through `gh` at 0a7d702b, which is its `main`.
+  The recursive tree listing is truncated past 53,774 files. Nothing was downloaded, and the reads were stopped by
+  GitHub's code-search rate limit.
+  - `NumberTheory/Transcendence/Modularity` is a modularity development: 2-dimensional representations `GR GQ A`,
+    residual reductions, patching, a `Lift` statement (Galois to modular), and `Pat/WeightFinal.lean`, "Attachment in
+    arbitrary weight".
+  - `Weighted.assemblyStep` proves weight-`k` attachment, but from typeclass inputs `[Packets] [GLq.Theory]
+    [Pat.Weight.Lattice] [DelTwo] [FrobeniusDensity] [MixedTate.Modular.Weight.Theory]`.
+  - `DelTwo` (`LLC/LgSpec.lean`) is `class DelTwo : Prop where exists_rho (p) : ∃ rho, Attached₂ p rho`, the weight-2
+    Galois representations, as a class. No `instance : DelTwo` was found (a named instance was not ruled out before the
+    rate limit).
+  - So their tree reduces weight `k`, `Δ` included, to weight 2 plus four theories. It does not give `ρ_Δ` outright.
+  - The weight-2 input is where the record's FLT tree stands: Eichler–Shimura on `J₀`, `ESWeilDatum`, the Tate-module
+    side (`plans_2026-11-07` chain).
+- **(c) Building `ρ_Δ` ourselves:** Deligne's construction (étale cohomology of the Kuga–Sato variety, or Deligne–Serre
+  congruences to weight 2) is in no Lean library we know of. The cheapest faithful route visible is OpenAI's weight-`k`
+  reduction over the FLT tree's weight 2, which would mean porting their `Modularity` cone and its four theories.
+
+**Verdict: "the genus plus a cited representation", not yet "the genus produces its holonomy".** With `ρ_Δ` cited
+(`DeligneDelta`), the rest of rank 16's holonomy comes from the genus's own data: Ward, reciprocity, and one integer
+per odd prime (the `D16⁺`-neighbour count of `E8 ⊕ E8`), which `CountCL` pins and `p = 2` confirms. The count itself is
+the Chenevier–Lannes / Ikeda content. Testing it at `p = 3` means a 3-neighbour computation (about 7.2 million
+neighbours per class), not run.
+
+### The photon and the Myers–Perry hole (`MyersPerry.lean`, 12 theorems, standard axioms; Tom: "add that to the glued genus file", "why are you avoiding because dependencies")
+
+**Standard, and proved or stated here (the group correspondence).**
+- A rotating black hole in `D` spacetime dimensions (Myers–Perry, 1986; cited) spins in `⌊(D − 1)/2⌋` independent
+  planes. Its rotation group is `SO(D − 1)`; for `D = 2n` that is `SO(2n − 1)`, with `n − 1` planes. In Lean
+  `rotationPlanes D = (D − 1)/2`, and `rotationPlanes_two_mul`: `rotationPlanes (2n) = n − 1`.
+- The genus photon's parameter is `[2n−1] ⊕ [1]` (`Ladder.lean`). `[2n−1]` is the `(2n−1)`-dimensional irreducible
+  representation of `SL₂`, the principal `SL₂` of `SO(2n − 1)`: the maximal-spin ladder of that rotation group
+  (standard; cited).
+- `ladder_top` and `photon_top_eq_rotationPlanes`: the top term of `ladder (2n−1)` is `p^{rotationPlanes (2n)}`.
+- `photon_centre_rotationPlanes` and `photonEigen_rotationPlanes`: the centre of `photon_centre`, and the `[1]`-term of
+  the photon eigenvalue, are `p^{rotationPlanes (2n)}`. So the photon's top exponent is the centre exponent `n − 1`, and
+  it is the number of rotation planes in `D = 2n`.
+- Instances (`rotationPlanes_instances`, `e8Neighbours_rotationPlanes`, `d16Neighbours_rotationPlanes`,
+  `photonEigen_twelve_rotationPlanes`):
+
+  | rank | `D` | planes | `[1]`-term |
+  |---|---|---|---|
+  | 8 | 8 | 3 | `p³` |
+  | 16 (`E8 ⊕ E8`, `D16⁺`) | 16 | 7 | `p⁷` |
+  | 24 (Leech genus) | 24 | 11 | `p¹¹` |
+
+- The extremal touch, imported from the record (not restated) and applied:
+  - `YangMills.KerrOrbits.extremal_meet` (`ym_gap_newer/KerrOrbits.lean`): at the extremal spin the horizon and the
+    photon orbit meet. `extremal_meet_and_photon_centre` applies it beside `photon_centre_rotationPlanes`.
+  - `RH.ErgoTemp.surface_gravity_extremal` (`hecke_touch/ErgoTemp.lean`): when the horizons meet, `κ₊ = 0`.
+    `extremal_cold_and_photon_centre` applies it beside the photon centre.
+  - `RH.HeckeTouch.touch_only_photon` (`hecke_touch/HeckeTouch.lean`): applied to the glued genus itself through
+    `toHalfStepFamily`. **`touch_only_photon_genus`**: for any glued genus with Ward and reciprocity at `p` whose
+    half-step family is Ramanujan, an eigenvector reaching the touch `2√q cosh(touch(q + 1))` has nonzero weighted sum,
+    so it is the photon's direction, not a cusp form's.
+  - The extremal-pair theorems only put two statements side by side. `touch_only_photon_genus` is a real theorem about
+    the genus.
+  - Build: their dependencies were not built in this checkout. Lake built 13 main-tree modules, about 45 minutes
+    including the `Vendor/Nov0x` certificate files. Twelve intake modules were compiled read-only into
+    `.lake/glued_genus_scratch` (`TraceDoubling`, `TraceConcentration`, `HolonomyTrace`, `EvenOddTrace`, `KerrOrbits`,
+    `HeckeTouch`, `LatchClose`, `FirstRung`, `HconvCore`, `TowerDoors`, `ErgoBand`, `ErgoTemp`). `build.sh` reruns both
+    only when the oleans are missing.
+
+**Tom's interpretation, not a theorem.** The genus photon is the extremal, maximally spinning Myers–Perry hole in
+`D = 2n`, and its centre `n − 1` is the hole's `n − 1` rotation planes. Matter such as `Δ` sits at spin `n − ½` (here
+`11/2`, Deligne's radius) and climbs its ladder `[4]` to `n − 1 = 7` (`Ladder.spins_fit`). Nothing in the Lean says the
+photon *is* a black hole. The Lean proves that the photon's centre exponent equals the rotation-plane count, and it
+states the record's extremal theorems beside that.
+
+### The golden chirality (`Chirality.lean`, 8 theorems, standard axioms; Tom: "add the chirality to the glued genus file too")
+
+**Proved in Lean (exact).**
+- `golden_roots`, `golden_swap`: `φ` and `ψ = −1/φ` are the two roots of `x² − x − 1`. `φ + ψ = 1`, `φψ = −1`,
+  `ψ = −φ⁻¹`, and `φ − ψ = √5`, so `√5 ↦ −√5` swaps them.
+- `golden_two_cos`: `φ = 2cos(π/5)` (`RH.PhaseIndependence.goldenRatio_eq_two_cos`, imported read-only from
+  `plans_2026-12-13/phase_independence`) and `ψ = 2cos(3π/5)` (`goldenConj_eq_two_cos`, here).
+- `five_isSquare_iff`: for a prime `p ∉ {2, 5}`, `5` is a square mod `p` iff `p ≡ ±1 (mod 5)`. This is quadratic
+  reciprocity, through Mathlib's `ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one` (`5 ≡ 1 mod 4`).
+- **`frob_golden`: Frobenius chooses the chirality.** Take a field `K` of characteristic `p ∉ {2, 5}` and a root `x` of
+  `x² = x + 1`. Then `x^p = x` when `p ≡ ±1 (mod 5)`, and `x^p = 1 − x` (the other root) when `p ≡ ±2`. The proof:
+  - `(2x − 1)² = 5`;
+  - Frobenius is additive, so `(2x − 1)^p = 2x^p − 1`;
+  - Euler's criterion gives `5^{(p−1)/2} = ±1`;
+  - `five_isSquare_iff` decides the sign.
+
+  This is the residue-field form of "Frobenius at `p` fixes `φ` at the primes split in `ℚ(√5)` and swaps `φ ↔ ψ` at
+  the inert ones".
+
+**Computed (receipt `compute/receipts/2026-12-13_glued_genus_chirality`, positive, 70 s).** `σ` is `√5 ↦ −√5`, applied
+to quaternion coefficients.
+- `σ` fixes 24 of the 120 unit icosians: the Hurwitz units, which have no `√5`. It sends the other 96 outside the set.
+  `σ(U)` is again a group of 120 elements of norm 1, the other chirality's icosians.
+- `σ(J) ≠ J` as `ℤ`-lattices: the two chiralities are two icosian rings.
+- `σ(J)` is `E8` for the same three functionals as `J`, `f(a + bφ) = a`, `a + b`, `2a − b`. In particular it is `E8`
+  with `J`'s own form `(1, 0)`. So the two chiralities are two icosian models of one `E8`.
+- Gluing three copies of `σ(J)` by `σ(h)`, for each of the three twists `h` that give Leech on `J`, gives Leech (196560
+  vectors of norm 4). The golden twist `h = (φ⁻² + i − φ²k)/2` has the conjugate `σ(h) = (φ² + i − φ⁻²k)/2`.
+- **The matter is chirality-blind.** In the golden-twist Hilbert theta difference over `ℚ(√5)` (`D(1) = 360`), the
+  normalized values are `a(𝔭) = a(𝔭′) = 252` at the two primes above 11, and `−220` at the two above 19. The conjugate
+  model gives `D_σ(I) = D(σ(I))` at every ideal within the trace bound. That is Galois-symmetric, as a lift from `ℚ` (the
+  level-5 newform, `scratch/hilbert_analyse.sage`) must be.
+  - The four FFT runs round with a maximal distance from an integer of `0.013` to `0.033`.
+  - The Lean statement that a base-change eigen-system is invariant under swapping the two primes above a split `p` is
+    left cited. Stated on a function of the norm it would be a tautology.
+
+**Cited, not ported:** Tom's other repository `latticedefect/ym_gap` proves `rap_gal` (Galois conjugation reflects the
+`E8` rapidity `2 log φ`) and `rap_up` (`YMGap/GoldenDescent.lean`).
+
+**Interpretation.** The chirality reading is exact: two Galois-conjugate golden numbers, swapped by Frobenius at the
+primes inert in `ℚ(√5)` (`frob_golden`), with two icosian models of `E8` and of Leech (the receipt). Any physical
+reading of the two chiralities (handedness, matter and antimatter, and the like) is Tom's interpretation, not a theorem.
+
 ### With the open inputs of rank 16 as hypotheses (`Congruence691.lean`, 5 theorems, standard axioms)
 
 - `cuspEigen_rank16` (no Galois input): if at `p` every class of rank 16 has `N` neighbours and the gluing is reciprocal,

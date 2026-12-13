@@ -18,7 +18,10 @@
 # HeckeJoin.out, SSGenus.out (SSGenus.lean against plans_2026-11-19/flt_ramanujan's FLTRamanujanLevels, its chain
 # built by those folders' scripts when missing), OctGenus.out (OctGenus.lean against E8Holonomy and plans_2026-11-01's
 # Octavians.lean, compiled read-only as a module when missing), Ladder.out (Ladder.lean against GluedGenus and the main
-# tree's Theorems.Thm_RH_LadderRing_{tau_values,qExpansion_discriminant_coeff_tau}, built by lake build when missing)
+# tree's Theorems.Thm_RH_LadderRing_{tau_values,qExpansion_discriminant_coeff_tau}, built by lake build when missing),
+# Rank16Count.out (Rank16Count.lean against Congruence691 and plans_2026-12-13/rank16_holonomy, compiled read-only),
+# MyersPerry.out (against Ladder, Congruence691, GenusHalfStep and the record's KerrOrbits, HeckeTouch, ErgoTemp),
+# Chirality.out (against plans_2026-12-13/phase_independence's PhaseIndependence, compiled read-only)
 # (logs of the ym_gap_newer modules in .lake/glued_genus_scratch/).
 # Usage (repository root): sh intake/raw/plans_2026-12-12/glued_genus/build.sh
 set -e
@@ -39,7 +42,7 @@ t0=$(date +%s)
 lake env lean --root=$D -o $O/GluedGenus.olean -i $O/GluedGenus.ilean $D/GluedGenus.lean > $D/GluedGenus.out 2>&1 || { cat $D/GluedGenus.out; exit 1; }
 echo "== GluedGenus: $(( $(date +%s) - t0 )) s"
 t0=$(date +%s)
-lake env sh -c "LEAN_PATH=$PWD/$O:$PWD/$B:\$LEAN_PATH lean $D/GenusHalfStep.lean" > $D/GenusHalfStep.out 2>&1 || { cat $D/GenusHalfStep.out; exit 1; }
+lake env sh -c "LEAN_PATH=$PWD/$O:$PWD/$B:\$LEAN_PATH lean --root=$D -o $O/GenusHalfStep.olean -i $O/GenusHalfStep.ilean $D/GenusHalfStep.lean" > $D/GenusHalfStep.out 2>&1 || { cat $D/GenusHalfStep.out; exit 1; }
 echo "== GenusHalfStep: $(( $(date +%s) - t0 )) s"
 t0=$(date +%s)
 lake env sh -c "LEAN_PATH=$PWD/$O:\$LEAN_PATH lean --root=$D -o $O/E8Holonomy.olean -i $O/E8Holonomy.ilean $D/E8Holonomy.lean" > $D/E8Holonomy.out 2>&1 || { cat $D/E8Holonomy.out; exit 1; }
@@ -48,7 +51,7 @@ t0=$(date +%s)
 lake env sh -c "LEAN_PATH=$PWD/$O:\$LEAN_PATH lean --root=$D -o $O/UnitaryTransfer.olean -i $O/UnitaryTransfer.ilean $D/UnitaryTransfer.lean" > $D/UnitaryTransfer.out 2>&1 || { cat $D/UnitaryTransfer.out; exit 1; }
 echo "== UnitaryTransfer: $(( $(date +%s) - t0 )) s"
 t0=$(date +%s)
-lake env sh -c "LEAN_PATH=$PWD/$O:\$LEAN_PATH lean $D/Congruence691.lean" > $D/Congruence691.out 2>&1 || { cat $D/Congruence691.out; exit 1; }
+lake env sh -c "LEAN_PATH=$PWD/$O:\$LEAN_PATH lean --root=$D -o $O/Congruence691.olean -i $O/Congruence691.ilean $D/Congruence691.lean" > $D/Congruence691.out 2>&1 || { cat $D/Congruence691.out; exit 1; }
 echo "== Congruence691: $(( $(date +%s) - t0 )) s"
 t0=$(date +%s)
 lake env sh -c "LEAN_PATH=$PWD/$O:\$LEAN_PATH lean --root=$D -o $O/IndexTwo.olean -i $O/IndexTwo.ilean $D/IndexTwo.lean" > $D/IndexTwo.out 2>&1 || { cat $D/IndexTwo.out; exit 1; }
@@ -122,6 +125,51 @@ if [ ! -f .lake/build/lib/lean/Theorems/Thm_RH_LadderRing_tau_values.olean ] || 
     > $O/ladderring_lake.log 2>&1 || { tail -40 $O/ladderring_lake.log; exit 1; }
 fi
 t0=$(date +%s)
-lake env sh -c "LEAN_PATH=$PWD/$O:\$LEAN_PATH lean $D/Ladder.lean" > $D/Ladder.out 2>&1 || { cat $D/Ladder.out; exit 1; }
+lake env sh -c "LEAN_PATH=$PWD/$O:\$LEAN_PATH lean --root=$D -o $O/Ladder.olean -i $O/Ladder.ilean $D/Ladder.lean" > $D/Ladder.out 2>&1 || { cat $D/Ladder.out; exit 1; }
 echo "== Ladder: $(( $(date +%s) - t0 )) s"
-cat $D/GluedGenus.out $D/GenusHalfStep.out $D/E8Holonomy.out $D/UnitaryTransfer.out $D/Congruence691.out $D/IndexTwo.out $D/FrobBridge.out $D/Intertwiner.out $D/Invariance.out $D/SignChoice.out $D/BrandtGenus.out $D/ShtukaJoin.out $D/HeckeCosets.out $D/HeckeJoin.out $D/SSGenus.out $D/OctGenus.out $D/Ladder.out
+R=intake/raw/plans_2026-12-13/rank16_holonomy
+t0=$(date +%s)
+for m in Rank16Defs Cyclotomic16 Rank16Reduction Rank16Holonomy; do
+  lake env sh -c "LEAN_PATH=$PWD/$O:\$LEAN_PATH lean --root=$R -o $O/$m.olean -i $O/$m.ilean $R/$m.lean" > $O/$m.log 2>&1 || { tail -40 $O/$m.log; exit 1; }
+done
+echo "== rank16_holonomy (plans_2026-12-13, read-only, 4 modules): $(( $(date +%s) - t0 )) s"
+t0=$(date +%s)
+lake env sh -c "LEAN_PATH=$PWD/$O:\$LEAN_PATH lean $D/Rank16Count.lean" > $D/Rank16Count.out 2>&1 || { cat $D/Rank16Count.out; exit 1; }
+echo "== Rank16Count: $(( $(date +%s) - t0 )) s"
+# MyersPerry: the record's extremal theorems, built read-only into $O (KerrOrbits from plans_2026-11-17, HeckeTouch and
+# ErgoTemp from plans_2026-11-22 with their intake and main-tree dependencies)
+MP_LAKE="Vendor.Whole.Nov16.TouchStep Vendor.Whole.Nov16.HorizonWindow Vendor.Whole.Nov16.Bootstrap \
+  Theorems.Thm_RH_ArchEnclosure_archKernel_mono Theorems.Thm_RH_Bet_archKernel_ge_zero_val Theorems.Thm_RH_Bet_integrableOn_sq_arch \
+  Theorems.Thm_RH_Connections_thesisRH_iff_rh Theorems.Thm_RH_NaturalHodge_poleMoment_heckeW Theorems.Thm_RH_Thesis_CC_Band_kappaq_le \
+  Vendor.Whole.Nov03.FillM3M7 Vendor.Whole.Nov11.BornFloor Vendor.Whole.Nov19.BrandtLatch Vendor.Whole.Nov19.CoinDoor"
+MP_MISSING=0
+for m in $MP_LAKE; do [ -f .lake/build/lib/lean/$(echo $m | tr . /).olean ] || MP_MISSING=1; done
+if [ $MP_MISSING = 1 ]; then
+  t0=$(date +%s)
+  lake build $MP_LAKE > $O/myersperry_lake.log 2>&1 || { tail -40 $O/myersperry_lake.log; exit 1; }
+  echo "== main-tree modules for MyersPerry (about 45 min when nothing is built): $(( $(date +%s) - t0 )) s"
+fi
+t0=$(date +%s)
+for pair in TraceDoubling:intake/raw/plans_2026-11-15/ym_krein_pencil TraceConcentration:intake/raw/plans_2026-11-15/ym_krein_pencil \
+    HolonomyTrace:intake/raw/plans_2026-11-17/ym_gap_newer EvenOddTrace:intake/raw/plans_2026-11-17/ym_gap_newer \
+    KerrOrbits:intake/raw/plans_2026-11-17/ym_gap_newer HeckeTouch:intake/raw/plans_2026-11-22/hecke_touch \
+    LatchClose:intake/raw/plans_2026-11-20/level_join FirstRung:intake/raw/plans_2026-11-20/level_join \
+    HconvCore:intake/raw/plans_2026-11-21/hconv TowerDoors:intake/raw/plans_2026-11-21/tower_doors \
+    ErgoBand:intake/raw/plans_2026-11-22/hecke_touch ErgoTemp:intake/raw/plans_2026-11-22/hecke_touch; do
+  m=${pair%%:*}; d=${pair#*:}
+  [ -f $O/$m.olean ] && continue
+  lake env sh -c "LEAN_PATH=$PWD/$O:$PWD/$B:\$LEAN_PATH lean --root=$d -o $O/$m.olean -i $O/$m.ilean $d/$m.lean" > $O/$m.log 2>&1 || { tail -40 $O/$m.log; exit 1; }
+done
+echo "== MyersPerry's read-only dependencies: $(( $(date +%s) - t0 )) s"
+t0=$(date +%s)
+lake env sh -c "LEAN_PATH=$PWD/$O:$PWD/$B:\$LEAN_PATH lean $D/MyersPerry.lean" > $D/MyersPerry.out 2>&1 || { cat $D/MyersPerry.out; exit 1; }
+echo "== MyersPerry: $(( $(date +%s) - t0 )) s"
+PI=intake/raw/plans_2026-12-13/phase_independence
+t0=$(date +%s)
+for m in OAIStatements PhaseIndependence; do
+  [ -f $O/$m.olean ] && continue
+  lake env sh -c "LEAN_PATH=$PWD/$O:\$LEAN_PATH lean --root=$PI -o $O/$m.olean -i $O/$m.ilean $PI/$m.lean" > $O/$m.log 2>&1 || { tail -40 $O/$m.log; exit 1; }
+done
+lake env sh -c "LEAN_PATH=$PWD/$O:\$LEAN_PATH lean $D/Chirality.lean" > $D/Chirality.out 2>&1 || { cat $D/Chirality.out; exit 1; }
+echo "== Chirality (with phase_independence read-only): $(( $(date +%s) - t0 )) s"
+cat $D/GluedGenus.out $D/GenusHalfStep.out $D/E8Holonomy.out $D/UnitaryTransfer.out $D/Congruence691.out $D/IndexTwo.out $D/FrobBridge.out $D/Intertwiner.out $D/Invariance.out $D/SignChoice.out $D/BrandtGenus.out $D/ShtukaJoin.out $D/HeckeCosets.out $D/HeckeJoin.out $D/SSGenus.out $D/OctGenus.out $D/Ladder.out $D/Rank16Count.out $D/MyersPerry.out $D/Chirality.out
