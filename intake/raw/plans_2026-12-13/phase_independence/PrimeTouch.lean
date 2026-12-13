@@ -1,6 +1,6 @@
 import Mathlib
 import PhaseIndependence
-import PrimeDimensions
+import Vendor.Whole.Nov21.PrimeDimensions.PrimeDimensions
 import Vendor.Whole.Nov16.TouchStep
 
 /-!

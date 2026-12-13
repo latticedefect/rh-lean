@@ -15,3 +15,7 @@ that closes in no torus of two or more primes. The page now computes the angles 
 certified levels (`exponent_torus/scratch/torus_data.py`; at the level equal to the prime that angle is omitted) and lets the reader
 choose the primes of the torus and of the cell. Not in Lean here: Kronecker's theorem (the line is dense in every such torus), which
 needs the independence above plus Kronecker–Weyl.
+
+## In the tree (2026-12-13)
+
+`PrimeDimensions.lean` moved raw to `Vendor/Whole/Nov21/PrimeDimensions/PrimeDimensions.lean` (module `Vendor.Whole.Nov21.PrimeDimensions.PrimeDimensions`, CLAUDE.md "The loop"); built with `lake build Vendor.Whole.Nov21.PrimeDimensions.PrimeDimensions`. `Axioms.lean` here prints its 4 theorems (`axioms.out`, standard axioms). This folder's `build.sh` predates the move.

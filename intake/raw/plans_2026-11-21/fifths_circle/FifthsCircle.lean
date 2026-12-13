@@ -1,4 +1,4 @@
-import CrossThread
+import Vendor.Whole.Nov21.CrossThread.CrossThread
 
 /-!
 # FifthsCircle: the circle of fifths is the 2–3 thread, and the golden twist returns at the Fibonacci rungs

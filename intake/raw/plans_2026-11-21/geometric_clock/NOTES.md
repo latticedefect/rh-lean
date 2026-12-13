@@ -33,3 +33,7 @@ rung 1, and those clocks are not the powers of one Frobenius (`no_single_frobeni
 record's `hconv` (`RH.HconvCore.hconv_iff_rh`) and the tower doors' input (`tower_input_iff_rh`), unchanged. The record
 measured the same split: `compute/receipts/2026-10-30_deep_bridge/` (B1), the levels' cusp Euler products converge on their
 critical circle at every level, but not uniformly in the level.
+
+## In the tree (2026-12-13)
+
+`GeometricClock.lean` moved raw to `Vendor/Whole/Nov21/GeometricClock/GeometricClock.lean` (module `Vendor.Whole.Nov21.GeometricClock.GeometricClock`, CLAUDE.md "The loop"); built with `lake build Vendor.Whole.Nov21.GeometricClock.GeometricClock`. `Axioms.lean` here prints its 9 theorems (`axioms.out`, standard axioms). This folder's `build.sh` predates the move.

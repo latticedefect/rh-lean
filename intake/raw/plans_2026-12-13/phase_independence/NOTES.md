@@ -20,6 +20,11 @@ are rows of `scripts/intake_modules.tsv` (`OAIStatements`, `PhaseIndependence` a
 prime-dimension torus are extended in place. `Joins.lean` was renamed `PhaseJoins.lean` for this (the module name `Joins` is
 `plans_2026-11-07/brandt_joins`'s).
 
+`PrimeTouch` and `PhaseJoins` import `RH.PrimeDimensions`, `RH.CrossThread` and `RH.GeometricClock` from the tree since 2026-12-13
+(`Vendor/Whole/Nov21/`, moved raw under CLAUDE.md "The loop"). This folder's other files move into
+`Vendor/Whole/Dec13/PhaseIndependence/` when unit 64 lands: it files `OAIStatements` and `PhaseIndependence` (and
+`Rank16Defs`, which `DeltaAngles` imports), and the moved files will import those from the unit's modules.
+
 ## OpenAI's statements (the hypotheses)
 
 From github.com/openai/math at `0a7d702ba75db81ba09de7600adeefcd637588c1` (2026-12-12T17:28:30Z, Apache-2.0; their pin

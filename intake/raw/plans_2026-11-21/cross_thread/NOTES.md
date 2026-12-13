@@ -67,3 +67,7 @@ Reading: the tower's twists come from a finite cyclic group at each layer, so th
 repeats on a fixed cycle (`aligned_iff_dvd`). That is the cycle the tower shows, `2·5ⁿ` rungs at layer `n`, `5` times longer at
 each layer up, so its duty cycle `1/(2·5ⁿ)` goes to `0`. ζ's own twist at 2, `γ log 2`, is not tied to a finite group: when
 `γ log 2 / π` is irrational it lines up at no rung (`never_aligned`). No route: these say why the cycles are there, not RH.
+
+## In the tree (2026-12-13)
+
+`CrossThread.lean` moved raw to `Vendor/Whole/Nov21/CrossThread/CrossThread.lean` (module `Vendor.Whole.Nov21.CrossThread.CrossThread`, CLAUDE.md "The loop"); built with `lake build Vendor.Whole.Nov21.CrossThread.CrossThread`. `Axioms.lean` here prints its 13 theorems (`axioms.out`, standard axioms). This folder's `build.sh` predates the move.

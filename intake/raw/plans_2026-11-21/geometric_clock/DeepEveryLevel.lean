@@ -1,5 +1,5 @@
 import FLTRamanujanLevels
-import GeometricClock
+import Vendor.Whole.Nov21.GeometricClock.GeometricClock
 
 /-!
 # DeepEveryLevel: deep RH at every prime level, from the FLT tree's geometry

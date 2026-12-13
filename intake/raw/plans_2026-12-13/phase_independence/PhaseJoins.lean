@@ -1,9 +1,9 @@
 import Mathlib
 import GoldenWick
 import PrimeTouch
-import CrossThread
+import Vendor.Whole.Nov21.CrossThread.CrossThread
 import GoldenResidue
-import GeometricClock
+import Vendor.Whole.Nov21.GeometricClock.GeometricClock
 
 /-!
 # PhaseJoins: the phase results applied to the record's golden field, clocks and twists

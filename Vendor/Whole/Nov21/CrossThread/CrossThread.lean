@@ -1,6 +1,6 @@
 import Mathlib
 import Vendor.Whole.Nov16.LightCone
-import PrimeDimensions
+import Vendor.Whole.Nov21.PrimeDimensions.PrimeDimensions
 import Theorems.Thm_RH_Thesis_GraphCasimir_casimir_im_eq_zero_iff
 import Theorems.Thm_RH_Counting_D_rh_iff_strip
 

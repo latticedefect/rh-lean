@@ -1,4 +1,4 @@
-import GeometricClock
+import Vendor.Whole.Nov21.GeometricClock.GeometricClock
 
 /-!
 # The compression riding the light front

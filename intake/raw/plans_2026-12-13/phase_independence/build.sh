@@ -1,8 +1,7 @@
 #!/bin/sh
-# Compiles into .lake/phase_independence_scratch/, reading (not editing) six intake modules from their folders:
-# RH.PrimeDimensions (plans_2026-11-21/prime_dimensions, Mathlib only), RH.GeometricClock (plans_2026-11-21/geometric_clock,
-# Mathlib only), RH.CrossThread (plans_2026-11-21/cross_thread, needs Vendor.Whole.Nov16.LightCone and
-# Theorems.Thm_RH_Thesis_GraphCasimir_casimir_im_eq_zero_iff), RH.GoldenResidue (plans_2026-11-08/golden_residue, needs
+# RH.PrimeDimensions, RH.GeometricClock and RH.CrossThread are in the tree (Vendor/Whole/Nov21/, `lake build` them).
+# Compiles into .lake/phase_independence_scratch/, reading (not editing) three intake modules from their folders:
+# RH.GoldenResidue (plans_2026-11-08/golden_residue, needs
 # Definitions.Def_RH_Golden_Chi5), RH.GluedGenus (plans_2026-12-12/glued_genus, Mathlib only) and RH.Rank16Holonomy's
 # Rank16Defs (plans_2026-12-13/rank16_holonomy); then this folder's OAIStatements, PhaseIndependence (imports
 # Vendor.Whole.Nov07.KerrComplexTime), PrimeTouch (imports Vendor.Whole.Nov16.TouchStep), GoldenWick, PhaseJoins, AngleValuation
@@ -16,11 +15,6 @@ D=intake/raw/plans_2026-12-13/phase_independence
 B=.lake/phase_independence_scratch
 mkdir -p $B
 P="$PWD/$B:\$LEAN_PATH"
-for MD in prime_dimensions/PrimeDimensions geometric_clock/GeometricClock cross_thread/CrossThread; do
-  R=intake/raw/plans_2026-11-21/$(dirname $MD); M=$(basename $MD)
-  lake env sh -c "LEAN_PATH=$P lean -M 10000 -j 2 --root=$R -o $B/$M.olean -i $B/$M.ilean $R/$M.lean" > /dev/null 2>&1
-  echo "== $M (read from $R, compiled here): exit $?"
-done
 R=intake/raw/plans_2026-11-08/golden_residue
 lake env sh -c "LEAN_PATH=$P lean -M 10000 -j 2 --root=$R -o $B/GoldenResidue.olean -i $B/GoldenResidue.ilean $R/GoldenResidue.lean" > /dev/null 2>&1
 echo "== GoldenResidue (read from $R, compiled here): exit $?"
