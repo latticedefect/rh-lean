@@ -5089,3 +5089,10 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   3-hop count takes 17 values with no drift in `N` (Eichler's trace formula), and 34 occurs at `N` = 103, 167, 223, 271. 34/147
   is 0.0000725 from 0.23122 (2.4 × ±0.00003). Single-step version already refuted: ym_gap `WickAngle.no_integer_rung`. Rank 24
   not run (Niemeier `T₂` spectrum not sourced).
+
+- TEST + NEG (2026-12-13, receipt `compute/receipts/2026-12-13_weinberg_phi_running`; Tom: "would it be a phi^?", "it doesn't ahve
+  the vaccume corrections", "they will be higher dimenasional fix phi^"): `φ⁻³ = √5 − 2 = 0.236068` is not a measured
+  `sin²θ_W` (16σ from the low-energy 0.23867, about 160σ from the Z-pole 0.23122; with it `M_W = M_Z √2/φ = 79.70` GeV against
+  80.37). The leading-log running (checked: 0.23862 at `μ → 0` against 0.23867) crosses it at `μ* ≈ 3.7–3.8` GeV, in the
+  charmonium region; evidence only if the picture fixes that scale on its own. The fixed eight-dimension correction
+  `φ⁻³ − φ⁻¹¹ = 0.231043` misses the Z pole by 5.9σ.

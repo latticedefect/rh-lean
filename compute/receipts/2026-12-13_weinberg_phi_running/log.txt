@@ -1,0 +1,9 @@
+phi^-3 = 0.236068
+light-quark thresholds (0.3, 0.3, 0.5): s2(mu -> 0) = 0.23862 (measured 0.23867 +- 0.00016); mu* = 3.82 GeV
+light-quark thresholds (0.1, 0.1, 0.3): s2(mu -> 0) = 0.23936 (measured 0.23867 +- 0.00016); mu* = 3.82 GeV
+light-quark thresholds (0.5, 0.5, 0.7): s2(mu -> 0) = 0.23825 (measured 0.23867 +- 0.00016); mu* = 3.82 GeV
+m_c = 1.27, m_b = 4.18: mu* = 3.82 GeV
+m_c = 1.5, m_b = 4.5: mu* = 3.76 GeV
+m_c = 1.67, m_b = 4.78: mu* = 3.71 GeV
+phi^-11 = 0.005025;  phi^-3 - phi^-11 = 0.231043;  minus Z pole 0.23122 = -0.000177 = -5.9 x 0.00003
+python3 -I $D/weinberg_phi_running.py  0.60s user 0.02s system 99% cpu 0.624 total
