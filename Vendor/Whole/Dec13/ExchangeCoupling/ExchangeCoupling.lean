@@ -25,6 +25,14 @@ lie in `D` and `c` of `D`'s lie in `E`, and Kneser's counts are reciprocal, `b·
   under Deligne's bound `|τ(p)| ≤ 2√(p¹¹)` (Δ's ergosphere touch) the coupling is within `16 π_E π_D / p⁴` of the pure geometric
   number `π_E π_D = |Aut E||Aut D|/(|Aut E| + |Aut D|)² ≈ 0.2426`, and tends to it.
 
+* **691, the number theory** (Tom: "and also deep deep number throyr"): the coupling's geometric limit is exactly
+  `π_E π_D = 115830/691²` (`piEpiD_eq_691`), because the masses add up to Siegel's mass of the rank-16 genus,
+  `691/277667181515243520000` (`mass_rank16`; the 691 is the numerator of the Bernoulli number `B₁₂` in the mass formula).
+  The exchange carries 691 once: at `p = 2` it is `18225 + 12870 = 691·45` (`exchange_two_691`), and at every `p` Ramanujan's
+  congruence `691 ∣ 1 + p¹¹ − τ(p)` makes the exchange `(1+p+p²+p³)(1 + p¹¹ − τ(p))` divisible by 691 (`gap_dvd_691`): mod 691
+  matter and light do not exchange. That congruence (Δ ≡ the Eisenstein series `E₁₂` mod 691) is the input of Ribet's proof
+  that 691 divides the class number of `ℚ(ζ₆₉₁)` (cited, not formalised here).
+
 Identities and bounds of the walk; that the coupling is a physical coupling constant is Tom's reading. Compared with the
 measured weak mixing angle (receipt `compute/receipts/2026-12-13_neighbour_exchange_coupling`): range 0.2293–0.2426 contains
 its running, no prime matches at the measured precision. Mathlib only, rh-lean's pin.
@@ -193,5 +201,32 @@ theorem coupling16_tendsto (τ : ℝ → ℝ) (hD : ∀ p, 1 ≤ p → |τ p| �
   filter_upwards [eventually_ge_atTop (1 : ℝ)] with p hp
   rw [Real.norm_eq_abs]
   exact coupling16_near_limit hp (hD p hp)
+
+/-! ## 691: the Siegel mass and Ramanujan's congruence -/
+
+/-- **The masses add up to Siegel's mass of the rank-16 genus**, `691/277667181515243520000`. -/
+theorem mass_rank16 : 1 / autE + 1 / autD = 691 / 277667181515243520000 := by
+  unfold autE autD; norm_num
+
+/-- **The coupling's geometric limit is `115830/691²`.** -/
+theorem piEpiD_eq_691 : piEpiD = 115830 / 691 ^ 2 := by
+  rw [piEpiD_eq]; unfold autE autD; norm_num
+
+/-- **The exchange at `p = 2` is `691·45`.** -/
+theorem exchange_two_691 : (18225 : ℤ) + 12870 = 691 * 45 := by norm_num
+
+/-- **Ramanujan's congruence makes every exchange divisible by 691**: if `691 ∣ 1 + p¹¹ − τ(p)`, then
+`691 ∣ (1 + p + p² + p³)(1 + p¹¹ − τ(p))`. -/
+theorem gap_dvd_691 {p τ : ℤ} (h : (691 : ℤ) ∣ 1 + p ^ 11 - τ) :
+    (691 : ℤ) ∣ (1 + p + p ^ 2 + p ^ 3) * (1 + p ^ 11 - τ) :=
+  Dvd.dvd.mul_left h _
+
+/-- At `p = 2` and `p = 3` the congruence holds for `τ(2) = −24`, `τ(3) = 252`. -/
+theorem ramanujan_691_two_three : (691 : ℤ) ∣ 1 + 2 ^ 11 - (-24) ∧ (691 : ℤ) ∣ 1 + 3 ^ 11 - 252 := by
+  constructor <;> norm_num
+
+/-- **The coupling at `p = 2`, with 691 cancelled once**: `115830·45/(691·32895)`. -/
+theorem coupling16_two_691 : coupling16 2 (-24) = 115830 * 45 / (691 * 32895) := by
+  rw [coupling16_two, piEpiD_eq_691]; norm_num
 
 end RH.ExchangeCoupling
