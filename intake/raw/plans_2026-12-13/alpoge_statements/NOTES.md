@@ -28,8 +28,8 @@ in `Vendor.lean`. One change before the move: the `-- PORT:` comment on the omit
 word `sorry` (`scripts/forbidden-scan.sh` greps `Vendor/` for it, comments included); `prepare.py` writes the same text.
 `Axioms.lean` here imports the 41 tree modules and prints each `Statement`'s axioms (`Axioms.out`, run with
 `lake env lean`). `Compare.lean` moved into the tree beside them (`Vendor/Whole/Dec13/AlpogeStatements/Compare.lean`) once `ERHDoors` was
-there; `Axioms.lean` prints its six theorems too. `CompareKerr.lean` stays here until `KerrOfRH` is in the tree
-(`Axioms_scratch.out` is the earlier scratch run of both). `src/Alpoge/` no longer exists; `prepare.py` and `build.py` describe how the tree files were derived.
+there; `Axioms.lean` prints its six theorems too. `CompareKerr.lean` followed once `KerrOfRH` was in the
+tree (`Vendor.Whole.Nov20.KerrOfRH.KerrOfRH`). `Axioms_scratch.out` is the earlier scratch run of both. `src/Alpoge/` no longer exists; `prepare.py` and `build.py` describe how the tree files were derived.
 
 ## What was built
 

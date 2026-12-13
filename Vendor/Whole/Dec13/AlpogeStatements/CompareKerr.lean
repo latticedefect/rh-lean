@@ -1,5 +1,5 @@
 import Vendor.Whole.Dec13.AlpogeStatements.Compare
-import KerrOfRH
+import Vendor.Whole.Nov20.KerrOfRH.KerrOfRH
 
 /-!
 # Alpöge's ERH and the Kerr picture

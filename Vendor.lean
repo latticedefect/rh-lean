@@ -3158,6 +3158,7 @@ import Vendor.Whole.Dec13.AlpogeStatements.BombieriLangHeights
 import Vendor.Whole.Dec13.AlpogeStatements.BombieriLangHypersurface
 import Vendor.Whole.Dec13.AlpogeStatements.ClassGroupsAndFields
 import Vendor.Whole.Dec13.AlpogeStatements.Compare
+import Vendor.Whole.Dec13.AlpogeStatements.CompareKerr
 import Vendor.Whole.Dec13.AlpogeStatements.DedekindConjecture
 import Vendor.Whole.Dec13.AlpogeStatements.EffectiveFaltings
 import Vendor.Whole.Dec13.AlpogeStatements.EffectiveFaltingsCosets
