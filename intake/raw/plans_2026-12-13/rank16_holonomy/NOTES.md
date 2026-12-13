@@ -38,6 +38,27 @@ Compiled by `build.sh` into `.lake/von_koch_scratch/` against `GluedGenus` in `.
 **Dependency.** `GluedGenus` is the other session's file, uncommitted at the time of this build. It was imported as
 compiled, from source with SHA-256 prefix `16b4c6e4be02a16f`. If that file changes, rebuild with `build.sh`.
 
+## The mass gap (`Rank16MassGap`; Tom: "anything in my YMgap", "Yes, build it")
+
+The YM dictionary's finite mass gap (`RH.YMDictionary.finite_massGap`, on Brandt levels) read on the rank-16 genus. The
+Hamiltonian is `H_p = N16 p − T_p` (`ham16`). The fill of the first eight theorems was by an Opus agent on the skeleton;
+the lattice part was written here. All on standard axioms (`Axioms.out`).
+
+With `CLSpectrum`:
+- **Vacuum and spectrum.** The constants are the unique vacuum, and the spectrum is `{0, gap16 p}`, with
+  `gap16 p = (1+p+p²+p³)(1 + p¹¹ − τ(p))` (`massGap_rank16`).
+- **691.** `691 ∣ gap16 p` from the integrality of the counts alone: `691 b = 405·gap`, `691 c = 286·gap`, and
+  `137·405 − 194·286 = 1` (`dvd691_gap16`). At `p = 2`, `gap16 2 = 31095 = 45·691` (`gap16_two`). The other session's
+  `RH.GluedGenus.cuspEigen_rank16` gets the same fact from row sums and reciprocity.
+- **No Deligne needed.**
+  - `gap16 p = b + c`, the two off-diagonal neighbour counts (`gap16_eq_offdiag`). So `gap16 p ≥ 0` unconditionally
+    (`gap16_nonneg`, Perron–Frobenius).
+  - `gap16 p > 0` exactly when `E8 ⊕ E8` has a `p`-neighbour in the class of `D16⁺` (`gap16_pos_iff`, Kneser's
+    connectivity).
+  - Hence `τ(p) ≤ 1 + p¹¹` from the lattice (`tau_le_of_spectrum`), and the full gap with no Deligne input
+    (`massGap_rank16_lattice`).
+  - Deligne's bound (`DeligneBound`, a node) also gives `gap16 p > 0` (`gap16_pos`), but is not needed.
+
 ## What stays open
 
 - **`DeligneDelta ℓ`:** Deligne's 1969 `ℓ`-adic representation of `Δ`, from the étale cohomology of Kuga–Sato varieties.
