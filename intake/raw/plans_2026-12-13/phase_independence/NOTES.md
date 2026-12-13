@@ -4,17 +4,18 @@ Tom, 2026-12-13 (relayed by the session that started this one): "launch a new ag
 make sure in rh-lean", then "what if it is phi that connects them phi^e using the old diophantine work and euler's identities".
 
 Build: `sh intake/raw/plans_2026-12-13/phase_independence/build.sh` (repository root, about 10 minutes, every `lean` capped at
-`-M 10000 -j 2`; the header of `build.sh` lists the lake modules it needs). It compiles six intake modules read from their
-folders (`RH.PrimeDimensions`, `RH.GeometricClock`, `RH.CrossThread`, `RH.GoldenResidue`, `RH.GluedGenus`, and `Rank16Defs` of
-`RH.Rank16Holonomy`) and this folder's `OAIStatements`, `PhaseIndependence`, `PrimeTouch`, `GoldenWick`, `PhaseJoins`,
-`AngleValuation`, `DeltaAngles` into `.lake/phase_independence_scratch/`, then prints `#print axioms` for every theorem
-(`axioms.out`). Outputs: `*.out`. 93 theorems, 0 `sorry`; 87 on `[propext, Classical.choice, Quot.sound]` and the six `τ(p)` values
+`-M 10000 -j 2`; the header of `build.sh` lists the lake modules it needs). It compiles three intake modules read from their
+folders (`RH.GoldenResidue`, `RH.GluedGenus`, and `Rank16Defs` of `RH.Rank16Holonomy`; `RH.PrimeDimensions`, `RH.GeometricClock`
+and `RH.CrossThread` are built by `lake` in the tree) and this folder's `OAIStatements`, `PhaseIndependence`, `PrimeTouch`, `GoldenWick`, `PhaseJoins`,
+`AngleValuation`, `DeltaAngles` and `ShtukaWire` into `.lake/phase_independence_scratch/` (with the shtuka chain ShtukaWire
+imports, listed in the header of `build.sh`), then prints `#print axioms` for every theorem (`axioms.out`). Outputs: `*.out`.
+128 theorems (98 without `ShtukaWire`), 0 `sorry`; 122 on `[propext, Classical.choice, Quot.sound]` and the six `τ(p)` values
 (`tau_five` … `tau_nineteen`, `decide +kernel`) on `[propext]` alone.
 
 On the intake map since 2026-12-13 (Tom: "make sure its wired and intergrated into the theoroms and dag"): the seven modules
 are rows of `scripts/intake_modules.tsv` (`OAIStatements`, `PhaseIndependence` added by the glued_genus session; `PrimeTouch`,
 `GoldenWick`, `PhaseJoins`, `AngleValuation`, `DeltaAngles`), compiled into `.lake/intake_build/` and read by
-`scripts/intake_graph.py graph` into `dag/intake_graph.jsonl` (93 rows, with edges to `RH.CrossThread.never_aligned`,
+`scripts/intake_graph.py graph` into `dag/intake_graph.jsonl` (98 rows, with edges to `RH.CrossThread.never_aligned`,
 `RH.GoldenResidue.regulator_K`, `RH.PrimeDimensions.log_primes_independent`, …); `dag/viewer/index.html` regenerated (area
 "Zeta and xi, analytic"); `dag/STATE.md` §5 has the folder's row, and its §1 lines on `no_single_frobenius` and on the
 prime-dimension torus are extended in place. `Joins.lean` was renamed `PhaseJoins.lean` for this (the module name `Joins` is
@@ -168,11 +169,90 @@ which at `p` is `pᵐ ∣ t²`). Hence (all `std`):
   minutes, `scratch/tau_try.lean`); `deltaAngles_linearIndependent_of` (any finite family of distinct primes, Ramanujan's bound
   and `p¹¹ ∤ τ(p)²` as hypotheses: Deligne's theorem gives the first everywhere, the second is `p⁶ ∤ τ(p)`);
   `deltaAngles_lt_twenty_linearIndependent` (`π, θ₂, …, θ₁₉`, unconditional: both checked at the eight primes);
-  door `deltaAngles_lt_twenty_of_logIndependence`.
+  door `deltaAngles_lt_twenty_of_logIndependence`. At every finite set of primes, Deligne and Lehmer:
+  `tau_sq_le_of_deligne`; `not_dvd_tau_sq` (Deligne and `τ(p) ≠ 0` exclude `p¹¹ ∣ τ(p)²`, else `p⁶ ≤ |τ(p)| ≤ 2p^{11/2}`, false
+  for `p ≥ 5`; at 2 and 3, `τ` by value); `delta_touch_of_deligne` (`τ(p) = 2√(p¹¹) cos θ_p`, `e^{iθ_p}` algebraic);
+  `delta_phases_of_deligne_lehmer` (`π` and the `θ_p` `ℚ`-independent, with `LehmerTau`, `τ(p) ≠ 0`, a node; Lehmer is needed:
+  `τ(p) = 0` would put `θ_p = π/2`); `delta_phases_algebraic` (algebraically independent, with also `OAILogIndependence`).
+  Deligne's bound is taken in the form of `RH.Rank16Holonomy.DeligneBound`, written out, since `DeltaAngles` imports only
+  `Rank16Defs`.
 
 No ideal theory is used: the `p`-adic norm on `PadicAlgCl p` does the work of the valuations at the primes above `p`. The
 parity remark of `CONNECTIONS.md` §4 is not needed: the hypothesis `pᵐ ∤ t²` covers odd and even `m` (the golden matter has
 `m = 10` at `2` and `3`).
+
+## The shtuka wire (`ShtukaWire.lean`; Tom, relayed: "wire it together on our stucka"; Tom: "keep as much as posible and wire into the other shtuka stuff")
+
+`RH.PhaseIndependence.Shtuka`, 30 theorems, 2 defs, 1 structure. The shtuka is `RH.GluedGenus.GlobalHolonomy G`, one object
+across the dimensions `8k` (`RH.ShtukaFamily.Shtuka k`, `plans_2026-12-13/shtuka_rungs/ShtukaFamily.lean`: `shtukaOne` is `rank8`,
+`shtukaTwo` is `rank16 nbrOdd`), whose gluing at `ℓ` is a half-step family with the rungs `ℓ + 1` (`RH.ShtukaRungs`,
+`ShtukaRungs.lean` there). At a prime `p` the Frobenius roots are the horizons: a power of `p` is a boost at a multiple of the
+touch `touch(p + 1) = ½ log p` (photon); a pair `p^{w/2} e^{±iθ}` is a twist at a real angle inside the touch (matter), on the
+spin circle of rung `p^w + 1`. The first version (19 theorems) is kept whole; each join now applies the shtuka modules' own
+theorems where they exist. One theorem per join, and what it needs:
+- rank 8, the member `k = 1`: `rank8_photon` (with `e8Neighbours_photon`): woven (`RH.ShtukaFamily.shtuka_one`), every
+  eigen-system is the photon `photonCount 8 p` (`rank8_only_photon`) and its trace is `p³(2 + 2cosh 2τ + 2cosh 4τ + 2cosh 6τ)`;
+  `rank8_rung_touch`: that is the rung-8 ladder pair `p^{rotationPlanes 8}([7] + [1])` at `√p` (`RH.ShtukaRungs.e8_rung_on_genus`),
+  so the rung's ladder lengths are boosts at multiples of the touch. **Unconditional.**
+- rank 16, the member `k = 2`, the fabric, two ways: `rank16_woven` (`WardBalanced16`, `CountCL`, `DeligneDelta ℓ`, through
+  `RH.ShtukaFamily.shtuka_two`, with `CLSpectrum` and the proved `cyclotomicAt ℓ`); `rank16_woven_5040` (`WardBalanced16`,
+  `CountCL`, `QuadraticDescent 16 ℓ`, the unitary transfer with grh-compact's form over `ℚ(√-D, ζ₅₀₄₀)`, `Twist5040 ℓ`, through
+  `RH.ShtukaFamily.globalHolonomy_of_5040`, with the photon's Galois representation `photon_woven`).
+- rank 16, the touch on both sides: `rank16_cusp_below_photon` (from the spectrum alone, `τ(p) ≤ 1 + p¹¹ = 2√(p¹¹)
+  cosh(touch(p¹¹ + 1))`, `tau_le_of_spectrum`, `touch_equation`: the photon's side, **no Deligne**); `gap16_of_deligne` (under
+  `DeligneBound` the gap is at least `(1 + p + p² + p³)(p^{11/2} − 1)² > 0`, `RH.ShtukaFamily.gap16_ge_touch`; `sqrt_pow_eleven`
+  converts the bound's form).
+- `Δ` on the rung: `delta_on_spin_circle`: under `DeligneBound`, `X² − τ(p)X + p¹¹ = (X − α)(X − ᾱ)` with
+  `α = p^{11/2} e^{iθ_p}` (`RH.ShtukaRungs.satake (p¹¹) (deltaAngle p)`), `|α|` twice the spin of rung `p¹¹ + 1`, `ᾱ = p¹¹/α`,
+  `α = (p¹¹)^s` with `Re s = ½` (`satake_facts`, `delta_touch_of_deligne`); `delta_on_inner_horizon`: that `Re s` is `r₋(D)`, the
+  inner horizon of every rung `D ≥ 2` (`rung_horizons`). `Δ`'s touch and phases themselves are in `DeltaAngles.lean`
+  (`delta_touch_of_deligne`, `delta_phases_of_deligne_lehmer`, `delta_phases_algebraic`, below). **ERH plays no part here.**
+- ERH, Alpöge's statement: `zerosTouch_of_alpoge` (`kerrPicture_of_alpoge`: at every prime each nontrivial zero of `ζ` has
+  `p^ρ + p^{1−ρ}` real with square `≤ 4p`; `ζ` is the `L`-function of the trivial piece `ε⁰` of every photon), `strips_of_alpoge`
+  (through `criticalLine_of_alpoge`, the record's `RH.OpenAIERH.CriticalLine`, accepted for OpenAI's by unfolding, and the port's
+  doors), `zeroLines_of_alpoge` (the photon's zeros on `Re s = j + ½`, `RH.ShtukaFamily.photon_zero_lines`), `half_of_alpoge`
+  (`RH.ShtukaRungs.half_on_both_sides`: `½ = r₋(D)` of every rung is `Re s` of every Dedekind strip zero and of every
+  Ramanujan cusp root).
+- ERH, OpenAI's: `criticalLine_of_gain` (their proved `primeTarget`, `hasDigitPrimes`, `arithmeticBound` and the open
+  `GainLowerBound`, by `critical_line_of_comparison`), then `zerosTouch_of_gain`, `strips_of_gain`, `zeroLines_of_gain`,
+  `half_of_gain`; `riemannHypothesis_of_criticalLine`, `strips_of_criticalLine` for either.
+- the GRH root: `GRHRoot`, with `grhRoot_eq` (`rfl` against the type of `RH.generalized_riemann_hypothesis`).
+  `twists_of_grhRoot`: the Dirichlet characters mod 5040, the twists by which grh-compact's form leaves the matter undetermined
+  (`Twist5040`), have no `L`-zero right of the line. It fixes no twist.
+- the whole picture: `ShtukaPicture` (17 fields, each docstring naming the hypotheses it uses), `shtuka_picture_of` (rank 16
+  woven either way, `DeligneBound`, `LehmerTau`, `CriticalLine`, the GRH root), `shtuka_picture` (`DeligneDelta`,
+  `GainLowerBound`), `shtuka_picture_of_alpoge` (`DeligneDelta`, Alpöge's ERH), `shtuka_picture_5040` and
+  `shtuka_picture_5040_of_alpoge` (the 5040 mend in place of `DeligneDelta`); `ShtukaPicture.innerHorizon`: from the picture, for
+  every rung `D ≥ 2`, `r₋(D) = ½` is `Re s` of `Δ`'s exponent at every prime, of every Dedekind strip zero and of every
+  Ramanujan cusp root.
+
+**Open nodes**:
+- `WardBalanced16` and `CountCL`: the rank-16 neighbour data at odd primes.
+- `DeligneDelta ℓ` (Deligne's `ρ_Δ`), or in its place the 5040 mend: `QuadraticDescent 16 ℓ`, the unitary transfer with
+  `UnitaryHolonomy5040`, `Twist5040 ℓ`.
+- `DeligneBound`: Ramanujan for `Δ`.
+- `LehmerTau`.
+- `GainLowerBound`, or Alpöge's ERH.
+- the GRH root.
+- `OAILogIndependence`: for the algebraic form of the phases only.
+
+**Where ERH does the work**: the zeros of `ζ` touch at every prime (`zerosTouch`), the photon's zero lines (`zeroLines`), the
+Hecke and Artin strips (`strips`), and the Dedekind side of the inner horizon (`criticalLine`, `innerHorizon`).
+**Where it does not**:
+- the fabric: rank 8 is unconditional, rank 16 needs `CountCL`, `WardBalanced16` and `DeligneDelta` or the 5040 mend;
+- `Δ`'s touch, its place on the spin circle and on the inner horizon, and the rank-16 gap: Deligne;
+- the phases: Deligne and Lehmer;
+- the photon's side of the cusp: the lattice.
+
+Build (`build.sh`): the chain E8Holonomy, Congruence691, Cyclotomic16, Rank16Reduction, Rank16Holonomy, Rank16Count,
+Rank16MassGap, UnitaryTransfer, shtuka_rungs' ShtukaFamily and ShtukaRungs, openai_erh's ERHNodes and ERHDoors and
+alpoge_statements' Compare and CompareKerr are compiled here from their folders. The last four are recompiled because
+ShtukaRungs now imports the tree's `Vendor.Whole.Dec12.OpenaiErh.ERHDefs`; the copies in `.lake/openai_erh_scratch/` and
+`.lake/alpoge_scratch/` were built on the bare `ERHDefs` and would declare `RH.OpenAIERH.CriticalLine` twice. Prerequisites:
+the tree's `Vendor.Whole.Dec12.OpenaiErh.*` (`lake build`), `SSGenus` and `MyersPerry` in `.lake/shtuka_rungs_scratch/`,
+glued_genus' scratch, the FLT and ym builds, `KerrOfRH` in `.lake/alpoge_scratch/`, the port in `.lake/oai_port_scratch/` (its
+`Comparison.CriticalLine` is compiled there if missing). The search-path order matters: see the header of `build.sh`.
+`ShtukaWire` is not yet on the intake map: `scripts/intake_graph.py` puts only `.lake/intake_build/` on the path.
 
 ## Steps of the brief
 
@@ -269,8 +349,9 @@ transcendental, not a polynomial in `e`, `π` or `log φ`. The only relations am
   `Vendor.Whole.Nov07.KerrComplexTime`), `PrimeTouch.lean` (7 theorems, 1 def; imports `PrimeDimensions`,
   `Vendor.Whole.Nov16.TouchStep`), `GoldenWick.lean` (14 theorems, 1 def; imports `PhaseIndependence`), `PhaseJoins.lean`
   (9 theorems; imports `GoldenWick`, `PrimeTouch`, `CrossThread`, `GoldenResidue`, `GeometricClock`), `AngleValuation.lean`
-  (12 theorems, 1 def; imports `PhaseIndependence`), `DeltaAngles.lean` (12 theorems, 2 defs; imports `AngleValuation`,
-  `Rank16Defs`), `build.sh`, `*.out`, `axioms.out`.
+  (12 theorems, 1 def; imports `PhaseIndependence`), `DeltaAngles.lean` (17 theorems, 3 defs; imports `AngleValuation`,
+  `Rank16Defs`), `ShtukaWire.lean` (30 theorems, 2 defs, 1 structure; imports `DeltaAngles`, `PrimeTouch`, `Rank16Count`,
+  `ShtukaFamily`, `ShtukaRungs`, `CompareKerr`, five port modules and the GRH root's statement), `build.sh`, `*.out`, `axioms.out`.
 - `scratch/tau_try.lean` (`.out`): the timing test of `decide +kernel` on `tau` (`tau 13` needs `maxRecDepth`; `tau 23`, `tau 29`
   took minutes).
 - `scratch/lindep_try.py`, `scratch/lindep_try.out`: the quick test before the receipt.
