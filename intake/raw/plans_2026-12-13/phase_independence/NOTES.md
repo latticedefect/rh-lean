@@ -8,21 +8,21 @@ In the tree (Tom: "move it into the tree"; CLAUDE.md "The loop"):
   `Vendor.Dec13.PhaseIndependence` (node theorems renamed `_vendored`), the definitions in `Definitions.Def_U64_OAIStatements`
   and `Definitions.Def_U64_PhaseIndependence`, and the node theorems under their own names in
   `Theorems.Thm_RH_PhaseIndependence_<name>`. Their `.lean` files here are the unit's source.
-- `PrimeTouch`, `GoldenWick`, `PhaseJoins`, `AngleValuation`, `DeltaAngles`: `git mv` to `Vendor/Whole/Dec13/PhaseIndependence/`,
-  modules `Vendor.Whole.Dec13.PhaseIndependence.<File>`. Only import lines changed: `PhaseIndependence` → `Vendor.Dec13.PhaseIndependence`
-  plus the `Theorems.Thm_RH_PhaseIndependence_*` each file uses by name, `Rank16Defs` → `Vendor.Dec13.Rank16Defs` plus
-  `Theorems.Thm_RH_Rank16Holonomy_tau_two`, `_tau_three`, `GoldenResidue` → `Vendor.Whole.Nov08.GoldenResidue` (the same file),
-  and each other by tree name. Each built with `lake build`, one target at a time. `Axioms.lean` here prints their 59 theorems
-  from the tree (`axioms.out`): 53 on `[propext, Classical.choice, Quot.sound]`, the six `τ(p)` values (`tau_five` …
-  `tau_nineteen`, `decide +kernel`) on `[propext]` alone. `build.sh` rebuilds them and reruns it.
-- `ShtukaWire.lean` is still here (30 theorems, last compiled at `eedcc58f4`, standard axioms). Its imports already name the
-  tree for `DeltaAngles`, `PrimeTouch`, `Rank16Count` (unit 64) and Alpöge's `CompareKerr`; it moves once shtuka_rungs'
-  `ShtukaFamily` and `ShtukaRungs` and rank16_holonomy's `Rank16MassGap` are in the tree (the ERH session moves those). Until
-  then it does not compile: `DeltaAngles` now takes `tau` from unit 64, while `ShtukaFamily`'s intake chain would declare it again.
+- `PrimeTouch`, `GoldenWick`, `PhaseJoins`, `AngleValuation`, `DeltaAngles`, `ShtukaWire`: `git mv` to
+  `Vendor/Whole/Dec13/PhaseIndependence/`, modules `Vendor.Whole.Dec13.PhaseIndependence.<File>`. Only import lines changed:
+  `PhaseIndependence` → `Vendor.Dec13.PhaseIndependence` plus the `Theorems.Thm_RH_PhaseIndependence_*` each file uses by name,
+  `Rank16Defs` → `Vendor.Dec13.Rank16Defs` plus `Theorems.Thm_RH_Rank16Holonomy_tau_two`, `_tau_three`, `Rank16Count` →
+  `Vendor.Dec12.Rank16Count` plus the three node theorems ShtukaWire uses, `GoldenResidue` → `Vendor.Whole.Nov08.GoldenResidue`
+  (the same file), `ShtukaFamily`, `ShtukaRungs` → `Vendor.Whole.Dec13.ShtukaRungs.*`, `CompareKerr` →
+  `Vendor.Whole.Dec13.AlpogeStatements.CompareKerr` (moved by the ERH session; KerrOfRH, which it imports, by this one to
+  `Vendor/Whole/Nov20/KerrOfRH/`), and each other by tree name. Each built with `lake build`, one target at a time.
+  `Axioms.lean` here prints their 89 theorems from the tree (`axioms.out`): 83 on `[propext, Classical.choice, Quot.sound]`, the
+  six `τ(p)` values (`tau_five` … `tau_nineteen`, `decide +kernel`) on `[propext]` alone. `build.sh` rebuilds them and reruns it.
+- Nothing of this folder's Lean is compiled from here any more; the `*.out` files are compile outputs from before the move.
 
-On the intake map (Tom: "make sure its wired and intergrated into the theoroms and dag"): the five moved modules are rows of
+On the intake map (Tom: "make sure its wired and intergrated into the theoroms and dag"): the six moved modules are rows of
 `scripts/intake_modules.tsv` under their tree names (root `.`), read by `scripts/intake_graph.py graph` into
-`dag/intake_graph.jsonl` (59 rows, with edges to `RH.CrossThread.never_aligned`, `RH.GoldenResidue.regulator_K`,
+`dag/intake_graph.jsonl` (105 rows, with edges to `RH.CrossThread.never_aligned`, `RH.GoldenResidue.regulator_K`,
 `RH.PrimeDimensions.log_primes_independent`, …); `OAIStatements` and `PhaseIndependence` are on the DAG itself through unit 64.
 `dag/viewer/index.html` regenerated; `dag/STATE.md` §5 has the folder's row. `Joins.lean` was renamed `PhaseJoins.lean` earlier
 (the module name `Joins` is `plans_2026-11-07/brandt_joins`'s).
@@ -245,17 +245,10 @@ Hecke and Artin strips (`strips`), and the Dedekind side of the inner horizon (`
 - the phases: Deligne and Lehmer;
 - the photon's side of the cusp: the lattice.
 
-Build (`build.sh`): the chain E8Holonomy, Congruence691, Cyclotomic16, Rank16Reduction, Rank16Holonomy, Rank16Count,
-Rank16MassGap, UnitaryTransfer, shtuka_rungs' ShtukaFamily and ShtukaRungs, openai_erh's ERHNodes and ERHDoors and
-alpoge_statements' Compare and CompareKerr are compiled here from their folders. The last four are recompiled because
-ShtukaRungs now imports the tree's `Vendor.Whole.Dec12.OpenaiErh.ERHDefs` (since `af662a974` aliases of the port's
-definitions); the copies in `.lake/openai_erh_scratch/` and `.lake/alpoge_scratch/` were built on the bare `ERHDefs` and would
-declare `RH.OpenAIERH.CriticalLine` twice. Prerequisites: in the tree, `Vendor.Whole.Dec12.OpenaiErh.*` and the five port
-modules ShtukaWire imports (the `OAIPort` lib, `Ports/OpenaiErh`; `LFunction.CriticalStrip` was built here with
-`lake build`); `SSGenus` and `MyersPerry` in `.lake/shtuka_rungs_scratch/`, glued_genus' scratch, the FLT and ym builds,
-`KerrOfRH` in `.lake/alpoge_scratch/`. No port or openai_erh scratch is on the search path; the order matters: see the header
-of `build.sh`.
-`ShtukaWire` is not yet on the intake map: `scripts/intake_graph.py` puts only `.lake/intake_build/` on the path.
+Build: `lake build Vendor.Whole.Dec13.PhaseIndependence.ShtukaWire`, on the tree's modules only (unit 64's glued genus and
+rank-16 chain, `Vendor.Whole.Dec13.ShtukaRungs.{ShtukaFamily, ShtukaRungs}`, `Vendor.Whole.Dec13.Rank16Holonomy.Rank16MassGap`,
+`Vendor.Whole.Dec13.AlpogeStatements.CompareKerr`, OpenAI's port as the `OAIPort` lib, the GRH root's statement). On the intake
+map as `Vendor.Whole.Dec13.PhaseIndependence.ShtukaWire` (46 rows: its 30 theorems and `ShtukaPicture`'s projections).
 
 ## Steps of the brief
 
@@ -349,10 +342,10 @@ transcendental, not a polynomial in `e`, `π` or `log φ`. The only relations am
 ## Files
 
 - Here: `OAIStatements.lean` (`RH.PhaseIndependence`, 4 defs) and `PhaseIndependence.lean` (39 theorems, 2 defs), the source unit
-  64 files; `ShtukaWire.lean` (30 theorems, 2 defs, 1 structure), until it moves; `Axioms.lean`, `axioms.out`, `build.sh`,
-  `*.out` (compile outputs from before the move).
+  64 files; `Axioms.lean`, `axioms.out`, `build.sh`, `*.out` (compile outputs from before the move).
 - In `Vendor/Whole/Dec13/PhaseIndependence/`: `PrimeTouch.lean` (7 theorems, 1 def), `GoldenWick.lean` (14 theorems, 1 def),
-  `PhaseJoins.lean` (9 theorems), `AngleValuation.lean` (12 theorems, 1 def), `DeltaAngles.lean` (17 theorems, 3 defs).
+  `PhaseJoins.lean` (9 theorems), `AngleValuation.lean` (12 theorems, 1 def), `DeltaAngles.lean` (17 theorems, 3 defs),
+  `ShtukaWire.lean` (30 theorems, 2 defs, 1 structure).
 - `scratch/tau_try.lean` (`.out`): the timing test of `decide +kernel` on `tau` (`tau 13` needs `maxRecDepth`; `tau 23`, `tau 29`
   took minutes).
 - `scratch/lindep_try.py`, `scratch/lindep_try.out`: the quick test before the receipt.
