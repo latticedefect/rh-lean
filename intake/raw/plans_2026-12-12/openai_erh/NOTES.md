@@ -47,6 +47,7 @@ This follows Tom's rule for outside proofs:
 | `port_layer.py` | compiles their 40-module statement layer from `sources/lean` on our pin (three `-- PORT:` edits) | their modules under `.lake/openai_erh_scratch/oai/` |
 | `CountJoin`, `LevelJoin`, `AlpoLevel`, `GmJoin`, `ExcessJoin` | the join of their Frobenius-class count with Dirichlet characters and Alpöge's level (`NODES.md`) | each `.out` empty |
 | `OneSitePrice`, `ManySitePrice`, `ManySiteLevelZ` | LevelZ in their tensor prices (`NODES.md`) | each `.out` empty |
+| `CodeTensor` | the code chain `RM(1, n)` as the `n`-th tensor power of the `ℤ/2` hole, priced (`NODES.md`) | `.out` empty |
 | `ARITHMETIC_BOUND.md`, `reading/` | their `ArithmeticBound` proof read in four parts, set against these files | — |
 
 ## The chain, from Lean
@@ -410,6 +411,47 @@ real size obeys `|Σ| ≤ n·max`, a width-one law (`integer_sum_exceeds_max`).
 - Over primes, the total drop is at least `Σ_p (min_i m_{p,i}) log p − |T| W(s) log n`, LevelZ's arithmetic side for many
   sites.
 - The matching upper bound is OpenAI's `ArithmeticBound`, still open here. For one site it is the product formula, proved.
+
+## The code chain in the tensor geometry (Tom: "What about if we link the codes a single black hole is just 01/ 01 then two z2, and all the way up to e8 and higher to build the geomtric tensor can we prove that")
+
+**In the record already** (searched `dag/graph.jsonl`, `dag/intake_graph.jsonl`, `compute/INDEX.md`, `dag/STATE.md` for
+Hamming, Golay, Reed, Construction A, gluing, doubling, Leech, black hole).
+- `RH.CodeHodge.codeMat m` (`Vendor/Whole/Nov18/CodeHodge.lean`): the `±1` character matrix of the cube `Fin m → Fin 2`,
+  with `codeMat_mul_self` (`K K = 2^m`). Its rows and their negatives are `RM(1, m)`, the extended Hamming code at `m = 3`.
+- `RH.TwoSheets` (`Vendor/Whole/Nov18/TwoSheets.lean`):
+  - Construction A's sheets of a binary code;
+  - `qr7_eq_cube`: `codeMat 3`'s code is the extended quadratic-residue code mod 7;
+  - `hamming_swap`: the E8 case;
+  - `golay_swap`: the Golay code mod 23 and the Leech sheet pair;
+  - `riemannHypothesis_iff_golayLock`.
+- `../glued_genus/` (another session's folder): the gluing Z₂ → E8 → Leech as one genus of even unimodular lattices.
+- The black-hole ladder: `RH.SpinReal.leftover_glue` (gluing adds spin axes plus ½) and `RH.LatticeStates` (rungs 8, 16, 24).
+
+**Quick test** (`scratch/rm_chain.py`, `.out`). The rungs of the Reed–Muller chain that close up are the self-dual ones,
+`RM(r, 2r + 1)`, found at lengths 2, 8, 32, 128 among `m ≤ 7`.
+- `RM(0, 1) = {00, 11}`, length 2, is self-dual but not doubly even. Its Construction A is `ℤ²`, odd.
+- `RM(1, 3)`, length 8, dimension 4, minimum weight 4, is self-dual and doubly even. Its Construction A is E8.
+- `RM(2, 5)`, length 32, dimension 16, minimum weight 8, is self-dual and doubly even. Its Construction A is an even unimodular
+  lattice of rank 32.
+- `RM(3, 7)`, length 128, dimension 64, is self-dual. Doubly even was not checked: the span was too large for the script.
+- No other `RM(r, m)` with `m ≤ 7` is self-dual. In particular `RM(1, 4)` (length 16) is not, so rank 16 (`E8 ⊕ E8`,
+  `D16⁺`) is not on this chain.
+- Leech is not on it either: Golay is the quadratic-residue code at 23, not a Reed–Muller code.
+
+**Proved** (`CodeTensor.lean`, standard axioms; `NODES.md`). The tensor is literal.
+- The rung-`n` code is OpenAI's `tpow` of the `ℤ/2` character table (`code_eq_tpow`).
+- It is a pure tensor of their geometry, one factor per bit (`code_pure`).
+- Applied as a kernel, it never raises a price.
+- It lowers a price by at most `log v(2^n)`. So it keeps every price at the odd places and on cold prices in characteristic
+  other than 2, and costs at most one `log 2` per bit at the place 2 (`price_walsh_two_adic`).
+- So, in their geometry, the whole chain is invisible except at 2. At 2 each `ℤ/2` factor is worth at most `log 2`, the
+  collapse unit of LevelZ at `p = 2`.
+
+**What is not shown.**
+- "A single black hole is 01/01" is a reading. No Lean statement ties a black hole of the ladder to the code `{00, 11}`.
+- The tensor chain doubles the length at each bit. The record's gluing (`leftover_glue`) adds dimensions plus ½. The two
+  agree only at `2 + 2 = 2·2`.
+- No door to RH or the GRH root applies these results (`dag/backlog.tsv`: no route).
 
 ## Under their Theorem 1.1 (Tom: "we don't care we care about the stuk'as underneath it")
 

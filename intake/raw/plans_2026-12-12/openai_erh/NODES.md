@@ -205,3 +205,25 @@ live: `FlexPrice` asks a non-archimedean `v`; cold prices use the trivial one.
 
 **Not proved here.** The opposite inequality, an upper bound on the total drop, is for one site the product formula
 (`total_drop_le`) and for many sites OpenAI's `ArithmeticBound`, an open node (`ERHUnder.lean`).
+
+### The code chain (`CodeTensor.lean`; Tom: "a single black hole is just 01/ 01 then two z2, and all the way up to e8 and higher to build the geomtric tensor can we prove that")
+
+No `sorry`; all 9 theorems are on `[propext, Classical.choice, Quot.sound]` (`CodeTensor.out` empty). They are stated on
+OpenAI's `FlexPrice`, `Layout`, `tmul`, `tpow` and `Pure`, over any field `K`, with bit `i` of the cube placed at site `σ i`.
+- `hole`: the character table of `ℤ/2`, `(−1)^{a x}`. `code n`: `(−1)^{a·x}` on the cube `Fin n → Fin 2`. This is the
+  formula of the record's `RH.CodeHodge.codeMat n`; its rows and their negatives are `RM(1, n)`.
+- `code_eq_tpow`: the code is their `tpow` of the hole, bit by bit.
+- `code_pure`: the code is a pure tensor on the doubled cube layout, one hole per bit, each local at its site.
+- `sum_hole_mul`, `sum_code_mul`, `walsh_walsh`: the code transform applied twice is `2^n` times the identity.
+- `price_walsh_le`: the code transform never raises a price, at any place (`mono_kernel`).
+- `price_le_walsh`: it lowers a price by at most `log v(2^n)`.
+- `price_walsh_eq_of_v_two`: at a place with `v 2 = 1` it keeps every price. These are the odd places and OpenAI's cold
+  prices on fields of characteristic other than `2`.
+- `price_walsh_two_adic`: at a place with `v 2 = 1/2` it lowers a price by at most `n log 2`, one `log 2` per bit.
+
+**Not proved here.**
+- Sharpness of `n log 2`. At the constant tensor it would follow from their `val_one` and `val_delta` (`Price/Basic.lean`),
+  which are not ported.
+- That the code at `n = 3` is the extended Hamming code. The record proves it on `codeMat 3` (`RH.TwoSheets.qr7_eq_cube`);
+  the two definitions are the same expression but are not joined by an `import`, because `Vendor/Whole/Nov18` is not built here.
+- That `RM(r, 2r + 1)` is self-dual in general. Only a quick test was run (`scratch/rm_chain.py`).

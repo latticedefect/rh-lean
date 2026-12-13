@@ -5,10 +5,10 @@
 # - RootGRH: Theorems/Thm_RH_generalized_riemann_hypothesis.lean less its `import Architect` and `@[blueprint` lines;
 # - their statement layer under Theorem 1.1 (40 modules from sources/lean, ported by port_layer.py) into
 #   .lake/openai_erh_scratch/oai/ under their module names;
-# - ERHDefs (their definitions), ERHNodes, ERHDoors (modules), then GoldenDoor, RootCheck, ERHUnder, CountJoin, LevelJoin, AlpoLevel (Alpöge's level, record text), GmJoin, OneSitePrice, ManySitePrice, ManySiteLevelZ and ExcessJoin;
+# - ERHDefs (their definitions), ERHNodes, ERHDoors (modules), then GoldenDoor, RootCheck, ERHUnder, CountJoin, LevelJoin, AlpoLevel (Alpöge's level, record text), GmJoin, OneSitePrice, ManySitePrice, ManySiteLevelZ, ExcessJoin and CodeTensor;
 # - Axioms.lean: `#print axioms` for every theorem of the folder.
 # Output: ERHDefs.out, ERHNodes.out, ERHDoors.out, GoldenDoor.out, RootCheck.out, ERHUnder.out, CountJoin.out, LevelJoin.out,
-# AlpoLevel.out, GmJoin.out, OneSitePrice.out, ManySitePrice.out, ManySiteLevelZ.out, ExcessJoin.out,
+# AlpoLevel.out, GmJoin.out, OneSitePrice.out, ManySitePrice.out, ManySiteLevelZ.out, ExcessJoin.out, CodeTensor.out,
 # Axioms.out.
 # Usage (repository root): sh intake/raw/plans_2026-12-12/openai_erh/build.sh
 set -e
@@ -32,13 +32,13 @@ for m in ERHDefs ERHNodes ERHDoors; do
   lake env sh -c "LEAN_PATH=$LP lean --root=$D -o $O/$m.olean -i $O/$m.ilean $D/$m.lean" > $D/$m.out 2>&1 || { cat $D/$m.out; exit 1; }
   echo "== $m: $(( $(date +%s) - t0 )) s"
 done
-for m in GoldenDoor RootCheck ERHUnder CountJoin LevelJoin AlpoLevel GmJoin OneSitePrice ManySitePrice ManySiteLevelZ ExcessJoin; do
+for m in GoldenDoor RootCheck ERHUnder CountJoin LevelJoin AlpoLevel GmJoin OneSitePrice ManySitePrice ManySiteLevelZ ExcessJoin CodeTensor; do
   t0=$(date +%s)
   lake env sh -c "LEAN_PATH=$LP lean --root=$D -o $O/$m.olean -i $O/$m.ilean $D/$m.lean" > $D/$m.out 2>&1 || { cat $D/$m.out; exit 1; }
   echo "== $m: $(( $(date +%s) - t0 )) s"
 done
 {
-  echo "import GoldenDoor"; echo "import RootCheck"; echo "import ERHUnder"; echo "import CountJoin"; echo "import LevelJoin"; echo "import GmJoin"; echo "import OneSitePrice"; echo "import ManySitePrice"; echo "import ManySiteLevelZ"; echo "import ExcessJoin"
+  echo "import GoldenDoor"; echo "import RootCheck"; echo "import ERHUnder"; echo "import CountJoin"; echo "import LevelJoin"; echo "import GmJoin"; echo "import OneSitePrice"; echo "import ManySitePrice"; echo "import ManySiteLevelZ"; echo "import ExcessJoin"; echo "import CodeTensor"
   for n in dedekindZeta_criticalLine heckeCriticalStrip_of_criticalLine artinCriticalStrip_of_criticalLine \
     heckeOfDirichlet exists_heckeLFunction exists_artinLFunction \
     absNorm_span_natCast eq_span_of_absNorm_eq cardinality_ideals_rat dedekindZeta_rat absNorm_prime primeEquiv \
@@ -63,9 +63,10 @@ done
   done
   for n in price_scalar real_scalar price_drop total_drop_le levelZ_price soft_zero le_soft soft_le \
     price_blocks_singleton price_blocks_le le_price_blocks integer_sum_exceeds_max manySite_drop \
-    manySite_drop_singleton levelZ_manySite; do
+    manySite_drop_singleton levelZ_manySite code_eq_tpow code_pure sum_hole_mul sum_code_mul walsh_walsh \
+    price_walsh_le price_le_walsh price_walsh_eq_of_v_two price_walsh_two_adic; do
     echo "#print axioms RH.OpenAIERH.Tensor.$n"
   done
 } > $O/Axioms.lean
 lake env sh -c "LEAN_PATH=$LP lean $O/Axioms.lean" > $D/Axioms.out 2>&1 || { cat $D/Axioms.out; exit 1; }
-for f in ERHDefs ERHNodes ERHDoors GoldenDoor RootCheck ERHUnder CountJoin LevelJoin AlpoLevel GmJoin OneSitePrice ManySitePrice ManySiteLevelZ ExcessJoin Axioms; do echo "-- $f.out"; cat $D/$f.out; done
+for f in ERHDefs ERHNodes ERHDoors GoldenDoor RootCheck ERHUnder CountJoin LevelJoin AlpoLevel GmJoin OneSitePrice ManySitePrice ManySiteLevelZ ExcessJoin CodeTensor Axioms; do echo "-- $f.out"; cat $D/$f.out; done
