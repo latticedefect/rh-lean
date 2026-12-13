@@ -1,0 +1,10 @@
+-- GENERATED from intake/raw/plans_2026-11-17/ym_gap_newer/LatticeClasses.lean@ead650685 :: YangMills.sum_sq_diag
+-- (vendored: the proof is the theorem YangMills.sum_sq_diag_vendored, compiled once in module Vendor.Nov17.LatticeClasses).
+-- Generator: scripts/pipeline/vendor.py unit64. Do not edit; regenerate.
+import Vendor.Nov17.LatticeClasses
+
+namespace P2MW.S_YangMills_sum_sq_diag
+
+theorem solution : type_of% @YangMills.sum_sq_diag_vendored := @YangMills.sum_sq_diag_vendored
+
+end P2MW.S_YangMills_sum_sq_diag

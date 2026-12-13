@@ -1,0 +1,989 @@
+{
+ "unit": "unit64",
+ "why": "Tom 2026-12-13 ('no move from intake in the theory everything'): unit 64 files the glued genus folder and every intake file it imports, except the four descent files that import the grh-compact library (filed after it), so the shtuka joins, the Hecke cosets, the supersingular and octonion genera, the ladders, rank-16 holonomy, Myers-Perry and golden chirality are statements of the DAG; HeckeMatch's coset input takes the HeckeCosets proof, and its geometric fibre count (G) and the target that uses it stay open.",
+ "tom": "Tom 2026-12-13: 'no move from intake in the theory everything'",
+ "source_root": "intake/raw",
+ "namespace_renames": {},
+ "triage": [],
+ "drop": [
+  "IN_DAG",
+  "IN_MATHLIB",
+  "COPY"
+ ],
+ "open": [
+  "HeckeMatch.geomFibreCount",
+  "HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet"
+ ],
+ "bundle_prefix": "Def_U64_",
+ "chapter": "c68_unit64_glued_genus",
+ "title": "Unit 64: the glued genus and the files it imports (2026-12-13)",
+ "intro": "From intake/raw: plans\\_2026-11-07/weil\\_positivity, plans\\_2026-11-15/ym\\_krein\\_pencil, plans\\_2026-11-16/brandt\\_ramanujan, plans\\_2026-11-17/ym\\_gap\\_newer, plans\\_2026-11-19/flt\\_ramanujan, plans\\_2026-11-20/level\\_join, plans\\_2026-11-21/hconv, plans\\_2026-11-21/tower\\_doors, plans\\_2026-11-22/hecke\\_touch, plans\\_2026-12-12/glued\\_genus, plans\\_2026-12-13/phase\\_independence, plans\\_2026-12-13/rank16\\_holonomy. The glued genus of plans\\_2026-12-12/glued\\_genus (the Brandt genus and the shtuka at $q'$, the Hecke cosets at $\\ell \\ne q'$, the supersingular and octonion genera, the ladders, rank-16 holonomy, Myers--Perry, golden chirality, the designs) with every intake file it imports; the coset input (L4) of HeckeMatch is the proof of HeckeCosets. The descent (FrobBridge, Intertwiner, Invariance, SignChoice) imports the grh-compact library and is filed after it.",
+ "review": [
+  "dag/triage/docstrings_u64.tsv"
+ ],
+ "files": [
+  {
+   "module": "Plans.Dec12.Designs",
+   "file": "plans_2026-12-12/glued_genus/Designs.lean",
+   "why": "plans 2026-12-12/glued genus: Designs"
+  },
+  {
+   "module": "Plans.Dec12.GluedGenus",
+   "file": "plans_2026-12-12/glued_genus/GluedGenus.lean",
+   "why": "plans 2026-12-12/glued genus: GluedGenus"
+  },
+  {
+   "module": "Plans.Nov17.WalkEntropy",
+   "file": "plans_2026-11-17/ym_gap_newer/WalkEntropy.lean",
+   "why": "plans 2026-11-17/ym gap newer: WalkEntropy"
+  },
+  {
+   "module": "Plans.Nov17.LatticeClasses",
+   "file": "plans_2026-11-17/ym_gap_newer/LatticeClasses.lean",
+   "why": "plans 2026-11-17/ym gap newer: LatticeClasses",
+   "source_patches": [
+    {
+     "name": "import WalkEntropy",
+     "old": "import WalkEntropy\n",
+     "new": "import Plans.Nov17.WalkEntropy\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.GenusHalfStep",
+   "file": "plans_2026-12-12/glued_genus/GenusHalfStep.lean",
+   "why": "plans 2026-12-12/glued genus: GenusHalfStep",
+   "source_patches": [
+    {
+     "name": "import LatticeClasses",
+     "old": "import LatticeClasses\n",
+     "new": "import Plans.Nov17.LatticeClasses\n"
+    },
+    {
+     "name": "import GluedGenus",
+     "old": "import GluedGenus\n",
+     "new": "import Plans.Dec12.GluedGenus\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.E8Holonomy",
+   "file": "plans_2026-12-12/glued_genus/E8Holonomy.lean",
+   "why": "plans 2026-12-12/glued genus: E8Holonomy",
+   "source_patches": [
+    {
+     "name": "import GluedGenus",
+     "old": "import GluedGenus\n",
+     "new": "import Plans.Dec12.GluedGenus\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.UnitaryTransfer",
+   "file": "plans_2026-12-12/glued_genus/UnitaryTransfer.lean",
+   "why": "plans 2026-12-12/glued genus: UnitaryTransfer",
+   "source_patches": [
+    {
+     "name": "import E8Holonomy",
+     "old": "import E8Holonomy\n",
+     "new": "import Plans.Dec12.E8Holonomy\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.Congruence691",
+   "file": "plans_2026-12-12/glued_genus/Congruence691.lean",
+   "why": "plans 2026-12-12/glued genus: Congruence691",
+   "source_patches": [
+    {
+     "name": "import E8Holonomy",
+     "old": "import E8Holonomy\n",
+     "new": "import Plans.Dec12.E8Holonomy\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.IndexTwo",
+   "file": "plans_2026-12-12/glued_genus/IndexTwo.lean",
+   "why": "plans 2026-12-12/glued genus: IndexTwo",
+   "source_patches": [
+    {
+     "name": "import UnitaryTransfer",
+     "old": "import UnitaryTransfer\n",
+     "new": "import Plans.Dec12.UnitaryTransfer\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.BrandtGenus",
+   "file": "plans_2026-12-12/glued_genus/BrandtGenus.lean",
+   "why": "plans 2026-12-12/glued genus: BrandtGenus",
+   "source_patches": [
+    {
+     "name": "import GluedGenus",
+     "old": "import GluedGenus\n",
+     "new": "import Plans.Dec12.GluedGenus\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.ShtukaJoin",
+   "file": "plans_2026-12-12/glued_genus/ShtukaJoin.lean",
+   "why": "plans 2026-12-12/glued genus: ShtukaJoin",
+   "source_patches": [
+    {
+     "name": "import BrandtGenus",
+     "old": "import BrandtGenus\n",
+     "new": "import Plans.Dec12.BrandtGenus\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.HeckeCosets",
+   "file": "plans_2026-12-12/glued_genus/HeckeCosets.lean",
+   "why": "plans 2026-12-12/glued genus: HeckeCosets"
+  },
+  {
+   "module": "Plans.Nov07.HeckeMatch",
+   "file": "plans_2026-11-07/weil_positivity/HeckeMatch.lean",
+   "why": "plans 2026-11-07/weil positivity: HeckeMatch",
+   "spans": [
+    [
+     1,
+     724
+    ],
+    [
+     726,
+     867
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import Plans.Dec12.HeckeCosets",
+     "old": "import Mathlib\n",
+     "new": "import Mathlib\nimport Plans.Dec12.HeckeCosets\n"
+    },
+    {
+     "name": "(L4) from HeckeCosets",
+     "old": "        (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ ⧸ Submodule.finiteIdeleStabilizer R)) := by\n",
+     "new": "        (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ ⧸ Submodule.finiteIdeleStabilizer R)) :=\n  RH.GluedGenus.exists_primeHeckeSet_injective_cosets q' hdef Λ₁ hΛ₁ N m hm₁ hmN R hR ℓ hℓ hℓq' hℓN\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.HeckeJoin",
+   "file": "plans_2026-12-12/glued_genus/HeckeJoin.lean",
+   "why": "plans 2026-12-12/glued genus: HeckeJoin",
+   "source_patches": [
+    {
+     "name": "import HeckeMatch",
+     "old": "import HeckeMatch\n",
+     "new": "import Plans.Nov07.HeckeMatch\n"
+    },
+    {
+     "name": "import BrandtGenus",
+     "old": "import BrandtGenus\n",
+     "new": "import Plans.Dec12.BrandtGenus\n"
+    },
+    {
+     "name": "import HeckeCosets",
+     "old": "import HeckeCosets\n",
+     "new": "import Plans.Dec12.HeckeCosets\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov19.RamanujanFromWeil",
+   "file": "plans_2026-11-19/flt_ramanujan/RamanujanFromWeil.lean",
+   "why": "plans 2026-11-19/flt ramanujan: RamanujanFromWeil",
+   "source_patches": [
+    {
+     "name": "import LatticeClasses",
+     "old": "import LatticeClasses\n",
+     "new": "import Plans.Nov17.LatticeClasses\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.RamanujanOfToric",
+   "file": "plans_2026-11-16/brandt_ramanujan/RamanujanOfToric.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: RamanujanOfToric",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import Vendor.FLT.Definitions.Def_ModularCurve_ComponentGroup\n",
+     "new": "import Vendor.FLT.Definitions.Def_ModularCurve_ComponentGroup\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_heckeOperatorsCommuteBar",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_heckeOperatorsCommuteBar.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_heckeOperatorsCommuteBar",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_frobeniusQuadratic_JZero",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_frobeniusQuadratic_JZero.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_frobeniusQuadratic_JZero",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ValuationSubring_isAlgClosed_residueField_of_isAlgClosed",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_ssPlaces_finite",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_ssPlaces_finite.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_ssPlaces_finite",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_kroneckerCongruence",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_kroneckerCongruence.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_kroneckerCongruence",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_heckeAlphaCIntegral_unconditional",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_heckeAlphaCIntegral_unconditional.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_heckeAlphaCIntegral_unconditional",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.FLTInputs.ModularCurve_heckeBetaCIntegral_unconditional",
+   "file": "plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_heckeBetaCIntegral_unconditional.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: ModularCurve_heckeBetaCIntegral_unconditional",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import P2M.Util\n",
+     "new": "import P2M.Util\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov16.BrandtRamanujanFLT",
+   "file": "plans_2026-11-16/brandt_ramanujan/BrandtRamanujanFLT.lean",
+   "why": "plans 2026-11-16/brandt ramanujan: BrandtRamanujanFLT",
+   "source_patches": [
+    {
+     "name": "import RamanujanOfToric",
+     "old": "import RamanujanOfToric\n",
+     "new": "import Plans.Nov16.RamanujanOfToric\n"
+    },
+    {
+     "name": "import FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder",
+     "old": "import FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder\n",
+     "new": "import Plans.Nov16.FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder\n"
+    },
+    {
+     "name": "import FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring",
+     "old": "import FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring\n",
+     "new": "import Plans.Nov16.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC",
+     "old": "import FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_heckeOperatorsCommuteBar",
+     "old": "import FLTInputs.ModularCurve_heckeOperatorsCommuteBar\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_heckeOperatorsCommuteBar\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_frobeniusQuadratic_JZero",
+     "old": "import FLTInputs.ModularCurve_frobeniusQuadratic_JZero\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_frobeniusQuadratic_JZero\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar",
+     "old": "import FLTInputs.ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt",
+     "old": "import FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt",
+     "old": "import FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero",
+     "old": "import FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd",
+     "old": "import FLTInputs.ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull",
+     "old": "import FLTInputs.ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull\n"
+    },
+    {
+     "name": "import FLTInputs.ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure",
+     "old": "import FLTInputs.ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure\n",
+     "new": "import Plans.Nov16.FLTInputs.ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure\n"
+    },
+    {
+     "name": "import FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed",
+     "old": "import FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed\n",
+     "new": "import Plans.Nov16.FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed\n"
+    },
+    {
+     "name": "import FLTInputs.ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat",
+     "old": "import FLTInputs.ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat\n",
+     "new": "import Plans.Nov16.FLTInputs.ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_ssPlaces_finite",
+     "old": "import FLTInputs.ModularCurve_ssPlaces_finite\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_ssPlaces_finite\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_kroneckerCongruence",
+     "old": "import FLTInputs.ModularCurve_kroneckerCongruence\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_kroneckerCongruence\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_heckeAlphaCIntegral_unconditional",
+     "old": "import FLTInputs.ModularCurve_heckeAlphaCIntegral_unconditional\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_heckeAlphaCIntegral_unconditional\n"
+    },
+    {
+     "name": "import FLTInputs.ModularCurve_heckeBetaCIntegral_unconditional",
+     "old": "import FLTInputs.ModularCurve_heckeBetaCIntegral_unconditional\n",
+     "new": "import Plans.Nov16.FLTInputs.ModularCurve_heckeBetaCIntegral_unconditional\n"
+    },
+    {
+     "name": "build options",
+     "old": "import Vendor.FLT.Theorems.Thm_ModularCurve_nonempty_modularPolynomialData\n",
+     "new": "import Vendor.FLT.Theorems.Thm_ModularCurve_nonempty_modularPolynomialData\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov19.FLTDefs.Def_ModularCurve_PlaceWidthChar",
+   "file": "plans_2026-11-19/flt_ramanujan/FLTDefs/Def_ModularCurve_PlaceWidthChar.lean",
+   "why": "plans 2026-11-19/flt ramanujan: Def_ModularCurve_PlaceWidthChar",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import Vendor.FLT.Definitions.Def_ModularCurve_PlaceWidth\n",
+     "new": "import Vendor.FLT.Definitions.Def_ModularCurve_PlaceWidth\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov19.FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime",
+   "file": "plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime.lean",
+   "why": "plans 2026-11-19/flt ramanujan: ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime",
+   "source_patches": [
+    {
+     "name": "import FLTDefs.Def_ModularCurve_PlaceWidthChar",
+     "old": "import FLTDefs.Def_ModularCurve_PlaceWidthChar\n",
+     "new": "import Plans.Nov19.FLTDefs.Def_ModularCurve_PlaceWidthChar\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov19.FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime",
+   "file": "plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime.lean",
+   "why": "plans 2026-11-19/flt ramanujan: ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime",
+   "source_patches": [
+    {
+     "name": "import FLTDefs.Def_ModularCurve_PlaceWidthChar",
+     "old": "import FLTDefs.Def_ModularCurve_PlaceWidthChar\n",
+     "new": "import Plans.Nov19.FLTDefs.Def_ModularCurve_PlaceWidthChar\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov19.FLTWidthInputs.ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces",
+   "file": "plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces.lean",
+   "why": "plans 2026-11-19/flt ramanujan: ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces",
+   "source_patches": [
+    {
+     "name": "import FLTDefs.Def_ModularCurve_PlaceWidthChar",
+     "old": "import FLTDefs.Def_ModularCurve_PlaceWidthChar\n",
+     "new": "import Plans.Nov19.FLTDefs.Def_ModularCurve_PlaceWidthChar\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov19.FLTWidthInputs.ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof",
+   "file": "plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof.lean",
+   "why": "plans 2026-11-19/flt ramanujan: ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import Vendor.FLT.Definitions.Def_ModularCurve_CharLDegeneracyHecke\n",
+     "new": "import Vendor.FLT.Definitions.Def_ModularCurve_CharLDegeneracyHecke\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov19.FLTWidthInputs.AlgebraicCurve_Divisor_correspondence_single",
+   "file": "plans_2026-11-19/flt_ramanujan/FLTWidthInputs/AlgebraicCurve_Divisor_correspondence_single.lean",
+   "why": "plans 2026-11-19/flt ramanujan: AlgebraicCurve_Divisor_correspondence_single",
+   "source_patches": [
+    {
+     "name": "build options",
+     "old": "import Vendor.FLT.Definitions.Def_AlgebraicCurve_Correspondence\n",
+     "new": "import Vendor.FLT.Definitions.Def_AlgebraicCurve_Correspondence\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov19.FLTRamanujanLevels",
+   "file": "plans_2026-11-19/flt_ramanujan/FLTRamanujanLevels.lean",
+   "why": "plans 2026-11-19/flt ramanujan: FLTRamanujanLevels",
+   "source_patches": [
+    {
+     "name": "import RamanujanFromWeil",
+     "old": "import RamanujanFromWeil\n",
+     "new": "import Plans.Nov19.RamanujanFromWeil\n"
+    },
+    {
+     "name": "import BrandtRamanujanFLT",
+     "old": "import BrandtRamanujanFLT\n",
+     "new": "import Plans.Nov16.BrandtRamanujanFLT\n"
+    },
+    {
+     "name": "import FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime",
+     "old": "import FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime\n",
+     "new": "import Plans.Nov19.FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime\n"
+    },
+    {
+     "name": "import FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime",
+     "old": "import FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime\n",
+     "new": "import Plans.Nov19.FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime\n"
+    },
+    {
+     "name": "import FLTWidthInputs.ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces",
+     "old": "import FLTWidthInputs.ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces\n",
+     "new": "import Plans.Nov19.FLTWidthInputs.ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces\n"
+    },
+    {
+     "name": "import FLTWidthInputs.ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof",
+     "old": "import FLTWidthInputs.ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof\n",
+     "new": "import Plans.Nov19.FLTWidthInputs.ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof\n"
+    },
+    {
+     "name": "import FLTWidthInputs.AlgebraicCurve_Divisor_correspondence_single",
+     "old": "import FLTWidthInputs.AlgebraicCurve_Divisor_correspondence_single\n",
+     "new": "import Plans.Nov19.FLTWidthInputs.AlgebraicCurve_Divisor_correspondence_single\n"
+    },
+    {
+     "name": "build options",
+     "old": "import Theorems.Thm_RH_VitaliLeeYang_rh_of_siteProd_approximants_vitali\n",
+     "new": "import Theorems.Thm_RH_VitaliLeeYang_rh_of_siteProd_approximants_vitali\nset_option maxHeartbeats 4000000\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.SSGenus",
+   "file": "plans_2026-12-12/glued_genus/SSGenus.lean",
+   "why": "plans 2026-12-12/glued genus: SSGenus",
+   "source_patches": [
+    {
+     "name": "import FLTRamanujanLevels",
+     "old": "import FLTRamanujanLevels\n",
+     "new": "import Plans.Nov19.FLTRamanujanLevels\n"
+    },
+    {
+     "name": "import FLTDefs.Def_ModularCurve_PlaceWidthChar",
+     "old": "import FLTDefs.Def_ModularCurve_PlaceWidthChar\n",
+     "new": "import Plans.Nov19.FLTDefs.Def_ModularCurve_PlaceWidthChar\n"
+    },
+    {
+     "name": "import GluedGenus",
+     "old": "import GluedGenus\n",
+     "new": "import Plans.Dec12.GluedGenus\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.OctGenus",
+   "file": "plans_2026-12-12/glued_genus/OctGenus.lean",
+   "why": "plans 2026-12-12/glued genus: OctGenus",
+   "source_patches": [
+    {
+     "name": "import E8Holonomy",
+     "old": "import E8Holonomy\n",
+     "new": "import Plans.Dec12.E8Holonomy\n"
+    },
+    {
+     "name": "import Octavians",
+     "old": "import Octavians\n",
+     "new": "import Theorems.Thm_RH_Connect_Octavians_Omega_length\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.Ladder",
+   "file": "plans_2026-12-12/glued_genus/Ladder.lean",
+   "why": "plans 2026-12-12/glued genus: Ladder",
+   "source_patches": [
+    {
+     "name": "import GluedGenus",
+     "old": "import GluedGenus\n",
+     "new": "import Plans.Dec12.GluedGenus\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec13.Rank16Defs",
+   "file": "plans_2026-12-13/rank16_holonomy/Rank16Defs.lean",
+   "why": "plans 2026-12-13/rank16 holonomy: Rank16Defs",
+   "source_patches": [
+    {
+     "name": "import GluedGenus",
+     "old": "import GluedGenus\n",
+     "new": "import Plans.Dec12.GluedGenus\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec13.Cyclotomic16",
+   "file": "plans_2026-12-13/rank16_holonomy/Cyclotomic16.lean",
+   "why": "plans 2026-12-13/rank16 holonomy: Cyclotomic16",
+   "source_patches": [
+    {
+     "name": "import Rank16Defs",
+     "old": "import Rank16Defs\n",
+     "new": "import Plans.Dec13.Rank16Defs\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec13.Rank16Reduction",
+   "file": "plans_2026-12-13/rank16_holonomy/Rank16Reduction.lean",
+   "why": "plans 2026-12-13/rank16 holonomy: Rank16Reduction",
+   "source_patches": [
+    {
+     "name": "import Rank16Defs",
+     "old": "import Rank16Defs\n",
+     "new": "import Plans.Dec13.Rank16Defs\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec13.Rank16Holonomy",
+   "file": "plans_2026-12-13/rank16_holonomy/Rank16Holonomy.lean",
+   "why": "plans 2026-12-13/rank16 holonomy: Rank16Holonomy",
+   "source_patches": [
+    {
+     "name": "import Cyclotomic16",
+     "old": "import Cyclotomic16\n",
+     "new": "import Plans.Dec13.Cyclotomic16\n"
+    },
+    {
+     "name": "import Rank16Reduction",
+     "old": "import Rank16Reduction\n",
+     "new": "import Plans.Dec13.Rank16Reduction\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.Rank16Count",
+   "file": "plans_2026-12-12/glued_genus/Rank16Count.lean",
+   "why": "plans 2026-12-12/glued genus: Rank16Count",
+   "source_patches": [
+    {
+     "name": "import Rank16Holonomy",
+     "old": "import Rank16Holonomy\n",
+     "new": "import Plans.Dec13.Rank16Holonomy\n"
+    },
+    {
+     "name": "import Congruence691",
+     "old": "import Congruence691\n",
+     "new": "import Plans.Dec12.Congruence691\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.TraceDoubling",
+   "file": "plans_2026-11-15/ym_krein_pencil/TraceDoubling.lean",
+   "why": "plans 2026-11-15/ym krein pencil: TraceDoubling"
+  },
+  {
+   "module": "Plans.Nov15.TraceConcentration",
+   "file": "plans_2026-11-15/ym_krein_pencil/TraceConcentration.lean",
+   "why": "plans 2026-11-15/ym krein pencil: TraceConcentration",
+   "source_patches": [
+    {
+     "name": "import TraceDoubling",
+     "old": "import TraceDoubling\n",
+     "new": "import Plans.Nov15.TraceDoubling\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov17.HolonomyTrace",
+   "file": "plans_2026-11-17/ym_gap_newer/HolonomyTrace.lean",
+   "why": "plans 2026-11-17/ym gap newer: HolonomyTrace",
+   "source_patches": [
+    {
+     "name": "import TraceConcentration",
+     "old": "import TraceConcentration\n",
+     "new": "import Plans.Nov15.TraceConcentration\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov17.EvenOddTrace",
+   "file": "plans_2026-11-17/ym_gap_newer/EvenOddTrace.lean",
+   "why": "plans 2026-11-17/ym gap newer: EvenOddTrace",
+   "source_patches": [
+    {
+     "name": "import HolonomyTrace",
+     "old": "import HolonomyTrace\n",
+     "new": "import Plans.Nov17.HolonomyTrace\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov17.KerrOrbits",
+   "file": "plans_2026-11-17/ym_gap_newer/KerrOrbits.lean",
+   "why": "plans 2026-11-17/ym gap newer: KerrOrbits",
+   "source_patches": [
+    {
+     "name": "import EvenOddTrace",
+     "old": "import EvenOddTrace\n",
+     "new": "import Plans.Nov17.EvenOddTrace\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov22.HeckeTouch",
+   "file": "plans_2026-11-22/hecke_touch/HeckeTouch.lean",
+   "why": "plans 2026-11-22/hecke touch: HeckeTouch",
+   "source_patches": [
+    {
+     "name": "import LatticeClasses",
+     "old": "import LatticeClasses\n",
+     "new": "import Plans.Nov17.LatticeClasses\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov20.LatchClose",
+   "file": "plans_2026-11-20/level_join/LatchClose.lean",
+   "why": "plans 2026-11-20/level join: LatchClose"
+  },
+  {
+   "module": "Plans.Nov20.FirstRung",
+   "file": "plans_2026-11-20/level_join/FirstRung.lean",
+   "why": "plans 2026-11-20/level join: FirstRung",
+   "source_patches": [
+    {
+     "name": "import LatchClose",
+     "old": "import LatchClose\n",
+     "new": "import Plans.Nov20.LatchClose\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov21.HconvCore",
+   "file": "plans_2026-11-21/hconv/HconvCore.lean",
+   "why": "plans 2026-11-21/hconv: HconvCore",
+   "source_patches": [
+    {
+     "name": "import FirstRung",
+     "old": "import FirstRung\n",
+     "new": "import Plans.Nov20.FirstRung\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov21.TowerDoors",
+   "file": "plans_2026-11-21/tower_doors/TowerDoors.lean",
+   "why": "plans 2026-11-21/tower doors: TowerDoors",
+   "source_patches": [
+    {
+     "name": "import LatticeClasses",
+     "old": "import LatticeClasses\n",
+     "new": "import Plans.Nov17.LatticeClasses\n"
+    },
+    {
+     "name": "import HconvCore",
+     "old": "import HconvCore\n",
+     "new": "import Plans.Nov21.HconvCore\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov22.ErgoBand",
+   "file": "plans_2026-11-22/hecke_touch/ErgoBand.lean",
+   "why": "plans 2026-11-22/hecke touch: ErgoBand",
+   "source_patches": [
+    {
+     "name": "import HeckeTouch",
+     "old": "import HeckeTouch\n",
+     "new": "import Plans.Nov22.HeckeTouch\n"
+    },
+    {
+     "name": "import TowerDoors",
+     "old": "import TowerDoors\n",
+     "new": "import Plans.Nov21.TowerDoors\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov22.ErgoTemp",
+   "file": "plans_2026-11-22/hecke_touch/ErgoTemp.lean",
+   "why": "plans 2026-11-22/hecke touch: ErgoTemp",
+   "source_patches": [
+    {
+     "name": "import ErgoBand",
+     "old": "import ErgoBand\n",
+     "new": "import Plans.Nov22.ErgoBand\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.MyersPerry",
+   "file": "plans_2026-12-12/glued_genus/MyersPerry.lean",
+   "why": "plans 2026-12-12/glued genus: MyersPerry",
+   "source_patches": [
+    {
+     "name": "import Ladder",
+     "old": "import Ladder\n",
+     "new": "import Plans.Dec12.Ladder\n"
+    },
+    {
+     "name": "import Congruence691",
+     "old": "import Congruence691\n",
+     "new": "import Plans.Dec12.Congruence691\n"
+    },
+    {
+     "name": "import KerrOrbits",
+     "old": "import KerrOrbits\n",
+     "new": "import Plans.Nov17.KerrOrbits\n"
+    },
+    {
+     "name": "import HeckeTouch",
+     "old": "import HeckeTouch\n",
+     "new": "import Plans.Nov22.HeckeTouch\n"
+    },
+    {
+     "name": "import GenusHalfStep",
+     "old": "import GenusHalfStep\n",
+     "new": "import Plans.Dec12.GenusHalfStep\n"
+    },
+    {
+     "name": "import ErgoTemp",
+     "old": "import ErgoTemp\n",
+     "new": "import Plans.Nov22.ErgoTemp\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec13.OAIStatements",
+   "file": "plans_2026-12-13/phase_independence/OAIStatements.lean",
+   "why": "plans 2026-12-13/phase independence: OAIStatements"
+  },
+  {
+   "module": "Plans.Dec13.PhaseIndependence",
+   "file": "plans_2026-12-13/phase_independence/PhaseIndependence.lean",
+   "why": "plans 2026-12-13/phase independence: PhaseIndependence",
+   "source_patches": [
+    {
+     "name": "import OAIStatements",
+     "old": "import OAIStatements\n",
+     "new": "import Plans.Dec13.OAIStatements\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.Chirality",
+   "file": "plans_2026-12-12/glued_genus/Chirality.lean",
+   "why": "plans 2026-12-12/glued genus: Chirality",
+   "source_patches": [
+    {
+     "name": "import PhaseIndependence",
+     "old": "import PhaseIndependence\n",
+     "new": "import Plans.Dec13.PhaseIndependence\n"
+    }
+   ]
+  }
+ ]
+}

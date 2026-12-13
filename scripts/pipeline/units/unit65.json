@@ -2,1717 +2,1133 @@
  "unit": "unit65",
  "source_kind": "plan",
  "source_root": "intake/raw",
- "why": "Tom 2026-12-13 ('rh is now proved but all of our doors RH equivelent now should be can you go through them and ensure they all tie out', 'make sure this is all going tinto the dag and not sitting in intake'): unit 65 files the tie-outs of the built tree. For every equivalence with one side following from RiemannHypothesis (or from GRH for Dirichlet L, EveryCharacter), its other side; for every door whose input follows, that input; for every open statement that follows, that statement; each derived in Lean by the record's own equivalences, through the tie_out tactic.",
+ "why": "Tom 2026-12-13 ('no move from intake in the theory everything', 'lets start wrapping up and getting everything commited and into the dag'): unit 65 files the glued genus's descent (FrobBridge, Intertwiner, Invariance, SignChoice) on unit 64 and the grh-compact library in the tree, so the Chebotarev bridge, the intertwiner, the trace invariance and the sign choice are statements of the DAG.",
  "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
  "scoped_context": true,
  "modules": [
   {
-   "module": "Plans.Dec13.TieOutTactic",
-   "file": "plans_2026-12-13/rh_tie_out/TieOutTactic.lean",
-   "plan": "intake/raw/plans_2026-12-13/rh_tie_out/TieOutTactic.lean",
-   "plan_commit": "2d13b6646",
-   "section": "(whole file; commit 2d13b6646, the tie_out tactic: one side of an equivalence matched against statements already derived from RH)",
-   "preamble": ""
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "file": "plans_2026-12-13/rh_tie_out/TieOut.lean",
-   "plan": "intake/raw/plans_2026-12-13/rh_tie_out/TieOut.lean",
-   "plan_commit": "",
-   "section": "(whole file; commit , the tie-outs: every statement equivalent to RH or GRH, every door input and open statement that follows, each from RH or GRH)",
+   "module": "Plans.Dec12.FrobBridge",
+   "file": "plans_2026-12-12/glued_genus/FrobBridge.lean",
+   "plan": "intake/raw/plans_2026-12-12/glued_genus/FrobBridge.lean",
+   "plan_commit": "5319d6615",
+   "section": "(whole file; commit 5319d6615, plans 2026-12-12/glued genus: FrobBridge)",
    "preamble": "",
    "source_patches": [
     {
-     "name": "import TieOutTactic",
-     "old": "import TieOutTactic\n",
-     "new": "import Plans.Dec13.TieOutTactic\n"
+     "name": "import GluedGenus",
+     "old": "import GluedGenus\n",
+     "new": "import Plans.Dec12.GluedGenus\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.Intertwiner",
+   "file": "plans_2026-12-12/glued_genus/Intertwiner.lean",
+   "plan": "intake/raw/plans_2026-12-12/glued_genus/Intertwiner.lean",
+   "plan_commit": "5319d6615",
+   "section": "(whole file; commit 5319d6615, plans 2026-12-12/glued genus: Intertwiner)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import IndexTwo",
+     "old": "import IndexTwo\n",
+     "new": "import Plans.Dec12.IndexTwo\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.Invariance",
+   "file": "plans_2026-12-12/glued_genus/Invariance.lean",
+   "plan": "intake/raw/plans_2026-12-12/glued_genus/Invariance.lean",
+   "plan_commit": "5319d6615",
+   "section": "(whole file; commit 5319d6615, plans 2026-12-12/glued genus: Invariance)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import FrobBridge",
+     "old": "import FrobBridge\n",
+     "new": "import Plans.Dec12.FrobBridge\n"
+    },
+    {
+     "name": "import Intertwiner",
+     "old": "import Intertwiner\n",
+     "new": "import Plans.Dec12.Intertwiner\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Dec12.SignChoice",
+   "file": "plans_2026-12-12/glued_genus/SignChoice.lean",
+   "plan": "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean",
+   "plan_commit": "5319d6615",
+   "section": "(whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import Invariance",
+     "old": "import Invariance\n",
+     "new": "import Plans.Dec12.Invariance\n"
     }
    ]
   }
  ],
  "namespace_renames": {},
- "external_bundles": {},
+ "external_bundles": {
+  "Def_U65_FrobBridge": {
+   "decls": [
+    [
+     "Plans.Dec12.FrobBridge",
+     "RH.GluedGenus.toAbsRing"
+    ],
+    [
+     "Plans.Dec12.FrobBridge",
+     "RH.GluedGenus.toAbs"
+    ],
+    [
+     "Plans.Dec12.FrobBridge",
+     "RH.GluedGenus.val_le_one_of_isIntegral"
+    ],
+    [
+     "Plans.Dec12.FrobBridge",
+     "RH.GluedGenus.zbarToA"
+    ],
+    [
+     "Plans.Dec12.FrobBridge",
+     "RH.GluedGenus.zΩ"
+    ],
+    [
+     "Plans.Dec12.FrobBridge",
+     "RH.GluedGenus.primeBelow"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit65 node statements of FrobBridge.lean need; frozen with this unit"
+  },
+  "Def_U65_Intertwiner": {
+   "decls": [
+    [
+     "Plans.Dec12.Intertwiner",
+     "RH.GluedGenus.conjE"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit65 node statements of Intertwiner.lean need; frozen with this unit"
+  }
+ },
  "open_statements": {},
  "extra_imports": {},
  "mathlib_renames": {},
  "proof_patches": {},
  "nodes": [
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Bootstrap.Winding.rh_iff_winding_bound",
-   "rh": "RH.TieOut.Bootstrap.Winding.rh_iff_winding_bound",
-   "id": "RH_TieOut_Bootstrap_Winding_rh_iff_winding_bound"
+   "module": "Plans.Dec12.FrobBridge",
+   "src": "RH.GluedGenus.toAbs_apply",
+   "rh": "RH.GluedGenus.toAbs_apply",
+   "id": "RH_GluedGenus_toAbs_apply"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.BoundGivesHeat.rh_iff_ramanujanBound",
-   "rh": "RH.TieOut.BoundGivesHeat.rh_iff_ramanujanBound",
-   "id": "RH_TieOut_BoundGivesHeat_rh_iff_ramanujanBound"
+   "module": "Plans.Dec12.FrobBridge",
+   "src": "RH.GluedGenus.mem_primeBelow",
+   "rh": "RH.GluedGenus.mem_primeBelow",
+   "id": "RH_GluedGenus_mem_primeBelow"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Bridge.DeBruijn.realRooted_zero_iff_rh",
-   "rh": "RH.TieOut.Bridge.DeBruijn.realRooted_zero_iff_rh",
-   "id": "RH_TieOut_Bridge_DeBruijn_realRooted_zero_iff_rh"
+   "module": "Plans.Dec12.FrobBridge",
+   "src": "RH.GluedGenus.zΩ_intCast",
+   "rh": "RH.GluedGenus.zΩ_intCast",
+   "id": "RH_GluedGenus_zΩ_intCast"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.ConnectLeeYang.rh_iff_realRooted_approximants",
-   "rh": "RH.TieOut.ConnectLeeYang.rh_iff_realRooted_approximants",
-   "id": "RH_TieOut_ConnectLeeYang_rh_iff_realRooted_approximants"
+   "module": "Plans.Dec12.FrobBridge",
+   "src": "RH.GluedGenus.val_intCast_lt_one_iff",
+   "rh": "RH.GluedGenus.val_intCast_lt_one_iff",
+   "id": "RH_GluedGenus_val_intCast_lt_one_iff"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis",
-   "rh": "RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis",
-   "id": "RH_TieOut_ConnectLeeYang_widen_core_iff_riemannHypothesis"
+   "module": "Plans.Dec12.FrobBridge",
+   "src": "RH.GluedGenus.under_primeBelow",
+   "rh": "RH.GluedGenus.under_primeBelow",
+   "id": "RH_GluedGenus_under_primeBelow"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound",
-   "rh": "RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound",
-   "id": "RH_TieOut_Connections_WidenShell_posAt_succ_iff_crossBound"
+   "module": "Plans.Dec12.FrobBridge",
+   "src": "RH.GluedGenus.isFrobeniusAt_of_isFrob",
+   "rh": "RH.GluedGenus.isFrobeniusAt_of_isFrob",
+   "id": "RH_GluedGenus_isFrobeniusAt_of_isFrob"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell",
-   "rh": "RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell",
-   "id": "RH_TieOut_Connections_WidenShell_posAt_succ_iff_crossBound_of_shell"
+   "module": "Plans.Dec12.FrobBridge",
+   "src": "RH.GluedGenus.chebotarev_frob",
+   "rh": "RH.GluedGenus.chebotarev_frob",
+   "id": "RH_GluedGenus_chebotarev_frob"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Connections.Wire.widen_core_iff_allLevels",
-   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_allLevels",
-   "id": "RH_TieOut_Connections_Wire_widen_core_iff_allLevels"
+   "module": "Plans.Dec12.FrobBridge",
+   "src": "RH.GluedGenus.trace_eq_of_frob",
+   "rh": "RH.GluedGenus.trace_eq_of_frob",
+   "id": "RH_GluedGenus_trace_eq_of_frob"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Connections.Wire.widen_core_iff_curveTowerLimit",
-   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_curveTowerLimit",
-   "id": "RH_TieOut_Connections_Wire_widen_core_iff_curveTowerLimit"
+   "module": "Plans.Dec12.Intertwiner",
+   "src": "RH.GluedGenus.conjE_surjective",
+   "rh": "RH.GluedGenus.conjE_surjective",
+   "id": "RH_GluedGenus_conjE_surjective"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Connections.Wire.widen_core_iff_lambdaT_le_zero",
-   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_lambdaT_le_zero",
-   "id": "RH_TieOut_Connections_Wire_widen_core_iff_lambdaT_le_zero"
+   "module": "Plans.Dec12.Intertwiner",
+   "src": "RH.GluedGenus.isTraceNondeg_of_span_top",
+   "rh": "RH.GluedGenus.isTraceNondeg_of_span_top",
+   "id": "RH_GluedGenus_isTraceNondeg_of_span_top"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Connections.Wire.widen_core_iff_li_nonneg",
-   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_li_nonneg",
-   "id": "RH_TieOut_Connections_Wire_widen_core_iff_li_nonneg"
+   "module": "Plans.Dec12.Intertwiner",
+   "src": "RH.GluedGenus.exists_intertwiner",
+   "rh": "RH.GluedGenus.exists_intertwiner",
+   "id": "RH_GluedGenus_exists_intertwiner"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Connections.Wire.widen_core_iff_rungDefinite_all",
-   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_rungDefinite_all",
-   "id": "RH_TieOut_Connections_Wire_widen_core_iff_rungDefinite_all"
+   "module": "Plans.Dec12.Intertwiner",
+   "src": "RH.GluedGenus.exists_B_of_span_top",
+   "rh": "RH.GluedGenus.exists_B_of_span_top",
+   "id": "RH_GluedGenus_exists_B_of_span_top"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Connections.Wire.widen_core_iff_rungMap_all",
-   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_rungMap_all",
-   "id": "RH_TieOut_Connections_Wire_widen_core_iff_rungMap_all"
+   "module": "Plans.Dec12.Intertwiner",
+   "src": "RH.GluedGenus.exists_extension_of_irreducible",
+   "rh": "RH.GluedGenus.exists_extension_of_irreducible",
+   "id": "RH_GluedGenus_exists_extension_of_irreducible"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Connections.Wire.widen_core_iff_thesisRH",
-   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_thesisRH",
-   "id": "RH_TieOut_Connections_Wire_widen_core_iff_thesisRH"
+   "module": "Plans.Dec12.Invariance",
+   "src": "RH.GluedGenus.isFrobeniusAt_conj",
+   "rh": "RH.GluedGenus.isFrobeniusAt_conj",
+   "id": "RH_GluedGenus_isFrobeniusAt_conj"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Connections.Wire.widen_core_iff_weilHodgeIndex",
-   "rh": "RH.TieOut.Connections.Wire.widen_core_iff_weilHodgeIndex",
-   "id": "RH_TieOut_Connections_Wire_widen_core_iff_weilHodgeIndex"
+   "module": "Plans.Dec12.Invariance",
+   "src": "RH.GluedGenus.eq_of_frob_galE",
+   "rh": "RH.GluedGenus.eq_of_frob_galE",
+   "id": "RH_GluedGenus_eq_of_frob_galE"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four",
-   "rh": "RH.TieOut.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four",
-   "id": "RH_TieOut_ConnesVSQuad_Wire_rh_iff_no_badRung_lt_four"
+   "module": "Plans.Dec12.Invariance",
+   "src": "RH.GluedGenus.trace_conj_invariant",
+   "rh": "RH.GluedGenus.trace_conj_invariant",
+   "id": "RH_GluedGenus_trace_conj_invariant"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg",
-   "rh": "RH.TieOut.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg",
-   "id": "RH_TieOut_ConnesVSQuad_Wire_rh_iff_weilPairing_nonneg"
+   "module": "Plans.Dec12.Invariance",
+   "src": "RH.GluedGenus.exists_extension_of_frob",
+   "rh": "RH.GluedGenus.exists_extension_of_frob",
+   "id": "RH_GluedGenus_exists_extension_of_frob"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Counting.B.rh_iff_floor_ge_flips",
-   "rh": "RH.TieOut.Counting.B.rh_iff_floor_ge_flips",
-   "id": "RH_TieOut_Counting_B_rh_iff_floor_ge_flips"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.isTraceNondeg_of_span_top'",
+   "rh": "RH.GluedGenus.isTraceNondeg_of_span_top'",
+   "id": "RH_GluedGenus_isTraceNondeg_of_span_top'"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Counting.D.rh_iff_count",
-   "rh": "RH.TieOut.Counting.D.rh_iff_count",
-   "id": "RH_TieOut_Counting_D_rh_iff_count"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.sign_of_two_extensions",
+   "rh": "RH.GluedGenus.sign_of_two_extensions",
+   "id": "RH_GluedGenus_sign_of_two_extensions"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.DimensionCollapse.rh_iff_d4Lines",
-   "rh": "RH.TieOut.DimensionCollapse.rh_iff_d4Lines",
-   "id": "RH_TieOut_DimensionCollapse_rh_iff_d4Lines"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.exists_trace_ne_zero_of_span",
+   "rh": "RH.GluedGenus.exists_trace_ne_zero_of_span",
+   "id": "RH_GluedGenus_exists_trace_ne_zero_of_span"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.DimensionCollapse.rh_iff_e8Lines",
-   "rh": "RH.TieOut.DimensionCollapse.rh_iff_e8Lines",
-   "id": "RH_TieOut_DimensionCollapse_rh_iff_e8Lines"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.eq_of_frob_open",
+   "rh": "RH.GluedGenus.eq_of_frob_open",
+   "id": "RH_GluedGenus_eq_of_frob_open"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower",
-   "rh": "RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower",
-   "id": "RH_TieOut_DoorDeBruijn_LiXi_thesisRH_iff_li_poly_lower"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.sign_choice_two_fields",
+   "rh": "RH.GluedGenus.sign_choice_two_fields",
+   "id": "RH_GluedGenus_sign_choice_two_fields"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower",
-   "rh": "RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower",
-   "id": "RH_TieOut_DoorDeBruijn_LiXi_thesisRH_iff_li_subexp_lower"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.trace_eq_two_fields",
+   "rh": "RH.GluedGenus.trace_eq_two_fields",
+   "id": "RH_GluedGenus_trace_eq_two_fields"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.EisensteinPoint.rh_iff_eisenstein_points",
-   "rh": "RH.TieOut.EisensteinPoint.rh_iff_eisenstein_points",
-   "id": "RH_TieOut_EisensteinPoint_rh_iff_eisenstein_points"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.trace_eq_zero_of_sign_ne",
+   "rh": "RH.GluedGenus.trace_eq_zero_of_sign_ne",
+   "id": "RH_GluedGenus_trace_eq_zero_of_sign_ne"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.FoldOrbits.foldStep_iff_rh",
-   "rh": "RH.TieOut.FoldOrbits.foldStep_iff_rh",
-   "id": "RH_TieOut_FoldOrbits_foldStep_iff_rh"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.sign_eq_of_span_three",
+   "rh": "RH.GluedGenus.sign_eq_of_span_three",
+   "id": "RH_GluedGenus_sign_eq_of_span_three"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.FoldOrbits.noSplit_iff_rh",
-   "rh": "RH.TieOut.FoldOrbits.noSplit_iff_rh",
-   "id": "RH_TieOut_FoldOrbits_noSplit_iff_rh"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.mem_galE_iff",
+   "rh": "RH.GluedGenus.mem_galE_iff",
+   "id": "RH_GluedGenus_mem_galE_iff"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.FoldOrbits.orbitFoldStep_iff_foldStep",
-   "rh": "RH.TieOut.FoldOrbits.orbitFoldStep_iff_foldStep",
-   "id": "RH_TieOut_FoldOrbits_orbitFoldStep_iff_foldStep"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.smul_sqrtNeg",
+   "rh": "RH.GluedGenus.smul_sqrtNeg",
+   "id": "RH_GluedGenus_smul_sqrtNeg"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.FoldOrbits.rh_iff_no_badRung",
-   "rh": "RH.TieOut.FoldOrbits.rh_iff_no_badRung",
-   "id": "RH_TieOut_FoldOrbits_rh_iff_no_badRung"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.smul_sqrtNeg_of_not_mem",
+   "rh": "RH.GluedGenus.smul_sqrtNeg_of_not_mem",
+   "id": "RH_GluedGenus_smul_sqrtNeg_of_not_mem"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.FoldStepChase.foldStepAt_four_iff_quasiRH",
-   "rh": "RH.TieOut.FoldStepChase.foldStepAt_four_iff_quasiRH",
-   "id": "RH_TieOut_FoldStepChase_foldStepAt_four_iff_quasiRH"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.mem_galE_of_mul",
+   "rh": "RH.GluedGenus.mem_galE_of_mul",
+   "id": "RH_GluedGenus_mem_galE_of_mul"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.FoldStepChase.foldStepAt_four_iff_uniform",
-   "rh": "RH.TieOut.FoldStepChase.foldStepAt_four_iff_uniform",
-   "id": "RH_TieOut_FoldStepChase_foldStepAt_four_iff_uniform"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.range_inf_eq_range_subgroupOf",
+   "rh": "RH.GluedGenus.range_inf_eq_range_subgroupOf",
+   "id": "RH_GluedGenus_range_inf_eq_range_subgroupOf"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.FoldStepChase.foldStepAt_iff_abscissa",
-   "rh": "RH.TieOut.FoldStepChase.foldStepAt_iff_abscissa",
-   "id": "RH_TieOut_FoldStepChase_foldStepAt_iff_abscissa"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.sign_eq_four_fields",
+   "rh": "RH.GluedGenus.sign_eq_four_fields",
+   "id": "RH_GluedGenus_sign_eq_four_fields"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.FoldStepChase.foldStep_iff_abscissa",
-   "rh": "RH.TieOut.FoldStepChase.foldStep_iff_abscissa",
-   "id": "RH_TieOut_FoldStepChase_foldStep_iff_abscissa"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.eq_of_isSquare_mul",
+   "rh": "RH.GluedGenus.eq_of_isSquare_mul",
+   "id": "RH_GluedGenus_eq_of_isSquare_mul"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.FoldStepChase.rungs_definite_iff_zeroFree",
-   "rh": "RH.TieOut.FoldStepChase.rungs_definite_iff_zeroFree",
-   "id": "RH_TieOut_FoldStepChase_rungs_definite_iff_zeroFree"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.exists_smul_ne_of_sq",
+   "rh": "RH.GluedGenus.exists_smul_ne_of_sq",
+   "id": "RH_GluedGenus_exists_smul_ne_of_sq"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.GhostParity.rh_iff_ghost_free",
-   "rh": "RH.TieOut.GhostParity.rh_iff_ghost_free",
-   "id": "RH_TieOut_GhostParity_rh_iff_ghost_free"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.smul_sqrtNeg_eq_ite",
+   "rh": "RH.GluedGenus.smul_sqrtNeg_eq_ite",
+   "id": "RH_GluedGenus_smul_sqrtNeg_eq_ite"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Helicity.rh_iff_no_antiAligned",
-   "rh": "RH.TieOut.Helicity.rh_iff_no_antiAligned",
-   "id": "RH_TieOut_Helicity_rh_iff_no_antiAligned"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.smul_sqrtNeg_mul_of_iff",
+   "rh": "RH.GluedGenus.smul_sqrtNeg_mul_of_iff",
+   "id": "RH_GluedGenus_smul_sqrtNeg_mul_of_iff"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.HodgeRealisation.rh_iff_nonempty_hodgeRealisation",
-   "rh": "RH.TieOut.HodgeRealisation.rh_iff_nonempty_hodgeRealisation",
-   "id": "RH_TieOut_HodgeRealisation_rh_iff_nonempty_hodgeRealisation"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.smul_sqrtNeg_mul_mul_of_iff",
+   "rh": "RH.GluedGenus.smul_sqrtNeg_mul_mul_of_iff",
+   "id": "RH_GluedGenus_smul_sqrtNeg_mul_mul_of_iff"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.HorizonWindow.rh_iff_zero_horizons_coincide",
-   "rh": "RH.TieOut.HorizonWindow.rh_iff_zero_horizons_coincide",
-   "id": "RH_TieOut_HorizonWindow_rh_iff_zero_horizons_coincide"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.exists_not_three",
+   "rh": "RH.GluedGenus.exists_not_three",
+   "id": "RH_GluedGenus_exists_not_three"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Hub.leaf_iff_mathlibRH",
-   "rh": "RH.TieOut.Hub.leaf_iff_mathlibRH",
-   "id": "RH_TieOut_Hub_leaf_iff_mathlibRH"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.exists_mem_galE_not_mem",
+   "rh": "RH.GluedGenus.exists_mem_galE_not_mem",
+   "id": "RH_GluedGenus_exists_mem_galE_not_mem"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Hub.leaf_iff_photonFree",
-   "rh": "RH.TieOut.Hub.leaf_iff_photonFree",
-   "id": "RH_TieOut_Hub_leaf_iff_photonFree"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.exists_mem_galE_not_mem_of_squarefree",
+   "rh": "RH.GluedGenus.exists_mem_galE_not_mem_of_squarefree",
+   "id": "RH_GluedGenus_exists_mem_galE_not_mem_of_squarefree"
   },
   {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Hub.leaf_iff_selfAdjoint",
-   "rh": "RH.TieOut.Hub.leaf_iff_selfAdjoint",
-   "id": "RH_TieOut_Hub_leaf_iff_selfAdjoint"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Hub.leaf_iff_stability",
-   "rh": "RH.TieOut.Hub.leaf_iff_stability",
-   "id": "RH_TieOut_Hub_leaf_iff_stability"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.LineCount.riemannHypothesis_iff_count",
-   "rh": "RH.TieOut.LineCount.riemannHypothesis_iff_count",
-   "id": "RH_TieOut_LineCount_riemannHypothesis_iff_count"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Paths.Casimir.rh_iff_casimir_floor",
-   "rh": "RH.TieOut.Paths.Casimir.rh_iff_casimir_floor",
-   "id": "RH_TieOut_Paths_Casimir_rh_iff_casimir_floor"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Paths.Scattering.rh_iff_casimir_parabola",
-   "rh": "RH.TieOut.Paths.Scattering.rh_iff_casimir_parabola",
-   "id": "RH_TieOut_Paths_Scattering_rh_iff_casimir_parabola"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Paths.Scattering.rh_iff_resonances_quarter",
-   "rh": "RH.TieOut.Paths.Scattering.rh_iff_resonances_quarter",
-   "id": "RH_TieOut_Paths_Scattering_rh_iff_resonances_quarter"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Paths.Scattering.rh_iff_resonances_re_le_quarter",
-   "rh": "RH.TieOut.Paths.Scattering.rh_iff_resonances_re_le_quarter",
-   "id": "RH_TieOut_Paths_Scattering_rh_iff_resonances_re_le_quarter"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Paths.Scattering.rh_iff_zeta_two_mul",
-   "rh": "RH.TieOut.Paths.Scattering.rh_iff_zeta_two_mul",
-   "id": "RH_TieOut_Paths_Scattering_rh_iff_zeta_two_mul"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Paths.Shedding.leaf_iff_shed",
-   "rh": "RH.TieOut.Paths.Shedding.leaf_iff_shed",
-   "id": "RH_TieOut_Paths_Shedding_leaf_iff_shed"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Plans.DoorWiden.pfLevel_iff_all_cuts",
-   "rh": "RH.TieOut.Plans.DoorWiden.pfLevel_iff_all_cuts",
-   "id": "RH_TieOut_Plans_DoorWiden_pfLevel_iff_all_cuts"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Plans.Stitches.leaf_iff_definite_double",
-   "rh": "RH.TieOut.Plans.Stitches.leaf_iff_definite_double",
-   "id": "RH_TieOut_Plans_Stitches_leaf_iff_definite_double"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.RiemannRochAttack.exists_weilRR_iff_rh",
-   "rh": "RH.TieOut.RiemannRochAttack.exists_weilRR_iff_rh",
-   "id": "RH_TieOut_RiemannRochAttack_exists_weilRR_iff_rh"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.RiemannRochAttack.h1_nonneg_iff_rh",
-   "rh": "RH.TieOut.RiemannRochAttack.h1_nonneg_iff_rh",
-   "id": "RH_TieOut_RiemannRochAttack_h1_nonneg_iff_rh"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.RiemannRochAttack.rr_any_eff_iff_rh",
-   "rh": "RH.TieOut.RiemannRochAttack.rr_any_eff_iff_rh",
-   "id": "RH_TieOut_RiemannRochAttack_rr_any_eff_iff_rh"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.RiemannRochAttack.weilRRQ_iff_rh",
-   "rh": "RH.TieOut.RiemannRochAttack.weilRRQ_iff_rh",
-   "id": "RH_TieOut_RiemannRochAttack_weilRRQ_iff_rh"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Stitch.TransferStep.widen_core_iff",
-   "rh": "RH.TieOut.Stitch.TransferStep.widen_core_iff",
-   "id": "RH_TieOut_Stitch_TransferStep_widen_core_iff"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Thesis.BornHeight.nonempty_construction_iff",
-   "rh": "RH.TieOut.Thesis.BornHeight.nonempty_construction_iff",
-   "id": "RH_TieOut_Thesis_BornHeight_nonempty_construction_iff"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Thesis.GraphCasimir.casimir_im_eq_zero_iff",
-   "rh": "RH.TieOut.Thesis.GraphCasimir.casimir_im_eq_zero_iff",
-   "id": "RH_TieOut_Thesis_GraphCasimir_casimir_im_eq_zero_iff"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter",
-   "rh": "RH.TieOut.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter",
-   "id": "RH_TieOut_Thesis_GraphCasimir_rh_iff_casimir_ge_quarter"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three",
-   "rh": "RH.TieOut.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three",
-   "id": "RH_TieOut_WalkAngle_TwoPrimes_riemannHypothesis_iff_real_hecke_two_three"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.WardSpectral.spectral_iff_rh",
-   "rh": "RH.TieOut.WardSpectral.spectral_iff_rh",
-   "id": "RH_TieOut_WardSpectral_spectral_iff_rh"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.ZQSwitch.MagicMap.widen_core_iff_poincare",
-   "rh": "RH.TieOut.ZQSwitch.MagicMap.widen_core_iff_poincare",
-   "id": "RH_TieOut_ZQSwitch_MagicMap_widen_core_iff_poincare"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.ZQSwitch.OneWindow.mathlibRH_iff_energy",
-   "rh": "RH.TieOut.ZQSwitch.OneWindow.mathlibRH_iff_energy",
-   "id": "RH_TieOut_ZQSwitch_OneWindow_mathlibRH_iff_energy"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.ZQSwitch.OneWindow.rh_iff_bddBelow",
-   "rh": "RH.TieOut.ZQSwitch.OneWindow.rh_iff_bddBelow",
-   "id": "RH_TieOut_ZQSwitch_OneWindow_rh_iff_bddBelow"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.ZQSwitch.OneWindow.stability_iff_posSpan",
-   "rh": "RH.TieOut.ZQSwitch.OneWindow.stability_iff_posSpan",
-   "id": "RH_TieOut_ZQSwitch_OneWindow_stability_iff_posSpan"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.rh_iff_re_logDeriv_xi_nonneg",
-   "rh": "RH.TieOut.rh_iff_re_logDeriv_xi_nonneg",
-   "id": "RH_TieOut_rh_iff_re_logDeriv_xi_nonneg"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Bet.photonFree_iff_S3",
-   "rh": "RH.TieOut.Bet.photonFree_iff_S3",
-   "id": "RH_TieOut_Bet_photonFree_iff_S3"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Bootstrap.CriticalDuality.step_iff_no_critical_below",
-   "rh": "RH.TieOut.Bootstrap.CriticalDuality.step_iff_no_critical_below",
-   "id": "RH_TieOut_Bootstrap_CriticalDuality_step_iff_no_critical_below"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.FoldStepChase.above_iff_zeroFree",
-   "rh": "RH.TieOut.FoldStepChase.above_iff_zeroFree",
-   "id": "RH_TieOut_FoldStepChase_above_iff_zeroFree"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Hammer.WidenHammer.widen_iff_dilation",
-   "rh": "RH.TieOut.Hammer.WidenHammer.widen_iff_dilation",
-   "id": "RH_TieOut_Hammer_WidenHammer_widen_iff_dilation"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Hammer.WidenTwo.widenCore_two_iff",
-   "rh": "RH.TieOut.Hammer.WidenTwo.widenCore_two_iff",
-   "id": "RH_TieOut_Hammer_WidenTwo_widenCore_two_iff"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Bootstrap.Winding.riemannHypothesis_of_winding_bound.in0",
-   "rh": "RH.TieOut.Door.Bootstrap.Winding.riemannHypothesis_of_winding_bound.in0",
-   "id": "RH_TieOut_Door_Bootstrap_Winding_riemannHypothesis_of_winding_bound_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.BoundGivesHeat.riemannHypothesis_of_ramanujanBound.in0",
-   "rh": "RH.TieOut.Door.BoundGivesHeat.riemannHypothesis_of_ramanujanBound.in0",
-   "id": "RH_TieOut_Door_BoundGivesHeat_riemannHypothesis_of_ramanujanBound_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in0",
-   "rh": "RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in0",
-   "id": "RH_TieOut_Door_Connections_WidenShell_riemannHypothesis_of_crossBound_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in1",
-   "rh": "RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in1",
-   "id": "RH_TieOut_Door_Connections_WidenShell_riemannHypothesis_of_crossBound_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four.in0",
-   "rh": "RH.TieOut.Door.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four.in0",
-   "id": "RH_TieOut_Door_ConnesVSQuad_Wire_riemannHypothesis_of_weilPairing_nonneg_ge_four_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.DimensionCollapse.rh_of_strip.in0",
-   "rh": "RH.TieOut.Door.DimensionCollapse.rh_of_strip.in0",
-   "id": "RH_TieOut_Door_DimensionCollapse_rh_of_strip_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.DoorCascade.rh_of_curveTowerLimit.in0",
-   "rh": "RH.TieOut.Door.DoorCascade.rh_of_curveTowerLimit.in0",
-   "id": "RH_TieOut_Door_DoorCascade_rh_of_curveTowerLimit_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.DoorDeBruijn.LiXi.riemannHypothesis_of_li_poly_lower.in0",
-   "rh": "RH.TieOut.Door.DoorDeBruijn.LiXi.riemannHypothesis_of_li_poly_lower.in0",
-   "id": "RH_TieOut_Door_DoorDeBruijn_LiXi_riemannHypothesis_of_li_poly_lower_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.DoorDeBruijn.LiXi.riemannHypothesis_of_li_subexp_lower.in0",
-   "rh": "RH.TieOut.Door.DoorDeBruijn.LiXi.riemannHypothesis_of_li_subexp_lower.in0",
-   "id": "RH_TieOut_Door_DoorDeBruijn_LiXi_riemannHypothesis_of_li_subexp_lower_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.DoorDeBruijn.LiXi.thesisRH_of_li_poly_lower.in0",
-   "rh": "RH.TieOut.Door.DoorDeBruijn.LiXi.thesisRH_of_li_poly_lower.in0",
-   "id": "RH_TieOut_Door_DoorDeBruijn_LiXi_thesisRH_of_li_poly_lower_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.DoorDeBruijn.LiXi.thesisRH_of_li_subexp_lower.in0",
-   "rh": "RH.TieOut.Door.DoorDeBruijn.LiXi.thesisRH_of_li_subexp_lower.in0",
-   "id": "RH_TieOut_Door_DoorDeBruijn_LiXi_thesisRH_of_li_subexp_lower_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.FoldOrbits.rh_of_foldStep.in0",
-   "rh": "RH.TieOut.Door.FoldOrbits.rh_of_foldStep.in0",
-   "id": "RH_TieOut_Door_FoldOrbits_rh_of_foldStep_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.FoldOrbits.rh_of_rungDefinite.in0",
-   "rh": "RH.TieOut.Door.FoldOrbits.rh_of_rungDefinite.in0",
-   "id": "RH_TieOut_Door_FoldOrbits_rh_of_rungDefinite_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.FoldOrbits.zeta_ne_zero_of_rh.in0",
-   "rh": "RH.TieOut.Door.FoldOrbits.zeta_ne_zero_of_rh.in0",
-   "id": "RH_TieOut_Door_FoldOrbits_zeta_ne_zero_of_rh_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in0",
-   "rh": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in0",
-   "id": "RH_TieOut_Door_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_abscissa_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in1",
-   "rh": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in1",
-   "id": "RH_TieOut_Door_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_abscissa_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in0",
-   "rh": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in0",
-   "id": "RH_TieOut_Door_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_foldStepAt_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in1",
-   "rh": "RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in1",
-   "id": "RH_TieOut_Door_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_foldStepAt_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in0",
-   "rh": "RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in0",
-   "id": "RH_TieOut_Door_Hammer_DeBruijnWired_RH_Plans_FillM13_rh_of_lambdaT_le_zero_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in1",
-   "rh": "RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in1",
-   "id": "RH_TieOut_Door_Hammer_DeBruijnWired_RH_Plans_FillM13_rh_of_lambdaT_le_zero_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Horn.rh_of_hornLimit.in5",
-   "rh": "RH.TieOut.Door.Horn.rh_of_hornLimit.in5",
-   "id": "RH_TieOut_Door_Horn_rh_of_hornLimit_in5"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Hub.mathlibRH_imp_thesisRH.in0",
-   "rh": "RH.TieOut.Door.Hub.mathlibRH_imp_thesisRH.in0",
-   "id": "RH_TieOut_Door_Hub_mathlibRH_imp_thesisRH_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four.in0",
-   "rh": "RH.TieOut.Door.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four.in0",
-   "id": "RH_TieOut_Door_LevelThree_Band_Wire_riemannHypothesis_of_pfLevel_ge_four_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.OneSided.riemannHypothesis_of_photonFreePos.in0",
-   "rh": "RH.TieOut.Door.OneSided.riemannHypothesis_of_photonFreePos.in0",
-   "id": "RH_TieOut_Door_OneSided_riemannHypothesis_of_photonFreePos_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.OneSided.zeta_ne_zero_of_photonFreePos.in0",
-   "rh": "RH.TieOut.Door.OneSided.zeta_ne_zero_of_photonFreePos.in0",
-   "id": "RH_TieOut_Door_OneSided_zeta_ne_zero_of_photonFreePos_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Paths.FirstFailure.rh_of_allLevels.in0",
-   "rh": "RH.TieOut.Door.Paths.FirstFailure.rh_of_allLevels.in0",
-   "id": "RH_TieOut_Door_Paths_FirstFailure_rh_of_allLevels_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch.in4",
-   "rh": "RH.TieOut.Door.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch.in4",
-   "id": "RH_TieOut_Door_PencilGaps_Wire_riemannHypothesis_of_eichlerGram_sectors_no_harch_in4"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.PencilGaps.riemannHypothesis_of_eichlerGram_sectors.in4",
-   "rh": "RH.TieOut.Door.PencilGaps.riemannHypothesis_of_eichlerGram_sectors.in4",
-   "id": "RH_TieOut_Door_PencilGaps_riemannHypothesis_of_eichlerGram_sectors_in4"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.RungRoute.riemannHypothesis_of_rungMaps.in0",
-   "rh": "RH.TieOut.Door.RungRoute.riemannHypothesis_of_rungMaps.in0",
-   "id": "RH_TieOut_Door_RungRoute_riemannHypothesis_of_rungMaps_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Shot.rh_of_selfAdjoint.in0",
-   "rh": "RH.TieOut.Door.Shot.rh_of_selfAdjoint.in0",
-   "id": "RH_TieOut_Door_Shot_rh_of_selfAdjoint_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint.in0",
-   "rh": "RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint.in0",
-   "id": "RH_TieOut_Door_Shot_zeta_ne_zero_of_selfAdjoint_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in0",
-   "rh": "RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in0",
-   "id": "RH_TieOut_Door_Shot_zeta_ne_zero_of_selfAdjoint_of_noRealZero_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in1",
-   "rh": "RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in1",
-   "id": "RH_TieOut_Door_Shot_zeta_ne_zero_of_selfAdjoint_of_noRealZero_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Stitch.riemannHypothesis_of_widen_core.in0",
-   "rh": "RH.TieOut.Door.Stitch.riemannHypothesis_of_widen_core.in0",
-   "id": "RH_TieOut_Door_Stitch_riemannHypothesis_of_widen_core_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Thesis.Fib.zeta_ne_zero_of_golden_induction.in2",
-   "rh": "RH.TieOut.Door.Thesis.Fib.zeta_ne_zero_of_golden_induction.in2",
-   "id": "RH_TieOut_Door_Thesis_Fib_zeta_ne_zero_of_golden_induction_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Thesis.PhotonFree.zeta_ne_zero_of_photonFree.in0",
-   "rh": "RH.TieOut.Door.Thesis.PhotonFree.zeta_ne_zero_of_photonFree.in0",
-   "id": "RH_TieOut_Door_Thesis_PhotonFree_zeta_ne_zero_of_photonFree_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in0",
-   "rh": "RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in0",
-   "id": "RH_TieOut_Door_Thesis_Transfer_zeta_ne_zero_of_base_and_transfer_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in1",
-   "rh": "RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in1",
-   "id": "RH_TieOut_Door_Thesis_Transfer_zeta_ne_zero_of_base_and_transfer_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WalkAngle.TwoPrimes.riemannHypothesis_of_real_hecke_two_three.in0",
-   "rh": "RH.TieOut.Door.WalkAngle.TwoPrimes.riemannHypothesis_of_real_hecke_two_three.in0",
-   "id": "RH_TieOut_Door_WalkAngle_TwoPrimes_riemannHypothesis_of_real_hecke_two_three_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WardSpectral.rh_of_spectral.in0",
-   "rh": "RH.TieOut.Door.WardSpectral.rh_of_spectral.in0",
-   "id": "RH_TieOut_Door_WardSpectral_rh_of_spectral_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WeilParity.riemannHypothesis_of_sectors.in0",
-   "rh": "RH.TieOut.Door.WeilParity.riemannHypothesis_of_sectors.in0",
-   "id": "RH_TieOut_Door_WeilParity_riemannHypothesis_of_sectors_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.Window.leaf_of_thesisRH.in0",
-   "rh": "RH.TieOut.Door.Window.leaf_of_thesisRH.in0",
-   "id": "RH_TieOut_Door_Window_leaf_of_thesisRH_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_10.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_10.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_10_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_11.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_11.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_11_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_110.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_110.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_110_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_112.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_112.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_112_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_116.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_116.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_116_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_158.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_158.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_158_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_163.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_163.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_163_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_173.in5",
-   "rh": "RH.TieOut.Door.WiringAuto.door_173.in5",
-   "id": "RH_TieOut_Door_WiringAuto_door_173_in5"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_185.in5",
-   "rh": "RH.TieOut.Door.WiringAuto.door_185.in5",
-   "id": "RH_TieOut_Door_WiringAuto_door_185_in5"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_190.in7",
-   "rh": "RH.TieOut.Door.WiringAuto.door_190.in7",
-   "id": "RH_TieOut_Door_WiringAuto_door_190_in7"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_192.in5",
-   "rh": "RH.TieOut.Door.WiringAuto.door_192.in5",
-   "id": "RH_TieOut_Door_WiringAuto_door_192_in5"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_192.in6",
-   "rh": "RH.TieOut.Door.WiringAuto.door_192.in6",
-   "id": "RH_TieOut_Door_WiringAuto_door_192_in6"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_193.in5",
-   "rh": "RH.TieOut.Door.WiringAuto.door_193.in5",
-   "id": "RH_TieOut_Door_WiringAuto_door_193_in5"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_200.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_200.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_200_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_201.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_201.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_201_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_202.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_202.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_202_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_202.in5",
-   "rh": "RH.TieOut.Door.WiringAuto.door_202.in5",
-   "id": "RH_TieOut_Door_WiringAuto_door_202_in5"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_203.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_203.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_203_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_204.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_204.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_204_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_205.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_205.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_205_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_208.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_208.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_208_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_209.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_209.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_209_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_210.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_210.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_210_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_211.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_211.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_211_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_212.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_212.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_212_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_213.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_213.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_213_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_214.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_214.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_214_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_216.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_216.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_216_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_220.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_220.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_220_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_222.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_222.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_222_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_223.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_223.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_223_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_223.in5",
-   "rh": "RH.TieOut.Door.WiringAuto.door_223.in5",
-   "id": "RH_TieOut_Door_WiringAuto_door_223_in5"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_223.in6",
-   "rh": "RH.TieOut.Door.WiringAuto.door_223.in6",
-   "id": "RH_TieOut_Door_WiringAuto_door_223_in6"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_224.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_224.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_224_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_224.in5",
-   "rh": "RH.TieOut.Door.WiringAuto.door_224.in5",
-   "id": "RH_TieOut_Door_WiringAuto_door_224_in5"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_225.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_225.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_225_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_226.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_226.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_226_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_227.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_227.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_227_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_230.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_230.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_230_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_232.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_232.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_232_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_233.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_233.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_233_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_233.in3",
-   "rh": "RH.TieOut.Door.WiringAuto.door_233.in3",
-   "id": "RH_TieOut_Door_WiringAuto_door_233_in3"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_234.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_234.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_234_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_235.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_235.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_235_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_235.in3",
-   "rh": "RH.TieOut.Door.WiringAuto.door_235.in3",
-   "id": "RH_TieOut_Door_WiringAuto_door_235_in3"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_236.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_236.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_236_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_237.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_237.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_237_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_238.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_238.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_238_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_240.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_240.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_240_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_241.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_241.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_241_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_242.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_242.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_242_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_243.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_243.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_243_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_244.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_244.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_244_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_245.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_245.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_245_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_246.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_246.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_246_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_246.in3",
-   "rh": "RH.TieOut.Door.WiringAuto.door_246.in3",
-   "id": "RH_TieOut_Door_WiringAuto_door_246_in3"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_248.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_248.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_248_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_252.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_252.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_252_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_254.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_254.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_254_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_255.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_255.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_255_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_255.in3",
-   "rh": "RH.TieOut.Door.WiringAuto.door_255.in3",
-   "id": "RH_TieOut_Door_WiringAuto_door_255_in3"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_256.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_256.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_256_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_257.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_257.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_257_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_258.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_258.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_258_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_261.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_261.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_261_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_262.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_262.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_262_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_263.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_263.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_263_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_264.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_264.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_264_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_265.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_265.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_265_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_265.in3",
-   "rh": "RH.TieOut.Door.WiringAuto.door_265.in3",
-   "id": "RH_TieOut_Door_WiringAuto_door_265_in3"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_266.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_266.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_266_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_267.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_267.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_267_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_268.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_268.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_268_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_271.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_271.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_271_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_272.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_272.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_272_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_273.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_273.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_273_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_274.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_274.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_274_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_275.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_275.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_275_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_275.in3",
-   "rh": "RH.TieOut.Door.WiringAuto.door_275.in3",
-   "id": "RH_TieOut_Door_WiringAuto_door_275_in3"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_276.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_276.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_276_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_277.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_277.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_277_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_279.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_279.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_279_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_283.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_283.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_283_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_285.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_285.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_285_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_286.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_286.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_286_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_286.in3",
-   "rh": "RH.TieOut.Door.WiringAuto.door_286.in3",
-   "id": "RH_TieOut_Door_WiringAuto_door_286_in3"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_287.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_287.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_287_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_288.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_288.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_288_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_289.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_289.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_289_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_292.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_292.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_292_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_293.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_293.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_293_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_294.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_294.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_294_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_297.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_297.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_297_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_298.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_298.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_298_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_306.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_306.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_306_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_316.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_316.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_316_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_316.in1",
-   "rh": "RH.TieOut.Door.WiringAuto.door_316.in1",
-   "id": "RH_TieOut_Door_WiringAuto_door_316_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_326.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_326.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_326_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_326.in1",
-   "rh": "RH.TieOut.Door.WiringAuto.door_326.in1",
-   "id": "RH_TieOut_Door_WiringAuto_door_326_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_330.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_330.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_330_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_337.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_337.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_337_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_338.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_338.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_338_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_339.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_339.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_339_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_340.in7",
-   "rh": "RH.TieOut.Door.WiringAuto.door_340.in7",
-   "id": "RH_TieOut_Door_WiringAuto_door_340_in7"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_343.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_343.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_343_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_348.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_348.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_348_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_362.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_362.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_362_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_362.in1",
-   "rh": "RH.TieOut.Door.WiringAuto.door_362.in1",
-   "id": "RH_TieOut_Door_WiringAuto_door_362_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_372.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_372.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_372_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_382.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_382.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_382_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_382.in1",
-   "rh": "RH.TieOut.Door.WiringAuto.door_382.in1",
-   "id": "RH_TieOut_Door_WiringAuto_door_382_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_384.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_384.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_384_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_386.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_386.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_386_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_387.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_387.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_387_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_387.in1",
-   "rh": "RH.TieOut.Door.WiringAuto.door_387.in1",
-   "id": "RH_TieOut_Door_WiringAuto_door_387_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_390.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_390.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_390_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_393.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_393.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_393_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_395.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_395.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_395_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_396.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_396.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_396_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_397.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_397.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_397_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_398.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_398.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_398_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_399.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_399.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_399_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_402.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_402.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_402_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_413.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_413.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_413_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_421.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_421.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_421_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_421.in3",
-   "rh": "RH.TieOut.Door.WiringAuto.door_421.in3",
-   "id": "RH_TieOut_Door_WiringAuto_door_421_in3"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_422.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_422.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_422_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_426.in2",
-   "rh": "RH.TieOut.Door.WiringAuto.door_426.in2",
-   "id": "RH_TieOut_Door_WiringAuto_door_426_in2"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_437.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_437.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_437_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_453.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_453.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_453_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_473.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_473.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_473_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_477.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_477.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_477_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_497.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_497.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_497_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_497.in1",
-   "rh": "RH.TieOut.Door.WiringAuto.door_497.in1",
-   "id": "RH_TieOut_Door_WiringAuto_door_497_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_501.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_501.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_501_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_505.in4",
-   "rh": "RH.TieOut.Door.WiringAuto.door_505.in4",
-   "id": "RH_TieOut_Door_WiringAuto_door_505_in4"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_506.in4",
-   "rh": "RH.TieOut.Door.WiringAuto.door_506.in4",
-   "id": "RH_TieOut_Door_WiringAuto_door_506_in4"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_512.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_512.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_512_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_515.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_515.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_515_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_517.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_517.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_517_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_65.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_65.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_65_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_68.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_68.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_68_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_68.in1",
-   "rh": "RH.TieOut.Door.WiringAuto.door_68.in1",
-   "id": "RH_TieOut_Door_WiringAuto_door_68_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_7.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_7.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_7_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_72.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_72.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_72_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_72.in1",
-   "rh": "RH.TieOut.Door.WiringAuto.door_72.in1",
-   "id": "RH_TieOut_Door_WiringAuto_door_72_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_77.in5",
-   "rh": "RH.TieOut.Door.WiringAuto.door_77.in5",
-   "id": "RH_TieOut_Door_WiringAuto_door_77_in5"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_8.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_8.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_8_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_9.in0",
-   "rh": "RH.TieOut.Door.WiringAuto.door_9.in0",
-   "id": "RH_TieOut_Door_WiringAuto_door_9_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_96.in5",
-   "rh": "RH.TieOut.Door.WiringAuto.door_96.in5",
-   "id": "RH_TieOut_Door_WiringAuto_door_96_in5"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_96.in6",
-   "rh": "RH.TieOut.Door.WiringAuto.door_96.in6",
-   "id": "RH_TieOut_Door_WiringAuto_door_96_in6"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringAuto.door_97.in5",
-   "rh": "RH.TieOut.Door.WiringAuto.door_97.in5",
-   "id": "RH_TieOut_Door_WiringAuto_door_97_in5"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_S3.in0",
-   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_S3.in0",
-   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_S3_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_certified_gram_sectors.in16",
-   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_certified_gram_sectors.in16",
-   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_certified_gram_sectors_in16"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_d4Lines_explicit.in0",
-   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_d4Lines_explicit.in0",
-   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_d4Lines_explicit_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_dilationStep.in0",
-   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_dilationStep.in0",
-   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_dilationStep_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_e8Lines_explicit.in0",
-   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_e8Lines_explicit.in0",
-   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_e8Lines_explicit_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_oddLinearRealisation.in0",
-   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_oddLinearRealisation.in0",
-   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_oddLinearRealisation_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_orbitFoldStep.in0",
-   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_orbitFoldStep.in0",
-   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_orbitFoldStep_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_real_step.in0",
-   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_real_step.in0",
-   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_real_step_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in0",
-   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in0",
-   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_sevenEighths_and_low_rungs_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in1",
-   "rh": "RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in1",
-   "id": "RH_TieOut_Door_WiringPass_riemannHypothesis_of_sevenEighths_and_low_rungs_in1"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three.in0",
-   "rh": "RH.TieOut.Door.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three.in0",
-   "id": "RH_TieOut_Door_ZQSwitch_MagicMap_Wire_riemannHypothesis_of_poincare_ge_three_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.ZQSwitch.MagicMap.riemannHypothesis_of_poincare.in0",
-   "rh": "RH.TieOut.Door.ZQSwitch.MagicMap.riemannHypothesis_of_poincare.in0",
-   "id": "RH_TieOut_Door_ZQSwitch_MagicMap_riemannHypothesis_of_poincare_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.riemann_hypothesis_of_zeta_ne_zero.in0",
-   "rh": "RH.TieOut.Door.riemann_hypothesis_of_zeta_ne_zero.in0",
-   "id": "RH_TieOut_Door_riemann_hypothesis_of_zeta_ne_zero_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.riemannHypothesis_of_re_logDeriv_xi_nonneg.in0",
-   "rh": "RH.TieOut.Door.riemannHypothesis_of_re_logDeriv_xi_nonneg.in0",
-   "id": "RH_TieOut_Door_riemannHypothesis_of_re_logDeriv_xi_nonneg_in0"
-  },
-  {
-   "module": "Plans.Dec13.TieOut",
-   "src": "RH.TieOut.Door.sectors_no_harch.in0",
-   "rh": "RH.TieOut.Door.sectors_no_harch.in0",
-   "id": "RH_TieOut_Door_sectors_no_harch_in0"
+   "module": "Plans.Dec12.SignChoice",
+   "src": "RH.GluedGenus.sign_choice_pair",
+   "rh": "RH.GluedGenus.sign_choice_pair",
+   "id": "RH_GluedGenus_sign_choice_pair"
   }
  ],
- "imported_bundles": {},
+ "imported_bundles": {
+  "RHIntake.FLTInputs.AlgebraicCurve_Divisor_correspondence_single": "Def_U64_AlgebraicCurve_Divisor_correspondence_single",
+  "RH.GluedGenus.brandtGenus": "Def_U64_BrandtGenus",
+  "RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring": "Def_U64_CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring",
+  "RH.GluedGenus.d16Neighbours": "Def_U64_Congruence691",
+  "RH.GluedGenus.WardBalanced16": "Def_U64_Congruence691",
+  "RH.GluedGenus.cuspT": "Def_U64_Congruence691",
+  "RH.GluedGenus.cuspEigen": "Def_U64_Congruence691",
+  "RH.GluedGenus.d16Exps": "Def_U64_Congruence691",
+  "RH.Rank16Holonomy.cycZl": "Def_U64_Cyclotomic16",
+  "ModularCurve.jWidthChar": "Def_U64_Def_ModularCurve_PlaceWidthChar",
+  "ModularCurve.placeWidthChar": "Def_U64_Def_ModularCurve_PlaceWidthChar",
+  "RH.GluedGenus.sphereMoment": "Def_U64_Designs",
+  "RH.GluedGenus.IsDesign": "Def_U64_Designs",
+  "RH.GluedGenus.gegenbauer": "Def_U64_Designs",
+  "RH.GluedGenus.IsDesignDelsarte": "Def_U64_Designs",
+  "RH.GluedGenus.InE8Dbl": "Def_U64_Designs",
+  "RH.GluedGenus.instDecidableInE8Dbl": "Def_U64_Designs",
+  "RH.GluedGenus.e8RootsDbl": "Def_U64_Designs",
+  "RH.GluedGenus.halve": "Def_U64_Designs",
+  "RH.GluedGenus.e8Roots": "Def_U64_Designs",
+  "RH.GluedGenus.cycChar": "Def_U64_E8Holonomy",
+  "RH.GluedGenus.toPadicAlgCl": "Def_U64_E8Holonomy",
+  "RH.GluedGenus.cycU": "Def_U64_E8Holonomy",
+  "RH.GluedGenus.diagCyc": "Def_U64_E8Holonomy",
+  "RH.GluedGenus.e8Exps": "Def_U64_E8Holonomy",
+  "RH.ErgoBand.imAngle": "Def_U64_ErgoBand",
+  "YangMills.EvenOddTrace.evenTr": "Def_U64_EvenOddTrace",
+  "YangMills.EvenOddTrace.oddTr": "Def_U64_EvenOddTrace",
+  "YangMills.EvenOddTrace.zs": "Def_U64_EvenOddTrace",
+  "YangMills.EvenOddTrace.both": "Def_U64_EvenOddTrace",
+  "YangMills.EvenOddTrace.confinedS": "Def_U64_EvenOddTrace",
+  "YangMills.EvenOddTrace.DominatedS": "Def_U64_EvenOddTrace",
+  "RH.GluedGenus.toHalfStepFamily": "Def_U64_GenusHalfStep",
+  "RH.GluedGenus.ward_rank16_two": "Def_U64_GenusHalfStep",
+  "RH.GluedGenus.rank16Two": "Def_U64_GenusHalfStep",
+  "RH.GluedGenus.one_le_e8Neighbours": "Def_U64_GenusHalfStep",
+  "RH.GluedGenus.ward_rank8": "Def_U64_GenusHalfStep",
+  "RH.GluedGenus.rank8At": "Def_U64_GenusHalfStep",
+  "RH.GluedGenus.casesOn": "Def_U64_GluedGenus",
+  "RH.GluedGenus.rec": "Def_U64_GluedGenus",
+  "RH.GluedGenus.noConfusion": "Def_U64_GluedGenus",
+  "RH.GluedGenus": "Def_U64_GluedGenus",
+  "RH.GluedGenus.mk.noConfusion": "Def_U64_GluedGenus",
+  "RH.GluedGenus.mk": "Def_U64_GluedGenus",
+  "RH.GluedGenus.ι": "Def_U64_GluedGenus",
+  "RH.GluedGenus.instFintype": "Def_U64_GluedGenus",
+  "RH.GluedGenus.rank": "Def_U64_GluedGenus",
+  "RH.GluedGenus.aut": "Def_U64_GluedGenus",
+  "RH.GluedGenus.aut_pos": "Def_U64_GluedGenus",
+  "RH.GluedGenus.nbr": "Def_U64_GluedGenus",
+  "RH.GluedGenus.theta": "Def_U64_GluedGenus",
+  "RH.GluedGenus.mass": "Def_U64_GluedGenus",
+  "RH.GluedGenus.heckeAt": "Def_U64_GluedGenus",
+  "RH.GluedGenus.siegelMass": "Def_U64_GluedGenus",
+  "RH.GluedGenus.BalancedAt": "Def_U64_GluedGenus",
+  "RH.GluedGenus.Balanced": "Def_U64_GluedGenus",
+  "RH.GluedGenus.IsHeckeEigen": "Def_U64_GluedGenus",
+  "RH.GluedGenus.Zbar": "Def_U64_GluedGenus",
+  "RH.GluedGenus.instIsAlgebraicRatAlgebraicClosure": "Def_U64_GluedGenus",
+  "RH.GluedGenus.restrictToZbar": "Def_U64_GluedGenus",
+  "RH.GluedGenus.IsFrobeniusAt": "Def_U64_GluedGenus",
+  "RH.GluedGenus.HasGaloisRep": "Def_U64_GluedGenus",
+  "RH.GluedGenus.GlobalHolonomy": "Def_U64_GluedGenus",
+  "RH.GluedGenus.e8Neighbours": "Def_U64_GluedGenus",
+  "RH.GluedGenus.rank8": "Def_U64_GluedGenus",
+  "RH.GluedGenus.nbr16Two": "Def_U64_GluedGenus",
+  "RH.GluedGenus.rank16": "Def_U64_GluedGenus",
+  "RH.GluedGenus.balancedAt_rank16_two": "Def_U64_GluedGenus",
+  "RH.HconvCore.DeficitLimit": "Def_U64_HconvCore",
+  "HeckeMatch.IsogQuot.casesOn": "Def_U64_HeckeMatch",
+  "HeckeMatch.IsogQuot": "Def_U64_HeckeMatch",
+  "HeckeMatch.IsogQuot.rec": "Def_U64_HeckeMatch",
+  "HeckeMatch.IsogQuot.noConfusion": "Def_U64_HeckeMatch",
+  "HeckeMatch.IsogQuot.mk": "Def_U64_HeckeMatch",
+  "HeckeMatch.IsogQuot.mk.noConfusion": "Def_U64_HeckeMatch",
+  "HeckeMatch.IsogQuot.V": "Def_U64_HeckeMatch",
+  "HeckeMatch.IsogQuot.φ": "Def_U64_HeckeMatch",
+  "HeckeMatch.resVS": "Def_U64_HeckeMatch",
+  "HeckeMatch.GeomFibreCount": "Def_U64_HeckeMatch",
+  "HeckeMatch.QuatCosetMatch": "Def_U64_HeckeMatch",
+  "YangMills.HolonomyTrace.Letters": "Def_U64_HolonomyTrace",
+  "YangMills.HolonomyTrace.Letters.rec": "Def_U64_HolonomyTrace",
+  "YangMills.HolonomyTrace.Letters.casesOn": "Def_U64_HolonomyTrace",
+  "YangMills.HolonomyTrace.Letters.noConfusion": "Def_U64_HolonomyTrace",
+  "YangMills.HolonomyTrace.Letters.mk": "Def_U64_HolonomyTrace",
+  "YangMills.HolonomyTrace.Letters.mk.noConfusion": "Def_U64_HolonomyTrace",
+  "YangMills.HolonomyTrace.Letters.x": "Def_U64_HolonomyTrace",
+  "YangMills.HolonomyTrace.Letters.nonneg": "Def_U64_HolonomyTrace",
+  "YangMills.HolonomyTrace.Letters.z": "Def_U64_HolonomyTrace",
+  "YangMills.HolonomyTrace.Letters.confined": "Def_U64_HolonomyTrace",
+  "YangMills.HolonomyTrace.Letters.B": "Def_U64_HolonomyTrace",
+  "YangMills.HolonomyTrace.Dominated": "Def_U64_HolonomyTrace",
+  "RH.GluedGenus.mul_inv_mem_of_not_mem": "Def_U64_IndexTwo",
+  "RH.GluedGenus.extendOne": "Def_U64_IndexTwo",
+  "RH.GluedGenus.extendOne_of_mem": "Def_U64_IndexTwo",
+  "RH.GluedGenus.extendOne_mul": "Def_U64_IndexTwo",
+  "RH.GluedGenus.extendIndexTwo": "Def_U64_IndexTwo",
+  "YangMills.KerrOrbits.mass": "Def_U64_KerrOrbits",
+  "YangMills.KerrOrbits.spinSq": "Def_U64_KerrOrbits",
+  "YangMills.KerrOrbits.kerrHorizon": "Def_U64_KerrOrbits",
+  "YangMills.KerrOrbits.ladder": "Def_U64_KerrOrbits",
+  "YangMills.KerrOrbits.cheb3": "Def_U64_KerrOrbits",
+  "YangMills.KerrOrbits.PhotonOrbit": "Def_U64_KerrOrbits",
+  "YangMills.KerrOrbits.p3": "Def_U64_KerrOrbits",
+  "RH.GluedGenus.ladder": "Def_U64_Ladder",
+  "RH.GluedGenus.photonEigen": "Def_U64_Ladder",
+  "RH.GluedGenus.matterEigen16": "Def_U64_Ladder",
+  "RH.LatchClose.Side": "Def_U64_LatchClose",
+  "RH.LatchClose.Vec": "Def_U64_LatchClose",
+  "RH.LatchClose.BrandtLevel": "Def_U64_LatchClose",
+  "RH.LatchClose.cCoef": "Def_U64_LatchClose",
+  "RH.LatchClose.Zmat": "Def_U64_LatchClose",
+  "RH.LatchClose.eCoef": "Def_U64_LatchClose",
+  "RH.LatchClose.specOp": "Def_U64_LatchClose",
+  "RH.LatchClose.sgnR": "Def_U64_LatchClose",
+  "RH.LatchClose.signOp": "Def_U64_LatchClose",
+  "RH.LatchClose.Q5": "Def_U64_LatchClose",
+  "RH.LatchClose.goldenSector": "Def_U64_LatchClose",
+  "RH.LatchClose.goldenProj": "Def_U64_LatchClose",
+  "RH.LatchClose.G": "Def_U64_LatchClose",
+  "RH.LatchClose.QE": "Def_U64_LatchClose",
+  "RH.LatchClose.phi4Witness": "Def_U64_LatchClose",
+  "RH.LatchClose.phi4Lower": "Def_U64_LatchClose",
+  "RH.LatchClose.primesUpTo": "Def_U64_LatchClose",
+  "RH.LatchClose.rieszWeight": "Def_U64_LatchClose",
+  "YangMills.Walk.ip": "Def_U64_LatticeClasses",
+  "YangMills.Walk.total": "Def_U64_LatticeClasses",
+  "YangMills.Walk.wsum": "Def_U64_LatticeClasses",
+  "YangMills.Walk.Contracts": "Def_U64_LatticeClasses",
+  "YangMills.Walk.sqLoss": "Def_U64_LatticeClasses",
+  "YangMills.Walk.var": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.casesOn": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.rec": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.noConfusion": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.mk": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.mk.noConfusion": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.q": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.count": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.mass": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.mass_pos": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.ward": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.balance": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.walk": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.Ramanujan": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.kappa": "Def_U64_LatticeClasses",
+  "YangMills.HalfStepFamily.r": "Def_U64_LatticeClasses",
+  "YangMills.oneClass": "Def_U64_LatticeClasses",
+  "YangMills.level11_two": "Def_U64_LatticeClasses",
+  "YangMills.level11_three": "Def_U64_LatticeClasses",
+  "YangMills.brandt167": "Def_U64_LatticeClasses",
+  "YangMills.mass167": "Def_U64_LatticeClasses",
+  "YangMills.brandt167_ward": "Def_U64_LatticeClasses",
+  "YangMills.brandt167_balance": "Def_U64_LatticeClasses",
+  "YangMills.mass167_pos": "Def_U64_LatticeClasses",
+  "YangMills.level167_two": "Def_U64_LatticeClasses",
+  "YangMills.cert167N": "Def_U64_LatticeClasses",
+  "YangMills.cert167a": "Def_U64_LatticeClasses",
+  "YangMills.cert167V": "Def_U64_LatticeClasses",
+  "YangMills.brandt167_three": "Def_U64_LatticeClasses",
+  "YangMills.brandt167_three_ward": "Def_U64_LatticeClasses",
+  "YangMills.brandt167_three_balance": "Def_U64_LatticeClasses",
+  "YangMills.level167_three": "Def_U64_LatticeClasses",
+  "YangMills.cert167N3": "Def_U64_LatticeClasses",
+  "YangMills.cert167a3": "Def_U64_LatticeClasses",
+  "YangMills.cert167V3": "Def_U64_LatticeClasses",
+  "RHIntake.FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero": "Def_U64_ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero",
+  "RHIntake.FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC": "Def_U64_ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC",
+  "RHIntake.FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt": "Def_U64_ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt",
+  "RHIntake.FLTInputs.ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd": "Def_U64_ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd",
+  "RHIntake.FLTInputs.ModularCurve_frobeniusQuadratic_JZero": "Def_U64_ModularCurve_frobeniusQuadratic_JZero",
+  "RHIntake.FLTInputs.ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof": "Def_U64_ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof",
+  "RHIntake.FLTInputs.ModularCurve_heckeAlphaCIntegral_unconditional": "Def_U64_ModularCurve_heckeAlphaCIntegral_unconditional",
+  "RHIntake.FLTInputs.ModularCurve_heckeBetaCIntegral_unconditional": "Def_U64_ModularCurve_heckeBetaCIntegral_unconditional",
+  "RHIntake.FLTInputs.ModularCurve_heckeOperatorsCommuteBar": "Def_U64_ModularCurve_heckeOperatorsCommuteBar",
+  "RHIntake.FLTInputs.ModularCurve_kroneckerCongruence": "Def_U64_ModularCurve_kroneckerCongruence",
+  "RHIntake.FLTInputs.ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces": "Def_U64_ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces",
+  "RHIntake.FLTInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime": "Def_U64_ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime",
+  "RHIntake.FLTInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime": "Def_U64_ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime",
+  "RHIntake.FLTInputs.ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull": "Def_U64_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull",
+  "RHIntake.FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt": "Def_U64_ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt",
+  "RHIntake.FLTInputs.ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar": "Def_U64_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar",
+  "RHIntake.FLTInputs.ModularCurve_ssPlaces_finite": "Def_U64_ModularCurve_ssPlaces_finite",
+  "RH.GluedGenus.rotationPlanes": "Def_U64_MyersPerry",
+  "RH.PhaseIndependence.OAILogIndependence": "Def_U64_OAIStatements",
+  "RH.PhaseIndependence.OAIEPi": "Def_U64_OAIStatements",
+  "RH.PhaseIndependence.OAISchanuel": "Def_U64_OAIStatements",
+  "RH.GluedGenus.g2F2Order": "Def_U64_OctGenus",
+  "RH.GluedGenus.g2Degree": "Def_U64_OctGenus",
+  "RH.GluedGenus.g2Mass": "Def_U64_OctGenus",
+  "RH.GluedGenus.octGenus": "Def_U64_OctGenus",
+  "RH.GluedGenus.g2Exps": "Def_U64_OctGenus",
+  "RH.PhaseIndependence.I_mem_qbar": "Def_U64_PhaseIndependence",
+  "RH.PhaseIndependence.negI": "Def_U64_PhaseIndependence",
+  "RH.PhaseIndependence.heckeAngle": "Def_U64_PhaseIndependence",
+  "RH.FLTRamanujan.esQuad": "Def_U64_RamanujanFromWeil",
+  "RH.FLTRamanujan.realPoly": "Def_U64_RamanujanFromWeil",
+  "RH.FLTRamanujan.familyOf": "Def_U64_RamanujanFromWeil",
+  "RHIntake.BrandtRamanujan.ac": "Def_U64_RamanujanOfToric",
+  "RHIntake.BrandtRamanujan.normA": "Def_U64_RamanujanOfToric",
+  "RHIntake.BrandtRamanujan.normC": "Def_U64_RamanujanOfToric",
+  "RHIntake.BrandtRamanujan.normPoly": "Def_U64_RamanujanOfToric",
+  "RH.GluedGenus.CountCL": "Def_U64_Rank16Count",
+  "RH.Rank16Holonomy.mulTrunc": "Def_U64_Rank16Defs",
+  "RH.Rank16Holonomy.oneSubXPow": "Def_U64_Rank16Defs",
+  "RH.Rank16Holonomy.etaPow24": "Def_U64_Rank16Defs",
+  "RH.Rank16Holonomy.tau": "Def_U64_Rank16Defs",
+  "RH.Rank16Holonomy.N16": "Def_U64_Rank16Defs",
+  "RH.Rank16Holonomy.mu16": "Def_U64_Rank16Defs",
+  "RH.Rank16Holonomy.CLSpectrum": "Def_U64_Rank16Defs",
+  "RH.Rank16Holonomy.DeligneDelta": "Def_U64_Rank16Defs",
+  "RH.Rank16Holonomy.CyclotomicAt": "Def_U64_Rank16Defs",
+  "RH.Rank16Holonomy.diagRep": "Def_U64_Rank16Reduction",
+  "RH.Rank16Holonomy.twistRep": "Def_U64_Rank16Reduction",
+  "RH.Rank16Holonomy.sumRep": "Def_U64_Rank16Reduction",
+  "RH.GluedGenus.ssGenus": "Def_U64_SSGenus",
+  "RH.TowerDoors.familyPencil": "Def_U64_TowerDoors",
+  "RH.TowerDoors.Tower": "Def_U64_TowerDoors",
+  "RH.TowerDoors.Tower.casesOn": "Def_U64_TowerDoors",
+  "RH.TowerDoors.Tower.noConfusion": "Def_U64_TowerDoors",
+  "RH.TowerDoors.Tower.rec": "Def_U64_TowerDoors",
+  "RH.TowerDoors.Tower.mk": "Def_U64_TowerDoors",
+  "RH.TowerDoors.Tower.mk.noConfusion": "Def_U64_TowerDoors",
+  "RH.TowerDoors.Tower.ι": "Def_U64_TowerDoors",
+  "RH.TowerDoors.Tower.fin": "Def_U64_TowerDoors",
+  "RH.TowerDoors.Tower.page": "Def_U64_TowerDoors",
+  "RH.TowerDoors.IcosianIwasawa.casesOn": "Def_U64_TowerDoors",
+  "RH.TowerDoors.IcosianIwasawa.rec": "Def_U64_TowerDoors",
+  "RH.TowerDoors.IcosianIwasawa.noConfusion": "Def_U64_TowerDoors",
+  "RH.TowerDoors.IcosianIwasawa": "Def_U64_TowerDoors",
+  "RH.TowerDoors.IcosianIwasawa.toTower": "Def_U64_TowerDoors",
+  "RH.TowerDoors.IcosianIwasawa.mk.noConfusion": "Def_U64_TowerDoors",
+  "RH.TowerDoors.IcosianIwasawa.mk": "Def_U64_TowerDoors",
+  "RH.TowerDoors.IcosianIwasawa.normP": "Def_U64_TowerDoors",
+  "RH.TowerDoors.IcosianIwasawa.totalMass": "Def_U64_TowerDoors",
+  "YangMills.TraceConcentration.Spectrum.rec": "Def_U64_TraceConcentration",
+  "YangMills.TraceConcentration.Spectrum": "Def_U64_TraceConcentration",
+  "YangMills.TraceConcentration.Spectrum.noConfusion": "Def_U64_TraceConcentration",
+  "YangMills.TraceConcentration.Spectrum.casesOn": "Def_U64_TraceConcentration",
+  "YangMills.TraceConcentration.Spectrum.mk": "Def_U64_TraceConcentration",
+  "YangMills.TraceConcentration.Spectrum.mk.noConfusion": "Def_U64_TraceConcentration",
+  "YangMills.TraceConcentration.Spectrum.lam": "Def_U64_TraceConcentration",
+  "YangMills.TraceConcentration.Spectrum.top": "Def_U64_TraceConcentration",
+  "YangMills.TraceConcentration.Spectrum.Z": "Def_U64_TraceConcentration",
+  "YangMills.TraceConcentration.Spectrum.p": "Def_U64_TraceConcentration",
+  "YangMills.TraceConcentration.Spectrum.s": "Def_U64_TraceConcentration",
+  "YangMills.TraceDoubling.p": "Def_U64_TraceDoubling",
+  "YangMills.TraceDoubling.q": "Def_U64_TraceDoubling",
+  "YangMills.TraceDoubling.Δ": "Def_U64_TraceDoubling",
+  "YangMills.TraceDoubling.Positivity": "Def_U64_TraceDoubling",
+  "RH.GluedGenus.sqrtNeg": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.instMulActionAbsoluteGaloisGroupRatAlgebraicClosure": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.galE": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.SplitsIn": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.HasGaloisRepOverAt": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.UnitaryGenus": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.UnitaryGenus.rec": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.UnitaryGenus.noConfusion": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.UnitaryGenus.casesOn": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.UnitaryGenus.mk.noConfusion": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.UnitaryGenus.mk": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.UnitaryGenus.κ": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.UnitaryGenus.instFintype": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.UnitaryGenus.rank": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.UnitaryGenus.nbr": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.heckeAtU": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.IsUnitaryEigen": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.UnitaryHolonomyAt": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.UnitaryTransfer": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.QuadraticDescent": "Def_U64_UnitaryTransfer",
+  "RH.GluedGenus.unitaryE8": "Def_U64_UnitaryTransfer",
+  "RHIntake.FLTInputs.ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat": "Def_U64_ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat",
+  "RHIntake.FLTInputs.ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure": "Def_U64_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure",
+  "RHIntake.FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed": "Def_U64_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed",
+  "YangMills.Walk.casesOn": "Def_U64_WalkEntropy",
+  "YangMills.Walk.rec": "Def_U64_WalkEntropy",
+  "YangMills.Walk": "Def_U64_WalkEntropy",
+  "YangMills.Walk.noConfusion": "Def_U64_WalkEntropy",
+  "YangMills.Walk.mk.noConfusion": "Def_U64_WalkEntropy",
+  "YangMills.Walk.mk": "Def_U64_WalkEntropy",
+  "YangMills.Walk.π": "Def_U64_WalkEntropy",
+  "YangMills.Walk.P": "Def_U64_WalkEntropy",
+  "YangMills.Walk.ofRowSum": "Def_U64_WalkEntropy",
+  "YangMills.Walk.c": "Def_U64_WalkEntropy",
+  "YangMills.Walk.step": "Def_U64_WalkEntropy",
+  "YangMills.Walk.R": "Def_U64_WalkEntropy",
+  "YangMills.Walk.loss": "Def_U64_WalkEntropy",
+  "YangMills.Walk.dissipation": "Def_U64_WalkEntropy",
+  "RHIntake.FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder": "Def_U64_WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder"
+ },
  "docstrings": {},
- "imported_nodes": {}
+ "imported_nodes": {
+  "RH.GluedGenus.e8RootsDbl_card": "Theorems.Thm_RH_GluedGenus_e8RootsDbl_card",
+  "RH.GluedGenus.halve_injective": "Theorems.Thm_RH_GluedGenus_halve_injective",
+  "RH.GluedGenus.e8Roots_card": "Theorems.Thm_RH_GluedGenus_e8Roots_card",
+  "RH.GluedGenus.halve_dot": "Theorems.Thm_RH_GluedGenus_halve_dot",
+  "RH.GluedGenus.e8_inner_values": "Theorems.Thm_RH_GluedGenus_e8_inner_values",
+  "RH.GluedGenus.e8_inner_counts": "Theorems.Thm_RH_GluedGenus_e8_inner_counts",
+  "RH.GluedGenus.sum_comp_of_mem": "Theorems.Thm_RH_GluedGenus_sum_comp_of_mem",
+  "RH.GluedGenus.e8_double_sum": "Theorems.Thm_RH_GluedGenus_e8_double_sum",
+  "RH.GluedGenus.e8_isDesignDelsarte_seven": "Theorems.Thm_RH_GluedGenus_e8_isDesignDelsarte_seven",
+  "RH.GluedGenus.e8_not_isDesignDelsarte_eight": "Theorems.Thm_RH_GluedGenus_e8_not_isDesignDelsarte_eight",
+  "RH.GluedGenus.e8_moment_eight_e1": "Theorems.Thm_RH_GluedGenus_e8_moment_eight_e1",
+  "RH.GluedGenus.e8_not_isDesign_eight": "Theorems.Thm_RH_GluedGenus_e8_not_isDesign_eight",
+  "RH.GluedGenus.algebraMap_restrictToZbar": "Theorems.Thm_RH_GluedGenus_algebraMap_restrictToZbar",
+  "RH.GluedGenus.isFrobeniusAt_iff": "Theorems.Thm_RH_GluedGenus_isFrobeniusAt_iff",
+  "RH.GluedGenus.HasGaloisRep.congr": "Theorems.Thm_RH_GluedGenus_HasGaloisRep_congr",
+  "RH.GluedGenus.bernoulli_two_eq": "Theorems.Thm_RH_GluedGenus_bernoulli_two_eq",
+  "RH.GluedGenus.bernoulli_four_eq": "Theorems.Thm_RH_GluedGenus_bernoulli_four_eq",
+  "RH.GluedGenus.bernoulli_six_eq": "Theorems.Thm_RH_GluedGenus_bernoulli_six_eq",
+  "RH.GluedGenus.bernoulli_eight_eq": "Theorems.Thm_RH_GluedGenus_bernoulli_eight_eq",
+  "RH.GluedGenus.bernoulli_ten_eq": "Theorems.Thm_RH_GluedGenus_bernoulli_ten_eq",
+  "RH.GluedGenus.bernoulli_twelve_eq": "Theorems.Thm_RH_GluedGenus_bernoulli_twelve_eq",
+  "RH.GluedGenus.bernoulli_fourteen_eq": "Theorems.Thm_RH_GluedGenus_bernoulli_fourteen_eq",
+  "RH.GluedGenus.siegelMass_eight": "Theorems.Thm_RH_GluedGenus_siegelMass_eight",
+  "RH.GluedGenus.siegelMass_sixteen": "Theorems.Thm_RH_GluedGenus_siegelMass_sixteen",
+  "RH.GluedGenus.mass_rank8": "Theorems.Thm_RH_GluedGenus_mass_rank8",
+  "RH.GluedGenus.balanced_rank8": "Theorems.Thm_RH_GluedGenus_balanced_rank8",
+  "RH.GluedGenus.isHeckeEigen_rank8": "Theorems.Thm_RH_GluedGenus_isHeckeEigen_rank8",
+  "RH.GluedGenus.globalHolonomy_rank8_iff": "Theorems.Thm_RH_GluedGenus_globalHolonomy_rank8_iff",
+  "RH.GluedGenus.mass_rank16": "Theorems.Thm_RH_GluedGenus_mass_rank16",
+  "RH.GluedGenus.hecke_rank16_two_const": "Theorems.Thm_RH_GluedGenus_hecke_rank16_two_const",
+  "RH.GluedGenus.hecke_rank16_two_cusp": "Theorems.Thm_RH_GluedGenus_hecke_rank16_two_cusp",
+  "YangMills.Walk.c_symm": "Theorems.Thm_YangMills_Walk_c_symm",
+  "YangMills.Walk.c_nonneg": "Theorems.Thm_YangMills_Walk_c_nonneg",
+  "YangMills.Walk.sum_c_row": "Theorems.Thm_YangMills_Walk_sum_c_row",
+  "YangMills.Walk.sum_c_col": "Theorems.Thm_YangMills_Walk_sum_c_col",
+  "YangMills.Walk.loss_nonneg": "Theorems.Thm_YangMills_Walk_loss_nonneg",
+  "YangMills.Walk.dissipation_nonneg": "Theorems.Thm_YangMills_Walk_dissipation_nonneg",
+  "YangMills.Walk.loss_eq": "Theorems.Thm_YangMills_Walk_loss_eq",
+  "YangMills.Walk.sum_rate_eq_dissipation": "Theorems.Thm_YangMills_Walk_sum_rate_eq_dissipation",
+  "YangMills.Walk.hasDerivAt_R": "Theorems.Thm_YangMills_Walk_hasDerivAt_R",
+  "YangMills.Walk.R_step_le": "Theorems.Thm_YangMills_Walk_R_step_le",
+  "YangMills.Walk.log_sub_log_sq_le": "Theorems.Thm_YangMills_Walk_log_sub_log_sq_le",
+  "YangMills.Walk.loss_log_le_dissipation": "Theorems.Thm_YangMills_Walk_loss_log_le_dissipation",
+  "YangMills.Walk.ip_self_nonneg": "Theorems.Thm_YangMills_Walk_ip_self_nonneg",
+  "YangMills.Walk.total_pos": "Theorems.Thm_YangMills_Walk_total_pos",
+  "YangMills.Walk.ip_step_left": "Theorems.Thm_YangMills_Walk_ip_step_left",
+  "YangMills.Walk.step_add_const": "Theorems.Thm_YangMills_Walk_step_add_const",
+  "YangMills.Walk.wsum_step": "Theorems.Thm_YangMills_Walk_wsum_step",
+  "YangMills.Walk.wsum_add_const": "Theorems.Thm_YangMills_Walk_wsum_add_const",
+  "YangMills.Walk.ip_add_const": "Theorems.Thm_YangMills_Walk_ip_add_const",
+  "YangMills.Walk.ip_sq_le": "Theorems.Thm_YangMills_Walk_ip_sq_le",
+  "YangMills.Walk.sqLoss_add_const": "Theorems.Thm_YangMills_Walk_sqLoss_add_const",
+  "YangMills.Walk.gap_form_of_sq": "Theorems.Thm_YangMills_Walk_gap_form_of_sq",
+  "YangMills.Walk.sqLoss_step_le": "Theorems.Thm_YangMills_Walk_sqLoss_step_le",
+  "YangMills.Walk.sqLoss_iterate_le": "Theorems.Thm_YangMills_Walk_sqLoss_iterate_le",
+  "YangMills.Walk.loss_add_const": "Theorems.Thm_YangMills_Walk_loss_add_const",
+  "YangMills.Walk.poincare": "Theorems.Thm_YangMills_Walk_poincare",
+  "YangMills.Walk.dissipation_ge": "Theorems.Thm_YangMills_Walk_dissipation_ge",
+  "YangMills.HalfStepFamily.kappa_nonneg": "Theorems.Thm_YangMills_HalfStepFamily_kappa_nonneg",
+  "YangMills.HalfStepFamily.kappa_le_one": "Theorems.Thm_YangMills_HalfStepFamily_kappa_le_one",
+  "YangMills.HalfStepFamily.r_nonneg": "Theorems.Thm_YangMills_HalfStepFamily_r_nonneg",
+  "YangMills.HalfStepFamily.r_sq": "Theorems.Thm_YangMills_HalfStepFamily_r_sq",
+  "YangMills.HalfStepFamily.one_sub_r": "Theorems.Thm_YangMills_HalfStepFamily_one_sub_r",
+  "YangMills.HalfStepFamily.contracts": "Theorems.Thm_YangMills_HalfStepFamily_contracts",
+  "YangMills.HalfStepFamily.sqLoss_step_le": "Theorems.Thm_YangMills_HalfStepFamily_sqLoss_step_le",
+  "YangMills.HalfStepFamily.sqLoss_iterate_le": "Theorems.Thm_YangMills_HalfStepFamily_sqLoss_iterate_le",
+  "YangMills.HalfStepFamily.poincare": "Theorems.Thm_YangMills_HalfStepFamily_poincare",
+  "YangMills.HalfStepFamily.dissipation_ge": "Theorems.Thm_YangMills_HalfStepFamily_dissipation_ge",
+  "YangMills.oneClass_ramanujan": "Theorems.Thm_YangMills_oneClass_ramanujan",
+  "YangMills.level11_two_ramanujan": "Theorems.Thm_YangMills_level11_two_ramanujan",
+  "YangMills.level11_three_ramanujan": "Theorems.Thm_YangMills_level11_three_ramanujan",
+  "YangMills.level11_two_sqLoss": "Theorems.Thm_YangMills_level11_two_sqLoss",
+  "YangMills.level11_three_sqLoss": "Theorems.Thm_YangMills_level11_three_sqLoss",
+  "YangMills.sum_sq_linear": "Theorems.Thm_YangMills_sum_sq_linear",
+  "YangMills.sum_sq_diag": "Theorems.Thm_YangMills_sum_sq_diag",
+  "YangMills.sq_linear": "Theorems.Thm_YangMills_sq_linear",
+  "YangMills.qf_comb": "Theorems.Thm_YangMills_qf_comb",
+  "YangMills.HalfStepFamily.ramanujan_of_certificate": "Theorems.Thm_YangMills_HalfStepFamily_ramanujan_of_certificate",
+  "YangMills.cert167N_pos": "Theorems.Thm_YangMills_cert167N_pos",
+  "YangMills.cert167a_nonneg": "Theorems.Thm_YangMills_cert167a_nonneg",
+  "YangMills.cert167_entry": "Theorems.Thm_YangMills_cert167_entry",
+  "YangMills.level167_two_ramanujan": "Theorems.Thm_YangMills_level167_two_ramanujan",
+  "YangMills.level167_two_sqLoss": "Theorems.Thm_YangMills_level167_two_sqLoss",
+  "YangMills.level167_two_dissipation": "Theorems.Thm_YangMills_level167_two_dissipation",
+  "YangMills.cert167N3_pos": "Theorems.Thm_YangMills_cert167N3_pos",
+  "YangMills.cert167a3_nonneg": "Theorems.Thm_YangMills_cert167a3_nonneg",
+  "YangMills.cert167_three_entry": "Theorems.Thm_YangMills_cert167_three_entry",
+  "YangMills.level167_three_ramanujan": "Theorems.Thm_YangMills_level167_three_ramanujan",
+  "YangMills.level167_three_sqLoss": "Theorems.Thm_YangMills_level167_three_sqLoss",
+  "YangMills.level167_three_dissipation": "Theorems.Thm_YangMills_level167_three_dissipation",
+  "RH.GluedGenus.not_ramanujan_rank16_two": "Theorems.Thm_RH_GluedGenus_not_ramanujan_rank16_two",
+  "RH.GluedGenus.ramanujan_rank8": "Theorems.Thm_RH_GluedGenus_ramanujan_rank8",
+  "RH.GluedGenus.continuous_cycChar": "Theorems.Thm_RH_GluedGenus_continuous_cycChar",
+  "RH.GluedGenus.frob_rootOfUnity": "Theorems.Thm_RH_GluedGenus_frob_rootOfUnity",
+  "RH.GluedGenus.cycChar_frob": "Theorems.Thm_RH_GluedGenus_cycChar_frob",
+  "RH.GluedGenus.continuous_toPadicAlgCl": "Theorems.Thm_RH_GluedGenus_continuous_toPadicAlgCl",
+  "RH.GluedGenus.continuous_cycU": "Theorems.Thm_RH_GluedGenus_continuous_cycU",
+  "RH.GluedGenus.diagCyc_val": "Theorems.Thm_RH_GluedGenus_diagCyc_val",
+  "RH.GluedGenus.continuous_diagCyc": "Theorems.Thm_RH_GluedGenus_continuous_diagCyc",
+  "RH.GluedGenus.trace_diagCyc_frob": "Theorems.Thm_RH_GluedGenus_trace_diagCyc_frob",
+  "RH.GluedGenus.sum_e8Exps": "Theorems.Thm_RH_GluedGenus_sum_e8Exps",
+  "RH.GluedGenus.diagCyc_e8": "Theorems.Thm_RH_GluedGenus_diagCyc_e8",
+  "RH.GluedGenus.hasGaloisRep_e8": "Theorems.Thm_RH_GluedGenus_hasGaloisRep_e8",
+  "RH.GluedGenus.globalHolonomy_rank8": "Theorems.Thm_RH_GluedGenus_globalHolonomy_rank8",
+  "RH.GluedGenus.eigenvalue_rank8": "Theorems.Thm_RH_GluedGenus_eigenvalue_rank8",
+  "RH.GluedGenus.sqrtNeg_sq": "Theorems.Thm_RH_GluedGenus_sqrtNeg_sq",
+  "RH.GluedGenus.holonomyOver_of_transfer": "Theorems.Thm_RH_GluedGenus_holonomyOver_of_transfer",
+  "RH.GluedGenus.globalHolonomy_of_unitary": "Theorems.Thm_RH_GluedGenus_globalHolonomy_of_unitary",
+  "RH.GluedGenus.eigenvalue_unitaryE8": "Theorems.Thm_RH_GluedGenus_eigenvalue_unitaryE8",
+  "RH.GluedGenus.transfer_rank8": "Theorems.Thm_RH_GluedGenus_transfer_rank8",
+  "RH.GluedGenus.globalHolonomy_rank8_skeleton": "Theorems.Thm_RH_GluedGenus_globalHolonomy_rank8_skeleton",
+  "RH.GluedGenus.globalHolonomy_rank16_of_unitary": "Theorems.Thm_RH_GluedGenus_globalHolonomy_rank16_of_unitary",
+  "RH.GluedGenus.cuspEigen_rank16": "Theorems.Thm_RH_GluedGenus_cuspEigen_rank16",
+  "RH.GluedGenus.isHeckeEigen_cusp16": "Theorems.Thm_RH_GluedGenus_isHeckeEigen_cusp16",
+  "RH.GluedGenus.sum_d16Exps": "Theorems.Thm_RH_GluedGenus_sum_d16Exps",
+  "RH.GluedGenus.ramanujan691_of_holonomy": "Theorems.Thm_RH_GluedGenus_ramanujan691_of_holonomy",
+  "RH.GluedGenus.cuspT_two": "Theorems.Thm_RH_GluedGenus_cuspT_two",
+  "RH.GluedGenus.extendIndexTwo_apply": "Theorems.Thm_RH_GluedGenus_extendIndexTwo_apply",
+  "RH.GluedGenus.extendIndexTwo_of_mem": "Theorems.Thm_RH_GluedGenus_extendIndexTwo_of_mem",
+  "RH.GluedGenus.extendIndexTwo_g0": "Theorems.Thm_RH_GluedGenus_extendIndexTwo_g0",
+  "RH.GluedGenus.continuous_extendIndexTwo": "Theorems.Thm_RH_GluedGenus_continuous_extendIndexTwo",
+  "RH.GluedGenus.index_stabilizer_sqrt_neg": "Theorems.Thm_RH_GluedGenus_index_stabilizer_sqrt_neg",
+  "RH.GluedGenus.index_galE": "Theorems.Thm_RH_GluedGenus_index_galE",
+  "RH.GluedGenus.isOpen_galE": "Theorems.Thm_RH_GluedGenus_isOpen_galE",
+  "RH.GluedGenus.exists_extension_galE": "Theorems.Thm_RH_GluedGenus_exists_extension_galE",
+  "RH.GluedGenus.heckeAt_brandtGenus": "Theorems.Thm_RH_GluedGenus_heckeAt_brandtGenus",
+  "RH.GluedGenus.mass_brandtGenus": "Theorems.Thm_RH_GluedGenus_mass_brandtGenus",
+  "RH.GluedGenus.frob_eq_heckeAt_brandtGenus": "Theorems.Thm_RH_GluedGenus_frob_eq_heckeAt_brandtGenus",
+  "RH.GluedGenus.exists_gl_family": "Theorems.Thm_RH_GluedGenus_exists_gl_family",
+  "RH.GluedGenus.inv_natCast_not_mem_adicCompletionIntegers": "Theorems.Thm_RH_GluedGenus_inv_natCast_not_mem_adicCompletionIntegers",
+  "RH.GluedGenus.map_finiteAdeleEvalAt_mem_localBoxUnits": "Theorems.Thm_RH_GluedGenus_map_finiteAdeleEvalAt_mem_localBoxUnits",
+  "RH.GluedGenus.mem_localBox_inf_conjByFiniteIdele_iff": "Theorems.Thm_RH_GluedGenus_mem_localBox_inf_conjByFiniteIdele_iff",
+  "RH.GluedGenus.exists_primeHeckeSet_injective_cosets": "Theorems.Thm_RH_GluedGenus_exists_primeHeckeSet_injective_cosets",
+  "HeckeMatch.isAddCyclic_map_and_natCard_map": "Theorems.Thm_HeckeMatch_isAddCyclic_map_and_natCard_map",
+  "HeckeMatch.classSet_mk_mul_out": "Theorems.Thm_HeckeMatch_classSet_mk_mul_out",
+  "HeckeMatch.ssHeckeMatrixC_eq_of_geom_of_quat": "Theorems.Thm_HeckeMatch_ssHeckeMatrixC_eq_of_geom_of_quat",
+  "HeckeMatch.exists_comp_eq_of_dualPair": "Theorems.Thm_HeckeMatch_exists_comp_eq_of_dualPair",
+  "HeckeMatch.natCard_addSubgroup_eq_prime": "Theorems.Thm_HeckeMatch_natCard_addSubgroup_eq_prime",
+  "HeckeMatch.star_image_smul_inf": "Theorems.Thm_HeckeMatch_star_image_smul_inf",
+  "HeckeMatch.finiteIdeleStabilizer_le": "Theorems.Thm_HeckeMatch_finiteIdeleStabilizer_le",
+  "HeckeMatch.quatCosetMatch_of_local": "Theorems.Thm_HeckeMatch_quatCosetMatch_of_local",
+  "HeckeMatch.mem_of_coprime_smul_mem": "Theorems.Thm_HeckeMatch_mem_of_coprime_smul_mem",
+  "HeckeMatch.mem_finiteAdeleBox_inf_conj_iff": "Theorems.Thm_HeckeMatch_mem_finiteAdeleBox_inf_conj_iff",
+  "HeckeMatch.mem_finiteIdeleStabilizer_iff_of_isOrder": "Theorems.Thm_HeckeMatch_mem_finiteIdeleStabilizer_iff_of_isOrder",
+  "HeckeMatch.primeHeckeSet_subset_of_coprime": "Theorems.Thm_HeckeMatch_primeHeckeSet_subset_of_coprime",
+  "HeckeMatch.mem_stab_of_primeHeckeSet": "Theorems.Thm_HeckeMatch_mem_stab_of_primeHeckeSet",
+  "HeckeMatch.ofFiniteIdele_mul_mul_eq_inf": "Theorems.Thm_HeckeMatch_ofFiniteIdele_mul_mul_eq_inf",
+  "HeckeMatch.exists_primeHeckeSet_injective_cosets": "Theorems.Thm_HeckeMatch_exists_primeHeckeSet_injective_cosets",
+  "HeckeMatch.geomFibreCount": "Theorems.Thm_HeckeMatch_geomFibreCount",
+  "HeckeMatch.quatCosetMatch_of_cosets": "Theorems.Thm_HeckeMatch_quatCosetMatch_of_cosets",
+  "HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom": "Theorems.Thm_HeckeMatch_ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom",
+  "HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet": "Theorems.Thm_HeckeMatch_ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet",
+  "RH.GluedGenus.hecke_eq_heckeAt_brandtGenus": "Theorems.Thm_RH_GluedGenus_hecke_eq_heckeAt_brandtGenus",
+  "RH.GluedGenus.hecke_eq_heckeAt_brandtGenus_of_geom": "Theorems.Thm_RH_GluedGenus_hecke_eq_heckeAt_brandtGenus_of_geom",
+  "RH.FLTRamanujan.realPoly_root": "Theorems.Thm_RH_FLTRamanujan_realPoly_root",
+  "RH.FLTRamanujan.commute_of_es": "Theorems.Thm_RH_FLTRamanujan_commute_of_es",
+  "RH.FLTRamanujan.commute_aeval": "Theorems.Thm_RH_FLTRamanujan_commute_aeval",
+  "RH.FLTRamanujan.realPoly_aeval_eq_zero": "Theorems.Thm_RH_FLTRamanujan_realPoly_aeval_eq_zero",
+  "RH.FLTRamanujan.repr_pow_apply": "Theorems.Thm_RH_FLTRamanujan_repr_pow_apply",
+  "RH.FLTRamanujan.repr_aeval_apply": "Theorems.Thm_RH_FLTRamanujan_repr_aeval_apply",
+  "RH.FLTRamanujan.norm_sq_le_of_aeval_eq_zero": "Theorems.Thm_RH_FLTRamanujan_norm_sq_le_of_aeval_eq_zero",
+  "RH.FLTRamanujan.pow_toEuclideanLin_apply": "Theorems.Thm_RH_FLTRamanujan_pow_toEuclideanLin_apply",
+  "RH.FLTRamanujan.aeval_toEuclideanLin_apply": "Theorems.Thm_RH_FLTRamanujan_aeval_toEuclideanLin_apply",
+  "RH.FLTRamanujan.conj_pow_eq": "Theorems.Thm_RH_FLTRamanujan_conj_pow_eq",
+  "RH.FLTRamanujan.conj_aeval_eq": "Theorems.Thm_RH_FLTRamanujan_conj_aeval_eq",
+  "RH.FLTRamanujan.ramanujan_of_aeval": "Theorems.Thm_RH_FLTRamanujan_ramanujan_of_aeval",
+  "RH.FLTRamanujan.exists_hom_ne_zero": "Theorems.Thm_RH_FLTRamanujan_exists_hom_ne_zero",
+  "RH.FLTRamanujan.ramanujan_of_weil": "Theorems.Thm_RH_FLTRamanujan_ramanujan_of_weil",
+  "RH.FLTRamanujan.ramanujan_of_eichlerShimura_weil": "Theorems.Thm_RH_FLTRamanujan_ramanujan_of_eichlerShimura_weil",
+  "RH.FLTRamanujan.real_kill_of_int_kill": "Theorems.Thm_RH_FLTRamanujan_real_kill_of_int_kill",
+  "RH.FLTRamanujan.aeval_map_int": "Theorems.Thm_RH_FLTRamanujan_aeval_map_int",
+  "RH.FLTRamanujan.familyOf_kill": "Theorems.Thm_RH_FLTRamanujan_familyOf_kill",
+  "RH.FLTRamanujan.familyOf_ramanujan": "Theorems.Thm_RH_FLTRamanujan_familyOf_ramanujan",
+  "RHIntake.BrandtRamanujan.pow_eq_ac": "Theorems.Thm_RHIntake_BrandtRamanujan_pow_eq_ac",
+  "RHIntake.BrandtRamanujan.aeval_eq_normA_normC": "Theorems.Thm_RHIntake_BrandtRamanujan_aeval_eq_normA_normC",
+  "RHIntake.BrandtRamanujan.aeval_normPoly": "Theorems.Thm_RHIntake_BrandtRamanujan_aeval_normPoly",
+  "RHIntake.BrandtRamanujan.eval₂_normPoly": "Theorems.Thm_RHIntake_BrandtRamanujan_eval₂_normPoly",
+  "RHIntake.BrandtRamanujan.aeval_normPoly_of_commute": "Theorems.Thm_RHIntake_BrandtRamanujan_aeval_normPoly_of_commute",
+  "RHIntake.BrandtRamanujan.norm_eq_sqrt_of_mul": "Theorems.Thm_RHIntake_BrandtRamanujan_norm_eq_sqrt_of_mul",
+  "RHIntake.BrandtRamanujan.norm_le_of_aeval_normPoly_eq_zero": "Theorems.Thm_RHIntake_BrandtRamanujan_norm_le_of_aeval_normPoly_eq_zero",
+  "RHIntake.BrandtRamanujan.aeval_apply_eq_sum": "Theorems.Thm_RHIntake_BrandtRamanujan_aeval_apply_eq_sum",
+  "RHIntake.BrandtRamanujan.aeval_intertwine": "Theorems.Thm_RHIntake_BrandtRamanujan_aeval_intertwine",
+  "RHIntake.BrandtRamanujan.aeval_eq_of_eqOn_torsion": "Theorems.Thm_RHIntake_BrandtRamanujan_aeval_eq_of_eqOn_torsion",
+  "RHIntake.BrandtRamanujan.aeval_normPoly_eq_zero_of_torsion": "Theorems.Thm_RHIntake_BrandtRamanujan_aeval_normPoly_eq_zero_of_torsion",
+  "RHIntake.BrandtRamanujan.dvd_of_forall_hom": "Theorems.Thm_RHIntake_BrandtRamanujan_dvd_of_forall_hom",
+  "RHIntake.BrandtRamanujan.eq_zero_of_forall_pow_dvd": "Theorems.Thm_RHIntake_BrandtRamanujan_eq_zero_of_forall_pow_dvd",
+  "RHIntake.BrandtRamanujan.aeval_eq_zero_on_lattice": "Theorems.Thm_RHIntake_BrandtRamanujan_aeval_eq_zero_on_lattice",
+  "RHIntake.BrandtRamanujan.aeval_mul_sub_eq_zero": "Theorems.Thm_RHIntake_BrandtRamanujan_aeval_mul_sub_eq_zero",
+  "RHIntake.BrandtRamanujan.aeval_eq_zero_of_eigen": "Theorems.Thm_RHIntake_BrandtRamanujan_aeval_eq_zero_of_eigen",
+  "RHIntake.BrandtRamanujan.ramanujan_of_toric": "Theorems.Thm_RHIntake_BrandtRamanujan_ramanujan_of_toric",
+  "RHIntake.BrandtRamanujan.inv_eq_conj_iff_norm_eq_one": "Theorems.Thm_RHIntake_BrandtRamanujan_inv_eq_conj_iff_norm_eq_one",
+  "RHIntake.BrandtRamanujan.eq_conj_iff_norm_eq_sqrt": "Theorems.Thm_RHIntake_BrandtRamanujan_eq_conj_iff_norm_eq_sqrt",
+  "RHIntake.BrandtRamanujan.eigen_reindex": "Theorems.Thm_RHIntake_BrandtRamanujan_eigen_reindex",
+  "RHIntake.BrandtRamanujan.weil_jZero_of_flt": "Theorems.Thm_RHIntake_BrandtRamanujan_weil_jZero_of_flt",
+  "RHIntake.BrandtRamanujan.brandt_ramanujan_of_flt": "Theorems.Thm_RHIntake_BrandtRamanujan_brandt_ramanujan_of_flt",
+  "ModularCurve.jWidthChar_of_ne": "Theorems.Thm_ModularCurve_jWidthChar_of_ne",
+  "ModularCurve.jWidthChar_of_five_le": "Theorems.Thm_ModularCurve_jWidthChar_of_five_le",
+  "ModularCurve.jWidthChar_zero_char": "Theorems.Thm_ModularCurve_jWidthChar_zero_char",
+  "ModularCurve.jWidthChar_two_of_eq_zero": "Theorems.Thm_ModularCurve_jWidthChar_two_of_eq_zero",
+  "ModularCurve.jWidthChar_three_of_eq_zero": "Theorems.Thm_ModularCurve_jWidthChar_three_of_eq_zero",
+  "ModularCurve.jWidthChar_two_of_ne_zero": "Theorems.Thm_ModularCurve_jWidthChar_two_of_ne_zero",
+  "ModularCurve.jWidthChar_three_of_ne_zero": "Theorems.Thm_ModularCurve_jWidthChar_three_of_ne_zero",
+  "ModularCurve.jWidthChar_eq_or": "Theorems.Thm_ModularCurve_jWidthChar_eq_or",
+  "ModularCurve.jWidthChar_pos": "Theorems.Thm_ModularCurve_jWidthChar_pos",
+  "ModularCurve.jWidthChar_dvd_twelve": "Theorems.Thm_ModularCurve_jWidthChar_dvd_twelve",
+  "ModularCurve.jWidthChar_map": "Theorems.Thm_ModularCurve_jWidthChar_map",
+  "ModularCurve.placeWidthChar_of_ne": "Theorems.Thm_ModularCurve_placeWidthChar_of_ne",
+  "ModularCurve.placeWidthChar_of_five_le": "Theorems.Thm_ModularCurve_placeWidthChar_of_five_le",
+  "ModularCurve.placeWidthChar_eq_div": "Theorems.Thm_ModularCurve_placeWidthChar_eq_div",
+  "ModularCurve.placeWidthChar_of_placeRamificationJ_eq_zero": "Theorems.Thm_ModularCurve_placeWidthChar_of_placeRamificationJ_eq_zero",
+  "RH.FLTRamanujan.Levels.coe_aeval_lattice": "Theorems.Thm_RH_FLTRamanujan_Levels_coe_aeval_lattice",
+  "RH.FLTRamanujan.Levels.aeval_ofReal_eq_zero": "Theorems.Thm_RH_FLTRamanujan_Levels_aeval_ofReal_eq_zero",
+  "RH.FLTRamanujan.Levels.ramanujan_of_normPoly": "Theorems.Thm_RH_FLTRamanujan_Levels_ramanujan_of_normPoly",
+  "RH.FLTRamanujan.Levels.ssHeckeMatrixC_apply": "Theorems.Thm_RH_FLTRamanujan_Levels_ssHeckeMatrixC_apply",
+  "RH.FLTRamanujan.Levels.ssHeckeMatrixC_balance": "Theorems.Thm_RH_FLTRamanujan_Levels_ssHeckeMatrixC_balance",
+  "RH.FLTRamanujan.Levels.ssHeckeMatrixC_nonneg": "Theorems.Thm_RH_FLTRamanujan_Levels_ssHeckeMatrixC_nonneg",
+  "RH.FLTRamanujan.Levels.ramanujan_every_level": "Theorems.Thm_RH_FLTRamanujan_Levels_ramanujan_every_level",
+  "RH.FLTRamanujan.Levels.lam_sq_le_of_ramanujan": "Theorems.Thm_RH_FLTRamanujan_Levels_lam_sq_le_of_ramanujan",
+  "RH.FLTRamanujan.Levels.flt_site_sq_le_four": "Theorems.Thm_RH_FLTRamanujan_Levels_flt_site_sq_le_four",
+  "RH.FLTRamanujan.Levels.rh_of_flt_sites": "Theorems.Thm_RH_FLTRamanujan_Levels_rh_of_flt_sites",
+  "RH.FLTRamanujan.Levels.rh_of_flt_sites_vitali": "Theorems.Thm_RH_FLTRamanujan_Levels_rh_of_flt_sites_vitali",
+  "RH.GluedGenus.heckeAt_ssGenus_self": "Theorems.Thm_RH_GluedGenus_heckeAt_ssGenus_self",
+  "RH.GluedGenus.heckeAt_ssGenus_of_ne": "Theorems.Thm_RH_GluedGenus_heckeAt_ssGenus_of_ne",
+  "RH.GluedGenus.balancedAt_ssGenus": "Theorems.Thm_RH_GluedGenus_balancedAt_ssGenus",
+  "RH.GluedGenus.ramanujan_ssGenus": "Theorems.Thm_RH_GluedGenus_ramanujan_ssGenus",
+  "RH.GluedGenus.g2F2Order_eq": "Theorems.Thm_RH_GluedGenus_g2F2Order_eq",
+  "RH.GluedGenus.mass_octGenus": "Theorems.Thm_RH_GluedGenus_mass_octGenus",
+  "RH.GluedGenus.balanced_octGenus": "Theorems.Thm_RH_GluedGenus_balanced_octGenus",
+  "RH.GluedGenus.isHeckeEigen_octGenus": "Theorems.Thm_RH_GluedGenus_isHeckeEigen_octGenus",
+  "RH.GluedGenus.theta_octGenus_one": "Theorems.Thm_RH_GluedGenus_theta_octGenus_one",
+  "RH.GluedGenus.sum_g2Exps": "Theorems.Thm_RH_GluedGenus_sum_g2Exps",
+  "RH.GluedGenus.hasGaloisRep_octGenus": "Theorems.Thm_RH_GluedGenus_hasGaloisRep_octGenus",
+  "RH.GluedGenus.holonomy_octGenus": "Theorems.Thm_RH_GluedGenus_holonomy_octGenus",
+  "RH.GluedGenus.centre_ladder": "Theorems.Thm_RH_GluedGenus_centre_ladder",
+  "RH.GluedGenus.ladder_one": "Theorems.Thm_RH_GluedGenus_ladder_one",
+  "RH.GluedGenus.photon_centre": "Theorems.Thm_RH_GluedGenus_photon_centre",
+  "RH.GluedGenus.photon_centre_sqrt": "Theorems.Thm_RH_GluedGenus_photon_centre_sqrt",
+  "RH.GluedGenus.photonEigen_four": "Theorems.Thm_RH_GluedGenus_photonEigen_four",
+  "RH.GluedGenus.photonEigen_eight_two": "Theorems.Thm_RH_GluedGenus_photonEigen_eight_two",
+  "RH.GluedGenus.hecke_rank16_two_photon": "Theorems.Thm_RH_GluedGenus_hecke_rank16_two_photon",
+  "RH.GluedGenus.matter16_centre": "Theorems.Thm_RH_GluedGenus_matter16_centre",
+  "RH.GluedGenus.tauc_two_three": "Theorems.Thm_RH_GluedGenus_tauc_two_three",
+  "RH.GluedGenus.discriminant_coeff_two": "Theorems.Thm_RH_GluedGenus_discriminant_coeff_two",
+  "RH.GluedGenus.matterEigen16_two": "Theorems.Thm_RH_GluedGenus_matterEigen16_two",
+  "RH.GluedGenus.hecke_rank16_two_matter": "Theorems.Thm_RH_GluedGenus_hecke_rank16_two_matter",
+  "RH.GluedGenus.matterEigen16_three": "Theorems.Thm_RH_GluedGenus_matterEigen16_three",
+  "RH.GluedGenus.spins_fit": "Theorems.Thm_RH_GluedGenus_spins_fit",
+  "RH.Rank16Holonomy.tau_one": "Theorems.Thm_RH_Rank16Holonomy_tau_one",
+  "RH.Rank16Holonomy.tau_two": "Theorems.Thm_RH_Rank16Holonomy_tau_two",
+  "RH.Rank16Holonomy.tau_three": "Theorems.Thm_RH_Rank16Holonomy_tau_three",
+  "RH.Rank16Holonomy.N16_two": "Theorems.Thm_RH_Rank16Holonomy_N16_two",
+  "RH.Rank16Holonomy.mu16_two": "Theorems.Thm_RH_Rank16Holonomy_mu16_two",
+  "RH.Rank16Holonomy.N16_sub_mu16": "Theorems.Thm_RH_Rank16Holonomy_N16_sub_mu16",
+  "RH.Rank16Holonomy.eq_of_pow_eq_one_of_sub_mem": "Theorems.Thm_RH_Rank16Holonomy_eq_of_pow_eq_one_of_sub_mem",
+  "RH.Rank16Holonomy.frob_apply_of_pow_eq_one": "Theorems.Thm_RH_Rank16Holonomy_frob_apply_of_pow_eq_one",
+  "RH.Rank16Holonomy.continuous_cycZl": "Theorems.Thm_RH_Rank16Holonomy_continuous_cycZl",
+  "RH.Rank16Holonomy.cyclotomicCharacter_eq_natCast": "Theorems.Thm_RH_Rank16Holonomy_cyclotomicCharacter_eq_natCast",
+  "RH.Rank16Holonomy.cycZl_frob": "Theorems.Thm_RH_Rank16Holonomy_cycZl_frob",
+  "RH.Rank16Holonomy.cyclotomicAt": "Theorems.Thm_RH_Rank16Holonomy_cyclotomicAt",
+  "RH.Rank16Holonomy.eig_eq_of_smul": "Theorems.Thm_RH_Rank16Holonomy_eig_eq_of_smul",
+  "RH.Rank16Holonomy.eigen_cases": "Theorems.Thm_RH_Rank16Holonomy_eigen_cases",
+  "RH.Rank16Holonomy.trace_reindex_eq": "Theorems.Thm_RH_Rank16Holonomy_trace_reindex_eq",
+  "RH.Rank16Holonomy.trace_fromBlocks_eq": "Theorems.Thm_RH_Rank16Holonomy_trace_fromBlocks_eq",
+  "RH.Rank16Holonomy.diagRep_apply": "Theorems.Thm_RH_Rank16Holonomy_diagRep_apply",
+  "RH.Rank16Holonomy.twistRep_apply": "Theorems.Thm_RH_Rank16Holonomy_twistRep_apply",
+  "RH.Rank16Holonomy.sumRep_apply": "Theorems.Thm_RH_Rank16Holonomy_sumRep_apply",
+  "RH.Rank16Holonomy.hasGaloisRep_of_matrixRep": "Theorems.Thm_RH_Rank16Holonomy_hasGaloisRep_of_matrixRep",
+  "RH.Rank16Holonomy.hasGaloisRep_N16": "Theorems.Thm_RH_Rank16Holonomy_hasGaloisRep_N16",
+  "RH.Rank16Holonomy.hasGaloisRep_mu16": "Theorems.Thm_RH_Rank16Holonomy_hasGaloisRep_mu16",
+  "RH.Rank16Holonomy.globalHolonomy_rank16": "Theorems.Thm_RH_Rank16Holonomy_globalHolonomy_rank16",
+  "RH.Rank16Holonomy.globalHolonomy_rank16_of_nodes": "Theorems.Thm_RH_Rank16Holonomy_globalHolonomy_rank16_of_nodes",
+  "RH.GluedGenus.d16Neighbours_eq_N16": "Theorems.Thm_RH_GluedGenus_d16Neighbours_eq_N16",
+  "RH.GluedGenus.clSpectrum_of_count": "Theorems.Thm_RH_GluedGenus_clSpectrum_of_count",
+  "RH.GluedGenus.globalHolonomy_rank16_of_count": "Theorems.Thm_RH_GluedGenus_globalHolonomy_rank16_of_count",
+  "RH.GluedGenus.count_two": "Theorems.Thm_RH_GluedGenus_count_two",
+  "RH.GluedGenus.count_three": "Theorems.Thm_RH_GluedGenus_count_three",
+  "YangMills.TraceDoubling.delta_eq_p": "Theorems.Thm_YangMills_TraceDoubling_delta_eq_p",
+  "YangMills.TraceDoubling.delta_eq_q": "Theorems.Thm_YangMills_TraceDoubling_delta_eq_q",
+  "YangMills.TraceDoubling.q_double": "Theorems.Thm_YangMills_TraceDoubling_q_double",
+  "YangMills.TraceDoubling.delta_add_area": "Theorems.Thm_YangMills_TraceDoubling_delta_add_area",
+  "YangMills.TraceDoubling.delta_nonneg": "Theorems.Thm_YangMills_TraceDoubling_delta_nonneg",
+  "YangMills.TraceDoubling.delta_double": "Theorems.Thm_YangMills_TraceDoubling_delta_double",
+  "YangMills.TraceDoubling.delta_iterate": "Theorems.Thm_YangMills_TraceDoubling_delta_iterate",
+  "YangMills.TraceDoubling.gap_of_delta": "Theorems.Thm_YangMills_TraceDoubling_gap_of_delta",
+  "YangMills.TraceConcentration.sum_sq_le_sq_sum": "Theorems.Thm_YangMills_TraceConcentration_sum_sq_le_sq_sum",
+  "YangMills.TraceConcentration.exp_sub_one_le": "Theorems.Thm_YangMills_TraceConcentration_exp_sub_one_le",
+  "YangMills.TraceConcentration.exp_half_le_two": "Theorems.Thm_YangMills_TraceConcentration_exp_half_le_two",
+  "YangMills.TraceConcentration.Spectrum.top_pow_le_Z": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_top_pow_le_Z",
+  "YangMills.TraceConcentration.Spectrum.Z_pos": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_Z_pos",
+  "YangMills.TraceConcentration.Spectrum.Z_two_mul": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_Z_two_mul",
+  "YangMills.TraceConcentration.Spectrum.Z_two_mul_le_sq": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_Z_two_mul_le_sq",
+  "YangMills.TraceConcentration.Spectrum.Z_two_mul_le_top": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_Z_two_mul_le_top",
+  "YangMills.TraceConcentration.Spectrum.exp_p": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_exp_p",
+  "YangMills.TraceConcentration.Spectrum.p_nonneg": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_p_nonneg",
+  "YangMills.TraceConcentration.Spectrum.s_nonneg": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_s_nonneg",
+  "YangMills.TraceConcentration.Spectrum.one_add_s_le_exp": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_one_add_s_le_exp",
+  "YangMills.TraceConcentration.Spectrum.s_le": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_s_le",
+  "YangMills.TraceConcentration.Spectrum.mul_exp_le_two_mul": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_mul_exp_le_two_mul",
+  "YangMills.TraceConcentration.Spectrum.Z_eq": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_Z_eq",
+  "YangMills.TraceConcentration.Spectrum.ratio_pow_le": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_ratio_pow_le",
+  "YangMills.TraceConcentration.Spectrum.s_two_mul_le": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_s_two_mul_le",
+  "YangMills.TraceConcentration.Spectrum.p_double_le": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_p_double_le",
+  "YangMills.TraceConcentration.Spectrum.Z_sq_sub_Z_two_mul": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_Z_sq_sub_Z_two_mul",
+  "YangMills.TraceConcentration.Spectrum.Z_sq_sub_Z_two_mul_nonneg": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_Z_sq_sub_Z_two_mul_nonneg",
+  "YangMills.TraceConcentration.Spectrum.exp_p_sub_one": "Theorems.Thm_YangMills_TraceConcentration_Spectrum_exp_p_sub_one",
+  "YangMills.HolonomyTrace.mode_factor": "Theorems.Thm_YangMills_HolonomyTrace_mode_factor",
+  "YangMills.HolonomyTrace.Letters.z_nonneg": "Theorems.Thm_YangMills_HolonomyTrace_Letters_z_nonneg",
+  "YangMills.HolonomyTrace.Letters.sum_pow_le": "Theorems.Thm_YangMills_HolonomyTrace_Letters_sum_pow_le",
+  "YangMills.HolonomyTrace.Letters.z_mul_le": "Theorems.Thm_YangMills_HolonomyTrace_Letters_z_mul_le",
+  "YangMills.HolonomyTrace.Letters.z_le_pow": "Theorems.Thm_YangMills_HolonomyTrace_Letters_z_le_pow",
+  "YangMills.HolonomyTrace.Letters.B_nonneg": "Theorems.Thm_YangMills_HolonomyTrace_Letters_B_nonneg",
+  "YangMills.HolonomyTrace.Letters.z_winding_le": "Theorems.Thm_YangMills_HolonomyTrace_Letters_z_winding_le",
+  "YangMills.HolonomyTrace.Letters.confined_nonneg": "Theorems.Thm_YangMills_HolonomyTrace_Letters_confined_nonneg",
+  "YangMills.HolonomyTrace.Letters.geom_le": "Theorems.Thm_YangMills_HolonomyTrace_Letters_geom_le",
+  "YangMills.HolonomyTrace.Letters.confined_le_exp": "Theorems.Thm_YangMills_HolonomyTrace_Letters_confined_le_exp",
+  "YangMills.HolonomyTrace.s_le_of_dominated": "Theorems.Thm_YangMills_HolonomyTrace_s_le_of_dominated",
+  "YangMills.HolonomyTrace.p_le_of_dominated": "Theorems.Thm_YangMills_HolonomyTrace_p_le_of_dominated",
+  "YangMills.HolonomyTrace.B_le_four_mul": "Theorems.Thm_YangMills_HolonomyTrace_B_le_four_mul",
+  "YangMills.HolonomyTrace.p_le_quarter_of_dominated": "Theorems.Thm_YangMills_HolonomyTrace_p_le_quarter_of_dominated",
+  "YangMills.HolonomyTrace.ratio_pow_le_of_dominated": "Theorems.Thm_YangMills_HolonomyTrace_ratio_pow_le_of_dominated",
+  "YangMills.HolonomyTrace.le_of_pow_le": "Theorems.Thm_YangMills_HolonomyTrace_le_of_pow_le",
+  "YangMills.HolonomyTrace.ratio_le_of_dominated": "Theorems.Thm_YangMills_HolonomyTrace_ratio_le_of_dominated",
+  "YangMills.HolonomyTrace.ratio_le_max_letter": "Theorems.Thm_YangMills_HolonomyTrace_ratio_le_max_letter",
+  "YangMills.HolonomyTrace.ratio_le_z_one": "Theorems.Thm_YangMills_HolonomyTrace_ratio_le_z_one",
+  "YangMills.EvenOddTrace.even_add_odd": "Theorems.Thm_YangMills_EvenOddTrace_even_add_odd",
+  "YangMills.EvenOddTrace.even_sub_odd": "Theorems.Thm_YangMills_EvenOddTrace_even_sub_odd",
+  "YangMills.EvenOddTrace.oddTr_eq": "Theorems.Thm_YangMills_EvenOddTrace_oddTr_eq",
+  "YangMills.EvenOddTrace.oddTr_nonneg": "Theorems.Thm_YangMills_EvenOddTrace_oddTr_nonneg",
+  "YangMills.EvenOddTrace.oddTr_lt_evenTr": "Theorems.Thm_YangMills_EvenOddTrace_oddTr_lt_evenTr",
+  "YangMills.EvenOddTrace.evenTr_pos": "Theorems.Thm_YangMills_EvenOddTrace_evenTr_pos",
+  "YangMills.EvenOddTrace.top_le_even_sub_odd": "Theorems.Thm_YangMills_EvenOddTrace_top_le_even_sub_odd",
+  "YangMills.EvenOddTrace.oddTr_le": "Theorems.Thm_YangMills_EvenOddTrace_oddTr_le",
+  "YangMills.EvenOddTrace.oddTr_ge": "Theorems.Thm_YangMills_EvenOddTrace_oddTr_ge",
+  "YangMills.EvenOddTrace.exp_p_eq": "Theorems.Thm_YangMills_EvenOddTrace_exp_p_eq",
+  "YangMills.EvenOddTrace.exp_p_sub_one": "Theorems.Thm_YangMills_EvenOddTrace_exp_p_sub_one",
+  "YangMills.EvenOddTrace.odd_div_even": "Theorems.Thm_YangMills_EvenOddTrace_odd_div_even",
+  "YangMills.EvenOddTrace.odd_div_even_nonneg": "Theorems.Thm_YangMills_EvenOddTrace_odd_div_even_nonneg",
+  "YangMills.EvenOddTrace.odd_div_even_lt_one": "Theorems.Thm_YangMills_EvenOddTrace_odd_div_even_lt_one",
+  "YangMills.EvenOddTrace.zs_eq": "Theorems.Thm_YangMills_EvenOddTrace_zs_eq",
+  "YangMills.EvenOddTrace.zs_odd": "Theorems.Thm_YangMills_EvenOddTrace_zs_odd",
+  "YangMills.EvenOddTrace.zs_even": "Theorems.Thm_YangMills_EvenOddTrace_zs_even",
+  "YangMills.EvenOddTrace.zs_even_le": "Theorems.Thm_YangMills_EvenOddTrace_zs_even_le",
+  "YangMills.EvenOddTrace.both_z": "Theorems.Thm_YangMills_EvenOddTrace_both_z",
+  "YangMills.EvenOddTrace.abs_zs_le": "Theorems.Thm_YangMills_EvenOddTrace_abs_zs_le",
+  "YangMills.EvenOddTrace.one_sub_zs_pos": "Theorems.Thm_YangMills_EvenOddTrace_one_sub_zs_pos",
+  "YangMills.EvenOddTrace.confinedS_pos": "Theorems.Thm_YangMills_EvenOddTrace_confinedS_pos",
+  "YangMills.EvenOddTrace.confinedS_le": "Theorems.Thm_YangMills_EvenOddTrace_confinedS_le",
+  "YangMills.EvenOddTrace.dominated_of_dominatedS": "Theorems.Thm_YangMills_EvenOddTrace_dominated_of_dominatedS",
+  "YangMills.EvenOddTrace.p_le_of_dominatedS": "Theorems.Thm_YangMills_EvenOddTrace_p_le_of_dominatedS",
+  "YangMills.KerrOrbits.horizon_factor": "Theorems.Thm_YangMills_KerrOrbits_horizon_factor",
+  "YangMills.KerrOrbits.ladder_ge_four": "Theorems.Thm_YangMills_KerrOrbits_ladder_ge_four",
+  "YangMills.KerrOrbits.ladder_eq_four_iff": "Theorems.Thm_YangMills_KerrOrbits_ladder_eq_four_iff",
+  "YangMills.KerrOrbits.even_form": "Theorems.Thm_YangMills_KerrOrbits_even_form",
+  "YangMills.KerrOrbits.square_form": "Theorems.Thm_YangMills_KerrOrbits_square_form",
+  "YangMills.KerrOrbits.cubic_form": "Theorems.Thm_YangMills_KerrOrbits_cubic_form",
+  "YangMills.KerrOrbits.double_ratio": "Theorems.Thm_YangMills_KerrOrbits_double_ratio",
+  "YangMills.KerrOrbits.triple_ratio": "Theorems.Thm_YangMills_KerrOrbits_triple_ratio",
+  "YangMills.KerrOrbits.exists_param": "Theorems.Thm_YangMills_KerrOrbits_exists_param",
+  "YangMills.KerrOrbits.pow_sum_param": "Theorems.Thm_YangMills_KerrOrbits_pow_sum_param",
+  "YangMills.KerrOrbits.sum_param": "Theorems.Thm_YangMills_KerrOrbits_sum_param",
+  "YangMills.KerrOrbits.prod_param": "Theorems.Thm_YangMills_KerrOrbits_prod_param",
+  "YangMills.KerrOrbits.spin_param": "Theorems.Thm_YangMills_KerrOrbits_spin_param",
+  "YangMills.KerrOrbits.cheb3_cos": "Theorems.Thm_YangMills_KerrOrbits_cheb3_cos",
+  "YangMills.KerrOrbits.cheb3_cosh": "Theorems.Thm_YangMills_KerrOrbits_cheb3_cosh",
+  "YangMills.KerrOrbits.photonOrbit_of_angle": "Theorems.Thm_YangMills_KerrOrbits_photonOrbit_of_angle",
+  "YangMills.KerrOrbits.triple_param": "Theorems.Thm_YangMills_KerrOrbits_triple_param",
+  "YangMills.KerrOrbits.orbit_param": "Theorems.Thm_YangMills_KerrOrbits_orbit_param",
+  "YangMills.KerrOrbits.schwarzschild_horizon": "Theorems.Thm_YangMills_KerrOrbits_schwarzschild_horizon",
+  "YangMills.KerrOrbits.schwarzschild_orbit": "Theorems.Thm_YangMills_KerrOrbits_schwarzschild_orbit",
+  "YangMills.KerrOrbits.ladder_two": "Theorems.Thm_YangMills_KerrOrbits_ladder_two",
+  "YangMills.KerrOrbits.ladder_three": "Theorems.Thm_YangMills_KerrOrbits_ladder_three",
+  "YangMills.KerrOrbits.extremal_meet": "Theorems.Thm_YangMills_KerrOrbits_extremal_meet",
+  "YangMills.KerrOrbits.extremal_retrograde": "Theorems.Thm_YangMills_KerrOrbits_extremal_retrograde",
+  "YangMills.KerrOrbits.power_sums": "Theorems.Thm_YangMills_KerrOrbits_power_sums",
+  "YangMills.KerrOrbits.Z_three_mul": "Theorems.Thm_YangMills_KerrOrbits_Z_three_mul",
+  "YangMills.KerrOrbits.Z_three_mul_le": "Theorems.Thm_YangMills_KerrOrbits_Z_three_mul_le",
+  "YangMills.KerrOrbits.Z_three_mul_le_cube": "Theorems.Thm_YangMills_KerrOrbits_Z_three_mul_le_cube",
+  "YangMills.KerrOrbits.p3_nonneg": "Theorems.Thm_YangMills_KerrOrbits_p3_nonneg",
+  "YangMills.KerrOrbits.triple_ge": "Theorems.Thm_YangMills_KerrOrbits_triple_ge",
+  "YangMills.KerrOrbits.triple_le": "Theorems.Thm_YangMills_KerrOrbits_triple_le",
+  "YangMills.KerrOrbits.exp_neg_p": "Theorems.Thm_YangMills_KerrOrbits_exp_neg_p",
+  "YangMills.KerrOrbits.exp_neg_p3": "Theorems.Thm_YangMills_KerrOrbits_exp_neg_p3",
+  "YangMills.KerrOrbits.defect_between": "Theorems.Thm_YangMills_KerrOrbits_defect_between",
+  "YangMills.KerrOrbits.p_le_p3": "Theorems.Thm_YangMills_KerrOrbits_p_le_p3",
+  "RH.HeckeTouch.photon_eigen": "Theorems.Thm_RH_HeckeTouch_photon_eigen",
+  "RH.HeckeTouch.cusp_sq_le": "Theorems.Thm_RH_HeckeTouch_cusp_sq_le",
+  "RH.HeckeTouch.cusp_abs_le": "Theorems.Thm_RH_HeckeTouch_cusp_abs_le",
+  "RH.HeckeTouch.cusp_real_angle": "Theorems.Thm_RH_HeckeTouch_cusp_real_angle",
+  "RH.LatchClose.phi4Witness_sub_Q5": "Theorems.Thm_RH_LatchClose_phi4Witness_sub_Q5",
+  "RH.LatchClose.rieszWeight_nonneg": "Theorems.Thm_RH_LatchClose_rieszWeight_nonneg",
+  "RH.LatchClose.FirstRung.heckeW_two_apply": "Theorems.Thm_RH_LatchClose_FirstRung_heckeW_two_apply",
+  "RH.LatchClose.FirstRung.support_of_side": "Theorems.Thm_RH_LatchClose_FirstRung_support_of_side",
+  "RH.LatchClose.FirstRung.log_four": "Theorems.Thm_RH_LatchClose_FirstRung_log_four",
+  "RH.LatchClose.FirstRung.eq_zero_of_le_four": "Theorems.Thm_RH_LatchClose_FirstRung_eq_zero_of_le_four",
+  "RH.LatchClose.FirstRung.weilForm_zero": "Theorems.Thm_RH_LatchClose_FirstRung_weilForm_zero",
+  "RH.LatchClose.FirstRung.mul_eq_zero_of_far": "Theorems.Thm_RH_LatchClose_FirstRung_mul_eq_zero_of_far",
+  "RH.LatchClose.FirstRung.autocorr_eq_zero_of_far": "Theorems.Thm_RH_LatchClose_FirstRung_autocorr_eq_zero_of_far",
+  "RH.LatchClose.FirstRung.primeComb_eq_zero": "Theorems.Thm_RH_LatchClose_FirstRung_primeComb_eq_zero",
+  "RH.LatchClose.FirstRung.sq_le_of_forall_eps": "Theorems.Thm_RH_LatchClose_FirstRung_sq_le_of_forall_eps",
+  "RH.LatchClose.FirstRung.abs_cos_sub_cosh_le": "Theorems.Thm_RH_LatchClose_FirstRung_abs_cos_sub_cosh_le",
+  "RH.LatchClose.FirstRung.cosTransform_sq_le": "Theorems.Thm_RH_LatchClose_FirstRung_cosTransform_sq_le",
+  "RH.LatchClose.FirstRung.kappa_five": "Theorems.Thm_RH_LatchClose_FirstRung_kappa_five",
+  "RH.LatchClose.FirstRung.kappa_thirteen_halves": "Theorems.Thm_RH_LatchClose_FirstRung_kappa_thirteen_halves",
+  "RH.LatchClose.FirstRung.integral_arch_sin_ge": "Theorems.Thm_RH_LatchClose_FirstRung_integral_arch_sin_ge",
+  "RH.LatchClose.FirstRung.heckeW_two_mul": "Theorems.Thm_RH_LatchClose_FirstRung_heckeW_two_mul",
+  "RH.LatchClose.FirstRung.autocorr_heckeW_two_far": "Theorems.Thm_RH_LatchClose_FirstRung_autocorr_heckeW_two_far",
+  "RH.LatchClose.FirstRung.autocorr_heckeW_two_log_four": "Theorems.Thm_RH_LatchClose_FirstRung_autocorr_heckeW_two_log_four",
+  "RH.LatchClose.FirstRung.primeComb_heckeW_two": "Theorems.Thm_RH_LatchClose_FirstRung_primeComb_heckeW_two",
+  "RH.LatchClose.FirstRung.rung_facts": "Theorems.Thm_RH_LatchClose_FirstRung_rung_facts",
+  "RH.LatchClose.FirstRung.ramanujanAt_two_of_lt_five": "Theorems.Thm_RH_LatchClose_FirstRung_ramanujanAt_two_of_lt_five",
+  "RH.LatchClose.FirstRung.cCoef_eq_zero_first_rung": "Theorems.Thm_RH_LatchClose_FirstRung_cCoef_eq_zero_first_rung",
+  "RH.LatchClose.FirstRung.phi4Lower_eq_zero_first_rung": "Theorems.Thm_RH_LatchClose_FirstRung_phi4Lower_eq_zero_first_rung",
+  "RH.HconvCore.hconv_iff_rh": "Theorems.Thm_RH_HconvCore_hconv_iff_rh",
+  "RH.HconvCore.intertwining_hconv_rh": "Theorems.Thm_RH_HconvCore_intertwining_hconv_rh",
+  "RH.TowerDoors.familyPencil_nonneg": "Theorems.Thm_RH_TowerDoors_familyPencil_nonneg",
+  "RH.TowerDoors.IcosianIwasawa.totalMass_eq": "Theorems.Thm_RH_TowerDoors_IcosianIwasawa_totalMass_eq",
+  "RH.ErgoBand.log_pos'": "Theorems.Thm_RH_ErgoBand_log_pos'",
+  "RH.ErgoBand.line_iff_real_angle": "Theorems.Thm_RH_ErgoBand_line_iff_real_angle",
+  "RH.ErgoBand.eigen_mass_identity": "Theorems.Thm_RH_ErgoBand_eigen_mass_identity",
+  "RH.ErgoBand.page_spectrum_dichotomy": "Theorems.Thm_RH_ErgoBand_page_spectrum_dichotomy",
+  "RH.ErgoBand.tower_ergoregion_empty": "Theorems.Thm_RH_ErgoBand_tower_ergoregion_empty",
+  "RH.ErgoTemp.ergo_sq_eq": "Theorems.Thm_RH_ErgoTemp_ergo_sq_eq",
+  "RH.ErgoTemp.ergo_outside_iff_ramanujan": "Theorems.Thm_RH_ErgoTemp_ergo_outside_iff_ramanujan",
+  "RH.ErgoTemp.ergo_photon": "Theorems.Thm_RH_ErgoTemp_ergo_photon",
+  "RH.GluedGenus.rotationPlanes_two_mul": "Theorems.Thm_RH_GluedGenus_rotationPlanes_two_mul",
+  "RH.GluedGenus.ladder_top": "Theorems.Thm_RH_GluedGenus_ladder_top",
+  "RH.GluedGenus.photon_top_eq_rotationPlanes": "Theorems.Thm_RH_GluedGenus_photon_top_eq_rotationPlanes",
+  "RH.GluedGenus.photon_centre_rotationPlanes": "Theorems.Thm_RH_GluedGenus_photon_centre_rotationPlanes",
+  "RH.GluedGenus.photonEigen_rotationPlanes": "Theorems.Thm_RH_GluedGenus_photonEigen_rotationPlanes",
+  "RH.GluedGenus.rotationPlanes_instances": "Theorems.Thm_RH_GluedGenus_rotationPlanes_instances",
+  "RH.GluedGenus.e8Neighbours_rotationPlanes": "Theorems.Thm_RH_GluedGenus_e8Neighbours_rotationPlanes",
+  "RH.GluedGenus.d16Neighbours_rotationPlanes": "Theorems.Thm_RH_GluedGenus_d16Neighbours_rotationPlanes",
+  "RH.GluedGenus.photonEigen_twelve_rotationPlanes": "Theorems.Thm_RH_GluedGenus_photonEigen_twelve_rotationPlanes",
+  "RH.GluedGenus.extremal_meet_and_photon_centre": "Theorems.Thm_RH_GluedGenus_extremal_meet_and_photon_centre",
+  "RH.PhaseIndependence.algebraicIndependent_subst": "Theorems.Thm_RH_PhaseIndependence_algebraicIndependent_subst",
+  "RH.PhaseIndependence.algebraicIndependent_mul_const": "Theorems.Thm_RH_PhaseIndependence_algebraicIndependent_mul_const",
+  "RH.PhaseIndependence.qbar_of_rat": "Theorems.Thm_RH_PhaseIndependence_qbar_of_rat",
+  "RH.PhaseIndependence.rat_of_qbar": "Theorems.Thm_RH_PhaseIndependence_rat_of_qbar",
+  "RH.PhaseIndependence.algebraicIndependent_rat_mul": "Theorems.Thm_RH_PhaseIndependence_algebraicIndependent_rat_mul",
+  "RH.PhaseIndependence.algebraicIndependent_real_of_complex": "Theorems.Thm_RH_PhaseIndependence_algebraicIndependent_real_of_complex",
+  "RH.PhaseIndependence.transcendental_ofReal_iff": "Theorems.Thm_RH_PhaseIndependence_transcendental_ofReal_iff",
+  "RH.PhaseIndependence.algebraicIndependent_of_le_trdeg": "Theorems.Thm_RH_PhaseIndependence_algebraicIndependent_of_le_trdeg",
+  "RH.PhaseIndependence.isAlgebraic_of_quadratic": "Theorems.Thm_RH_PhaseIndependence_isAlgebraic_of_quadratic",
+  "RH.PhaseIndependence.isAlgebraic_goldenRatio": "Theorems.Thm_RH_PhaseIndependence_isAlgebraic_goldenRatio",
+  "RH.PhaseIndependence.negI_ne_zero": "Theorems.Thm_RH_PhaseIndependence_negI_ne_zero",
+  "RH.PhaseIndependence.coe_negI": "Theorems.Thm_RH_PhaseIndependence_coe_negI",
+  "RH.PhaseIndependence.goldenRatio_eq_two_cos": "Theorems.Thm_RH_PhaseIndependence_goldenRatio_eq_two_cos",
+  "RH.PhaseIndependence.exp_pi_div_five_pow_ten": "Theorems.Thm_RH_PhaseIndependence_exp_pi_div_five_pow_ten",
+  "RH.PhaseIndependence.log_goldenRatio_pos": "Theorems.Thm_RH_PhaseIndependence_log_goldenRatio_pos",
+  "RH.PhaseIndependence.exp_log_goldenRatio_complex": "Theorems.Thm_RH_PhaseIndependence_exp_log_goldenRatio_complex",
+  "RH.PhaseIndependence.euler_bridge": "Theorems.Thm_RH_PhaseIndependence_euler_bridge",
+  "RH.PhaseIndependence.real_add_imag_eq_zero": "Theorems.Thm_RH_PhaseIndependence_real_add_imag_eq_zero",
+  "RH.PhaseIndependence.golden_twist_linearIndependent": "Theorems.Thm_RH_PhaseIndependence_golden_twist_linearIndependent",
+  "RH.PhaseIndependence.golden_twist_of_logIndependence": "Theorems.Thm_RH_PhaseIndependence_golden_twist_of_logIndependence",
+  "RH.PhaseIndependence.algebraicIndependent_add_pair": "Theorems.Thm_RH_PhaseIndependence_algebraicIndependent_add_pair",
+  "RH.PhaseIndependence.transcendental_e_add_pi_of_ePi": "Theorems.Thm_RH_PhaseIndependence_transcendental_e_add_pi_of_ePi",
+  "RH.PhaseIndependence.transcendental_log_goldenRatio_of_schanuel": "Theorems.Thm_RH_PhaseIndependence_transcendental_log_goldenRatio_of_schanuel",
+  "RH.PhaseIndependence.one_log_pi_linearIndependent": "Theorems.Thm_RH_PhaseIndependence_one_log_pi_linearIndependent",
+  "RH.PhaseIndependence.log_pi_e_of_schanuel": "Theorems.Thm_RH_PhaseIndependence_log_pi_e_of_schanuel",
+  "RH.PhaseIndependence.golden_e_linearIndependent": "Theorems.Thm_RH_PhaseIndependence_golden_e_linearIndependent",
+  "RH.PhaseIndependence.golden_e_of_schanuel": "Theorems.Thm_RH_PhaseIndependence_golden_e_of_schanuel",
+  "RH.PhaseIndependence.goldenRatio_rpow_e": "Theorems.Thm_RH_PhaseIndependence_goldenRatio_rpow_e",
+  "RH.PhaseIndependence.phi_rpow_e_of_schanuel": "Theorems.Thm_RH_PhaseIndependence_phi_rpow_e_of_schanuel",
+  "RH.PhaseIndependence.transcendental_phi_rpow_e": "Theorems.Thm_RH_PhaseIndependence_transcendental_phi_rpow_e",
+  "RH.PhaseIndependence.exp_angle_quadratic": "Theorems.Thm_RH_PhaseIndependence_exp_angle_quadratic",
+  "RH.PhaseIndependence.exp_angle_mem_qbar": "Theorems.Thm_RH_PhaseIndependence_exp_angle_mem_qbar",
+  "RH.PhaseIndependence.heckeAngle_spec": "Theorems.Thm_RH_PhaseIndependence_heckeAngle_spec",
+  "RH.PhaseIndependence.golden_matter_angles": "Theorems.Thm_RH_PhaseIndependence_golden_matter_angles",
+  "RH.PhaseIndependence.holonomy_of_logIndependence": "Theorems.Thm_RH_PhaseIndependence_holonomy_of_logIndependence",
+  "RH.PhaseIndependence.relation_iff_multiplicative": "Theorems.Thm_RH_PhaseIndependence_relation_iff_multiplicative",
+  "RH.GluedGenus.golden_roots": "Theorems.Thm_RH_GluedGenus_golden_roots",
+  "RH.GluedGenus.golden_swap": "Theorems.Thm_RH_GluedGenus_golden_swap",
+  "RH.GluedGenus.goldenConj_eq_two_cos": "Theorems.Thm_RH_GluedGenus_goldenConj_eq_two_cos",
+  "RH.GluedGenus.golden_two_cos": "Theorems.Thm_RH_GluedGenus_golden_two_cos",
+  "RH.GluedGenus.isSquare_zmod_five": "Theorems.Thm_RH_GluedGenus_isSquare_zmod_five",
+  "RH.GluedGenus.isSquare_natCast_zmod_five": "Theorems.Thm_RH_GluedGenus_isSquare_natCast_zmod_five",
+  "RH.GluedGenus.five_isSquare_iff": "Theorems.Thm_RH_GluedGenus_five_isSquare_iff",
+  "RH.GluedGenus.frob_golden": "Theorems.Thm_RH_GluedGenus_frob_golden"
+ }
 }

@@ -883,6 +883,15 @@ all places, the product formula used as a bound:
 
 ## Route
 
+**In the tree (2026-12-13; Tom: "no move from intake in the theory everything", "lets start wrapping up and getting
+everything commited and into the dag").** Units 64 and 65 (`scripts/pipeline/units/unit6{4,5}.spec.json`) file every
+Lean file of this folder and the 49 intake modules they import. Each module is `Vendor/<MonDD>/<Module>`, every theorem is
+a `Theorems/Thm_*` statement with a `Solutions/S_*` proof, and the definitions it uses are in `Definitions/Def_U64_*` and
+`Def_U65_*`; the descent imports grh-compact from `Ports/GrhCompact`. 518 statements: 516 on the standard axioms from the
+tree (`axioms_units64_65.out`); the 2 open are HeckeMatch's (G) `geomFibreCount` and its target, and HeckeMatch's (L4)
+applies `RH.GluedGenus.exists_primeHeckeSet_injective_cosets`. Other sessions import the names by
+`Theorems.Thm_<id>` and `Definitions.Def_U64_<Module>`.
+
 **On the map (2026-12-13; Tom: "why are these scratch and not incroporating into the the dag").** The folder is in `scripts/intake_modules.tsv`. That covers its 21 modules and the 120 intake modules it imports and that were not listed: grh-compact's 80-file Chebotarev port, the `flt_ramanujan`/`brandt_ramanujan` chain, `rank16_holonomy`, `phase_independence`, `KerrOrbits`, `HeckeTouch`/`ErgoBand`/`ErgoTemp` and `Octavians`. `scripts/intake_graph.py graph` read the theorem-bearing ones into `dag/intake_graph.jsonl` (412 rows added, none lost), and `scripts/viewer.py` drew them. `dag/STATE.md` §5 has the folder's row: what is proved, and the open inputs as attack points. The `Theorems/`, `Solutions/` and `Vendor/` filing (Prove2me, `scripts/pipeline/file_unit.py`, `vendor.py`) is not done: CLAUDE.md allows it only on Tom's word.
 
 

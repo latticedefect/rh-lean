@@ -1,0 +1,10 @@
+-- GENERATED from intake/raw/plans_2026-11-07/weil_positivity/HeckeMatch.lean@221d40752 :: HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom
+-- (vendored: the proof is the theorem HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom_vendored, compiled once in module Vendor.Nov07.HeckeMatch).
+-- Generator: scripts/pipeline/vendor.py unit64. Do not edit; regenerate.
+import Vendor.Nov07.HeckeMatch
+
+namespace P2MW.S_HeckeMatch_ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom
+
+theorem solution : type_of% @HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom_vendored := @HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom_vendored
+
+end P2MW.S_HeckeMatch_ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom
