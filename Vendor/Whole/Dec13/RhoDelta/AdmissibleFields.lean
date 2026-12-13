@@ -1,5 +1,9 @@
-import IndexTwo
-import Cyclotomic16
+import Vendor.Dec12.IndexTwo
+import Theorems.Thm_RH_GluedGenus_index_galE
+import Theorems.Thm_RH_GluedGenus_isOpen_galE
+import Theorems.Thm_RH_GluedGenus_sqrtNeg_sq
+import Theorems.Thm_RH_GluedGenus_frob_rootOfUnity
+import Vendor.Dec13.Cyclotomic16
 
 /-!
 # What grh-compact's fields see of `Gal(ℚ̄/ℚ)`

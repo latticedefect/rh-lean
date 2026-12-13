@@ -72,8 +72,11 @@ representation", as `glued_genus/NOTES.md` has it.
 
 ## What is proved (`AdmissibleFields.lean`, 13 theorems, all `[propext, Classical.choice, Quot.sound]`)
 
-Compiled by `build.sh` against the glued genus's modules (`IndexTwo`, `Cyclotomic16` and their imports in
-`.lake/glued_genus_scratch/`). It does not import the port. `AdmissibleFields.out` holds the axiom lines.
+In the tree at `Vendor/Whole/Dec13/RhoDelta/AdmissibleFields.lean` (module `Vendor.Whole.Dec13.RhoDelta.AdmissibleFields`),
+built by `lake build` on unit 64's modules (`Vendor.Dec12.IndexTwo`, `Vendor.Dec13.Cyclotomic16` and the statements
+`index_galE`, `isOpen_galE`, `sqrtNeg_sq`, `frob_rootOfUnity` in `Theorems/`). It does not import the port. The
+`#print axioms` lines at its end print the axiom lines in the build; `AdmissibleFields.out` holds those of the earlier
+intake compile.
 
 | theorem | statement |
 |---|---|
@@ -112,7 +115,8 @@ the hours of builds the port still needs. Options:
 
 | file | role |
 |---|---|
-| `AdmissibleFields.lean`, `.out` | the 13 theorems above |
+| `AdmissibleFields.out` | the 13 theorems' axiom lines from the intake compile; the Lean is in the tree, `Vendor/Whole/Dec13/RhoDelta/AdmissibleFields.lean` |
+| (in the tree) `Vendor/Whole/Dec13/RhoDelta/Fabric.lean` | the fabric, 20 theorems (section "`Fabric.lean`, in the tree") |
 | `build.sh` | compiles `AdmissibleFields.lean`; says how to run the port |
 | `grh_port/src/` | the 423 copied modules (20 `-- PORT:` lines) |
 | `grh_port/MANIFEST.sha256`, `LICENSE`, `NOTICE`, `ATTRIBUTION.md` | provenance |
@@ -184,64 +188,64 @@ empty now. Its files are in the tree.
   `Definitions.Def_U64_Rank16Defs`. The Vendor modules import these.
 - The names are listed in the glued-genus session's `unit64_module_map.md` (side-session notes).
 
-**This waits for unit 64's commit.** At the handoff, `Vendor/Dec12/*`, `Vendor/Dec13/{Cyclotomic16,Rank16*}`, the
-`Definitions/Def_U64_*` files and the unit's `Theorems/` files are untracked. The glued-genus session is building them,
-and `IndexTwo`, `Cyclotomic16` and `E8Holonomy` have no `.olean` yet. Once the commit lands:
-1. Move the file.
-2. Run `sh scripts/mk_roots.sh` and stage only its own `Vendor.lean` line (`git show :Vendor.lean` → edit →
-   `git hash-object -w` → `git update-index --cacheinfo`).
-3. Build `lake build Vendor.Whole.Dec13.RhoDelta.AdmissibleFields`.
-4. Add a row to `scripts/intake_modules.tsv`, and an `Axioms.lean` here for its 13 theorems.
-5. Update `dag/backlog.tsv` row 949.
+**Moved** after unit 64's commit (0f170d508), with the import lines above and nothing else changed, by `mv` (the file was
+committed only in intake). Built with `lake build Vendor.Whole.Dec13.RhoDelta.AdmissibleFields` (one unbuilt module in its
+closure). It has a row in `scripts/intake_modules.tsv`, and `dag/backlog.tsv` row 949 points at it.
 
 `RH.RhoDelta` already has its area in `scripts/viewer.py`. The `#print axioms` lines at the end of the file are part of it
 (`Vendor/Dec12/E8Holonomy.lean` has them too).
 
-### `Fabric.lean`: the brief as understood, not started
+### `Fabric.lean`, in the tree
 
-Tom's picture: each prime is a tiny black hole, and the Galois representation is the fabric. The file goes to
-`Vendor/Whole/Dec13/RhoDelta/Fabric.lean`, in `namespace RH.RhoDelta`. Requirements: standard axioms, no `sorry`, one commit.
-Its final report gives the theorems, the axiom lines and the commit hash.
+`Vendor/Whole/Dec13/RhoDelta/Fabric.lean` (module `Vendor.Whole.Dec13.RhoDelta.Fabric`, `namespace RH.RhoDelta`), 20
+theorems, all `[propext, Classical.choice, Quot.sound]` (its `#print axioms` lines, in the build of
+`lake build Vendor.Whole.Dec13.RhoDelta.Fabric`). Tom's picture: each prime is a tiny black hole, and the Galois
+representation is the fabric weaving them. It reuses the record's Kerr dictionary and defines none of it
+(`RH.KerrComplexTime.rp`, `rm`, `D`, `kp`; `RH.Bootstrap.Kerr.rung_horizons`; `RH.TouchStep.touch`;
+`RH.ErgoTemp.ergo_outside_iff_ramanujan`, `surface_gravity_extremal`; `RH.HeckeTouch.photon_eigen`, `photon_at_touch`,
+`cusp_sq_le`; `RH.KerrOfRH.kerrPicture`).
 
-Reuse the record's Kerr dictionary; redefine none of it. Where each piece is:
-- `RH.ErgoTemp.ergo_outside_iff_ramanujan`: `Theorems.Thm_RH_ErgoTemp_ergo_outside_iff_ramanujan`. Committed, no `.olean` yet.
-- `RH.HeckeTouch.photon_at_touch`: `Vendor.Nov22.HeckeTouch`. Built.
-- `RH.KerrComplexTime.ergo_touch`, with `rp` and `rm`: `Vendor.Whole.Nov07.KerrComplexTime`. Built.
-- `RH.TouchStep.touch`: `Vendor.Whole.Nov16.TouchStep`. Built. Its definition is `log (rp M a / rm M a) / 2` with
-  `M = D/4` and `a = √(D−1)/2`.
-- `RH.GluedGenus.toHalfStepFamily`: `Definitions.Def_U64_GenusHalfStep`. Built.
-- `KerrPicture` is in `intake/raw/plans_2026-11-20/kerr_of_rh/KerrOfRH.lean`, not in the tree. Using it means moving that
-  file first (its imports are tree modules). Four intake files import it as `KerrOfRH`.
+**The black hole at `p`.** A gluing eigenvalue `λ` at a prime with ward number `q` is the Kerr hole of mass `λ/4` and spin
+`√q/2`.
+- `horizons_sum`, `hole_disc_sq`, `hole_frobenius`: its doubled horizons sum to `λ`; when `λ² ≥ 4q` they are the roots of
+  `X² − λX + q`, the Frobenius pair.
+- `horizons_meet_iff`: its horizons meet (`r₊ = r₋`) exactly when `λ² ≤ 4q`. This is "its touch is Ramanujan".
+- `hole_frobenius_meet`: there the Frobenius pair is `α, ᾱ` with `Re α = 2r₊` and `|α| = √q`, twice the spin.
+- `hole_cold_of_meet`: there `κ₊ = 0`.
+- `horizons_meet_iff_ergo`: the same condition as the record's reading of `λ` on the prime's hole (mass `(q + 1)/4`):
+  its ergosurface at polar cosine `λ/(2√q)` lies at or outside the outer horizon.
+- `photon_hole`: the photon `λ = q + 1` is the prime's hole, horizons `q/2` and `½`, doubled `q` and `1`, apart.
+- `genus_hole`: on any glued genus with ward `q > 1` and reciprocity at `p`, the photon has eigenvalue `4M`, its doubled
+  horizons are `1, q`, `q + 1 = 2√q cosh(touch(q + 1))`; and under the half-step family's Ramanujan bound every photon-free
+  eigenvalue's horizons meet.
+- `rank16_holes`: the rank-16 genus's 1800 at 2 on `q = 32894` has horizons apart (the genus's own yardstick); `τ(2)` and
+  `τ(3)` on `q = p¹¹` have them met.
 
-The plan, by the brief's items:
-1. **The tiny black hole at `p`.** Take the genus's gluing at `p` with ward number `q` (every class has `q + 1`
-   neighbours) and a gluing eigenvalue `λ`. The hole is the Kerr hole of rung `q + 1`: mass `(q+1)/4`, spin `√q/2`, polar
-   cosine `λ/(2√q)`.
-   - "Black" means the ergosurface stays outside the polar one. By `ergo_outside_iff_ramanujan`, that holds iff `λ² ≤ 4q`.
-   - The constants' eigenvalue `q + 1` (the photon) sits at the touch: `photon_at_touch` applied to
-     `toHalfStepFamily G p q hward hbal`. With `ergo_touch`, that is where the ergosurfaces close.
-   - A checkable pair: the rank-16 hole at 2 is torn by the genus's own yardstick, since `1800² > 4·32894`
-     (`not_ramanujan_rank16_two`, `Vendor.Dec12.GenusHalfStep`). Its cusp part `τ(2) = −24` (`tau_two`) gives
-     `λ = τ(2)/2⁵`, with `λ² = 9/16 ≤ 8`, so that hole is black.
-2. **`Fabric G ↔ GlobalHolonomy G`.** `WovenAt ρ a p`: every Frobenius element at `p` has trace `a p`. `Fabric G`: every
-   eigen-system has a continuous `ℓ`-adic `ρ` woven at every prime outside a finite set. As stated, this is
-   `GlobalHolonomy` unfolded (`HasGaloisRep`), so the iff is definitional. Say so.
-3. **Rank 8 woven everywhere:** `globalHolonomy_rank8` (`Theorems.Thm_RH_GluedGenus_globalHolonomy_rank8`, unit 64)
-   through item 2.
-4. **Rank 16.**
-   - `WovenAt5040 ρ S`: woven to `τ(p)` at every prime `p ≡ 1 (mod 5040)` outside `S`.
-   - The content to prove: this equals being woven at every Frobenius element of `Gal(ℚ̄/ℚ(ζ₅₀₄₀))` over a prime outside
-     `S ∪ {2,3,5,7}`. The tools are `frob_of_fixes_root5040` and `frob_fixes_primitiveRoot_iff`.
-   - 2, 3, 5, 7 appear only because they divide 5040 (ramified), not because the representations see them. That such a
-     `ρ` exists over `E` would need the `Δ → U(2)` transfer node with grh-compact; it is not proved.
-   - **The tear:** `deligneDelta_twist`. `ρ ⊗ χ₋₃` is woven at the same primes `≡ 1 (mod 5040)`, with traces `−τ(p)` at
-     `p ≡ 2 (mod 3)`.
-   - **The mend, one node:** at the primes `p ≢ 1 (mod 5040)` outside `S`, the Euclidean `τ(p)` equals the Galois trace.
-   - The tear and the mend together are equivalent to `DeligneDelta ℓ`. The full rank-16 fabric follows through
-     `globalHolonomy_rank16_of_count` (`Theorems.Thm_RH_GluedGenus_globalHolonomy_rank16_of_count`: `WardBalanced16`,
-     `CountCL`, `DeligneDelta ℓ`).
-   - State plainly that the node is `DeligneDelta` at the primes `≢ 1 (mod 5040)` (option 4 above).
-5. Correct the rho_delta row of `dag/STATE.md`.
+**The Kerr picture on the holes** (Tom: "wire the kerr picture into the fabric"). `RH.KerrOfRH.kerrPicture` is now
+unconditional (`#print axioms`: `[propext, Classical.choice, Quot.sound]`, from the root through OpenAI's ERH port).
+- `zero_holes_met`: for every nontrivial zero `s` of `ζ` and every base `p > 1`, `λ = p^s + p^{1−s}` is real, its hole
+  (spin `√p/2`) has horizons met, `X² − λX + p = (X − p^s)(X − p^{1−s})`, and `‖p^s‖ = ‖p^{1−s}‖ = √p`. The zeros are
+  holes at the touch with their Frobenius pair on the spin circle.
+- `photon_lam`: `p⁰ + p¹ = p + 1`: the photon is the same family at `s = 0`, horizons apart.
 
-Fabric needs unit 64 built and the move above done first. Write it only then, straight into the tree: an uncompiled file in
-`Vendor/` would be picked up by `mk_roots.sh` and by `lake build Vendor`.
+**The fabric.**
+- `WovenAt ρ a p`: every Frobenius element at `p` has trace `a p`. `Fabric G`: every eigen-system woven by one continuous
+  `ℓ`-adic representation at every prime outside a finite set.
+- `fabric_iff_globalHolonomy`: `Fabric G ↔ GlobalHolonomy G` by `Iff.rfl`. `Fabric` is `GlobalHolonomy` with
+  `HasGaloisRep` unfolded; the iff is definitional.
+- `fabric_rank8`: rank 8 is woven (`globalHolonomy_rank8`). `photon16_woven`: the rank-16 photon is woven with no
+  hypothesis (`hasGaloisRep_N16` on `cyclotomicAt`).
+
+**Rank 16: over `ℚ(ζ₅₀₄₀)`, the tear, the mend.**
+- `WovenAt5040 ρ S`: woven to `τ(p)` at every prime `p ≡ 1 (mod 5040)` outside `S`. `wovenAt5040_iff`: the same as
+  every Frobenius element fixing a primitive 5040th root of unity, over a prime outside `S ∪ {2, 3, 5, 7}`, having trace
+  `τ(p)`. 2, 3, 5, 7 enter because they divide 5040, not because a representation sees them. That such a `ρ` exists
+  (grh-compact plus a `Δ → U(2)` transfer) is not proved.
+- `tear`: if `ρ` is continuous and `WovenAt5040 ρ S`, then `ρ ⊗ χ₋₃` is continuous and `WovenAt5040` too, and has trace
+  `−tr ρ(σ)` at every Frobenius element over `p ≡ 2 (mod 3)`.
+- `Mend ρ S`: woven to `τ(p)` at every prime `p ≢ 1 (mod 5040)` outside `S`. `deligneDelta_iff_mend`:
+  `DeligneDelta ℓ ↔ ∃ ρ S, continuous ∧ WovenAt5040 ρ S ∧ Mend ρ S`.
+- `fabric_rank16`: `WardBalanced16`, `CountCL`, a continuous `ρ` with `WovenAt5040` and `Mend` give
+  `Fabric (rank16 nbrOdd)` (through `globalHolonomy_rank16_of_count`).
+- **The node is `Mend`, and it is `DeligneDelta` at the primes `p ≢ 1 (mod 5040)`** (option 4 above): naming it reduces
+  little. The other inputs of `fabric_rank16` are the genus's count (`CountCL`, cited) and a `ρ` woven over `ℚ(ζ₅₀₄₀)`.
