@@ -1,4 +1,4 @@
-import Compare
+import Vendor.Whole.Dec13.AlpogeStatements.Compare
 import KerrOfRH
 
 /-!

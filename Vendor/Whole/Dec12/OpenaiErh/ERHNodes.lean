@@ -54,10 +54,6 @@ applied from the `OAIPort` library. Not on a route to our roots. -/
 theorem artinCriticalStrip_of_criticalLine (h : CriticalLine) : ArtinCriticalStrip :=
   OAI.NumberTheory.ExtendedRiemannHypothesis.artinCriticalStrip_of_criticalLine h
 
-/-- Open node: `HeckeOfDirichlet`, the Dirichlet–Hecke correspondence over `ℚ` in the form the door to
-`DirichletCriticalLine` needs. -/
-theorem heckeOfDirichlet : HeckeOfDirichlet := by sorry
-
 section Main
 
 open scoped Classical

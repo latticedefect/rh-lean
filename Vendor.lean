@@ -3133,14 +3133,18 @@ import Vendor.Whole.Dec12.OpenaiErh.ConstructionE8
 import Vendor.Whole.Dec12.OpenaiErh.CountJoin
 import Vendor.Whole.Dec12.OpenaiErh.DoublingChain
 import Vendor.Whole.Dec12.OpenaiErh.ERHDefs
+import Vendor.Whole.Dec12.OpenaiErh.ERHDoors
+import Vendor.Whole.Dec12.OpenaiErh.ERHNodes
 import Vendor.Whole.Dec12.OpenaiErh.ExcessJoin
 import Vendor.Whole.Dec12.OpenaiErh.FrobTorus
 import Vendor.Whole.Dec12.OpenaiErh.GmJoin
+import Vendor.Whole.Dec12.OpenaiErh.GoldenDoor
 import Vendor.Whole.Dec12.OpenaiErh.Isometry32
 import Vendor.Whole.Dec12.OpenaiErh.LevelJoin
 import Vendor.Whole.Dec12.OpenaiErh.ManySiteLevelZ
 import Vendor.Whole.Dec12.OpenaiErh.ManySitePrice
 import Vendor.Whole.Dec12.OpenaiErh.OneSitePrice
+import Vendor.Whole.Dec12.OpenaiErh.RootCheck
 import Vendor.Whole.Dec12.OpenaiErh.Rung32
 import Vendor.Whole.Dec12.OpenaiErh.Split32
 import Vendor.Whole.Dec13.AlpogeStatements.AbcInequalityFields
@@ -3152,6 +3156,7 @@ import Vendor.Whole.Dec13.AlpogeStatements.BombieriLangConjecture
 import Vendor.Whole.Dec13.AlpogeStatements.BombieriLangHeights
 import Vendor.Whole.Dec13.AlpogeStatements.BombieriLangHypersurface
 import Vendor.Whole.Dec13.AlpogeStatements.ClassGroupsAndFields
+import Vendor.Whole.Dec13.AlpogeStatements.Compare
 import Vendor.Whole.Dec13.AlpogeStatements.DedekindConjecture
 import Vendor.Whole.Dec13.AlpogeStatements.EffectiveFaltings
 import Vendor.Whole.Dec13.AlpogeStatements.EffectiveFaltingsCosets

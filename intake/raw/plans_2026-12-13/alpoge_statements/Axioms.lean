@@ -40,6 +40,7 @@ import Vendor.Whole.Dec13.AlpogeStatements.UniformMordellCountSharp
 import Vendor.Whole.Dec13.AlpogeStatements.VojtaConjecture
 import Vendor.Whole.Dec13.AlpogeStatements.ZilberPinkConjecture
 import Vendor.Whole.Dec13.AlpogeStatements.ZilberPinkHeights
+import Vendor.Whole.Dec13.AlpogeStatements.Compare
 
 #print axioms Alpoge.AbcInequalityFields.Statement
 #print axioms Alpoge.AbcInequalityRationals.Statement
@@ -82,3 +83,9 @@ import Vendor.Whole.Dec13.AlpogeStatements.ZilberPinkHeights
 #print axioms Alpoge.VojtaConjecture.Statement
 #print axioms Alpoge.ZilberPinkConjecture.Statement
 #print axioms Alpoge.ZilberPinkHeights.Statement
+#print axioms RH.AlpogeStatements.criticalLine_of_alpoge
+#print axioms RH.AlpogeStatements.riemannHypothesis_of_alpoge
+#print axioms RH.AlpogeStatements.eq_of_eq_on_re_gt_one
+#print axioms RH.AlpogeStatements.noZeroRightOfOne_of_alpoge
+#print axioms RH.AlpogeStatements.alpoge_of_criticalLine
+#print axioms RH.AlpogeStatements.alpoge_iff

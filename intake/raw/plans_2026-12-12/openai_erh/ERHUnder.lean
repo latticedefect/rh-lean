@@ -1,5 +1,5 @@
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine
-import ERHDoors
+import Vendor.Whole.Dec12.OpenaiErh.ERHDoors
 
 /-!
 # Under OpenAI's Theorem 1.1: their four inputs as nodes

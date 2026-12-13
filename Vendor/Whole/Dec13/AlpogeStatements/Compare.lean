@@ -1,5 +1,5 @@
 import Vendor.Whole.Dec13.AlpogeStatements.ExtendedRiemannHypothesis
-import ERHDoors
+import Vendor.Whole.Dec12.OpenaiErh.ERHDoors
 
 /-!
 # Alpöge's ERH against OpenAI's and against our RH root

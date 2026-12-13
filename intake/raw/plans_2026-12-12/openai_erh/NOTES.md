@@ -28,7 +28,7 @@ This follows Tom's rule for outside proofs:
 
 ## In the tree (2026-12-13)
 
-Seventeen files moved raw (`git mv`, CLAUDE.md "The loop") to `Vendor/Whole/Dec12/OpenaiErh/<File>.lean`, modules
+Seventeen files (then four more, below) moved raw (`git mv`, CLAUDE.md "The loop") to `Vendor/Whole/Dec12/OpenaiErh/<File>.lean`, modules
 `Vendor.Whole.Dec12.OpenaiErh.<File>`, names unchanged: `ERHDefs`, `AlpoLevel`, `ConstructionA`, `CountJoin`, `LevelJoin`,
 `GmJoin`, `OneSitePrice`, `ManySitePrice`, `ManySiteLevelZ`, `ExcessJoin`, `CodeTensor`, `DoublingChain`, `FrobTorus`,
 `ConstructionE8`, `Rung32`, `Split32`, `Isometry32`. Only import lines changed: bare names became tree names; OpenAI's
@@ -42,10 +42,15 @@ every theorem's axioms from the tree (`AxiomsTree.out`, run with `lake env lean`
 (`OAI.NumberTheory.ExtendedRiemannHypothesis.Rational`, `…LFunction.EulerFactors`), not a copy of their text: the copies
 were different types from the port's, so the port's theorems could not close the nodes by `exact` (rho-delta's point).
 
+Then (2026-12-13, after rho-delta closed three of `ERHNodes`' nodes from the port, 85917352f): `ERHNodes`, `ERHDoors`,
+`GoldenDoor` and `RootCheck` moved into the tree too. The one node the port does not supply, `heckeOfDirichlet`, is split out
+into `HeckeOfDirichletNode.lean` here (still `by sorry`); in the tree `dirichletCriticalLine_of_nodes` and
+`generalizedRH_of_nodes` take `HeckeOfDirichlet` as hypothesis, and `RootCheck` imports the tree's GRH root
+(`Theorems.Thm_RH_generalized_riemann_hypothesis`) in place of the scratch `RootGRH`. `RH.OpenAIERH.riemannHypothesis :
+RiemannHypothesis` is on `[propext, Classical.choice, Quot.sound]` from the tree (`AxiomsTree.out`).
+
 Still here, and why:
-- `ERHNodes` holds four `by sorry` nodes (`dedekindZeta_criticalLine`, `heckeCriticalStrip_of_criticalLine`,
-  `artinCriticalStrip_of_criticalLine`, `heckeOfDirichlet`); `ERHDoors` and `GoldenDoor` apply them and `RootCheck` imports
-  `ERHDoors`. The rho-delta session closes the nodes from the port's theorems; then these four move.
+- `HeckeOfDirichletNode.lean`: the open node and its application `generalizedRH_of_node`.
 - `ERHUnder` holds the four input nodes of OpenAI's Theorem 1.1; the rho-delta session closes and moves it.
 - `build.sh` and `port_layer.py` were the scratch build; they are superseded (no scratch builds).
 
