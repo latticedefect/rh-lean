@@ -253,7 +253,7 @@ The theorems:
 **Not proved here.**
 - That the code at `m = 3` is the quadratic-residue code on the 8 points of `P¹(F₇)`. This is the record's
   `RH.TwoSheets.qr7_eq_cube`, not imported.
-- That its Construction A is E8. This is literature; the record has the sheets (`hamming_swap`).
+- That its Construction A is E8 is now proved: `ConstructionE8.constructionA_e8`, below.
 - That the two sides separate at `m = 5`. Only a quick test (`scratch/mersenne_chain.py`).
 
 ### The Frobenius inversion doubles the torus (`FrobTorus.lean`; same request)
@@ -266,3 +266,19 @@ cyclic nonsplit torus `S`, inverts every element of `S`, and `S ⊔ ⟨w⟩` has
 - `photon_frob_torus`: `q = 3`, torus 2, doubled 4.
 - `e8_frob_torus`: `q = 7`, torus 4, doubled 8.
 - `fact_prime_three`, `fact_prime_seven`: the instances `3, 7` prime.
+
+### E8 from the code (`ConstructionE8.lean`; Tom: "Prove E8 from the code")
+
+No `sorry`; all 12 theorems are on `[propext, Classical.choice, Quot.sound]` (`ConstructionE8.out` empty). The five finite
+checks are `decide +kernel`, run by the kernel.
+- `rmWord`, `rmCode`: the rung-3 code, words `x ↦ a·x + b` on the 8 points of the 3-bit cube, as a `ZMod 2`-submodule.
+  `RM(1, 3)`.
+- `code_row_word`: row `a` of `CodeTensor`'s `code ℚ 3` is `−1` exactly where the word `(a, 0)` is `1`.
+- `cA`: Construction A, the integer vectors whose reduction mod 2 is a word.
+- `rootB`: eight vectors of `cA` (`rootB_mem`; `scratch/e8_basis.py` found them as simple roots).
+- `gram_rootB`: their dot products are `2 · CartanMatrix.E₈`, Mathlib's Cartan matrix of E8.
+- `e8Inv_mul`, `rootB_recon`: `E₈` has an integral inverse, and `rootBᵀ E₈⁻¹ rootB = 2`.
+- `self_orth`, `even_dot`: the code is self-orthogonal, so vectors of `cA` have even dot products.
+- `phi_mem`, `phi_injective`, `phi_surjective`: the eight vectors are a basis of `cA`.
+- `gram_phi`, `constructionA_e8`: `cA` with half the dot product is isometric to `ℤ⁸` with the form `E₈`. `det E₈ = 1`
+  (Mathlib's `CartanMatrix.E₈_det`), so the lattice is even and unimodular.

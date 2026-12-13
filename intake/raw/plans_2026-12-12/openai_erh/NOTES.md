@@ -41,7 +41,7 @@ This follows Tom's rule for outside proofs:
 | `ERHDoors.lean` | the ideals and primes of `𝓞 ℚ` (`cardinality_ideals_rat`, `dedekindZeta_rat`, `absNorm_prime`, `primeEquiv`); doors (a), Hecke → Dirichlet, (b), Dirichlet → RH, Masullo at every `K`; the doors applied to the nodes | `ERHDoors.out`: empty |
 | `GoldenDoor.lean` | door (c) at `RH.GoldenResidue.K` | `GoldenDoor.out`: empty |
 | `RootCheck.lean` | door (b) typed by `type_of% @RH.generalized_riemann_hypothesis` | `RootCheck.out`: empty |
-| `Axioms.out` | `#print axioms` for every theorem of the folder (99) | 83 on `[propext, Classical.choice, Quot.sound]`; the 8 nodes (`ERHNodes`, `ERHUnder`) and their 8 applications add `sorryAx` |
+| `Axioms.out` | `#print axioms` for every theorem of the folder (111) | 95 on `[propext, Classical.choice, Quot.sound]`; the 8 nodes (`ERHNodes`, `ERHUnder`) and their 8 applications add `sorryAx` |
 | `scratch/` | quick tests: `ratzeta_try.lean`, `eulerfactors_port_try.lean` (their definitions compile as is), `hecke_door_try.lean` | — |
 | `ERHUnder.lean` | their four inputs of Theorem 1.1 as nodes; their `critical_line_of_comparison` to our `CriticalLine` and to RH | `ERHUnder.out`: the four `sorry` warnings |
 | `port_layer.py` | compiles their 40-module statement layer from `sources/lean` on our pin (three `-- PORT:` edits) | their modules under `.lake/openai_erh_scratch/oai/` |
@@ -49,6 +49,7 @@ This follows Tom's rule for outside proofs:
 | `OneSitePrice`, `ManySitePrice`, `ManySiteLevelZ` | LevelZ in their tensor prices (`NODES.md`) | each `.out` empty |
 | `CodeTensor` | the code chain `RM(1, n)` as the `n`-th tensor power of the `ℤ/2` hole, priced (`NODES.md`) | `.out` empty |
 | `DoublingChain` | the doubling Z₂ → E8: Kerr rung horizons as the Frobenius pair, ergosphere, flip, code (`NODES.md`) | `.out` empty |
+| `ConstructionE8` | E8 from the rung-3 code: Construction A of `RM(1, 3)` isometric to `ℤ⁸` with `CartanMatrix.E₈` (`NODES.md`) | `.out` empty |
 | `FrobTorus` | the record's Huppert II.8.4 (Dickson port, compiled as module `Dickson`) at the rungs `q = 2^m − 1`: the Frobenius inversion doubles the torus to `D` (`NODES.md`) | `.out` empty |
 | `ARITHMETIC_BOUND.md`, `reading/` | their `ArithmeticBound` proof read in four parts, set against these files | — |
 
@@ -485,7 +486,8 @@ Hamming, Golay, Reed, Construction A, gluing, doubling, Leech, black hole).
   - `m = 1`: the extremal hole, pair `{1, 1}`.
   - `m = 2`: the photon rung, `p = 3`, D4.
   - `m = 3`: the E8 rung, `p = 7`. There the quadratic-residue code on `P¹(F₇)`, the Frobenius side, is the cube code, the
-    doubling side (`qr7_eq_cube`). Its Construction A is E8.
+    doubling side (`qr7_eq_cube`). Its Construction A is E8, proved in Lean (`ConstructionE8.constructionA_e8`: isometric to
+    `ℤ⁸` with Mathlib's Cartan form `CartanMatrix.E₈`, determinant 1; Tom: "Prove E8 from the code").
 - **The Frobenius inversion doubles to the rung** (`FrobTorus.lean`, standard axioms). It applies the Huppert theorem above
   at `q = 2^m − 1` prime. The torus has `2^{m−1}` elements, and the inversion doubles it to exactly `2^m = q + 1 = D`.
   - `photon_frob_torus`: at `q = 3` the doubled group has 4 elements.
