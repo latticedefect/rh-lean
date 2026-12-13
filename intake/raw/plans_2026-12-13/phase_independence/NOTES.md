@@ -1,0 +1,225 @@
+# phase_independence — OpenAI's transcendence statements read on the touch, the golden twist, `φ^e` and the Hecke angles
+
+Tom, 2026-12-13 (relayed by the session that started this one): "launch a new agent to do this.. give very good instructions
+make sure in rh-lean", then "what if it is phi that connects them phi^e using the old diophantine work and euler's identities".
+
+Nothing here is committed. Build: `sh intake/raw/plans_2026-12-13/phase_independence/build.sh` (repository root, about 30 s
+once `Vendor.Whole.Nov16.TouchStep` and `Vendor.Whole.Nov07.KerrComplexTime` are built). It compiles
+`RH.PrimeDimensions` (read from `intake/raw/plans_2026-11-21/prime_dimensions`, Mathlib only), `OAIStatements`,
+`PhaseIndependence`, `PrimeTouch`, `GoldenWick` into `.lake/phase_independence_scratch/`, then prints `#print axioms` for every
+theorem (`axioms.out`). Outputs: `*.out`. 60 theorems, 0 `sorry`, every one on `[propext, Classical.choice, Quot.sound]`.
+
+## OpenAI's statements (the hypotheses)
+
+From github.com/openai/math at `0a7d702ba75db81ba09de7600adeefcd637588c1` (2026-12-12T17:28:30Z, Apache-2.0; their pin
+`leanprover/lean4:v4.34.1`, Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`; ours v4.33.1 / `0df444a`). Fetched with
+`gh api repos/openai/math/contents/<path>` and read before copying. The files are comparator challenge statements (each body
+is `sorry`); OpenAI reports proofs of them elsewhere in that repository. Nobody has independently built those proofs; they are
+not ported here (different pin, a cone of about 6,000 modules). Checking them is a separate build of their repository at
+their pin, outside this repository, and needs Tom's yes.
+
+| `OAIStatements.lean` | their theorem | file | sha256 |
+|---|---|---|---|
+| `OAILogIndependence.{u}` | `OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_logarithms` | `lean/ComparatorChallenges/ComplexLogarithms.lean` | `833b5198…a50e` |
+| `OAIPiPrimeLogs` | `…MixedTate.algebraicIndependent_pi_primeLogs` | same file | same |
+| `OAIEPi` | `OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_e_pi` | `lean/ComparatorChallenges/AlgebraicIndependenceEPi.lean` | `55b65695…ab53` |
+| `OAISchanuel` | `OAI.NumberTheory.Transcendence.schanuel` | `lean/ComparatorChallenges/Schanuel.lean` | `8c13d781…4be3` |
+
+Each `Prop` has the theorem's binders and body verbatim (with their `attribute [-instance] instCommCStarAlgebraComplex` and
+`local notation "ℚ̄" => algebraicClosure ℚ ℂ` for the first two, `local notation "e" => exp 1` under `open Real` for the third,
+`open IntermediateField` for the fourth). All four elaborate on our pin.
+
+## Unconditional (Mathlib and the record only)
+
+| theorem | says | axioms |
+|---|---|---|
+| `algebraicIndependent_subst` | an injective substitution `Xᵢ ↦ σ(Xᵢ)` keeps algebraic independence | std |
+| `algebraicIndependent_mul_const` | nonzero scalings of the members keep it (any base field) | std |
+| `qbar_of_rat`, `rat_of_qbar` | over `ℚ` iff over `ℚ̄` (complex numbers) | std |
+| `algebraicIndependent_rat_mul` | over `ℚ`, scaling by nonzero algebraic numbers keeps it (moves `iπ` to `π`) | std |
+| `algebraicIndependent_real_of_complex`, `transcendental_ofReal_iff` | real numbers vs their complex images | std |
+| `algebraicIndependent_of_le_trdeg` | `x ⊆ ℚ(T)`, every `t ∈ T` in `ℚ[x]` or algebraic, `trdeg ℚ(T) ≥ |x|` ⇒ `x` algebraically independent (the Schanuel bookkeeping; Mathlib's `isTranscendenceBasis_of_le_trdeg_of_finite`) | std |
+| `isAlgebraic_of_quadratic`, `isAlgebraic_goldenRatio`, `I_mem_qbar`, `negI_ne_zero`, `coe_negI` | algebraic numbers used below | std |
+| `goldenRatio_eq_two_cos`, `exp_pi_div_five_pow_ten`, `log_goldenRatio_pos`, `exp_log_goldenRatio_complex` | `φ = 2cos(π/5)`, `(e^{iπ/5})¹⁰ = 1`, `log φ > 0`, `e^{log φ} = φ` | std |
+| `euler_bridge` | `φ = 2cos(π/5) = e^{iπ/5} + e^{−iπ/5}`, `sinh(log φ) = ½`, `cosh(log φ) = √5/2`, `e^{log φ} = φ`, `e^{iπ} = −1`, `(e^{iπ/5})¹⁰ = 1`, `φ` and `e^{iπ/5}` algebraic | std |
+| `golden_kerr_touch_sinh` | the golden Kerr hole's touch (`RH.KerrComplexTime.golden_touch`: `½ log(r₊/r₋) = log φ`, `M > 0`, `a = 2M/√5`) has `sinh = ½`, `cosh = √5/2` | std |
+| `real_add_imag_eq_zero`, `golden_twist_linearIndependent` | `log φ`, `iπ/5` are `ℚ`-linearly independent | std |
+| `algebraicIndependent_add_pair` | `x, y` independent ⇒ `x + y, y` independent | std |
+| `exp_angle_quadratic` | `e^{iθ}` is a root of `z² − 2cos θ · z + 1` | std |
+| `exp_angle_mem_qbar` | `λ = 2√q cos θ`, `q > 0`, `λ, q` algebraic ⇒ `e^{iθ} ∈ ℚ̄` | std |
+| `heckeAngle_spec` | integer `a`, `q > 0`, `a² ≤ 4q`: `a = 2√q cos θ` at `θ = arccos(a/(2√q))` and `e^{iθ} ∈ ℚ̄` | std |
+| `golden_matter_angles` | the five golden-twist eigenvalues (below) satisfy `a² ≤ 4N⁵`, so the five angles exist with `e^{iθ} ∈ ℚ̄` | std |
+| `relation_iff_multiplicative` | `Σ nⱼθⱼ ∈ πℤ` ⇔ `Π (e^{iθⱼ})^{nⱼ} = ±1` (integers `nⱼ`) | std |
+| `touch_prime` (PrimeTouch) | `touch (p + 1) = ½ log p`, every prime `p` (`RH.TouchStep.touch_eq`) | std |
+| `log_primes_linearIndependent` (PrimeTouch) | the prime logarithms are `ℚ`-linearly independent (`RH.PrimeDimensions.log_primes_independent`, over `ℤ`, then Mathlib's `LinearIndependent.iff_fractionRing`) | std |
+| `pi_I_log_primes_linearIndependent` (PrimeTouch) | `iπ` with the prime logarithms, `ℚ`-linearly independent | std |
+
+`std` = `[propext, Classical.choice, Quot.sound]` as printed in `axioms.out`.
+
+## Doors (OpenAI's statements as hypotheses)
+
+| theorem | hypothesis | conclusion | axioms |
+|---|---|---|---|
+| `prime_touches_of_piPrimeLogs` | `OAIPiPrimeLogs` | `π`, `touch (p + 1)` (`p` prime) algebraically independent over `ℚ̄` | std |
+| `prime_touches_real_of_piPrimeLogs` | `OAIPiPrimeLogs` | the same reals, over `ℚ` | std |
+| `piPrimeLogs_of_logIndependence` | `OAILogIndependence.{0}` | `OAIPiPrimeLogs` (their second statement from their first, with `iπ` and the record's prime-log independence) | std |
+| `prime_touches_of_logIndependence` | `OAILogIndependence.{0}` | prime touches with `π`, over `ℚ̄` | std |
+| `golden_twist_of_logIndependence` | `OAILogIndependence.{0}` (logarithms `log φ` of `φ`, `iπ/5` of `e^{iπ/5}`) | `log φ`, `π` algebraically independent over `ℚ` | std |
+| `golden_kerr_touch_pi` | `OAILogIndependence.{0}` | the golden Kerr touch and `π` algebraically independent over `ℚ` | std |
+| `transcendental_e_add_pi_of_ePi` | `OAIEPi` | `e`, `π`, `e + π` transcendental | std |
+| `transcendental_log_goldenRatio_of_schanuel` | `OAISchanuel` (`n = 1`, `z = log φ`) | `log φ` transcendental | std |
+| `one_log_pi_linearIndependent` | `OAISchanuel` | `1, log φ, iπ` `ℚ`-linearly independent | std |
+| `log_pi_e_of_schanuel` | `OAISchanuel` (`n = 3`, `z = (1, log φ, iπ)`) | `log φ, iπ, e` algebraically independent | std |
+| `golden_e_linearIndependent` | `OAISchanuel` | `1, log φ, e log φ, iπ` `ℚ`-linearly independent | std |
+| `golden_e_of_schanuel` | `OAISchanuel` (`n = 4`, `z = (1, log φ, e log φ, iπ)`, `e^z = (e, φ, φ^e, −1)`) | `log φ, e, e^{e log φ}, iπ` algebraically independent | std |
+| `goldenRatio_rpow_e` | — (unconditional) | `φ^e = e^{e log φ}` | std |
+| `phi_rpow_e_of_schanuel` | `OAISchanuel` | `log φ, e, φ^e, π` algebraically independent over `ℚ` (reals) | std |
+| `transcendental_phi_rpow_e` | `OAISchanuel` | `φ^e` transcendental | std |
+| `holonomy_of_logIndependence` | `OAILogIndependence.{0}`, angles `θⱼ` with `e^{iθⱼ} ∈ ℚ̄`, and `π, θⱼ` `ℚ`-linearly independent (hypothesis) | `π, θⱼ` algebraically independent over `ℚ` | std |
+
+Step 4 was done in the order the brief sketched, with no linear-independence hypothesis: Schanuel at `n = 1` gives `log φ`
+transcendental (Lindemann for `log φ`, which Mathlib does not have: only `Mathlib/NumberTheory/Transcendental/Lindemann/
+AnalyticalPart.lean` is at our pin); that gives `1, log φ, iπ` independent; Schanuel at `n = 3` gives `log φ, iπ, e`
+algebraically independent; that gives `1, log φ, e log φ, iπ` independent (a relation is the polynomial
+`g₀ + g₁X₀ + g₂X₂X₀`); Schanuel at `n = 4` closes. The transcendence-degree bookkeeping is `algebraicIndependent_of_le_trdeg`.
+
+## The golden Wick pair (`GoldenWick.lean`; Tom, relayed: "Yes, send it")
+
+Source: Tom's `ym_gap` (github.com/latticedefect/ym_gap, branch master, commit `8fa51115`, 2026-11-28, pin
+`leanprover/lean4:v4.32.0`), `YMGap/BisectorWick.lean` (sha256 `2f80986f…a2f3`) and `YMGap/GoldenDescent.lean`
+(`e83bfe8c…81c7`), read end to end with `gh api`. Its tree is not ported; the minimum is restated and proved on our pin.
+
+Unconditional (all `std`):
+- `theta5 := arccos(1/√5)`; `cos_theta5` (`cos θ₅ = 1/√5`); `tanh_log_goldenRatio` (`tanh(log φ) = 1/√5`, from `euler_bridge`);
+  `tanh_log_goldenRatio_eq_cos_theta5`; `golden_kerr_touch_tanh` (the golden Kerr touch has `tanh = cos θ₅`).
+- `theta5_add_arcsin` (`θ₅ + arcsin(1/√5) = π/2`, ym_gap's `wick_complement` at `N = 5`); `theta5_eq_arctan_two` (`θ₅ = arctan 2`,
+  the argument of `1 + 2i`, so `e^{iθ₅} = (1 + 2i)/√5`).
+- `exp_theta5_mem_qbar`: `e^{iθ₅}` is algebraic, a root of `z² − (2/√5) z + 1`; it is the Hecke angle of `λ = 2` at `q = 5`
+  (`2 = 2√5 cos θ₅`), through `exp_angle_mem_qbar`.
+- `theta5_div_pi_not_rat`, `theta5_div_pi_irrational`: `θ₅/π` is irrational, proved (not a hypothesis): Mathlib's
+  `Real.isIntegral_two_mul_cos_rat_mul_pi` (`Mathlib/NumberTheory/Niven.lean`) makes `2cos(rπ)` an algebraic integer for rational
+  `r`; at `θ₅` that is `2/√5`, whose square `4/5` is rational and not an integer.
+- `golden_wick_linearIndependent`: `log φ`, `iθ₅`, `iπ` are `ℚ`-linearly independent.
+- `sqrt_five_pos`, `one_div_sqrt_five_mem`: helpers.
+
+Door: `golden_wick_qbar_of_logIndependence` (over `ℚ̄`, complex) and `golden_wick_of_logIndependence` (over `ℚ`, reals): under
+`OAILogIndependence.{0}` with `ℓ = (log φ, iθ₅, iπ)` (exponentials `φ`, `e^{iθ₅}`, `−1`), `log φ`, `θ₅`, `π` are algebraically
+independent. This is a door from OpenAI's claimed result, a hypothesis here; the identities above are unconditional. In words:
+the golden Wick pair never closes up against itself or against the circle.
+
+Two circle readings of the golden number: `φ = 2cos(π/5)` (`euler_bridge`; `π/5` is the angle of the tenth root of unity
+`e^{iπ/5}`, a closed angle) and `tanh(log φ) = cos θ₅ = 1/√5` (`θ₅` is the Wick partner of the golden gap, an angle that never
+closes: `θ₅/π` irrational). The first is unconditional and algebraic; the door says the second is algebraically free of `π` and
+`log φ`.
+
+Cited from ym_gap, not restated: `YangMills.BisectorWick.case_five` (`q₅ = φ²`, `m₅ = 2 log φ`, `tanh(m₅/2) = 1/√5`, and
+`tanh(m₅/2)·m₅ = L(1, χ₅)` via `GoldenTree.golden_residue_eq_LFunction`), `dvd_four_iff` (`q_N` a unit exactly for `N = 2, 3, 5`),
+`wick_complement`, `tanh_half_gap` (general `N`); `YangMills.GoldenDescent.rap_up` (one `E₈` rung is a boost of rapidity
+`m₅`), `rap_gal` (Galois conjugation reflects the rapidity: the two chiralities), `down_is_tree_step`, `tower_angle` (one angle
+`θ` with `towerRung λ n = 2·2^{5ⁿ} cos(2·5ⁿ θ)` on every layer). Half the golden gap, `m₅/2 = log φ`, is the record's golden
+touch (`RH.KerrComplexTime.golden_touch`).
+
+## Steps of the brief
+
+1. Prime touches: done (`touch_prime`, `prime_touches_of_piPrimeLogs`, `prime_touches_real_of_piPrimeLogs`), with the scaling
+   lemma `algebraicIndependent_mul_const`. Added: `OAIPiPrimeLogs` itself follows from `OAILogIndependence` and the record's
+   `RH.PrimeDimensions.log_primes_independent` (`piPrimeLogs_of_logIndependence`).
+2. Euler's bridge: done (`euler_bridge`; Mathlib's `Real.cos_pi_div_five`). `golden_touch_dual` (`modular_bootstrap/Midpoint.lean`)
+   states `(φ − φ⁻¹)/2 = ½`, which is `sinh(log φ) = ½` written out; that file is not compiled (it needs
+   `Vendor.Whole.Nov16.Bootstrap`), so `euler_bridge` proves it from Mathlib and `golden_kerr_touch_sinh` reads it on the
+   compiled `RH.KerrComplexTime.golden_touch`.
+3. Golden twist: done (`golden_twist_of_logIndependence`, `golden_kerr_touch_pi`); `e, π`: `transcendental_e_add_pi_of_ePi`.
+4. `φ^e`: done, linear independence proved from Schanuel (above).
+5. Holonomy angles: done (`exp_angle_mem_qbar`, `heckeAngle_spec`, `golden_matter_angles`, `holonomy_of_logIndependence`,
+   `relation_iff_multiplicative`). Receipt `compute/receipts/2026-12-13_phase_independence_lindep` (VERDICT positive):
+   - angles 71.79°, 79.33°, 143.61°, 71.70°, 94.01° for `(a, N) = (20, 4), (90, 9), (−90, 5), (252, 11), (−220, 19)`, weight 6;
+   - PARI `lindep` on `(π, θ₁, …, θ₅)`: only spurious vectors, max coefficient `10^43.35` at 300 digits and `10^81.69` at 600,
+     values `10^−219` and `10^−411` at twice the precision, so no small relation (numerical);
+   - exact (Sage number fields): `e^{2iθⱼ} = βⱼ/β̄ⱼ` with `βⱼ = aⱼ/2 + √(aⱼ²/4 − Nⱼ⁵)`, `βⱼβ̄ⱼ = Nⱼ⁵`, fields of discriminant
+     −231, −11, −11, −5807, −2463999; none is a root of unity; valuations at the two primes above `pⱼ = 2, 3, 5, 11, 19` are
+     ±6, ±6, ±3, ±5, ±5. The `pⱼ` are distinct and each `βⱼ/β̄ⱼ` is a unit above the other `pₖ`, so a relation
+     `Π (e^{iθⱼ})^{nⱼ} = ±1` forces every `nⱼ = 0`; by `relation_iff_multiplicative` `π, θ₁, …, θ₅` are `ℚ`-linearly independent.
+     That is the hypothesis of `holonomy_of_logIndependence` for these five angles, checked in Sage, not in Lean. So under
+     `OAILogIndependence` the five golden-matter angles and `π` are algebraically independent over `ℚ`.
+   - The eigenvalues are the ones recorded in `intake/raw/plans_2026-12-12/glued_genus/NOTES.md` (the plain-glued minus
+     golden-glued theta over `ℚ(√5)`; equal values at `𝔭₁₁, 𝔭₁₁′` and at `𝔭₁₉, 𝔭₁₉′`, a lift of the weight-6 level-5 newform
+     with `χ₅`); they were taken from there, not recomputed. The quick test before the receipt is `scratch/lindep_try.py`
+     (output `scratch/lindep_try.out`).
+6. Diophantine side: below.
+
+## The record's earlier irrationality and approximation work (searched by idea)
+
+Searched `compute/INDEX.md`, `dag/INVENTORY.md`, `dag/STATE.md`, `LIVE_PROOF.md` and the intake Lean for transcendence,
+irrationality, Diophantine, continued fraction, Hurwitz, Liouville, Lindemann, Schanuel, Gelfond. Found (all unconditional):
+- `RH.PrimeDimensions.log_primes_independent`, `angles_independent`, `line_never_closes` (`plans_2026-11-21/prime_dimensions`):
+  the prime logarithms are `ℤ`-independent; used here (`log_primes_linearIndependent`). OpenAI's `OAIPiPrimeLogs` is the
+  algebraic strengthening of this, with `π` added.
+- `RH.FifthsCircle.log_three_div_log_two_irrational`, `fifths_never_land`, `fifths_return`, `pythagorean_comma`,
+  `comma_log_bounds`, `golden_returns` (`F_{n+1} − φF_n = ψⁿ`), `golden_return_gap` (`plans_2026-11-21/fifths_circle`).
+- `RH.CrossThread.twist_returns` (Dirichlet: some `k ≤ n` within `π/(n+1)`), `never_aligned` (`θ/π` irrational ⇒ `sin kθ ≠ 0`),
+  `aligned_iff_dvd`, `two_threads_iff` (`plans_2026-11-21/cross_thread`).
+- Golden irrationality: `ClassicalRH.GoldenIrrationality` (`plans_2026-11-01/ricci_brandt/GoldenIrrationality.lean`), and Mathlib's
+  `Real.goldenRatio_irrational` used in `plans_2026-11-08/golden_residue/GoldenResidue.lean` and
+  `plans_2026-10-31/golden_icosian/IcosianGroup.lean`.
+- `compute/INDEX.md`, `dag/INVENTORY.md`: no run or row on transcendence, Liouville or continued fractions. `LIVE_PROOF.md`
+  mentions "transcendental arch integrals" once (a certificate not run) and Sturm–Liouville (unrelated).
+- Mathlib at our pin: `irrational_pi`, `Real.goldenRatio_irrational`, Liouville numbers transcendental
+  (`NumberTheory/Transcendental/Liouville`), `LiouvilleWith` (irrationality exponents); Lindemann's theorem is not there.
+Not read: the rest of `LIVE_PROOF.md` and `dag/viewer` data beyond a text search.
+
+Classical facts, cited, not proved here:
+- Hurwitz (1891): every irrational `x` has `|x − p/q| < 1/(√5 q²)` for infinitely many `p/q`, and `√5` cannot be enlarged; `φ`
+  (continued fraction `[1; 1, 1, …]`, convergents `F_{n+1}/F_n`) attains it. In the record's terms: `√5 = 2cosh(log φ)`
+  (`euler_bridge`) and `golden_returns` gives `F_n·φ − F_{n+1} = −ψⁿ`, so `F_n²|φ − F_{n+1}/F_n| = F_n|ψ|ⁿ → 1/√5`.
+- Euler (1737): `e = [2; 1, 2, 1, 1, 4, 1, 1, 6, …]`; its partial quotients are unbounded, so `e` is not badly approximable;
+  its irrationality exponent is 2.
+- OpenAI's `OAI.NumberTheory.Transcendence.CurvePeriods.irrationality_exponent`
+  (`lean/ComparatorChallenges/CurvePeriodApproximation.lean`, same commit): every irrational real element of their
+  `curvePeriodField` (iterated integrals on smooth affine curves over `ℚ̄`, paths with algebraic endpoints) has
+  irrationality exponent 2. Their claim, not checked. If `π` is in that field (by our reading of their definition, `π/2 = ∫ x dy`
+  along the upper unit semicircle of `x² + y² = 1` from `(1, 0)` to `(−1, 0)`; not checked in Lean), it would give `π`
+  irrationality exponent 2; the best proved bound is 7.103… (Zeilberger–Zudilin 2020), cited.
+- Gelfond (1934) gives `e^π` transcendental, so `log φ/π` is irrational unconditionally (else `φ = (e^π)^r`); cited, and weaker
+  than `golden_twist_of_logIndependence`.
+
+## Is `φ` what connects `e` and `π`?
+
+What is proved: `e` and `π` are already joined by Euler's `e^{iπ} = −1`. `φ` sits where two exponentials of algebraic numbers
+meet: `e^{log φ} = φ = 2cos(π/5) = e^{iπ/5} + e^{−iπ/5}` (`euler_bridge`), the hyperbolic angle `log φ` (the golden Kerr touch,
+`golden_kerr_touch_sinh`) and the circle angle `π/5`. Both `φ` and `e^{iπ/5}` are algebraic, which is why OpenAI's logarithm
+statement applies to the pair.
+
+What the doors say: under `OAILogIndependence`, `log φ` and `π` satisfy no polynomial relation over `ℚ`; under Schanuel,
+`log φ, e, φ^e, π` satisfy none either. So `φ` does not supply an algebraic relation between `e` and `π`, and `φ^e` is a new
+transcendental, not a polynomial in `e`, `π` or `log φ`. The only relations among these numbers are the exponential ones
+(`e^{log φ} = φ`, `e^{iπ/5}` a tenth root of unity, `e^{iπ} = −1`); Schanuel says there are no others.
+
+## What does not follow
+
+- Algebraic independence constrains the phases (touches, twist, Hecke angles) only: it constructs no Hecke operator, no
+  holonomy, no Galois representation, and says nothing about the zeros of `ζ` or of any `L`-function. None of these doors
+  reaches `RH.riemann_hypothesis` or `RH.generalized_riemann_hypothesis`.
+- The Kerr phase `Γ(¼ + it/2)` is not covered: Schanuel and OpenAI's logarithm statement are about `exp`, not `Γ`. That `π` and
+  `Γ(¼)` are algebraically independent is Chudnovsky (1976), cited only.
+- The holonomy door needs the linear independence of the angles as input. For the five golden-matter angles it holds by the
+  Sage computation above (exact, not in Lean). In general it fails exactly through a multiplicative relation among the unitary
+  Frobenius eigenvalues (`relation_iff_multiplicative`), which is not proved absent anywhere else.
+- `transcendental_e_add_pi_of_ePi` does not give `eπ`; that would need a non-invertible substitution (not done).
+- Everything conditional rests on OpenAI's proofs, which nobody here has built.
+
+## Files
+
+- `OAIStatements.lean` (`RH.PhaseIndependence`, 4 defs), `PhaseIndependence.lean` (39 theorems, 2 defs; imports
+  `Vendor.Whole.Nov07.KerrComplexTime`), `PrimeTouch.lean` (7 theorems, 1 def; imports `PrimeDimensions`,
+  `Vendor.Whole.Nov16.TouchStep`), `GoldenWick.lean` (14 theorems, 1 def; imports `PhaseIndependence`), `build.sh`, `*.out`,
+  `axioms.out`.
+- `scratch/lindep_try.py`, `scratch/lindep_try.out`: the quick test before the receipt.
+- Generator `compute/sage/phase_independence_lindep/phase_independence_lindep.py`, receipt
+  `compute/receipts/2026-12-13_phase_independence_lindep/`.
+
+## Open, as next steps (not started)
+
+- The Sage check of step 5 in Lean: `e^{2iθⱼ} = βⱼ/β̄ⱼ` in `ℚ(√−Dⱼ)`, valuations at the primes above `pⱼ`, so
+  `holonomy_of_logIndependence` applies to the five angles with no hypothesis but `OAILogIndependence`.
+- A door from `RH.HeckeTouch.cusp_real_angle` (a `HalfStepFamily` under Ramanujan) into `exp_angle_mem_qbar`: needs the
+  family's eigenvalues algebraic, and `hecke_touch` compiled (`.lake/hecke_touch_scratch` is not present now).

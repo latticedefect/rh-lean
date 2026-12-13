@@ -1,0 +1,16 @@
+lindep at 300 digits: max|n| = 10^43.35, |value at 2062 bits| = 10^-219.04
+  vector (pi, theta_1..theta_5): [-22445122587209224226830538959839999231280864, -14036989272387189387599686078135788363269867, -1532812655932295227596845259087846355656933, 22570041003294431223197483583786959054663609, 592663156398136457823685865551805652867625, 20058635804420878473366215073270504468379245]
+angles (degrees): [71.79, 79.33, 143.61, 71.7, 94.01]
+lindep at 600 digits: max|n| = 10^81.69, |value at 4060 bits| = 10^-411.36
+  vector (pi, theta_1..theta_5): [-2664619851537887945250890312512913926330909457926437822882741847608355420027147264, 4888683625080286365165443969037492115559399151402342634779334842637441826715585541, 2072930720194966861192402260563129397566851786528803862294222979119760967516350947, -1151263403152843068110800067557890220663119325350526479780461938871628451161305223, 992095930540435069386713274231258200151371191121665051925162571612839979445554458, 621518906225467436010156758722177998104074462602410850426576565832090383349147455]
+a = 20, N = 4: field disc -231, p = 2, order of beta/conj(beta) = +Infinity, valuations at primes above p = [-6, 6]
+a = 90, N = 9: field disc -11, p = 3, order of beta/conj(beta) = +Infinity, valuations at primes above p = [-6, 6]
+a = -90, N = 5: field disc -11, p = 5, order of beta/conj(beta) = +Infinity, valuations at primes above p = [3, -3]
+a = 252, N = 11: field disc -5807, p = 11, order of beta/conj(beta) = +Infinity, valuations at primes above p = [-5, 5]
+a = -220, N = 19: field disc -2463999, p = 19, order of beta/conj(beta) = +Infinity, valuations at primes above p = [-5, 5]
+lindep spurious at both precisions: True
+exact: no root of unity, nonzero valuation above each p_j, distinct p_j: True
+/Users/tomblackburn/Developer/rh-lean/compute/sage/phase_independence_lindep/phase_independence_lindep.py:106: DeprecationWarning: Use sage.version.version instead.
+See https://github.com/sagemath/sage/issues/39015 for details.
+  f"- sage: {version()}\n- machine: {platform.platform()}\n- repo commit: {commit} (the proposal and script were "
+receipt written to compute/receipts/2026-12-13_phase_independence_lindep (verdict: positive)
