@@ -5283,3 +5283,24 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   - `ShellInertia` (inertia fills each shell; classical, not in the record).
   - The existence of an extension unramified at the shells.
   - Schur's lemma for the twists, needed to reach `fabric_rank16`.
+
+### 2026-12-14 — Ogg on the shtuka, and in the rings (Tom: "Ogg to the shtuka", "the rings", "put the rings in lean"; receipts `compute/receipts/2026-12-14_ogg_shtuka`, `2026-12-14_ogg_rings`; notes `intake/raw/plans_2026-12-14/ogg_shtuka/NOTES.md`)
+
+- LEAN (`RH.OggShtuka`, 20 theorems, standard axioms; in the tree at `Vendor/Whole/Dec14/OggShtuka/`):
+  - The shtuka's operator at its own prime (`heckeAt (ssGenus …) p`, Frobenius on the supersingular places) is the
+    identity exactly when the flip is trivial. Otherwise it has an odd vector. This holds at every level, on the general
+    genus, with no Brandt matrix.
+  - In the FLT tree's rings: `x² = −p` is a trace-zero element of reduced norm `p`. Through the Čerednik–Drinfeld
+    matching, a curve's endomorphism ring contains `√−p` exactly when its maximal order does.
+  - Ogg (flip), Ogg in rings and Deuring's Frobenius criterion are nodes. The doors give the flip and the rings at Monster
+    and non-Monster primes, and the two readings as one condition.
+- TEST (2026-12-14, `compute/sage/ogg_shtuka/`, POSITIVE):
+  - The flip is trivial exactly at the 15 Monster primes, for every `p ≤ 9999`.
+  - Its odd sector has dimension `genus X₀(p)⁺`. It is the Fricke-even forms, with root number `−1` (`p ≤ 600`).
+  - The Brandt matrix at `p` is the flip. At 167 the odd sector is the golden pair.
+  - Root-number `−1` curves of prime conductor occur only off the Monster primes.
+  - Run 1 was stopped: its count left out `j = 0, 1728`. The fix is recorded in RUN.md.
+- TEST (2026-12-14, `compute/sage/ogg_rings/`, POSITIVE):
+  - The number of endomorphism rings containing `√−p` equals the number of `j ∈ 𝔽_p`, at every `5 ≤ p ≤ 1200`.
+  - All rings contain `√−p` exactly at the Monster primes. The rings without it come in Frobenius-swapped pairs.
+  - A quick test before the receipt used the right orders (all the same order) and was discarded.

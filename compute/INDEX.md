@@ -140,6 +140,8 @@
 | 2026-12-14 | horizon_free_energy | Do the statements of `RH.HorizonFreeEnergy` hold numerically on a grid of `d` (including non-integer `d`), | **positive** | (none) | [2026-12-14_horizon_free_energy](receipts/2026-12-14_horizon_free_energy/) |
 | 2026-12-14 | lepton_invariant_gaps | Do the lepton mass ratios mμ/mₑ = 206.7682830, mτ/mₑ = 3477.23 (±0.23), mτ/mμ = 16.8170 (±0.0011) (PDG 2024, | **negative** | (none) | [2026-12-14_lepton_invariant_gaps](receipts/2026-12-14_lepton_invariant_gaps/) |
 | 2026-12-14 | multi_tag |  | **PARTIAL** | (none) | [2026-12-14_multi_tag](receipts/2026-12-14_multi_tag/) |
+| 2026-12-14 | ogg_rings |  | **POSITIVE** | (none) | [2026-12-14_ogg_rings](receipts/2026-12-14_ogg_rings/) |
+| 2026-12-14 | ogg_shtuka |  | **POSITIVE** | (none) | [2026-12-14_ogg_shtuka](receipts/2026-12-14_ogg_shtuka/) |
 | 2026-12-14 | paired_rows |  | **POSITIVE** | (none) | [2026-12-14_paired_rows](receipts/2026-12-14_paired_rows/) |
 | 2026-12-14 | proof_stitch |  | **POSITIVE** | (none) | [2026-12-14_proof_stitch](receipts/2026-12-14_proof_stitch/) |
 | 2026-12-14 | su3_letter | For `r = 1/2, 1/3, 1/7`, what are `Z(r) = ∫ dU / det_adj(1 − rU)` over `SU(3)` and the normalised moments | **positive** | (none) | [2026-12-14_su3_letter](receipts/2026-12-14_su3_letter/) |

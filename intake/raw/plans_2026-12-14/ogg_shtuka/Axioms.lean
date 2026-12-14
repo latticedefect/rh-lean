@@ -1,0 +1,23 @@
+import Vendor.Whole.Dec14.OggShtuka.OggShtuka
+import Vendor.Whole.Dec14.OggShtuka.OggRings
+
+#print axioms RH.OggShtuka.Tp_eq
+#print axioms RH.OggShtuka.Tp_apply
+#print axioms RH.OggShtuka.Tp_eq_one_iff
+#print axioms RH.OggShtuka.Tp_mulVec
+#print axioms RH.OggShtuka.flipOdd_iff
+#print axioms RH.OggShtuka.flipOdd_eq_zero
+#print axioms RH.OggShtuka.exists_flipOdd_iff
+#print axioms RH.OggShtuka.ogg_monster
+#print axioms RH.OggShtuka.ogg_not_monster
+#print axioms RH.OggShtuka.flipOdd_iff_not_monster
+#print axioms RH.OggShtuka.monsterOrder_eq
+#print axioms RH.OggShtuka.primeFactors_monsterOrder
+#print axioms RH.OggShtuka.mul_self_eq_neg_natCast_iff
+#print axioms RH.OggShtuka.containsSqrtNeg_iff
+#print axioms RH.OggShtuka.endHasSqrtNeg_iff_containsSqrtNeg
+#print axioms RH.OggShtuka.j_frob_iff_containsSqrtNeg
+#print axioms RH.OggShtuka.ogg_rings_monster
+#print axioms RH.OggShtuka.ogg_rings_not_monster
+#print axioms RH.OggShtuka.ogg_rings_curve
+#print axioms RH.OggShtuka.flipTrivial_iff_rings

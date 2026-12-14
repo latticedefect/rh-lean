@@ -1,0 +1,75 @@
+ogg_shtuka  sage SageMath version 10.9, Release Date: 2026-05-04  commit f2225651c29cebdd704a94af946a1159a0fec270
+
+primes p <= 9999: 1229
+(1) primes with n = f: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71]
+    equal to monsterPrimes: True;  mismatches: []
+(2) n = genus X0(p) + 1 failures: []
+(3) (n - f)/2 = genus X0(p)+ failures (p >= 5): []
+    first rows p: n f g g+ (n-f)/2
+       2:   1   1   0 None   0   Monster
+       3:   1   1   0 None   0   Monster
+       5:   1   1   0    0   0   Monster
+       7:   1   1   0    0   0   Monster
+      11:   2   2   1    0   0   Monster
+      13:   1   1   0    0   0   Monster
+      17:   2   2   1    0   0   Monster
+      19:   2   2   1    0   0   Monster
+      23:   3   3   2    0   0   Monster
+      29:   3   3   2    0   0   Monster
+      31:   3   3   2    0   0   Monster
+      37:   3   1   2    1   1
+      41:   4   4   3    0   0   Monster
+      43:   4   2   3    1   1
+      47:   5   5   4    0   0   Monster
+      53:   5   3   4    1   1
+      59:   6   6   5    0   0   Monster
+      61:   5   3   4    1   1
+      67:   6   2   5    2   2
+      71:   7   7   6    0   0   Monster
+      73:   6   2   5    2   2
+      79:   7   5   6    1   1
+      83:   8   6   7    1   1
+      89:   8   6   7    1   1
+      97:   8   2   7    3   3
+     101:   9   7   8    1   1
+     103:   9   5   8    2   2
+     107:  10   6   9    2   2
+     109:   9   3   8    3   3
+     113:  10   4   9    3   3
+     127:  11   5  10    3   3
+     131:  12  10  11    1   1
+     137:  12   4  11    4   4
+     139:  12   6  11    3   3
+     149:  13   7  12    3   3
+     151:  13   7  12    3   3
+     157:  13   3  12    5   5
+     163:  14   2  13    6   6
+     167:  15  11  14    2   2
+     173:  15   7  14    4   4
+     179:  16  10  15    3   3
+     181:  15   5  14    5   5
+     191:  17  13  16    2   2
+     193:  16   2  15    7   7
+     197:  17   5  16    6   6
+     199:  17   9  16    4   4
+    smallest prime with (n - f)/2 = k, k = 0..6: [2, 37, 67, 97, 137, 157, 163]
+[579.5s]
+
+(4)-(5) p <= 600: the Brandt matrix at the ramified prime, and the Fricke-even sector
+(4) Brandt B(p): involution, size n, trace f; failures: []
+(5) dim S2(Gamma0(p))^{w_p=+1} = (n - f)/2; failures: []
+[617.5s]
+
+(6)-(7) elliptic curves of prime conductor p <= 9999 (Cremona optimal curves, one per isogeny class)
+    isogeny classes of prime conductor: 329, with root number -1: 140
+(6) root-number -1 classes at a prime with n = f: []
+(7) more root-number -1 classes than (n - f)/2: []
+    Monster primes with a curve of conductor p: [(11, ['11a1']), (17, ['17a1']), (19, ['19a1'])]
+[619.2s]
+
+(8) the Monster's order
+    product of the factorisation = published order: True
+    factor(published order) = 2^46 * 3^20 * 5^9 * 7^6 * 11^2 * 13^3 * 17 * 19 * 23 * 29 * 31 * 41 * 47 * 59 * 71
+    prime support = monsterPrimes: True
+
+total wall time 619.2s
