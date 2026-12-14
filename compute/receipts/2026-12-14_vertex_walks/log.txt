@@ -1,0 +1,63 @@
+== vertex_walks: closed walks at a vertex of a Brandt graph (RH.VertexWalks) ==
+m(k, j), k <= 8: [[1], [0, 1], [1, 0, 1], [0, 2, 0, 1], [2, 0, 3, 0, 1], [0, 5, 0, 4, 0, 1], [5, 0, 9, 0, 5, 0, 1], [0, 14, 0, 14, 0, 6, 0, 1], [14, 0, 28, 0, 20, 0, 7, 0, 1]]
+universal sum_j m(k, j) 2^((k-j)/2), k <= 12: [1, 1, 3, 5, 15, 29, 87, 181, 543, 1181, 3543, 7941, 23823]
+
+-- (1)-(3) by level --
+p = 83: h = 8 (formula 8)  heckeMat = Sage's T_{2^j}, j <= 9: True  tree matrix = Sage's: True  ballot identity as matrices, k <= 12: True
+   (T_{2^j})_00, j <= 9: [1, 1, 1, 1, 1, 5, 13, 25, 41, 61]   (B^k)_00, k <= 9: [1, 1, 3, 5, 15, 33, 99, 253, 751, 2057]
+   first j with (T_{2^j})_00 != 1: 5   first k with (B^k)_00 != universal: 5   (B^4)_00 = 15
+p = 167: h = 15 (formula 15)  heckeMat = Sage's T_{2^j}, j <= 9: True  tree matrix = Sage's: True  ballot identity as matrices, k <= 12: True
+   (T_{2^j})_00, j <= 9: [1, 1, 1, 1, 1, 1, 5, 9, 13, 33]   (B^k)_00, k <= 9: [1, 1, 3, 5, 15, 29, 91, 189, 611, 1341]
+   first j with (T_{2^j})_00 != 1: 6   first k with (B^k)_00 != universal: 6   (B^4)_00 = 15
+   reader's table (B^k)_00: [1, 1, 3, 5, 15, 29, 91, 189, 611, 1341]  matches: True   reader's H(p) = 15, true h = 15
+p = 197: h = 17 (formula 17)  heckeMat = Sage's T_{2^j}, j <= 9: True  tree matrix = Sage's: None  ballot identity as matrices, k <= 12: True
+   (T_{2^j})_00, j <= 9: [1, 1, 1, 1, 1, 3, 5, 11, 27, 61]   (B^k)_00, k <= 9: [1, 1, 3, 5, 15, 31, 91, 215, 625, 1617]
+   first j with (T_{2^j})_00 != 1: 5   first k with (B^k)_00 != universal: 5   (B^4)_00 = 15
+   reader's table (B^k)_00: [1, 1, 3, 5, 15, 31, 91, 215, 625, 1617]  matches: True   reader's H(p) = 17, true h = 17
+p = 263: h = 23 (formula 23)  heckeMat = Sage's T_{2^j}, j <= 9: True  tree matrix = Sage's: None  ballot identity as matrices, k <= 12: True
+   (T_{2^j})_00, j <= 9: [1, 1, 1, 1, 1, 1, 1, 1, 5, 17]   (B^k)_00, k <= 9: [1, 1, 3, 5, 15, 29, 87, 181, 547, 1197]
+   first j with (T_{2^j})_00 != 1: 8   first k with (B^k)_00 != universal: 8   (B^4)_00 = 15
+   reader's table (B^k)_00: [1, 1, 3, 5, 15, 29, 87, 181, 547, 1197]  matches: True   reader's H(p) = 13, true h = 23
+p = 349: h = 29 (formula 29)  heckeMat = Sage's T_{2^j}, j <= 9: True  tree matrix = Sage's: None  ballot identity as matrices, k <= 12: True
+   (T_{2^j})_00, j <= 9: [1, 1, 1, 1, 1, 1, 3, 9, 15, 29]   (B^k)_00, k <= 9: [1, 1, 3, 5, 15, 29, 89, 189, 585, 1337]
+   first j with (T_{2^j})_00 != 1: 6   first k with (B^k)_00 != universal: 6   (B^4)_00 = 15
+   reader's table (B^k)_00: [1, 1, 3, 5, 15, 29, 89, 189, 585, 1337]  matches: True   reader's H(p) = 29, true h = 29
+
+-- (4) photon and matter at 167, mass-symmetrised --
+S symmetric: max |S - S^T| = 6.66e-16
+eigenvalues: [-2.548916, -2.430348, -1.618034, -1.326316, -1.189287, -0.977398, -0.06825, 0.466291, 0.618034, 1.559353, 1.604238, 1.859707, 2.411599, 2.639327, 3.0]
+photon columns: 1  photon weight U_00^2 = 0.036144578313253  3/83 = 0.036144578313253  diff = 2.0e-16
+matter weight = 0.963855421686747  80/83 = 0.963855421686747   largest matter |lambda| = 2.639327 <= 2 sqrt 2 = 2.828427: True
+pi_0 exact = m_0 / sum m = 3/83; (1/w_0)/sum(1/w) with w = 6/m: 3/83
+ k  (B^k)_00   matter = (B^k)_00 - 3^k 3/83   bound (80/83)(2sqrt2)^k   matter/photon   (80/3)sech^k   (B^k)_00/3^k
+ 0          1                 0.963855                 0.963855      26.666667      26.666667       1.000000
+ 1          1                 0.891566                 2.726195       8.222222      25.141574       0.333333
+ 2          3                 2.674699                 7.710843       8.222222      23.703704       0.333333
+ 3          5                 4.024096                21.809559       4.123457      22.348066       0.185185
+ 4         15                12.072289                61.686747       4.123457      21.069959       0.185185
+ 5         29                20.216867               174.476468       2.301783      19.864948       0.119342
+ 6         91                64.650602               493.493976       2.453589      18.728852       0.124829
+ 7        189               109.951807              1395.811747       1.390947      17.657731       0.086420
+ 8        611               373.855422              3947.951807       1.576487      16.647869       0.093126
+ 9       1341               629.566265             11166.493979       0.884926      15.695761       0.068130
+10       4375              2240.698795             31583.614458       1.049851      14.798106       0.074091
+11      10115              3712.096386             89331.951830       0.579752      13.951788       0.057099
+12      32887             13678.289157            252668.915663       0.712088      13.153872       0.061883
+24 11055994279         847697779.686747       66235640227.469879       0.083040       6.488413       0.039146
+36 5491639151728531    66531851836996.507812 17363275671789864.000000       0.012264       3.200541       0.036588
+48 2889328714180943046743 6204265619286064128.000000 4551678537705682108416.000000       0.002152       1.578731       0.036222
+60 1532848582998313172954803183 638042930257624179933184.000000 1193195218588318330628603904.000000       0.000416       0.778741       0.036160
+bound holds for every k <= 60: True   worst |matter|/bound = 1.000000
+(B^60)_00/3^60 = 0.036159629634   3/83 = 0.036144578313   1/15 = 0.066666666667
+
+-- (5) checks2.py section 4: Tr T_{2^k} on M_2(Gamma_0(167)) against Tr heckeMat 2 B167 k --
+Tr on M_2(Gamma_0(167)): [15, 4, 20, 18, 38, 60, 144]   Tr heckeMat 2 B167 k: [15, 4, 20, 18, 38, 60, 144]   equal: True
+
+-- summary --
+p = 83  h = 8  (B^4)_00 = 15  departs at k = 5
+p = 167  h = 15  (B^4)_00 = 15  departs at k = 6
+p = 197  h = 17  (B^4)_00 = 15  departs at k = 5
+p = 263  h = 23  (B^4)_00 = 15  departs at k = 8
+p = 349  h = 29  (B^4)_00 = 15  departs at k = 6
+STOP conditions hit: none
+wall time 0.6 s
