@@ -6,15 +6,15 @@ integer.
 
 **Where things are.**
 - Lean: `Vendor/Whole/Dec14/TensorPhysics/TensorPhysics.lean`, module `Vendor.Whole.Dec14.TensorPhysics.TensorPhysics`,
-  namespace `RH.TensorPhysics`. 19 theorems, all on `[propext, Classical.choice, Quot.sound]` (`Axioms.lean`,
+  namespace `RH.TensorPhysics`. 20 theorems, all on `[propext, Classical.choice, Quot.sound]` (`Axioms.lean`,
   `axioms.out`), built as its own target in 2 s.
 - It applies, unchanged, the record's `RH.BoostRotation` (`rapidity`, `sinh_rapidity`, `vacuum_eq`, `kappa_eq_sech_sq`,
   `rapidity_pow`) and `RH.OpenAIERH.Tensor` (`DoublingChain`: `kerrRp`, `kerrRm`, `rungMass`, `rungSpin`,
   `rung_horizons`).
 - It also applies OpenAI's own definitions from the port: `Primes.Band.Fundamental`, `Primes.Scale`,
   `BoseMeasure.axis`, `tail`, `potential` (`Pressure/Measure/Hyperbolic.lean`), and `LocalData` (`Pressure/Tag/Data.lean`).
-- The numeric ties are in the receipts `compute/receipts/2026-12-14_tensor_physics` and
-  `compute/receipts/2026-12-14_tag_pressure` (both POSITIVE).
+- The numeric ties are in the receipts `compute/receipts/2026-12-14_tensor_physics`,
+  `compute/receipts/2026-12-14_tag_pressure` (both POSITIVE) and `compute/receipts/2026-12-14_multi_tag` (PARTIAL).
 
 Each tie below is marked **proved** (a Lean theorem), **measured** (a receipt) or **reading** (not tested).
 
@@ -88,6 +88,22 @@ charge `β_p/t = λ(p−1)/p² log p` per marker degree and stay below the geome
 - **Reading.** RH failing would mean `R ≥ m^ξ/2 > 0`: the tags' chemical potential outweighs the archimedean energy, and
   the output's quanta are pushed out to a Boltzmann fraction `e^{1−R}` of the degree.
 
+**Several tags** (Tom: "Yes, multi-tag"; receipt `2026-12-14_multi_tag`, PARTIAL):
+- **Proved:** `local_le_shifted_tags`. `n` separated factors locked to the same power, each with slope `κ`, put the
+  local pressure below `potential t (a + λnκ)`: `n` tags are `n` times the chemical potential. This is the product rule
+  after their separation identity (r:separatephases).
+- **Measured, separated:** below `G(a + nμ_p)` at all 144 points. The effective chemical potential is exactly `n` times
+  the one-tag value at band primes, and `0.97–1.04` times it at `p ≤ 7`, where it is nonlinear in `λ`.
+- **Measured, shortcut:** one phase raised to the `n`-th power, `θ^n`, carries one tag, not `n`. At the band primes,
+  `μ_sh/μ_p = p²/(p−1)²` for every `n`, and it fails the `n`-tag test at `p ≥ 5`. For `p ∤ n` its slope equals the
+  one-tag slope to six digits.
+  - At `p = 2, 3` with few quanta it still passes the `n`-tag test, because there `d/(p−1) ≥ n d d_p` for
+    `n ≤ p²/(p−1)²`.
+  - Powering the phase by a multiple of `p` is not the paper's multiple-of-`p` rule (slope `0.34 < 3 d_p` at `p = 3`).
+- **Measured, the cap:** `m d_p < 1` at every `X = 10⁴ … 10⁸` (about `0.8/√X`).
+- **Reading.** Tags add only for separated factors. This is the pressure form of the paper's `F(X) = 1 + pX + X²` lesson
+  and the reason for its slope sectors.
+
 ## 4. Dwork's root sits on the split side of the Frobenius pair
 
 **Proved**:
@@ -121,9 +137,10 @@ on the split torus `p − 1` (the sinh side). Both are the same Frobenius pair.
 
 - No door. These are joins between Tom's physics objects and OpenAI's definitions; nothing here applies them to a root
   (`dag/backlog.tsv`).
-- The pressure was computed for one wire with one Dwork tag only. Not computed: a multi-tag local pressure, OpenAI's
-  actual Bose systems (masks with several clauses), the `O(t^{−1} log t)` exchange term, and any tensor price on a
-  three-site tensor.
+- Computed: one wire with one Dwork tag, and `n` locked separated factors against the `θ^n` shortcut. Not computed:
+  the paired-rows system of (r:separatephases), momentum splittings, the multiple-of-`p` rule for a signal in `pR`,
+  OpenAI's actual Bose systems (masks with several clauses), the `O(t^{−1} log t)` exchange term, and any tensor price
+  on a three-site tensor.
 - Ties 3, 4 and 5 in their "Reading" parts are not tested.
 - The Kerr rung here is `DoublingChain`'s. `KerrComplexTime` was not used; `FrobTorus` and `ShtukaRungs` were used
   through their statements and `dag/STATE.md`, not reread line by line. Of OpenAI's `Pressure/*` only `Measure/Defs`, `Measure/Hyperbolic`, `Measure/Hinge` and
