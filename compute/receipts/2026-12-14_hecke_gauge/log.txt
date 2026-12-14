@@ -1,0 +1,49 @@
+== 1. Kazakov-Migdal on C_n with random SU(2) links: det(M - uA) and det(1 - uW) against ((1-u^n)^2 letter)^2
+  n = 1: 24 link sets, max rel error  det(M - uA): 6.30e-15   det(1 - uW): 1.95e-15
+  n = 2: 24 link sets, max rel error  det(M - uA): 9.45e-15   det(1 - uW): 2.04e-15
+  n = 3: 24 link sets, max rel error  det(M - uA): 8.47e-14   det(1 - uW): 1.39e-15
+  n = 4: 24 link sets, max rel error  det(M - uA): 4.18e-14   det(1 - uW): 2.73e-15
+  n = 5: 24 link sets, max rel error  det(M - uA): 4.30e-14   det(1 - uW): 1.46e-15
+  n = 6: 24 link sets, max rel error  det(M - uA): 5.96e-14   det(1 - uW): 3.12e-15
+  n = 7: 24 link sets, max rel error  det(M - uA): 2.72e-14   det(1 - uW): 1.22e-15
+  n = 8: 24 link sets, max rel error  det(M - uA): 7.45e-14   det(1 - uW): 1.77e-15
+  all 192 cases: max rel error KM 8.47e-14, Ihara 3.12e-15; hypothesis tolerance 1e-9
+== 1b. The Lean instances: C_1 torus (r = u), C_2 torus with link angles a, b (r = u^2)
+  max |det - closed form| over the C_1 and C_2 torus cases: 1.11e-15
+== 2. w = (1 + r)/letter = sum_j r^j chi_{2j}: the partial-sum identity and the limit
+  partial-sum identity, N = 0..11: max error 1.15e-40; 600-term sum against (1+r)/letter: max 4.59e-41
+== 2b. normalised coefficients <chi_k>/(k+1) by quadrature, k = 0..12
+  q = 2: c_2 = 0.1666666667 (1/(3q) = 0.1666666667), argmax_(k>=1) c_k = 2, c_4 = 0.05, c_6 = 0.017857143
+  q = 3: c_2 = 0.1111111111 (1/(3q) = 0.1111111111), argmax_(k>=1) c_k = 2, c_4 = 0.022222222, c_6 = 0.0052910053
+  q = 5: c_2 = 0.06666666667 (1/(3q) = 0.06666666667), argmax_(k>=1) c_k = 2, c_4 = 0.008, c_6 = 0.0011428571
+  q = 7: c_2 = 0.04761904762 (1/(3q) = 0.04761904762), argmax_(k>=1) c_k = 2, c_4 = 0.0040816327, c_6 = 0.00041649313
+  max |c_k - q^(-k/2)/(k+1) or 0| = 3.59e-43
+== 2c. 2D strip gap per plaquette: Hecke log(3q) against Wilson -log c_2(beta*(q)), c_k = I_{k+1}(2b)/I_1(2b)
+   q   beta*(q)        Wilson c_2     Wilson gap/L   Hecke c_2     Hecke gap/L
+   2   12.98256951    0.85475771    0.15693723    0.16666667     1.7917595
+   3   5.456381345    0.68256419     0.3818987    0.11111111     2.1972246
+   5   2.780138924    0.46379946    0.76830301   0.066666667     2.7080502
+   7   2.023292259    0.34617668      1.060806   0.047619048     3.0445224
+  11   1.432712895    0.22835789     1.4768412    0.03030303     3.4965076
+  13   1.279741432    0.19502684     1.6346181   0.025641026     3.6635616
+== 3. rates: max(kappa, a^2) with a = 1/(3q), kappa = 4q/(q+1)^2; decay = -1/2 log max(rate, 1/2)
+  q =  2: kappa = 0.88888889  a^2 = 0.0277778  decay = 0.058891518  log cosh eta = 0.058891518  (kappa >= 1/2)
+  q =  3: kappa = 0.75  a^2 = 0.0123457  decay = 0.14384104  log cosh eta = 0.14384104  (kappa >= 1/2)
+  q =  5: kappa = 0.55555556  a^2 = 0.00444444  decay = 0.29389333  log cosh eta = 0.29389333  (kappa >= 1/2)
+  q =  7: kappa = 0.4375  a^2 = 0.00226757  decay = 0.34657359  log cosh eta = 0.41333929  (floor 1/2 binds)
+  q = 11: kappa = 0.30555556  a^2 = 0.000918274  decay = 0.34657359  log cosh eta = 0.59281183  (floor 1/2 binds)
+  q = 13: kappa = 0.26530612  a^2 = 0.000657462  decay = 0.34657359  log cosh eta = 0.66343547  (floor 1/2 binds)
+  max error against sech^2 eta and the decay formula: 1.15e-41
+== 4. swing of w = mu_q/Haar over 4001 angles; coth^2 eta; tanh K = 1/q
+  q =  2: min = 0.6666666667  max = 6.0  max/min = 9.0  K = 0.5493061443  tanh K = 0.5
+  q =  3: min = 0.75  max = 3.0  max/min = 4.0  K = 0.3465735903  tanh K = 0.3333333333
+  q =  5: min = 0.8333333333  max = 1.875  max/min = 2.25  K = 0.2027325541  tanh K = 0.2
+  q =  7: min = 0.875  max = 1.555555556  max/min = 1.777777778  K = 0.1438410362  tanh K = 0.1428571429
+  q = 13: min = 0.9285714286  max = 1.263888889  max/min = 1.361111111  K = 0.07707533991  tanh K = 0.07692307692
+  max error: 9.18e-41
+== 1c. Ihara-Bass in the hopping variable, the pole, the cusp bound; 5. the rank-2 vacuum
+  200 random (q, u, lambda): max error 1.18e-38
+
+HYPOTHESIS (C_n, n <= 8, general links, both determinants): holds
+STOPS: 0 []
+wall time 37.5 s

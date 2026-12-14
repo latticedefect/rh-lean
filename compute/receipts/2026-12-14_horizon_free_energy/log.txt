@@ -1,0 +1,169 @@
+== 1. The off-shell free energy F(rho; lam) = (rho^(d-2) + rho^d)/(d-2) - lam rho^(d-1)/(d-1)
+-- symbolic (Sage), as in the readers' checks.py section 2
+  [ok] hasDerivAt_offShell (symbolic) 
+  [ok] offShell_hecke (symbolic) 
+  [ok] offShell_photon (symbolic) 
+  [ok] hasDerivAt_offShell_edge (symbolic) 
+  [ok] offShell_mass_sub_heat_entropy (symbolic) 
+-- numerical grid, 40 digits
+  [ok] grid deriv max error 1.88e-37
+  [ok] grid onshell max error 3.67e-39
+  [ok] grid photon max error 5.88e-38
+  [ok] grid edge max error 1.18e-38
+  [ok] grid MTS max error 3.01e-36
+  [ok] grid stationary max error 2.19e-47
+  [ok] d=2.5 photon F(1), F'(1) (offShell_photon_eq_zero_iff, hasDerivAt_offShell_photon_one) 0.0, 0.0
+  [ok] d=2.5 lam=0.3: monotone on the grid = True (offShell_monotoneOn; expected True) 
+  [ok] d=2.5 lam=2sqrt q: monotone on the grid = True (offShell_monotoneOn; expected True) 
+  [ok] d=2.5 lam=1.05*2sqrt q: monotone on the grid = False (offShell_monotoneOn; expected False) 
+  [ok] d=3.0 photon F(1), F'(1) (offShell_photon_eq_zero_iff, hasDerivAt_offShell_photon_one) 0.0, 0.0
+  [ok] d=3.0 lam=0.3: monotone on the grid = True (offShell_monotoneOn; expected True) 
+  [ok] d=3.0 lam=2sqrt q: monotone on the grid = True (offShell_monotoneOn; expected True) 
+  [ok] d=3.0 lam=1.05*2sqrt q: monotone on the grid = False (offShell_monotoneOn; expected False) 
+  [ok] d=4.0 photon F(1), F'(1) (offShell_photon_eq_zero_iff, hasDerivAt_offShell_photon_one) 0.0, 0.0
+  [ok] d=4.0 lam=0.3: monotone on the grid = True (offShell_monotoneOn; expected True) 
+  [ok] d=4.0 lam=2sqrt q: monotone on the grid = True (offShell_monotoneOn; expected True) 
+  [ok] d=4.0 lam=1.05*2sqrt q: monotone on the grid = False (offShell_monotoneOn; expected False) 
+  [ok] d=5.0 photon F(1), F'(1) (offShell_photon_eq_zero_iff, hasDerivAt_offShell_photon_one) 1.15e-41, 7.65e-42
+  [ok] d=5.0 lam=0.3: monotone on the grid = True (offShell_monotoneOn; expected True) 
+  [ok] d=5.0 lam=2sqrt q: monotone on the grid = True (offShell_monotoneOn; expected True) 
+  [ok] d=5.0 lam=1.05*2sqrt q: monotone on the grid = False (offShell_monotoneOn; expected False) 
+  [ok] d=7.3 photon F(1), F'(1) (offShell_photon_eq_zero_iff, hasDerivAt_offShell_photon_one) 0.0, -4.35e-42
+  [ok] d=7.3 lam=0.3: monotone on the grid = True (offShell_monotoneOn; expected True) 
+  [ok] d=7.3 lam=2sqrt q: monotone on the grid = True (offShell_monotoneOn; expected True) 
+  [ok] d=7.3 lam=1.05*2sqrt q: monotone on the grid = False (offShell_monotoneOn; expected False) 
+  [ok] d=10.0 photon F(1), F'(1) (offShell_photon_eq_zero_iff, hasDerivAt_offShell_photon_one) 0.0, 0.0
+  [ok] d=10.0 lam=0.3: monotone on the grid = True (offShell_monotoneOn; expected True) 
+  [ok] d=10.0 lam=2sqrt q: monotone on the grid = True (offShell_monotoneOn; expected True) 
+  [ok] d=10.0 lam=1.05*2sqrt q: monotone on the grid = False (offShell_monotoneOn; expected False) 
+  [ok] offShell_ads5 rho=0.2 lam=3.0 
+  [ok] offShell_ads5 rho=0.2 lam=2.5 
+  [ok] offShell_ads5_photon rho=0.2 
+  [ok] offShell_ads5 rho=0.9 lam=3.0 
+  [ok] offShell_ads5 rho=0.9 lam=2.5 
+  [ok] offShell_ads5_photon rho=0.9 
+  [ok] offShell_ads5 rho=2.0 lam=3.0 
+  [ok] offShell_ads5 rho=2.0 lam=2.5 
+  [ok] offShell_ads5_photon rho=2.0 
+
+== 2. The horizon variable u = 1/hecke = rho/(1 + q rho^2), exact over QQ
+  d = 4 (q = 2): inv_hecke, mode_factor, det_horizon_variable, det_pencil_eq_charpoly exact on n = 3, 5, three rho
+  d = 3 (q = 3): inv_hecke, mode_factor, det_horizon_variable, det_pencil_eq_charpoly exact on n = 3, 5, three rho
+  d = 6 (q = 3/2): inv_hecke, mode_factor, det_horizon_variable, det_pencil_eq_charpoly exact on n = 3, 5, three rho
+  d = 5/2 (q = 5): inv_hecke, mode_factor, det_horizon_variable, det_pencil_eq_charpoly exact on n = 3, 5, three rho
+  [ok] det_pencil_eq_prod symmetric 4x4 rho=1/3 
+  [ok] det_pencil_eq_prod symmetric 4x4 rho=3/2 
+-- Brandt matrix B_2(167) (Sage BrandtModule)
+  size 15, row sums [3], built in 0.1 s
+  charpoly factors: (x - 3) * (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)
+  [ok] B_2(167) size 15 
+  [ok] B_2(167) Perron value 3 = hecke 4 1 = q + 1 (row sums 3, 3 a root) 
+  [ok] critical hopping kappa_c = 1/3 = (d-2)/(2(d-1)) at d = 4 (critical_hopping) 
+  [ok] det(I - kappa_c B) = 0 (first zero of the Wilson determinant at kappa_c = 1/3) 
+  [ok] thesis l.296 det(I - uB) = det(I - tB + 2t^2)/(1 + 2t^2)^15 at t = 1/3 
+  [ok] thesis l.296 det(I - uB) = det(I - tB + 2t^2)/(1 + 2t^2)^15 at t = 2/7 
+  [ok] thesis l.296 det(I - uB) = det(I - tB + 2t^2)/(1 + 2t^2)^15 at t = 1/10 
+  [ok] photon factor of the pencil: (1 - t)(1 - 2t) divides det(I - tB + 2t^2) (transfer_massless at q = 2) 
+-- the thesis's table (Ch 6 l.283-289): roots of 1 - x t + 2 t^2 = 0, small t and large 1/(2t)
+  [ok] photon: x = 3: large 1.0 (thesis 1), small 0.5 (thesis 0.5) 
+  [ok] photon: t = u(1 + 2t^2) with u = 1/x (inv_hecke_ads5) t/u - 1 = 0.5
+  [ok] alpha^-1: x = 137.035999084: large 68.5107014121 (thesis 68.5107), small 0.00729812992269 (thesis 0.00729813) 
+  [ok] alpha^-1: t = u(1 + 2t^2) with u = 1/x (inv_hecke_ads5) t/u - 1 = 0.000106525
+  [ok] muon: x = 206.7682827085: large 103.379304796 (thesis 103.3793), small 0.00483655796472 (thesis 0.00483656) 
+  [ok] muon: t = u(1 + 2t^2) with u = 1/x (inv_hecke_ads5) t/u - 1 = 4.67846e-5
+  [ok] tau: x = 3477.2282753237: large 1738.61385008 (thesis 1738.6139), small 0.000287585423283 (thesis 0.00028759) 
+  [ok] tau: t = u(1 + 2t^2) with u = 1/x (inv_hecke_ads5) t/u - 1 = 1.65411e-7
+  [ok] electron anchor x = 1: 1 - t + 2t^2 = 0 at t = (1 + i sqrt 7)/4, |t| = 1/sqrt 2, cos^2 theta = 1/8 
+
+== 3. The Wilson fermion and the transfer, exact over QQ
+  [ok] d=4 rho=1: wilson mass 0 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=4 rho=1/2: wilson mass 0 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=4 rho=1/5: wilson mass 6/5 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=4 rho=2/3: wilson mass -1/12 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=4 rho=3/2: wilson mass 1/3 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=4 rho=4: wilson mass 21/8 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=4 lam=1: T^T M T = q M, det M = q - lam^2/4 = 7/4 (transfer_form_invariant, det_transferForm) 
+  [ok] d=4 lam=5/2: T^T M T = q M, det M = q - lam^2/4 = 7/16 (transfer_form_invariant, det_transferForm) 
+  [ok] d=4 lam=3: T^T M T = q M, det M = q - lam^2/4 = -1/4 (transfer_form_invariant, det_transferForm) 
+  [ok] d=4 lam=7: T^T M T = q M, det M = q - lam^2/4 = -41/4 (transfer_form_invariant, det_transferForm) 
+  [ok] d=4 rho=1/3: det M on the horizon = -49/36 (det_transferForm_hecke), eigenvectors (transfer_eigen_horizon) 
+  [ok] d=4 rho=1: det M on the horizon = -1/4 (det_transferForm_hecke), eigenvectors (transfer_eigen_horizon) 
+  [ok] d=4 rho=5/2: det M on the horizon = -529/100 (det_transferForm_hecke), eigenvectors (transfer_eigen_horizon) 
+  [ok] d=3 rho=1: wilson mass 0 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=3 rho=1/3: wilson mass 0 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=3 rho=1/5: wilson mass 4/5 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=3 rho=2/3: wilson mass -1/4 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=3 rho=3/2: wilson mass 7/12 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=3 rho=4: wilson mass 33/8 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=3 lam=1: T^T M T = q M, det M = q - lam^2/4 = 11/4 (transfer_form_invariant, det_transferForm) 
+  [ok] d=3 lam=5/2: T^T M T = q M, det M = q - lam^2/4 = 23/16 (transfer_form_invariant, det_transferForm) 
+  [ok] d=3 lam=4: T^T M T = q M, det M = q - lam^2/4 = -1 (transfer_form_invariant, det_transferForm) 
+  [ok] d=3 lam=7: T^T M T = q M, det M = q - lam^2/4 = -37/4 (transfer_form_invariant, det_transferForm) 
+  [ok] d=3 rho=1/3: det M on the horizon = -1 (det_transferForm_hecke), eigenvectors (transfer_eigen_horizon) 
+  [ok] d=3 rho=1: det M on the horizon = -1 (det_transferForm_hecke), eigenvectors (transfer_eigen_horizon) 
+  [ok] d=3 rho=5/2: det M on the horizon = -5041/400 (det_transferForm_hecke), eigenvectors (transfer_eigen_horizon) 
+  [ok] d=6 rho=1: wilson mass 0 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=6 rho=2/3: wilson mass 0 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=6 rho=1/5: wilson mass 7/5 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=6 rho=2/3: wilson mass 0 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=6 rho=3/2: wilson mass 5/24 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=6 rho=4: wilson mass 15/8 (zero_iff True, pos_iff True, heat True) 
+  [ok] d=6 lam=1: T^T M T = q M, det M = q - lam^2/4 = 5/4 (transfer_form_invariant, det_transferForm) 
+  [ok] d=6 lam=5/2: T^T M T = q M, det M = q - lam^2/4 = -1/16 (transfer_form_invariant, det_transferForm) 
+  [ok] d=6 lam=5/2: T^T M T = q M, det M = q - lam^2/4 = -1/16 (transfer_form_invariant, det_transferForm) 
+  [ok] d=6 lam=7: T^T M T = q M, det M = q - lam^2/4 = -43/4 (transfer_form_invariant, det_transferForm) 
+  [ok] d=6 rho=1/3: det M on the horizon = -25/16 (det_transferForm_hecke), eigenvectors (transfer_eigen_horizon) 
+  [ok] d=6 rho=1: det M on the horizon = -1/16 (det_transferForm_hecke), eigenvectors (transfer_eigen_horizon) 
+  [ok] d=6 rho=5/2: det M on the horizon = -4489/1600 (det_transferForm_hecke), eigenvectors (transfer_eigen_horizon) 
+  [ok] d=2.5: det M at rho = 1/sqrt q is 9.18e-41 (det_transferForm_hecke_eq_zero_iff) 
+  [ok] d=3.0: det M at rho = 1/sqrt q is 0.0 (det_transferForm_hecke_eq_zero_iff) 
+  [ok] d=4.0: det M at rho = 1/sqrt q is -4.59e-41 (det_transferForm_hecke_eq_zero_iff) 
+  [ok] d=5.0: det M at rho = 1/sqrt q is 2.3e-41 (det_transferForm_hecke_eq_zero_iff) 
+  [ok] d=7.3: det M at rho = 1/sqrt q is 2.3e-41 (det_transferForm_hecke_eq_zero_iff) 
+  [ok] d=10.0: det M at rho = 1/sqrt q is 2.3e-41 (det_transferForm_hecke_eq_zero_iff) 
+  [ok] q=2 lam=2.8: disc -0.16 < 0, T has no real eigenvalue (transfer_no_real_eigen) 
+  [ok] q=3 lam=-3.4: disc -0.44 < 0, T has no real eigenvalue (transfer_no_real_eigen) 
+  [ok] q=5 lam=0.0: disc -20.0 < 0, T has no real eigenvalue (transfer_no_real_eigen) 
+
+== 4. The AdS radii are the reciprocals of the Kerr/CFT Frobenius pair
+  [ok] d=2.5 lam=4.47214: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 0.0); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.0, small -chi (err 0.0) 
+  [ok] d=2.5 lam=6.0: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 9.2e-41); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.804719, small -chi (err 2.3e-41) 
+  [ok] d=2.5 lam=4.84214: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 9.2e-41); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.404025, small -chi (err 2.3e-41) 
+  [ok] d=2.5 lam=9.0: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 0.0); 0 < beta <= sqrt q <= alpha True; rapidities chi = 1.32412, small -chi (err 0.0) 
+  [ok] d=2.5: coth eta = 1.5 = d - 1; photon T_R/T_L = 0.666666666667 = 1/(d-1) (coth_rapidity_degree, photon_temp_ratio_dim) 
+  [ok] d=3.0 lam=3.4641: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 0.0); 0 < beta <= sqrt q <= alpha True; rapidities chi = 1.14794e-41, small -chi (err 2.3e-41) 
+  [ok] d=3.0 lam=4.0: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 0.0); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.549306, small -chi (err 2.3e-41) 
+  [ok] d=3.0 lam=3.8341: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 4.6e-41); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.458172, small -chi (err 1.1e-41) 
+  [ok] d=3.0 lam=9.0: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 1.8e-40); 0 < beta <= sqrt q <= alpha True; rapidities chi = 1.60864, small -chi (err 4.6e-41) 
+  [ok] d=3.0: coth eta = 2.0 = d - 1; photon T_R/T_L = 0.5 = 1/(d-1) (coth_rapidity_degree, photon_temp_ratio_dim) 
+  [ok] d=4.0 lam=2.82843: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 4.6e-41); 0 < beta <= sqrt q <= alpha True; rapidities chi = 1.14794e-41, small -chi (err 2.3e-41) 
+  [ok] d=4.0 lam=3.0: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 0.0); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.346574, small -chi (err 2.3e-41) 
+  [ok] d=4.0 lam=3.19843: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 9.2e-41); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.506079, small -chi (err 8.0e-41) 
+  [ok] d=4.0 lam=9.0: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 3.1e-39); 0 < beta <= sqrt q <= alpha True; rapidities chi = 1.82499, small -chi (err 1.1e-39) 
+  [ok] d=4.0: coth eta = 3.0 = d - 1; photon T_R/T_L = 0.333333333333 = 1/(d-1) (coth_rapidity_degree, photon_temp_ratio_dim) 
+  [ok] d=5.0 lam=2.58199: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 0.0); 0 < beta <= sqrt q <= alpha True; rapidities chi = 1.14794e-41, small -chi (err 2.3e-41) 
+  [ok] d=5.0 lam=2.66667: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 4.6e-41); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.255413, small -chi (err 2.3e-41) 
+  [ok] d=5.0 lam=2.95199: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 4.6e-41); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.529156, small -chi (err 2.3e-41) 
+  [ok] d=5.0 lam=9.0: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 5.5e-39); 0 < beta <= sqrt q <= alpha True; rapidities chi = 1.92057, small -chi (err 2.2e-39) 
+  [ok] d=5.0: coth eta = 4.0 = d - 1; photon T_R/T_L = 0.25 = 1/(d-1) (coth_rapidity_degree, photon_temp_ratio_dim) 
+  [ok] d=7.3 lam=2.34722: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 0.0); 0 < beta <= sqrt q <= alpha True; rapidities chi = 5.73972e-42, small -chi (err 1.1e-41) 
+  [ok] d=7.3 lam=2.37736: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 4.6e-41); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.160084, small -chi (err 5.2e-41) 
+  [ok] d=7.3 lam=2.71722: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 4.6e-41); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.55436, small -chi (err 1.1e-41) 
+  [ok] d=7.3 lam=9.0: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 5.0e-39); 0 < beta <= sqrt q <= alpha True; rapidities chi = 2.01969, small -chi (err 2.1e-39) 
+  [ok] d=7.3: coth eta = 6.3 = d - 1; photon T_R/T_L = 0.15873015873 = 1/(d-1) (coth_rapidity_degree, photon_temp_ratio_dim) 
+  [ok] d=10.0 lam=2.23607: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 0.0); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.0, small -chi (err 0.0) 
+  [ok] d=10.0 lam=2.25: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 0.0); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.111572, small -chi (err 4.6e-41) 
+  [ok] d=10.0 lam=2.60607: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 4.6e-41); 0 < beta <= sqrt q <= alpha True; rapidities chi = 0.567621, small -chi (err 3.4e-41) 
+  [ok] d=10.0 lam=9.0: hecke(1/beta), hecke(1/alpha) = lam (large_small_holes, err 2.4e-39); 0 < beta <= sqrt q <= alpha True; rapidities chi = 2.06985, small -chi (err 1.1e-39) 
+  [ok] d=10.0: coth eta = 9.0 = d - 1; photon T_R/T_L = 0.111111111111 = 1/(d-1) (coth_rapidity_degree, photon_temp_ratio_dim) 
+
+== 5. Five-dimensional two-spin Myers-Perry, x = r^2
+  [ok] mp5_eq_hecke (symbolic) 
+  [ok] mp5_disc (symbolic) 
+  [ok] mp5_real_horizons_iff on 4000 rational (mu, a, b), a third at extremality mismatches 0
+  [ok] mp5_pos_root_iff (ab != 0) on the same set mismatches 0
+  [ok] mp5_extremal: at mu = (|a| + |b|)^2 the horizons meet at x = |a||b| 
+  a = 0, b = 3, mu = 9: roots [(0, 2)] (real, nonnegative, none positive)
+
+wall time 2.6 s
+FAILS: 0
