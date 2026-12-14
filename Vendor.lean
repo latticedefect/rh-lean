@@ -3289,6 +3289,7 @@ import Vendor.Whole.Dec14.Exchange167.Exchange167
 import Vendor.Whole.Dec14.FabricEntropy.FabricEntropy
 import Vendor.Whole.Dec14.FreyStitch.Conductor
 import Vendor.Whole.Dec14.FreyStitch.Deuring
+import Vendor.Whole.Dec14.FreyStitch.FreyModularity
 import Vendor.Whole.Dec14.FreyStitch.FreyStitch
 import Vendor.Whole.Dec14.FrobeniusCouplings.FrobeniusCouplings
 import Vendor.Whole.Dec14.GapSurvival.GapSurvival
