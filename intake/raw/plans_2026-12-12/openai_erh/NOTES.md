@@ -437,7 +437,11 @@ sites `s` between its largest block and that plus `W(s) log n`, and exactly at i
 real size obeys `|Σ| ≤ n·max`, a width-one law (`integer_sum_exceeds_max`).
 - **Their prices are not real-place prices.** They are `p`-adic or cold. In their comparison the real size enters through the
   heights (`WidthLE`) and the positions of the sites.
-- **So the contrast is structural.** That it removes LevelZ's linear loss is not established.
+- **So the contrast is structural.** Watched on numbers in `compute/receipts/2026-12-14_tensor_watch` (TEST, POSITIVE). LevelZ's linear loss sits at moduli
+  `q > x/4` (93–99.7 %), where the integer's multiplicity `⌊j/p⌋` keeps only ½ of the band's `log 3`. OpenAI's tags give Dwork's `k(p−1)/p²` per
+  power there, with no floor, and `m` tags per output from Frobenius at `q`. Their ledger's loss per output stays `O(√log m)` against a count `m log q`.
+  The same Vandermonde priced as one two-leg tensor, without powers, counts about `1e−6` of the integer. The `m` tags are their theorem, not
+  computed there.
 
 **Many-site LevelZ** (`ManySiteLevelZ.lean`, standard axioms, no `sorry`; `NODES.md`).
 - Each block's `p`-adic collapse survives the sum up to `W(s) log n`, with no loss at one site.
