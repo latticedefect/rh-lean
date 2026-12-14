@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
+import Vendor.Whole.Dec14.MixedEichlerShimura.LevelOneCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.PicCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 
@@ -19,3 +20,16 @@ import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 #print axioms RH.MixedEichlerShimura.roots_kroneckerFibre_residue
 #print axioms RH.MixedEichlerShimura.mapDomain_heckeDivBar_of_places
 #print axioms RH.MixedEichlerShimura.heckeCongruence_pic0
+#print axioms RH.MixedEichlerShimura.place_eq_of_le
+#print axioms RH.MixedEichlerShimura.polynomial_mem
+#print axioms RH.MixedEichlerShimura.valuation_polynomial_eq_one
+#print axioms RH.MixedEichlerShimura.eq_placeOfPoint
+#print axioms RH.MixedEichlerShimura.ratFuncEquivCharLOneC_X
+#print axioms RH.MixedEichlerShimura.mem_charLGeomPlaceOfPoint_iff
+#print axioms RH.MixedEichlerShimura.jElt_mem_charLGeomPlaceOfPoint
+#print axioms RH.MixedEichlerShimura.inv_jElt_sub_not_mem
+#print axioms RH.MixedEichlerShimura.eq_charLGeomPlaceOfPoint
+#print axioms RH.MixedEichlerShimura.frobOnPlaces_charLGeomPlaceOfPoint
+#print axioms RH.MixedEichlerShimura.verOnPlaces_charLGeomPlaceOfPoint
+#print axioms RH.MixedEichlerShimura.heckeFibreGeomLevel_charLGeomPlaceOfPoint
+#print axioms RH.MixedEichlerShimura.specializeModuli_heckeModuli

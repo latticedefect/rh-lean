@@ -19,3 +19,18 @@
 'RH.MixedEichlerShimura.roots_kroneckerFibre_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MixedEichlerShimura.mapDomain_heckeDivBar_of_places' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MixedEichlerShimura.heckeCongruence_pic0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.place_eq_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.polynomial_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.valuation_polynomial_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.eq_placeOfPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.ratFuncEquivCharLOneC_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.mem_charLGeomPlaceOfPoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.jElt_mem_charLGeomPlaceOfPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.inv_jElt_sub_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.eq_charLGeomPlaceOfPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.frobOnPlaces_charLGeomPlaceOfPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.verOnPlaces_charLGeomPlaceOfPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.heckeFibreGeomLevel_charLGeomPlaceOfPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.MixedEichlerShimura.specializeModuli_heckeModuli' depends on axioms: [propext, Classical.choice, Quot.sound]
