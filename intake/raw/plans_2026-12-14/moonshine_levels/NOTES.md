@@ -36,9 +36,14 @@ lemmas at level `N` are already in `RH.OggShtuka` (`plans_2026-12-14/ogg_shtuka/
 
 ## 3. Where it goes next
 
-- **Atkin–Lehner on the shtuka.** The record's supersingular genus at level `N` has Frobenius but not the Atkin–Lehner
-  involutions `w_q` (`q ∣ N`). The `+` quotient this run uses needs them on `ssGenus p K N …`. Then the composite Ogg
-  is a Lean node on the shtuka itself, with `genus X₀(Np)⁺` as its count. Not built.
+- **Atkin–Lehner on the shtuka.** Built the same day (`RH.OggShtuka`, `OggAtkinLehner.lean`, Tom: "Yes,
+  Atkin–Lehner"):
+  - the FLT tree's `w_s` is an involution of the supersingular places;
+  - the shtuka's operator at `p` has a nonzero invariant odd vector iff Frobenius moves some Atkin–Lehner orbit
+    (`Tp_plus_flipOdd_iff`, `Tp_invariant_flipOdd_iff`).
+
+  Left: Frobenius commuting with `w_s` on places, and the genus count `genus X₀(Np)⁺` (no modular-curve genus in
+  Lean).
 - **The class labels.** Check 16 and 33 against Conway–Norton's table. Read off which class carries `N+` where several
   match (12A/12F, …).
 - **The other moonshine groups.** Nine Monster orders (40, 48, 52, 57, 68, 84, 88, 93, 104) have groups not of the form
