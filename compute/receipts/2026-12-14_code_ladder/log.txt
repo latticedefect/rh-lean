@@ -1,0 +1,65 @@
+PASS Lean golayGen spans Sage's extended Golay code
+PASS golayMask = rows of golayGen as bit masks
+== (a) weight distributions ==
+PASS Hamming: [n, k, d] = [8, 4, 4], self-dual True, doubly even True
+PASS Hamming: weight distribution {0: 1, 4: 14, 8: 1} = Lean
+PASS Hamming^2: [n, k, d] = [16, 8, 4], self-dual True, doubly even True
+PASS Hamming^2: weight distribution {0: 1, 4: 28, 8: 198, 12: 28, 16: 1} = Lean
+PASS Hamming^3: [n, k, d] = [24, 12, 4], self-dual True, doubly even True
+PASS Hamming^3: weight distribution {0: 1, 4: 42, 8: 591, 12: 2828, 16: 591, 20: 42, 24: 1} = Lean
+PASS d16+: [n, k, d] = [16, 8, 4], self-dual True, doubly even True
+PASS d16+: weight distribution {0: 1, 4: 28, 8: 198, 12: 28, 16: 1} = Lean
+PASS Golay: [n, k, d] = [24, 12, 8], self-dual True, doubly even True
+PASS Golay: weight distribution {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1} = Lean
+== (b) Duursma zeta polynomials ==
+PASS Hamming: Sage zeta_polynomial = Lean (sum c_i T^i)/5   P = 2/5*T^2 + 2/5*T + 1/5
+PASS Hamming: D A_w = sum_i c_i mdsA(n, d+i, w) for all w <= 8
+PASS Hamming: P(1) = 1, functional equation P(T) = P(1/(2T)) 2^g T^(2g), g = 1
+PASS Hamming^2: Sage zeta_polynomial = Lean (sum c_i T^i)/65   P = 32/65*T^10 + 32/65*T^9 + 16/65*T^8 - 8/65*T^6 - 8/65*T^5 - 4/65*T^4 + 2/65*T^2 + 2/65*T + 1/65
+PASS Hamming^2: D A_w = sum_i c_i mdsA(n, d+i, w) for all w <= 16
+PASS Hamming^2: P(1) = 1, functional equation P(T) = P(1/(2T)) 2^g T^(2g), g = 5
+PASS Golay: Sage zeta_polynomial = Lean (sum c_i T^i)/12597   P = 32/969*T^10 + 32/323*T^9 + 160/969*T^8 + 64/323*T^7 + 788/4199*T^6 + 36/247*T^5 + 394/4199*T^4 + 16/323*T^3 + 20/969*T^2 + 2/323*T + 1/969
+PASS Golay: D A_w = sum_i c_i mdsA(n, d+i, w) for all w <= 24
+PASS Golay: P(1) = 1, functional equation P(T) = P(1/(2T)) 2^g T^(2g), g = 5
+PASS Hamming^3: Sage zeta_polynomial = Lean (sum c_i T^i)/3187041   P = 512/253*T^18 + 512/253*T^17 + 256/253*T^16 - 148736/245157*T^14 - 66048/81719*T^13 - 185536/245157*T^12 - 49408/81719*T^11 - 43088/96577*T^10 - 1808/5681*T^9 - 21544/96577*T^8 - 12352/81719*T^7 - 23192/245157*T^6 - 4128/81719*T^5 - 4648/245157*T^4 + 2/253*T^2 + 2/253*T + 1/253
+PASS Hamming^3: D A_w = sum_i c_i mdsA(n, d+i, w) for all w <= 24
+PASS Hamming^3: P(1) = 1, functional equation P(T) = P(1/(2T)) 2^g T^(2g), g = 9
+== (c) zeros of P ==
+  Hamming: deg 2, |T|^2 of zeros: 0.500000000000, 0.500000000000
+PASS Hamming: every zero on |T|^2 = 1/2
+  Hamming^2: deg 10, |T|^2 of zeros: 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000
+PASS Hamming^2: every zero on |T|^2 = 1/2
+  Golay: deg 10, |T|^2 of zeros: 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000
+PASS Golay: every zero on |T|^2 = 1/2
+  Hamming^3: deg 18, |T|^2 of zeros: 0.269048306575, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.500000000000, 0.929201165332
+    real zeros ['0.518698666447987', '0.963950810639182'], sigma = -log2 T = ['0.947031434288', '0.052968565712'], lambda = 1/T + 2T = ['2.965298954174', '2.965298954174']
+PASS Hamming^3: exactly two zeros off |T|^2 = 1/2, both real
+PASS Hamming^3: P(0.518) > 0 > P(0.519) (sign change in the Lean bracket)   P(0.518) = 8.286338e-05, P(0.519) = -3.599456e-05
+PASS Hamming^3: lambda in (2 sqrt 2, 3), the window   lambda = 2.965298954174
+PASS Golay: 12597 P(T) = T^5 R(1/T + 2T)
+PASS Hamming^2: 65 P(T) = T^5 (mu + 2)(mu^2 - 2mu - 2)(mu^2 + 2mu - 2)
+PASS Hamming: 5 P(T) = T (mu + 2)
+PASS Golay R: five real roots, one in each Lean bracket   -2.769176417990, -2.308586006067, -1.456625635474, -0.340074064913, 0.874462124445
+PASS Golay R: every root has lambda^2 <= 8
+== (d) Construction A ==
+  E8 (Hamming): rank 8, det of 1/2-form 1, even True, vectors with x.x = 4: 240
+PASS E8 (Hamming): unimodular, even, 240 vectors of norm 2
+  E8^2: rank 16, det of 1/2-form 1, even True, vectors with x.x = 4: 480
+PASS E8^2: unimodular, even, 480 vectors of norm 2
+  E8^3: rank 24, det of 1/2-form 1, even True, vectors with x.x = 4: 720
+PASS E8^3: unimodular, even, 720 vectors of norm 2
+  d16+: rank 16, det of 1/2-form 1, even True, vectors with x.x = 4: 480
+PASS d16+: unimodular, even, 480 vectors of norm 2
+  Golay: rank 24, det of 1/2-form 1, even True, vectors with x.x = 4: 48
+PASS Golay: unimodular, even, 48 vectors of norm 2
+PASS Lean golay certificate: B B^T = 2G, Ginv G = 1, B^T Ginv B = 2, det G = 1
+PASS Lean golayB spans Construction A of golayGen
+== (e) theta map W(theta3(2t), theta2(2t)) ==
+PASS theta: W8 -> E4 to q^30   first terms [1, 240, 2160, 6720]
+PASS theta: W8^2 -> E4^2 to q^30   first terms [1, 480, 61920, 1050240]
+PASS theta: W8^3 -> E4^3 to q^30   first terms [1, 720, 179280, 16954560]
+PASS theta: phi24 -> 16 Delta to q^30   first terms [0, 16, -384, 4032]
+PASS theta: W_Golay -> E4^3 - 672 Delta to q^30   first terms [1, 48, 195408, 16785216]
+
+stops: none
+wall time 0.6 s
