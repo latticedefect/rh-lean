@@ -1,0 +1,101 @@
+== Lean checks on the Hecke angle law (RH.HeckeAngleLaw), q = 2, 3, 5, 7 ==
+q = 2: mass - 1 = 0.0   max |mu - cosh form| on 21 angles = 1.15e-41
+  k = 0: int chi_k dmu =                  1.0  target                  1.0  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 1.0
+  k = 1: int chi_k dmu = -1.09476442525376e-47  target                  0.0  diff -1.09e-47   int a_(p^k) dmu = -2.18952885051e-47  (target 0)  e^(-k eta) = 0.707106781186548
+  k = 2: int chi_k dmu =                  0.5  target                  0.5  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.5
+  k = 3: int chi_k dmu = -5.47382212626882e-48  target                  0.0  diff -5.47e-48   int a_(p^k) dmu = -1.09476442525e-47  (target 0)  e^(-k eta) = 0.353553390593274
+  k = 4: int chi_k dmu =                 0.25  target                 0.25  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.25
+  k = 5: int chi_k dmu = 5.47382212626882e-48  target                  0.0  diff  5.47e-48   int a_(p^k) dmu = -1.09476442525e-47  (target 0)  e^(-k eta) = 0.176776695296637
+  k = 6: int chi_k dmu =                0.125  target                0.125  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.125
+  k = 7: int chi_k dmu = -4.78959436048521e-48  target                  0.0  diff -4.79e-48   int a_(p^k) dmu = -1.86109952293e-46  (target 0)  e^(-k eta) = 0.0883883476483184
+  k = 8: int chi_k dmu =               0.0625  target               0.0625  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.0625
+  int cos(n t) dmu, n = 1..8, against 0 (odd) and -(q - 1)/(2 q^(n/2)) (even): all within 1e-25
+q = 3: mass - 1 = 0.0   max |mu - cosh form| on 21 angles = 2.87e-41
+  k = 0: int chi_k dmu =                  1.0  target                  1.0  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 1.0
+  k = 1: int chi_k dmu = -1.64214663788065e-47  target                  0.0  diff -1.64e-47   int a_(p^k) dmu = -1.09476442525e-47  (target 0)  e^(-k eta) = 0.577350269189626
+  k = 2: int chi_k dmu =    0.333333333333333  target    0.333333333333333  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.333333333333333
+  k = 3: int chi_k dmu = -5.47382212626882e-48  target                  0.0  diff -5.47e-48   int a_(p^k) dmu = -2.18952885051e-47  (target 0)  e^(-k eta) = 0.192450089729875
+  k = 4: int chi_k dmu =    0.111111111111111  target    0.111111111111111  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.111111111111111
+  k = 5: int chi_k dmu = 4.10536659470161e-48  target                  0.0  diff  4.11e-48   int a_(p^k) dmu = 1.97057596546e-46  (target 0)  e^(-k eta) = 0.0641500299099584
+  k = 6: int chi_k dmu =    0.037037037037037  target    0.037037037037037  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.037037037037037
+  k = 7: int chi_k dmu = -6.84227765783602e-48  target                  0.0  diff -6.84e-48   int a_(p^k) dmu = 8.75811540203e-47  (target 0)  e^(-k eta) = 0.0213833433033195
+  k = 8: int chi_k dmu =   0.0123456790123457  target   0.0123456790123457  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.0123456790123457
+  int cos(n t) dmu, n = 1..8, against 0 (odd) and -(q - 1)/(2 q^(n/2)) (even): all within 1e-25
+q = 5: mass - 1 = 0.0   max |mu - cosh form| on 21 angles = 2.87e-41
+  k = 0: int chi_k dmu =                  1.0  target                  1.0  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 1.0
+  k = 1: int chi_k dmu = -1.64214663788065e-47  target                  0.0  diff -1.64e-47   int a_(p^k) dmu = -2.18952885051e-47  (target 0)  e^(-k eta) = 0.447213595499958
+  k = 2: int chi_k dmu =                  0.2  target                  0.2  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.2
+  k = 3: int chi_k dmu = -1.09476442525376e-47  target                  0.0  diff -1.09e-47   int a_(p^k) dmu =             0.0  (target 0)  e^(-k eta) = 0.0894427190999916
+  k = 4: int chi_k dmu =                 0.04  target                 0.04  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.04
+  k = 5: int chi_k dmu = 3.59219577036391e-48  target                  0.0  diff  3.59e-48   int a_(p^k) dmu = 1.07286913675e-45  (target 0)  e^(-k eta) = 0.0178885438199983
+  k = 6: int chi_k dmu =                0.008  target                0.008  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.008
+  k = 7: int chi_k dmu = -9.57918872097043e-48  target                  0.0  diff -9.58e-48   int a_(p^k) dmu =             0.0  (target 0)  e^(-k eta) = 0.00357770876399966
+  k = 8: int chi_k dmu =               0.0016  target               0.0016  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.0016
+  int cos(n t) dmu, n = 1..8, against 0 (odd) and -(q - 1)/(2 q^(n/2)) (even): all within 1e-25
+q = 7: mass - 1 = 0.0   max |mu - cosh form| on 21 angles = 2.3e-41
+  k = 0: int chi_k dmu =                  1.0  target                  1.0  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 1.0
+  k = 1: int chi_k dmu = -1.09476442525376e-47  target                  0.0  diff -1.09e-47   int a_(p^k) dmu = -3.28429327576e-47  (target 0)  e^(-k eta) = 0.377964473009227
+  k = 2: int chi_k dmu =    0.142857142857143  target    0.142857142857143  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.142857142857143
+  k = 3: int chi_k dmu = -5.47382212626882e-48  target                  0.0  diff -5.47e-48   int a_(p^k) dmu = -8.75811540203e-47  (target 0)  e^(-k eta) = 0.0539949247156039
+  k = 4: int chi_k dmu =   0.0204081632653061  target   0.0204081632653061  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.0204081632653061
+  k = 5: int chi_k dmu = 4.01983812397866e-48  target                  0.0  diff  4.02e-48   int a_(p^k) dmu = 1.41498301964e-45  (target 0)  e^(-k eta) = 0.0077135606736577
+  k = 6: int chi_k dmu =  0.00291545189504373  target  0.00291545189504373  diff       0.0   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.00291545189504373
+  k = 7: int chi_k dmu = -1.09476442525376e-47  target                  0.0  diff -1.09e-47   int a_(p^k) dmu = -5.6051938573e-45  (target 0)  e^(-k eta) = 0.00110193723909396
+  k = 8: int chi_k dmu =  0.00041649312786339  target  0.00041649312786339  diff -5.61e-45   int a_(p^k) dmu =             1.0  (target 1)  e^(-k eta) = 0.00041649312786339
+  int cos(n t) dmu, n = 1..8, against 0 (odd) and -(q - 1)/(2 q^(n/2)) (even): all within 1e-25
+
+== beta*(q) and the three ratios, k = 1..6 ==
+q = 2: eta = 0.34657359028  sech eta = 0.942809041582  beta* = 12.9825695054  r1(beta*) - sech = -1.15e-41
+   k     (a) Wilson  quad - Bessel  (b) Hecke edge  recursion - B_k   (a) - (b)  (a)/(b) - 1  (c) Plancherel
+   1   0.9428090416            0.0    0.9428090416         -1.1e-41 -2.2959e-41  -2.2959e-41             0.0
+   2   0.8547577132       -1.1e-41    0.8571428571         -1.1e-41  -0.0023851   -0.0027827    0.1666666667
+   3   0.7452924299            0.0    0.7542472333         -1.1e-41  -0.0089548    -0.011873             0.0
+   4   0.6251290778            0.0    0.6451612903         -2.3e-41   -0.020032     -0.03105            0.05
+   5   0.5045353604        1.1e-41    0.5387480238         -3.4e-41   -0.034213    -0.063504             0.0
+   6   0.3919539609            0.0    0.4409448819         -4.0e-41   -0.048991      -0.1111   0.01785714286
+q = 3: eta = 0.549306144334  sech eta = 0.866025403784  beta* = 5.45638134537  r1(beta*) - sech = 0.0
+   k     (a) Wilson  quad - Bessel  (b) Hecke edge  recursion - B_k   (a) - (b)  (a)/(b) - 1  (c) Plancherel
+   1   0.8660254038       -1.1e-41    0.8660254038          1.1e-41  1.1479e-41   2.2959e-41             0.0
+   2   0.6825641945            0.0    0.6923076923         -1.1e-41  -0.0097435    -0.014074    0.1111111111
+   3   0.4907414099       -5.7e-42    0.5196152423              0.0   -0.028874    -0.055568             0.0
+   4   0.3228082472       -5.7e-42    0.3719008264              0.0   -0.049093       -0.132   0.02222222222
+   5    0.194933413            0.0    0.2569525923              0.0   -0.062019     -0.24136             0.0
+   6   0.1084536404       -1.4e-42    0.1729185727         -2.9e-42   -0.064465     -0.37281  0.005291005291
+q = 5: eta = 0.804718956217  sech eta = 0.7453559925  beta* = 2.78013892364  r1(beta*) - sech = -1.15e-41
+   k     (a) Wilson  quad - Bessel  (b) Hecke edge  recursion - B_k   (a) - (b)  (a)/(b) - 1  (c) Plancherel
+   1   0.7453559925        2.3e-41    0.7453559925              0.0 -1.1479e-41  -1.1479e-41             0.0
+   2   0.4637994626            0.0    0.4838709677         -5.7e-42   -0.020072    -0.041481   0.06666666667
+   3   0.2448779855        5.7e-42    0.2866753817         -5.7e-42   -0.041797      -0.1458             0.0
+   4    0.111474644            0.0    0.1600512164         -1.1e-41   -0.048577     -0.30351           0.008
+   5  0.04439404024            0.0   0.08587050605         -7.2e-42   -0.041476     -0.48301             0.0
+   6  0.01566495646        3.6e-43   0.04480057345         -4.3e-42   -0.029136     -0.65034  0.001142857143
+q = 7: eta = 0.972955074528  sech eta = 0.661437827766  beta* = 2.02329225875  r1(beta*) - sech = -1.15e-41
+   k     (a) Wilson  quad - Bessel  (b) Hecke edge  recursion - B_k   (a) - (b)  (a)/(b) - 1  (c) Plancherel
+   1   0.6614378278        1.1e-41    0.6614378278          1.1e-41         0.0          0.0             0.0
+   2   0.3461766832        5.7e-42    0.3684210526          5.7e-42   -0.022244    -0.060378   0.04761904762
+   3   0.1481506123       -2.9e-42    0.1852025918              0.0   -0.037052     -0.20006             0.0
+   4  0.05328649553        7.2e-43   0.08746876116          4.3e-42   -0.034182     -0.39079  0.004081632653
+   5  0.01646796662            0.0    0.0396700778          4.3e-42   -0.023202     -0.58488             0.0
+   6 0.004451336244        9.0e-44   0.01749273261          1.4e-42   -0.013041     -0.74553 0.0004164931279
+
+== the earlier reader's q = 2 pairs ==
+'k = 2': Wilson 0.855, Hecke 0.857: found at (q, k) = [(2, 2)]
+'k = 3': Wilson 0.392, Hecke 0.441: found at (q, k) = [(2, 6)]
+  q = 2, k = 2: Wilson 0.854758, Hecke edge 0.857143
+  q = 2, k = 3: Wilson 0.745292, Hecke edge 0.754247
+  q = 2, k = 6: Wilson 0.391954, Hecke edge 0.440945
+
+== (e) the gap as q -> 1: (Wilson - Hecke)/eta^4, k = 2..6 ==
+q =  1.01: eta = 0.00497517  beta* =        60601.0  gap/eta^4 = ['-0.22220847', '-0.99989825', '-2.7995715', '-6.2208803', '-11.996523']
+q =   1.1: eta =  0.0476551  beta* =    660.9996688  gap/eta^4 = ['-0.22096453', '-0.99071381', '-2.7610087', '-6.1005147', '-11.685969']
+q =   1.5: eta =   0.202733  beta* =    36.99401736  gap/eta^4 = ['-0.20063718', '-0.84633876', '-2.1833306', '-4.3970682', '-7.5660288']
+q =   2.0: eta =   0.346574  beta* =    12.98256951  gap/eta^4 = ['-0.16532279', '-0.62068921', '-1.3885038', '-2.3714011', '-3.3957346']
+
+== post hoc: gap/eta^4 against -k(k + 2)(k - 1)(k + 3)/180 ==
+q = 1.001: eta = 0.00049975  k=2: -0.22222208 vs -0.22222222; k=3: -0.99999897 vs -1.0; k=4: -2.7999957 vs -2.8; k=5: -6.2222087 vs -6.2222222; k=6: -11.999965 vs -12.0
+q = 1.0001: eta = 4.99975e-5  k=2: -0.22222222 vs -0.22222222; k=3: -0.99999999 vs -1.0; k=4: -2.8 vs -2.8; k=5: -6.2222221 vs -6.2222222; k=6: -12.0 vs -12.0
+
+Lean checks failed: none
+(q, k >= 2) with |Wilson - Hecke| > 1e-9: 20 of 20
+VERDICT: negative
+wall time 5.0 s

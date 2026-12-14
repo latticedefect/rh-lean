@@ -3276,7 +3276,10 @@ import Vendor.Whole.Dec13.RhoDelta.Fabric
 import Vendor.Whole.Dec13.ShtukaRungs.ShtukaFamily
 import Vendor.Whole.Dec13.ShtukaRungs.ShtukaRungs
 import Vendor.Whole.Dec14.DoubleCopy.DoubleCopy
+import Vendor.Whole.Dec14.Exchange167.Exchange167
+import Vendor.Whole.Dec14.FabricEntropy.FabricEntropy
 import Vendor.Whole.Dec14.FrobeniusCouplings.FrobeniusCouplings
+import Vendor.Whole.Dec14.HeckeAngleLaw.HeckeAngleLaw
 import Vendor.Whole.Dec14.HeckeLeeYang.HeckeLeeYang
 import Vendor.Whole.Dec14.HorizonHecke.HorizonHecke
 import Vendor.Whole.Dec14.KerrCFT.KerrCFT
