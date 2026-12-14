@@ -1,0 +1,17 @@
+'RH.AbcFormalConjectures.ABCBridge.radical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcFormalConjectures.ABCBridge.one_le_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcFormalConjectures.ABCBridge.coprime_of_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcFormalConjectures.ABCBridge.fc_lt_constant_mul_of_alpoge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.AbcFormalConjectures.ABCBridge.fc_abc_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcFormalConjectures.ABCBridge.fc_quality_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcFormalConjectures.tower_eq_port' depends on axioms: [propext]
+'RH.AbcFormalConjectures.statement_iff_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcFormalConjectures.radical_eq_oai' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcFormalConjectures.quality_eq_oai' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcFormalConjectures.fc_lt_constant_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcFormalConjectures.fc_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcFormalConjectures.fc_quality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcFormalConjectures.fc_all_of_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcFormalConjectures.fc_all' depends on axioms: [propext, Classical.choice, Quot.sound]
