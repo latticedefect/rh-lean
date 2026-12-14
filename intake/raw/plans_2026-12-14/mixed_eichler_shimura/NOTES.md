@@ -65,6 +65,65 @@ What it does not yet give:
 
 With those, `JZeroReduction`'s Hecke clause follows.
 
+## From places to `Pic⁰` (`PicCongruence.lean`, Tom: "do level N and get it to Pic0")
+
+In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/PicCongruence.lean`: 2 theorems and the node, on the standard axioms.
+- **`PlaceCongruence`** (node): for every place reduction `r` from `X₀(N)` over `ℚ̄` to `modularFunctionFieldC` over the
+  residue field, and every place `P`, `r_*(T_ℓ P) = Fr_*(r P) + Fr^*(r P)`. Here `T_ℓ` is FLT's `heckeDivBar`, the
+  correspondence through `X₀(Nℓ)`, and `Fr + Ver` is `heckeFibreGeomLevel`.
+- **`mapDomain_heckeDivBar_of_places`**: the place-by-place equation gives `r_* ∘ T_ℓ = (Fr_* + Fr^*) ∘ r_*` on every
+  divisor.
+- **`heckeCongruence_pic0`**: given FLT's inputs for `T_ℓ` (integral degeneracy maps, principal divisors on `X₀(Nℓ)`, the
+  fundamental identity, finiteness, the norm formula), a reduction of `X₀(N)` to the curve mod `ℓ`
+  (`LaurentReductionInputs`) and `PlaceCongruence`: for every `x ∈ J₀(N)`, `red (T_ℓ x) = (Fr + Ver)(red x)`.
+
+So `Pic⁰` is done once the congruence holds on places, at any level `N`. What `PlaceCongruence` still needs, at level `N`:
+1. **`T_ℓ` on a place.** `T_ℓ(P)` as the sum over the places `w` of `X₀(Nℓ)` above `P` along `q ↦ q^ℓ`, weighted by
+   ramification, of their restrictions along the inclusion. This is FLT's statement `Divisor_correspondence_single`
+   (`hCorr`), already a hypothesis of `ramanujan_ssGenus`.
+2. **Those restrictions as roots.** They are the places whose coordinates `(j, j_N)` are the roots of `Φ_ℓ` over those of
+   `P`, with multiplicity. This needs the degree `ℓ + 1` of `X₀(Nℓ) → X₀(N)` and a norm computation (`Φ_ℓ(j, Y)` is the
+   characteristic polynomial of `j(q^ℓ)`). Not in the tree.
+3. **Reduction commutes with coordinates.** `j(r Q) = residue(j(Q))` for `j(Q)` integral, from the `ord` clause of
+   `IsLaurentPlaceReduction`. Not written.
+4. **Kronecker.** The `j`-coordinates reduce to `ā^ℓ` once and `ā^{1/ℓ}` `ℓ` times: `roots_kroneckerFibre_residue`
+   (proved). At level `N` the same applies to `j_N`, consistently: the neighbour reducing to `ā^ℓ` has `j_N` reducing to
+   `ā_N^ℓ`.
+5. **Frobenius on places.** `Fr_*` sends the place with coordinates `(ā, ā_N)` to `(ā^ℓ, ā_N^ℓ)`, and `Fr^*` is `ℓ` times
+   its preimage: FLT (`frobeniusGeomLevel_jq`, `frobeniusGeomLevel_jqN`, `verOnPlacesGeomLevel_frobOnPlacesGeomLevel`,
+   proved). Points with the same coordinates but different places (singular points of the plane model `Φ_N(j, j_N) = 0`)
+   need a separate argument.
+
+## The congruence on the `j`-line, in FLT's places (`LevelOneCongruence.lean`, Tom: "Yes, start it")
+
+In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/LevelOneCongruence.lean`: 13 theorems and 3 definitions, all on
+the standard axioms. FLT's moduli layer (`Def_ModularCurve_SpecializeModuli`) already had the `j`-line mod `ℓ`, with the
+following, which is piece 2 at level 1:
+- places `charLGeomPlaceOfPoint κ a` indexed by `j`-values;
+- `specializeModuli r`, which reduces a formal sum of `j`-values to a divisor of places.
+
+It did not have Frobenius moving those places; neither port has it either (grh-compact's Frobenius is absolute Frobenius
+on schemes). Added:
+- **`place_eq_of_le`**: a place whose valuation ring contains another place's is that place (a DVR's valuation overrings
+  are itself and the field; Mathlib's `ofPrime_idealOfLE`, `ofPrime_bot`, `ofPrime_top`).
+- **`eq_placeOfPoint`**: a place of `K(X)` where `X` is integral and `X − b` is not a unit is the place `X = b`, via
+  `polynomial_mem` and `valuation_polynomial_eq_one`, with `num`/`denom` and coprimality.
+- **`eq_charLGeomPlaceOfPoint`**: the same on FLT's `j`-line, through `ratFuncEquivCharLOneC` (`X ↦ j`).
+- **`frobOnPlaces_charLGeomPlaceOfPoint`**: `Fr(P_a) = P_{a^ℓ}`.
+- **`verOnPlaces_charLGeomPlaceOfPoint`**: `Ver(P_a) = P_c` for `c^ℓ = a`.
+- **`heckeFibreGeomLevel_charLGeomPlaceOfPoint`**: `(Fr_* + Fr^*)(P_a) = P_{a^ℓ} + ℓ·P_c`.
+- **`specializeModuli_heckeModuli`**: specializing `T_ℓ(a)` (`heckeModuli`, the `ℓ + 1` neighbour `j`-values) with
+  `residueOrZero` gives `(Fr_* + Fr^*)(P_ā)`. This is the congruence relation on the `j`-line in FLT's places, from
+  `roots_kroneckerFibre_residue`.
+
+Still between this and `PlaceCongruence`:
+- **Piece 1.** FLT's characteristic-`0` `T_ℓ` on `J₀(N)` is the correspondence `heckeDivBar` on places of the q-expansion
+  model `laurentBaseChange ℚ̄ (modularFunctionFieldFull N)`, not a moduli dictionary. Matching the two (a place of that model
+  ↔ its `j`-value, `T_ℓ` of a place ↔ `heckeModuli`), and FLT's place reduction `r` ↔ `specializeModuli residueOrZero`, is
+  not done.
+- **Level `N`.** Places carry `j_N`; the Kronecker pairing of `j` and `j_N` needs the moduli interpretation (FLT's
+  `Gamma0Pair`, `ModuliPoint`).
+
 ## Open: `JZeroReduction`, and where it can be filled from
 
 - **FLT's q-expansion reduction** (statements in the tree, hypotheses of `ramanujan_ssGenus`):

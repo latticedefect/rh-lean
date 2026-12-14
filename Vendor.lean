@@ -3286,6 +3286,8 @@ import Vendor.Whole.Dec14.DoubleCopy.DoubleCopy
 import Vendor.Whole.Dec14.E8Anisotropy.E8Anisotropy
 import Vendor.Whole.Dec14.Exchange167.Exchange167
 import Vendor.Whole.Dec14.FabricEntropy.FabricEntropy
+import Vendor.Whole.Dec14.FreyStitch.Conductor
+import Vendor.Whole.Dec14.FreyStitch.Deuring
 import Vendor.Whole.Dec14.FreyStitch.FreyStitch
 import Vendor.Whole.Dec14.FrobeniusCouplings.FrobeniusCouplings
 import Vendor.Whole.Dec14.GapSurvival.GapSurvival
@@ -3298,7 +3300,9 @@ import Vendor.Whole.Dec14.KerrCFT.KerrCFT
 import Vendor.Whole.Dec14.LucasDiophantine.LucasDiophantine
 import Vendor.Whole.Dec14.MassCongruence.MassCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
+import Vendor.Whole.Dec14.MixedEichlerShimura.LevelOneCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
+import Vendor.Whole.Dec14.MixedEichlerShimura.PicCongruence
 import Vendor.Whole.Dec14.OggShtuka.OggAtkinLehner
 import Vendor.Whole.Dec14.OggShtuka.OggFrobCD
 import Vendor.Whole.Dec14.OggShtuka.OggFrobInvolution

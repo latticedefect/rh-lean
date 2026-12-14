@@ -1,4 +1,6 @@
 import Vendor.Whole.Dec14.FreyStitch.FreyStitch
+import Vendor.Whole.Dec14.FreyStitch.Deuring
+import Vendor.Whole.Dec14.FreyStitch.Conductor
 
 #print axioms RH.FreyStitch.freyAB_Δ
 #print axioms RH.FreyStitch.freyAB_c₄
@@ -20,3 +22,50 @@ import Vendor.Whole.Dec14.FreyStitch.FreyStitch
 #print axioms RH.FreyStitch.hasse_legendre
 #print axioms RH.FreyStitch.deuring_intCast
 #print axioms RH.FreyStitch.freyAB_hasse_eq_zero_iff
+#print axioms RH.FreyStitch.sum_pow_eq
+#print axioms RH.FreyStitch.sum_eval_eq_neg_coeff
+#print axioms RH.FreyStitch.twoTorsion_eval
+#print axioms RH.FreyStitch.equation_iff_sq
+#print axioms RH.FreyStitch.natCard_y
+#print axioms RH.FreyStitch.natCard_sqrts
+#print axioms RH.FreyStitch.natCard_points
+#print axioms RH.FreyStitch.noTorsion_of_hasse_eq_zero
+#print axioms RH.FreyStitch.ssJSetHasse_subset_ssJSet
+#print axioms RH.FreyStitch.four_ne_zero_zmod
+#print axioms RH.FreyStitch.freyAB_natCard
+#print axioms RH.FreyStitch.freyAB_trace_dvd_iff
+#print axioms RH.FreyStitch.freyAB_noTorsion_of_dvd_deuring
+#print axioms RH.FreyStitch.dvd_b₂
+#print axioms RH.FreyStitch.dvd_b₄
+#print axioms RH.FreyStitch.dvd_b₆
+#print axioms RH.FreyStitch.dvd_b₈
+#print axioms RH.FreyStitch.dvd_Δ
+#print axioms RH.FreyStitch.le_valuation_of_dvd
+#print axioms RH.FreyStitch.dvd_Δ_of_orders
+#print axioms RH.FreyStitch.componentCount_le
+#print axioms RH.FreyStitch.baseChange_Δ
+#print axioms RH.FreyStitch.baseChange_c₄
+#print axioms RH.FreyStitch.Δ_ne_zero_of_isModelOf
+#print axioms RH.FreyStitch.norm_Δ_le
+#print axioms RH.FreyStitch.pow_valuation_dvd
+#print axioms RH.FreyStitch.conductorExponent_eq_one
+#print axioms RH.FreyStitch.conductorExponent_eq_zero
+#print axioms RH.FreyStitch.two_dvd_b
+#print axioms RH.FreyStitch.four_dvd_a₂
+#print axioms RH.FreyStitch.sixteen_dvd_a₄
+#print axioms RH.FreyStitch.freyCurveInt_baseChange
+#print axioms RH.FreyStitch.freyCurveInt_c₄
+#print axioms RH.FreyStitch.freyCurveInt_Δ
+#print axioms RH.FreyStitch.dvd_freyΔ_iff
+#print axioms RH.FreyStitch.not_dvd_freyc₄
+#print axioms RH.FreyStitch.freyCurve_Δ_ne_zero
+#print axioms RH.FreyStitch.freyCurve_baseChange_padic
+#print axioms RH.FreyStitch.conductorExponent_frey
+#print axioms RH.FreyStitch.conductor_freyCurve
+#print axioms RH.FreyStitch.freyc₄_Δ_coprime
+#print axioms RH.FreyStitch.isGloballyMinimal_frey
+#print axioms RH.FreyStitch.freyCurveInt_Δ_ne_zero
+#print axioms RH.FreyStitch.szpiro_frey_of_overRationals
+#print axioms RH.FreyStitch.natCoprime_of_isCoprime
+#print axioms RH.FreyStitch.exists_pos_triple
+#print axioms RH.FreyStitch.freyPackage_szpiro

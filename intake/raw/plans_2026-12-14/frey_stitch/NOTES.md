@@ -3,8 +3,12 @@
 Tom, 2026-12-14, relayed by the top session: "build the frey curve stitch too". The scope is to stitch abc ↔ Szpiro ↔ the
 curves that the shtuka's supersingular places come from, through the Frey curve of `a + b = c`.
 
-The Lean is in the tree at `Vendor/Whole/Dec14/FreyStitch/FreyStitch.lean`, namespace `RH.FreyStitch`. It has 20
-theorems, all on the standard axioms (`Axioms.lean`, `axioms.out`). It is built on:
+The Lean is in the tree at `Vendor/Whole/Dec14/FreyStitch/`, namespace `RH.FreyStitch`:
+- `FreyStitch.lean`: 20 theorems;
+- `Deuring.lean`: 13 theorems;
+- `Conductor.lean`: 34 theorems.
+
+All 67 are on the standard axioms (`Axioms.lean`, `axioms.out`). They are built on:
 - the FLT tree's `FreyPackage.freyCurve`, `WeierstrassCurve.legendreCurve` and `WeierstrassCurve.hasseInvariant`
   (`Vendor/FLT/Definitions/`);
 - `RH.AbcRow` (OpenAI's abc, `../abc_row/`).
@@ -60,20 +64,65 @@ They agree at **474/474**. Supersingular primes found:
 
 This is a quick test, not a receipt.
 
-## Only stated (hypotheses in the record, used by nothing here)
+## Deuring's side (`Deuring.lean`; Tom: "build the conductor and Deuring too")
 
-- Alpöge's `SzpiroConjecture.OverRationals`, which uses his Tate-algorithm conductor and explicit constants.
+| theorem | statement |
+|---|---|
+| `sum_pow_eq`, `sum_eval_eq_neg_coeff` | `Σ_{x∈𝔽_q} xⁱ = −1` when `0 < i` and `q−1 ∣ i`, else `0`; so for `deg g < 2(q−1)`, `Σ_x g(x) = −g_{q−1}` |
+| `equation_iff_sq`, `natCard_y` | completing the square: points over `x` ↔ square roots of the two-torsion polynomial `f(x)` |
+| `natCard_sqrts` | Euler's criterion as a count: `#{z : z² = c} = 1 + c^{(q−1)/2}` in `𝔽_q` |
+| **`natCard_points`** | **`#W(𝔽_q) = 1 − hasseInvariant q W` in `𝔽_q`** for any elliptic curve, `q` odd |
+| `noTorsion_of_hasse_eq_zero` | Hasse invariant zero ⇒ no `𝔽_q`-rational point of order `p` (`#W ≡ 1 mod p`, Lagrange) |
+| **`ssJSetHasse_subset_ssJSet`** | **the FLT tree's `ssJSetHasse q K ⊆ ssJSet p K`** for every finite `K` of characteristic `p ≠ 2` |
+| `freyAB_natCard` | `#E_{A,B}(𝔽_ℓ) = 1 − 4ᵐ deuring m A B` in `𝔽_ℓ` |
+| **`freyAB_trace_dvd_iff`** | **`ℓ ∣ a_ℓ = ℓ + 1 − #E_{A,B}(𝔽_ℓ)` ⇔ `ℓ ∣ deuring`** |
+| `freyAB_noTorsion_of_dvd_deuring` | then `E_{A,B}(𝔽_ℓ)` has no point of order `ℓ` |
 
-## Open
+So `freyAB_hasse_eq_zero_iff` now says when the Frey curve is supersingular in the trace sense (`ℓ ∣ a_ℓ`), and that
+it then has no rational `ℓ`-torsion. The quick test above checks the trace criterion numerically.
 
-- **The conductor.** The FLT tree's Frey curve has conductor `rad(abc)` (it is semistable: multiplicative reduction
-  exactly at the primes of `abc`). In Lean this needs Tate's algorithm, Alpöge's `conductor`. With it, `FreySzpiro` would
-  be Szpiro with the true conductor, and the join to his `OverRationals` would follow.
-- **Hasse ⇔ supersingular.** Deuring's theorem: Hasse invariant zero ⇔ no `ℓ`-torsion. It would join `ssJSetHasse` to
-  `ssJSet` / `ssLocus`, the supersingular places. The quick test above checks it on Frey curves.
-- **GlobalHolonomy.**
-  - The Frey curve's Frobenius traces `a_ℓ = ℓ + 1 − #E(𝔽_ℓ)` come from its `ℓ`-adic Tate module: the `HasGaloisRep 2`
-    that GlobalHolonomy asks of an eigensystem. The FLT tree has only the mod-`p` piece, `freyGaloisRep`.
-  - Modularity puts those traces in a weight-2 Hecke eigensystem of level `rad(abc)`.
-  - Ribet's level lowering finds that eigensystem on the supersingular points mod each prime of multiplicative reduction.
-  - None of this is in Lean.
+## The conductor (`Conductor.lean`)
+
+| theorem | statement |
+|---|---|
+| `dvd_b₂ … dvd_b₈`, `dvd_Δ`, `dvd_Δ_of_orders` | divisibility of `b₂, b₄, b₆, b₈, Δ` from the coefficient orders |
+| **`componentCount_le`** | in every Tate form but `I₀`, Alpöge's `componentCount κ ≤ v(Δ_W)`: Ogg's exponent is at least `1` (ten Kodaira cases) |
+| `norm_Δ_le` | two integral models, one with `p ∤ c₄`: the other's `‖Δ‖` is no larger (`c₄' = u⁻⁴c₄`, `Δ' = u⁻¹²Δ`) |
+| `conductorExponent_eq_one` | a model with `p ∣ Δ` and `p ∤ c₄`: Alpöge's `conductorExponent = 1` |
+| `conductorExponent_eq_zero` | a model with `p ∤ Δ`: `conductorExponent = 0` |
+| `freyCurveInt_baseChange` | `freyCurveInt P` over `ℚ` is `freyCurve P` (`4 ∣ bᵖ − 1 − aᵖ`, `16 ∣ aᵖbᵖ`) |
+| `freyCurveInt_Δ`, `freyCurveInt_c₄` | `2⁸ Δ = (abc)^{2p}`, `c₄ = a^{2p} + aᵖbᵖ + b^{2p}` in `ℤ` |
+| `dvd_freyΔ_iff`, `not_dvd_freyc₄` | `ℓ ∣ Δ ⇔ ℓ ∣ abc` (at `2`, `2p ≥ 10 > 8`), and then `ℓ ∤ c₄`: semistable |
+| `conductorExponent_frey` | exponent `1` at `ℓ ∣ abc`, `0` elsewhere |
+| **`conductor_freyCurve`** | **Alpöge's `conductor (freyCurve P) = rad(abc)`** |
+| `isGloballyMinimal_frey` | `freyCurveInt P` is globally minimal in Alpöge's sense (`c₄`, `Δ` coprime) |
+| **`szpiro_frey_of_overRationals`** | **Alpöge's `OverRationals` on the Frey curve: `max(|c₄|³, c₆², 1728|Δ|) ≤ B¹²`, `B = sizeRoot(1/(n+6), integerConstant (n+5), rad(abc))`** |
+| `exists_pos_triple` | a signed coprime `A + B = C` reorders to a positive coprime triple with `xyz = |ABC|` |
+| **`freyPackage_szpiro`** | **Szpiro with the true conductor: `|Δ(freyCurveInt P)| ≤ K · conductor(freyCurve P)^{6+ε}`, from OpenAI's abc** |
+
+`FreyPackage` is the FLT tree's hypothetical solution of `aᵖ + bᵖ = cᵖ`. Wiles's theorem says none exists; it is not in
+Lean here. So the Frey-package statements are about the argument's shape. The general lemmas apply to every curve:
+- `componentCount_le`, `norm_Δ_le` and the two exponent lemmas;
+- `natCard_points` and `ssJSetHasse_subset_ssJSet`.
+
+## Only stated (hypotheses in the record)
+
+- Alpöge's `SzpiroConjecture.OverRationals`. `szpiro_frey_of_overRationals` applies it to the Frey curve; nothing proves
+  it.
+
+## Still missing
+
+- **Deuring, the converse.** Hasse invariant nonzero (ordinary) ⇒ a point of order `p` over some finite extension. With
+  it, the equivalence holds over an algebraically closed field: `ssJSetHasse = ssJSet` there, i.e. supersingular as "no
+  `p`-torsion over `𝔽̄_p`". It needs one of:
+  - the Hasse invariant over extensions, `H_{qⁿ}(W) = N(H_q(W))`, after which `#W(𝔽_{q^{q−1}}) ≡ 0 mod p` and Cauchy's
+    theorem give the point;
+  - Frobenius eigenvalues, `#W(𝔽_{qⁿ}) = qⁿ + 1 − αⁿ − βⁿ`.
+
+  Neither is in Mathlib or the tree.
+- **`ssJSet` over a finite field is weaker than supersingular.** It asks for no `K`-rational `p`-torsion. The inclusion
+  above is over finite `K`; over `𝔽̄_p` it needs the converse.
+- **Szpiro with the true conductor for general Frey curves.** `E_{A,B}` for coprime `A + B = C` without the FLT
+  normalisation (`a ≡ 3 mod 4`, `2 ∣ b`) has a different conductor exponent at 2. `FreySzpiro` keeps `rad(ABC)` there.
+- **GlobalHolonomy.** The Frey curve's `ℓ`-adic representation as `HasGaloisRep 2`, its modularity, and Ribet's
+  supersingular module (unchanged).
