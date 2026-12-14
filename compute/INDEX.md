@@ -139,6 +139,7 @@
 | 2026-12-14 | hecke_gauge | Does `det(M − uA_U) = ((1 − r)² letter(r, θ_H))²` with `r = uⁿ` hold on every cycle `C_n`, `n = 1..8`, for | **positive** | (none) | [2026-12-14_hecke_gauge](receipts/2026-12-14_hecke_gauge/) |
 | 2026-12-14 | horizon_free_energy | Do the statements of `RH.HorizonFreeEnergy` hold numerically on a grid of `d` (including non-integer `d`), | **positive** | (none) | [2026-12-14_horizon_free_energy](receipts/2026-12-14_horizon_free_energy/) |
 | 2026-12-14 | lepton_invariant_gaps | Do the lepton mass ratios mμ/mₑ = 206.7682830, mτ/mₑ = 3477.23 (±0.23), mτ/mμ = 16.8170 (±0.0011) (PDG 2024, | **negative** | (none) | [2026-12-14_lepton_invariant_gaps](receipts/2026-12-14_lepton_invariant_gaps/) |
+| 2026-12-14 | moonshine_levels |  | **MIXED** | (none) | [2026-12-14_moonshine_levels](receipts/2026-12-14_moonshine_levels/) |
 | 2026-12-14 | multi_tag |  | **PARTIAL** | (none) | [2026-12-14_multi_tag](receipts/2026-12-14_multi_tag/) |
 | 2026-12-14 | ogg_rings |  | **POSITIVE** | (none) | [2026-12-14_ogg_rings](receipts/2026-12-14_ogg_rings/) |
 | 2026-12-14 | ogg_shtuka |  | **POSITIVE** | (none) | [2026-12-14_ogg_shtuka](receipts/2026-12-14_ogg_shtuka/) |

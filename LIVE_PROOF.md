@@ -5316,3 +5316,12 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
 - LEAN (`OggDeuring.lean`, 4 theorems, standard axioms): `OggRings` follows from Ogg on the curves, Deuring's Frobenius
   criterion, the record's Deuring statement and the other half (`oggRings_of_deuring`). The Frobenius twist raises `j` to
   the `p` (`j_frobeniusTwist`).
+
+### 2026-12-14 — the shtuka's flip at composite level, against the Monster (Tom: "run the composite level moonshine test yes explore what we have already to connect"; receipt `compute/receipts/2026-12-14_moonshine_levels`; notes `intake/raw/plans_2026-12-14/moonshine_levels/NOTES.md`)
+
+- TEST (2026-12-14, `compute/sage/moonshine_levels/`, MIXED):
+  - The record's flip at level `N` is Aricheta's count `(n − f)/2 = genus X₀(Np)⁺ᵖ − genus X₀(N)` (270 of 270 pairs).
+  - At all 64 genus-zero levels `N ≤ 120` of `X₀(N)⁺`, the shtuka's rationality primes are the primes whose Fricke
+    element commutes with the Monster's class of order `N`. 49 has no class, and no prime reaches past order 119.
+  - NEG as proposed: the label `X₀(N)⁺ ↔ NA` failed at 16, 28 and 33. Other classes match there (16B/C, 28B/C/D,
+    33B). The literature gives 28B = `28+`.
