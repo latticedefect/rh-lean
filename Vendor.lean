@@ -3280,6 +3280,7 @@ import Vendor.Whole.Dec14.AbcRow.AbcRow
 import Vendor.Whole.Dec14.AbcRow.AbcWire
 import Vendor.Whole.Dec14.AlphaDigits.AlphaDigits
 import Vendor.Whole.Dec14.CMCorners.CMCorners
+import Vendor.Whole.Dec14.CodeDescent.CodeDescent
 import Vendor.Whole.Dec14.CodeLadder.CodeLadder
 import Vendor.Whole.Dec14.DoubleCopy.DoubleCopy
 import Vendor.Whole.Dec14.E8Anisotropy.E8Anisotropy
