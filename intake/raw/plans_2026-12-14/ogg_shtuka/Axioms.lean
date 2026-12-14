@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec14.OggShtuka.OggShtuka
 import Vendor.Whole.Dec14.OggShtuka.OggRings
 import Vendor.Whole.Dec14.OggShtuka.OggDeuring
+import Vendor.Whole.Dec14.OggShtuka.OggAtkinLehner
 
 #print axioms RH.OggShtuka.Tp_eq
 #print axioms RH.OggShtuka.Tp_apply
@@ -26,3 +27,14 @@ import Vendor.Whole.Dec14.OggShtuka.OggDeuring
 #print axioms RH.OggShtuka.containsSqrtNeg_of_monster
 #print axioms RH.OggShtuka.monster_of_containsSqrtNeg
 #print axioms RH.OggShtuka.oggRings_of_deuring
+#print axioms RH.OggShtuka.mem_orbit_iff_exists
+#print axioms RH.OggShtuka.apply_mem_orbit_iff
+#print axioms RH.OggShtuka.exists_invariant_odd_iff
+#print axioms RH.OggShtuka.zpow_involution
+#print axioms RH.OggShtuka.mem_orbit_zpowers_iff
+#print axioms RH.OggShtuka.exists_invariant_odd_iff_involution
+#print axioms RH.OggShtuka.atkinLehnerAut_trans_self
+#print axioms RH.OggShtuka.atkinLehnerPerm_involutive
+#print axioms RH.OggShtuka.atkinLehnerEquiv_apply
+#print axioms RH.OggShtuka.Tp_invariant_flipOdd_iff
+#print axioms RH.OggShtuka.Tp_plus_flipOdd_iff

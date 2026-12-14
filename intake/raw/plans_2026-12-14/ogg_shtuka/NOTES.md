@@ -7,11 +7,12 @@ Tom:
   methods now"
 - "the rings"
 
-**The Lean.** In the tree at `Vendor/Whole/Dec14/OggShtuka/`, namespace `RH.OggShtuka`, 24 theorems, all on the standard
+**The Lean.** In the tree at `Vendor/Whole/Dec14/OggShtuka/`, namespace `RH.OggShtuka`, 35 theorems, all on the standard
 axioms (`Axioms.lean`, `axioms.out`; `monsterOrder_eq` uses `propext` only):
 - `OggShtuka.lean` (12 theorems);
 - `OggRings.lean` (Tom: "put the rings in lean"; 8 theorems);
-- `OggDeuring.lean` (Tom: "Yes, Deuring door", "is that not already there?"; 4 theorems).
+- `OggDeuring.lean` (Tom: "Yes, Deuring door", "is that not already there?"; 4 theorems);
+- `OggAtkinLehner.lean` (Tom: "Yes, Atkin–Lehner"; 11 theorems).
 
 **The receipts.**
 - `compute/receipts/2026-12-14_ogg_shtuka`: the flip on the supersingular `j`, every prime `≤ 9999`.
@@ -125,3 +126,29 @@ So `OggRings` is no longer an input of its own. It rests on:
 - Ogg's classical statement;
 - the record's Deuring statement;
 - two pieces of Deuring the tree lacks.
+
+## 6. Atkin–Lehner on the shtuka (`OggAtkinLehner.lean`)
+
+Tom: "Yes, Atkin–Lehner". The FLT tree already carries the involution: `ModularCurve.SSLevelDatum p K M s` (level
+`N = M s`) has the automorphism `atkinLehnerAut` of the level-`N` function field. It is given on the generators
+(`IsAtkinLehnerLevelAut`: `j ↔ j(sτ)`, `j(Nτ) ↔ j(Mτ)`) and maps supersingular places to supersingular places (`stable`).
+Its permutation of them is `atkinLehnerPerm`.
+
+| Lean | statement |
+|---|---|
+| `atkinLehnerAut_trans_self` | the automorphism squares to the identity: the function field is `K(j, j(Nτ))` and the square fixes both generators (`IntermediateField.algHom_ext_of_eq_adjoin`) |
+| `atkinLehnerPerm_involutive`, `atkinLehnerEquiv` | so its permutation of the supersingular places is an involution |
+| `OrbitFlipTrivial`, `exists_invariant_odd_iff` | for a group `G` of permutations of a finite set and an involution `σ` commuting with `G`: a nonzero `G`-invariant `v` with `v ∘ σ = −v` exists iff `σ` moves some `G`-orbit off itself |
+| `zpow_involution`, `mem_orbit_zpowers_iff`, `exists_invariant_odd_iff_involution` | for one involution the orbits are `{x, w x}` |
+| `Tp_invariant_flipOdd_iff` | on the shtuka at level `N`: for any group of permutations of the supersingular places commuting with Frobenius, the shtuka's operator at `p` has a nonzero invariant odd vector iff Frobenius moves some orbit |
+| `Tp_plus_flipOdd_iff` | with the FLT tree's `w_s`: a nonzero `w_s`-invariant odd vector iff some supersingular place goes neither to itself nor to its `w_s`-partner, i.e. not every supersingular point of `X₀(N)/w_s` is `𝔽_p`-rational |
+
+Hypotheses left:
+- Frobenius commutes with `w_s` on the places. On generators it is `σ(j^p) = j_s^p = frob(j_s)`, but the transport to
+  places is not built.
+- Frobenius is an involution of the places, as before.
+- The full `X₀(N)⁺` needs one `SSLevelDatum` per prime of `N`. The type `ssPlaces p (M s) K` depends on how `N` is written
+  as `M s`, so several of them on one `ssPlaces p N K` need a cast. `Tp_invariant_flipOdd_iff` takes the group directly.
+
+With these, the composite-level Ogg condition measured in `moonshine_levels` is stated on the shtuka itself: the
+invariant odd sector is zero iff Frobenius fixes every Atkin–Lehner orbit.
