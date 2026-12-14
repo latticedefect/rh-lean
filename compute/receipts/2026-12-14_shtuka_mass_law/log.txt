@@ -1,0 +1,57 @@
+== 1. The general law on random reciprocal integer gluings ==
+  positive     n = 2: 150 gluings, failures 0, g = 0 in  24, rank L < n - 1 in  24
+  positive     n = 3: 150 gluings, failures 0, g = 0 in   5, rank L < n - 1 in   5
+  positive     n = 4: 150 gluings, failures 0, g = 0 in   3, rank L < n - 1 in   3
+  positive     n = 5: 150 gluings, failures 0, g = 0 in   0, rank L < n - 1 in   0
+  positive     n = 6: 150 gluings, failures 0, g = 0 in   0, rank L < n - 1 in   0
+  positive     n = 7: 150 gluings, failures 0, g = 0 in   0, rank L < n - 1 in   0
+  positive     n = 8: 150 gluings, failures 0, g = 0 in   0, rank L < n - 1 in   0
+  signed       n = 2: 150 gluings, failures 0, g = 0 in  21, rank L < n - 1 in  21
+  signed       n = 3: 150 gluings, failures 0, g = 0 in  12, rank L < n - 1 in  10
+  signed       n = 4: 150 gluings, failures 0, g = 0 in   6, rank L < n - 1 in   4
+  signed       n = 5: 150 gluings, failures 0, g = 0 in   4, rank L < n - 1 in   3
+  signed       n = 6: 150 gluings, failures 0, g = 0 in   2, rank L < n - 1 in   0
+  signed       n = 7: 150 gluings, failures 0, g = 0 in   2, rank L < n - 1 in   0
+  signed       n = 8: 150 gluings, failures 0, g = 0 in   4, rank L < n - 1 in   0
+  disconnected n = 2: 150 gluings, failures 0, g = 0 in  32, rank L < n - 1 in  32
+  disconnected n = 3: 150 gluings, failures 0, g = 0 in   9, rank L < n - 1 in   9
+  disconnected n = 4: 150 gluings, failures 0, g = 0 in 150, rank L < n - 1 in 150
+  disconnected n = 5: 150 gluings, failures 0, g = 0 in 150, rank L < n - 1 in 150
+  disconnected n = 6: 150 gluings, failures 0, g = 0 in 150, rank L < n - 1 in 150
+  disconnected n = 7: 150 gluings, failures 0, g = 0 in 150, rank L < n - 1 in 150
+  disconnected n = 8: 150 gluings, failures 0, g = 0 in 150, rank L < n - 1 in 150
+  total gluings 3150, total failures 0
+
+== 2. Rank 16: 691 in every gap ==
+  autE = 970864271032320000 = 2^29 * 3^10 * 5^4 * 7^2, autD = 685597979049984000 = 2^30 * 3^6 * 5^3 * 7^2 * 11 * 13
+  gcd = 2^29 * 3^6 * 5^3 * 7^2, autE/gcd = 405, autD/gcd = 286, sum = 691
+  mass = 691/277667181515243520000
+  p = 2: b = 18225, c = 12870, b*autD == c*autE: True, b + c = 31095 = 3^2 * 5 * 691
+  primes p < 60 with 691 not dividing (1+p+p^2+p^3)(1+p^11-tau(p)) or 1+p^11-tau(p): []
+  691 | 1 + x^2 for some x mod 691: False
+
+== 3. Rank 24 at p = 2: Nebe-Venkov's eigenvalues (Dummigan-Fretwell table) ==
+  photonCount 24 2 = 8390655, first eigenvalue 8390655
+  23 gaps, all positive: True
+  product of the gaps g = 444141034337560257480533626544775812891149589184614156606111725861256188096206462140381346331414097857127713229058010337693159837258818021901092224884033203125
+  g mod mass numerator = 0
+  sum 1/|Aut| = num/den: True
+  lcm |Aut| == den: True; gcd of m_i = M/|Aut_i|: 1; sum m_i == num: True
+  c = g / sum m = 432196029607309975217891192629208476290172744713981053080404114153985342419715079978049706502274362838106154272735144681093597412109375
+  c factored: 3^66 * 5^17 * 7^11 * 11 * 13 * 17 * 23 * 47 * 59 * 79 * 109 * 163 * 199 * 229 * 311 * 691 * 827 * 1069 * 1297 * 1319 * 1733 * 3803 * 11447 * 24989 * 26237 * 43627 * 44027 * 180491 * 181019 * 926567
+
+== 4. The Siegel mass numerator against the numerators N_k of zeta(1-k) ==
+  n =   8: numerator == |N_{n/2}| prod_{j<n/2} |N_{2j}|: True  ratio 1
+  n =  16: numerator == |N_{n/2}| prod_{j<n/2} |N_{2j}|: True  ratio 1
+  n =  24: numerator == |N_{n/2}| prod_{j<n/2} |N_{2j}|: True  ratio 1
+  n =  32: numerator == |N_{n/2}| prod_{j<n/2} |N_{2j}|: True  ratio 1
+  n =  40: numerator == |N_{n/2}| prod_{j<n/2} |N_{2j}|: False ratio 1/37
+  n =  48: numerator == |N_{n/2}| prod_{j<n/2} |N_{2j}|: False ratio 1/37
+  n =  56: numerator == |N_{n/2}| prod_{j<n/2} |N_{2j}|: False ratio 1/37
+  n =  64: numerator == |N_{n/2}| prod_{j<n/2} |N_{2j}|: False ratio 1/2183
+  n =  72: numerator == |N_{n/2}| prod_{j<n/2} |N_{2j}|: False ratio 1/5411657
+  n =  80: numerator == |N_{n/2}| prod_{j<n/2} |N_{2j}|: False ratio 1/5411657
+  n =  88: numerator == |N_{n/2}| prod_{j<n/2} |N_{2j}|: False ratio 1/5411657
+  n =  96: numerator == |N_{n/2}| prod_{j<n/2} |N_{2j}|: False ratio 1/5411657
+
+wall time 1.7 s
