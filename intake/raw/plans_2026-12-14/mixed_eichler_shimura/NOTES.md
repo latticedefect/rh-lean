@@ -38,6 +38,33 @@ downloaded or copied from outside: the FLT files it uses were already in `Vendor
 So Eichler–Shimura on `J₀(N)` is no longer an outside statement on the shtuka's route: the relation itself is proved, and the
 one open input is the reduction map from characteristic `0` to characteristic `ℓ`.
 
+## The congruence relation on points (`KroneckerRoots.lean`, Tom: "Yes, prove it")
+
+In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/KroneckerRoots.lean`, module
+`Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots`, namespace `RH.MixedEichlerShimura`: 8 theorems and 1 definition,
+all on `[propext, Classical.choice, Quot.sound]` (`axioms.out`). It imports only FLT's `KroneckerTransport` (with Mathlib).
+`SEARCH.md` explains why this is the piece to prove: both GRH proofs take weight 2 as an input.
+
+| Lean | statement |
+|---|---|
+| `valuationSubring_integers`, `mem_of_isIntegral` | a valuation subring `A ⊆ K` is the ring of integers of its valuation; an element of `K` integral over `A` lies in `A` |
+| `kroneckerFibre A data a` (def) | `Φ_ℓ(a, Y)` over `A`: the `T_ℓ`-fibre of the point `j = a` |
+| `kroneckerFibre_monic` | it is monic |
+| `kroneckerFibre_eq_prod` | over an algebraically closed `K` it splits into linear factors over `A` |
+| `card_roots_kroneckerFibre`, `roots_kroneckerFibre_map` | all of its roots in `K` lie in `A`, with multiplicity: the Hecke neighbours of an integral point are integral |
+| `map_residue_kroneckerFibre` | from `KroneckerCongruence`: reduced to the residue field (characteristic `ℓ`) it is `(ā^ℓ − Y)(ā − Y^ℓ)` |
+| **`roots_kroneckerFibre_residue`** | **the congruence relation on points**: the `ℓ + 1` roots reduce to `ā^ℓ` once and to the `ℓ`-th root `c` of `ā` `ℓ` times, `{ā^ℓ} + ℓ • {c}`. In divisor terms the reduction of `T_ℓ(a)` is `Fr_*(ā) + Fr^*(ā)` |
+
+What it proves: Eichler–Shimura's `T_ℓ ≡ Fr + Ver` on the points of the `j`-line, from Kronecker's congruence, in our tree.
+What it does not yet give:
+- **Inputs.** `KroneckerCongruence ℓ data` for the actual modular polynomial is an FLT statement here
+  (`ModularCurve_kroneckerCongruence`, a hypothesis of `ramanujan_ssGenus`).
+- **Level `N`.** Places of `X₀(N)` carry `j` and `j_N`, not `j` alone.
+- **`Pic⁰`.** The passage from points to `Pic⁰` of FLT's function-field model of `X₀(N)`, i.e. FLT's `heckeOperatorAlong` (the
+  correspondence through `X₀(Nℓ)`) on places.
+
+With those, `JZeroReduction`'s Hecke clause follows.
+
 ## Open: `JZeroReduction`, and where it can be filled from
 
 - **FLT's q-expansion reduction** (statements in the tree, hypotheses of `ramanujan_ssGenus`):

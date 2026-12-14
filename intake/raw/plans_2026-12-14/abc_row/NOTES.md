@@ -3,8 +3,8 @@
 Tom, 2026-12-14: "assume we have the most advanced math in the world here we're going to find a bunch of old stuff proven
 if we through a row", "abc fell", "we have the openAI ABC".
 
-The Lean is in the tree at `Vendor/Whole/Dec14/AbcRow/AbcRow.lean`, module `Vendor.Whole.Dec14.AbcRow.AbcRow`, namespace
-`RH.AbcRow`. It has 9 theorems, all on the standard axioms (`Axioms.lean`, `axioms.out`).
+The Lean is in the tree at `Vendor/Whole/Dec14/AbcRow/`, namespace `RH.AbcRow`. `AbcRow.lean` holds the row (9 theorems) and
+`AbcWire.lean` its doors (10 theorems). All 19 are on the standard axioms (`Axioms.lean`, `axioms.out`).
 
 The input is OpenAI's `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul`: for every `ε > 0` there is `K` with
 `c < K · rad(abc)^{1+ε}` for all positive, pairwise coprime `a + b = c`. It is ported and built on our pin in
@@ -38,9 +38,35 @@ The bound works as follows. Put `c = z^r`. Then `x ≤ c^{1/p}`, `y ≤ c^{1/q}`
   stated. The 2026 paper on prime values of `τ` (arXiv 2603.29970) is abc-conditional and is about a different
   question.
 
+## Doors (`AbcWire.lean`; Tom: "wire it all up please")
+
+| theorem | what it joins |
+|---|---|
+| `conjecture` | OpenAI's own `OAI.NumberTheory.ABC.Conjecture` (their Prop, with `K > 0` and `≤`), from their theorem |
+| `naturalRadical_eq_radical` | Alpöge's `naturalRadical` is OpenAI's `radical` (`rfl`) |
+| `naturalInequalityAt_exists` | Alpöge's `NaturalInequalityAt ε K` holds at every `ε > 0` for some `K` |
+| `abc_of_alpoge` | `Alpoge.AbcInequalityRationals.Statement` implies OpenAI's `abc.variants.lt_constant_mul` statement |
+| `fermatLastTheoremFor_eventually` | Mathlib's `FermatLastTheoremFor n` for every large `n` (coprime reduction by Mathlib's `fermatLastTheoremWith_of_fermatLastTheoremWith_coprime`) |
+| `radical_eq_radical`, `abc_ufm` | OpenAI's `radical` is Mathlib's `UniqueFactorizationMonoid.radical` on `ℕ`; abc over `ℕ` in that radical |
+| `abc_both_sides` | abc over `ℕ` with Mason–Stothers over `k[X]` (Mathlib's `Polynomial.abc`), one radical |
+| `fermat_both_sides` | Fermat for large `n` over `ℕ` with Mathlib's `Polynomial.flt` over `k[X]` |
+| `radical_pos` | `0 < rad n` |
+
+Alpöge's abc over `ℚ` sits strictly above OpenAI's. His statement fixes the constant, `tower 3 (12n + 90)` at
+`ε = 1/(n+1)`. OpenAI's theorem gives some constant. So his statement implies theirs (`abc_of_alpoge`), and theirs gives
+his with an unnamed constant (`naturalInequalityAt_exists`). Nothing here proves his explicit constant.
+
+His other abc statements cannot be reached from OpenAI's, which is over `ℚ` with an existential constant:
+- `AbcInequalityFields` and `AbcInequalityRelative` are over number fields;
+- `SzpiroConjecture` is effective, over number fields.
+
+The function-field side is Mathlib's Mason–Stothers. It is a theorem about polynomials over a field, not about the
+record's shtuka.
+
 ## Route
 
-These are joins, not a route to either root. No door applies them. `dag/backlog.tsv` files the module with `no door`.
+No root uses these. They join OpenAI's abc to Alpöge's statements and to Mathlib's FLT and Mason–Stothers.
+`dag/backlog.tsv` files `AbcRow.lean` as feeding a door and `AbcWire.lean` as the doors.
 
 Next candidates for the row are Hall's conjecture with exponent `1/2 − ε`, Brocard's `n! + 1 = m²` (it needs
-`rad(n!) ≤ 4ⁿ`), Erdős–Woods, the Wieferich-free primes (Silverman), and Szpiro.
+`rad(n!) ≤ 4ⁿ`), Erdős–Woods, the Wieferich-free primes (Silverman), and Szpiro over `ℚ` (through `c₄³ − c₆² = 1728Δ`).

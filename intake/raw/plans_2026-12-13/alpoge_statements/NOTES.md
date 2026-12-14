@@ -62,6 +62,11 @@ in all:
 - `RH.AlpogeStatements.alpoge_of_criticalLine`: `CriticalLine` and `NoZeroRightOfOne` give Alpöge's ERH.
 - `RH.AlpogeStatements.alpoge_iff`: Alpöge's ERH ⇔ `CriticalLine ∧ NoZeroRightOfOne`.
 - `RH.AlpogeStatements.kerrPicture_of_alpoge`: Alpöge's ERH gives the record's `KerrPicture`.
+- abc over `ℚ`, against OpenAI's abc (`Vendor/Whole/Dec14/AbcRow/AbcWire.lean`, `../../plans_2026-12-14/abc_row/`):
+  - `RH.AbcRow.abc_of_alpoge`: `AbcInequalityRationals.Statement` implies OpenAI's `abc.variants.lt_constant_mul`;
+  - `RH.AbcRow.naturalInequalityAt_exists`: his `NaturalInequalityAt ε K` holds for every `ε > 0` with some `K`, from
+    OpenAI's theorem.
+  - Only his explicit constant `tower 3 (12n + 90)` is left open.
 
 The 41 definitions `Alpoge.<File>.Statement` are each on `[propext, Classical.choice, Quot.sound]` (`Axioms.out`).
 

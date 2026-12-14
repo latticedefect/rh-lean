@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
+import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 
 #print axioms RH.MixedEichlerShimura.sp_smul_of_heckeGen
 #print axioms RH.MixedEichlerShimura.isSpecialization_of_witness
@@ -7,3 +8,11 @@ import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
 #print axioms RH.MixedEichlerShimura.SpecialFibreReduction.witness
 #print axioms RH.MixedEichlerShimura.frobeniusQuadratic_JZero_of_reduction
 #print axioms RH.MixedEichlerShimura.ramanujan_ssGenus_of_reduction
+#print axioms RH.MixedEichlerShimura.valuationSubring_integers
+#print axioms RH.MixedEichlerShimura.mem_of_isIntegral
+#print axioms RH.MixedEichlerShimura.kroneckerFibre_monic
+#print axioms RH.MixedEichlerShimura.kroneckerFibre_eq_prod
+#print axioms RH.MixedEichlerShimura.card_roots_kroneckerFibre
+#print axioms RH.MixedEichlerShimura.roots_kroneckerFibre_map
+#print axioms RH.MixedEichlerShimura.map_residue_kroneckerFibre
+#print axioms RH.MixedEichlerShimura.roots_kroneckerFibre_residue
