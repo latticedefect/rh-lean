@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The shtuka, geometrically</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0c1020; --panel:#11172c; --ink:#ebe7dc; --muted:#9aa1b7; --faint:#5f6784; --line:#262f52; --soft:#161d38; --grid:#1a2140;
+  --accent:#a9c0ff;
+  --photon:#c8902a; --photon-hi:#f2c46c;
+  --matter:#20a4c4; --matter-hi:#86e1f2;
+  --gap:#e0508a; --gap-hi:#ff9fc3;
+  --leech:#8f76f0; --leech-hi:#c8baff;
+  --hole:#04060d;
+  --serif:"Iowan Old Style","Charter","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:56px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:8px 24px;
+  background:rgba(12,16,32,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .home{color:var(--muted);font-size:13px;white-space:nowrap}
+header.top .ttl{font-family:var(--serif);font-size:16px;white-space:nowrap}
+header.top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+header.top nav a{color:var(--muted);font-size:13px;padding:3px 9px;border-radius:6px;white-space:nowrap}
+header.top nav a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+@media (max-width:760px){header.top .ttl{display:none} header.top{padding:8px 14px;gap:10px} main{padding:20px 16px 100px} h1{font-size:38px}}
+
+main{max-width:1280px;margin:0 auto;padding:30px 28px 120px}
+section{padding:56px 0 8px;border-top:1px solid var(--line)}
+section.hero{border-top:0;padding-top:20px}
+h1{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.08;letter-spacing:-.012em;margin:0 0 12px}
+h2{font-family:var(--serif);font-weight:400;font-size:29px;line-height:1.15;letter-spacing:-.008em;margin:0 0 6px}
+h3{font-family:var(--serif);font-weight:400;font-size:19px;margin:0 0 4px}
+.lede{color:var(--muted);max-width:68ch;margin:0 0 22px;font-size:16px}
+.cap{color:var(--muted);font-size:12.5px;line-height:1.5;margin:6px 0 0;max-width:110ch}
+.cap.src{margin-top:14px}
+.sub{color:var(--muted);font-size:13px}
+
+/* ---------- hero ladder ---------- */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:36px;align-items:start}
+@media (max-width:1080px){.hero-grid{grid-template-columns:1fr}}
+.ladder{position:relative}
+.rung{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) 300px;align-items:center;gap:10px;
+  padding:6px 10px 6px 0;border-radius:10px;cursor:pointer;transition:background .2s}
+.rung:hover{background:rgba(255,255,255,.022)}
+.rung[aria-pressed="true"]{background:linear-gradient(90deg,rgba(242,196,108,.07),rgba(242,196,108,0) 60%)}
+.rung .rn{display:flex;flex-direction:column;align-items:flex-end;padding-right:16px;border-right:1px solid var(--line);align-self:stretch;justify-content:center}
+.rung .num{font-family:var(--serif);font-size:58px;line-height:1;color:var(--faint);transition:color .2s}
+.rung[aria-pressed="true"] .num{color:var(--ink)}
+.rung .cnt{font-size:12px;color:var(--muted);margin-top:4px;text-align:right;line-height:1.3}
+.rung svg.genus{width:100%;height:auto;display:block;overflow:visible}
+.rung .codes{display:flex;gap:12px;align-items:flex-end;justify-content:flex-start;flex-wrap:wrap}
+.rung .codes figure{margin:0;display:flex;flex-direction:column;gap:3px}
+.rung .codes figcaption{font-size:11.5px;line-height:1.3;color:var(--muted);white-space:nowrap}
+.rung .codes svg{display:block}
+.rung.kgen .num{font-size:40px;font-style:italic}
+.step{margin:0 0 0 92px;padding:2px 0 2px 18px;border-left:1px solid var(--line);font-size:12.5px;color:var(--muted);height:30px;display:flex;align-items:center}
+.step b{font-family:var(--serif);font-weight:400;color:var(--photon-hi);font-size:15px;margin-right:8px}
+@media (max-width:760px){
+  .rung{grid-template-columns:64px minmax(0,1fr)}
+  .rung .codes{grid-column:2}
+  .rung .num{font-size:40px}
+  .step{margin-left:64px;height:auto;padding:4px 0 4px 14px}
+}
+
+.card{position:sticky;top:64px;border-left:1px solid var(--line);padding:4px 0 8px 26px}
+@media (max-width:1080px){.card{position:static;border-left:0;border-top:1px solid var(--line);padding:18px 0 0}}
+.card h3{font-size:26px;margin:0}
+.card .who{color:var(--muted);font-size:13.5px;margin:2px 0 14px}
+.card .blk{margin:0 0 16px}
+.card .lab{font-size:12.5px;color:var(--muted);margin:0 0 2px}
+.card .val{font-family:var(--serif);font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+.card .val.big{font-size:22px}
+.card .fml{font-family:var(--serif);font-size:15px;color:var(--ink);opacity:.9}
+.card .note{font-size:12px;color:var(--muted);margin-top:3px}
+.card table{border-collapse:collapse;font-size:12.5px}
+.card td{padding:2px 6px 2px 0;vertical-align:baseline}
+.card td{padding-right:14px}
+.card td.r{text-align:right;font-family:var(--serif);font-size:13.5px;padding-right:0}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0}
+.chips button{font:inherit;font-size:12.5px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:1px 9px;cursor:pointer}
+.chips button:hover{color:var(--ink);border-color:var(--faint)}
+.chips button[aria-pressed="true"]{color:var(--bg);background:var(--photon-hi);border-color:var(--photon-hi)}
+
+/* ---------- controls ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;margin:16px 0 18px}
+.ctl{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--muted)}
+.ctl output{font-family:var(--serif);font-size:18px;color:var(--ink);min-width:4.6em;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:220px;height:22px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:2px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;margin-top:-7px;background:var(--ink);box-shadow:0 0 0 3px var(--bg),0 0 12px rgba(242,196,108,.45);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:0;box-shadow:0 0 0 3px var(--bg),0 0 12px rgba(242,196,108,.45);cursor:pointer}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.seg button{font:inherit;font-size:13px;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:2px 12px;cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--faint)}
+.badge{font:inherit;font-size:12.5px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:2px 11px;cursor:pointer}
+.badge:hover{color:var(--ink)}
+.badge[aria-pressed="true"]{color:var(--ink);border-color:var(--photon-hi);box-shadow:0 0 14px rgba(242,196,108,.22)}
+
+/* ---------- figures ---------- */
+.fig{margin:0;min-width:0}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig h4{margin:0 0 2px;font-size:13.5px;font-weight:500;color:var(--ink)}
+.fig .fc{font-size:12px;color:var(--muted);margin:0 0 6px}
+.g-hole{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px 40px}
+.g-hole .r2{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;grid-column:1/-1}
+.g-2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px 40px;align-items:start}
+.g-tree{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px 40px;align-items:start}
+.g-luc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 40px}
+.g-luc .wide{grid-column:1/-1}
+#lucCirc,#lucHyp{max-width:560px;margin:0 auto}
+.g-codes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 26px}
+.g-codes,.g-mass{margin-top:20px}
+.g-mass{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:22px 44px;align-items:start}
+@media (max-width:980px){
+  .g-hole,.g-2,.g-tree,.g-luc,.g-mass{grid-template-columns:1fr}
+  .g-hole .r2{grid-template-columns:1fr}
+  .g-codes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){.g-codes{grid-template-columns:1fr}}
+
+dl.read{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:7px 18px;margin:0;align-content:start}
+@media (max-width:560px){dl.read{grid-template-columns:1fr;gap:1px 0} dl.read dd{margin-bottom:8px}}
+dl.read dt{font-size:12.5px;color:var(--muted);padding-top:3px}
+dl.read dd{margin:0;font-family:var(--serif);font-size:17px;line-height:1.3;overflow-wrap:break-word}
+dl.read dd small{font-family:var(--sans);font-size:12px;color:var(--muted)}
+dl.read .sep{grid-column:1/-1;border-top:1px solid var(--line);margin:4px 0}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.key i.ln{width:16px;height:2px;border-radius:1px;vertical-align:3px}
+.eq{font-family:var(--serif);font-size:16px;line-height:1.55;margin:10px 0 0}
+.eq .m{color:var(--muted);font-family:var(--sans);font-size:12.5px}
+.verdict{display:inline-block;font-size:12px;padding:0 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px}
+.verdict.ok{border-color:var(--matter);color:var(--matter-hi)}
+.verdict.no{border-color:var(--gap);color:var(--gap-hi)}
+details.tbl{margin:14px 0 0}
+details.tbl summary{cursor:pointer;color:var(--muted);font-size:13px}
+details.tbl table{border-collapse:collapse;font-size:12.5px;margin:8px 0 0;width:100%}
+details.tbl th{text-align:left;font-weight:500;color:var(--muted);border-bottom:1px solid var(--line);padding:4px 10px 4px 0}
+details.tbl td{border-bottom:1px solid var(--grid);padding:3px 10px 3px 0}
+details.tbl td.r,details.tbl th.r{text-align:right}
+
+/* ---------- svg vocabulary ---------- */
+svg text{font-family:var(--sans);font-size:12px;fill:var(--muted)}
+svg text.ink{fill:var(--ink)}
+svg text.ser{font-family:var(--serif);font-size:14px;fill:var(--ink)}
+svg text.sm{font-size:11.5px}
+svg text.halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .axis{stroke:var(--faint);stroke-width:1}
+svg .gridl{stroke:var(--grid);stroke-width:1}
+svg .faint{stroke:var(--line)}
+svg .guide{stroke:var(--faint);stroke-width:1;stroke-dasharray:2 3}
+svg .wire{stroke:var(--line);stroke-width:1}
+#tip{position:fixed;z-index:50;pointer-events:none;max-width:320px;background:#1a2242;border:1px solid var(--faint);border-radius:8px;
+  padding:7px 10px;font-size:12.5px;line-height:1.45;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#tip b{font-family:var(--serif);font-weight:400;font-size:14px}
+#tip .m{color:var(--muted)}
+canvas#treeC{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;aspect-ratio:1/1}
+
+@media (max-width:760px){input[type=range]{width:min(170px,42vw)} .ctl output{min-width:0} .controls{gap:12px 24px}}
+@media (prefers-reduced-motion:no-preference){
+  .rung.enter,.step.enter{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .rung.enter circle.cls{animation:bloom .9s cubic-bezier(.2,.7,.2,1) both;transform-box:fill-box;transform-origin:center}
+  @keyframes bloom{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glowL" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#9aa1b7" stroke-width="1.4"/></marker>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="home" href="index.html">rh-lean viewer</a>
+  <span class="ttl">The shtuka, geometrically</span>
+  <nav aria-label="Panels">
+    <a href="#ladder">Ladder</a><a href="#hole">Black hole</a><a href="#ads">Horizon</a><a href="#tree">Tree</a><a href="#lucas">Lucas</a><a href="#codes">Codes</a><a href="#mass">Mass law</a>
+  </nav>
+</header>
+
+<main>
+<section id="ladder" class="hero">
+  <h1>The shtuka, geometrically</h1>
+  <p class="lede">One object at every dimension 8k and every prime p: the genus of even unimodular lattices of rank 8k, glued at p. Each rung is one dimension. Pick a rung to read its numbers.</p>
+  <div class="hero-grid">
+    <div class="ladder" id="ladderRows"></div>
+    <aside class="card" id="card" aria-live="polite"></aside>
+  </div>
+  <p class="cap src">Discs: the classes of each genus, area proportional to the mass weight 1/|Aut|, normalised per rung (classes too small to draw are shown as points). Bit grids: generator rows of the code whose Construction A gives a class (filled = 1); hover a grid to see its class. Orders of Aut from <code>RH.ShtukaMassLaw.aut16</code> and <code>RH.Rank24Ladder.niemeier</code> (Conway–Sloane, cited there); code rows from <code>RH.CodeLadder</code> (<code>hamMask</code>, <code>d16Mask</code>, <code>golayMask</code>) and <code>RH.OpenAIERH.Tensor</code> (<code>rmMasksF</code>, <code>qrBasisF</code>). Lean: <code>RH.ShtukaFamily</code>, <code>RH.CodeLadder</code>, <code>RH.ShtukaRungs.rank32_rung_on_genus</code>, <code>RH.ShtukaMassLaw</code>.</p>
+</section>
+
+<section id="hole">
+  <h2>The black hole at a prime</h2>
+  <p class="cap">Gluing once at p is a Hecke step of degree q + 1 with q = p. The photon is a boost; matter is a rotation; the gap is the lag between them. Lean: <code>RH.BoostRotation</code>, <code>RH.KerrCFT</code>, <code>RH.KerrComplexTime</code>, <code>RH.ShtukaRungs</code>.</p>
+  <div class="controls">
+    <label class="ctl">Prime <input type="range" id="pSlider" min="0" max="10" step="1" value="0" aria-label="Prime p"><output id="pOut">p = 2</output></label>
+    <div class="ctl">Rung <span class="seg" id="rungSeg"></span></div>
+  </div>
+  <div class="g-hole">
+    <figure class="fig">
+      <h4>The λ-plane</h4>
+      <p class="fc">Ramanujan circle |λ| = 2√q, the photon q + 1 outside it on the hyperbola x² − y² = 4q.</p>
+      <svg id="lamS" viewBox="0 0 600 400" role="img" aria-label="Lambda plane"></svg>
+      <div class="key" id="lamKey"></div>
+    </figure>
+    <div>
+      <dl class="read" id="holeRead"></dl>
+    </div>
+    <div class="r2">
+      <figure class="fig">
+        <h4>The unit picture</h4>
+        <p class="fc">Boost (cosh η, sinh η) on x² − y² = 1, matter (cos θ, sin θ) on the circle. The shaded sectors have area η/2 and θ/2.</p>
+        <svg id="unitS" viewBox="0 0 500 370" role="img" aria-label="Unit hyperbola and circle"></svg>
+      </figure>
+      <figure class="fig">
+        <h4>The Kerr hole of the photon</h4>
+        <p class="fc">Mass λ/4 and spin √q/2 at λ = q + 1. Meridian section, Boyer–Lindquist r and θ drawn as polar.</p>
+        <svg id="kerrS" viewBox="0 0 500 370" role="img" aria-label="Kerr black hole"></svg>
+        <dl class="read" id="kerrRead" style="margin-top:8px"></dl>
+      </figure>
+    </div>
+  </div>
+  <p class="cap src">Matter angles: cos θ = a(p)/(2p<sup>(w−1)/2</sup>) for the weight-w cusp form, a(p) computed here from q-expansions (Δ = q∏(1 − qⁿ)²⁴; E₄Δ, E₆Δ, E₄²Δ, E₄E₆Δ), drawn at q = p. Rank 16 matter is the Δ block (Chenevier–Lannes, cited in <code>RH.ShtukaMassLaw</code>); rank 24 shows the five Eisenstein modes of <code>RH.Rank24Ladder</code>; rank 8 has no matter (<code>RH.ShtukaFamily.rank8_only_photon</code>). Ergosurfaces r = M ± √(M² − a² cos²θ) from <code>RH.KerrComplexTime</code>.</p>
+</section>
+
+<section id="ads">
+  <h2>The horizon is a Hecke factor</h2>
+  <p class="cap">The AdS<sub>d+1</sub> Schwarzschild hole with r₊ = ρR has λ = 4πRT/(d − 2) = qρ + 1/ρ, q = d/(d − 2); its horizon equation is 1 − λρ + qρ² = 0. Lean: <code>RH.HorizonHecke</code>.</p>
+  <div class="controls">
+    <label class="ctl">Boundary dimension <input type="range" id="dSlider" min="3" max="11" step="0.01" value="4" aria-label="Boundary dimension d"><output id="dOut">d = 4</output></label>
+    <div class="ctl"><button class="badge" data-d="4">d = 4: q = 2, AdS₅</button><button class="badge" data-d="3">d = 3: q = 3, AdS₄</button></div>
+  </div>
+  <div class="g-2">
+    <figure class="fig">
+      <svg id="adsS" viewBox="0 0 680 380" role="img" aria-label="Hecke eigenvalue against horizon radius"></svg>
+      <div class="key"><span><i class="ln" style="background:var(--ink)"></i>λ(ρ) = qρ + 1/ρ</span><span><i style="background:var(--matter)"></i>T<sub>min</sub>, the Ramanujan bound</span><span><i style="background:var(--photon)"></i>Hawking–Page, the photon</span><span><i style="background:var(--gap);opacity:.5"></i>the window</span></div>
+      <p class="cap">Move the pointer along the curve: the hole at ρ and its partner at 1/(qρ) have the same temperature (s ↦ 1 − s, with ρ = q<sup>s−1</sup>).</p>
+    </figure>
+    <dl class="read" id="adsRead"></dl>
+  </div>
+</section>
+
+<section id="tree">
+  <h2>The Hecke tree and its trap</h2>
+  <p class="cap">The (q + 1)-regular tree with a defect V at the root. A bound state exists exactly when V &gt; 2 sinh η = (q − 1)/√q; its amplitude on sphere r is (e<sup>−ξ</sup>/√q)<sup>r</sup> with V = 2 sinh(η + ξ). Lean: <code>RH.TreeTrapping</code>.</p>
+  <div class="controls">
+    <label class="ctl">Degree <input type="range" id="qSlider" min="2" max="5" step="1" value="2" aria-label="q"><output id="qOut">q = 2</output></label>
+    <label class="ctl">Defect <input type="range" id="vSlider" min="0" max="2.25" step="0.005" value="1.5" aria-label="Defect V"><output id="vOut">V = 1.500</output></label>
+  </div>
+  <div class="g-tree">
+    <figure class="fig">
+      <canvas id="treeC" width="600" height="600" aria-label="Radial tree, nodes shaded by amplitude"></canvas>
+      <p class="cap" id="treeNote" style="color:var(--ink)"></p>
+      <p class="cap">Depth 5, drawn radially; node brightness is |ψ<sub>r</sub>| relative to the root.</p>
+    </figure>
+    <div>
+      <figure class="fig">
+        <h4>Energy against the band</h4>
+        <svg id="bandS" viewBox="0 0 440 92" role="img" aria-label="Energy and band"></svg>
+      </figure>
+      <figure class="fig" style="margin-top:12px">
+        <h4>Weight on each sphere, |S<sub>r</sub>| ψ<sub>r</sub>²</h4>
+        <svg id="sphS" viewBox="0 0 440 150" role="img" aria-label="Weight on each sphere"></svg>
+      </figure>
+      <dl class="read" id="treeRead" style="margin-top:12px"></dl>
+    </div>
+  </div>
+</section>
+
+<section id="lucas">
+  <h2>Lucas ladders and the Diophantine invariant</h2>
+  <p class="cap">Gluing k times at one prime is the recursion a<sub>k+2</sub> = λa<sub>k+1</sub> − q a<sub>k</sub>: the Lucas sequences U(λ, q), V(λ, q). Their invariant V<sub>k</sub>² − (λ² − 4q)U<sub>k</sub>² = 4q<sup>k</sup> is a norm equation. Lean: <code>RH.LucasDiophantine</code>.</p>
+  <div class="controls">
+    <label class="ctl">Prime <input type="range" id="pSlider2" min="0" max="10" step="1" value="0" aria-label="Prime p"><output id="pOut2">p = 2</output></label>
+    <div class="ctl">Step <span class="seg" id="modeSeg"><button data-m="p" aria-pressed="true">q = p, Δ's angle</button><button data-m="p11" aria-pressed="false">q = p¹¹, Δ itself</button></span></div>
+  </div>
+  <div class="g-luc">
+    <figure class="fig wide">
+      <h4>Photon against matter, k = 0 to 12</h4>
+      <svg id="lucBars" viewBox="0 0 720 300" role="img" aria-label="Photon and matter Lucas sequences, log scale"></svg>
+      <div class="key" id="lucKey"></div>
+    </figure>
+    <figure class="fig">
+      <h4>Matter on the circle</h4>
+      <p class="fc">(V<sub>k</sub>, √|D| U<sub>k</sub>)/(2√q<sup>k</sup>), D = λ² − 4q &lt; 0, for k = 0 to 24.</p>
+      <svg id="lucCirc" viewBox="0 0 480 400" role="img" aria-label="Matter points on the unit circle"></svg>
+    </figure>
+    <figure class="fig">
+      <h4>Photon and the golden Pell points on hyperbolas</h4>
+      <p class="fc">The photon's (cosh kη, sinh kη) on x² − y² = 1; (Lₙ, √5 Fₙ)/2 on x² − y² = ±1. <span id="hypCount"></span></p>
+      <svg id="lucHyp" viewBox="0 0 480 400" role="img" aria-label="Hyperbola points"></svg>
+    </figure>
+  </div>
+  <dl class="read" id="lucRead" style="margin-top:14px;max-width:760px"></dl>
+</section>
+
+<section id="codes">
+  <h2>Codes to zeta</h2>
+  <p class="cap">Duursma's zeta polynomial of each code, its zeros against the circle |T| = 1/√2 (on T = 2<sup>−s</sup> this is Re s = ½). Code RH: every zero on the circle. Each zero has a Hecke value λ = 1/T + 2T at q = 2, shown on the strip below it. Lean: <code>RH.CodeLadder</code> (<code>ham_duursma</code>, <code>ham2_duursma</code>, <code>golay_duursma</code>, <code>ham3_duursma</code>, <code>not_ham3_codeRH</code>).</p>
+  <div class="g-codes" id="codeGrid"></div>
+  <div class="key" style="margin-top:12px"><span><i style="background:var(--matter)"></i>zero on the circle</span><span><i style="background:var(--gap)"></i>zero off the circle</span><span><i style="background:transparent;box-shadow:inset 0 0 0 1.5px var(--photon)"></i>photon poles, (1 − T)(1 − 2T) = 0</span><span><i class="ln" style="background:var(--matter);opacity:.5"></i>band |λ| ≤ 2√2</span></div>
+  <p class="cap">Roots computed here from the polynomials in <code>RH.CodeLadder</code> by Durand–Kerner. The photon's Hecke value at q = 2 is 3, the Hawking–Page point of AdS₅ (<code>code_photon_touch</code>); Hamming³'s two real zeros map into the window between 2√2 and 3 (<code>ham3_mode_in_window</code>).</p>
+</section>
+
+<section id="mass">
+  <h2>The mass law, drawn</h2>
+  <p class="cap">For a reciprocal gluing with constant row sums, the numerator of the mass Σ 1/|Aut| divides the cusp determinant, the product of the cusp gaps. Lean: <code>RH.ShtukaMassLaw</code>, <code>RH.ExchangeCoupling</code>.</p>
+  <div class="g-mass">
+    <figure class="fig">
+      <h4>Rank 16 at p = 2</h4>
+      <p class="fc">Two classes, disc area proportional to mass weight; arrows carry the neighbour counts.</p>
+      <svg id="m16S" viewBox="0 0 520 300" role="img" aria-label="Rank 16 exchange diagram"></svg>
+      <div class="eq" id="m16Eq"></div>
+      <p class="cap">Counts b, c, N from <code>RH.ExchangeCoupling.rank16_reciprocity</code> and <code>rank16_matter_two</code>; weights from <code>RH.ShtukaMassLaw.aut16_weights</code>.</p>
+    </figure>
+    <figure class="fig">
+      <h4>Rank 24: the 24 weights, stacked</h4>
+      <p class="fc">Integer weights mᵢ = L/|Autᵢ| (L the lcm of the orders), in the tree's order of Coxeter number.</p>
+      <svg id="m24S" viewBox="0 0 700 214" role="img" aria-label="Stacked bar of the 24 Niemeier weights"></svg>
+      <div class="eq" id="m24Eq"></div>
+      <details class="tbl"><summary>Table: the 24 classes</summary><div id="m24Tbl"></div></details>
+      <p class="cap">Orders from <code>RH.Rank24Ladder.niemeier</code> (glue orders of Conway–Sloane Table 16.1, cited there). Nebe–Venkov's 24 eigenvalues of T₂ from <code>RH.ShtukaMassLaw.nebeVenkovT2</code> (cited: Dummigan–Fretwell). Primes from <code>RH.ZetaLadder.breaks_primes</code>.</p>
+    </figure>
+  </div>
+</section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Formatting
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const SUPM={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','+':'⁺','k':'ᵏ','n':'ⁿ'};
+const SUBM={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋'};
+const sup=n=>String(n).split('').map(c=>SUPM[c]??c).join('');
+const sub=n=>String(n).split('').map(c=>SUBM[c]??c).join('');
+const MINUS='−', THIN=' ';
+function grp(b){ // BigInt|number integer -> grouped digits
+  let s=(typeof b==='bigint'?b:BigInt(Math.round(b))).toString(); let neg=false;
+  if(s[0]==='-'){neg=true;s=s.slice(1)}
+  if(s.length>4) s=s.replace(/\B(?=(\d{3})+(?!\d))/g,THIN);
+  return (neg?MINUS:'')+s;
+}
+function fx(x,d=4){ if(!isFinite(x)) return '∞'; const s=Math.abs(x).toFixed(d); return (x<0&&+s!==0?MINUS:'')+s; }
+function blog10(b){ b=b<0n?-b:b; const s=b.toString(); const k=Math.min(17,s.length); return (s.length-k)+Math.log10(Number(s.slice(0,k))); }
+function sciL(l,d=3){ // from log10
+  let e=Math.floor(l), m=10**(l-e); if(+m.toFixed(d-1)>=10){m/=10;e+=1}
+  return `${m.toFixed(d-1)} × 10${sup(e)}`;
+}
+const sci=(x,d=3)=>x===0?'0':(x<0?MINUS:'')+sciL(Math.log10(Math.abs(x)),d);
+function bigShow(b,max=30){ const s=(b<0n?-b:b).toString(); return s.length<=max?grp(b):`${(b<0n?MINUS:'')+sciL(blog10(b))} <small>(${s.length} digits)</small>`; }
+
+/* =====================================================================
+   Exact arithmetic: BigInt rationals, Bernoulli numbers, Siegel's mass
+   ===================================================================== */
+const babs=a=>a<0n?-a:a;
+const bgcd=(a,b)=>{a=babs(a);b=babs(b);while(b){[a,b]=[b,a%b]}return a};
+const Q=(n,d=1n)=>{if(d<0n){n=-n;d=-d}const g=bgcd(n,d)||1n;return {n:n/g,d:d/g}};
+const qmul=(a,b)=>Q(a.n*b.n,a.d*b.d), qsub=(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d);
+function bernoulli(N){ // Akiyama–Tanigawa; even indices are the usual B_n
+  const B=[],A=[];
+  for(let m=0;m<=N;m++){A[m]=Q(1n,BigInt(m+1));for(let j=m;j>=1;j--)A[j-1]=qmul(Q(BigInt(j)),qsub(A[j-1],A[j]));B[m]=A[0];}
+  return B;
+}
+const BERN=bernoulli(96);
+const qabs=a=>Q(babs(a.n),a.d);
+function siegelMass(n){ // |B_{n/2}|/n · Π_{j=1}^{n/2-1} |B_{2j}|/(4j)   (RH.Rank24Ladder.siegelMass)
+  let m=qmul(qabs(BERN[n/2]),Q(1n,BigInt(n)));
+  for(let j=1;j<=n/2-1;j++) m=qmul(m,qmul(qabs(BERN[2*j]),Q(1n,BigInt(4*j))));
+  return m;
+}
+const fact=n=>{let r=1n;for(let i=2n;i<=BigInt(n);i++)r*=i;return r};
+const ipow=(p,e)=>BigInt(p)**BigInt(e);
+function bracket(k,p){let s=0n;for(let i=0;i<k;i++)s+=ipow(p,i);return s} // [k]_p
+function photonCount(n,p){return bracket(n-1,p)+ipow(p,n/2-1)} // RH.ShtukaFamily.photonCount
+// the tree's list of primes of the zeta numerators (RH.ZetaLadder.breaks_primes)
+const TREE_PRIMES=[131n,283n,593n,617n,691n,3617n,43867n,103n,2294797n,657931n,9349n,362903n,1721n,1001259881n,37n,683n,305065927n];
+function factorTree(b){ // divide out the tree's primes; returns [[p,e]...] and the cofactor
+  let r=babs(b); const out=[];
+  for(const p of [...TREE_PRIMES].sort((a,b)=>a<b?-1:1)){let e=0;while(r%p===0n){r/=p;e++}if(e)out.push([p,e])}
+  return {f:out,rest:r};
+}
+const fstr=f=>f.map(([p,e])=>grp(p)+(e>1?sup(e):'')).join(' · ');
+
+/* =====================================================================
+   q-expansions to n = 40 (BigInt): Δ, E4, E6 and the cusp forms of weight 16..22
+   ===================================================================== */
+const NSER=41;
+const zser=()=>Array(NSER).fill(0n);
+function smul(a,b){const c=zser();for(let i=0;i<NSER;i++){if(a[i]===0n)continue;for(let j=0;i+j<NSER;j++)c[i+j]+=a[i]*b[j]}return c}
+function sigmaK(n,k){let s=0n;for(let d=1;d<=n;d++)if(n%d===0)s+=ipow(d,k);return s}
+const E4=zser(),E6=zser();E4[0]=1n;E6[0]=1n;
+for(let n=1;n<NSER;n++){E4[n]=240n*sigmaK(n,3);E6[n]=-504n*sigmaK(n,5)}
+const DELTA=(()=>{let P=zser();P[0]=1n;for(let n=1;n<NSER;n++){const f=zser();f[0]=1n;f[n]=-1n;P=smul(P,f)}
+  let P24=zser();P24[0]=1n;for(let i=0;i<24;i++)P24=smul(P24,P);const D=zser();for(let n=1;n<NSER;n++)D[n]=P24[n-1];return D})();
+const FORM={12:DELTA,16:smul(E4,DELTA),18:smul(E6,DELTA),20:smul(smul(E4,E4),DELTA),22:smul(smul(E4,E6),DELTA)};
+const FORMNAME={12:'Δ',16:'E₄Δ',18:'E₆Δ',20:'E₄²Δ',22:'E₄E₆Δ'};
+const ELL={12:691n,16:3617n,18:43867n,20:283n*617n,22:131n*593n}; // Eisenstein primes (RH.Rank24Ladder)
+const tau=p=>DELTA[p];
+const cosAngle=(a,w,p)=>Number(a)/(2*Math.pow(p,(w-1)/2));
+// quiet checks against numbers stated in the tree
+console.assert(tau(2)===-24n&&tau(3)===252n,'tau');
+console.assert([12,16,18,20,22].map(w=>bracket(24-w,2)*(1n+ipow(2,w-1)-FORM[w][2])).join()==='8488935,8301015,8290863,7857495,6292323','rank-24 gaps at 2');
+
+/* =====================================================================
+   Codes: generator rows as bit masks (coordinate j is bit j)
+   ===================================================================== */
+const HAM=[255,170,204,240];                                                  // RH.CodeLadder.hamMask
+const D16=[15,60,240,960,3840,15360,61440,43690];                              // RH.CodeLadder.d16Mask
+const GOLAY=[13062145,4845570,13938692,7221256,10170384,11952160,15515712,2019456,4038912,8077824,11654144,14919680]; // golayMask
+const RM25=[4294967295,2863311530,3435973836,4042322160,4278255360,4294901760,2290649224,2694881440,2852170240,2863267840,3233857728,3422604288,3435921408,4026593280,4042260480,4278190080]; // rmMasksF
+const QR31=[1843574857,1539666067,931848487,1863696974,1579910301,1012336955,2024673910,1901864173,1656244699,1165005751,182527855,365055710,730111420,1460222840,772962033,4294967295]; // qrBasisF
+const hamPow=k=>{const r=[];for(let b=0;b<k;b++)for(const m of HAM)r.push(m*2**(8*b));return r};
+console.assert(hamPow(3).join()==='255,170,204,240,65280,43520,52224,61440,16711680,11141120,13369344,15728640','ham3Mask');
+const pop=x=>{x=x>>>0;let c=0;while(x){x&=x-1;c++}return c};
+function weightDist(masks){const k=masks.length,cnt={};let w=0;
+  for(let g=0;g<(1<<k);g++){if(g){const b=31-Math.clz32(g&-g);w=(w^masks[b])>>>0}const c=pop(w);cnt[c]=(cnt[c]||0)+1}return cnt}
+const bit=(m,j)=>Math.floor(m/2**j)%2===1;
+
+/* =====================================================================
+   Genera
+   ===================================================================== */
+const weylOf=c=>c[0]==='A'?fact(c[1]+1):c[0]==='D'?ipow(2,c[1]-1)*fact(c[1]):c[0]==='E6'?51840n:c[0]==='E7'?2903040n:696729600n;
+const coxOf=c=>c[0]==='A'?c[1]+1:c[0]==='D'?2*c[1]-2:c[0]==='E6'?12:c[0]==='E7'?18:30;
+const A_=n=>['A',n],D_=n=>['D',n],E6_=['E6'],E7_=['E7'],E8_=['E8'];const rep=(k,c)=>Array(k).fill(c);
+const CO0=8315553613086720000n;
+// RH.Rank24Ladder.niemeier: root components and glue order |G|
+const NIEMEIER=[[[D_(24)],1n],[[D_(16),E8_],1n],[[E8_,E8_,E8_],6n],[[A_(24)],2n],[[D_(12),D_(12)],2n],[[A_(17),E7_],2n],
+ [[D_(10),E7_,E7_],2n],[[A_(15),D_(9)],2n],[[D_(8),D_(8),D_(8)],6n],[[A_(12),A_(12)],4n],[[A_(11),D_(7),E6_],2n],
+ [[E6_,E6_,E6_,E6_],48n],[[A_(9),A_(9),D_(6)],4n],[rep(4,D_(6)),24n],[rep(3,A_(8)),12n],[[A_(7),A_(7),D_(5),D_(5)],8n],
+ [rep(4,A_(6)),24n],[[A_(5),A_(5),A_(5),A_(5),D_(4)],48n],[rep(6,D_(4)),2160n],[rep(6,A_(4)),240n],[rep(8,A_(3)),2688n],
+ [rep(12,A_(2)),190080n],[rep(24,A_(1)),244823040n],[[],CO0]];
+function rootName(cs){ if(!cs.length) return 'Λ (Leech)';
+  const nm=c=>c[0]==='A'||c[0]==='D'?c[0]+sub(c[1]):'E'+sub(c[0].slice(1));
+  const out=[];let i=0;while(i<cs.length){let j=i;while(j<cs.length&&nm(cs[j])===nm(cs[i]))j++;out.push(nm(cs[i])+(j-i>1?sup(j-i):''));i=j}
+  return out.join(''); }
+function weights(auts){ let L=1n; for(const a of auts) L=L/bgcd(L,a)*a; const m=auts.map(a=>L/a); const S=m.reduce((x,y)=>x+y,0n);
+  return {L,m,S,share:m.map(x=>Number(x*10n**18n/S)/1e18)}; }
+
+const G8={classes:[{name:'E₈',aut:696729600n}]};
+const G16={classes:[{name:'E₈ ⊕ E₈',aut:2n*696729600n**2n},{name:'D₁₆⁺',aut:ipow(2,15)*fact(16)}]};
+const G24={classes:NIEMEIER.map(([cs,g])=>({name:rootName(cs),aut:cs.reduce((p,c)=>p*weylOf(c),1n)*g,h:cs.length?coxOf(cs[0]):0,leech:!cs.length,glue:g}))};
+for(const G of [G8,G16,G24]){const W=weights(G.classes.map(c=>c.aut));G.W=W;G.classes.forEach((c,i)=>{c.m=W.m[i];c.share=W.share[i]})}
+const MASS={8:siegelMass(8),16:siegelMass(16),24:siegelMass(24),32:siegelMass(32)};
+console.assert(G16.W.S===MASS[16].n&&G24.W.S===MASS[24].n&&G24.W.L===MASS[24].d,'weights sum to the mass numerator');
+
+const CODES={
+  8:[{label:'Hamming',masks:hamPow(1),n:8,d:4,cls:0}],
+  16:[{label:'Hamming²',masks:hamPow(2),n:16,d:4,cls:0},{label:'d₁₆⁺',masks:D16,n:16,d:4,cls:1}],
+  24:[{label:'Hamming³',masks:hamPow(3),n:24,d:4,cls:2},{label:'Golay',masks:GOLAY,n:24,d:8,cls:22}],
+  32:[{label:'Hamming⁴',masks:hamPow(4),n:32,d:4,cls:0},{label:'RM(2, 5)',masks:RM25,n:32,d:8,cls:1},{label:'QR(31)',masks:QR31,n:32,d:8,cls:2}],
+};
+const CLASSOF={8:['E₈'],16:['E₈ ⊕ E₈','D₁₆⁺'],24:null,32:['E₈⁴','the RM(2, 5) lattice','the QR(31) lattice']};
+for(const k in CODES) for(const c of CODES[k]) c.wd=weightDist(c.masks);
+
+/* =====================================================================
+   State
+   ===================================================================== */
+const PR=[2,3,5,7,11,13,17,19,23,29,31];
+const st={p:2,rung:16,k8:5,q:2,V:1.5,d:4,mode:'p',sel:0,rho:null,codeHover:null};
+
+/* =====================================================================
+   SVG helpers and tooltip
+   ===================================================================== */
+const svgNS='http://www.w3.org/2000/svg';
+function S(tag,at,par){const e=document.createElementNS(svgNS,tag);if(at)for(const k in at){const v=at[k];if(v==null)continue;if(k==='text')e.textContent=v;else e.setAttribute(k,v)}if(par)par.appendChild(e);return e}
+const clr=e=>{while(e.firstChild)e.removeChild(e.firstChild)};
+const T=(par,x,y,txt,cls,at={})=>{ if(!/[_^]\{/.test(txt)) return S('text',{x,y,class:cls||'',text:txt,...at},par);
+  const e=S('text',{x,y,class:cls||'',...at},par); const re=/([_^])\{([^}]*)\}/g; let last=0,m;
+  while((m=re.exec(txt))){ if(m.index>last) S('tspan',{text:txt.slice(last,m.index)},e);
+    S('tspan',{text:m[2],'baseline-shift':m[1]==='_'?'sub':'super','font-size':'75%'},e); last=re.lastIndex; }
+  if(last<txt.length) S('tspan',{text:txt.slice(last)},e); return e; };
+function fit(W,H,xmin,xmax,ymin,ymax,m=24){const s=Math.min((W-2*m)/(xmax-xmin),(H-2*m)/(ymax-ymin));
+  const ox=(W-(xmax-xmin)*s)/2-xmin*s, oy=(H+(ymax-ymin)*s)/2+ymin*s; return {s,X:x=>ox+x*s,Y:y=>oy-y*s}}
+const path=(pts)=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join('');
+const tip=$('#tip');
+function moveTip(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+h>innerHeight-8)y=e.clientY-h-16;tip.style.left=x+'px';tip.style.top=y+'px'}
+function bindTip(el,html){el.addEventListener('pointerenter',e=>{tip.innerHTML=typeof html==='function'?html():html;tip.hidden=false;moveTip(e)});
+  el.addEventListener('pointermove',moveTip);el.addEventListener('pointerleave',()=>{tip.hidden=true})}
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function glowSeg(par,x1,y1,x2,y2,col,hi,w=2.6){S('line',{x1,y1,x2,y2,stroke:hi,'stroke-width':w+10,'stroke-opacity':.08,'stroke-linecap':'round'},par);S('line',{x1,y1,x2,y2,stroke:hi,'stroke-width':w+4,'stroke-opacity':.2,'stroke-linecap':'round'},par);return S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w,'stroke-linecap':'round'},par)}
+function dot(par,x,y,r,fill,glow,at={}){return S('circle',{cx:x,cy:y,r,fill,stroke:css('--bg'),'stroke-width':2,filter:glow?'url(#glow)':null,...at},par)}
+
+/* =====================================================================
+   1. The ladder
+   ===================================================================== */
+function buildLadder(){
+  const host=$('#ladderRows'); host.innerHTML='';
+  const rows=[8,16,24,32,0];
+  rows.forEach((r,i)=>{
+    const row=document.createElement('div');
+    row.className='rung enter'+(r===0?' kgen':''); row.dataset.r=r; row.tabIndex=0; row.setAttribute('role','button');
+    row.style.animationDelay=(i*110)+'ms';
+    const m32=MASS[32], l32=blog10(m32.n)-blog10(m32.d)+Math.log10(2);
+    const count=r===8?'1 class':r===16?'2 classes':r===24?'24 classes':r===32?`> ${sciL(l32)}`:'every k';
+    row.innerHTML=`<div class="rn"><span class="num">${r||'8k'}</span><span class="cnt">${count}</span></div><svg class="genus" viewBox="0 0 440 108"></svg><div class="codes"></div>`;
+    row.setAttribute('aria-label', r?`Rank ${r}`:'Rank 8k, every k');
+    host.appendChild(row);
+    drawGenus(row.querySelector('svg'),r,i);
+    drawCodes(row.querySelector('.codes'),r,row.querySelector('svg'));
+    const act=()=>{setRung(r); if(innerWidth<1080) $('#card').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+    row.addEventListener('click',act);
+    row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+    if(i<rows.length-1){
+      const s=document.createElement('div'); s.className='step enter'; s.style.animationDelay=(i*110+60)+'ms';
+      const k=i+1;
+      s.innerHTML=`<b>ε⁴</b>${i<3?'adds one Hamming block: W ↦ W·W₈ and Θ ↦ Θ·E₄':'and so on, one block per rung'}`;
+      if(i<3) bindTip(s,()=>{const p=st.p, N0=photonCount(8*k,p), N1=photonCount(8*(k+1),p);
+        const rhs=ipow(p,4)*N0+bracket(4,p)+ipow(p,8*k+3)*bracket(4,p);
+        return `<b>The ε⁴ step, rank ${8*k} to ${8*k+8}</b><br>W(Hamming${sup(k+1)}) = W₈ · W(Hamming${sup(k)})<br>N${sub(8*k+8)}(p) = p⁴N${sub(8*k)}(p) + [4]ₚ + p${sup(8*k+3)}[4]ₚ<br><span class="m">at p = ${p}: ${bigShow(N1)} ${rhs===N1?'=':'≠'} ${bigShow(rhs)}</span><br><span class="m">RH.CodeLadder.eps4_step</span>`});
+      host.appendChild(s);
+    }
+  });
+}
+function drawGenus(svg,r){
+  clr(svg); const cy=48, R0=38;
+  S('line',{x1:0,x2:440,y1:cy,y2:cy,class:'wire'},svg);
+  const g=S('g',{},svg);
+  if(r===8||r===16||r===24){
+    const G=r===8?G8:r===16?G16:G24;
+    let x=r===24?6:24;
+    G.classes.forEach((c,i)=>{
+      const rad=R0*Math.sqrt(c.share), shown=Math.max(rad,1.7);
+      x+=shown; const cx=x; x+=shown+(r===24?7.5:30);
+      const grpEl=S('g',{class:'clsg','data-i':i},g);
+      if(c.leech){ S('circle',{cx,cy,r:6,fill:'none',stroke:css('--leech-hi'),'stroke-width':1.2,filter:'url(#glow)'},grpEl);
+        dot(grpEl,cx,cy,2.2,css('--leech'),false,{class:'cls'}); }
+      else if(rad<1.7) S('circle',{cx,cy,r:1.7,fill:'none',stroke:css('--muted'),'stroke-width':1,class:'cls'},grpEl);
+      else S('circle',{cx,cy,r:rad,fill:'url(#discGrad)',stroke:css('--photon-hi'),'stroke-opacity':.55,'stroke-width':1,class:'cls',filter:rad>6?'url(#glow)':null},grpEl);
+      S('circle',{cx,cy,r:Math.max(shown+3,8),fill:'transparent',class:'hit'},grpEl);
+      c._x=cx; c._r=shown;
+      bindTip(grpEl,()=>`<b>${c.name}</b><br>|Aut| = ${grp(c.aut)}${c.h!=null&&r===24?`<br>Coxeter number h = ${c.h}${c.leech?' (no roots)':''}`:''}<br>weight m = ${grp(c.m)}<br>share of the mass ${c.share<1e-4?sci(c.share*100,2):(c.share*100).toFixed(c.share<0.01?3:1)} %`);
+    });
+    // labels
+    const labs=r===8?[0]:r===16?[0,1]:[19,20,21,22];
+    const base=cy+Math.max(...G.classes.map(c=>c._r))+15;
+    labs.forEach(i=>{const c=G.classes[i]; T(svg,c._x,base,c.name,'ink sm halo',{'text-anchor':'middle'})});
+    if(r===24){const L=G.classes[23]; S('line',{x1:L._x-1,y1:cy-6,x2:L._x-6,y2:cy-27,stroke:css('--leech-hi'),'stroke-width':.8},svg); T(svg,L._x-8,cy-30,'Λ, Leech: no roots','sm halo',{'text-anchor':'end',fill:css('--leech-hi')});
+      T(svg,6,base+17,'left to right by Coxeter number: D₂₄ (h = 46) down to A₁²⁴ (h = 2), then Leech','sm',{opacity:.85});}
+  } else if(r===32){
+    const names=['E₈⁴','RM(2, 5)','QR(31)'];
+    names.forEach((n,i)=>{const cx=34+i*74; const gg=S('g',{class:'clsg','data-i':i},g);
+      S('circle',{cx,cy,r:13,fill:'none',stroke:css('--photon-hi'),'stroke-opacity':.7,'stroke-width':1,'stroke-dasharray':'3 3',class:'cls'},gg);
+      S('circle',{cx,cy,r:16,fill:'transparent'},gg);
+      T(svg,cx,cy+31,n,'ink sm halo',{'text-anchor':'middle'});
+      bindTip(gg,`<b>${n}</b><br>${i===0?'Construction A of Hamming⁴ (RH.CodeLadder.rung_on_family)':`Construction A of ${n}, even unimodular of rank 32 (RH.ShtukaRungs.rank32_rung_on_genus)`}<br><span class="m">weight not in the tree; drawn hollow</span>`);});
+    const m=MASS[32], lm=blog10(m.n)-blog10(m.d);
+    T(svg,226,cy-4,'three classes built from codes,','sm');
+    T(svg,226,cy+12,`of more than 2 × mass ≈ ${sciL(lm+Math.log10(2))}`,'sm');
+  } else {
+    S('line',{x1:0,x2:440,y1:cy,y2:cy,stroke:'url(#fadeWire)','stroke-width':1},svg);
+    T(svg,14,cy-8,'Hamming^{k} gives E₈^{k} at every k,','sm');
+    T(svg,14,cy+9,'a class on every rung (RH.CodeLadder.rung_on_family).','sm');
+  }
+}
+function drawCodes(host,r,genusSvg){
+  host.innerHTML='';
+  const list=r?CODES[r]:[{label:'Hamming',masks:hamPow(5),n:40,d:4,cls:0,gen:true}];
+  for(const c of list){
+    const cs=c.n<=8?5:c.n<=16?3.6:c.n<=24?3:2.5; const rows=c.masks.length;
+    const W=c.n*cs, H=rows*cs;
+    const fig=document.createElement('figure');
+    const svg=S('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`});
+    for(let i=0;i<rows;i++)for(let j=0;j<c.n;j++){
+      const on=bit(c.masks[i],j);
+      S('rect',{x:j*cs+.3,y:i*cs+.3,width:cs-.6,height:cs-.6,rx:.6,fill:on?css('--ink'):css('--line'),'fill-opacity':on?(c.label.startsWith('Hamming')?.78:.62):.55},svg);
+    }
+    // block separators for Hamming powers
+    if(c.label.startsWith('Hamming')) for(let b=1;b<c.n/8;b++) S('line',{x1:b*8*cs,x2:b*8*cs,y1:-2,y2:H+2,stroke:css('--photon-hi'),'stroke-opacity':.35,'stroke-width':.8},svg);
+    fig.appendChild(svg);
+    const cap=document.createElement('figcaption');
+    const k=c.masks.length; const minW=c.wd?Object.keys(c.wd).map(Number).filter(x=>x>0).sort((a,b)=>a-b)[0]:null;
+    cap.innerHTML=c.gen?'k blocks of 8 bits':`${c.label}<br><span style="opacity:.7">[${c.n}, ${k}, ${minW}]</span>`;
+    fig.appendChild(cap); host.appendChild(fig);
+    if(!c.gen) bindTip(fig,()=>{const cls=r===24?G24.classes[c.cls].name:CLASSOF[r][c.cls];
+      const dist=Object.entries(c.wd).filter(([w])=>+w>0).map(([w,n])=>`${grp(n)} of weight ${w}`).slice(0,3).join(', ');
+      return `<b>${c.label}</b>, length ${c.n}, ${grp(2**k)} words<br>${dist}${Object.keys(c.wd).length>4?', …':''}<br>Construction A: ${cls}<br><span class="m">weights counted here over all ${grp(2**k)} words</span>`});
+    if(!c.gen){ fig.addEventListener('pointerenter',()=>hiClass(genusSvg,c.cls,true)); fig.addEventListener('pointerleave',()=>hiClass(genusSvg,c.cls,false)); }
+  }
+}
+function hiClass(svg,i,on){const g=svg.querySelector(`.clsg[data-i="${i}"]`);if(!g)return;
+  let ring=svg.querySelector('.hiring'); if(ring) ring.remove(); if(!on) return;
+  const c=g.querySelector('.cls'); const cx=+c.getAttribute('cx'), cy=+c.getAttribute('cy'), r=+c.getAttribute('r');
+  S('circle',{cx,cy,r:r+5,fill:'none',stroke:css('--accent'),'stroke-width':1.3,class:'hiring'},svg);}
+
+function setRung(r){ st.rung=r; if(r) st.sel=0;
+  document.querySelectorAll('.rung').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.r===r)));
+  document.querySelectorAll('#rungSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===r)));
+  renderCard(); if(r) renderHole(); }
+
+function renderCard(){
+  const c=$('#card'), r=st.rung, p=st.p;
+  const chips=`<div class="chips" role="group" aria-label="Prime">${PR.map(q=>`<button data-p="${q}" aria-pressed="${q===p}">${q}</button>`).join('')}</div>`;
+  let h='';
+  const n=r||8*st.k8, k=n/8;
+  // photon count
+  const A=bracket(4*k,p), Bv=ipow(p,4*k-1)+1n, N=A*Bv; console.assert(N===photonCount(n,p),'photonCount_shtuka');
+  const photon=`<div class="blk"><div class="lab">Photon count at p = ${p}</div>${chips}
+    <div class="fml" style="margin-top:8px">N${sub(n)}(p) = (1 + p + ⋯ + p${sup(4*k-1)})(p${sup(4*k-1)} + 1)</div>
+    <div class="val big">${bigShow(N,40)}</div>
+    <div class="note">${bigShow(A,24)} · ${bigShow(Bv,24)}: the vacuum's U·V, U${sub(4*k)}(p + 1, p) · V${sub(4*k-1)}(p + 1, p). <code>RH.LucasDiophantine.photonCount_shtuka</code></div></div>`;
+  const m=r?MASS[r]:siegelMass(n); const lm=blog10(m.n)-blog10(m.d);
+  const massBlk=(extra)=>`<div class="blk"><div class="lab">Siegel's mass, Σ 1/|Aut|</div>
+    <div class="val">${m.n.toString().length+m.d.toString().length<=36?`${grp(m.n)} / ${grp(m.d)}`:''} ≈ ${sciL(lm)}</div>${extra||''}</div>`;
+  if(r===8){
+    h=`<h3>Rank 8</h3><div class="who">One class, E₈. Its code: Hamming [8, 4, 4].</div>${photon}${massBlk()}
+     <div class="blk"><div class="lab">Mass numerator</div><div class="val big">1</div></div>
+     <div class="blk"><div class="lab">Mass law</div><div class="fml">1 divides everything: one class, no cusp gap.</div>
+     <div class="note">Rank 8 has no matter (<code>RH.ShtukaFamily.rank8_only_photon</code>).</div></div>`;
+  } else if(r===16){
+    const g=bracket(4,p)*(1n+ipow(p,11)-tau(p)); const ok=g%MASS[16].n===0n;
+    const [wE,wD]=G16.classes.map(c=>c.m), N16=MASS[16].n;
+    h=`<h3>Rank 16</h3><div class="who">Two classes, E₈ ⊕ E₈ and D₁₆⁺; mass weights ${grp(wE)} and ${grp(wD)}.</div>${photon}${massBlk()}
+     <div class="blk"><div class="lab">Mass numerator</div><div class="val big">${grp(N16)}</div><div class="note">${grp(wE)} + ${grp(wD)}, prime (<code>RH.ShtukaMassLaw.aut16_weights</code>)</div></div>
+     <div class="blk"><div class="lab">Mass law at p = ${p}</div>
+     <div class="fml">One cusp gap: b + c = [4]ₚ(1 + p¹¹ − τ(p))</div>
+     <div class="val">${bigShow(g,32)}${ok?` = ${grp(MASS[16].n)} · ${bigShow(g/MASS[16].n,26)}`:' (not divisible)'}</div>
+     <div class="note">τ(${p}) = ${grp(tau(p))}. With the Δ block as the matter (Chenevier–Lannes, cited), reciprocity puts 691 in the gap (<code>rank16_ramanujan</code>).</div></div>`;
+  } else if(r===24){
+    const F=factorTree(m.n);
+    const rows=[12,16,18,20,22].map(w=>{const gw=bracket(24-w,p)*(1n+ipow(p,w-1)-FORM[w][p]); const ok=gw%ELL[w]===0n;
+      return `<tr><td>${FORMNAME[w]}</td><td>${grp(ELL[w])}</td><td class="r">${ok?'divides':'does not divide'} ${bigShow(gw,14)}</td></tr>`}).join('');
+    let at2='';
+    if(p===2){const prod=GAPS2.reduce((a,b)=>a*b,1n);const qq=prod/m.n;
+      at2=`<div class="note" style="margin-top:6px">At p = 2 the product of the 23 cusp gaps from Nebe–Venkov's eigenvalues (cited) is ${prod.toString().length} digits long and equals the numerator times a ${qq.toString().length}-digit integer, remainder ${grp(prod%m.n)} (<code>cuspGaps2_prod_dvd</code>).</div>`;}
+    h=`<h3>Rank 24</h3><div class="who">The 24 Niemeier classes; Leech has no roots. Codes: Hamming³, Golay.</div>${photon}${massBlk()}
+     <div class="blk"><div class="lab">Mass numerator</div><div class="val">${grp(m.n)}</div><div class="fml" style="margin-top:2px">= ${fstr(F.f)}${F.rest===1n?'':' · '+grp(F.rest)}</div></div>
+     <div class="blk"><div class="lab">Mass law at p = ${p}</div>
+     <div class="fml">The numerator divides g. Each of its primes divides a mode gap [24 − w]ₚ(1 + p<sup>w−1</sup> − a(p)):</div>
+     <table>${rows}</table>${at2}
+     <div class="note">Gaps computed here from the q-expansions; <code>RH.Rank24Ladder.massPrimes_dvd_gaps</code>, <code>RH.ShtukaMassLaw.niemeier_mass_law</code>.</div></div>`;
+  } else if(r===32){
+    const F=factorTree(m.n);
+    h=`<h3>Rank 32</h3><div class="who">Code-built classes E₈⁴, RM(2, 5) and QR(31), not isometric. The class count is not in the tree; the mass bounds it below.</div>${photon}${massBlk(`<div class="note">Every |Aut| ≥ 2 (±1), so there are more than 2 × mass ≈ ${sciL(lm+Math.log10(2))} classes.</div>`)}
+     <div class="blk"><div class="lab">Mass numerator</div><div class="val">${bigShow(m.n,34)}</div><div class="fml" style="margin-top:2px">= ${fstr(F.f)}${F.rest===1n?'':' · '+grp(F.rest)}</div><div class="note">= 3617 · N₁₂N₁₆ ⋯ N₃₀ with N<sub>k</sub> the numerator of ζ(1 − k) (<code>siegelMass_32_num_eq_breaks</code>)</div></div>
+     <div class="blk"><div class="lab">Mass law</div><div class="fml">This numerator divides the cusp determinant of every reciprocal p-neighbour gluing.</div><div class="note">The rank-32 gaps are not in the tree (<code>shtuka32_breaks_law</code>, with Siegel's formula cited).</div></div>`;
+  } else {
+    const kchips=`<div class="chips" role="group" aria-label="k">${[5,6,7,8,9,10,11,12].map(j=>`<button data-k="${j}" aria-pressed="${j===st.k8}">${j}</button>`).join('')}</div>`;
+    h=`<h3>Rank 8k</h3><div class="who">One rung for every k. Hamming<sup>k</sup> gives E₈<sup>k</sup> on each; the photon count and the mass law are stated at every rung.</div>
+     <div class="blk"><div class="lab">k (rank ${n})</div>${kchips}</div>${photon}${massBlk(`<div class="note">So more than ${sciL(lm+Math.log10(2))} classes.</div>`)}
+     <div class="blk"><div class="lab">Mass numerator</div><div class="val">${bigShow(m.n,30)}</div><div class="note">Computed here from Bernoulli numbers. Its primes are in the tree only up to weight 32.</div></div>
+     <div class="blk"><div class="lab">Mass law</div><div class="fml">With Siegel's mass formula (cited), its numerator divides the cusp determinant of every reciprocal p-neighbour gluing.</div><div class="note"><code>RH.ShtukaMassLaw.shtuka_siegel_law</code></div></div>`;
+  }
+  c.innerHTML=h;
+  c.querySelectorAll('button[data-p]').forEach(b=>b.addEventListener('click',()=>setP(+b.dataset.p)));
+  c.querySelectorAll('button[data-k]').forEach(b=>b.addEventListener('click',()=>{st.k8=+b.dataset.k;renderCard()}));
+}
+// Nebe–Venkov's T2 eigenvalues (RH.ShtukaMassLaw.nebeVenkovT2, cited)
+const NV2=[8390655n,4192830n,2098332n,1049832n,533160n,519120n,268560n,244800n,145152n,126000n,99792n,91152n,89640n,69552n,51552n,45792n,35640n,21600n,17280n,5040n,-7920n,-16128n,-48528n,-98280n];
+const GAPS2=NV2.slice(1).map(l=>NV2[0]-l);
+console.assert(NV2[0]===photonCount(24,2),'N24(2)');
+
+/* =====================================================================
+   2. The black hole at a prime
+   ===================================================================== */
+function matterFor(r,p){
+  if(r===8) return [];
+  if(r===16) return [{w:12,name:'Δ',a:tau(p)}];
+  if(r===24) return [12,16,18,20,22].map(w=>({w,name:FORMNAME[w],a:FORM[w][p]}));
+  return null;
+}
+function renderHole(){
+  const p=st.p, q=p, R=2*Math.sqrt(q), eta=Math.log(q)/2, r=st.rung;
+  $('#pOut').textContent='p = '+p; $('#pSlider').value=PR.indexOf(p);
+  const M=matterFor(r,p)||[]; if(st.sel>=M.length) st.sel=0;
+  M.forEach(m=>{m.c=cosAngle(m.a,m.w,p);m.th=Math.acos(Math.max(-1,Math.min(1,m.c)))});
+  const sel=M[st.sel];
+  const cP=css('--photon'),cPh=css('--photon-hi'),cM=css('--matter'),cMh=css('--matter-hi'),cG=css('--gap'),cGh=css('--gap-hi');
+  // ---- λ-plane
+  {const svg=$('#lamS');clr(svg);const W=600,H=400;
+   const xmin=-R*1.2, xmax=q+1+Math.max(R*0.3,0.8), ym=Math.max(R,q-1)*1.13;
+   let F=fit(W,H,xmin,xmax,-ym,ym,22); const labRight=(q+1-R)*F.s<200;
+   if(labRight) F=fit(W-190,H,xmin,xmax,-ym,ym,22);
+   S('line',{x1:F.X(xmin),x2:F.X(xmax),y1:F.Y(0),y2:F.Y(0),class:'axis'},svg);
+   S('line',{x1:F.X(0),x2:F.X(0),y1:F.Y(-ym),y2:F.Y(ym),class:'axis',opacity:.5},svg);
+   T(svg,F.X(xmin)+2,F.Y(0)-7,'Re λ','sm');
+   S('circle',{cx:F.X(0),cy:F.Y(0),r:R*F.s,fill:cM,'fill-opacity':.06,stroke:cM,'stroke-width':1.6},svg);
+   const tmax=Math.asinh(ym/R); const hp=[];for(let i=0;i<=120;i++){const t=-tmax+2*tmax*i/120;hp.push([F.X(R*Math.cosh(t)),F.Y(R*Math.sinh(t))])}
+   S('path',{d:path(hp),fill:'none',stroke:cP,'stroke-width':1.3,'stroke-opacity':.75},svg);
+   // photon point on the hyperbola, and its projection
+   const px=F.X(q+1), py=F.Y(q-1), p0=F.Y(0);
+   S('line',{x1:px,x2:px,y1:py,y2:p0,class:'guide'},svg);
+   S('line',{x1:F.X(0),y1:F.Y(0),x2:px,y2:py,stroke:cP,'stroke-opacity':.35,'stroke-width':1},svg);
+   dot(svg,px,py,4,cP,true);
+   T(svg,labRight?px+10:px-10,py+4,'(q + 1, q − 1) = 2√q (cosh η, sinh η)','sm halo',{'text-anchor':labRight?'start':'end'});
+   // window (sqrt q - 1)^2 under the axis
+   const wy=F.Y(0)+15; S('line',{x1:F.X(R),x2:px,y1:wy,y2:wy,stroke:cG,'stroke-width':1.2,'stroke-opacity':.8},svg);
+   S('line',{x1:F.X(R),x2:F.X(R),y1:wy-3,y2:wy+3,stroke:cG},svg);S('line',{x1:px,x2:px,y1:wy-3,y2:wy+3,stroke:cG},svg);
+   // matter
+   const lbA=Math.PI*1.22, lbx=F.X(R*Math.cos(lbA))-6, lby=F.Y(R*Math.sin(lbA))+14;
+   T(svg,lbx,lby,'|λ| = 2√q','sm halo',{'text-anchor':'end'});
+   const placed=[[lbx-70,lby-10,lbx,lby+3]];
+   M.forEach((m,i)=>{const x=R*Math.cos(m.th),y=R*Math.sin(m.th);const on=i===st.sel;
+     S('line',{x1:F.X(x),x2:F.X(x),y1:F.Y(y),y2:F.Y(-y),class:'guide',opacity:on?1:.5},svg);
+     const g=S('g',{style:'cursor:pointer'},svg);
+     dot(g,F.X(x),F.Y(y),on?4.5:3.5,cM,on);dot(g,F.X(x),F.Y(-y),on?3.5:2.8,cM,false,{'fill-opacity':.55});
+     dot(g,F.X(x),F.Y(0),on?4:3,cMh,false);
+     S('circle',{cx:F.X(x),cy:F.Y(y),r:12,fill:'transparent'},g);
+     if(M.length>1){ let off=13, lxp, lyp, box; const wl=m.name.length*7+4;
+       for(let t=0;t<8;t++){ lxp=F.X(x)+off*Math.cos(m.th); lyp=F.Y(y)-off*Math.sin(m.th);
+         const x0=Math.cos(m.th)<-0.2?lxp-wl:Math.cos(m.th)>0.2?lxp:lxp-wl/2; box=[x0,lyp-10,x0+wl,lyp+3];
+         if(!placed.some(b=>!(box[2]<b[0]||box[0]>b[2]||box[3]<b[1]||box[1]>b[3]))) break; off+=12; }
+       placed.push(box);
+       T(svg,lxp,lyp,m.name,'sm halo',{'text-anchor':Math.cos(m.th)<-0.2?'end':Math.cos(m.th)>0.2?'start':'middle'}); }
+     bindTip(g,`<b>${m.name}, weight ${m.w}</b><br>a(${p}) = ${grp(m.a)}<br>cos θ = ${fx(m.c,5)}, θ = ${fx(m.th,4)}<br>λ = 2√q cos θ = ${fx(R*m.c,4)}<br><span class="m">click to follow it in the unit picture</span>`);
+     g.addEventListener('click',()=>{st.sel=i;renderHole()});
+   });
+   // gap segment
+   if(sel){const lx=F.X(R*sel.c); glowSeg(svg,lx,p0,px,p0,cG,cGh,3);
+     T(svg,(lx+px)/2,p0-10,'gap (q + 1) − λ','sm halo',{'text-anchor':'middle',fill:css('--ink')});}
+   // photon on the axis and the edge
+   dot(svg,F.X(R),p0,3,css('--ink'),false);
+   dot(svg,px,p0,6,cP,true);
+   const la=labRight?{'text-anchor':'start'}:{'text-anchor':'end'}, lx=labRight?px+10:px-10;
+   T(svg,lx,p0+(labRight?17:-10),`photon q + 1 = ${q+1}`,'ink sm halo',la);
+   T(svg,F.X(R)-8,p0+17,`2√q = ${fx(R,3)}`,'sm halo',{'text-anchor':'end'});
+   T(svg,lx,wy+17,`window (√q − 1)² = ${fx((Math.sqrt(q)-1)**2,3)}`,'sm halo',{fill:cGh,...la});
+   if(!M.length) T(svg,F.X(0),F.Y(-R*0.25),r===32?'matter at rank 32 is not in the tree':'rank 8: no matter, the photon only','sm halo',{'text-anchor':'middle'});
+   $('#lamKey').innerHTML=`<span><i style="background:${cP}"></i>photon, a boost</span><span><i style="background:${cM}"></i>matter on the circle${M.length>1?' (click one)':''}</span><span><i class="ln" style="background:${cG}"></i>gap</span>`;
+  }
+  // ---- unit picture
+  const ch=Math.cosh(eta), sh=Math.sinh(eta);
+  {const svg=$('#unitS');clr(svg);const W=500,H=370;
+   const xmax=Math.max(ch,1)+0.5, ymax=Math.max(1.2,sh+0.35), narrowL=ch<1.6;
+   const F=fit(narrowL?W-120:W,H,-1.25,xmax,-1.25,ymax,18);
+   S('line',{x1:F.X(-1.25),x2:F.X(xmax),y1:F.Y(0),y2:F.Y(0),class:'axis'},svg);
+   S('line',{x1:F.X(0),x2:F.X(0),y1:F.Y(-1.25),y2:F.Y(ymax),class:'axis',opacity:.5},svg);
+   // sectors
+   const hs=[[F.X(0),F.Y(0)]];for(let i=0;i<=60;i++){const t=eta*i/60;hs.push([F.X(Math.cosh(t)),F.Y(Math.sinh(t))])}
+   S('path',{d:path(hs)+'Z',fill:cP,'fill-opacity':.16},svg);
+   if(sel){const cs=[[F.X(0),F.Y(0)]];for(let i=0;i<=60;i++){const t=sel.th*i/60;cs.push([F.X(Math.cos(t)),F.Y(Math.sin(t))])}
+     S('path',{d:path(cs)+'Z',fill:cM,'fill-opacity':.14},svg);}
+   S('circle',{cx:F.X(0),cy:F.Y(0),r:F.s,fill:'none',stroke:cM,'stroke-width':1.6},svg);
+   const tm=Math.asinh(ymax);const hp=[];for(let i=0;i<=100;i++){const t=-Math.asinh(1.25)+(tm+Math.asinh(1.25))*i/100;hp.push([F.X(Math.cosh(t)),F.Y(Math.sinh(t))])}
+   S('path',{d:path(hp),fill:'none',stroke:cP,'stroke-width':1.4},svg);
+   S('line',{x1:F.X(0),y1:F.Y(0),x2:F.X(ch),y2:F.Y(sh),stroke:cP,'stroke-opacity':.6},svg);
+   S('line',{x1:F.X(ch),x2:F.X(ch),y1:F.Y(sh),y2:F.Y(0),class:'guide'},svg);
+   if(sel){S('line',{x1:F.X(0),y1:F.Y(0),x2:F.X(sel.c),y2:F.Y(Math.sin(sel.th)),stroke:cM,'stroke-opacity':.6},svg);
+     S('line',{x1:F.X(sel.c),x2:F.X(sel.c),y1:F.Y(Math.sin(sel.th)),y2:F.Y(0),class:'guide'},svg);
+     glowSeg(svg,F.X(sel.c),F.Y(0),F.X(ch),F.Y(0),cG,cGh,3);
+     dot(svg,F.X(sel.c),F.Y(Math.sin(sel.th)),4.5,cM,true);
+     T(svg,F.X(sel.c)+(sel.c<0?-8:8),F.Y(Math.sin(sel.th))-8,'(cos θ, sin θ)','sm halo',{'text-anchor':sel.c<0?'end':'start'});
+     T(svg,(F.X(sel.c)+F.X(ch))/2,F.Y(0)+18,`lag ${fx(ch-sel.c,4)}`,'ink sm halo',{'text-anchor':'middle'});
+     T(svg,F.X(Math.cos(sel.th/2)*0.42),F.Y(Math.sin(sel.th/2)*0.42)+4,'θ/2','sm halo',{'text-anchor':'middle',fill:cMh});
+   }
+   // floor bracket 1 .. cosh η
+   const fy=F.Y(0)+34; S('line',{x1:F.X(1),x2:F.X(ch),y1:fy,y2:fy,stroke:cG,'stroke-opacity':.7},svg);
+   [1,ch].forEach(x=>S('line',{x1:F.X(x),x2:F.X(x),y1:fy-3,y2:fy+3,stroke:cG,'stroke-opacity':.7},svg));
+   T(svg,F.X(ch)+6,fy+4,`floor ${fx(ch-1,4)}`,'sm halo');
+   dot(svg,F.X(ch),F.Y(sh),4.5,cP,true);
+   if(narrowL){T(svg,F.X(ch)+9,F.Y(sh)-4,'(cosh η, sinh η)','sm halo');T(svg,F.X(ch)+9,F.Y(sh)+11,'= 2π(T_{L}, T_{R})','sm halo');}
+   else T(svg,F.X(ch)-12,F.Y(sh)-8,'(cosh η, sinh η) = 2π(T_{L}, T_{R})','sm halo',{'text-anchor':'end'});
+   const hm=Math.max(eta*0.5,0.02); T(svg,F.X(Math.cosh(hm)*0.55)+4,F.Y(Math.sinh(hm)*0.55)+4,'η/2','sm halo',{fill:cPh});
+   T(svg,F.X(-1)+4,F.Y(-1)+12,'x² + y² = 1','sm',{fill:cMh});
+   T(svg,F.X(Math.cosh(-0.9)),F.Y(Math.sinh(-0.9))+14,'x² − y² = 1','sm halo',{fill:cPh,'text-anchor':'start'});
+  }
+  // ---- Kerr hole of the photon
+  {const svg=$('#kerrS');clr(svg);const W=500,H=370;
+   const lam=q+1, Mh=lam/4, a=Math.sqrt(q)/2, disc=Math.sqrt(lam*lam-4*q), rp=(lam+disc)/4, rm=(lam-disc)/4;
+   const ext=2*Mh*1.18; const F=fit(W-150,H,-ext,ext,-ext,ext,14);
+   const ergo=(sgn)=>{const pts=[];for(let i=0;i<=240;i++){const th=2*Math.PI*i/240;const rr=Mh+sgn*Math.sqrt(Math.max(0,Mh*Mh-a*a*Math.cos(th)**2));pts.push([F.X(rr*Math.sin(th)),F.Y(rr*Math.cos(th))])}return path(pts)+'Z'};
+   const circ=(rr)=>{const x0=F.X(0),y0=F.Y(0),R_=rr*F.s;return `M${x0-R_} ${y0}a${R_} ${R_} 0 1 0 ${2*R_} 0a${R_} ${R_} 0 1 0 ${-2*R_} 0Z`};
+   S('path',{d:ergo(1)+circ(rp),'fill-rule':'evenodd',fill:cP,'fill-opacity':.12},svg);
+   S('path',{d:ergo(1),fill:'none',stroke:cP,'stroke-width':1.5,filter:'url(#glow)'},svg);
+   S('circle',{cx:F.X(0),cy:F.Y(0),r:rp*F.s,fill:css('--hole'),stroke:css('--ink'),'stroke-width':1.4},svg);
+   S('path',{d:ergo(-1),fill:'none',stroke:cP,'stroke-opacity':.45,'stroke-width':1},svg);
+   S('circle',{cx:F.X(0),cy:F.Y(0),r:Math.max(rm*F.s,1.2),fill:'none',stroke:css('--muted'),'stroke-width':1},svg);
+   S('line',{x1:F.X(0),x2:F.X(0),y1:F.Y(-ext),y2:F.Y(ext*0.98),stroke:css('--faint'),'marker-end':'url(#arr)'},svg);
+   T(svg,F.X(0)+7,F.Y(ext*0.9),`spin a = √q/2 = ${fx(a,3)}`,'sm halo');
+   // labels with leaders
+   const lab=(ang,rr,txt,dy=0)=>{const x=F.X(rr*Math.sin(ang)),y=F.Y(rr*Math.cos(ang));const lx=F.X(ext)+10;
+     S('line',{x1:x,y1:y,x2:lx-4,y2:y+dy,stroke:css('--faint'),'stroke-width':.8},svg);T(svg,lx,y+dy+4,txt,'sm halo')};
+   lab(Math.PI/2,2*Mh,`ergosphere, 2M = ${fx(2*Mh,2)}`,0);
+   lab(Math.PI*0.3,rp,`r₊ = q/2 = ${fx(rp,2)}`,-34);
+   lab(Math.PI*0.72,rm,`r₋ = ½`,30);
+  }
+  // ---- readouts
+  const vel=`${q-1}/${q+1}`.replace(/^(\d+)\/(\d+)$/,(s,a,b)=>{const g=Number(bgcd(BigInt(a),BigInt(b)));return `${a/g}/${b/g}`});
+  const n=r||8; const Qn=ipow(p,n-2); const lv=blog10(Qn);
+  let rows=`<dt>q = p</dt><dd>${q}</dd>
+   <dt>rapidity η = ½ log q</dt><dd>${fx(eta,5)}</dd>
+   <dt>velocity tanh η = (q − 1)/(q + 1)</dt><dd>${vel} <small>= ${fx(Math.tanh(eta),5)}</small></dd>
+   <dt>time dilation sech η = 2√q/(q + 1)</dt><dd>${fx(1/Math.cosh(eta),5)}</dd>
+   <dt>photon λ = q + 1 = 2√q cosh η</dt><dd>${q+1}</dd>
+   <dt>floor (√q − 1)²/(2√q)</dt><dd>${fx((Math.sqrt(q)-1)**2/(2*Math.sqrt(q)),5)}</dd>
+   <div class="sep"></div>`;
+  if(sel){rows+=`<dt>matter ${sel.name}: a(${p})</dt><dd>${grp(sel.a)}</dd>
+   <dt>cos θ = a(p)/(2p<sup>(w−1)/2</sup>)</dt><dd>${fx(sel.c,5)}</dd>
+   <dt>λ = 2√q cos θ</dt><dd>${fx(R*sel.c,5)}</dd>
+   <dt>lag cosh η − cos θ</dt><dd>${fx(ch-sel.c,5)}</dd>
+   <dt>gap (q + 1) − λ = 2√q (cosh η − cos θ)</dt><dd>${fx(q+1-R*sel.c,5)}</dd>`;}
+  else rows+=`<dt>matter</dt><dd><small>${r===32?'not in the tree at rank 32':'none at rank 8'}</small></dd>`;
+  rows+=`<div class="sep"></div><dt>rank ${n} photon: outer pair 1, p${sup(n-2)}; velocity (p${sup(n-2)} − 1)/(p${sup(n-2)} + 1)</dt><dd>${lv<15?`${grp(Qn-1n)}/${grp(Qn+1n)}`:`1 − ${sciL(Math.log10(2)-lv)}`}</dd>`;
+  $('#holeRead').innerHTML=rows;
+  $('#kerrRead').innerHTML=`<dt>M = λ/4, a = √q/2</dt><dd>${fx((q+1)/4,4)}, ${fx(Math.sqrt(q)/2,4)}</dd>
+   <dt>r± = (λ ± √(λ² − 4q))/4</dt><dd>${fx(q/2,3)} and ${fx(0.5,3)}</dd>
+   <dt>doubled 2r₊, 2r₋</dt><dd>${q} and 1 <small>the roots of X² − (q + 1)X + q, the Frobenius pair</small></dd>
+   <dt>2π(T<sub>L</sub>, T<sub>R</sub>)</dt><dd>(${fx(ch,5)}, ${fx(sh,5)}) <small>= (cosh η, sinh η)</small></dd>
+   <dt>ergosurfaces meet at θ = iy, y = ½ log(r₊/r₋)</dt><dd>${fx(Math.log(q)/2,5)} <small>= η (<code>RH.KerrComplexTime.ergo_touch</code>)</small></dd>
+   ${sel?`<dt>matter hole, λ = ${fx(R*sel.c,3)}</dt><dd><small>λ² &lt; 4q: faster than extremal, no real horizon; 2πT<sub>L</sub> = cos θ = ${fx(sel.c,4)}</small></dd>`:''}`;
+}
+
+/* =====================================================================
+   3. AdS horizon
+   ===================================================================== */
+function renderAdS(){
+  const d=st.d, q=d/(d-2), R=2*Math.sqrt(q), eta=Math.log(q)/2;
+  $('#dOut').textContent='d = '+(Math.abs(d-Math.round(d))<0.005?Math.round(d):d.toFixed(2));
+  document.querySelectorAll('.badge[data-d]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(d-+b.dataset.d)<0.005)));
+  const svg=$('#adsS');clr(svg);const W=680,H=380,ml=52,mr=150,mt=14,mb=42;
+  const x0=0,x1=3,y0=0,y1=8;const X=x=>ml+(x-x0)/(x1-x0)*(W-ml-mr), Y=y=>H-mb-(y-y0)/(y1-y0)*(H-mt-mb);
+  for(let y=0;y<=8;y+=1){S('line',{x1:X(0),x2:X(3),y1:Y(y),y2:Y(y),class:'gridl'},svg);T(svg,ml-8,Y(y)+4,String(y),'sm',{'text-anchor':'end'})}
+  for(let x=0;x<=3;x+=0.5){S('line',{x1:X(x),x2:X(x),y1:Y(0),y2:Y(0)+4,class:'axis'},svg);T(svg,X(x),Y(0)+18,String(x),'sm',{'text-anchor':'middle'})}
+  S('line',{x1:X(0),x2:X(3),y1:Y(0),y2:Y(0),class:'axis'},svg);
+  T(svg,X(3),Y(0)+34,'horizon radius ρ = r₊/R','sm',{'text-anchor':'end'});
+  T(svg,ml-40,Y(8)-2,'λ','ser',{'font-style':'italic'});
+  const cG=css('--gap'),cM=css('--matter'),cP=css('--photon');
+  // window band
+  S('rect',{x:X(0),width:X(3)-X(0),y:Y(q+1),height:Y(R)-Y(q+1),fill:cG,'fill-opacity':.14},svg);
+  S('line',{x1:X(0),x2:X(3),y1:Y(R),y2:Y(R),stroke:cM,'stroke-opacity':.5},svg);
+  S('line',{x1:X(0),x2:X(3),y1:Y(q+1),y2:Y(q+1),stroke:cP,'stroke-opacity':.5},svg);
+  // free-energy region
+  T(svg,X(2.98),Y(0.5),'ρ > 1: free energy < 0, the hole wins','sm',{'text-anchor':'end',opacity:.85});
+  S('line',{x1:X(1),x2:X(1),y1:Y(0),y2:Y(q+1),class:'guide'},svg);
+  S('line',{x1:X(1/Math.sqrt(q)),x2:X(1/Math.sqrt(q)),y1:Y(0),y2:Y(R),class:'guide'},svg);
+  // curve
+  const lamf=rho=>q*rho+1/rho; const rs=1/Math.sqrt(q);
+  const br=(a,b)=>{const pts=[];for(let i=0;i<=200;i++){const r_=a+(b-a)*i/200;const l=lamf(r_);if(l<=y1+0.001)pts.push([X(r_),Y(l)])}return path(pts)};
+  S('path',{d:br(0.09,rs),fill:'none',stroke:css('--ink'),'stroke-width':1.6,'stroke-opacity':.55},svg);
+  S('path',{d:br(rs,3),fill:'none',stroke:css('--ink'),'stroke-width':2},svg);
+  T(svg,X(0.16)+8,Y(lamf(0.16))+2,'small holes','sm halo');
+  T(svg,X(2.35),Y(lamf(2.35))-10,'large holes','sm halo',{'text-anchor':'end'});
+  // mirror pair
+  const rho=st.rho??1, rho2=1/(q*rho), l=lamf(rho);
+  if(l<=y1&&rho2<=x1&&rho2>=0.05){S('line',{x1:X(Math.min(rho,rho2)),x2:X(Math.max(rho,rho2)),y1:Y(l),y2:Y(l),stroke:css('--muted'),'stroke-width':1},svg);
+    [rho,rho2].forEach(r_=>S('circle',{cx:X(r_),cy:Y(l),r:4.5,fill:css('--bg'),stroke:css('--ink'),'stroke-width':1.4},svg));
+    const s=1+Math.log(rho)/Math.log(q);
+    T(svg,X((rho+rho2)/2),Y(l)-9,`s = ${fx(s,3)} and 1 − s = ${fx(1-s,3)}`,'sm halo',{'text-anchor':'middle',fill:css('--ink')});}
+  dot(svg,X(rs),Y(R),5,cM,true);
+  dot(svg,X(1),Y(q+1),5,cP,true);
+  // right-side labels
+  const lx=X(3)+12;
+  T(svg,lx,Y(q+1)-4,`q + 1 = ${fx(q+1,3)}`,'ink sm');T(svg,lx,Y(q+1)+10,'Hawking–Page, ρ = 1','sm');
+  T(svg,lx,Y(R)+16,`2√q = ${fx(R,3)}`,'ink sm');T(svg,lx,Y(R)+30,`T_{min}, ρ = 1/√q = ${fx(rs,3)}`,'sm');
+  const wm=(Y(R)+Y(q+1))/2; if(Y(R)-Y(q+1)>3){S('line',{x1:X(3)+4,x2:X(3)+4,y1:Y(q+1),y2:Y(R),stroke:cG,'stroke-width':2},svg);}
+  // hover
+  const hit=S('rect',{x:X(0),y:Y(8),width:X(3)-X(0),height:Y(0)-Y(8),fill:'transparent'},svg);
+  hit.addEventListener('pointermove',e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const loc=pt.matrixTransform(svg.getScreenCTM().inverse());
+    const r_=x0+(loc.x-ml)/(W-ml-mr)*(x1-x0);if(r_>0.08&&r_<3){st.rho=r_;renderAdS()}});
+  hit.addEventListener('pointerleave',()=>{st.rho=null;renderAdS()});
+  $('#adsRead').innerHTML=`<dt>q = d/(d − 2)</dt><dd>${fx(q,5)}</dd>
+   <dt>T<sub>min</sub>: λ = 2√q, the Ramanujan bound</dt><dd>${fx(R,5)}</dd>
+   <dt>Hawking–Page: λ = q + 1, the photon</dt><dd>${fx(q+1,5)}</dd>
+   <dt>window (q + 1) − 2√q = (√q − 1)²</dt><dd>${fx((Math.sqrt(q)-1)**2,5)}</dd>
+   <dt>T<sub>min</sub>/T<sub>HP</sub> = sech η = 2√q/(q + 1)</dt><dd>${fx(2*Math.sqrt(q)/(q+1),5)}</dd>
+   <dt>rapidity η = ½ log q</dt><dd>${fx(eta,5)}</dd>
+   <dt>photon cost 1/(q + 1) = (d − 2)/(2(d − 1))</dt><dd>${fx(1/(q+1),5)}</dd>
+   <div class="sep"></div>
+   <dt>pair shown</dt><dd>ρ = ${fx(rho,3)}, 1/(qρ) = ${fx(rho2,3)} <small>λ = ${fx(l,4)}</small></dd>
+   <dt>whole-number degree</dt><dd><small>only d = 4 (q = 2) and d = 3 (q = 3), <code>degree_int</code></small></dd>`;
+}
+
+/* =====================================================================
+   4. The Hecke tree
+   ===================================================================== */
+let TREE=null;
+function buildTree(q){ const D=5, nodes=[{d:0,a:0,par:-1}]; let level=[{i:0,lo:0,hi:2*Math.PI}];
+  for(let d=1;d<=D;d++){const next=[];for(const L of level){const kids=d===1?q+1:q;const span=(L.hi-L.lo)/kids;
+      for(let c=0;c<kids;c++){const lo=L.lo+c*span,hi=lo+span;nodes.push({d,a:(lo+hi)/2,par:L.i});next.push({i:nodes.length-1,lo,hi})}}level=next}
+  return {q,nodes}; }
+function treeState(){ const q=st.q, eta=Math.log(q)/2, thr=2*Math.sinh(eta), V=st.V;
+  const bound=V>thr+1e-12; const xi=bound?Math.asinh(V/2)-eta:0; const m=Math.exp(-xi)/Math.sqrt(q);
+  return {q,eta,thr,V,bound,xi,m,E:bound?2*Math.sqrt(q)*Math.cosh(xi):null}; }
+function renderTree(){
+  const T_=treeState(); const {q,eta,thr,V,bound,xi,m}=T_;
+  if(!TREE||TREE.q!==q) TREE=buildTree(q);
+  $('#qOut').textContent='q = '+q; $('#vOut').textContent='V = '+V.toFixed(3);
+  const cv=$('#treeC'); const dpr=window.devicePixelRatio||1; const Wc=cv.clientWidth||560;
+  cv.width=Math.round(Wc*dpr); cv.height=Math.round(Wc*dpr); const ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,Wc,Wc); const c=Wc/2, step=(Wc/2-14)/5;
+  const pos=TREE.nodes.map(n=>[c+n.d*step*Math.cos(n.a),c+n.d*step*Math.sin(n.a)]);
+  const hi=bound?css('--photon-hi'):css('--matter-hi'); const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const [r0,g0,b0]=rgb(hi);
+  const amp=d=>Math.pow(m,d);
+  // sphere rings
+  ctx.lineWidth=1;
+  for(let d=1;d<=5;d++){ctx.strokeStyle=`rgba(${r0},${g0},${b0},${0.05+0.25*amp(d)})`;ctx.beginPath();ctx.arc(c,c,d*step,0,2*Math.PI);ctx.stroke()}
+  // edges
+  for(let i=1;i<TREE.nodes.length;i++){const n=TREE.nodes[i],P=pos[n.par],Pt=pos[i];
+    ctx.strokeStyle=`rgba(${r0},${g0},${b0},${(0.06+0.55*amp(n.d))*(q>=4&&n.d===5?0.6:1)})`;ctx.lineWidth=n.d<=2?1.1:0.7;
+    ctx.beginPath();ctx.moveTo(P[0],P[1]);ctx.lineTo(Pt[0],Pt[1]);ctx.stroke()}
+  // nodes
+  const rad=[7,5,3.6,2.6,1.9,1.3];
+  for(let i=TREE.nodes.length-1;i>=0;i--){const n=TREE.nodes[i],a=amp(n.d);const [x,y]=pos[i];
+    ctx.shadowColor=`rgba(${r0},${g0},${b0},${a})`;ctx.shadowBlur=n.d<=1?16*a:0;
+    ctx.fillStyle=`rgba(${r0},${g0},${b0},${0.1+0.9*a})`;ctx.beginPath();ctx.arc(x,y,rad[n.d],0,2*Math.PI);ctx.fill()}
+  ctx.shadowBlur=0;
+  $('#treeNote').textContent=(bound?`bound state: |ψ(r + 1)/ψ(r)| = ${m.toFixed(4)}, below the edge's 1/√q = ${(1/Math.sqrt(q)).toFixed(4)}`:`no bound state (V ≤ 2 sinh η): the band-edge profile, ratio 1/√q = ${m.toFixed(4)}`);
+  // band strip
+  {const svg=$('#bandS');clr(svg);const W=440,Hh=92;const R=2*Math.sqrt(q);const Emax=Math.max(q+1,T_.E||0)+0.6;
+   const X=x=>20+(x+Emax)/(2*Emax)*(W-40);const y=44;
+   S('line',{x1:X(-Emax),x2:X(Emax),y1:y,y2:y,class:'axis'},svg);
+   S('rect',{x:X(-R),width:X(R)-X(-R),y:y-10,height:20,rx:3,fill:css('--matter'),'fill-opacity':.16},svg);
+   T(svg,X(0),y+30,`band [−2√q, 2√q]: no bound state inside`,'sm',{'text-anchor':'middle'});
+   [[-R,`−${fx(R,2)}`,'start',5],[R,fx(R,2),'end',-5]].forEach(([v,t,an,dx])=>{S('line',{x1:X(v),x2:X(v),y1:y-10,y2:y+10,stroke:css('--matter'),'stroke-opacity':.8},svg);T(svg,X(v)+dx,y+4,t,'sm',{'text-anchor':an,fill:css('--matter-hi')})});
+   S('line',{x1:X(q+1),x2:X(q+1),y1:y-10,y2:y+10,stroke:css('--photon'),'stroke-width':1.5},svg);
+   T(svg,X(q+1)+4,y+30,`q + 1 = ${q+1}`,'sm',{fill:css('--photon-hi')});
+   if(bound){dot(svg,X(T_.E),y,5.5,css('--photon'),true);T(svg,X(T_.E),y-16,`E = ${fx(T_.E,3)}`,'ink sm halo',{'text-anchor':'middle'});}
+   else T(svg,X(R),y-16,'no E: the defect is too weak','sm halo',{'text-anchor':'middle'});
+  }
+  // sphere weights
+  {const svg=$('#sphS');clr(svg);const W=440,Hh=150,K=12;const w=r=>r===0?1:(q+1)/q*Math.exp(-2*xi*r);
+   const vals=[...Array(K+1)].map((_,r)=>w(r));const mx=Math.max(...vals);
+   const X=r=>34+r*((W-60)/(K+1)), bw=Math.min(18,(W-60)/(K+1)-6), Y=v=>Hh-26-v/mx*(Hh-46);
+   S('line',{x1:30,x2:W-14,y1:Y(0),y2:Y(0),class:'axis'},svg);
+   vals.forEach((v,r)=>{const h=Y(0)-Y(v);const x=X(r);
+     const g=S('g',{},svg);
+     S('path',{d:`M${x} ${Y(0)}V${Y(v)+Math.min(4,h)}q0 -${Math.min(4,h)} ${Math.min(4,bw/2)} -${Math.min(4,h)}H${x+bw-Math.min(4,bw/2)}q${Math.min(4,bw/2)} 0 ${Math.min(4,bw/2)} ${Math.min(4,h)}V${Y(0)}Z`,fill:bound?css('--photon'):css('--matter'),'fill-opacity':.85},g);
+     S('rect',{x:x-2,y:Y(mx),width:bw+4,height:Y(0)-Y(mx),fill:'transparent'},g);
+     bindTip(g,`<b>sphere r = ${r}</b><br>|S_r| = ${r===0?1:grp(BigInt(q+1)*ipow(q,r-1))}<br>|S_r| ψ_r² = ${fx(v,5)}`);
+     if(r%2===0) T(svg,x+bw/2,Y(0)+15,String(r),'sm',{'text-anchor':'middle'});});
+   T(svg,W-14,Y(0)+15,'r','sm',{'text-anchor':'end'});
+   T(svg,W-14,16,bound?`decays as e^{−2ξr}; total ${fx(1+(q+1)/q*Math.exp(-2*xi)/(1-Math.exp(-2*xi)),3)}`:'flat at (q + 1)/q from r = 1: not normalisable','sm',{'text-anchor':'end',fill:css('--ink')});
+  }
+  const vac=(q*q-1)/q;
+  $('#treeRead').innerHTML=`<dt>threshold 2 sinh η = (q − 1)/√q</dt><dd>${fx(thr,5)}</dd>
+   <dt>vacuum defect 2 sinh 2η = (q² − 1)/q</dt><dd>${fx(vac,5)} <small>puts E at q + 1</small></dd>
+   <dt>V</dt><dd>${fx(V,4)} <small>${bound?'above threshold: one bound state':'at or below threshold: none'}</small></dd>
+   ${bound?`<dt>ξ = arsinh(V/2) − η</dt><dd>${fx(xi,5)}</dd><dt>E = 2√q cosh ξ</dt><dd>${fx(T_.E,5)} <small>binding E − 2√q = ${fx(T_.E-2*Math.sqrt(q),5)}</small></dd>`:''}
+   <dt>Green function at the edge G(2√q) = √q/(q − 1)</dt><dd>${fx(Math.sqrt(q)/(q-1),5)} <small>threshold = 1/G</small></dd>`;
+  // slider marks
+  const vs=$('#vSlider'); const vmax=+(1.5*vac).toFixed(3); if(+vs.max!==vmax){vs.max=vmax; if(st.V>vmax){st.V=vmax;vs.value=vmax}}
+}
+
+/* =====================================================================
+   5. Lucas ladders
+   ===================================================================== */
+function renderLucas(){
+  const p=st.p; $('#pOut2').textContent='p = '+p; $('#pSlider2').value=PR.indexOf(p);
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===st.mode)));
+  const K=12, exact=st.mode==='p11';
+  const c=cosAngle(tau(p),12,p), th=Math.acos(c);
+  // sequences: photon U_{k+1}(q+1,q), matter U_{k+1}(lam,q); logs
+  let phL=[],maL=[],bdL=[],maV=[],phV=[],normOK=true;
+  if(exact){const Qb=ipow(p,11), P=tau(p);
+    let u0=0n,u1=1n,v0=2n,v1=P; const D=P*P-4n*Qb;
+    let U=[0n,1n],V_=[2n,P];
+    for(let k=2;k<=K+2;k++){U.push(P*U[k-1]-Qb*U[k-2]);V_.push(P*V_[k-1]-Qb*V_[k-2])}
+    for(let k=0;k<=K+1;k++) if(V_[k]*V_[k]-D*U[k]*U[k]!==4n*Qb**BigInt(k)) normOK=false;
+    for(let k=0;k<=K;k++){const ph=bracketB(k+1,Qb);phV.push(ph);maV.push(U[k+1]);phL.push(blog10(ph));maL.push(U[k+1]===0n?-Infinity:blog10(U[k+1]));
+      bdL.push(Math.log10(k+1)+k*11*Math.log10(p)/2)}
+  } else {const q=p,lam=2*Math.sqrt(q)*c; let U=[0,1];for(let k=2;k<=K+2;k++)U.push(lam*U[k-1]-q*U[k-2]);
+    for(let k=0;k<=K;k++){const ph=bracket(k+1,q);phV.push(ph);maV.push(U[k+1]);phL.push(blog10(ph));maL.push(Math.log10(Math.abs(U[k+1])));bdL.push(Math.log10(k+1)+k*Math.log10(q)/2)}}
+  {const svg=$('#lucBars');clr(svg);const W=Math.max(360,Math.min(1240,Math.round(svg.parentNode.clientWidth||720))),H=300,ml=58,mr=14,mt=16,mb=36;
+   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+   const top=Math.ceil(Math.max(...phL)+0.2), bot=Math.min(0,Math.floor(Math.min(...maL.filter(isFinite))));
+   const X=k=>ml+k*(W-ml-mr)/(K+1), gw=(W-ml-mr)/(K+1), Y=l=>H-mb-(l-bot)/(top-bot)*(H-mt-mb);
+   const stepT=Math.max(1,Math.ceil((top-bot)/7));
+   for(let e=bot;e<=top;e+=stepT){S('line',{x1:ml,x2:W-mr,y1:Y(e),y2:Y(e),class:'gridl'},svg);T(svg,ml-8,Y(e)+4,'10'+sup(e),'sm',{'text-anchor':'end'})}
+   const bw=Math.min(18,gw/2-6);
+   const bar=(x,l,col)=>{const y=Y(Math.max(l,bot)),y0=Y(bot),h=y0-y,rr=Math.min(4,h,bw/2);
+     return S('path',{d:`M${x} ${y0}V${y+rr}q0 -${rr} ${rr} -${rr}H${x+bw-rr}q${rr} 0 ${rr} ${rr}V${y0}Z`,fill:col},svg)};
+   for(let k=0;k<=K;k++){const x=X(k)+gw/2-bw-1;
+     const g=S('g',{},svg);
+     bar.call(null,x,phL[k],css('--photon')); bar(x+bw+2,maL[k],css('--matter'));
+     const hit=S('rect',{x:X(k)+2,y:mt,width:gw-4,height:H-mt-mb,fill:'transparent'},svg);
+     bindTip(hit,()=>`<b>k = ${k}</b><br>photon U${sub(k+1)}(q + 1, q) = ${exact?'σ₁₁(p'+sup(k)+') = ':''}${bigShow(phV[k],26)}<br>matter U${sub(k+1)}(λ, q) = ${exact?'τ(p'+sup(k)+') = '+bigShow(maV[k],26):fx(maV[k],4)}<br>bound (k + 1)√q<sup>k</sup> = ${sciL(bdL[k])}`);
+     T(svg,X(k)+gw/2,H-mb+16,String(k),'sm',{'text-anchor':'middle'});}
+   const bp=[];for(let k=0;k<=K;k++)bp.push([X(k)+gw/2,Y(bdL[k])]);
+   S('path',{d:path(bp),fill:'none',stroke:css('--ink'),'stroke-width':1.2,'stroke-opacity':.8},svg);
+   bp.forEach(([x,y])=>S('circle',{cx:x,cy:y,r:2,fill:css('--ink')},svg));
+   T(svg,W-mr,H-6,'k','sm',{'text-anchor':'end'});
+   $('#lucKey').innerHTML=`<span><i style="background:var(--photon)"></i>photon U<sub>k+1</sub>(q + 1, q) = 1 + q + ⋯ + q<sup>k</sup></span><span><i style="background:var(--matter)"></i>matter |U<sub>k+1</sub>(λ, q)|${exact?' = |τ(p<sup>k</sup>)|':''}</span><span><i class="ln" style="background:var(--ink)"></i>the bound (k + 1)√q<sup>k</sup></span>`;
+  }
+  // matter on the circle (from the sequences, k = 0..24)
+  {const svg=$('#lucCirc');clr(svg);const W=480,H=400;const F=fit(W,H,-1.3,1.3,-1.3,1.3,14);
+   S('line',{x1:F.X(-1.3),x2:F.X(1.3),y1:F.Y(0),y2:F.Y(0),class:'axis'},svg);S('line',{x1:F.X(0),x2:F.X(0),y1:F.Y(-1.3),y2:F.Y(1.3),class:'axis',opacity:.5},svg);
+   S('circle',{cx:F.X(0),cy:F.Y(0),r:F.s,fill:'none',stroke:css('--matter'),'stroke-width':1.4},svg);
+   const q=p,lam=2*Math.sqrt(q)*c, sD=Math.sqrt(4*q-lam*lam); let U=[0,1],V_=[2,lam];
+   for(let k=2;k<=24;k++){U.push(lam*U[k-1]-q*U[k-2]);V_.push(lam*V_[k-1]-q*V_[k-2])}
+   let dev=0;
+   for(let k=0;k<=24;k++){const s=2*Math.pow(q,k/2);const x=V_[k]/s,y=sD*U[k]/s;dev=Math.max(dev,Math.abs(x*x+y*y-1));
+     const g=S('g',{},svg);dot(g,F.X(x),F.Y(y),k===1?5:3.6,css('--matter'),k===1,{'fill-opacity':k<=1?1:0.45+0.55*(1-k/24)});
+     S('circle',{cx:F.X(x),cy:F.Y(y),r:9,fill:'transparent'},g);
+     bindTip(g,`<b>k = ${k}</b><br>(V${sub(k)}, √|D| U${sub(k)})/(2√q${sup(k)}) = (${fx(x,4)}, ${fx(y,4)})<br>= (cos ${k}θ, sin ${k}θ)`);
+     if(k<=3) T(svg,F.X(x*1.13),F.Y(y*1.13)+4,'k = '+k,'sm halo',{'text-anchor':'middle'});}
+   T(svg,F.X(0),F.Y(-1.3)+4,`max |x² + y² − 1| = ${sci(dev,2)}`,'sm',{'text-anchor':'middle'});
+   svg._dev=dev;
+  }
+  // hyperbolas: photon boost and golden Pell
+  {const svg=$('#lucHyp');clr(svg);const W=480,H=400;const F=fit(W,H,-0.6,10,-0.6,10,14);
+   for(let v=0;v<=10;v+=2){T(svg,F.X(v),F.Y(0)+14,String(v),'sm',{'text-anchor':'middle'})}
+   S('line',{x1:F.X(-0.6),x2:F.X(10),y1:F.Y(0),y2:F.Y(0),class:'axis'},svg);S('line',{x1:F.X(0),x2:F.X(0),y1:F.Y(-0.6),y2:F.Y(10),class:'axis'},svg);
+   S('line',{x1:F.X(0),y1:F.Y(0),x2:F.X(10),y2:F.Y(10),class:'guide'},svg);
+   const hy=(s)=>{const pts=[];for(let i=0;i<=160;i++){const t=Math.asinh(10)*i/160;pts.push(s>0?[F.X(Math.cosh(t)),F.Y(Math.sinh(t))]:[F.X(Math.sinh(t)),F.Y(Math.cosh(t))])}return path(pts)};
+   S('path',{d:hy(1),fill:'none',stroke:css('--photon'),'stroke-width':1.3},svg);
+   S('path',{d:hy(-1),fill:'none',stroke:css('--leech'),'stroke-width':1.3},svg);
+   T(svg,F.X(4.6)+10,F.Y(Math.sqrt(4.6*4.6-1))+14,'x² − y² = 1','sm halo',{fill:css('--photon-hi')});
+   T(svg,F.X(Math.sqrt(4.6*4.6-1))-10,F.Y(4.6)-6,'x² − y² = −1','sm halo',{'text-anchor':'end',fill:css('--leech-hi')});
+   // photon (V_k, sqrt(D) U_k)/(2 sqrt q^k), D=(q-1)^2
+   const q=p;let shown=0;
+   for(let k=0;k<=40;k++){const s=2*Math.pow(q,k/2);const Vk=Math.pow(q,k)+1, Uk=(Math.pow(q,k)-1)/(q-1);const x=Vk/s,y=(q-1)*Uk/s;if(x>10||y>10)break;shown++;
+     const g=S('g',{},svg);dot(g,F.X(x),F.Y(y),3.8,css('--photon'),k===1);S('circle',{cx:F.X(x),cy:F.Y(y),r:9,fill:'transparent'},g);
+     bindTip(g,`<b>photon, k = ${k}</b><br>V${sub(k)} = q${sup(k)} + 1, U${sub(k)} = 1 + ⋯ + q${sup(k-1>=0?k-1:0)}<br>point (${fx(x,4)}, ${fx(y,4)}) = (cosh ${k}η, sinh ${k}η)`);}
+   // golden Pell: L_n, F_n
+   let L=[2,1],Fi=[0,1];for(let n=2;n<=12;n++){L.push(L[n-1]+L[n-2]);Fi.push(Fi[n-1]+Fi[n-2])}
+   let gshown=0;
+   for(let n=0;n<=12;n++){const x=L[n]/2,y=Math.sqrt(5)*Fi[n]/2;if(x>10||y>10)break;gshown++;
+     const g=S('g',{},svg);dot(g,F.X(x),F.Y(y),3.8,css('--leech'),false);S('circle',{cx:F.X(x),cy:F.Y(y),r:9,fill:'transparent'},g);
+     bindTip(g,`<b>golden, n = ${n}</b><br>(L${sub(n)}, √5 F${sub(n)})/2 = (${L[n]}, √5·${Fi[n]})/2<br>L² − 5F² = ${L[n]*L[n]-5*Fi[n]*Fi[n]} = 4(−1)<sup>n</sup>`);
+     if(n<=2){const o=[[8,14,'start'],[-8,4,'end'],[8,14,'start']][n]; T(svg,F.X(x)+o[0],F.Y(y)+o[1],'n = '+n,'sm halo',{'text-anchor':o[2]});}}
+   $('#hypCount').textContent=`Shown in the window: photon k = 0 to ${shown-1}, golden n = 0 to ${gshown-1}.`;
+  }
+  const lam=exact?null:2*Math.sqrt(p)*c;
+  $('#lucRead').innerHTML=`<dt>${exact?'P = τ(p), Q = p¹¹':'P = λ = 2√p cos θ, Q = p'}</dt><dd>${exact?`${grp(tau(p))}, ${grp(ipow(p,11))}`:`${fx(lam,5)}, ${p}`}</dd>
+   <dt>discriminant D = P² − 4Q</dt><dd>${exact?grp(tau(p)*tau(p)-4n*ipow(p,11)):fx(lam*lam-4*p,5)} <small>negative: matter is a rotation</small></dd>
+   <dt>norm equation V<sub>k</sub>² − D U<sub>k</sub>² = 4Q<sup>k</sup></dt><dd>${exact?(normOK?'holds exactly for k = 0 to 13 <small>(integers)</small>':'fails'):`holds to ${sci($('#lucCirc')._dev||1e-16,2)} <small>(floating point)</small>`}</dd>
+   <dt>photon count as U·V</dt><dd><small>photonCount(2m + 2, p) = U<sub>m+1</sub>(p + 1, p) · V<sub>m</sub>(p + 1, p) (<code>photonCount_factor</code>)</small></dd>`;
+}
+function bracketB(k,Qb){let s=0n,t=1n;for(let i=0;i<k;i++){s+=t;t*=Qb}return s}
+
+/* =====================================================================
+   6. Codes to zeta
+   ===================================================================== */
+const cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]], cdiv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]}, csub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+function horner(c,z){let r=[0,0];for(let i=c.length-1;i>=0;i--){r=cmul(r,z);r[0]+=c[i]}return r}
+function roots(c){const n=c.length-1,a=c.map(x=>x/c[n]);let z=[];for(let i=0;i<n;i++){const t=2*Math.PI*i/n+0.4;z.push([0.9*Math.cos(t),0.9*Math.sin(t)])}
+  for(let it=0;it<3000;it++){let mx=0;for(let i=0;i<n;i++){let den=[1,0];for(let j=0;j<n;j++)if(j!==i)den=cmul(den,csub(z[i],z[j]));const dz=cdiv(horner(a,z[i]),den);z[i]=csub(z[i],dz);mx=Math.max(mx,Math.hypot(dz[0],dz[1]))}if(mx<1e-15)break}
+  return z.map(t=>Math.abs(t[1])<1e-12?[t[0],0]:t);}
+const DUURSMA=[
+  {label:'Hamming',nk:'[8, 4, 4]',D:5,c:[1,2,2],src:'ham_codeRH'},
+  {label:'Hamming²',nk:'[16, 8, 4]',D:65,c:[1,2,2,0,-4,-8,-8,0,16,32,32],src:'ham2_codeRH'},
+  {label:'Golay',nk:'[24, 12, 8]',D:12597,c:[13,78,260,624,1182,1836,2364,2496,2080,1248,416],src:'golay_codeRH'},
+  {label:'Hamming³',nk:'[24, 12, 4]',D:3187041,c:[12597,25194,25194,0,-60424,-160992,-301496,-481728,-710952,-1014288,-1421904,-1926912,-2411968,-2575872,-1933568,0,3224832,6449664,6449664],src:'not_ham3_codeRH'}];
+function renderCodes(){
+  const host=$('#codeGrid'); host.innerHTML='';
+  for(const code of DUURSMA){
+    const z=roots(code.c); const on=z.map(t=>Math.abs(t[0]*t[0]+t[1]*t[1]-0.5)<1e-7); const off=on.filter(x=>!x).length;
+    const fig=document.createElement('figure'); fig.className='fig';
+    fig.innerHTML=`<h4>${code.label} ${code.nk}</h4><p class="fc">degree ${code.c.length-1}, over ${grp(code.D)} <span class="verdict ${off?'no':'ok'}">${off?`code RH fails, ${off} off`:'code RH holds'}</span></p>`;
+    const svg=S('svg',{viewBox:'0 0 280 280',role:'img','aria-label':code.label+' zeros'});fig.appendChild(svg);
+    const F=fit(280,280,-1.12,1.12,-1.12,1.12,10);
+    S('line',{x1:F.X(-1.12),x2:F.X(1.12),y1:F.Y(0),y2:F.Y(0),class:'axis'},svg);S('line',{x1:F.X(0),x2:F.X(0),y1:F.Y(-1.12),y2:F.Y(1.12),class:'axis',opacity:.5},svg);
+    S('circle',{cx:F.X(0),cy:F.Y(0),r:F.s/Math.SQRT2,fill:css('--matter'),'fill-opacity':.05,stroke:css('--matter'),'stroke-width':1.3},svg);
+    T(svg,F.X(0.5),F.Y(-0.78),'|T| = 1/√2','sm',{'text-anchor':'middle'});
+    [1,0.5].forEach(t=>S('circle',{cx:F.X(t),cy:F.Y(0),r:4,fill:'none',stroke:css('--photon'),'stroke-width':1.5},svg));
+    z.forEach((t,i)=>{const g=S('g',{},svg);const ok=on[i];dot(g,F.X(t[0]),F.Y(t[1]),ok?3.6:4.5,ok?css('--matter'):css('--gap'),!ok);
+      S('circle',{cx:F.X(t[0]),cy:F.Y(t[1]),r:9,fill:'transparent'},g);
+      const lam=csub(cdiv([1,0],t),[-2*t[0],-2*t[1]]);
+      bindTip(g,`<b>${code.label}</b><br>T = ${fx(t[0],6)}${t[1]?` ${t[1]<0?MINUS:'+'} ${Math.abs(t[1]).toFixed(6)}i`:''}<br>|T|² = ${fx(t[0]*t[0]+t[1]*t[1],6)}<br>λ = 1/T + 2T = ${fx(lam[0],5)}`);
+      if(!ok){const big=t[0]>0.75; T(svg,F.X(t[0]),F.Y(t[1])+(big?20:-11),'T = '+t[0].toFixed(6),'sm halo',{'text-anchor':big?'end':'middle',dx:big?6:0,fill:css('--ink')});}});
+    // λ strip
+    const s2=S('svg',{viewBox:'0 0 280 58',role:'img','aria-label':code.label+' Hecke values'});fig.appendChild(s2);
+    const X=l=>14+(l+3.2)/(6.6)*(252),y=24,R=2*Math.SQRT2;
+    S('line',{x1:X(-3.2),x2:X(3.4),y1:y,y2:y,class:'axis'},s2);
+    S('rect',{x:X(-R),width:X(R)-X(-R),y:y-6,height:12,rx:2,fill:css('--matter'),'fill-opacity':.15},s2);
+    S('line',{x1:X(3),x2:X(3),y1:y-10,y2:y+10,stroke:css('--photon'),'stroke-width':1.6},s2);
+    T(s2,X(3),y+24,'3','sm',{'text-anchor':'middle',fill:css('--photon-hi')});
+    T(s2,X(-R),y+24,'−2√2','sm',{'text-anchor':'middle'});T(s2,X(R)-2,y+24,'2√2','sm',{'text-anchor':'end'});T(s2,X(-3.2),y-12,'λ = 1/T + 2T','sm');
+    z.forEach((t,i)=>{const lam=csub(cdiv([1,0],t),[-2*t[0],-2*t[1]])[0];S('line',{x1:X(lam),x2:X(lam),y1:y-5,y2:y+5,stroke:on[i]?css('--matter-hi'):css('--gap'),'stroke-width':on[i]?1.4:2.2},s2)});
+    host.appendChild(fig);
+  }
+}
+
+/* =====================================================================
+   7. The mass law
+   ===================================================================== */
+function renderMass(){
+  const b=18225n,c=12870n,N=32895n; // RH.ExchangeCoupling
+  const [aE,aD]=[G16.classes[0].aut,G16.classes[1].aut]; const g=bgcd(aE,aD); const mE=aD/g, mD=aE/g;
+  {const svg=$('#m16S');clr(svg);const W=520,H=300;const RD=60, RE=RD*Math.sqrt(Number(mE)/Number(mD));
+   const ex=150,dx=380,cy=150;
+   const disc=(x,r,name,m,aut)=>{const gg=S('g',{},svg);S('circle',{cx:x,cy,r,fill:'url(#discGrad)',stroke:css('--photon-hi'),'stroke-opacity':.6,filter:'url(#glow)'},gg);
+     T(gg,x,cy-2,name,'ser',{'text-anchor':'middle',fill:css('--bg')});T(gg,x,cy+17,'m = '+grp(m),'sm',{'text-anchor':'middle',fill:css('--bg'),'font-weight':600});
+     bindTip(gg,`<b>${name}</b><br>|Aut| = ${grp(aut)}<br>mass weight m = ${grp(m)}, share ${(Number(m)/Number(mE+mD)*100).toFixed(1)} %`);};
+   // arcs
+   const arc=(x1,x2,up,label,val)=>{const yA=up?cy-40:cy+40, ctrlY=up?cy-118:cy+118;
+     const sx=x1+(up?RE*0.7:-RD*0.7)*(x1<x2?1:-1), ex_=x2+(x1<x2?-1:1)*(up?RD*0.72:RE*0.72);
+     S('path',{d:`M${sx} ${yA}Q${(x1+x2)/2} ${ctrlY} ${ex_} ${yA}`,fill:'none',stroke:css('--muted'),'stroke-width':1.4,'marker-end':'url(#arr)'},svg);
+     T(svg,(x1+x2)/2,up?cy-84:cy+94,label,'sm',{'text-anchor':'middle'});T(svg,(x1+x2)/2,up?cy-68:cy+110,grp(val),'ser',{'text-anchor':'middle'});};
+   arc(ex,dx,true,'b: neighbours of E₈ ⊕ E₈ in D₁₆⁺',b);
+   arc(dx,ex,false,'c: neighbours of D₁₆⁺ in E₈ ⊕ E₈',c);
+   // self loops
+   const loop=(x,r,left,val)=>{const s=left?-1:1;const x0=x+s*r*0.7,y0=cy-r*0.7,x1=x+s*r*0.7,y1=cy+r*0.7;
+     S('path',{d:`M${x0} ${y0}C${x+s*(r+70)} ${cy-r-30} ${x+s*(r+70)} ${cy+r+30} ${x1} ${y1}`,fill:'none',stroke:css('--faint'),'stroke-width':1.2,'marker-end':'url(#arr)'},svg);
+     T(svg,x+s*(r+44),cy+4,grp(val),'sm',{'text-anchor':'middle',fill:css('--ink')});};
+   loop(ex,RE,true,N-b); loop(dx,RD,false,N-c);
+   disc(ex,RE,'E₈ ⊕ E₈',mE,aE); disc(dx,RD,'D₁₆⁺',mD,aD);
+  }
+  console.assert(b*mE===c*mD,'reciprocity');
+  $('#m16Eq').innerHTML=`Reciprocity: ${grp(b)} · ${grp(mE)} = ${grp(c)} · ${grp(mD)} = ${grp(b*mE)}<br>
+   Weights: ${grp(mE)} + ${grp(mD)} = ${grp(mE+mD)} <span class="m">the mass numerator</span><br>
+   One cusp gap: b + c = ${grp(b+c)} = ${grp(mE+mD)} · ${grp((b+c)/(mE+mD))} <span class="m">remainder ${grp((b+c)%(mE+mD))}</span><br>
+   Row sum N = ${grp(N)}, matter λ = N − b − c = ${grp(N-b-c)}`;
+  // rank 24 bar
+  {const svg=$('#m24S');clr(svg);const W=700,x0=10,x1=W-10,BW=x1-x0;const cls=G24.classes;
+   const y=40,h=24, gap=2;
+   let acc=0; const segs=cls.map((c,i)=>{const s={i,c,x:x0+acc*BW,w:c.share*BW};acc+=c.share;return s});
+   const col=css('--matter');
+   segs.forEach(s=>{const g=S('g',{},svg);const w=Math.max(s.w-gap,0.0);
+     if(w>0.3) S('rect',{x:s.x+gap/2,y,width:w,height:h,rx:Math.min(3,w/2),fill:s.c.leech?css('--leech'):col,'fill-opacity':s.c.leech?1:.7},g);
+     S('rect',{x:s.x,y:y-4,width:Math.max(s.w,3),height:h+8,fill:'transparent'},g);
+     bindTip(g,`<b>${s.c.name}</b><br>m = ${grp(s.c.m)}<br>share ${s.c.share<1e-4?sci(s.c.share*100,2):(s.c.share*100).toFixed(3)} %`);
+     if(s.c.share>0.03){T(svg,s.x+s.w/2,y-8,s.c.name,'sm',{'text-anchor':'middle',fill:css('--ink')});T(svg,s.x+s.w/2,y+h+15,(s.c.share*100).toFixed(1)+' %','sm',{'text-anchor':'middle'})}});
+   T(svg,x0,y+h+30,'','sm');
+   // zoom of the classes under 1 %
+   const small=segs.filter(s=>s.c.share<0.01); const tot=small.reduce((a,s)=>a+s.c.share,0);
+   const y2=132; let a2=0; const zx0=x0, zBW=BW;
+   // connector from the small segments in the main bar
+   T(svg,x0,y2-10,`Zoom: the ${small.length} classes under 1 %, same order, scaled up ${Math.round(1/tot)} times`,'sm');
+   small.forEach(s=>{const w=s.c.share/tot*zBW;const x=zx0+a2*zBW;a2+=s.c.share/tot;const g=S('g',{},svg);
+     if(w-gap>0.3) S('rect',{x:x+gap/2,y:y2,width:w-gap,height:h,rx:Math.min(3,(w-gap)/2),fill:s.c.leech?css('--leech'):col,'fill-opacity':s.c.leech?1:.7},g);
+     S('rect',{x,y:y2-4,width:Math.max(w,3),height:h+8,fill:'transparent'},g);
+     bindTip(g,`<b>${s.c.name}</b><br>m = ${grp(s.c.m)}<br>share ${s.c.share<1e-4?sci(s.c.share*100,2):(s.c.share*100).toFixed(3)} %`);
+     if(s.c.share/tot>0.07){T(svg,x+w/2,y2+h+15,s.c.name,'sm',{'text-anchor':'middle',fill:css('--ink')})}
+     if(s.c.leech){S('line',{x1:x+w/2,x2:x+w/2,y1:y2-8,y2:y2+h+8,stroke:css('--leech-hi'),'stroke-width':1.2},svg);T(svg,x+w/2+4,y2+h+28,'Λ, Leech, '+sci(s.c.share*100,2)+' %','sm',{'text-anchor':'end',fill:css('--leech-hi')})}});
+  }
+  const m=MASS[24]; const F=factorTree(m.n); const prod=GAPS2.reduce((a,b_)=>a*b_,1n);
+  $('#m24Eq').innerHTML=`Σ mᵢ = ${grp(G24.W.S)}<br>= ${fstr(F.f)} <span class="m">the numerator of Siegel's mass (its denominator has ${m.d.toString().length} digits)</span><br>
+   At p = 2: ∏ of the 23 cusp gaps N₂₄(2) − λᵢ, a ${prod.toString().length}-digit integer, leaves remainder ${grp(prod%m.n)} on division by it.`;
+  // table
+  $('#m24Tbl').innerHTML=`<table><thead><tr><th>class</th><th class="r">h</th><th class="r">|Aut|</th><th class="r">weight m</th><th class="r">share %</th></tr></thead><tbody>${
+    G24.classes.map(c=>`<tr><td>${c.name}</td><td class="r">${c.h}</td><td class="r">${grp(c.aut)}</td><td class="r">${grp(c.m)}</td><td class="r">${c.share<1e-4?sci(c.share*100,2):(c.share*100).toFixed(4)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+/* =====================================================================
+   Wiring
+   ===================================================================== */
+function setP(p){ st.p=p; renderCard(); renderHole(); renderLucas(); }
+function init(){
+  // gradient defs (need the CSS colours)
+  const defs=document.querySelector('svg defs');
+  const rg=S('radialGradient',{id:'discGrad',cx:'38%',cy:'34%',r:'70%'},defs);
+  S('stop',{offset:'0%','stop-color':css('--photon-hi'),'stop-opacity':.95},rg);S('stop',{offset:'55%','stop-color':css('--photon'),'stop-opacity':.55},rg);S('stop',{offset:'100%','stop-color':css('--photon'),'stop-opacity':.18},rg);
+  const lg=S('linearGradient',{id:'fadeWire',x1:'0',x2:'1',y1:'0',y2:'0'},defs);
+  S('stop',{offset:'0%','stop-color':css('--line'),'stop-opacity':1},lg);S('stop',{offset:'100%','stop-color':css('--line'),'stop-opacity':0},lg);
+  buildLadder();
+  const seg=$('#rungSeg'); seg.innerHTML=[8,16,24,32].map(r=>`<button data-r="${r}">${r}</button>`).join('');
+  seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setRung(+b.dataset.r)));
+  $('#pSlider').addEventListener('input',e=>setP(PR[+e.target.value]));
+  $('#pSlider2').addEventListener('input',e=>setP(PR[+e.target.value]));
+  $('#dSlider').addEventListener('input',e=>{st.d=+e.target.value;renderAdS()});
+  document.querySelectorAll('.badge[data-d]').forEach(b=>b.addEventListener('click',()=>{st.d=+b.dataset.d;$('#dSlider').value=st.d;renderAdS()}));
+  $('#qSlider').addEventListener('input',e=>{const old=st.q;st.q=+e.target.value;const vo=(old*old-1)/old, vn=(st.q*st.q-1)/st.q;st.V=Math.min(st.V/vo*vn,1.5*vn);const vs=$('#vSlider');vs.max=(1.5*vn).toFixed(3);vs.value=st.V;renderTree()});
+  $('#vSlider').addEventListener('input',e=>{st.V=+e.target.value;renderTree()});
+  $('#modeSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.mode=b.dataset.m;renderLucas()}));
+  setRung(16); renderAdS(); renderTree(); renderLucas(); renderCodes(); renderMass();
+  let rt; new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(renderTree,60)}).observe($('#treeC'));
+  let rl; new ResizeObserver(()=>{clearTimeout(rl);rl=setTimeout(renderLucas,60)}).observe($('#lucBars').parentNode);
+}
+init();
+</script>
+</body>
+</html>
