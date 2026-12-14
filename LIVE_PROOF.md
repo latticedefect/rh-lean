@@ -5268,3 +5268,18 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   1 %; the null over all prime levels in [101, 601] expects 0.015 chance hits. The rank-24 over rank-16 spectral gap is
   `(1 + p¹¹ + τ(p))/(1 + p + p² + p³)` (135 at p = 2, 4435 at p = 3), no lepton ratio. Structural: under Ramanujan every gap
   at q lies in `[(√q − 1)², (√q + 1)²]`, so two gaps differ by at most `coth²(η/2)` (34 at q = 2), below mμ/mₑ = 207.
+
+### 2026-12-14 — the shell door: the twist mod 5040 lives at 2, 3, 5, 7 (Tom: "what abou the overlapping fields shells 2,3, 5", "Yes, build it"; notes `intake/raw/plans_2026-12-14/shell_door/NOTES.md`)
+
+- LEAN (`RH.ShellDoor`, 20 theorems, standard axioms; in the tree at `Vendor/Whole/Dec14/ShellDoor/`):
+  - A Dirichlet character mod 5040 trivial on the four shells is trivial.
+  - Inertia at `p ∈ {2, 3, 5, 7}` acts on `ζ₅₀₄₀` by a unit of the `p`-shell.
+  - For `ρ` unramified at `p`, its twist by `χ` is unramified at `p` exactly when `χ` is trivial on the `p`-shell.
+  - At most one twist mod 5040 is unramified at the four shell primes.
+  - The tear `ρ ⊗ χ₋₃` is ramified at 3.
+- NEGATIVE, overlapping fields: fields containing `ζ₅₀₄₀` cannot fix the twist however they overlap, because their
+  intersection contains `ℚ(ζ₅₀₄₀)`.
+- OPEN:
+  - `ShellInertia` (inertia fills each shell; classical, not in the record).
+  - The existence of an extension unramified at the shells.
+  - Schur's lemma for the twists, needed to reach `fabric_rank16`.
