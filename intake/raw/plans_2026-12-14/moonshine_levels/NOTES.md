@@ -42,8 +42,8 @@ lemmas at level `N` are already in `RH.OggShtuka` (`plans_2026-12-14/ogg_shtuka/
   - the shtuka's operator at `p` has a nonzero invariant odd vector iff Frobenius moves some Atkin–Lehner orbit
     (`Tp_plus_flipOdd_iff`, `Tp_invariant_flipOdd_iff`).
 
-  Left: Frobenius commuting with `w_s` on places, and the genus count `genus X₀(Np)⁺` (no modular-curve genus in
-  Lean).
+  Frobenius commuting with `w_s` on places is proved too (`frob_comm_atkinLehnerPerm`). Left: Frobenius as an
+  involution of the places, and the genus count `genus X₀(Np)⁺` (no modular-curve genus in Lean).
 - **The class labels.** Check 16 and 33 against Conway–Norton's table. Read off which class carries `N+` where several
   match (12A/12F, …).
 - **The other moonshine groups.** Nine Monster orders (40, 48, 52, 57, 68, 84, 88, 93, 104) have groups not of the form
