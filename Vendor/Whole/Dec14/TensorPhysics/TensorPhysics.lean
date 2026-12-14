@@ -324,4 +324,40 @@ theorem boltzmann_fraction {k l : ℕ} (hk : 0 < k) (hkl : k ≤ l) {R : ℝ}
     _ ≤ Real.exp (1 - R + Real.log l) := Real.exp_le_exp.mpr (by linarith)
     _ = Real.exp (1 - R) * l := by rw [Real.exp_add, Real.exp_log hl0]
 
+/-! ## The paired rows (OpenAI's separation of a product's phase) -/
+
+/-- The separation identity (paper (r:separatephases)): `−(u − S^a x)(v − S^b yη) + S^{a+b}xyη = −uv + S^a xv + S^b yηu`.
+Translating two paired rows `u, v` turns a product's single phase into one phase per factor, which is how OpenAI's tags
+add on products. -/
+theorem separate_phases {R : Type*} [CommRing R] (u v x y η S : R) (a b : ℕ) :
+    -(u - S ^ a * x) * (v - S ^ b * (y * η)) + S ^ (a + b) * (x * (y * η)) =
+      -(u * v) + S ^ a * x * v + S ^ b * (y * η) * u := by
+  ring
+
+/-- The phases factor accordingly: `e(−(u − S^a x)(v − S^b yη))·e(S^{a+b}xyη) = e(−uv)·e(S^a xv)·e(S^b yηu)` with
+`e(z) = exp(πz)`, for any scalar `π` (stated over `ℂ`; the identity is the separation identity under `exp`). -/
+theorem separate_exp (π u v x y η S : ℂ) (a b : ℕ) :
+    Complex.exp (π * (-(u - S ^ a * x) * (v - S ^ b * (y * η)))) * Complex.exp (π * (S ^ (a + b) * (x * (y * η)))) =
+      Complex.exp (π * -(u * v)) * Complex.exp (π * (S ^ a * x * v)) * Complex.exp (π * (S ^ b * (y * η) * u)) := by
+  rw [← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add]
+  congr 1
+  linear_combination π * separate_phases u v x y η S a b
+
+/-- The paired rows' coefficient `π^r/r!` (`π^{p−1} = −p`, `v_p(p) = 1`) has valuation `r/(p−1) − v_p(r!)`, which is the
+base-`p` digit sum over `p − 1` (Legendre, Mathlib's `sub_one_mul_padicValNat_factorial`). This is why the paired rows'
+local and geometric pressures differ only by a digit-sum count (Lemma r:pairrows, receipt `2026-12-14_paired_rows`). -/
+theorem pair_coeff_valuation (p : ℕ) [hp : Fact p.Prime] (r : ℕ) :
+    (r : ℝ) / (p - 1) - padicValNat p r.factorial = ((p.digits r).sum : ℝ) / (p - 1) := by
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
+  have hne : (p : ℝ) - 1 ≠ 0 := by linarith
+  have h := sub_one_mul_padicValNat_factorial (p := p) r
+  have hle : (p.digits r).sum ≤ r := Nat.digit_sum_le p r
+  have hc : ((p - 1 : ℕ) : ℝ) * (padicValNat p r.factorial : ℝ) = (r : ℝ) - ((p.digits r).sum : ℝ) := by
+    rw [← Nat.cast_sub hle, ← h]
+    push_cast
+    ring
+  rw [Nat.cast_sub hp.out.one_lt.le, Nat.cast_one] at hc
+  field_simp
+  linarith
+
 end RH.TensorPhysics

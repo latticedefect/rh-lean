@@ -20,3 +20,6 @@ import Vendor.Whole.Dec14.TensorPhysics.TensorPhysics
 #print axioms RH.TensorPhysics.local_le_shifted
 #print axioms RH.TensorPhysics.boltzmann_fraction
 #print axioms RH.TensorPhysics.local_le_shifted_tags
+#print axioms RH.TensorPhysics.separate_phases
+#print axioms RH.TensorPhysics.separate_exp
+#print axioms RH.TensorPhysics.pair_coeff_valuation
