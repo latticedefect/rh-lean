@@ -5248,5 +5248,8 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   - So OpenAI's tag slope and the Gauss sums of Alpöge's Weil representation are one scale.
 - OPEN:
   - `NoZeroRightOfOne`.
-  - The matter seam: grh-compact's `sphericalCompat_std` to `UnitaryHolonomy5040`, a definitions match.
+  - The matter seam: grh-compact's `sphericalCompat_std` to `UnitaryHolonomy5040`. NEGATIVE as a definitions match
+    (read the same day, `NOTES.md` §6). His theorem is for `U(n)` over a CM `E ⊇ μ₅₀₄₀`; the record's genus is over
+    `ℚ(√-D)`, and his base change cannot start there. His traces are approximate at most Frobenii, exact only as roots at
+    spherical places. The shtuka does not need it: `DeligneDelta ℓ` weaves rank 16.
   - Gross–Koblitz in Lean (no p-adic `Γ` in Mathlib).

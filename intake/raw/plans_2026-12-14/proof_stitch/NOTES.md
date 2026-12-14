@@ -34,7 +34,7 @@ Each row names what the record had, what is new, the door, and what is still ope
 | the shtuka picture (`RH.PhaseIndependence.Shtuka.ShtukaPicture`) | its `criticalLine` field, and through it `zerosTouch`, `zeroLines`, `strips` | its `twists` field (the GRH root at modulus 5040) | the rank-8/rank-16 shtuka | `shtuka_picture_proved`, `shtuka_picture_5040_proved`: two of the seven hypotheses discharged, one by each proof | `WardBalanced16`, `CountCL`, `DeligneDelta ℓ` (or the 5040 mend), `DeligneBound`, `LehmerTau` |
 | the zeros on the rungs | `CriticalLine` | — | the inner horizon `r₋(D) = ½` of every rung `D ≥ 2` (thesis: the Kerr rungs) | `innerHorizon`, `zerosTouch`, `zeroLines`, `twists5040`, each with no hypothesis | — |
 | Gauss sums | the tag: Dwork's `π`, `π^{p−1} = −p`, `θ(X) = exp(π(X − X^p))` | the Weil representation's Gauss sums (`Lib.Weil.GaussSum`; the sign mod 4 by `eq_one_of_orbits` in `Lib.Weil.Construction.GaussSumSign`) | the spin circle of rung `p + 1`, where `Δ`'s Satake roots sit (`delta_on_spin_circle`) | `gaussSum_eq_satake`, `gaussSum_on_spin_circle`, `gaussSum_on_inner_horizon`: `g = √p e^{iθ}`, `‖g‖ = 2·rungSpin (p + 1)`, `g = p^s` with `Re s = ½` | the p-adic side (Gross–Koblitz) is measured, not proved: see §2 |
-| the matter side of the shtuka | — | `sphericalCompat_std` (`Lib.GaloisRep.Main.SphericalAllRanks`): Galois representations of eigenforms on definite `U(n)` over a CM field with `μ₅₀₄₀` | `UnitaryHolonomy5040` (`RH.ShtukaFamily`) is the record's restatement of that theorem, taken as hypothesis in `globalHolonomy_of_5040` | none yet | **the next seam**: match the record's `UnitaryGenus D` (a finite genus with Hecke neighbours) with grh-compact's forms (`WeilData E`, `StablyUnram`, `SphericalCompat E n (card n) w`), so that `sphericalCompat_std` gives `UnitaryHolonomy5040`. Left after that: `UnitaryTransfer`, `QuadraticDescent`, `Twist5040` |
+| the matter side of the shtuka | — | `sphericalCompat_std` (`Lib.GaloisRep.Main.SphericalAllRanks`): Galois representations of eigenforms on definite `U(n)` over a CM field with `μ₅₀₄₀` | `UnitaryHolonomy5040` (`RH.ShtukaFamily`) is the record's restatement of that theorem, taken as hypothesis in `globalHolonomy_of_5040` | none | not a definitions match (§6): the record's form needs base change from `ℚ(√-D)`, which grh-compact does not have, and exact traces, which it does not give. The shtuka does not need this route: `DeligneDelta ℓ` gives the same matter |
 | photon and matter in a Hecke polynomial | — | the rows' Galois representations are "an irreducible block plus a string" of powers of the inverse cyclotomic character, and the Hecke polynomial is the string times the block's factor (`New.Selmer.RowsExist`, `New.Selmer.HeckeString.eventually_heckePoly_eq_string_mul`) | the shtuka's split: roots that are powers of `p` are the photon, a pair `p^{w/2}e^{±iθ}` is matter (`RH.ShtukaFamily`, `photonCount`) | none (a reading) | a door from `HasRootString` to the photon count of a member |
 | Bose / Fock | the Bose density and potential (`RH.TensorPhysics.axis_eq_tsum`, `potential_primon`) | the Bargmann–Fock model of the oscillator representation of `U(p,q)`, with the Gaussian as reproducing vacuum and creation–annihilation operators (`Lib.Weil.Fock.*`) | the primon gas (`RH.Thesis.PrimonGasLeeYang`) | none (a reading) | a statement saying in which sense the oscillator vacuum's occupation is the Bose density; no route yet |
 
@@ -77,9 +77,7 @@ Dwork's `θ(1)`. The node is filed as `no route` in `dag/backlog.tsv` until a do
 
 ## 4. Where the work is
 
-1. **The matter seam.** Make grh-compact's `sphericalCompat_std` give the record's `UnitaryHolonomy5040`. This is a
-   definitions match: the record's `UnitaryGenus D` against forms on definite `U(n)` with `WeilData`. It is the first place
-   where Alpöge's machinery, rather than his conclusion, would close a node of the shtuka.
+1. **The matter seam.** Read on 2026-12-14 (§6): it is not a definitions match, and the shtuka does not need it.
 2. **`NoZeroRightOfOne`.** It gives Alpöge's ERH statement outright. For abelian `K` it follows from Mathlib's
    `DirichletCharacter.LFunction_ne_zero_of_one_le_re` through the factorisation of `ζ_K`, which Mathlib does not have.
 3. **Gross–Koblitz in Lean**, after a p-adic gamma function.
@@ -97,3 +95,41 @@ Section references are from the thesis readers' list of 2026-12-14 (another sess
 | Gauss sums on the spin circle | E8's first break of round symmetry is `Δ` (Ch4 §4.1.4c), whose Satake roots are on the same circle | `E8Anisotropy` (another session); here `gaussSum_on_spin_circle` beside `delta_on_spin_circle` |
 | the matter seam | the quaternion genus as the rank-4 rung, Frobenius of `X₀(167)` (Ch10 §10.1.4, Ch7 §7.7.1d), listed as needing Eichler–Shimura and Jacquet–Langlands | grh-compact's `sphericalCompat_std` is that kind of input for definite unitary groups |
 | Bose / Fock | the Hartnoll–Yang primon gas (Ch4 §4.6.5; the Plancherel average and the one-prime charged gas, Ch12) | `RH.Thesis.PrimonGasLeeYang`; `PrimonAverage`, `FabricEntropy` (another session) |
+
+## 6. The matter seam, read (2026-12-14)
+
+Tom: "Yes, matter seam". The question was whether grh-compact's `sphericalCompat_std`
+(`Lib.GaloisRep.Main.SphericalAllRanks`) gives the record's `UnitaryHolonomy5040` (`RH.ShtukaFamily`). The record's
+docstring calls that "grh-compact's theorem in the form it is proved". Read against the Lean, it is not. There are three
+gaps.
+
+1. **The field.** grh-compact's theorem is for forms on the definite `U(n)` of the standard hermitian space of a CM field
+   `E`, relative to `E/E⁺`. `E` must carry `StablyUnram E` (`μ₅₀₄₀ ⊂ E`) and `WeilData E`. The record's `UnitaryGenus D` is
+   a genus over `ℚ(√-D)/ℚ`, and `ℚ(√-D)` never contains `μ₅₀₄₀`. Going from `U(n)` for `ℚ(√-D)/ℚ` to `U(n)` for `E/E⁺` is
+   automorphic base change. grh-compact's base change (`Lib.GaloisRep.BaseChange.*`, after Labesse) is cyclic of prime
+   degree between CM fields that already contain enough roots of unity, so it cannot start from `ℚ(√-D)`.
+2. **The data.** `UnitaryGenus D` is free data (classes, rank, automorphism orders, neighbour counts), not tied to any
+   lattice. For arbitrary data `UnitaryHolonomy5040` is false: a rank-1 datum with all counts `0` has eigenvalue `0`, which
+   no character takes. To use grh-compact the genus must be built as its own: the classes `Γ\G_f/K₀` of `stdSpace E n`, with
+   the counts given by its Hecke operators at split places.
+3. **The strength.** `SphericalCompat` gives a representation that is `Attached`: for each `η > 0`, its characteristic
+   polynomial is within `η` of the Hecke polynomial at "most Frobenii" (`mostFrobenii`, a filter). At a spherical place it
+   also gives that the Hecke polynomial kills geometric Frobenius (`PolyKillsAt`). Exactness comes only as roots. The
+   record's `HasGaloisRepOn5040` asks for the exact trace at every Frobenius over every `p ∤ 2Dℓ·5040`.
+
+**Does the shtuka need this form?** No. Rank 16 is woven either through `DeligneDelta ℓ` (`rank16_woven`) or through the
+5040 mend (`rank16_woven_5040`). The two routes give the same `GlobalHolonomy (rank16 nbrOdd)`, and
+`shtuka_picture_proved` uses the first. The 5040 form matters only if Alpöge's machinery is to replace Deligne's
+theorem. Even then it gives at best `ρ_Δ` up to a Dirichlet twist mod 5040 (`Twist5040`, STATE `rho_delta`).
+
+**If Alpöge's machinery is to supply matter**, the form that fits his theorem is not the quadratic one. It would be:
+- the genus restated over his `E` (`stdSpace E n`, `E ⊇ μ₅₀₄₀` CM with `WeilData`);
+- a transfer from the orthogonal genus to it;
+- a descent from `E` to `ℚ`;
+- the conclusion in his form, roots killed at spherical places, not exact traces.
+
+**Not edited.** The docstrings of `UnitaryHolonomy5040` ("grh-compact's theorem in the form it is proved") and
+`UnitaryHolonomyAt` ("grh-compact's `SphericalCompat`, the trace part", `Definitions/Def_U64_UnitaryTransfer.lean`)
+overstate. `Vendor/Whole/Dec13/ShtukaRungs/ShtukaFamily.lean` is imported by another session's `Rank24Ladder`, which is
+being built now, and the Definitions file sits under unit 64's tree. So both corrections are recorded here and wait for
+a rebuild.
