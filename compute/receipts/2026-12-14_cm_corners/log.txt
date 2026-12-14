@@ -1,0 +1,86 @@
+== (2) the tree's Brandt matrices against Sage, p = 167 ==
+tree B167 == hecke_matrix(2): True
+tree B3_167 == hecke_matrix(3): True
+hecke_matrix(4) == B2^2 - 2: True   trace 20
+hecke_matrix(6) == B2 B3: True   trace 4
+hecke_matrix(8) == B2^3 - 4 B2: True   trace 18
+hecke_matrix(9) == B3^2 - 3: True   trace 27
+hecke_matrix(12) == B3 (B2^2 - 2): True   trace 30
+hecke_matrix(1) == I: True
+
+== (1) Eichler's trace formula at p = 167 ==
+ n | Tr B(n) | sum_s H_p(4n - s^2) | terms (s >= 0: D, H_p(D), H(D))
+ 1 |      15 |                  15 | s=0: D=4 Hp=1/2 H=1/2, s=1: D=3 Hp=1/3 H=1/3, s=2: D=0 Hp=83/12
+ 2 |       4 |                   4 | s=0: D=8 Hp=1 H=1, s=1: D=7 Hp=1 H=1, s=2: D=4 Hp=1/2 H=1/2
+ 3 |       6 |                   6 | s=0: D=12 Hp=4/3 H=4/3, s=1: D=11 Hp=1 H=1, s=2: D=8 Hp=1 H=1, s=3: D=3 Hp=1/3 H=1/3
+ 4 |      20 |                  20 | s=0: D=16 Hp=3/2 H=3/2, s=1: D=15 Hp=0 H=2, s=2: D=12 Hp=4/3 H=4/3, s=3: D=7 Hp=1 H=1, s=4: D=0 Hp=83/12
+ 5 |       8 |                   8 | s=0: D=20 Hp=0 H=2, s=1: D=19 Hp=1 H=1, s=2: D=16 Hp=3/2 H=3/2, s=3: D=11 Hp=1 H=1, s=4: D=4 Hp=1/2 H=1/2
+ 6 |       4 |                   4 | s=0: D=24 Hp=2 H=2, s=1: D=23 Hp=0 H=3, s=2: D=20 Hp=0 H=2, s=3: D=15 Hp=0 H=2, s=4: D=8 Hp=1 H=1
+ 7 |      14 |                  14 | s=0: D=28 Hp=2 H=2, s=1: D=27 Hp=4/3 H=4/3, s=2: D=24 Hp=2 H=2, s=3: D=19 Hp=1 H=1, s=4: D=12 Hp=4/3 H=4/3, s=5: D=3 Hp=1/3 H=1/3
+ 8 |      18 |                  18 | s=0: D=32 Hp=3 H=3, s=1: D=31 Hp=3 H=3, s=2: D=28 Hp=2 H=2, s=3: D=23 Hp=0 H=3, s=4: D=16 Hp=3/2 H=3/2, s=5: D=7 Hp=1 H=1
+ 9 |      27 |                  27 | s=0: D=36 Hp=5/2 H=5/2, s=1: D=35 Hp=0 H=2, s=2: D=32 Hp=3 H=3, s=3: D=27 Hp=4/3 H=4/3, s=4: D=20 Hp=0 H=2, s=5: D=11 Hp=1 H=1, s=6: D=0 Hp=83/12
+10 |      16 |                  16 | s=0: D=40 Hp=0 H=2, s=1: D=39 Hp=0 H=4, s=2: D=36 Hp=5/2 H=5/2, s=3: D=31 Hp=3 H=3, s=4: D=24 Hp=2 H=2, s=5: D=15 Hp=0 H=2, s=6: D=4 Hp=1/2 H=1/2
+11 |      12 |                  12 | s=0: D=44 Hp=4 H=4, s=1: D=43 Hp=0 H=1, s=2: D=40 Hp=0 H=2, s=3: D=35 Hp=0 H=2, s=4: D=28 Hp=2 H=2, s=5: D=19 Hp=1 H=1, s=6: D=8 Hp=1 H=1
+12 |      30 |                  30 | s=0: D=48 Hp=10/3 H=10/3, s=1: D=47 Hp=5 H=5, s=2: D=44 Hp=4 H=4, s=3: D=39 Hp=0 H=4, s=4: D=32 Hp=3 H=3, s=5: D=23 Hp=0 H=3, s=6: D=12 Hp=4/3 H=4/3
+class numbers used (d: h(d), u(d), kronecker(d, 167)):
+  -3: 1/3/-1, -4: 1/2/-1, -7: 1/1/-1, -8: 1/1/-1, -11: 1/1/-1, -12: 1/1/-1, -15: 2/1/1, -16: 1/1/-1, -19: 1/1/-1, -20: 2/1/1, -23: 3/1/1, -24: 2/1/-1, -27: 1/1/-1, -28: 1/1/-1, -31: 3/1/-1, -32: 2/1/-1, -35: 2/1/1, -36: 2/1/-1, -39: 4/1/1, -40: 2/1/1, -43: 1/1/1, -44: 3/1/-1, -47: 5/1/-1, -48: 2/1/-1
+
+== (1) control primes, n = 1..30 ==
+p =   5: h =   1; n with p not dividing n: all match; n divisible by p: all match
+p =   7: h =   1; n with p not dividing n: all match; n divisible by p: all match
+p =  11: h =   2; n with p not dividing n: all match; n divisible by p: all match
+p =  13: h =   1; n with p not dividing n: all match; n divisible by p: all match
+p =  23: h =   3; n with p not dividing n: all match; n divisible by p: all match
+p =  37: h =   3; n with p not dividing n: all match; n divisible by p: all match
+p = 101: h =   9; n with p not dividing n: all match; n divisible by p: all match
+p = 173: h =  15; n with p not dividing n: all match; n divisible by p: all match
+
+== (3) the class-number formula and the census, primes 5 <= p < 3000 ==
+428 primes; failures: none
+p =  1 mod 12: h = (p - 1)/12: 13 -> 1, 37 -> 3, 61 -> 5, 73 -> 6
+p =  5 mod 12: h = (p + 7)/12: 5 -> 1, 17 -> 2, 29 -> 3, 41 -> 4
+p =  7 mod 12: h = (p + 5)/12: 7 -> 1, 19 -> 2, 31 -> 3, 43 -> 4
+p = 11 mod 12: h = (p + 13)/12: 11 -> 2, 23 -> 3, 47 -> 5, 59 -> 6
+
+== (4) Turok's family: j at the period ratio, walls ==
+m = -1           x =        (1.0e-80 + 1.0e-120j)  j(tau) =  (1728.0 + 5.1910081208667e-51j)  256(x-3)^3/(x-4) rel.diff 3.0e-54  | lambda(tau) - m = 5.65e-51  j(tau/2) = (1728.0 - 4.4328006035412e-51j)  16(x+12)^3/(x-4)^2 rel.diff 2.57e-54
+m = e^{i pi/3}   x =                 (3.0 + 0.0j)  j(tau) = (-3.4743861028606e-151 + 1.947744450835e-205j)  256(x-3)^3/(x-4) rel.diff 3.47e-151  | lambda(tau) - m = 4.82e-51  j(tau/2) = (54000.0 - 1.1422678904548e-46j)  16(x+12)^3/(x-4)^2 rel.diff 2.67e-51
+m = 1/2          x =                          4.5  j(tau) =                  (1728.0 + 0.0j)  256(x-3)^3/(x-4) rel.diff 0.0  | lambda(tau) - m = 0.0  j(tau/2) = (287496.0 + 0.0j)  16(x+12)^3/(x-4)^2 rel.diff 0.0
+m = 2            x =             (4.5 + 7.5e-41j)  j(tau) =  (1728.0 + 1.0193038553265e-51j)  256(x-3)^3/(x-4) rel.diff 5.9e-55  | lambda(tau) - m = 8.69e-51  j(tau/2) = (287496.0 - 8.232839999493e-35j)  16(x+12)^3/(x-4)^2 rel.diff 2.45e-50
+random m #0      x = (-0.791908767138 + 0.910449507215j)  j(tau) = (2702.4206751813 - 1544.3204061868j)  256(x-3)^3/(x-4) rel.diff 1.14e-50  | lambda(tau) - m = 3.52e-50  j(tau/2) = (779.0218251128 + 554.59863537818j)  16(x+12)^3/(x-4)^2 rel.diff 8.7e-51
+random m #1      x = (4.68308896421 + 0.623979075872j)  j(tau) = (1516.6887845751 + 510.82814556j)  256(x-3)^3/(x-4) rel.diff 3.45e-51  | lambda(tau) - m = 1.08e-50  j(tau/2) = (17496.061650514 - 85199.494671367j)  16(x+12)^3/(x-4)^2 rel.diff 1.01e-50
+random m #2      x = (4.98704995745 + 1.89746788657j)  j(tau) = (909.00432569423 + 2309.9945532459j)  256(x-3)^3/(x-4) rel.diff 4.93e-51  | lambda(tau) - m = 1.2e-50  j(tau/2) = (-4788.7867518282 - 16796.69307911j)  16(x+12)^3/(x-4)^2 rel.diff 7.55e-51
+random m #3      x = (0.515586543391 + 1.29315837742j)  j(tau) = (707.42766288092 - 1337.8401347573j)  256(x-3)^3/(x-4) rel.diff 1.02e-50  | lambda(tau) - m = 2.15e-50  j(tau/2) = (1208.2799616273 + 1965.5461235426j)  16(x+12)^3/(x-4)^2 rel.diff 9.56e-51
+random m #4      x = (3.98889599451 - 0.0232030191849j)  j(tau) = (-3536.7131202793 + 8959.4331942816j)  256(x-3)^3/(x-4) rel.diff 2.96e-50  | lambda(tau) - m = 1.58e-51  j(tau/2) = (-62337854.342389 - 76701941.972286j)  16(x+12)^3/(x-4)^2 rel.diff 5.72e-50
+random m #5      x = (-0.556926775305 + 1.64761331831j)  j(tau) = (1839.640693692 - 2596.7198284048j)  256(x-3)^3/(x-4) rel.diff 1.34e-50  | lambda(tau) - m = 3.47e-50  j(tau/2) = (456.02785494247 + 949.08889568105j)  16(x+12)^3/(x-4)^2 rel.diff 1.34e-50
+random m #6      x = (3.61846644926 + 1.37632273274j)  j(tau) = (-20.56670970374 + 615.42862493864j)  256(x-3)^3/(x-4) rel.diff 1.63e-50  | lambda(tau) - m = 1.13e-50  j(tau/2) = (-29079.108094454 + 8272.4880831561j)  16(x+12)^3/(x-4)^2 rel.diff 1.76e-50
+random m #7      x = (2.39570542516 - 1.03989878272j)  j(tau) = (-194.41293412895 + 128.36196201359j)  256(x-3)^3/(x-4) rel.diff 1.33e-50  | lambda(tau) - m = 2.67e-51  j(tau/2) = (2669.5581263419 - 12887.880757268j)  16(x+12)^3/(x-4)^2 rel.diff 7.81e-51
+random m #8      x = (-0.980756129915 + 0.309475340705j)  j(tau) = (3217.8912396404 - 554.71187382057j)  256(x-3)^3/(x-4) rel.diff 4.61e-51  | lambda(tau) - m = 2.07e-50  j(tau/2) = (842.03563400341 + 178.01425715067j)  16(x+12)^3/(x-4)^2 rel.diff 5.41e-51
+random m #9      x = (-1.02469876154 + 2.19030476356j)  j(tau) = (2101.4598358412 - 3971.3868040957j)  256(x-3)^3/(x-4) rel.diff 7.31e-51  | lambda(tau) - m = 2.14e-50  j(tau/2) = (117.24779351369 + 737.24944545086j)  16(x+12)^3/(x-4)^2 rel.diff 7.01e-51
+max rel. diff, j(tau) against 256(x-3)^3/(x-4): 2.96e-50
+max rel. diff, j(tau/2) against 16(x+12)^3/(x-4)^2 (where lambda(tau) = m): 5.72e-50
+wall Re tau = 0,   tau = 1i:  j = (1728.0 + 0.0j)
+wall Re tau = 0,   tau = 1.2i:  j = (2736.34109056285 + 0.0j)
+wall Re tau = 0,   tau = 2i:  j = (287496.0 + 0.0j)
+wall Re tau = 0,   tau = 5i:  j = (44031505861376.0 + 0.0j)
+wall |tau| = 1,    arg = 1.5707963:  j = (1728.0 - 9.58126178231236e-56j)
+wall |tau| = 1,    arg = 1.3089969:  j = (582.85089896275 - 4.87938598349236e-49j)
+wall |tau| = 1,    arg = 1.2217305:  j = (202.291317216151 + 1.09827272314061e-48j)
+wall |tau| = 1,    arg = 1.0481976:  j = (4.57054980942592e-5 + 3.14570030915022e-53j)
+wall Re tau = 1/2, Im tau = 0.8670254:  j = (-4.56659396780565e-5 + 3.29925543083684e-59j)
+wall Re tau = 1/2, Im tau = 1:  j = (-89.5949976693828 - 1.06863990032446e-52j)
+wall Re tau = 1/2, Im tau = 1.5:  j = (-11663.3967288846 - 3.10681903114793e-50j)
+wall Re tau = 1/2, Im tau = 3:  j = (-153552191.396729 - 6.52896689985401e-47j)
+interior tau = 0.2 + 1.3i: j = (1849.67241567137 - 3300.07113199617j) (imaginary part -3300.1)
+j(i) = (1728.0 + 0.0j), |j(rho)| = 1.5464e-149
+Legendre y^2 = x(x-1)(x-m): j = (256*m^6 - 768*m^5 + 1536*m^4 - 1792*m^3 + 1536*m^2 - 768*m + 256)/(m^4 - 2*m^3 + m^2)  == 256(m^2-m+1)^3/(m^2(m-1)^2): True
+sn model Y^2 = X(X^2+2(1+m)X+(1-m)^2): j = (16*m^6 + 672*m^5 + 9456*m^4 + 45248*m^3 + 9456*m^2 + 672*m + 16)/(m^5 - 4*m^4 + 6*m^3 - 4*m^2 + m)  == 16(m^2+14m+1)^3/(m(m-1)^4): True
+both in x = (1+m)^2/m: True
+corner values: 256(x-3)^3/(x-4) at x = 0, 3, 9/2: [1728, 0, 1728]; 16(x+12)^3/(x-4)^2 at x = 0, 3, 9/2, -12, 36: [1728, 54000, 287496, 0, 1728]
+
+== post hoc (not in the proposal): the Atkin-Lehner W_167 as Sage's B(167) ==
+hecke_matrix(167) == P(frob167): True   W^2 == 1: True   W B2 == B2 W: True   W B3 == B3 W: True   Tr W: 11
+W eigenvalue multiplicities (+1, -1): 13 2
+
+STOPS: none
+wall time 24.7 s
