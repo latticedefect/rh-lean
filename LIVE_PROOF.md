@@ -5228,3 +5228,25 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   - **For OpenAI's mechanism:** his near-orthogonal lifted period rows (`LinkS`), with inert-place depths and a period
     height. That is the archimedean twin of the paired rows. Its shape is proved over ℤ (`LiftAux`), and its node
     `lift_on_windows` is open. His tree is not in this checkout.
+
+### 2026-12-14 — the two proofs on one shtuka (Tom: "okay its done can you explore way to stitch the two togethr e.g. a stuhuka and links my new physics thesis"; receipt `compute/receipts/2026-12-14_proof_stitch`; map `intake/raw/plans_2026-12-14/proof_stitch/NOTES.md`)
+
+- LEAN (`RH.ProofStitch`, 20 theorems, standard axioms; in the tree at `Vendor/Whole/Dec14/ProofStitch/`):
+  - Alpöge's `New.zeros_on_line New.grh` is OpenAI's `DirichletCriticalLine`, the node their route reaches only through
+    the open `HeckeOfDirichlet` (`dirichletCriticalLine_of_alpoge`).
+  - With OpenAI's `CriticalLine` in, Alpöge's ERH statement is exactly `NoZeroRightOfOne`
+    (`alpogeERH_iff_noZeroRightOfOne`).
+  - The shtuka picture takes `CriticalLine` from OpenAI and the GRH root from Alpöge (`shtuka_picture_proved`). Its
+    open nodes are now only the genus at odd primes, `DeligneDelta` (or the 5040 mend), `DeligneBound` and `LehmerTau`.
+  - The Kerr picture, the inner horizon `½` of every rung and the twists mod 5040 hold with no hypothesis.
+  - A Gauss sum mod `p` is the Satake point `√p e^{iθ}` on the spin circle of rung `p + 1` (`gaussSum_on_spin_circle`).
+- TEST (2026-12-14, `compute/sage/proof_stitch/`, POSITIVE):
+  - OpenAI's tag value `θ(1)` is a primitive `p`-th root of unity with `θ(1) ≡ 1 + π`.
+  - Gross–Koblitz holds with their `π`: `G_a = −π^a Γ_p(a/(p−1))` (`p ≤ 13`, all `a`, convention `ω^{−a}`).
+  - Stickelberger: `v_p(G_a) = a/(p−1)`, and the quadratic Gauss sum is at `½`.
+  - The Weil index's sign is `1` or `i` as `p ≡ 1` or `3 mod 4` (`p ≤ 1000`).
+  - So OpenAI's tag slope and the Gauss sums of Alpöge's Weil representation are one scale.
+- OPEN:
+  - `NoZeroRightOfOne`.
+  - The matter seam: grh-compact's `sphericalCompat_std` to `UnitaryHolonomy5040`, a definitions match.
+  - Gross–Koblitz in Lean (no p-adic `Γ` in Mathlib).
