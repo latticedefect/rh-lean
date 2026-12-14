@@ -18,3 +18,6 @@
 'RH.TensorPhysics.local_le_shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TensorPhysics.boltzmann_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TensorPhysics.local_le_shifted_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TensorPhysics.separate_phases' depends on axioms: [propext, Quot.sound]
+'RH.TensorPhysics.separate_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TensorPhysics.pair_coeff_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]

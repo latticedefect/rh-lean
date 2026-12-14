@@ -6,7 +6,7 @@ integer.
 
 **Where things are.**
 - Lean: `Vendor/Whole/Dec14/TensorPhysics/TensorPhysics.lean`, module `Vendor.Whole.Dec14.TensorPhysics.TensorPhysics`,
-  namespace `RH.TensorPhysics`. 20 theorems, all on `[propext, Classical.choice, Quot.sound]` (`Axioms.lean`,
+  namespace `RH.TensorPhysics`. 23 theorems, all on `[propext, Classical.choice, Quot.sound]` (`Axioms.lean`,
   `axioms.out`), built as its own target in 2 s.
 - It applies, unchanged, the record's `RH.BoostRotation` (`rapidity`, `sinh_rapidity`, `vacuum_eq`, `kappa_eq_sech_sq`,
   `rapidity_pow`) and `RH.OpenAIERH.Tensor` (`DoublingChain`: `kerrRp`, `kerrRm`, `rungMass`, `rungSpin`,
@@ -15,7 +15,9 @@ integer.
   `BoseMeasure.axis`, `tail`, `potential` (`Pressure/Measure/Hyperbolic.lean`), and `LocalData` (`Pressure/Tag/Data.lean`).
 - The numeric ties are in the receipts `compute/receipts/2026-12-14_tensor_physics`,
   `compute/receipts/2026-12-14_tag_pressure` (both POSITIVE), `compute/receipts/2026-12-14_multi_tag` (PARTIAL) and
-  `compute/receipts/2026-12-14_deep_occupation` (POSITIVE).
+  `compute/receipts/2026-12-14_deep_occupation` and `compute/receipts/2026-12-14_paired_rows` (both POSITIVE).
+- What comes from Levent Alpöge's RH, and which of his pieces sits in which slot of OpenAI's mechanism:
+  `ALPOGE_PIECE.md` (this folder).
 
 Each tie below is marked **proved** (a Lean theorem), **measured** (a receipt) or **reading** (not tested).
 
@@ -112,6 +114,19 @@ charge `β_p/t = λ(p−1)/p² log p` per marker degree and stay below the geome
 - **Measured, the cap:** `m d_p < 1` at every `X = 10⁴ … 10⁸` (about `0.8/√X`).
 - **Reading.** Tags add only for separated factors. This is the pressure form of the paper's `F(X) = 1 + pX + X²` lesson
   and the reason for its slope sectors.
+
+**The paired rows** (Tom: "compute the paired-rows separation system"; receipt `2026-12-14_paired_rows`, POSITIVE).
+OpenAI separates a product's phase with two rows `u, v` under the weight `e(−uv)` (paper (r:separatephases),
+Lemma r:pairrows).
+- **Proved:**
+  - `separate_phases`: the identity;
+  - `separate_exp`: the factorisation of the phases;
+  - `pair_coeff_valuation`: the pairing coefficient `π^r/r!` has valuation `s_p(r)/(p−1)`, the base-`p` digit sum.
+- **Measured.** The local and geometric pressures of the pair differ by a carry count:
+  `t·(R_H − R_P) = ½ log(t/e₀) + κ_p`, with `κ₂ = 0.11047` to five digits. So the constant in their `O(t^{−1} log t)` is
+  `c/2`. Post hoc, `κ_p` wobbles with period `log p` in `log t` (`±0.4` at `p = 1009`).
+- **Measured, the archimedean twin** (Alpöge's near-orthogonality, `ALPOGE_PIECE.md`). The code chain `codeMat m` has
+  Hadamard gap 0 and depth `m·2^{m−1}` at 2. Vandermonde rows lose `≈ 0.44 N² log N`.
 
 ## 4. Dwork's root sits on the split side of the Frobenius pair
 

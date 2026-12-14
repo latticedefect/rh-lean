@@ -5207,3 +5207,24 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   - **NEG** (two details of the hypothesis):
     - the failures begin at `⟨d⟩` of order `p` (2.4–2.7 at `p = 2`, below 7.1 at `p = 3`), not "well above `p²`";
     - the excess settles at `λ ≥ 0.1`, but is still rising at `λ = 0.01`.
+
+### 2026-12-14 — the paired-rows separation system, and Alpöge's piece (Tom: "compute the paired-rows separation system and then have what are we bringign form levents RH as the peice"; receipt `compute/receipts/2026-12-14_paired_rows`; reading `intake/raw/plans_2026-12-14/tensor_physics/ALPOGE_PIECE.md`)
+
+- TEST (2026-12-14, `compute/sage/paired_rows/`, POSITIVE):
+  - **The separation itself.** OpenAI's separation identity and the factorisation of the phases hold. They are proved in
+    Lean (`RH.TensorPhysics.separate_phases`, `separate_exp`; 23 theorems, standard axioms), and checked coefficientwise
+    through degree 9.
+  - **The pairing costs a carry count.** The paired rows' coefficient `π^r/r!` has valuation `s_p(r)/(p−1)`, the base-`p`
+    digit sum (`pair_coeff_valuation`). So their local and geometric pressures differ by a carry count, measured exactly by
+    the digit product as `t·(R_H − R_P) = ½ log(t/e₀) + κ_p` (`κ₂ = 0.11047`, constant to five digits to `t = 10¹²`).
+    Lemma r:pairrows's `O(t^{−1} log t)` therefore has constant `c/2`.
+  - Post hoc: `κ_p` wobbles with period `log p` in `log t` (`±0.4` at `p = 1009`).
+  - **The archimedean twin, for Alpöge's side.** The code chain `codeMat m` is exactly orthogonal (Hadamard gap 0) with
+    depth `v₂ = m·2^{m−1}`. Vandermonde rows lose `≈ 0.44 N² log N`.
+- READING (`ALPOGE_PIECE.md`), what we bring from Alpöge's RH:
+  - **In use:** the Galois side, grh-compact (the glued genus's descent chain; rank-16 holonomy still has two open
+    statements).
+  - **His statements:** ERH ⇔ `CriticalLine` + `NoZeroRightOfOne`.
+  - **For OpenAI's mechanism:** his near-orthogonal lifted period rows (`LinkS`), with inert-place depths and a period
+    height. That is the archimedean twin of the paired rows. Its shape is proved over ℤ (`LiftAux`), and its node
+    `lift_on_windows` is open. His tree is not in this checkout.
