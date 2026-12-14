@@ -1,5 +1,11 @@
 # Everything the thesis readers looked at (2026-12-14)
 
+**Correction (2026-12-14, Tom: "its not fited the resolvent is from lfmdb", "astra posioned it I coorected it").** The
+readers called the α digits fitted because two thesis lines said so ("digits calibrated per Ch9 §9.5.1", THE_PICTURE l.461's
+"14 admissible alternatives"). Those lines were wrong insertions by another tool and Tom has corrected them. The thesis's own
+Ch 6 §6.4.5 proves the digits are the unique integer solution of a system whose right-hand side is eight named B₂(167)
+invariants, from LMFDB Hecke data. The two rows below are corrected in place.
+
 Tom: "I would like an actual list of stuff looked at". Source: `new-physics/thesis_final` (latest push 2026-11-28).
 Eight readers in two rounds. Status words: **built** (in the tree), **building** (a module agent is on it now),
 **not built**, **negative**, **fitted** (the thesis tuned it), **dropped**.
@@ -51,7 +57,8 @@ Eight readers in two rounds. Status words: **built** (in the tree), **building**
 | 8 | Bekenstein 4 as three Legendre symbols | Ch5 l.4526–4534 | not built (low value) |
 | 9 | Weinberg from Ch6 | Ch5 l.1505, 1625; Ch6 l.886, 1062–1065, 1464 | negative (all) |
 | – | pencil as Frobenius on H¹(X₀(167)); Hawking–Page dictionary; quartic sign | Ch5 items xii, xiv, xxiii, xxvi | already in the tree |
-| – | α digits; four-force integer tables | Ch6; Ch5 companion | fitted |
+| – | α digits | Ch6 §6.4.5 l.1070–1076, Route 2 l.991–998 | **not fitted** (corrected 2026-12-14, Tom): the unique integer solution of A·c = rhs, det A = −768, every rhs entry a named B₂(167) invariant from the LMFDB Hecke data 167.2.a.a + 167.2.a.b; no α, no measured input. The thesis lines "digits calibrated per Ch9 §9.5.1" and "14 admissible alternative right-hand sides" were wrong insertions by another tool and are corrected in the thesis |
+| – | four-force integer tables | Ch5 companion | chosen (the forces were picked) |
 
 ### Reader D: Ch 4
 | # | item | where | status |
@@ -82,7 +89,7 @@ Eight readers in two rounds. Status words: **built** (in the tree), **building**
 | – | odd moments as confinement; staple collapse; q → ∞ as continuum; √n_c ratio | dropped |
 
 ### Reader F: physical numbers through the proved objects (Ch 2, 6, 7, 10, 15; QED_G2_THREAD, LEPTON_BANACH, cell_action_lepton_audit, THE_PICTURE)
-Numbers checked: α⁻¹ (fitted; −4.4σ vs CODATA 2022), α_s (picked; 0.17σ), m_μ/m_e, m_τ/m_e (fitted), m_p/m_e (fitted; −77.5σ), hadron masses (fitted), glueballs (Λ input), Koide (inherits fits), PMNS (picked), CKM (picked; β 2.6σ), Z-pole widths (fitted), a_e, a_μ (fitted; a_e 5.5σ), a_τ (conditional), QED C₂–C₄ (standard QED), C₅ = −3C₄ + 2/13 (conjecture; 17 fractions fit), α_G (−27σ), Ω_Λ = 13/19 (picked; framework's own Λ negative).
+Numbers checked: α⁻¹ (**not fitted**, corrected 2026-12-14: 137 + resolvent + the digits from named B₂(167) invariants; 137.035999084 equals CODATA 2018 to the digit, and lies 9.3×10⁻⁸ (4.4σ) below CODATA 2022's 137.035999177(21)), α_s (picked; 0.17σ), m_μ/m_e, m_τ/m_e (fitted), m_p/m_e (fitted; −77.5σ), hadron masses (fitted), glueballs (Λ input), Koide (inherits fits), PMNS (picked), CKM (picked; β 2.6σ), Z-pole widths (fitted), a_e, a_μ (fitted; a_e 5.5σ), a_τ (conditional), QED C₂–C₄ (standard QED), C₅ = −3C₄ + 2/13 (conjecture; 17 fractions fit), α_G (−27σ), Ω_Λ = 13/19 (picked; framework's own Λ negative).
 Closed-form search over a fixed grammar (4,240 and 33,376 expressions): hits equal chance (344 vs 332; 1,743 vs 1,916). Negative.
 | # | structural join | status |
 |---|---|---|
