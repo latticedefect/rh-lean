@@ -1,0 +1,27 @@
+tensor_physics  sage SageMath version 10.9, Release Date: 2026-05-04  commit ab50d534d82691821b9f700dfbe8b705d814ebb7
+
+(a) Dwork's root pi, pi^(p-1) = -p: Hensel test in Q(zeta_p) at the prime (1 - zeta), and the global fields
+  p  v(u) v(u-_sage_const_1 )  pi in Q_p(zeta_p)         disc Q(zeta_p)                         disc Q(pi) isomorphic
+  2     0     inf               True                      1                                  1       True
+  3     0       1               True                 -1 * 3                             -1 * 3       True
+  5     0       1               True                    5^3                          2^8 * 5^3      False
+  7     0       1               True               -1 * 7^5                     -1 * 3^6 * 7^5      False
+ 11     0       1               True              -1 * 11^9                   -1 * 5^10 * 11^9      False
+ 13     0       1               True                  13^11                2^24 * 3^12 * 13^11      False
+ 17     0       1               True                  17^15                       2^64 * 17^15      False
+ 19     0       1               True             -1 * 19^17                  -1 * 3^24 * 19^17      False
+ 23     0       1               True             -1 * 23^21                 -1 * 11^22 * 23^21      False
+ 29     0       1               True                  29^27                2^56 * 7^28 * 29^27      False
+ 31     0       1               True             -1 * 31^29           -1 * 3^30 * 5^30 * 31^29      False
+check: u = 1 mod (1 - zeta) for every prime p <= 31: True
+[0.1s]
+
+(b) The band (X/s, 3X/s] across one boost period s = 3^(j/200): sqrt(X/s) (S - log 3), S = sum d_p log p, d_p = (p-1)/p^2
+         X  #primes<=3X       min       max      mean    max|.| log**_sage_const_2  X  growth of max|.|
+     10000         3245   -1.2545    0.2464   -0.4950    1.2545     84.8 
+    100000        25997   -1.2601    0.1513   -0.4896    1.2601    132.5             1.005
+   1000000       216816   -1.2980    0.0882   -0.4857    1.2980    190.9             1.030
+  10000000      1857860   -1.3638    0.2026   -0.4581    1.3638    259.8             1.051
+[0.5s]
+
+total wall time 0.5s

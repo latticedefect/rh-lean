@@ -5135,3 +5135,22 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
     `k(p−1)/p²` (a real-valued price over `ℚ(π)`, read through powers), with multiplicity `m` from Frobenius at `q` on `m`
     factors rather than from a column index `≈ m p`. The `m` tags per band prime are their kernel-checked theorem
     (`arithmeticBound`), not measured here.
+
+### 2026-12-14 — Tom's physics against OpenAI's ERH machinery (Tom: "how does my physics work tie to this now", "can you write this up and test it please"; receipt `compute/receipts/2026-12-14_tensor_physics`; write-up `intake/raw/plans_2026-12-14/tensor_physics/NOTES.md`)
+
+- TEST (2026-12-14, `compute/sage/tensor_physics/`, POSITIVE), with the joins proved in Lean
+  (`RH.TensorPhysics`, `Vendor/Whole/Dec14/TensorPhysics/TensorPhysics.lean`, 15 theorems, standard axioms):
+  - **The ½.** `m ≤ √X = 2·rungSpin (X + 1)` (`m_le_rungSpin`), and the tensor ledger's loss/count is about `3/√X`
+    (`tensor_watch`).
+  - **The band is one period of the boost.** A fundamental band has log-length `2·rapidity q`, the log of the horizon
+    ratio of rung `q + 1` (`band_eq_horizon_ratio`). Measured: over a whole dilation period the band carries `log 3` to
+    within `1.37/√(X/s)` at the true primes (`X = 10⁴ … 10⁷`, growth at most 5 % per decade).
+  - **The pressure.** OpenAI's Bose density is the Bose–Einstein series (`axis_eq_tsum`). At `2η` it is `csch²η/4`, beside
+    `κ = sech²η` (`kappa_and_bose`). Their Bose potential at `log q` is the bosonic primon mode `−log(1 − q^{−s})`
+    (`potential_primon`), and the record's fermionic primon factor is a difference of two of them
+    (`fermion_eq_bose_sub`).
+  - **Dwork.** `π^{p−1} = −p` with `p − 1 = 2(r₊ − r₋)` at rung `p + 1` (`dwork_rung`). Measured: `π ∈ ℚ_p(ζ_p)` for
+    every `p ≤ 31`, while globally `ℚ(π) = ℚ(ζ_p)` only at `p = 2, 3`.
+  - **The digit.** `b^m = b` in `ZMod q` (`scale_digit_frobenius`).
+  - Untested readings: tags as chemical potentials; Dwork on the sinh side of the Frobenius pair, `FrobTorus` on the
+    cosh side. The pressure with tags was not computed.
