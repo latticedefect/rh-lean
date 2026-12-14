@@ -81,6 +81,12 @@ against divisibility" (Bombieri's method), at `x^{−1/2+O(ε)}`. It combines th
 | `New.Endgame.LongForms` (part C) | 785 | 282 | 42,444 |
 | `New.Main`, the whole proof (`New.grh`, RH and GRH) | 793 | 290 | 43,437 |
 
+**Ported (2026-12-14, Tom: "just port it", "just fix the errors"; `../grh_full_port/NOTES.md`).**
+- The whole cone of `New.Main` is in the tree: `Ports/GrhCompact`, 795/795 built, 62 `-- PORT:` lines in 43 of the 290
+  copied files.
+- His lifted rows (`New.Rows.*`) are built. `New.grh` is on the standard axioms, gives Mathlib's `RiemannHypothesis`, and
+  has exactly the type of the tree's GRH root.
+
 ## 3. The answer
 
 - **In use today:** the Galois side, grh-compact. It is the only piece of Alpöge's RH that rh-lean's Lean applies: the

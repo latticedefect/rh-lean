@@ -1,0 +1,354 @@
+== New.Trace.BadShare (lake exit 1)
+✖ [8786/8788] Building New.Trace.BadShare (7.3s)
+error: Ports/GrhCompact/New/Trace/BadShare.lean:115:23: Unknown identifier `prod_le_prod₀`
+error: Ports/GrhCompact/New/Trace/BadShare.lean:125:7: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: Lean exited with code 1
+- New.Trace.BadShare
+error: build failed
+== New.Curve.FormalParameter (lake exit 1)
+✖ [8869/8869] Building New.Curve.FormalParameter (27s)
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:34:68: Application type mismatch: The argument
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:36:60: Invalid field notation: `DFunLike.coe` (coerced from `MvPowerSeries.pderiv`) has a parameter with expected type
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:52:3: unsolved goals
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:55:90: unsolved goals
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:73:77: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:73:77: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:74:28: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:74:28: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:76:2: Application type mismatch: The argument
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:76:10: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:75:43: Application type mismatch: The argument
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:215:23: Application type mismatch: The argument
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:217:22: Unknown identifier `norm_coeff_le_of_deriv`
+error: Ports/GrhCompact/New/Curve/FormalParameter.lean:217:9: Tactic `rcases` failed: `x✝ : (Unit →₀ ℕ) → ℂ_[p]` is not an inductive datatype
+error: Lean exited with code 1
+- New.Curve.FormalParameter
+error: build failed
+== New.Curve.FrameSections (lake exit 1)
+✖ [8935/8936] Building New.Curve.FrameSections (13s)
+error: Ports/GrhCompact/New/Curve/FrameSections.lean:120:53: Unknown constant `Finset.prod_le_one₀`
+error: Ports/GrhCompact/New/Curve/FrameSections.lean:119:63: unsolved goals
+error: Lean exited with code 1
+- New.Curve.FrameSections
+error: build failed
+== New.Filling.EichlerFlag (lake exit 1)
+✖ [8956/8956] Building New.Filling.EichlerFlag (12s)
+error: Ports/GrhCompact/New/Filling/EichlerFlag.lean:111:79: Unknown identifier `prod_le_prod₀`
+error: Ports/GrhCompact/New/Filling/EichlerFlag.lean:111:79: Unknown identifier `prod_le_prod₀`
+error: Ports/GrhCompact/New/Filling/EichlerFlag.lean:111:79: Unknown identifier `prod_le_prod₀`
+error: Ports/GrhCompact/New/Filling/EichlerFlag.lean:111:79: Unknown identifier `prod_le_prod₀`
+error: Ports/GrhCompact/New/Filling/EichlerFlag.lean:111:79: Unknown identifier `prod_le_prod₀`
+error: Ports/GrhCompact/New/Filling/EichlerFlag.lean:111:79: Unknown identifier `prod_le_prod₀`
+error: Ports/GrhCompact/New/Filling/EichlerFlag.lean:111:79: Unknown identifier `prod_le_prod₀`
+error: Ports/GrhCompact/New/Filling/EichlerFlag.lean:111:79: Unknown identifier `prod_le_prod₀`
+error: Lean exited with code 1
+- New.Filling.EichlerFlag
+error: build failed
+== New.Heights.OneDeterminant (lake exit 1)
+✖ [8944/8947] Building New.Heights.OneDeterminant (14s)
+error: Ports/GrhCompact/New/Heights/OneDeterminant.lean:80:4: Tactic `grewrite` failed: Did not find a rewrite with
+error: Lean exited with code 1
+- New.Heights.OneDeterminant
+error: build failed
+== New.TwistedHecke.RootLemma (lake exit 1)
+✖ [9219/9219] Building New.TwistedHecke.RootLemma (22s)
+error: Ports/GrhCompact/New/TwistedHecke/RootLemma.lean:151:11: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+error: Ports/GrhCompact/New/TwistedHecke/RootLemma.lean:151:18: too many arguments supplied to `use`
+error: Lean exited with code 1
+- New.TwistedHecke.RootLemma
+error: build failed
+== Lib.Adelic.Adeles.FinitePlaceDensity (lake exit 1)
+✖ [8815/8817] Building Lib.Adelic.Adeles.FinitePlaceDensity (25s)
+error: Ports/GrhCompact/Lib/Adelic/Adeles/FinitePlaceDensity.lean:138:32: Unknown constant `Finset.prod_le_prod_of_subset_of_le_one₀`
+error: Lean exited with code 1
+- Lib.Adelic.Adeles.FinitePlaceDensity
+error: build failed
+== New.RealPlace.FlatCharts (lake exit 1)
+✖ [9032/9034] Building New.RealPlace.FlatCharts (27s)
+error: Ports/GrhCompact/New/RealPlace/FlatCharts.lean:112:30: Tactic `grewrite` failed: Did not find a rewrite with
+error: Lean exited with code 1
+- New.RealPlace.FlatCharts
+error: build failed
+== Lib.CM.LocalHeight.EulerAdditionFormula (lake exit 1)
+✖ [9229/9233] Building Lib.CM.LocalHeight.EulerAdditionFormula (8.9s)
+error: Ports/GrhCompact/Lib/CM/LocalHeight/EulerAdditionFormula.lean:42:21: Invalid field notation: `DFunLike.coe` (coerced from `pderiv`) has a parameter with expected type
+error: Ports/GrhCompact/Lib/CM/LocalHeight/EulerAdditionFormula.lean:42:34: Invalid field notation: `DFunLike.coe` (coerced from `pderiv`) has a parameter with expected type
+error: Ports/GrhCompact/Lib/CM/LocalHeight/EulerAdditionFormula.lean:30:95: unsolved goals
+error: Lean exited with code 1
+- Lib.CM.LocalHeight.EulerAdditionFormula
+error: build failed
+== Lib.Cyclotomic.Voronoi.StickelbergerInteger (lake exit 1)
+✖ [8968/8968] Building Lib.Cyclotomic.Voronoi.StickelbergerInteger (62s)
+error: Ports/GrhCompact/Lib/Cyclotomic/Voronoi/StickelbergerInteger.lean:113:49: Tactic `grewrite` failed: Did not find a rewrite with
+error: Lean exited with code 1
+- Lib.Cyclotomic.Voronoi.StickelbergerInteger
+error: build failed
+== New.Selmer.RootsOfUnityPoints (lake exit 1)
+✖ [8832/8832] Building New.Selmer.RootsOfUnityPoints (24s)
+error: Ports/GrhCompact/New/Selmer/RootsOfUnityPoints.lean:57:55: Application type mismatch: The argument
+error: Ports/GrhCompact/New/Selmer/RootsOfUnityPoints.lean:57:18: invalid `▸` notation, the equality
+error: Ports/GrhCompact/New/Selmer/RootsOfUnityPoints.lean:50:28: unsolved goals
+error: Ports/GrhCompact/New/Selmer/RootsOfUnityPoints.lean:28:57: unsolved goals
+error: Lean exited with code 1
+- New.Selmer.RootsOfUnityPoints
+error: build failed
+== New.Selmer.RibetFirstOrder (lake exit 1)
+✖ [8853/8856] Building New.Selmer.RibetFirstOrder (13s)
+error: Ports/GrhCompact/New/Selmer/RibetFirstOrder.lean:123:4: Application type mismatch: The argument
+error: Lean exited with code 1
+- New.Selmer.RibetFirstOrder
+error: build failed
+== New.Lift.FewLowJumps (lake exit 1)
+✖ [8829/8829] Building New.Lift.FewLowJumps (22s)
+error: Ports/GrhCompact/New/Lift/FewLowJumps.lean:115:46: Unknown constant `IsConcreteLE.le_iff`
+error: Ports/GrhCompact/New/Lift/FewLowJumps.lean:116:25: `grind` failed
+error: Lean exited with code 1
+- New.Lift.FewLowJumps
+error: build failed
+=== run 2 Mon Dec 14 12:26:55 EST 2026
+== New.Curve.ThetaProducts (lake exit 1)
+✖ [9019/9022] Building New.Curve.ThetaProducts (9.9s)
+error: Ports/GrhCompact/New/Curve/ThetaProducts.lean:91:62: Application type mismatch: The argument
+error: Ports/GrhCompact/New/Curve/ThetaProducts.lean:92:44: Invalid projection: Type of
+error: Ports/GrhCompact/New/Curve/ThetaProducts.lean:92:49: Invalid projection: Type of
+error: Ports/GrhCompact/New/Curve/ThetaProducts.lean:92:64: Invalid dotted identifier notation: The expected type of `.single` could not be determined
+error: Ports/GrhCompact/New/Curve/ThetaProducts.lean:96:29: too many arguments supplied to `use`
+error: Lean exited with code 1
+- New.Curve.ThetaProducts
+error: build failed
+== New.Filling.NearTerms (lake exit 1)
+✖ [8867/8870] Building New.Filling.NearTerms (23s)
+error: Ports/GrhCompact/New/Filling/NearTerms.lean:78:62: Invalid field `one_le_prod₀`: The environment does not contain `Finset.one_le_prod₀`, so it is not possible to project the field `one_le_prod₀` from an expression
+error: Ports/GrhCompact/New/Filling/NearTerms.lean:68:93: unsolved goals
+error: Lean exited with code 1
+- New.Filling.NearTerms
+error: build failed
+== New.RealPlace.BandLimits (lake exit 1)
+✖ [8912/8912] Building New.RealPlace.BandLimits (104s)
+error: Ports/GrhCompact/New/RealPlace/BandLimits.lean:37:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (4000000) has been reached
+error: Lean exited with code 1
+- New.RealPlace.BandLimits
+error: build failed
+== Lib.Cyclotomic.Kolyvagin.ComponentBound (lake exit 1)
+✖ [8840/8841] Building Lib.Cyclotomic.Kolyvagin.ComponentBound (18s)
+error: Ports/GrhCompact/Lib/Cyclotomic/Kolyvagin/ComponentBound.lean:389:35: Unknown identifier `exists_isPrimitiveRoot`
+error: Ports/GrhCompact/Lib/Cyclotomic/Kolyvagin/ComponentBound.lean:389:10: Tactic `rcases` failed: `x✝² : ?m.138` is not an inductive datatype
+error: Lean exited with code 1
+- Lib.Cyclotomic.Kolyvagin.ComponentBound
+error: build failed
+=== run 3 Mon Dec 14 12:41:13 EST 2026
+== New.RealPlace.BandLimits (lake exit 1)
+✖ [8935/8935] Building New.RealPlace.BandLimits (133s)
+error: Ports/GrhCompact/New/RealPlace/BandLimits.lean:37:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (4000000) has been reached
+error: Lean exited with code 1
+- New.RealPlace.BandLimits
+error: build failed
+== New.Filling.GlobalSieve (lake exit 1)
+✖ [8983/8984] Building New.Filling.GlobalSieve (26s)
+error: Ports/GrhCompact/New/Filling/GlobalSieve.lean:122:5: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+error: Lean exited with code 1
+- New.Filling.GlobalSieve
+error: build failed
+== New.Filling.AmplitudeSums (lake exit 1)
+error: Ports/GrhCompact/New/RealPlace/VolumeKernel.lean:79:4: Invalid projection: Projections cannot be used on functions, and
+error: Ports/GrhCompact/New/RealPlace/VolumeKernel.lean:78:75: unsolved goals
+error: Lean exited with code 1
+✖ [8934/8934] Building New.Filling.AmplitudeSums (22s)
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:135:12: could not synthesize default value for parameter 'h₁' using tactics
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:135:12: Tactic `rfl` failed: The left-hand side
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:144:8: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:144:55: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:150:8: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:149:5: unsolved goals
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:157:10: Unknown identifier `q`
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:125:75: unsolved goals
+error: Lean exited with code 1
+- New.Filling.AmplitudeSums
+error: build failed
+== New.RealPlace.VolumeKernel (lake exit 1)
+✖ [8933/8934] Building New.RealPlace.VolumeKernel (15s)
+error: Ports/GrhCompact/New/RealPlace/VolumeKernel.lean:79:4: Invalid projection: Projections cannot be used on functions, and
+error: Ports/GrhCompact/New/RealPlace/VolumeKernel.lean:78:75: unsolved goals
+error: Lean exited with code 1
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:135:12: could not synthesize default value for parameter 'h₁' using tactics
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:135:12: Tactic `rfl` failed: The left-hand side
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:144:8: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:144:55: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:150:8: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:149:5: unsolved goals
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:157:10: Unknown identifier `q`
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:125:75: unsolved goals
+error: Lean exited with code 1
+- New.RealPlace.VolumeKernel
+error: build failed
+== New.Curve.JetDivisibility (lake exit 1)
+✖ [9031/9032] Building New.Curve.JetDivisibility (16s)
+error: Ports/GrhCompact/New/Curve/JetDivisibility.lean:71:98: unsolved goals
+error: Lean exited with code 1
+- New.Curve.JetDivisibility
+error: build failed
+== New.Curve.DepthPairs (lake exit 1)
+✖ [9028/9029] Building New.Curve.DepthPairs (37s)
+error: Ports/GrhCompact/New/Curve/DepthPairs.lean:133:62: Invalid field notation: `DFunLike.coe` (coerced from `pderiv`) has a parameter with expected type
+error: Ports/GrhCompact/New/Curve/DepthPairs.lean:134:11: Invalid field notation: `DFunLike.coe` (coerced from `pderiv`) has a parameter with expected type
+error: Ports/GrhCompact/New/Curve/DepthPairs.lean:135:5: Invalid field notation: `DFunLike.coe` (coerced from `pderiv`) has a parameter with expected type
+error: Ports/GrhCompact/New/Curve/DepthPairs.lean:138:9: Invalid field notation: `DFunLike.coe` (coerced from `pderiv`) has a parameter with expected type
+error: Ports/GrhCompact/New/Curve/DepthPairs.lean:138:4: unsolved goals
+error: Ports/GrhCompact/New/Curve/DepthPairs.lean:136:68: unsolved goals
+error: Lean exited with code 1
+- New.Curve.DepthPairs
+error: build failed
+=== run 4 Mon Dec 14 12:49:02 EST 2026
+== New.Curve.JetDivisibility (lake exit 1)
+✖ [8935/8938] Building New.Curve.JetDivisibility (22s)
+error: Ports/GrhCompact/New/Curve/JetDivisibility.lean:71:98: unsolved goals
+error: Lean exited with code 1
+error: Ports/GrhCompact/New/RealPlace/VolumeKernel.lean:79:4: Invalid projection: Projections cannot be used on functions, and
+error: Ports/GrhCompact/New/RealPlace/VolumeKernel.lean:78:75: unsolved goals
+error: Lean exited with code 1
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:135:12: could not synthesize default value for parameter 'h₁' using tactics
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:135:12: Tactic `rfl` failed: The left-hand side
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:144:8: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:144:55: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:150:8: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:149:5: unsolved goals
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:157:10: Unknown identifier `q`
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:125:75: unsolved goals
+error: Lean exited with code 1
+- New.Curve.JetDivisibility
+error: build failed
+== New.Filling.AmplitudeSums (lake exit 1)
+error: Ports/GrhCompact/New/Curve/JetDivisibility.lean:71:98: unsolved goals
+error: Lean exited with code 1
+error: Ports/GrhCompact/New/RealPlace/VolumeKernel.lean:79:4: Invalid projection: Projections cannot be used on functions, and
+error: Ports/GrhCompact/New/RealPlace/VolumeKernel.lean:78:75: unsolved goals
+error: Lean exited with code 1
+✖ [8938/8938] Building New.Filling.AmplitudeSums (29s)
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:135:12: could not synthesize default value for parameter 'h₁' using tactics
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:135:12: Tactic `rfl` failed: The left-hand side
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:144:8: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:144:55: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:150:8: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:149:5: unsolved goals
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:157:10: Unknown identifier `q`
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:125:75: unsolved goals
+error: Lean exited with code 1
+- New.Filling.AmplitudeSums
+error: build failed
+== New.RealPlace.VolumeKernel (lake exit 1)
+error: Ports/GrhCompact/New/Curve/JetDivisibility.lean:71:98: unsolved goals
+error: Lean exited with code 1
+✖ [8936/8938] Building New.RealPlace.VolumeKernel (22s)
+error: Ports/GrhCompact/New/RealPlace/VolumeKernel.lean:79:4: Invalid projection: Projections cannot be used on functions, and
+error: Ports/GrhCompact/New/RealPlace/VolumeKernel.lean:78:75: unsolved goals
+error: Lean exited with code 1
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:135:12: could not synthesize default value for parameter 'h₁' using tactics
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:135:12: Tactic `rfl` failed: The left-hand side
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:144:8: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:144:55: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:150:8: failed to synthesize instance of type class
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:149:5: unsolved goals
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:157:10: Unknown identifier `q`
+error: Ports/GrhCompact/New/Filling/AmplitudeSums.lean:125:75: unsolved goals
+error: Lean exited with code 1
+- New.RealPlace.VolumeKernel
+error: build failed
+== New.RealPlace.BandLimits (lake exit 1)
+✖ [9067/9067] Building New.RealPlace.BandLimits (115s)
+error: Ports/GrhCompact/New/RealPlace/BandLimits.lean:37:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (4000000) has been reached
+error: Lean exited with code 1
+- New.RealPlace.BandLimits
+error: build failed
+=== run 5 Mon Dec 14 12:58:05 EST 2026
+== New.RealPlace.BandLimits (lake exit 1)
+✖ [8947/8947] Building New.RealPlace.BandLimits (114s)
+error: Ports/GrhCompact/New/RealPlace/BandLimits.lean:37:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (4000000) has been reached
+error: Lean exited with code 1
+- New.RealPlace.BandLimits
+error: build failed
+== New.Seesaw.LiftCharacters (lake exit 1)
+✖ [9104/9107] Building New.Seesaw.LiftCharacters (18s)
+error: Ports/GrhCompact/New/Seesaw/LiftCharacters.lean:95:2: `grind` failed
+error: Lean exited with code 1
+error: Ports/GrhCompact/New/Filling/GlobalToLocal.lean:197:14: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+error: Lean exited with code 1
+- New.Seesaw.LiftCharacters
+error: build failed
+== New.Filling.GlobalToLocal (lake exit 1)
+error: Ports/GrhCompact/New/Seesaw/LiftCharacters.lean:95:2: `grind` failed
+error: Lean exited with code 1
+✖ [9107/9107] Building New.Filling.GlobalToLocal (30s)
+error: Ports/GrhCompact/New/Filling/GlobalToLocal.lean:197:14: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+error: Lean exited with code 1
+- New.Filling.GlobalToLocal
+error: build failed
+== New.Filling.ThinClasses (lake exit 1)
+✖ [9085/9085] Building New.Filling.ThinClasses (9.2s)
+error: Ports/GrhCompact/New/Filling/ThinClasses.lean:92:9: Tactic `grewrite` failed: Did not find a rewrite with
+error: Lean exited with code 1
+- New.Filling.ThinClasses
+error: build failed
+=== run 6 Mon Dec 14 13:03:11 EST 2026
+== New.Seesaw.LiftCharacters (lake exit 1)
+error: Ports/GrhCompact/New/Filling/ThinClasses.lean:92:9: Tactic `grewrite` failed: Did not find a rewrite with
+error: Lean exited with code 1
+✖ [9093/9095] Building New.Seesaw.LiftCharacters (17s)
+error: Ports/GrhCompact/New/Seesaw/LiftCharacters.lean:95:2: `grind` failed
+error: Lean exited with code 1
+- New.Seesaw.LiftCharacters
+error: build failed
+== New.Filling.ThinClasses (lake exit 1)
+✖ [9092/9095] Building New.Filling.ThinClasses (12s)
+error: Ports/GrhCompact/New/Filling/ThinClasses.lean:92:9: Tactic `grewrite` failed: Did not find a rewrite with
+error: Lean exited with code 1
+error: Ports/GrhCompact/New/Seesaw/LiftCharacters.lean:95:2: `grind` failed
+error: Lean exited with code 1
+- New.Filling.ThinClasses
+error: build failed
+== New.Filling.FiniteSystem (lake exit 1)
+✖ [9138/9138] Building New.Filling.FiniteSystem (17s)
+error: Ports/GrhCompact/New/Filling/FiniteSystem.lean:91:10: typeclass instance problem is stuck
+error: Lean exited with code 1
+- New.Filling.FiniteSystem
+error: build failed
+== New.Selmer.FitTwistsExist (lake exit 1)
+✖ [9445/9445] Building New.Selmer.FitTwistsExist (8.1s)
+error: Ports/GrhCompact/New/Selmer/FitTwistsExist.lean:52:4: Tactic failed on all goals:
+error: Lean exited with code 1
+- New.Selmer.FitTwistsExist
+error: build failed
+=== run 7 Mon Dec 14 13:07:29 EST 2026
+== New.Seesaw.LiftCharacters (lake exit 1)
+error: Ports/GrhCompact/New/Filling/ThinClasses.lean:92:9: Tactic `grewrite` failed: Did not find a rewrite with
+error: Lean exited with code 1
+✖ [9458/9459] Building New.Seesaw.LiftCharacters (17s)
+error: Ports/GrhCompact/New/Seesaw/LiftCharacters.lean:95:2: `grind` failed
+error: Lean exited with code 1
+- New.Seesaw.LiftCharacters
+error: build failed
+== New.Filling.ThinClasses (lake exit 1)
+✖ [9456/9459] Building New.Filling.ThinClasses (12s)
+error: Ports/GrhCompact/New/Filling/ThinClasses.lean:92:9: Tactic `grewrite` failed: Did not find a rewrite with
+error: Lean exited with code 1
+error: Ports/GrhCompact/New/Seesaw/LiftCharacters.lean:95:2: `grind` failed
+error: Lean exited with code 1
+- New.Filling.ThinClasses
+error: build failed
+=== run 8 Mon Dec 14 13:11:11 EST 2026
+== New.Filling.BlockBound (lake exit 1)
+✖ [9090/9090] Building New.Filling.BlockBound (25s)
+error: Ports/GrhCompact/New/Filling/BlockBound.lean:53:17: Application type mismatch: The argument
+error: Ports/GrhCompact/New/Filling/BlockBound.lean:315:27: Invalid projection: Projections cannot be used on functions, and
+error: Ports/GrhCompact/New/Filling/BlockBound.lean:315:4: expected a term of the shape `∀ xs, ∃ a, p xs a` or `∀ xs, p xs ∧ q xs`
+error: Ports/GrhCompact/New/Filling/BlockBound.lean:361:53: Application type mismatch: The argument
+error: Ports/GrhCompact/New/Filling/BlockBound.lean:363:4: Invalid dotted identifier notation: The expected type of `.mul_of_mem_besselU0` could not be determined
+error: Ports/GrhCompact/New/Filling/BlockBound.lean:362:32: invalid `▸` notation, the equality
+error: Ports/GrhCompact/New/Filling/BlockBound.lean:361:69: unsolved goals
+error: Ports/GrhCompact/New/Filling/BlockBound.lean:363:86: `simp` made no progress
+error: Ports/GrhCompact/New/Filling/BlockBound.lean:390:22: Application type mismatch: The argument
+error: Ports/GrhCompact/New/Filling/BlockBound.lean:392:96: Application type mismatch: The argument
+error: Ports/GrhCompact/New/Filling/BlockBound.lean:390:80: Application type mismatch: The argument
+error: Lean exited with code 1
+- New.Filling.BlockBound
+error: build failed
+=== run 9 Mon Dec 14 13:17:44 EST 2026
