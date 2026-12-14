@@ -1,0 +1,11 @@
+'RH.MixedEichlerShimura.sp_smul_of_heckeGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.isSpecialization_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.specializationExists_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.frobeniusQuadratic_of_specializationExists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.MixedEichlerShimura.SpecialFibreReduction.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.frobeniusQuadratic_JZero_of_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.MixedEichlerShimura.ramanujan_ssGenus_of_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

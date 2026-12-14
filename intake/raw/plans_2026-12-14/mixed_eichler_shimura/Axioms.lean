@@ -1,0 +1,9 @@
+import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
+
+#print axioms RH.MixedEichlerShimura.sp_smul_of_heckeGen
+#print axioms RH.MixedEichlerShimura.isSpecialization_of_witness
+#print axioms RH.MixedEichlerShimura.specializationExists_of_witness
+#print axioms RH.MixedEichlerShimura.frobeniusQuadratic_of_specializationExists
+#print axioms RH.MixedEichlerShimura.SpecialFibreReduction.witness
+#print axioms RH.MixedEichlerShimura.frobeniusQuadratic_JZero_of_reduction
+#print axioms RH.MixedEichlerShimura.ramanujan_ssGenus_of_reduction
