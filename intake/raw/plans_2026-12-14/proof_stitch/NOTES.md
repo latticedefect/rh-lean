@@ -133,3 +133,24 @@ theorem. Even then it gives at best `ρ_Δ` up to a Dirichlet twist mod 5040 (`T
 overstate. `Vendor/Whole/Dec13/ShtukaRungs/ShtukaFamily.lean` is imported by another session's `Rank24Ladder`, which is
 being built now, and the Definitions file sits under unit 64's tree. So both corrections are recorded here and wait for
 a rebuild.
+
+## 7. What the repo has for each open node of the stitch (searched 2026-12-14)
+
+Tom: "you should see what else we have in the repo to prove this", "get back to stiching please". Searched: the two ports
+(`Ports/OpenaiErh`, `Ports/GrhCompact`), the FLT tree (`Vendor/FLT`), the record's definitions and theorems.
+
+| node | what the repo has | status |
+|---|---|---|
+| `NoZeroRightOfOne` (all number fields) | Mathlib: `riemannZeta_ne_zero_of_one_le_re`, `DirichletCharacter.LFunction_ne_zero_of_one_le_re`. grh-compact: the Euler product of a quadratic field as `ζ · L(χ)` for real `s > 1` only (`Lib.CM.Genus.QuadraticZeta.eulerProd_one_eq_zeta_mul`), on its own `eulerProd`, not Mathlib's `dedekindZeta` | **at `ℚ`: proved** (`AlpogeAtRat.lean`); other fields open |
+| Alpöge's ERH statement | with OpenAI's `CriticalLine` it is `NoZeroRightOfOne` (`alpogeERH_iff_noZeroRightOfOne`) | **at `ℚ`: proved** (`alpogeERH_at_rat`) |
+| `HeckeOfDirichlet` (OpenAI's own route to Dirichlet) | no Dirichlet-to-idelic-Hecke construction in either port | open, and bypassed (`dirichletCriticalLine_of_alpoge`) |
+| `DeligneDelta`, `DeligneBound` (Deligne for `Δ`) | none: grh-compact's Galois representations need `μ₅₀₄₀` and give `ρ_Δ` only up to a twist (`plans_2026-12-13/rho_delta`); the FLT tree is weight 2 | cited |
+| `LehmerTau` (`τ(p) ≠ 0`) | none; it is Lehmer's conjecture. The new `RH.LucasDiophantine` (another session, untracked when read) is Lucas sequences on the shtuka and does not state `τ(p) ≠ 0` | open (open mathematics) |
+| `CountCL`, `WardBalanced16` (rank-16 neighbour counts) | none in Lean; they are Chenevier–Lannes counts | cited |
+| Gross–Koblitz | no p-adic `Γ` in Mathlib or the ports | measured only |
+
+**`AlpogeAtRat.lean`** (`RH.ProofStitch`, 3 theorems, standard axioms):
+- `eq_sub_one_mul_riemannZeta`: OpenAI's continuation at `ℚ` equals `(s − 1) ζ(s)` off `s = 1`, by the identity theorem on
+  `ℂ ∖ {1}`;
+- `alpogeERH_at_rat`: Alpöge's ERH statement at `F = ℚ`, one of his 41 open claims, holds;
+- `noZeroRightOfOne_rat`: no entire continuation of `(s − 1) ζ_ℚ` vanishes on `Re s ≥ 1`.

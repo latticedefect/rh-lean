@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec14.ProofStitch.ProofStitch
+import Vendor.Whole.Dec14.ProofStitch.AlpogeAtRat
 
 #print axioms RH.ProofStitch.dirichletCriticalLine_of_alpoge
 #print axioms RH.ProofStitch.grhRoot
@@ -20,3 +21,6 @@ import Vendor.Whole.Dec14.ProofStitch.ProofStitch
 #print axioms RH.ProofStitch.gaussSum_eq_satake
 #print axioms RH.ProofStitch.gaussSum_on_spin_circle
 #print axioms RH.ProofStitch.gaussSum_on_inner_horizon
+#print axioms RH.ProofStitch.eq_sub_one_mul_riemannZeta
+#print axioms RH.ProofStitch.alpogeERH_at_rat
+#print axioms RH.ProofStitch.noZeroRightOfOne_rat
