@@ -5245,6 +5245,7 @@ import Solutions.S_RH_ZQSwitch_step_total_pos
 import Solutions.S_RH_ZQSwitch_two_plane_lagrangian
 import Solutions.S_RH_ZQSwitch_two_plane_lagrangian_finrank
 import Solutions.S_RH_exists_joint_basis
+import Solutions.S_RH_generalized_riemann_hypothesis
 import Solutions.S_RH_riemann_hypothesis
 import Solutions.S_RH_riemann_hypothesis_of_zeta_ne_zero
 import Solutions.S_RH_zeta_ne_zero_of_half_lt_re

@@ -1,4 +1,5 @@
 import Mathlib
+import Lib.PortShimIte -- PORT: the `ite`/`dite` shims, shared in form with `OAI.PortShim`
 
 /-! General lemmas of linear algebra and matrices (textbook or folklore).
 
@@ -157,19 +158,12 @@ lemma det_vandermonde_ne_zero_iff' [IsDomain R] {v : Fin k → R} : (vandermonde
 
 
 -- PORT: shims for names newer than Mathlib 0df444a / Lean v4.33.1 (grh-compact pins Mathlib 56a00585, Lean v4.35.0).
--- PORT: `dite_eq_left`, `dite_eq_right`: the later names of `dif_pos`, `dif_neg`.
-theorem dite_eq_left {α : Sort*} {c : Prop} [Decidable c] {t : c → α} {e : ¬c → α} (h : c) :
-    dite c t e = t h := dif_pos h
-theorem dite_eq_right {α : Sort*} {c : Prop} [Decidable c] {t : c → α} {e : ¬c → α} (h : ¬c) :
-    dite c t e = e h := dif_neg h
+-- PORT: `dite_eq_left`, `dite_eq_right`, `ite_eq_left`, `ite_eq_right` are in `Lib.PortShimIte` (2026-12-14).
 -- PORT: `Matrix.linearIndependent_col_iff_isUnit`: the later name of `Matrix.linearIndependent_cols_iff_isUnit`.
 alias Matrix.linearIndependent_col_iff_isUnit := Matrix.linearIndependent_cols_iff_isUnit
 -- PORT: `multiplicity_eq_zero_of_not_dvd`: the later one-way form of `multiplicity_eq_zero`.
 theorem multiplicity_eq_zero_of_not_dvd {α : Type*} [Monoid α] {a b : α} (h : ¬a ∣ b) : multiplicity a b = 0 :=
   multiplicity_eq_zero.2 h
--- PORT: `ite_eq_left`, `ite_eq_right`: the later names of `if_pos`, `if_neg`.
-theorem ite_eq_left {α : Sort*} {c : Prop} [Decidable c] {a b : α} (h : c) : ite c a b = a := if_pos h
-theorem ite_eq_right {α : Sort*} {c : Prop} [Decidable c] {a b : α} (h : ¬c) : ite c a b = b := if_neg h
 -- PORT: `AddMonoidHom.tendsto_coe_cofinite_of_isDiscrete`: the later name of `…_of_discrete`.
 alias AddMonoidHom.tendsto_coe_cofinite_of_isDiscrete := AddMonoidHom.tendsto_coe_cofinite_of_discrete
 -- PORT: `AddSubgroup.tendsto_coe_cofinite_of_isDiscrete`: the later name of `…_of_discrete`.

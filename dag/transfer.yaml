@@ -13,6 +13,10 @@ transfers:
     node: RH_riemann_hypothesis
     stage: verified
     note: "one-line reduction of the root to its two frozen children; not generated from a source; carries sorryAx through the open leaf RH_zeta_ne_zero_of_half_lt_re until that leaf closes"
+  - source: (none — DAG composition) :: P2MW.S_RH_generalized_riemann_hypothesis.solution
+    node: RH_generalized_riemann_hypothesis
+    stage: verified
+    note: "the second root closed by grh-compact's New.grh (Tom 2026-12-14: 'Yes, close it'): Alpöge's GRH proof as rewritten in grh-compact (lsernau/grh-lean @72fead1), ported whole at Ports/GrhCompact (795/795, intake/raw/plans_2026-12-14/grh_full_port/); the solution is the term New.grh, whose type is the root's statement; standard axioms; the shims shared with the OpenAI port made identical (intake/raw/plans_2026-12-14/grh_root/NOTES.md)"
   - source: new-physics/brandt_bridge@677706748/BrandtBridge/Target.lean :: BrandtBridge.Target
     node: def:Def_RH_Target
     stage: verified
