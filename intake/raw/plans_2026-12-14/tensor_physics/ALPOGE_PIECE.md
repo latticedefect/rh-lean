@@ -47,6 +47,40 @@ Measured in `2026-12-14_paired_rows`:
 - **Stepanov's Vandermonde rows are the opposite extreme.** They lose `≈ 0.44 N² log N` to Hadamard, which is why a
   polynomial auxiliary cannot pass Alpöge's layer (`FILL5.md` §3).
 
+## Correction (2026-12-14, Tom: "why don't you take it are't there good cleaned up version of his proof")
+
+**The rows are not out of reach.** The cleaned-up edition exists and contains his lifted rows: **grh-compact**
+(lsernau/grh-lean @ `72fead1`, `grh-compact/`; Anthropic's rewrite of Alpöge's proof).
+- **Size and checks:** 796 files, about 76,000 lines, standard axioms, Comparator-checked. It is pinned to Lean v4.35.0
+  and Mathlib `56a0058`.
+- **Where a copy is:** a full checkout sits in another session's scratchpad
+  (`/private/tmp/claude-501/s/793593296101/scratchpad/src_grh/grh-lean/grh-compact`), not in this repository.
+  `upstream/` here holds 2 of its files, and `Ports/GrhCompact` holds 503 of its 573 `Lib` modules, ported to our pin.
+
+**Its main inequality (⋆)** (`src/New/Main.lean`) bounds the weighted count of non-split primes `≡ 1 mod N₀` "by size
+against divisibility" (Bombieri's method), at `x^{−1/2+O(ε)}`. It combines three parts:
+- A, short forms;
+- B, enough forms;
+- C, integral forms are long.
+
+**His lifted rows are part C** (`src/New/Rows`, 19 files). They are `Data.rows`, good forms on an indefinite `U(r)`,
+`m ∈ [√x, 2√x]` theta lifts:
+- `MemberOrthogonality`: forms killed by theta descent, the level's reflection sums and one Hecke polynomial have zero
+  theta periods, so the comparison forms are orthogonal to them. This is `LinkS`, near-orthogonality.
+- `Separation`: products of theta forms detect all good forms (non-degeneracy).
+- `RowVolume`: the volume of the chain factors into single-lift volumes.
+- `StackedDeterminants`: the exchange of theta kernels with explicit determinant polynomials.
+
+**What taking it costs on our pin** (import cones counted from the checkout against `Ports/GrhCompact`):
+
+| target | cone | modules not yet ported | lines |
+|---|---|---|---|
+| `New.Rows.StackedDeterminants` | 242 | 3 | 416 |
+| `New.Rows.MemberOrthogonality` | 644 | 145 | 21,975 |
+| all of `New.Rows` | 712 | 209 | 32,150 |
+| `New.Endgame.LongForms` (part C) | 785 | 282 | 42,444 |
+| `New.Main`, the whole proof (`New.grh`, RH and GRH) | 793 | 290 | 43,437 |
+
 ## 3. The answer
 
 - **In use today:** the Galois side, grh-compact. It is the only piece of Alpöge's RH that rh-lean's Lean applies: the
@@ -55,8 +89,8 @@ Measured in `2026-12-14_paired_rows`:
   (`LinkS`), with their inert-place depths (`LinkG`) and period height (`LinkDIV`).
   - In OpenAI's proof this is the job of the tensor geometry: the Frobenius at `q` for multiplicity, the paired rows for
     separation, and the pressure for size.
-  - The record has its shape over ℤ (`LiftAux`, proved) but not the rows. They would come from Bessel periods of theta
-    lifts on a CM host, which nothing in Lean here builds, and his tree is not in the checkout.
+  - The record has its shape over ℤ (`LiftAux`, proved). The rows themselves are in grh-compact's `src/New/Rows`, which
+    is not yet ported: see the correction above. Taking them costs about as much as taking his whole proof.
 - **Untested reading:** the two proofs make the same pairing cheap at opposite places, OpenAI's at the finite places
   (`p`-adic carries) and Alpöge's at infinity (orthogonality). The code chain is the one object in the record that is
   cheap at both: exactly orthogonal, and invisible at every odd place (`CodeTensor.price_walsh_two_adic`).
