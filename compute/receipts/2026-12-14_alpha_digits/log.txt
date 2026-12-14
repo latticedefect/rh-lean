@@ -1,0 +1,64 @@
+== inputs read from the tree ==
+  B2(167): 15x15, row sums [3]
+  digits (Lean): [1, -2, 16, -8, -97, 113, 35, -26]
+== (1) the invariants of B2(167) ==
+  sigma_0..16 = [15, 4, 50, 34, 278, 284, 1844, 2440, 13342, 21454, 101710, 190513, 804644, 1697726, 6551518, 15148994, 54582398]
+  [ok] sigma_values
+  [ok] photon B 1 = 3 . 1
+  N_B6 = Tr T_64 = 144
+  [ok] NB6 = 144
+  charpoly = (x - 3) * (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)
+  [ok] P = (x - 3)(x^2 + x - 1) Q12, Q12 irreducible
+  LMFDB T_2 charpolys: 167.2.a.a x^2 + x - 1, 167.2.a.b x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9
+  [ok] charpoly B2(167) = (x - 3) * LMFDB T_2(167.2.a.a) * LMFDB T_2(167.2.a.b)
+  [ok] golden plane: B V = V G, rank 2
+  [ok] G^2 + G - 1 = 0, (B^2 + B - 1) V = 0
+  r = -1, b = |r^2 - 8| = 7, disc(G) = 5
+  [ok] r = -1 = trace of the golden roots
+  [ok] b = 7
+  rhs = [32, 122, 243, -625, -145, -147, 28, -125]
+  [ok] rhs = (32, 122, 243, -625, -145, -147, 28, -125)
+  [ok] backbone 137 = NB6 - b = s1 s3 + 1; ZA^2 = NB6
+== (2) the corner matrix and the digits ==
+[ 1  1  1  1  1  1  1  1]
+[-1  1 -1  1 -1  1 -1  1]
+[ 1  2  3  4  5  6  7  8]
+[ 1 -2  3 -4  5 -6  7 -8]
+[ 0 -1  0  1  0 -1  0  1]
+[ 1  0 -1  0  1  0 -1  0]
+[ 1  0  0  1  0  0  1  0]
+[ 0  1  0  0  1  0  0  1]
+  [ok] A from the corner functionals = cornerA_eq
+  [ok] det A = -768
+  Smith diagonal of A: [1, 1, 1, 1, 2, 2, 8, 24]
+  [ok] LU: A with rows 5, 6 swapped = Lcert Ucert; L unit lower, U upper; prod diag U = 768
+  [ok] left inverse M A = 768 I, M rhs = 768 c
+  unique solution of A c = rhs: [1, -2, 16, -8, -97, 113, 35, -26]
+  [ok] A c = rhs has the Lean digits as its solution
+  [ok] corner(c) = rhs
+  delta = 22747610304954587/5503765708800000000 = 0.0041330993193593457275330157309766041761926535589087029416248
+  [ok] delta = 22747610304954587/5503765708800000000, 0 < delta < 1/200
+  sigma1^(b) = 2 (= trace of Q12 roots: 2), L8 = 47; Route 2 digits [1, -2, 16, -8, -97, 113, 35, -26]
+  [ok] Route 2 = digits; sigma1^(b) = Q12 root sum
+  [ok] digit sums 32, 24404, 77, -45
+== (3) the fixed point ==
+  F = (x - 122 - delta) P - x P': degree 16, (240^8/2) F integral: True
+  [ok] deg F = 16, irreducible over Q
+  real roots of F: 16; above 3: 1
+  beta* (roots of F)        = 137.035999083999997850019345962678786079768806808409548762467
+  [ok] P has 15 real roots, all in [-3, 3]
+  beta* (40 iterations of f) = 137.035999083999997850019345962678786079768806808409548762467
+  [ok] one real root above 3; iteration agrees to 1e-100
+  [ok] beta* in the Lean window (lo, hi)
+  beta* - lo = 3.4596e-22, hi - beta* = 6.5404e-22
+  [ok] F(lo) < 0 < F(hi) exactly
+  f'(beta*) = -0.00025217729
+  lo_cert margin = 3.4604632788288980e-22, hi_cert margin = 6.5420224103540312e-22
+  [ok] lo_cert, hi_cert hold in exact arithmetic
+  tail T_15(lo) = 3.5948e-27 (bound sigma16/(lo^15 (lo - 3)) = 3.6083703e-27)
+  [ok] thesis window 137.03599908399999 < beta* < 137.035999084
+== comparison with data (stated, not used) ==
+  CODATA 2018 137.035999084(21): beta* - value = -2.1500e-15 = -1.0e-7 standard uncertainties
+  CODATA 2022 137.035999177(21): beta* - value = -9.3000e-8 = -4.4 standard uncertainties
+== 0 failures ==
+wall time 0.2 s
