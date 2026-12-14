@@ -5304,3 +5304,15 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   - The number of endomorphism rings containing `√−p` equals the number of `j ∈ 𝔽_p`, at every `5 ≤ p ≤ 1200`.
   - All rings contain `√−p` exactly at the Monster primes. The rings without it come in Frobenius-swapped pairs.
   - A quick test before the receipt used the right orders (all the same order) and was discarded.
+
+### 2026-12-14 — the Deuring door (Tom: "Yes, Deuring door", "is that not already there?"; `intake/raw/plans_2026-12-14/ogg_shtuka/NOTES.md` §5)
+
+- READING: most of Deuring is in the record.
+  - Every maximal order is a supersingular endomorphism ring: the FLT input statement, imported as a statement.
+  - The class set ≃ the supersingular places at level 1: the FLT input statement.
+  - Frobenius on places is the Frobenius twist of the curve: proved.
+  - Čerednik–Drinfeld: proved.
+  - Not there: Deuring's Frobenius criterion, and the other half (every supersingular ring is a maximal order).
+- LEAN (`OggDeuring.lean`, 4 theorems, standard axioms): `OggRings` follows from Ogg on the curves, Deuring's Frobenius
+  criterion, the record's Deuring statement and the other half (`oggRings_of_deuring`). The Frobenius twist raises `j` to
+  the `p` (`j_frobeniusTwist`).

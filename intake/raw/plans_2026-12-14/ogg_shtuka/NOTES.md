@@ -7,9 +7,11 @@ Tom:
   methods now"
 - "the rings"
 
-**The Lean.** In the tree at `Vendor/Whole/Dec14/OggShtuka/`: `OggShtuka.lean` (12 theorems) and `OggRings.lean`
-(Tom: "put the rings in lean"; 8 theorems), namespace `RH.OggShtuka`, all on the standard axioms (`Axioms.lean`,
-`axioms.out`; `monsterOrder_eq` uses `propext` only).
+**The Lean.** In the tree at `Vendor/Whole/Dec14/OggShtuka/`, namespace `RH.OggShtuka`, 24 theorems, all on the standard
+axioms (`Axioms.lean`, `axioms.out`; `monsterOrder_eq` uses `propext` only):
+- `OggShtuka.lean` (12 theorems);
+- `OggRings.lean` (Tom: "put the rings in lean"; 8 theorems);
+- `OggDeuring.lean` (Tom: "Yes, Deuring door", "is that not already there?"; 4 theorems).
 
 **The receipts.**
 - `compute/receipts/2026-12-14_ogg_shtuka`: the flip on the supersingular `j`, every prime `≤ 9999`.
@@ -86,12 +88,40 @@ pairs `j, j^p`.
   - `DeuringFrobenius`: the factorisation of a degree-`p` endomorphism through Frobenius; no isogeny theory in the
     tree.
 - **Frobenius as an involution of the supersingular places**: every supersingular `j` lies in `𝔽_{p²}`.
-- **The flip and the rings meet only through the Monster list** (`flipTrivial_iff_rings`). A direct door needs the
-  Deuring correspondence:
-  - every supersingular place carries a curve with `θ` onto a maximal order;
-  - every maximal order arises that way.
-
-  The Čerednik–Drinfeld theorem in the tree assumes one such curve (`X₁`, `θ₁`) and matches the class set.
+- **The flip and the rings meet through the Monster list** (`flipTrivial_iff_rings`). `OggRings` itself now follows
+  from Ogg on the curves through Deuring (§5). What is left between the shtuka's places and the curves at level 1: every
+  supersingular place is the moduli place of a supersingular curve, and the place determines `j`.
 - **Level `N`.** The flip lemmas hold at every level (`Tp_eq_one_iff`, `exists_flipOdd_iff`). What the odd sector counts at
   level `N > 1` (the `p`-new forms of level `pN` with `w_p = +1`, through Ribet's character group) was not measured.
 
+## 5. The Deuring door (`OggDeuring.lean`)
+
+Tom: "Yes, Deuring door", "is that not already there?". Most of Deuring is already in the record:
+
+| piece | where | status |
+|---|---|---|
+| every maximal order of `B_{p,∞}` is the endomorphism ring of a supersingular curve | `RHIntake.FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder` | the statement; the FLT tree proves it, and the record imports the statement (used as `hDeuring` in `brandt_ramanujan_of_flt`) |
+| the class set of a maximal order ≃ the supersingular places at level 1, kernel ideals matched | `RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` | the statement |
+| Frobenius on the places of level `N` sends the place of `(W, C)` to the place of the twist `(W^{(p)}, C^{(p)})` | `ModularCurve.frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius` | proved, in the tree |
+| the Frobenius matrix on the places is the class-set Hecke matrix at `p` | `RH.GluedGenus.frob_eq_heckeAt_brandtGenus_vendored` (Čerednik–Drinfeld) | proved |
+| Frobenius's kernel ideal is `{x ∈ Λ : p ∣ nrd x}` | `CerednikDrinfeld.image_kernelIdealSet_ratPointHom_frobenius_eq_setOf_padicValRat_nrd` | proved |
+
+Not in the record:
+- Deuring's Frobenius criterion (`DeuringFrobenius`: `j^p = j` iff the endomorphism ring contains `√−p`);
+- the other half of Deuring (`DeuringEnd`: every supersingular curve's ring is a maximal order of `B_{p,∞}`).
+
+`OggDeuring.lean` uses the record's statement as it is (`DeuringEvery` is its abbreviation):
+
+| Lean | statement |
+|---|---|
+| `OggCurves` (node) | over `𝔽̄_p`, every supersingular curve has `j^p = j` iff `p ∈ monsterPrimes` (Ogg's classical form) |
+| `DeuringEnd` (node) | every supersingular curve's endomorphism ring is matched onto a maximal order of the definite algebra ramified at `p` |
+| `j_frobeniusTwist` | `j(W^{(p)}) = j(W)^p`: the twist that the FLT tree's Frobenius on places applies |
+| `containsSqrtNeg_of_monster` | `OggCurves`, `DeuringFrobenius`, `DeuringEvery`: at a Monster prime every maximal order contains `√−p` |
+| `monster_of_containsSqrtNeg` | `OggCurves`, `DeuringFrobenius`, `DeuringEnd`: if every maximal order contains `√−p`, `p` is a Monster prime |
+| `oggRings_of_deuring` | the four give `OggRings`: Ogg in the rings is Ogg on the curves, through Deuring |
+
+So `OggRings` is no longer an input of its own. It rests on:
+- Ogg's classical statement;
+- the record's Deuring statement;
+- two pieces of Deuring the tree lacks.

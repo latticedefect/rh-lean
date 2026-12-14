@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec14.OggShtuka.OggShtuka
 import Vendor.Whole.Dec14.OggShtuka.OggRings
+import Vendor.Whole.Dec14.OggShtuka.OggDeuring
 
 #print axioms RH.OggShtuka.Tp_eq
 #print axioms RH.OggShtuka.Tp_apply
@@ -21,3 +22,7 @@ import Vendor.Whole.Dec14.OggShtuka.OggRings
 #print axioms RH.OggShtuka.ogg_rings_not_monster
 #print axioms RH.OggShtuka.ogg_rings_curve
 #print axioms RH.OggShtuka.flipTrivial_iff_rings
+#print axioms RH.OggShtuka.j_frobeniusTwist
+#print axioms RH.OggShtuka.containsSqrtNeg_of_monster
+#print axioms RH.OggShtuka.monster_of_containsSqrtNeg
+#print axioms RH.OggShtuka.oggRings_of_deuring
