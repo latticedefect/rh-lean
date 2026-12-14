@@ -14,7 +14,8 @@ integer.
 - It also applies OpenAI's own definitions from the port: `Primes.Band.Fundamental`, `Primes.Scale`,
   `BoseMeasure.axis`, `tail`, `potential` (`Pressure/Measure/Hyperbolic.lean`), and `LocalData` (`Pressure/Tag/Data.lean`).
 - The numeric ties are in the receipts `compute/receipts/2026-12-14_tensor_physics`,
-  `compute/receipts/2026-12-14_tag_pressure` (both POSITIVE) and `compute/receipts/2026-12-14_multi_tag` (PARTIAL).
+  `compute/receipts/2026-12-14_tag_pressure` (both POSITIVE), `compute/receipts/2026-12-14_multi_tag` (PARTIAL) and
+  `compute/receipts/2026-12-14_deep_occupation` (POSITIVE).
 
 Each tie below is marked **proved** (a Lean theorem), **measured** (a receipt) or **reading** (not tested).
 
@@ -99,6 +100,14 @@ charge `β_p/t = λ(p−1)/p² log p` per marker degree and stay below the geome
   one-tag slope to six digits.
   - At `p = 2, 3` with few quanta it still passes the `n`-tag test, because there `d/(p−1) ≥ n d d_p` for
     `n ≤ p²/(p−1)²`.
+  - **At depth it fails** (Tom: "run the deep occupation test at p = 2, 3"; receipt `2026-12-14_deep_occupation`), for
+    `a` down to 0.001 and `⟨d⟩` up to 364. It fails wherever its slope is below `n d_p`: `(2, 3)` at 13/18 points,
+    `(3, 2)` at 10/18, `(3, 3)` at 10/18, `(3, 4)` at 18/18.
+    - The failures begin at `⟨d⟩` of order `p`, as soon as degrees `≥ p` are occupied.
+    - The excess reaches 0.81, 0.50, 0.54 and 1.10.
+    - It passes at `(2, 2)` and `(2, 4)`, where `θ^{2^j}` has slope exactly `2^j d_p`.
+    - It stays below the one-tag pressure at all 144 points, and the separated product stays below `G(a + nμ_p)` at all
+      144.
   - Powering the phase by a multiple of `p` is not the paper's multiple-of-`p` rule (slope `0.34 < 3 d_p` at `p = 3`).
 - **Measured, the cap:** `m d_p < 1` at every `X = 10⁴ … 10⁸` (about `0.8/√X`).
 - **Reading.** Tags add only for separated factors. This is the pressure form of the paper's `F(X) = 1 + pX + X²` lesson

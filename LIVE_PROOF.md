@@ -5191,3 +5191,19 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
       `n ≤ p²/(p−1)²`; its slope still gives one tag;
     - powering the phase by a multiple of `p` does not give slope `≥ 1` (`0.34 < 3 d_p` at `p = 3`). It is not the
       paper's multiple-of-`p` rule, which concerns a signal in `pR`.
+
+### 2026-12-14 — deep occupation at p = 2, 3 (Tom: "run the deep occupation test at p = 2, 3"; receipt `compute/receipts/2026-12-14_deep_occupation`)
+
+- TEST + NEG (2026-12-14, `compute/sage/deep_occupation/`, POSITIVE):
+  - **The shortcut fails at depth.** At depth (`a` down to 0.001, `λ` down to 0.01, `⟨d⟩` up to 364), one phase raised
+    to the `n`-th power (`θ^n`) fails the `n`-tag test wherever its slope is below `n d_p`. It fails at 13/18 points at
+    `(p, n) = (2, 3)`, 10/18 at `(3, 2)`, 10/18 at `(3, 3)` and 18/18 at `(3, 4)`, with excess up to 0.81, 0.50, 0.54
+    and 1.10.
+  - **Where it passes.** `(2, 2)` and `(2, 4)` pass at every depth: there `θ^{2^j}` has slope exactly `2^j d_p`.
+  - **Everywhere else it is one tag.** The shortcut stays below the one-tag pressure, and the separated product below
+    `G(a + nμ_p)`, at all 144 points.
+  - **Dwork's slope is reached** to `6·10⁻⁵` at depth (`K ≈ 2·10⁴`).
+  - This settles `multi_tag`'s low-occupation passes at `p = 2, 3`: they were the shallow grid.
+  - **NEG** (two details of the hypothesis):
+    - the failures begin at `⟨d⟩` of order `p` (2.4–2.7 at `p = 2`, below 7.1 at `p = 3`), not "well above `p²`";
+    - the excess settles at `λ ≥ 0.1`, but is still rising at `λ = 0.01`.
