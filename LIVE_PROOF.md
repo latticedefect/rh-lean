@@ -5253,3 +5253,18 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
     `ℚ(√-D)`, and his base change cannot start there. His traces are approximate at most Frobenii, exact only as roots at
     spherical places. The shtuka does not need it: `DeligneDelta ℓ` weaves rank 16.
   - Gross–Koblitz in Lean (no p-adic `Γ` in Mathlib).
+
+### 2026-12-14 — the Hecke angle law against Wilson beyond spin ½ (Tom: "Put it all in"; receipt `compute/receipts/2026-12-14_hecke_angle_law`)
+
+- TEST + NEG (2026-12-14, `compute/sage/hecke_angle_law/`, NEGATIVE): the one-link Wilson law at β*(q) (`r1(β*) = sech η`)
+  equals the Hecke edge `(k + 1)/B_k(η)` at spin ½ only, by construction. At every q = 2, 3, 5, 7 and k = 2..6 it is below,
+  by −0.28 % (q = 2, k = 2) to −75 % (q = 7, k = 6). The Hecke angle law is SU(2) Haar with one adjoint letter
+  (`RH.HeckeAngleLaw`), not a Wilson law (`plancherel_ne_wilson`).
+
+### 2026-12-14 — the lepton mass ratios against invariant gaps (Tom: "test the invariant gaps for the lepton mass ratios"; receipt `compute/receipts/2026-12-14_lepton_invariant_gaps`)
+
+- TEST + NEG (2026-12-14, `compute/sage/lepton_invariant_gaps/`, NEGATIVE): at the thesis's levels (e 197, μ 263, τ 349),
+  216 fixed rules (six statistics of the gaps `q + 1 − λ` of `T_q`, q = 2, 3, powers ±½, ±1, ±2) give no lepton ratio within
+  1 %; the null over all prime levels in [101, 601] expects 0.015 chance hits. The rank-24 over rank-16 spectral gap is
+  `(1 + p¹¹ + τ(p))/(1 + p + p² + p³)` (135 at p = 2, 4435 at p = 3), no lepton ratio. Structural: under Ramanujan every gap
+  at q lies in `[(√q − 1)², (√q + 1)²]`, so two gaps differ by at most `coth²(η/2)` (34 at q = 2), below mμ/mₑ = 207.

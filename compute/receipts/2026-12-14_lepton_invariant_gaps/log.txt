@@ -1,0 +1,28 @@
+level 197 (e) q=2: h-1=16  min=0.728961  max=5.62911  mean=3.125  geomean=2.57762  prod=3.7975e+06  min_norm=0.242987
+level 197 (e) q=3: h-1=16  min=0.587791  max=7.3519  mean=3.875  geomean=3.17357  prod=1.0587e+08  min_norm=0.146948
+level 263 (mu) q=2: h-1=22  min=0.497368  max=5.57077  mean=3.04545  geomean=2.41368  prod=2.62388e+08  min_norm=0.165789
+level 263 (mu) q=3: h-1=22  min=0.725771  max=7.21963  mean=3.90909  geomean=3.23193  prod=1.61493e+11  min_norm=0.181443
+level 349 (tau) q=2: h-1=28  min=0.202573  max=5.6007  mean=3  geomean=2.34488  prod=2.30884e+10  min_norm=0.0675244
+level 349 (tau) q=3: h-1=28  min=0.877818  max=7.29989  mean=4  geomean=3.39708  prod=7.42941e+14  min_norm=0.219455
+
+Family A at the thesis's levels: R = (S(heavy)/S(light))^k
+  closest to mu/e = 206.768283: q=2 prod k=1.0: 69.0949 (off -66.583%)
+  closest to tau/e = 3477.23: q=3 prod k=0.5: 2649.05 (off -23.817%)
+  closest to tau/mu = 16.817: q=2 prod k=0.5: 9.38047 (off -44.220%)
+  hits at 1%: []
+  hits at 0.1%: []
+  rules hitting mu/e and tau/e together at 1%: []
+
+Null: the same rules on all prime levels in [101, 601]
+  85 prime levels, 7140 ordered pairs
+  expected chance hits over the 216 comparisons: 0.015 at 1%, 0.0022 at 0.1%
+  observed at the thesis's levels: 0 at 1%, 0 at 0.1%
+  joint chance rate (one rule, a random triple, both mu/e and tau/e at 1%): 0.0000%
+
+Family B: spectral gaps of the rank-16 and rank-24 genera
+  p=2: g16=31095  g24=4197825  g24/g16=135
+    closest: tau/mu k=0.5 -> 11.619 (target 16.817)
+  p=3: g16=7075840  g24=31381350400  g24/g16=4435
+    closest: tau/e k=1.0 -> 4435 (target 3477.23)
+
+wall time 19.8 s
