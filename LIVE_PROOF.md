@@ -5154,3 +5154,22 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   - **The digit.** `b^m = b` in `ZMod q` (`scale_digit_frobenius`).
   - Untested readings: tags as chemical potentials; Dwork on the sinh side of the Frobenius pair, `FrobTorus` on the
     cosh side. The pressure with tags was not computed.
+
+### 2026-12-14 — the pressure with tags and the chemical potentials (Tom: "compute the pressure with tags and the chemical potentials"; receipt `compute/receipts/2026-12-14_tag_pressure`)
+
+- TEST (2026-12-14, `compute/sage/tag_pressure/`, POSITIVE), with four more theorems in `RH.TensorPhysics` (19 in all,
+  standard axioms):
+  - **A tag is a chemical potential.** On one Bose mode, local valuations `v d ≥ κ d` put the local pressure below
+    OpenAI's `potential t (a + λκ)` (`local_le_shifted`).
+  - **The saving is the chemical potential times the Bose occupation** `tail` (`saving_bounds`).
+  - **The Boltzmann bound.** If `k R ≤ log C(ℓ, k)` then `k/ℓ ≤ e^{1−R}` (`boltzmann_fraction`).
+  - **Measured:**
+    - Dwork's slope `(p−1)/p²` is sharp along `k = p^j`; at the printed points `v(λ_{p^j}) = p^j(p−1)/p² + 1/(p−1)`.
+    - One wire with one Dwork tag keeps its exact local pressure below the shifted geometric pressure at all 72 grid
+      points.
+    - At band primes the effective chemical potential is exactly `λ log p/(p−1)`, `p²/(p−1)²` above the certified
+      `μ_p`; `μ_p` is the deep-occupation limit. The saving is `μ_eff × occupation` to the printed digits.
+    - At the real band primes (`q = 3`, `X = 10⁴ … 10⁸`) each prime carries `m(p−1)/p² log p`, which sums to `mS`. The
+      net against the archimedean energy is `R = −2.86, −2.96, −2.24, −2.15, −2.37`, so `e^{1−R} = 23–52` constrains
+      nothing at the true primes.
+  - Not computed: multi-tag local pressure, OpenAI's actual multi-clause Bose systems, the exchange term.

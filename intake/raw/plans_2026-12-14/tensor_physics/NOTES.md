@@ -6,14 +6,15 @@ integer.
 
 **Where things are.**
 - Lean: `Vendor/Whole/Dec14/TensorPhysics/TensorPhysics.lean`, module `Vendor.Whole.Dec14.TensorPhysics.TensorPhysics`,
-  namespace `RH.TensorPhysics`. 15 theorems, all on `[propext, Classical.choice, Quot.sound]` (`Axioms.lean`,
+  namespace `RH.TensorPhysics`. 19 theorems, all on `[propext, Classical.choice, Quot.sound]` (`Axioms.lean`,
   `axioms.out`), built as its own target in 2 s.
 - It applies, unchanged, the record's `RH.BoostRotation` (`rapidity`, `sinh_rapidity`, `vacuum_eq`, `kappa_eq_sech_sq`,
   `rapidity_pow`) and `RH.OpenAIERH.Tensor` (`DoublingChain`: `kerrRp`, `kerrRm`, `rungMass`, `rungSpin`,
   `rung_horizons`).
 - It also applies OpenAI's own definitions from the port: `Primes.Band.Fundamental`, `Primes.Scale`,
   `BoseMeasure.axis`, `tail`, `potential` (`Pressure/Measure/Hyperbolic.lean`), and `LocalData` (`Pressure/Tag/Data.lean`).
-- The numeric ties are in the receipt `compute/receipts/2026-12-14_tensor_physics` (POSITIVE).
+- The numeric ties are in the receipts `compute/receipts/2026-12-14_tensor_physics` and
+  `compute/receipts/2026-12-14_tag_pressure` (both POSITIVE).
 
 Each tie below is marked **proved** (a Lean theorem), **measured** (a receipt) or **reading** (not tested).
 
@@ -62,8 +63,30 @@ OpenAI's upper bound runs on a pressure, a free energy per copy over tensor powe
 - `fermion_eq_bose_sub`: the record's fermionic primon factor `1 + q^{−s}` (`RH.Thesis.PrimonGasLeeYang`, whose finite
   gas has its zeros on `Re s = 0`) is the difference of two Bose potentials, at temperatures `1/s` and `1/(2s)`.
 
-**Reading.** A tag lowers each power's energy by `d_p log p` at every band prime, which is a chemical potential. The
-pressure itself, with tags, was not computed.
+**The pressure with tags, computed** (Tom: "compute the pressure with tags and the chemical potentials"; receipt
+`2026-12-14_tag_pressure`). A tag is a chemical potential: their Theorem r:tagpressure lets the local pressure carry a
+charge `β_p/t = λ(p−1)/p² log p` per marker degree and stay below the geometric pressure.
+
+- **Proved:**
+  - `local_le_shifted`: on one Bose mode with local valuations `v d ≥ κ d`, the local pressure is at most their
+    `potential t (a + λκ)`, the geometric pressure with chemical potential `λκ`.
+  - `saving_bounds`: the saving `potential t a − potential t (a + μ)` lies between `μ·tail t (a + μ)` and
+    `μ·tail t a`, the chemical potential times the Bose occupation (with `tail_antitone`).
+  - `boltzmann_fraction`: if the net chemical potential `R` per quantum must be paid by the binomial entropy,
+    `k R ≤ log C(ℓ, k)`, then `k/ℓ ≤ e^{1−R}`.
+- **Measured:**
+  - Dwork's slope `(p−1)/p²` is sharp: `min v(λ_k)/k` falls toward it along `k = p^j` and stays above it. At the printed
+    points, `v(λ_{p^j}) = p^j (p−1)/p² + 1/(p−1)`.
+  - In one wire with one Dwork tag, the exact local pressure stays below the geometric pressure with the tag's chemical
+    potential at all 72 grid points.
+  - At band primes (1009, 10007) it is exactly geometric at `μ = λ log p/(p−1)`, larger than the certified `μ_p` by
+    `p²/(p−1)²`. The certified `μ_p` is the deep-occupation limit (small `p`, small `a`).
+  - The saving is `μ_eff·n̄` to the printed digits at band primes.
+  - At the real band primes each prime carries `m(p−1)/p² log p`, which sums to `mS`. The net `R = mS − (m + A) log 3`
+    is `−2.15 … −2.96` for `X = 10⁴ … 10⁸`, so the Boltzmann bound `e^{1−R}` (23–52) puts no constraint on the output's
+    powers at the true primes.
+- **Reading.** RH failing would mean `R ≥ m^ξ/2 > 0`: the tags' chemical potential outweighs the archimedean energy, and
+  the output's quanta are pushed out to a Boltzmann fraction `e^{1−R}` of the degree.
 
 ## 4. Dwork's root sits on the split side of the Frobenius pair
 
@@ -98,8 +121,10 @@ on the split torus `p − 1` (the sinh side). Both are the same Frobenius pair.
 
 - No door. These are joins between Tom's physics objects and OpenAI's definitions; nothing here applies them to a root
   (`dag/backlog.tsv`).
-- The pressure with tags was not computed, and no tensor price on a three-site tensor was computed.
-- Ties 4 and 5 in their "Reading" parts are not tested.
+- The pressure was computed for one wire with one Dwork tag only. Not computed: a multi-tag local pressure, OpenAI's
+  actual Bose systems (masks with several clauses), the `O(t^{−1} log t)` exchange term, and any tensor price on a
+  three-site tensor.
+- Ties 3, 4 and 5 in their "Reading" parts are not tested.
 - The Kerr rung here is `DoublingChain`'s. `KerrComplexTime` was not used; `FrobTorus` and `ShtukaRungs` were used
   through their statements and `dag/STATE.md`, not reread line by line. Of OpenAI's `Pressure/*` only `Measure/Defs`, `Measure/Hyperbolic`, `Measure/Hinge` and
   `Tag/Data`, `Tag/Dwork` were read.

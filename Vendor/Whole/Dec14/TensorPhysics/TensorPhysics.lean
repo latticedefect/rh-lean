@@ -217,4 +217,100 @@ theorem scale_digit_frobenius {q : ℕ} [Fact q.Prime] {P : ScaleParams} (s : Sc
   rw [s.m_pow]
   exact ZMod.pow_card_pow (p := q) b
 
+/-! ## The pressure with tags: chemical potentials -/
+
+/-- OpenAI's Bose occupation `tail t x = 1/(t(e^{x/t} − 1))` decreases in the energy `x > 0`. -/
+theorem tail_antitone {t : ℝ} (ht : 0 < t) {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) : tail t y ≤ tail t x := by
+  unfold tail
+  have h1 : 0 < Real.exp (x / t) - 1 := sub_pos.mpr (Real.one_lt_exp_iff.mpr (div_pos hx ht))
+  have h2 : Real.exp (x / t) ≤ Real.exp (y / t) := Real.exp_le_exp.mpr (div_le_div_of_nonneg_right hxy ht.le)
+  have h3 : Real.exp (x / t) - 1 ≤ Real.exp (y / t) - 1 := by linarith
+  have h4 : 1 / (Real.exp (y / t) - 1) ≤ 1 / (Real.exp (x / t) - 1) := one_div_le_one_div_of_le h1 h3
+  exact div_le_div_of_nonneg_right h4 ht.le
+
+/-- The saving from a chemical potential (the gain law in Bose form): raising the energy per quantum of one Bose mode
+from `a` to `a + μ` lowers OpenAI's potential by between `μ·tail(a + μ)` and `μ·tail(a)`, the chemical potential times
+the Bose occupation. A tag-`n` mask's lowering `nβ_p` is such a `μ` (paper, Theorem r:tagpressure). -/
+theorem saving_bounds {t a μ : ℝ} (ht : 0 < t) (ha : 0 < a) (hμ : 0 ≤ μ) :
+    μ * tail t (a + μ) ≤ potential t a - potential t (a + μ) ∧
+      potential t a - potential t (a + μ) ≤ μ * tail t a := by
+  rcases hμ.eq_or_lt with h0 | hpos
+  · subst h0; simp
+  have hab : a < a + μ := by linarith
+  have hd : ∀ x ∈ Set.Icc a (a + μ), HasDerivAt (fun x => -potential t x) (tail t x) x :=
+    fun x hx => BoseMeasure.hasDerivAt_neg_potential ht (lt_of_lt_of_le ha hx.1)
+  have hcont : ContinuousOn (fun x => -potential t x) (Set.Icc a (a + μ)) :=
+    fun x hx => (hd x hx).continuousAt.continuousWithinAt
+  obtain ⟨c, hc, hslope⟩ := exists_hasDerivAt_eq_slope (fun x => -potential t x) (tail t) hab hcont
+    (fun x hx => hd x (Set.Ioo_subset_Icc_self hx))
+  have hc0 : 0 < c := lt_trans ha hc.1
+  have hμ0 : μ ≠ 0 := hpos.ne'
+  have heq : potential t a - potential t (a + μ) = μ * tail t c := by
+    rw [hslope, show a + μ - a = μ by ring]
+    field_simp
+    ring
+  rw [heq]
+  exact ⟨mul_le_mul_of_nonneg_left (tail_antitone ht hc0 hc.2.le) hμ,
+    mul_le_mul_of_nonneg_left (tail_antitone ht ha hc.1.le) hμ⟩
+
+/-- The tag inequality on one Bose mode: if the local price of `d` quanta carries a valuation `v d ≥ κ d` (Dwork's
+`κ = (p − 1)/p² · log p` in log units), the local partition function `Σ_d exp(−(a d + λ v d)/t)` is at most the geometric
+one at the shifted energy `a + λκ`, so the local pressure is at most `potential t (a + λκ)`: the geometric pressure with
+the tag's chemical potential. -/
+theorem local_le_shifted {t a lam κ : ℝ} (ht : 0 < t) (ha : 0 < a) (hlam : 0 ≤ lam) (hκ : 0 ≤ κ) (v : ℕ → ℝ)
+    (hv : ∀ d : ℕ, κ * d ≤ v d) :
+    Summable (fun d : ℕ => Real.exp (-(a * d + lam * v d) / t)) ∧
+      Real.log (∑' d : ℕ, Real.exp (-(a * d + lam * v d) / t)) ≤ potential t (a + lam * κ) := by
+  set r := Real.exp (-((a + lam * κ) / t)) with hr
+  have hr0 : 0 ≤ r := (Real.exp_pos _).le
+  have hr1 : r < 1 := Real.exp_lt_one_iff.mpr (by
+    have : 0 < (a + lam * κ) / t := div_pos (by nlinarith) ht
+    linarith)
+  have hle : ∀ d : ℕ, Real.exp (-(a * d + lam * v d) / t) ≤ r ^ d := by
+    intro d
+    rw [hr, ← Real.exp_nat_mul]
+    apply Real.exp_le_exp.mpr
+    have h1 : lam * (κ * d) ≤ lam * v d := mul_le_mul_of_nonneg_left (hv d) hlam
+    rw [neg_div, mul_neg, neg_le_neg_iff]
+    have : (d : ℝ) * ((a + lam * κ) / t) = (a * d + lam * (κ * d)) / t := by ring
+    rw [this]
+    exact div_le_div_of_nonneg_right (by linarith) ht.le
+  have hsum : Summable (fun d : ℕ => r ^ d) := summable_geometric_of_lt_one hr0 hr1
+  have hS : Summable (fun d : ℕ => Real.exp (-(a * d + lam * v d) / t)) :=
+    Summable.of_nonneg_of_le (fun d => (Real.exp_pos _).le) hle hsum
+  refine ⟨hS, ?_⟩
+  have hpos : 0 < ∑' d : ℕ, Real.exp (-(a * d + lam * v d) / t) :=
+    hS.tsum_pos (fun d => (Real.exp_pos _).le) 0 (Real.exp_pos _)
+  have htot : ∑' d : ℕ, Real.exp (-(a * d + lam * v d) / t) ≤ (1 - r)⁻¹ := by
+    rw [← tsum_geometric_of_lt_one hr0 hr1]
+    exact hS.tsum_le_tsum hle hsum
+  unfold potential
+  rw [← Real.log_inv]
+  exact Real.log_le_log hpos (by simpa [hr] using htot)
+
+/-- The Boltzmann bound behind the arithmetic side (paper, "Summing over the primes"): if `k` of `ℓ` degrees go to the
+output and the net chemical potential `R` per quantum (tags at the band primes minus the archimedean size) must be paid by
+the binomial entropy, `k R ≤ log C(ℓ, k)`, then `k/ℓ ≤ e^{1 − R}`. -/
+theorem boltzmann_fraction {k l : ℕ} (hk : 0 < k) (hkl : k ≤ l) {R : ℝ}
+    (h : (k : ℝ) * R ≤ Real.log (l.choose k)) : (k : ℝ) / l ≤ Real.exp (1 - R) := by
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  have hl0 : (0 : ℝ) < l := by exact_mod_cast hk.trans_le hkl
+  have hf : (0 : ℝ) < k.factorial := by exact_mod_cast Nat.factorial_pos k
+  have hcpos : (0 : ℝ) < l.choose k := by exact_mod_cast Nat.choose_pos hkl
+  have hch : ((l.choose k : ℕ) : ℝ) ≤ (l : ℝ) ^ k / k.factorial := Nat.choose_le_pow_div k l
+  have h1 : Real.log (l.choose k) ≤ k * Real.log l - Real.log k.factorial := by
+    have := Real.log_le_log hcpos hch
+    rwa [Real.log_div (pow_pos hl0 k).ne' hf.ne', Real.log_pow] at this
+  have h2 : k * Real.log k - Real.log k.factorial ≤ k := by
+    have hfac : (k : ℝ) ^ k / k.factorial ≤ Real.exp k := Real.pow_div_factorial_le_exp (k : ℝ) hk0.le k
+    have := Real.log_le_log (div_pos (pow_pos hk0 k) hf) hfac
+    rwa [Real.log_div (pow_pos hk0 k).ne' hf.ne', Real.log_pow, Real.log_exp] at this
+  have hR : R ≤ 1 + Real.log l - Real.log k := by
+    have h3 : (k : ℝ) * R ≤ k * (1 + Real.log l - Real.log k) := by nlinarith
+    exact le_of_mul_le_mul_left h3 hk0
+  rw [div_le_iff₀ hl0]
+  calc (k : ℝ) = Real.exp (Real.log k) := (Real.exp_log hk0).symm
+    _ ≤ Real.exp (1 - R + Real.log l) := Real.exp_le_exp.mpr (by linarith)
+    _ = Real.exp (1 - R) * l := by rw [Real.exp_add, Real.exp_log hl0]
+
 end RH.TensorPhysics
