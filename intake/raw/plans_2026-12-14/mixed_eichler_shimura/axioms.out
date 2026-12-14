@@ -17,3 +17,5 @@
 'RH.MixedEichlerShimura.roots_kroneckerFibre_map' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MixedEichlerShimura.map_residue_kroneckerFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MixedEichlerShimura.roots_kroneckerFibre_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.mapDomain_heckeDivBar_of_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.heckeCongruence_pic0' depends on axioms: [propext, Classical.choice, Quot.sound]

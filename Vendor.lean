@@ -3299,6 +3299,7 @@ import Vendor.Whole.Dec14.LucasDiophantine.LucasDiophantine
 import Vendor.Whole.Dec14.MassCongruence.MassCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
+import Vendor.Whole.Dec14.MixedEichlerShimura.PicCongruence
 import Vendor.Whole.Dec14.OggShtuka.OggAtkinLehner
 import Vendor.Whole.Dec14.OggShtuka.OggFrobCD
 import Vendor.Whole.Dec14.OggShtuka.OggFrobInvolution

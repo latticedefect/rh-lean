@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
+import Vendor.Whole.Dec14.MixedEichlerShimura.PicCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 
 #print axioms RH.MixedEichlerShimura.sp_smul_of_heckeGen
@@ -16,3 +17,5 @@ import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 #print axioms RH.MixedEichlerShimura.roots_kroneckerFibre_map
 #print axioms RH.MixedEichlerShimura.map_residue_kroneckerFibre
 #print axioms RH.MixedEichlerShimura.roots_kroneckerFibre_residue
+#print axioms RH.MixedEichlerShimura.mapDomain_heckeDivBar_of_places
+#print axioms RH.MixedEichlerShimura.heckeCongruence_pic0
