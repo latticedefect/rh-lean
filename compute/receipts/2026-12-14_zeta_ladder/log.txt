@@ -1,0 +1,70 @@
+Lean tables: bTable has 101 entries, zetaNumTable has 50
+zeta(-1) = -1/12   mpmath -0.08333333333333333333333333   rel err 0.0
+zeta(-3) = 1/120   mpmath 0.008333333333333333333333333   rel err 0.0
+zeta(-5) = -1/252   mpmath -0.003968253968253968253968254   rel err 0.0
+zeta(-7) = 1/240   mpmath 0.004166666666666666666666667   rel err 0.0
+zeta(-9) = -1/132   mpmath -0.007575757575757575757575758   rel err 0.0
+zeta(-11) = 691/32760   mpmath 0.0210927960927960927960928   rel err 0.0
+zeta(-13) = -1/12   mpmath -0.08333333333333333333333333   rel err 0.0
+zeta(-15) = 3617/8160   mpmath 0.4432598039215686274509804   rel err 0.0
+zeta(-17) = -43867/14364   mpmath -3.053954330270119743803954   rel err 0.0
+zeta(-19) = 174611/6600   mpmath 26.45621212121212121212121   rel err 0.0
+zeta(-21) = -77683/276   mpmath -281.460144927536231884058   rel err 0.0
+zeta(-23) = 236364091/65520   mpmath 3607.510546398046398046398   rel err 0.0
+k = 12: numerator of zeta(1-k) = 691 = 691
+k = 16: numerator of zeta(1-k) = 3617 = 3617
+k = 18: numerator of zeta(1-k) = -43867 = -1 * 43867
+k = 20: numerator of zeta(1-k) = 174611 = 283 * 617
+k = 22: numerator of zeta(1-k) = -77683 = -1 * 131 * 593
+k = 24: numerator of zeta(1-k) = 236364091 = 103 * 2294797
+k = 26: numerator of zeta(1-k) = -657931 = -1 * 657931
+k = 28: numerator of zeta(1-k) = 3392780147 = 9349 * 362903
+k = 30: numerator of zeta(1-k) = -1723168255201 = -1 * 1721 * 1001259881
+k = 32: numerator of zeta(1-k) = 7709321041217 = 37 * 683 * 305065927
+k = 34: numerator of zeta(1-k) = -151628697551 = -1 * 151628697551
+k = 36: numerator of zeta(1-k) = 26315271553053477373 = 26315271553053477373
+k = 38: numerator of zeta(1-k) = -154210205991661 = -1 * 154210205991661
+k = 40: numerator of zeta(1-k) = 261082718496449122051 = 137616929 * 1897170067619
+k = 42: numerator of zeta(1-k) = -1520097643918070802691 = -1 * 1520097643918070802691
+k = 44: numerator of zeta(1-k) = 2530297234481911294093 = 59 * 8089 * 2947939 * 1798482437
+k = 46: numerator of zeta(1-k) = -25932657025822267968607 = -1 * 383799511 * 67568238839737
+k = 48: numerator of zeta(1-k) = 5609403368997817686249127547 = 653 * 56039 * 153289748932447906241
+k = 50: numerator of zeta(1-k) = -19802288209643185928499101 = -1 * 417202699 * 47464429777438199
+k = 52: numerator of zeta(1-k) = 61628132164268458257532691681 = 577 * 58741 * 401029177 * 4534045619429
+k = 54: numerator of zeta(1-k) = -29149963634884862421418123812691 = -1 * 39409 * 660183281 * 1120412849144121779
+k = 56: numerator of zeta(1-k) = 354198989901889536240773677094747 = 113161 * 163979 * 19088082706840550550313
+k = 58: numerator of zeta(1-k) = -2913228046513104891794716413587449 = -1 * 67 * 186707 * 6235242049 * 37349583369104129
+k = 60: numerator of zeta(1-k) = 1215233140483755572040304994079820246041491 = 2003 * 5549927 * 109317926249509865753025015237911
+k = 24: dim 2, charpoly(T_2) at 1 + 2^23 = 3^5 * 5^2 * 7^2 * 103 * 2294797; primes of N_k dividing it: [103, 2294797]
+k = 26: dim 1, charpoly(T_2) at 1 + 2^25 = 3 * 17 * 657931; primes of N_k dividing it: [657931]
+k = 28: dim 2, charpoly(T_2) at 1 + 2^27 = 3^4 * 5 * 7 * 1873 * 9349 * 362903; primes of N_k dividing it: [9349, 362903]
+k = 30: dim 2, charpoly(T_2) at 1 + 2^29 = 3^4 * 5 * 7 * 59 * 1721 * 1001259881; primes of N_k dividing it: [1721, 1001259881]
+k = 32: dim 2, charpoly(T_2) at 1 + 2^31 = 3^4 * 5 * 7 * 37 * 211 * 683 * 305065927; primes of N_k dividing it: [37, 683, 305065927]
+check (a) bTable = B'_0..B'_100 (Sage): True
+check (a) zetaNumTable = numerators of zeta(1-k), k = 2..100 even: True
+check (b) zetaNeg_values, k = 2..32: True
+check (b) riemannZeta_neg_odd_values within 1e-50: True
+check (c) regular rungs to 2000 are 2, 4, 6, 8, 10, 14: True
+check (c) abs(B_k) > k for even 18 <= k <= 2000: True
+check (c) 2m 63^(2m) < 2 (2m)! 10^(2m), 9 <= m <= 1000: True
+check (c) the growth inequality fails at m = 8 (so 9 is where it starts): True
+check (g) zeta(1-k) = -1/12 only at k = 2, 14 (k <= 2000): True
+check (d) dim S_k = floor(k/12) - [k = 2 mod 12], even k <= 240: True
+check (d) S_k = 0 iff numerator +-1, even k <= 240: True
+check (e) breaks_primes: numerators k = 12..32 are the stated signed products: True
+check (e) every stated factor is prime: True
+check (f) a_k(2) = tau(2), 216, -528, 456, -288: True
+check (f) breaks_eisenstein_two: 3*691, 9*3617, 3*43867, 3*174611, 27*77683: True
+check (f) Eisenstein congruence at every prime p < 200, k = 12..22: True
+check (f) k = 24..32: every prime of N_k divides charpoly(T_2) at 1 + 2^(k-1): True
+check (g) B_8 = B_4 = -1/30: True
+check (g) 2/zeta(-3) = 240 = 1/zeta(-7); 2/zeta(-7) = 480: True
+check (g) E_4, E_8 q^1 coefficients 240, 480: True
+check (g) E_12 coefficients = (2/zeta(-11)) sigma_11(n), n = 1..4: True
+check (g) 196560 = (2/zeta(-11))(1 + 2^11 - tau(2)) = 3*65520 = 72*2730 = 240*7*9*13: True
+check (g) primes of 196560 = primes of 2730 = den B_12 = {2,3,5,7,13}: True
+check (g) primes p with p-1 | 12 are 2, 3, 5, 7, 13: True
+check (g) den B_k = prod_{p-1 | k} p, even k <= 100: True
+check (g) Siegel mass numerator (rank 24) = 691 N12 N16 N18 N20 N22: True
+check (g) 37 is the smallest irregular prime; 37 divides num B_32: True
+receipt written to compute/receipts/2026-12-14_zeta_ladder (verdict: positive)
