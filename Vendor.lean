@@ -3275,7 +3275,11 @@ import Vendor.Whole.Dec13.RhoDelta.AdmissibleFields
 import Vendor.Whole.Dec13.RhoDelta.Fabric
 import Vendor.Whole.Dec13.ShtukaRungs.ShtukaFamily
 import Vendor.Whole.Dec13.ShtukaRungs.ShtukaRungs
+import Vendor.Whole.Dec14.DoubleCopy.DoubleCopy
+import Vendor.Whole.Dec14.FrobeniusCouplings.FrobeniusCouplings
+import Vendor.Whole.Dec14.HeckeLeeYang.HeckeLeeYang
 import Vendor.Whole.Dec14.HorizonHecke.HorizonHecke
+import Vendor.Whole.Dec14.KerrCFT.KerrCFT
 import Vendor.Whole.Dec14.TensorPhysics.TensorPhysics
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
