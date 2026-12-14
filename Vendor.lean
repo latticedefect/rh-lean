@@ -3291,6 +3291,7 @@ import Vendor.Whole.Dec14.HorizonFreeEnergy.HorizonFreeEnergy
 import Vendor.Whole.Dec14.HorizonHecke.HorizonHecke
 import Vendor.Whole.Dec14.KerrCFT.KerrCFT
 import Vendor.Whole.Dec14.LucasDiophantine.LucasDiophantine
+import Vendor.Whole.Dec14.MassCongruence.MassCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
 import Vendor.Whole.Dec14.OggShtuka.OggAtkinLehner
 import Vendor.Whole.Dec14.OggShtuka.OggFrobCD
