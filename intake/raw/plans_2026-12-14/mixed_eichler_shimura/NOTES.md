@@ -1,0 +1,78 @@
+# mixed_eichler_shimura — Eichler–Shimura in mixed characteristic, on the shtuka's curve (2026-12-14)
+
+Tom: "cna you get all the Eichler–Shimura with everythign now", "we mihgt have to build them all ourselves and mixed
+variaetyies", "the GRH proofs should be built lready", "doesn't levent have statements", "Yes, build it".
+
+**The Lean.** In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/MixedEichlerShimura.lean`, module
+`Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura`, namespace `RH.MixedEichlerShimura`: 6 theorems, 1 definition
+(`SpecialFibreReduction.witness`), 1 structure and 1 node. Every declaration is on `[propext, Classical.choice, Quot.sound]`
+(`Axioms.lean`, `axioms.out`). Built as its own lake target; imports only built modules (`Vendor/FLT`, the unit-64
+statement of `ModularCurve_frobeniusQuadratic_JZero`, `Theorems.Thm_RH_GluedGenus_ramanujan_ssGenus`). Nothing was
+downloaded or copied from outside: the FLT files it uses were already in `Vendor/FLT`.
+
+## What was already in the tree
+
+| piece | where | status |
+|---|---|---|
+| `T_ℓ = Fr + Ver` on `Pic⁰` of the modular curve of level `N` in characteristic `ℓ` | `ModularCurve.heckeFibreGeomLevelPic0_eq_add` (`Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean`) | proved |
+| `Ver ∘ Fr = ℓ` there | `frobeniusPullbackGeomLevelPic0_frobeniusPushforwardGeomLevelPic0` | proved |
+| `Fr² − T_ℓ Fr + ℓ = 0` there (Eichler–Shimura on the special fibre) | `eichlerShimura_special_fibre_pic0_level_of_isCurveOver` | proved |
+| the same relation for a commuting Hecke family whose `T_ℓ` is `Fr + Ver` | `specializationWitnessData_relation_of_commutingFamily` (`Def_ModularCurve_CharLSpecialFibrePic0CommutingFamilyBridge.lean`) | proved |
+| FLT's packaging of the reduction: `IsSpecialization`, `SpecialFibreRelation`, `SpecializationExists` (`Def_HeckeGalois_EichlerShimura.lean`), `SpecializationWitnessData` (`Def_ModularCurve_SpecializationWitness.lean`) | `Vendor/FLT` | definitions only; FLT's proofs from them are not in the tree |
+| Eichler–Shimura on `J₀(N)` over `ℚ̄`, `σ² − T_ℓ σ + ℓ = 0` on `p`-power torsion | `RHIntake.FLTInputs.ModularCurve_frobeniusQuadratic_JZero` | an FLT statement, a hypothesis (`hES`) of `RH.GluedGenus.ramanujan_ssGenus` |
+
+## What this adds
+
+| Lean | statement |
+|---|---|
+| `sp_smul_of_heckeGen` | a map that takes each Hecke generator to `fam.T q` is linear over the whole Hecke algebra (`fam.module`) |
+| `isSpecialization_of_witness` | a `SpecializationWitnessData` gives `IsSpecialization` and `SpecialFibreRelation` |
+| `specializationExists_of_witness` | witnesses at every `A` over every `ℓ ∤ Np` give `SpecializationExists` |
+| `frobeniusQuadratic_of_specializationExists` | **the mixed-characteristic step**: `SpecializationExists ⇒ FrobeniusQuadratic`. Reduce `σ²x − T_ℓ σx + ℓx`; it lands on `F²y − T_ℓ Fy + ℓy = 0`; injectivity on `p`-power torsion gives `0` |
+| `SpecialFibreReduction N p ℓ A` (structure) | the reduction of `J₀(N)` at `A` over `ℓ` to `Pic⁰` of the curve over an algebraically closed `κ` of characteristic `ℓ`: a commuting Hecke family whose `T_ℓ` is `Fr + Ver`, and `sp` commuting with Hecke generators, inertia-invariant, Frobenius to `Fr`, injective on `p`-power torsion |
+| `SpecialFibreReduction.witness` | such a reduction is a `SpecializationWitnessData`, its relation supplied by the proved special-fibre Eichler–Shimura |
+| `JZeroReduction` (node) | `J₀(N)` has a `SpecialFibreReduction` at every place over every `ℓ ∤ Np`, for every `N`, `p` |
+| `frobeniusQuadratic_JZero_of_reduction` | **door**: `JZeroReduction ⇒ ModularCurve_frobeniusQuadratic_JZero` |
+| `ramanujan_ssGenus_of_reduction` | **door on the shtuka**: `RH.GluedGenus.ramanujan_ssGenus` with `hES` replaced by `JZeroReduction` |
+
+So Eichler–Shimura on `J₀(N)` is no longer an outside statement on the shtuka's route: the relation itself is proved, and the
+one open input is the reduction map from characteristic `0` to characteristic `ℓ`.
+
+## Open: `JZeroReduction`, and where it can be filled from
+
+- **FLT's q-expansion reduction** (statements in the tree, hypotheses of `ramanujan_ssGenus`):
+  `ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt` (Frobenius to the curve's Frobenius) and
+  `ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero` (injective on prime-to-`ℓ` torsion) give two of
+  the four clauses, for `J_H` and the q-expansion model of the special fibre (`qExpFrobeniusPushforwardModL`), not for
+  `modularFunctionFieldC κ N`. Joining them needs: `J_H` at `H = ⊤` equals `J₀(N)` (`hField` is the field equality), the
+  q-expansion special fibre equals `modularFunctionFieldC κ N` with the same Frobenius, and Hecke commuting with reduction.
+  With those, `JZeroReduction` would follow from statements `ramanujan_ssGenus` already takes, and `hES` would leave it.
+- **grh-compact's integral models** (`Ports/GrhCompact/Lib/Shimura/`, built): `KernelReduction` (Cartier; finite flat
+  kernels detected on `ℂ`-points), `IntegralModel/ModelExistence` (`exists_model`: integral Kuga–Sato models for
+  `GU(1, n−1)` with Hecke covers), `CongruenceRelation/CongruenceStep` (Wedhorn's congruence relation at a split place,
+  pointwise). These are abelian schemes over valuation rings `V ⊆ ℂ`, not `Pic⁰` of function fields; no map between the two
+  is in the tree.
+- `inertia_comm` is one of the four clauses because FLT's `SpecializationWitnessData` has it; the door to
+  `FrobeniusQuadratic` does not use it.
+
+## Eichler–Shimura already proved in the tree on the unitary side (not wired here)
+
+grh-compact proves the congruence relation for `GU(1, n−1)` at every `n` in mixed characteristic: the field
+`Model.congruence` (`Lib/Shimura/Uniformisation/RiemannFormAdelic.lean`) of the models that `exists_model` produces, and
+`Lib/GaloisRep/Main/SeedRepresentation.lean` (`exists_rep_of_cuspidal_type`) turns it into Galois representations whose
+Frobenius characteristic polynomials are the Hecke polynomials, for forms on definite unitary groups (`StablyUnram E`). That
+is Eichler–Shimura at every dimension. Joining it to the shtuka family (`RH.ShtukaFamily`, `UnitaryHolonomy5040`) is the matter
+seam that `plans_2026-12-14/proof_stitch/NOTES.md` §6 read as not a definitions match (base change from `ℚ(√-D)`, exact
+traces). Not wired here.
+
+## Record read for this pass
+
+`dag/STATE.md` (Weil–Eichler row, kind 5, the glued genus, shtuka_rungs, ogg_shtuka, proof_stitch rows), `dag/ROUTES.md`
+head (generated 2026-12-12, before the GRH port), `dag/graph.jsonl` and `dag/intake_graph.jsonl` (searched for
+`heckeFibreGeomLevelPic0_eq_add`, `ESWeilDatum`, `ramanujan_of_eichler`, `weil_conjectures_curves`, `frobeniusQuadratic`,
+`EichlerShimura`, `eichlerCorrespondence`), `plans_2026-11-16/brandt_ramanujan/NOTES.md`,
+`plans_2026-11-19/flt_ramanujan/NOTES.md` (head), `plans_2026-12-12/openai_erh/NOTES.md` (shtuka section),
+`plans_2026-12-14/grh_full_port/NOTES.md`, the FLT files named above, grh-compact's `Lib/Shimura` file list with
+`CongruenceStep`, `KernelReduction`, `ModelExistence` and the `Model` structure, Alpöge's 41 statements (none is
+Eichler–Shimura). Not read: `RH.EsTower` beyond `ESWeilDatum`, `plans_2026-11-12/weil_eichler_stacks/`, grh-compact's
+`Lib/PadicComparison`.

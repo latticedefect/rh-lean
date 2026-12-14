@@ -201,6 +201,7 @@ AREA_OF_PREFIX = {
     'RH.PrimonAverage': 4,
     'RH.HorizonFreeEnergy': 4, 'RH.HeckeGauge': 4,
     'RH.HorizonHecke': 4, 'RH.KerrCFT': 4, 'RH.DoubleCopy': 4, 'RH.FrobeniusCouplings': 4, 'RH.HeckeAngleLaw': 4, 'RH.Exchange167': 4, 'RH.FabricEntropy': 4, 'RH.HeckeLeeYang': 2,
+    'RH.CodeLadder': 9,
     'RH.CMCorners': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
@@ -208,7 +209,7 @@ AREA_OF_PREFIX = {
     'RH.TreeTrapping': 4,
     # modular forms, CM and FLT data
     'RHIntake.EichlerRam': 5, 'RHIntake.EichlerAll': 5, 'RHIntake.FLTLink': 5, 'RHIntake.BrandtEmbed': 5,
-    'RHIntake.FrSurj': 5, 'HeckeMatch': 5, 'RH.Thesis.Remainder': 5, 'RHIntake.BrandtRamanujan': 5, 'RH.FLTRamanujan': 5,
+    'RHIntake.FrSurj': 5, 'HeckeMatch': 5, 'RH.Thesis.Remainder': 5, 'RHIntake.BrandtRamanujan': 5, 'RH.FLTRamanujan': 5, 'RH.MixedEichlerShimura': 5,
     # Hodge, Gram and Krein-Langer: realisations of the Weil form
     'RH.NaturalHodgeWiring': 6, 'RH.RealisationNoGo': 6, 'RH.TowerLimit': 6, 'RH.TowerLimitRealisation': 6,
     'RH.YMPositivity': 6, 'RH.Thesis.BornHeight': 6, 'RH.GrossKeatingHeight': 6, 'RH.GhostParity': 6,
