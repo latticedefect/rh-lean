@@ -152,6 +152,21 @@ Left in piece 1 at level 1:
   `IsLaurentPlaceReduction` applied to `j − a`, given the divisors `P_a − P_∞` and `P_ā − P_∞` of `j − a` on the two
   sides.
 
+## Piece (c): FLT's place reduction on the `j`-line (`PlaceReduction.lean`, Tom: "Yes, do (c)")
+
+In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/PlaceReduction.lean`: 3 theorems, standard axioms.
+- **`reduction_placeOfJ`**: let `r` be any place reduction (`IsLaurentPlaceReduction`) from the characteristic-`0` model
+  of `X₀(1)` to the `j`-line over the residue field of `A`, and let `a ∈ A`. Then `r (j = a) = (j = ā)`.
+- **Proof.** The divisor clause applied to the integral function `j − a` says
+  `r_*(div(j − a)) = div(j̄ − ā)`. The right side is positive at `j = ā`, because `j̄ − ā` is integral and not a unit
+  there. So some place `P` that `r` sends to `j = ā` has `ord_P(j − a) > 0`, and `eq_placeOfJ` makes `P` the place
+  `j = a`. No full divisor computation is needed. `ord_pos_of_mem_of_inv_not_mem` and `mem_and_inv_not_mem_of_ord_pos`
+  translate between order and membership.
+- **Input.** `HasPrincipalDivisors` on the characteristic-`0` model, as in FLT's own statements.
+
+So at level 1 FLT's reduction of places is the specialization of `j`-values. Piece (b) remains: FLT's `T_ℓ`
+(`heckeDivBar`) of the place `j = a` is the sum of the places `j = b` over the roots of `Φ_ℓ`.
+
 ## Open: `JZeroReduction`, and where it can be filled from
 
 - **FLT's q-expansion reduction** (statements in the tree, hypotheses of `ramanujan_ssGenus`):
