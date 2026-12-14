@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
+import Vendor.Whole.Dec14.MixedEichlerShimura.PlaceReduction
 import Vendor.Whole.Dec14.MixedEichlerShimura.CharZeroModel
 import Vendor.Whole.Dec14.MixedEichlerShimura.LevelOneCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.PicCongruence
@@ -39,3 +40,6 @@ import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 #print axioms RH.MixedEichlerShimura.laurentBaseChange_modularFunctionFieldFull_one
 #print axioms RH.MixedEichlerShimura.jLineEquiv_jBar
 #print axioms RH.MixedEichlerShimura.eq_placeOfJ
+#print axioms RH.MixedEichlerShimura.ord_pos_of_mem_of_inv_not_mem
+#print axioms RH.MixedEichlerShimura.mem_and_inv_not_mem_of_ord_pos
+#print axioms RH.MixedEichlerShimura.reduction_placeOfJ
