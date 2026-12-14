@@ -1,0 +1,241 @@
+== A. Lean closed forms at 50 digits ==
+q = 1: threshold 2 sinh eta = 0.0
+  threshold_eq: 2 sinh eta = (q - 1)/sqrt q                  diff 0.00e+00
+  two_sinh_two_rapidity: 2 sinh 2 eta = (q^2 - 1)/q          diff 0.00e+00
+  root_identity xi=0.01                                      diff 1.21e-51
+  root_value xi=0.01                                         diff 1.21e-51
+  energy_eq_exp xi=0.01                                      diff 0.00e+00
+  bound_state_energy recovers E xi=0.01                      diff 0.00e+00
+  RootEq residual on the Lean bound state xi=0.01            diff 0.00e+00
+  BulkEq residual (r < 60) xi=0.01                           diff 2.67e-51
+  jacobi_eqs residual xi=0.01                                diff 5.35e-51
+  root_identity xi=0.3                                       diff 1.34e-51
+  root_value xi=0.3                                          diff 1.34e-51
+  energy_eq_exp xi=0.3                                       diff 0.00e+00
+  bound_state_energy recovers E xi=0.3                       diff 0.00e+00
+  RootEq residual on the Lean bound state xi=0.3             diff 0.00e+00
+  BulkEq residual (r < 60) xi=0.3                            diff 6.68e-52
+  jacobi_eqs residual xi=0.3                                 diff 5.35e-51
+  root_identity xi=1.7                                       diff 1.07e-50
+  root_value xi=1.7                                          diff 0.00e+00
+  energy_eq_exp xi=1.7                                       diff 1.07e-50
+  bound_state_energy recovers E xi=1.7                       diff 0.00e+00
+  RootEq residual on the Lean bound state xi=1.7             diff 0.00e+00
+  BulkEq residual (r < 60) xi=1.7                            diff 3.34e-52
+  jacobi_eqs residual xi=1.7                                 diff 2.67e-51
+q = 2: threshold 2 sinh eta = 0.707106781187
+  threshold_eq: 2 sinh eta = (q - 1)/sqrt q                  diff 1.34e-51
+  two_sinh_two_rapidity: 2 sinh 2 eta = (q^2 - 1)/q          diff 0.00e+00
+  rootGreen_zero: 1/(2 sinh eta) = sqrt q/(q - 1)            diff 2.67e-51
+  root_identity xi=0.01                                      diff 6.68e-51
+  root_value xi=0.01                                         diff 6.68e-51
+  energy_eq_exp xi=0.01                                      diff 0.00e+00
+  bound_state_energy recovers E xi=0.01                      diff 0.00e+00
+  RootEq residual on the Lean bound state xi=0.01            diff 5.35e-51
+  BulkEq residual (r < 60) xi=0.01                           diff 2.67e-51
+  jacobi_eqs residual xi=0.01                                diff 1.07e-50
+  root_identity xi=0.3                                       diff 5.35e-51
+  root_value xi=0.3                                          diff 5.35e-51
+  energy_eq_exp xi=0.3                                       diff 5.35e-51
+  bound_state_energy recovers E xi=0.3                       diff 0.00e+00
+  RootEq residual on the Lean bound state xi=0.3             diff 5.35e-51
+  BulkEq residual (r < 60) xi=0.3                            diff 2.67e-51
+  jacobi_eqs residual xi=0.3                                 diff 5.35e-51
+  root_identity xi=1.7                                       diff 0.00e+00
+  root_value xi=1.7                                          diff 1.07e-50
+  energy_eq_exp xi=1.7                                       diff 1.07e-50
+  bound_state_energy recovers E xi=1.7                       diff 0.00e+00
+  RootEq residual on the Lean bound state xi=1.7             diff 1.07e-50
+  BulkEq residual (r < 60) xi=1.7                            diff 2.67e-51
+  jacobi_eqs residual xi=1.7                                 diff 1.07e-50
+q = 3: threshold 2 sinh eta = 1.15470053838
+  threshold_eq: 2 sinh eta = (q - 1)/sqrt q                  diff 0.00e+00
+  two_sinh_two_rapidity: 2 sinh 2 eta = (q^2 - 1)/q          diff 5.35e-51
+  rootGreen_zero: 1/(2 sinh eta) = sqrt q/(q - 1)            diff 0.00e+00
+  root_identity xi=0.01                                      diff 0.00e+00
+  root_value xi=0.01                                         diff 0.00e+00
+  energy_eq_exp xi=0.01                                      diff 0.00e+00
+  bound_state_energy recovers E xi=0.01                      diff 0.00e+00
+  RootEq residual on the Lean bound state xi=0.01            diff 0.00e+00
+  BulkEq residual (r < 60) xi=0.01                           diff 6.68e-52
+  jacobi_eqs residual xi=0.01                                diff 5.35e-51
+  root_identity xi=0.3                                       diff 2.67e-51
+  root_value xi=0.3                                          diff 2.67e-51
+  energy_eq_exp xi=0.3                                       diff 0.00e+00
+  bound_state_energy recovers E xi=0.3                       diff 0.00e+00
+  RootEq residual on the Lean bound state xi=0.3             diff 5.35e-51
+  BulkEq residual (r < 60) xi=0.3                            diff 2.67e-51
+  jacobi_eqs residual xi=0.3                                 diff 5.35e-51
+  root_identity xi=1.7                                       diff 2.14e-50
+  root_value xi=1.7                                          diff 2.14e-50
+  energy_eq_exp xi=1.7                                       diff 2.14e-50
+  bound_state_energy recovers E xi=1.7                       diff 2.14e-50
+  RootEq residual on the Lean bound state xi=1.7             diff 2.14e-50
+  BulkEq residual (r < 60) xi=1.7                            diff 2.09e-53
+  jacobi_eqs residual xi=1.7                                 diff 2.14e-50
+q = 5: threshold 2 sinh eta = 1.788854382
+  threshold_eq: 2 sinh eta = (q - 1)/sqrt q                  diff 2.67e-51
+  two_sinh_two_rapidity: 2 sinh 2 eta = (q^2 - 1)/q          diff 0.00e+00
+  rootGreen_zero: 1/(2 sinh eta) = sqrt q/(q - 1)            diff 1.34e-51
+  root_identity xi=0.01                                      diff 8.02e-51
+  root_value xi=0.01                                         diff 8.02e-51
+  energy_eq_exp xi=0.01                                      diff 0.00e+00
+  bound_state_energy recovers E xi=0.01                      diff 0.00e+00
+  RootEq residual on the Lean bound state xi=0.01            diff 1.07e-50
+  BulkEq residual (r < 60) xi=0.01                           diff 2.67e-51
+  jacobi_eqs residual xi=0.01                                diff 1.07e-50
+  root_identity xi=0.3                                       diff 5.35e-51
+  root_value xi=0.3                                          diff 1.07e-50
+  energy_eq_exp xi=0.3                                       diff 0.00e+00
+  bound_state_energy recovers E xi=0.3                       diff 0.00e+00
+  RootEq residual on the Lean bound state xi=0.3             diff 1.07e-50
+  BulkEq residual (r < 60) xi=0.3                            diff 1.34e-51
+  jacobi_eqs residual xi=0.3                                 diff 1.07e-50
+  root_identity xi=1.7                                       diff 0.00e+00
+  root_value xi=1.7                                          diff 2.14e-50
+  energy_eq_exp xi=1.7                                       diff 0.00e+00
+  bound_state_energy recovers E xi=1.7                       diff 4.28e-50
+  RootEq residual on the Lean bound state xi=1.7             diff 2.14e-50
+  BulkEq residual (r < 60) xi=1.7                            diff 1.67e-52
+  jacobi_eqs residual xi=1.7                                 diff 2.14e-50
+q = 7: threshold 2 sinh eta = 2.26778683806
+  threshold_eq: 2 sinh eta = (q - 1)/sqrt q                  diff 0.00e+00
+  two_sinh_two_rapidity: 2 sinh 2 eta = (q^2 - 1)/q          diff 0.00e+00
+  rootGreen_zero: 1/(2 sinh eta) = sqrt q/(q - 1)            diff 6.68e-52
+  root_identity xi=0.01                                      diff 0.00e+00
+  root_value xi=0.01                                         diff 5.35e-51
+  energy_eq_exp xi=0.01                                      diff 0.00e+00
+  bound_state_energy recovers E xi=0.01                      diff 0.00e+00
+  RootEq residual on the Lean bound state xi=0.01            diff 0.00e+00
+  BulkEq residual (r < 60) xi=0.01                           diff 2.67e-51
+  jacobi_eqs residual xi=0.01                                diff 2.14e-50
+  root_identity xi=0.3                                       diff 5.35e-51
+  root_value xi=0.3                                          diff 5.35e-51
+  energy_eq_exp xi=0.3                                       diff 0.00e+00
+  bound_state_energy recovers E xi=0.3                       diff 0.00e+00
+  RootEq residual on the Lean bound state xi=0.3             diff 0.00e+00
+  BulkEq residual (r < 60) xi=0.3                            diff 6.68e-52
+  jacobi_eqs residual xi=0.3                                 diff 1.07e-50
+  root_identity xi=1.7                                       diff 2.14e-50
+  root_value xi=1.7                                          diff 0.00e+00
+  energy_eq_exp xi=1.7                                       diff 4.28e-50
+  bound_state_energy recovers E xi=1.7                       diff 4.28e-50
+  RootEq residual on the Lean bound state xi=1.7             diff 0.00e+00
+  BulkEq residual (r < 60) xi=1.7                            diff 1.04e-53
+  jacobi_eqs residual xi=1.7                                 diff 1.34e-51
+q = 2.5: threshold 2 sinh eta = 0.948683298051
+  threshold_eq: 2 sinh eta = (q - 1)/sqrt q                  diff 0.00e+00
+  two_sinh_two_rapidity: 2 sinh 2 eta = (q^2 - 1)/q          diff 0.00e+00
+  rootGreen_zero: 1/(2 sinh eta) = sqrt q/(q - 1)            diff 0.00e+00
+  root_identity xi=0.01                                      diff 4.01e-51
+  root_value xi=0.01                                         diff 4.01e-51
+  energy_eq_exp xi=0.01                                      diff 0.00e+00
+  bound_state_energy recovers E xi=0.01                      diff 0.00e+00
+  RootEq residual on the Lean bound state xi=0.01            diff 5.35e-51
+  BulkEq residual (r < 60) xi=0.01                           diff 2.67e-51
+  jacobi_eqs residual xi=0.01                                diff 1.07e-50
+  root_identity xi=0.3                                       diff 0.00e+00
+  root_value xi=0.3                                          diff 2.67e-51
+  energy_eq_exp xi=0.3                                       diff 0.00e+00
+  bound_state_energy recovers E xi=0.3                       diff 0.00e+00
+  RootEq residual on the Lean bound state xi=0.3             diff 0.00e+00
+  BulkEq residual (r < 60) xi=0.3                            diff 1.34e-51
+  jacobi_eqs residual xi=0.3                                 diff 2.67e-51
+  root_identity xi=1.7                                       diff 2.14e-50
+  root_value xi=1.7                                          diff 0.00e+00
+  energy_eq_exp xi=1.7                                       diff 0.00e+00
+  bound_state_energy recovers E xi=1.7                       diff 2.14e-50
+  RootEq residual on the Lean bound state xi=1.7             diff 0.00e+00
+  BulkEq residual (r < 60) xi=1.7                            diff 1.67e-52
+  jacobi_eqs residual xi=1.7                                 diff 5.35e-51
+
+== B. Top eigenvalue of the truncated Jacobi matrix against the Lean energy ==
+   (above threshold: top(n) - E_Lean; at or below: top(n) - 2 sqrt q, should shrink with n)
+q = 1: 2 sqrt q = 2.000000, threshold (q - 1)/sqrt q = 0.000000, old note 1/sqrt q = 1.000000
+   V                    V =  0.050000  E_Lean = 2.000624902374  top - E_Lean at n = [1000, 2000, 4000]: 4.4e-16 4.4e-16 4.4e-16
+   V                    V =  0.100000  E_Lean = 2.002498439450  top - E_Lean at n = [1000, 2000, 4000]: 0.0e+00 0.0e+00 -4.4e-16
+   V                    V =  0.500000  E_Lean = 2.061552812809  top - E_Lean at n = [1000, 2000, 4000]: 4.4e-16 4.4e-16 0.0e+00
+   V                    V =  1.000000  E_Lean = 2.236067977500  top - E_Lean at n = [1000, 2000, 4000]: 4.4e-16 4.4e-16 4.4e-16
+   V                    V =  2.000000  E_Lean = 2.828427124746  top - E_Lean at n = [1000, 2000, 4000]: 0.0e+00 -4.4e-16 -4.4e-16
+q = 2: 2 sqrt q = 2.828427, threshold (q - 1)/sqrt q = 0.707107, old note 1/sqrt q = 0.707107
+   0.50 Vc              V =  0.353553  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -1.38e-05 -3.47e-06 -8.70e-07   <-- REFUTES
+   0.90 Vc              V =  0.636396  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -1.32e-05 -3.39e-06 -8.59e-07   <-- REFUTES
+   1.00 Vc              V =  0.707107  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -3.49e-06 -8.72e-07 -2.18e-07   <-- REFUTES
+   1.05 Vc              V =  0.742462  E_Lean = 2.828817767630  top - E_Lean at n = [1000, 2000, 4000]: -4.4e-16 -4.4e-16 -4.4e-16
+   1.20 Vc              V =  0.848528  E_Lean = 2.834570078648  top - E_Lean at n = [1000, 2000, 4000]: 4.4e-16 4.4e-16 0.0e+00
+   1.50 Vc              V =  1.060660  E_Lean = 2.865439340912  top - E_Lean at n = [1000, 2000, 4000]: 0.0e+00 0.0e+00 0.0e+00
+   2.00 Vc              V =  1.414214  E_Lean = 2.967127832988  top - E_Lean at n = [1000, 2000, 4000]: 0.0e+00 0.0e+00 0.0e+00
+   3.00 Vc              V =  2.121320  E_Lean = 3.312553749354  top - E_Lean at n = [1000, 2000, 4000]: 4.4e-16 4.4e-16 4.4e-16
+   vacuum (q^2-1)/q     V =  1.500000  E_Lean = 3.000000000000  top - E_Lean at n = [1000, 2000, 4000]: 0.0e+00 0.0e+00 4.4e-16  (q + 1 = 3)
+   old note 1.5/sqrt q  V =  1.060660  E_Lean = 2.865439340912  top - E_Lean at n = [1000, 2000, 4000]: 0.0e+00 0.0e+00 0.0e+00
+q = 3: 2 sqrt q = 3.464102, threshold (q - 1)/sqrt q = 1.154701, old note 1/sqrt q = 0.577350
+   0.50 Vc              V =  0.577350  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -1.70e-05 -4.26e-06 -1.07e-06   <-- REFUTES
+   0.90 Vc              V =  1.039230  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -1.64e-05 -4.19e-06 -1.06e-06   <-- REFUTES
+   1.00 Vc              V =  1.154701  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -4.27e-06 -1.07e-06 -2.67e-07   <-- REFUTES
+   1.05 Vc              V =  1.212436  E_Lean = 3.465170660112  top - E_Lean at n = [1000, 2000, 4000]: -4.4e-16 -4.4e-16 -4.4e-16
+   1.20 Vc              V =  1.385641  E_Lean = 3.480569378183  top - E_Lean at n = [1000, 2000, 4000]: -4.4e-16 -4.4e-16 -4.4e-16
+   1.50 Vc              V =  1.732051  E_Lean = 3.559451814560  top - E_Lean at n = [1000, 2000, 4000]: -4.4e-16 -4.4e-16 -4.4e-16
+   2.00 Vc              V =  2.309401  E_Lean = 3.800699849849  top - E_Lean at n = [1000, 2000, 4000]: -4.4e-16 -4.4e-16 -4.4e-16
+   3.00 Vc              V =  3.464102  E_Lean = 4.535898384862  top - E_Lean at n = [1000, 2000, 4000]: 0.0e+00 -8.9e-16 0.0e+00
+   vacuum (q^2-1)/q     V =  2.666667  E_Lean = 4.000000000000  top - E_Lean at n = [1000, 2000, 4000]: -4.4e-16 0.0e+00 0.0e+00  (q + 1 = 4)
+   old note 1.5/sqrt q  V =  0.866025  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -1.68e-05 -4.24e-06 -1.06e-06   <-- REFUTES
+q = 5: 2 sqrt q = 4.472136, threshold (q - 1)/sqrt q = 1.788854, old note 1/sqrt q = 0.447214
+   0.50 Vc              V =  0.894427  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -2.19e-05 -5.50e-06 -1.38e-06   <-- REFUTES
+   0.90 Vc              V =  1.609969  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -2.14e-05 -5.44e-06 -1.37e-06   <-- REFUTES
+   1.00 Vc              V =  1.788854  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -5.51e-06 -1.38e-06 -3.45e-07   <-- REFUTES
+   1.05 Vc              V =  1.878297  E_Lean = 4.474566104829  top - E_Lean at n = [1000, 2000, 4000]: -8.9e-16 -8.9e-16 0.0e+00
+   1.20 Vc              V =  2.146625  E_Lean = 4.508567477229  top - E_Lean at n = [1000, 2000, 4000]: 8.9e-16 8.9e-16 0.0e+00
+   1.50 Vc              V =  2.683282  E_Lean = 4.673357172409  top - E_Lean at n = [1000, 2000, 4000]: 0.0e+00 0.0e+00 0.0e+00
+   2.00 Vc              V =  3.577709  E_Lean = 5.140923391152  top - E_Lean at n = [1000, 2000, 4000]: 8.9e-16 0.0e+00 8.9e-16
+   3.00 Vc              V =  5.366563  E_Lean = 6.448258983933  top - E_Lean at n = [1000, 2000, 4000]: -8.9e-16 0.0e+00 -8.9e-16
+   vacuum (q^2-1)/q     V =  4.800000  E_Lean = 6.000000000000  top - E_Lean at n = [1000, 2000, 4000]: 0.0e+00 -8.9e-16 0.0e+00  (q + 1 = 6)
+   old note 1.5/sqrt q  V =  0.670820  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -2.20e-05 -5.50e-06 -1.38e-06   <-- REFUTES
+q = 7: 2 sqrt q = 5.291503, threshold (q - 1)/sqrt q = 2.267787, old note 1/sqrt q = 0.377964
+   0.50 Vc              V =  1.133893  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -2.60e-05 -6.51e-06 -1.63e-06   <-- REFUTES
+   0.90 Vc              V =  2.041008  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -2.54e-05 -6.44e-06 -1.62e-06   <-- REFUTES
+   1.00 Vc              V =  2.267787  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -6.52e-06 -1.63e-06 -4.08e-07   <-- REFUTES
+   1.05 Vc              V =  2.381176  E_Lean = 5.295120904499  top - E_Lean at n = [1000, 2000, 4000]: 0.0e+00 0.0e+00 0.0e+00
+   1.20 Vc              V =  2.721344  E_Lean = 5.344906222578  top - E_Lean at n = [1000, 2000, 4000]: 8.9e-16 0.0e+00 8.9e-16
+   1.50 Vc              V =  3.401680  E_Lean = 5.579219019532  top - E_Lean at n = [1000, 2000, 4000]: 8.9e-16 0.0e+00 8.9e-16
+   2.00 Vc              V =  4.535574  E_Lean = 6.221109340694  top - E_Lean at n = [1000, 2000, 4000]: -8.9e-16 0.0e+00 -8.9e-16
+   3.00 Vc              V =  6.803361  E_Lean = 7.954886791195  top - E_Lean at n = [1000, 2000, 4000]: 0.0e+00 8.9e-16 8.9e-16
+   vacuum (q^2-1)/q     V =  6.857143  E_Lean = 8.000000000000  top - E_Lean at n = [1000, 2000, 4000]: -8.9e-16 -8.9e-16 -8.9e-16  (q + 1 = 8)
+   old note 1.5/sqrt q  V =  0.566947  no bound state;  top - 2 sqrt q at n = [1000, 2000, 4000]: -2.60e-05 -6.52e-06 -1.63e-06   <-- REFUTES
+
+== B'. Below the band: bottom eigenvalue at -V against bound_state_energy_below ==
+   q = 2  V = -0.636396  no bound state below; bottom + 2 sqrt q = 8.59e-07
+   q = 2  V = -0.848528  E_Lean = -2.834570078648  bottom - E_Lean = 0.0e+00
+   q = 2  V = -1.414214  E_Lean = -2.967127832988  bottom - E_Lean = 0.0e+00
+   q = 3  V = -1.039230  no bound state below; bottom + 2 sqrt q = 1.06e-06
+   q = 3  V = -1.385641  E_Lean = -3.480569378183  bottom - E_Lean = 4.4e-16
+   q = 3  V = -2.309401  E_Lean = -3.800699849849  bottom - E_Lean = 4.4e-16
+   q = 5  V = -1.609969  no bound state below; bottom + 2 sqrt q = 1.37e-06
+   q = 5  V = -2.146625  E_Lean = -4.508567477229  bottom - E_Lean = 0.0e+00
+   q = 5  V = -3.577709  E_Lean = -5.140923391152  bottom - E_Lean = -8.9e-16
+
+== C. The root Green function: (E - J_0)^{-1}_{00} at n = 4000 against rootGreen = 1/(2 sinh(eta + xi)) ==
+   q = 2  xi =  1.00  resolvent = 0.279009995924  rootGreen = 0.279009995924  diff -5.6e-17   V = 1/G = 3.584101  top(V) - E = -8.9e-16
+   q = 2  xi =  0.20  resolvent = 0.870781071402  rootGreen = 0.870781071402  diff -2.2e-16   V = 1/G = 1.148394  top(V) - E = -4.4e-16
+   q = 2  xi =  0.05  resolvent = 1.228348717544  rootGreen = 1.228348717544  diff -2.2e-16   V = 1/G = 0.814101  top(V) - E = -4.4e-16
+   q = 2  xi =  0.01  resolvent = 1.372955560720  rootGreen = 1.372955560720  diff -2.2e-14   V = 1/G = 0.728356  top(V) - E = -4.4e-16
+   q = 2  band edge: sqrt q/(q - 1) = 1.414213562373 = 1/threshold
+   q = 3  xi =  1.00  resolvent = 0.222429479946  rootGreen = 0.222429479946  diff 2.8e-17   V = 1/G = 4.495807  top(V) - E = 8.9e-16
+   q = 3  xi =  0.20  resolvent = 0.608703036500  rootGreen = 0.608703036500  diff 1.1e-16   V = 1/G = 1.642837  top(V) - E = -4.4e-16
+   q = 3  xi =  0.05  resolvent = 0.786372240070  rootGreen = 0.786372240070  diff -1.4e-15   V = 1/G = 1.271662  top(V) - E = -4.4e-16
+   q = 3  xi =  0.01  resolvent = 0.849002617939  rootGreen = 0.849002617939  diff -7.3e-15   V = 1/G = 1.177853  top(V) - E = -4.4e-16
+   q = 3  band edge: sqrt q/(q - 1) = 0.866025403784 = 1/threshold
+   q = 5  xi =  1.00  resolvent = 0.169097663637  rootGreen = 0.169097663637  diff -2.8e-17   V = 1/G = 5.913742  top(V) - E = 8.9e-16
+   q = 5  xi =  0.20  resolvent = 0.422834398528  rootGreen = 0.422834398528  diff -1.7e-16   V = 1/G = 2.364992  top(V) - E = 0.0e+00
+   q = 5  xi =  0.05  resolvent = 0.519396632688  rootGreen = 0.519396632688  diff 1.1e-16   V = 1/G = 1.925311  top(V) - E = 0.0e+00
+   q = 5  xi =  0.01  resolvent = 0.550728394131  rootGreen = 0.550728394131  diff -5.2e-15   V = 1/G = 1.815777  top(V) - E = 0.0e+00
+   q = 5  band edge: sqrt q/(q - 1) = 0.559016994375 = 1/threshold
+   q = 7  xi =  1.00  resolvent = 0.141786606331  rootGreen = 0.141786606331  diff -2.8e-17   V = 1/G = 7.052852  top(V) - E = -1.8e-15
+   q = 7  xi =  0.20  resolvent = 0.342222352334  rootGreen = 0.342222352334  diff -5.6e-17   V = 1/G = 2.922077  top(V) - E = 0.0e+00
+   q = 7  xi =  0.05  resolvent = 0.412903915712  rootGreen = 0.412903915712  diff -7.2e-16   V = 1/G = 2.421871  top(V) - E = 0.0e+00
+   q = 7  xi =  0.01  resolvent = 0.435134899560  rootGreen = 0.435134899560  diff -1.5e-15   V = 1/G = 2.298138  top(V) - E = -8.9e-16
+   q = 7  band edge: sqrt q/(q - 1) = 0.440958551844 = 1/threshold
+
+== Summary ==
+Lean closed-form stops: none
+refuting rows: [(2, '0.50 Vc'), (2, '0.90 Vc'), (2, '1.00 Vc'), (3, '0.50 Vc'), (3, '0.90 Vc'), (3, '1.00 Vc'), (3, 'old note 1.5/sqrt q'), (5, '0.50 Vc'), (5, '0.90 Vc'), (5, '1.00 Vc'), (5, 'old note 1.5/sqrt q'), (7, '0.50 Vc'), (7, '0.90 Vc'), (7, '1.00 Vc'), (7, 'old note 1.5/sqrt q')]
+wall time 0.1 s
