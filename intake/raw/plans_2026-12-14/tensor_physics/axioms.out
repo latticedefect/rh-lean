@@ -13,3 +13,7 @@
 'RH.TensorPhysics.dwork_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TensorPhysics.beta_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TensorPhysics.scale_digit_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TensorPhysics.tail_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TensorPhysics.saving_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TensorPhysics.local_le_shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TensorPhysics.boltzmann_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]

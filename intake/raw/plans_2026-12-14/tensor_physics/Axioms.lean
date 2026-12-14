@@ -15,3 +15,7 @@ import Vendor.Whole.Dec14.TensorPhysics.TensorPhysics
 #print axioms RH.TensorPhysics.dwork_rung
 #print axioms RH.TensorPhysics.beta_boost
 #print axioms RH.TensorPhysics.scale_digit_frobenius
+#print axioms RH.TensorPhysics.tail_antitone
+#print axioms RH.TensorPhysics.saving_bounds
+#print axioms RH.TensorPhysics.local_le_shifted
+#print axioms RH.TensorPhysics.boltzmann_fraction
