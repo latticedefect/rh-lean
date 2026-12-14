@@ -3279,6 +3279,7 @@ import Vendor.Whole.Dec14.DoubleCopy.DoubleCopy
 import Vendor.Whole.Dec14.Exchange167.Exchange167
 import Vendor.Whole.Dec14.FabricEntropy.FabricEntropy
 import Vendor.Whole.Dec14.FrobeniusCouplings.FrobeniusCouplings
+import Vendor.Whole.Dec14.GapSurvival.GapSurvival
 import Vendor.Whole.Dec14.HeckeAngleLaw.HeckeAngleLaw
 import Vendor.Whole.Dec14.HeckeGauge.HeckeGauge
 import Vendor.Whole.Dec14.HeckeLeeYang.HeckeLeeYang
