@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec14.FreyStitch.FreyStitch
 import Vendor.Whole.Dec14.FreyStitch.Deuring
 import Vendor.Whole.Dec14.FreyStitch.Conductor
+import Vendor.Whole.Dec14.FreyStitch.FreyModularity
 
 #print axioms RH.FreyStitch.freyAB_Δ
 #print axioms RH.FreyStitch.freyAB_c₄
@@ -69,3 +70,14 @@ import Vendor.Whole.Dec14.FreyStitch.Conductor
 #print axioms RH.FreyStitch.natCoprime_of_isCoprime
 #print axioms RH.FreyStitch.exists_pos_triple
 #print axioms RH.FreyStitch.freyPackage_szpiro
+#print axioms RH.FreyStitch.reductionMod_freyAB
+#print axioms RH.FreyStitch.apOfModel_freyAB
+#print axioms RH.FreyStitch.apOfModel_freyAB_dvd_iff
+#print axioms RH.FreyStitch.freyGaloisRep_supersingular
+#print axioms RH.FreyStitch.padicValNat_freyΔ
+#print axioms RH.FreyStitch.p_dvd_padicValNat_freyΔ
+#print axioms RH.FreyStitch.not_p_dvd_padicValNat_two_freyΔ
+#print axioms RH.FreyStitch.serreLevel_frey
+#print axioms RH.FreyStitch.isSemistableModel_frey
+#print axioms RH.FreyStitch.fullRationalTwoTorsion_frey
+#print axioms RH.FreyStitch.no_freyPackage

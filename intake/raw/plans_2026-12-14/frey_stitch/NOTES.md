@@ -6,9 +6,10 @@ curves that the shtuka's supersingular places come from, through the Frey curve 
 The Lean is in the tree at `Vendor/Whole/Dec14/FreyStitch/`, namespace `RH.FreyStitch`:
 - `FreyStitch.lean`: 20 theorems;
 - `Deuring.lean`: 13 theorems;
-- `Conductor.lean`: 34 theorems.
+- `Conductor.lean`: 34 theorems;
+- `FreyModularity.lean`: 11 theorems.
 
-All 67 are on the standard axioms (`Axioms.lean`, `axioms.out`). They are built on:
+All 78 are on the standard axioms (`Axioms.lean`, `axioms.out`). They are built on:
 - the FLT tree's `FreyPackage.freyCurve`, `WeierstrassCurve.legendreCurve` and `WeierstrassCurve.hasseInvariant`
   (`Vendor/FLT/Definitions/`);
 - `RH.AbcRow` (OpenAI's abc, `../abc_row/`).
@@ -105,6 +106,89 @@ Lean here. So the Frey-package statements are about the argument's shape. The ge
 - `componentCount_le`, `norm_Δ_le` and the two exponent lemmas;
 - `natCard_points` and `ssJSetHasse_subset_ssJSet`.
 
+## The Galois side, modularity and Ribet (`FreyModularity.lean`; Tom: "and the GlobalHolonomy galois rep too", "and modularity and Ribet too")
+
+**What the record and the ports have, read first:**
+
+- **FLT tree, modularity** (`Def_FLTPrelim_Modularity`):
+  - `CuspForm.IsNormalizedEigenform` on `CuspForm (Γ₀ N) 2`;
+  - `apOfModel W p = p + 1 − #W(𝔽_p)`, `IsSemistableModel`;
+  - `IsModularModelOfLevel W N`: an eigenform with `a_p(f) = a_p(W)` at good `p ∤ N`.
+- **FLT tree, Galois representations:**
+  - `Def_GaloisRep_Residual`: `ResidualGaloisRep`, `IsAttachedTo` (characteristic polynomial at Frobenius),
+    `IsIrreducible`, `residualGaloisRepOf`;
+  - `Def_GaloisRep_Adic`: `GaloisRepAdic`;
+  - `freyGaloisRep`, on `p`-torsion.
+
+  There is no Tate module, no trace formula and no modularity theorem.
+- **Mathlib.** The level-one dimension formula (`CuspForm.rank_eq_zero_of_weight_lt_twelve`), nothing at `Γ₀(2)`.
+- **GRH port** (`Ports/GrhCompact`):
+  - `Lib/GaloisRep/Pseudocharacter/SemisimpleReps.exists_rep_of_trace` is linear algebra. It needs a monoid map
+    `G →* ∏ M_{dᵢ}(k)` already in hand, and returns a representation with a given trace functional.
+  - `Lib/GaloisRep/Main/SeedRepresentation.exists_rep_of_cuspidal_type` gives `ℓ`-adic representations of `Gal(Ē/E)`
+    for odd-rank cuspidal forms on definite unitary groups over a CM field `E`.
+  - Neither yields a representation of `Gal(ℚ̄/ℚ)` attached to a weight-2 form of `GL₂/ℚ` or to an elliptic curve. That
+    would need base change to `E`, descent to `U(2)`, and an extension back to `ℚ`, none of which is in the port.
+  - So `HasGaloisRep 2` does not ride on them. Neither does the genus's own representation (the open core of
+    MassCongruence / DeligneDelta), which would need a transfer from the lattice genus to unitary groups.
+
+**Proved:**
+
+| theorem | statement |
+|---|---|
+| `reductionMod_freyAB`, `apOfModel_freyAB` | in the FLT tree's terms, `a_p(E_{A,B}) = p + 1 − #E_{A,B}(𝔽_p)` |
+| **`apOfModel_freyAB_dvd_iff`** | **`p ∣ a_p ⇔ p ∣ deuring ((p−1)/2) A B`** at odd good `p` |
+| `freyGaloisRep_supersingular` | given `FreyHasGaloisRep`, the trace of Frobenius at `p` is `a_p`, and `p` divides it exactly at Deuring's primes |
+| `padicValNat_freyΔ` | `v_q(Δ) + v_q(2⁸) = 2p·v_q(abc)` |
+| **`p_dvd_padicValNat_freyΔ`** | **Frey–Hellegouarch: `p ∣ v_q(Δ)` at every odd `q`** |
+| `not_p_dvd_padicValNat_two_freyΔ` | `p ∤ v_2(Δ)`, since `v_2(Δ) + 8 = 2p·v_2(abc)` and `p ∤ 8` |
+| **`serreLevel_frey`** | **Serre's level `∏_{q ∣ Δ, p ∤ v_q(Δ)} q` of the Frey curve is `2`** |
+| `isSemistableModel_frey`, `fullRationalTwoTorsion_frey` | semistable in the FLT tree's sense; two-torsion roots `0`, `aᵖ/4`, `−bᵖ/4` |
+| **`no_freyPackage`** | **`SemistableModularity`, `MazurRibet` and `NoLevelTwo` ⇒ no Frey package** |
+
+**Stated, not proved (Props in the tree, each a published theorem):**
+
+- `FreyHasGaloisRep A B`: GlobalHolonomy's `HasGaloisRep 2` with traces `a_p(E_{A,B})`. Classically the Tate module.
+- `SemistableModularity`: a semistable integral model with `Δ ≠ 0` is modular of level `rad(Δ)` (Wiles; Taylor–Wiles).
+- `MazurRibet`: a modular, semistable, globally minimal `W` with full rational `2`-torsion, and `p ≥ 5`, has a
+  normalized weight-2 eigenform of level `serreLevel W p`. This combines Serre's Prop. 6 (irreducible by Mazur) with
+  Ribet's level lowering.
+- `NoLevelTwo`: no normalized weight-2 eigenform on `Γ₀(2)`, i.e. `S₂(Γ₀(2)) = 0`.
+
+**Missing, exactly:**
+
+- **The Tate module.**
+  - `T_ℓ E = lim E[ℓⁿ]` is free of rank 2 over `ℤ_ℓ`. The FLT tree has `card_torsionBy_eq_sq_of_isAlgClosed` for each
+    `n`.
+  - Its Galois action is continuous.
+  - It is unramified at good `p ∤ ℓ` (Néron–Ogg–Shafarevich).
+  - Frobenius has characteristic polynomial `x² − a_p x + p`. This needs reduction injective on prime-to-`p` torsion,
+    the Frobenius endomorphism, `deg(1 − φ) = #E(𝔽_p)`, and the Weil pairing for `det = p`.
+  - None of this is in Mathlib or the tree.
+- **`S₂(Γ₀(2)) = 0`.** Mathlib has `S_k(SL₂ℤ) = 0` for `k < 12`. The missing step is the norm `∏_{γ ∈ Γ₀(2)∖SL₂ℤ} f|γ`,
+  a level-one cusp form of weight `6`, with holomorphy at the cusps for the slash translates.
+- **Modularity and level lowering themselves.** These are a multi-year formalisation (Taylor–Wiles patching,
+  `R = T`, Mazur's isogeny theorem, Ribet). The port's `Lib/LocalGL/TaylorWiles` and `New/Patching` have Taylor–Wiles
+  primes but no `R = T` or modularity-lifting theorem. `New/Selmer/RibetElement` is Ribet's method for Selmer groups
+  (Dasgupta–Kakde–Silliman–Wang), not level lowering.
+
+**The shtuka link.**
+
+Ribet's level lowering runs through the supersingular points. For `N = Mq`, the character group of the torus of
+`J₀(N)` over `𝔽_q` is the free module on the supersingular points of `X₀(M)` over `𝔽̄_q` (Deligne–Rapoport,
+Grothendieck), with the Hecke action. Ribet's exact sequence compares it with the Shimura curve's (Čerednik–Drinfeld).
+
+In the record:
+- the Čerednik–Drinfeld identification of Frobenius on the supersingular places with the class-set Hecke matrix is
+  there (the FLT tree's theorem, `RH.OggShtuka`);
+- Deuring now marks those places: Hasse zero ⇒ `ssJSet` over finite fields, and `p ∣ a_p ⇔ p ∣ deuring` for Frey
+  curves.
+
+The character-group description, the component groups, and Ribet's exact sequence are not in Lean. So the link from the
+Frey curve's eigensystem to the supersingular module is not proved. What is proved is the arithmetic on either side:
+- the Serre level, and the valuations that let Ribet remove every odd prime;
+- Deuring's criterion at the supersingular places.
+
 ## Only stated (hypotheses in the record)
 
 - Alpöge's `SzpiroConjecture.OverRationals`. `szpiro_frey_of_overRationals` applies it to the Frey curve; nothing proves
@@ -124,5 +208,5 @@ Lean here. So the Frey-package statements are about the argument's shape. The ge
   above is over finite `K`; over `𝔽̄_p` it needs the converse.
 - **Szpiro with the true conductor for general Frey curves.** `E_{A,B}` for coprime `A + B = C` without the FLT
   normalisation (`a ≡ 3 mod 4`, `2 ∣ b`) has a different conductor exponent at 2. `FreySzpiro` keeps `rad(ABC)` there.
-- **GlobalHolonomy.** The Frey curve's `ℓ`-adic representation as `HasGaloisRep 2`, its modularity, and Ribet's
-  supersingular module (unchanged).
+- **GlobalHolonomy, modularity, Ribet.** See the section above: `FreyHasGaloisRep`, `SemistableModularity`,
+  `MazurRibet` and `NoLevelTwo` are stated; the chain from them to "no Frey package" is proved.
