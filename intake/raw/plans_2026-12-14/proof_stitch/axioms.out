@@ -18,3 +18,6 @@
 'RH.ProofStitch.gaussSum_eq_satake' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ProofStitch.gaussSum_on_spin_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ProofStitch.gaussSum_on_inner_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProofStitch.eq_sub_one_mul_riemannZeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProofStitch.alpogeERH_at_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProofStitch.noZeroRightOfOne_rat' depends on axioms: [propext, Classical.choice, Quot.sound]

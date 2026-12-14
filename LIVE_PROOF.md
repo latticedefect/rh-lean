@@ -5345,3 +5345,12 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   - The record's Čerednik–Drinfeld theorem says Frobenius on the supersingular places is that matrix. So Frobenius is
     an involution, under the Čerednik–Drinfeld data.
   - The shtuka's flip theorems (at `X₀(N)` and on Atkin–Lehner quotients) now hold with no hypothesis on Frobenius.
+
+### 2026-12-14 — the stitch, what the repo has (Tom: "you should see what else we have in the repo to prove this", "get back to stiching please"; `intake/raw/plans_2026-12-14/proof_stitch/NOTES.md` §7)
+
+- LEAN (`AlpogeAtRat.lean`, 3 theorems, standard axioms): Alpöge's ERH statement holds at `ℚ`, from OpenAI's `CriticalLine`
+  and Mathlib's `ζ(s) ≠ 0` on `Re s ≥ 1`. So does `NoZeroRightOfOne` at `ℚ`.
+- READING, the stitch's open nodes:
+  - `NoZeroRightOfOne` beyond `ℚ` and `HeckeOfDirichlet`: not in the repo.
+  - `DeligneDelta`, `DeligneBound`, `CountCL`, `WardBalanced16`: cited, not in the repo.
+  - `LehmerTau`: Lehmer's conjecture, open; no repo module states `τ(p) ≠ 0`.

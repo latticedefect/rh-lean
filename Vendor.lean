@@ -3298,6 +3298,7 @@ import Vendor.Whole.Dec14.OggShtuka.OggDeuring
 import Vendor.Whole.Dec14.OggShtuka.OggRings
 import Vendor.Whole.Dec14.OggShtuka.OggShtuka
 import Vendor.Whole.Dec14.PrimonAverage.PrimonAverage
+import Vendor.Whole.Dec14.ProofStitch.AlpogeAtRat
 import Vendor.Whole.Dec14.ProofStitch.ProofStitch
 import Vendor.Whole.Dec14.Rank24Ladder.Rank24Ladder
 import Vendor.Whole.Dec14.ShellDoor.ShellDoor
