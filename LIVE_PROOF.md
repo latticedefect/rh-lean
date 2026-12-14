@@ -5110,3 +5110,28 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   the Lean bounds of `RH.ClassGaugeBridge.couplingStar_bounds`. NEG: `β*(2)` is not the SU(2) deconfinement crossover
   `β_W ≈ 2.30` (time extent 4): 25.97 in the plaquette normalisation, 4.33 for a 4D link with all six staples aligned. At the
   crossover every link sits below `β*(2)` (`r1 ≤ 0.8934 < 0.9428`).
+
+### 2026-12-14 — OpenAI's ERH tensor watched beside LevelZ's one integer (Tom: "have we dug into that code and watched what happens", "Yes, run it", "sage math"; receipt `compute/receipts/2026-12-14_tensor_watch`)
+
+- TEST (2026-12-14, `compute/sage/tensor_watch/`, POSITIVE): where LevelZ's linear loss sits and what in OpenAI's comparison
+  replaces it. Their tensor (spec in the receipt's `SPEC.md`) is a written-down 0/1 centered label tensor (`View Plane E`,
+  `View.withFinal`, `gain`) at `m = b^J ≥ 2^100000`, priced by existence-only `H`, `J`, `P_p` (Theorem A.1, compactness), so
+  only the pieces every price must agree on were computed.
+  - (A) The linear loss sits at moduli comparable to `x`: 93 % (flat) to 99.7 % (sin) of the rounding part of `E` comes from
+    `q > x/4`; `E/(mx) → 0.0773 = γ − ½` (flat), `0.0092` at `x = 3242` (sin).
+  - (B) The same Vandermonde as their two-leg tensor (Smith invariants `k!`) satisfies their product formula with total
+    `≈ 1.28 N/log N` against real size `≈ N log N`: `1.5e−6` of the integer's count at `N = 20000`. One tensor without powers
+    does not remove the loss.
+  - (C) In the band `(x, 3x]` the integer's column multiplicity `⌊j/p⌋` keeps ½ of `log 3` per unit degree (a constant loss of
+    `0.599`; `p μ_p` = 2/3, 4/9, 0 across the band), while Dwork's coefficients have `v(λ_k) ≥ k(p−1)/p²` at every power
+    (exactly `k/(p−1)` for `k < p`; checked exactly, and in `ℚ(π)`), so the tag's band loss is `(2/3)/x`.
+  - (D) The digit gain is exactly `A log q` per output for the residue `Y₁ − B` (or `Y₁ − B^m`), exactly 0 for `Y₁`.
+  - (E) Per output, their ledger's loss `(m + A) log 3 − m S` stays in `[1.3, 3.0]` while the count `m S` grows. Loss/count is
+    `3.3e−4` at `X = 10⁸` and falls like `1/m`. The integer in the band has loss/count `2 log 3X − 1`, growing; Tom's door has
+    `(γ − ½)/(log x − 1 − γ)`. At Tom's windows (`x ≤ 20000`) Tom's ratio is still the smaller (`9.3e−3` against `2.5e−2` at
+    `x = 20000`); the ledger passes it between `10⁵` and `10⁶` by that formula, not measured. `√X (S − log 3) ∈ [−1.26, 0.07]`:
+    no excess at the true primes.
+  - Read: the loss goes away at the primes comparable to `x`, where the integer's floor `⌊j/p⌋` becomes Dwork's linear
+    `k(p−1)/p²` (a real-valued price over `ℚ(π)`, read through powers), with multiplicity `m` from Frobenius at `q` on `m`
+    factors rather than from a column index `≈ m p`. The `m` tags per band prime are their kernel-checked theorem
+    (`arithmeticBound`), not measured here.

@@ -83,6 +83,10 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       case (OneSitePrice.levelZ_price: p-adic price drop of Z = v_p(Z) log p, product formula caps the total at log|Z|); on many
       sites each block's collapse survives the sum up to W(s) log n (ManySiteLevelZ.levelZ_manySite); the many-site upper
       bound is OpenAI's ArithmeticBound, proved here on our pin, standard axioms (openai_erh/port/, d6cd2f384)
+      watched on numbers (receipt 2026-12-14_tensor_watch, TEST POSITIVE): LevelZ's linear loss sits at moduli q > x/4
+      (93–99.7 %), where ⌊j/p⌋ keeps ½ of the band's log 3; their tags give Dwork's k(p−1)/p² per power there, m per
+      output from Frobenius at q, ledger loss O(√log m) against m log q (loss/count 3.3e−4 at X = 10⁸); one two-leg
+      tensor without powers counts ~1e−6 of the integer; the m tags are their theorem, not measured
     ← RH.OpenAIERH (plans_2026-12-12/openai_erh/; 21 of its files in the tree at Vendor/Whole/Dec12/OpenaiErh/ (`RH.OpenAIERH.riemannHypothesis : RiemannHypothesis` on the standard axioms from the tree, through OpenAI's Main theorem); in intake: ERHUnder (rho-delta) and the one open node `heckeOfDirichlet` (HeckeOfDirichletNode.lean), which the GRH door takes as hypothesis; every door standard axioms): OpenAI's ERH (openai/math @0a7d702b,
       Dec 12 release) on our pin, their definitions and 40-module statement layer compiled as text (sources/, port_layer.py);
       dirichletCriticalLine_of_heckeCriticalStrip + generalizedRH_of_dirichletCriticalLine reach this root (RootCheck types it
