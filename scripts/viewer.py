@@ -195,6 +195,7 @@ AREA_OF_PREFIX = {
     'RH.CertTower': 4, 'RH.MaximalLam0': 4, 'RH.Gross23': 4, 'RH.GrossLattice': 4, 'RH.Euler23': 4,
     'RH.BrandtJoins': 4, 'RH.MonsterFlip': 4, 'RH.BornFloor': 4, 'RH.BornPhoton': 4, 'RH.PhotonPole': 4,
     'RH.YMDictionary': 4, 'RH.Thesis.Ward': 4, 'RH.ClassGaugeBridge': 4, 'RH.BoostRotation': 4, 'RH.TensorPhysics': 4, 'RH.ProofStitch': 4,
+    'RH.PrimonAverage': 4,
     'RH.HorizonFreeEnergy': 4, 'RH.HeckeGauge': 4,
     'RH.HorizonHecke': 4, 'RH.KerrCFT': 4, 'RH.DoubleCopy': 4, 'RH.FrobeniusCouplings': 4, 'RH.HeckeAngleLaw': 4, 'RH.Exchange167': 4, 'RH.FabricEntropy': 4, 'RH.HeckeLeeYang': 2,
     # modular forms, CM and FLT data
