@@ -7,12 +7,13 @@ Tom:
   methods now"
 - "the rings"
 
-**The Lean.** In the tree at `Vendor/Whole/Dec14/OggShtuka/`, namespace `RH.OggShtuka`, 38 theorems, all on the standard
+**The Lean.** In the tree at `Vendor/Whole/Dec14/OggShtuka/`, namespace `RH.OggShtuka`, 45 theorems, all on the standard
 axioms (`Axioms.lean`, `axioms.out`; `monsterOrder_eq` uses `propext` only):
 - `OggShtuka.lean` (12 theorems);
 - `OggRings.lean` (Tom: "put the rings in lean"; 8 theorems);
 - `OggDeuring.lean` (Tom: "Yes, Deuring door", "is that not already there?"; 4 theorems);
-- `OggAtkinLehner.lean` (Tom: "Yes, Atkin–Lehner", "Yes, prove it"; 14 theorems).
+- `OggAtkinLehner.lean` (Tom: "Yes, Atkin–Lehner", "Yes, prove it"; 14 theorems);
+- `OggFrobInvolution.lean` and `OggFrobCD.lean` (Tom: "Yes, go after it"; 4 + 3 theorems).
 
 **The receipts.**
 - `compute/receipts/2026-12-14_ogg_shtuka`: the flip on the supersingular `j`, every prime `≤ 9999`.
@@ -144,10 +145,40 @@ Its permutation of them is `atkinLehnerPerm`.
 | `atkinLehnerAut_frobeniusGeomLevel`, `atkinLehnerPerm_frobOnPlaces`, `frob_comm_atkinLehnerPerm` | Atkin–Lehner commutes with Frobenius: on the function field both orders send `j ↦ j(sτ)^p` and `j(Nτ) ↦ j(Mτ)^p` (the FLT tree's `frobeniusGeomLevel_jq`, `qExpand_jqNModC_eq_pow`), so they commute on the supersingular places (Tom: "Yes, prove it") |
 | `Tp_plus_flipOdd_iff` | with the FLT tree's `w_s`: a nonzero `w_s`-invariant odd vector iff some supersingular place goes neither to itself nor to its `w_s`-partner, i.e. not every supersingular point of `X₀(N)/w_s` is `𝔽_p`-rational. Its only hypothesis is Frobenius as an involution of the places |
 
-Hypotheses left:
-- Frobenius is an involution of the places, as before. The commutation with `w_s` is proved.
+Hypotheses left: none of Frobenius's own. The commutation with `w_s` is proved, and Frobenius as an involution of the
+places is proved from the Čerednik–Drinfeld data (§7).
 - The full `X₀(N)⁺` needs one `SSLevelDatum` per prime of `N`. The type `ssPlaces p (M s) K` depends on how `N` is written
   as `M s`, so several of them on one `ssPlaces p N K` need a cast. `Tp_invariant_flipOdd_iff` takes the group directly.
 
 With these, the composite-level Ogg condition measured in `moonshine_levels` is stated on the shtuka itself: the
 invariant odd sector is zero iff Frobenius fixes every Atkin–Lehner orbit.
+
+## 7. Frobenius is an involution of the supersingular places (`OggFrobInvolution.lean`, `OggFrobCD.lean`)
+
+Tom: "Yes, go after it". The last hypothesis of the flip theorems was Frobenius as an involution `σ` of the
+supersingular places. It is proved from the rings, under the record's Čerednik–Drinfeld data, by three steps.
+
+1. **On the class set.** If `π` normalises `U` and `π · π = c · u` with `c` a rational scalar and `u ∈ U`, then
+   `classSetShift U π` squares to the identity (`classSetShift_classSetShift`). The scalar is central in the finite
+   ideles (`finiteIdeleDiagonal_algebraMap_comm`).
+2. **The FLT tree's uniformiser.** `QuaternionAlgebra.IsEichlerOrder.exists_primeHeckeSet_eq_setOf_mul_of_isDefiniteRamifiedExactlyAt`
+   (proved) gives `π` for the prime where the definite algebra ramifies. It normalises the stabiliser, `π · π = p · u`,
+   and the class-set Hecke matrix at `p` is the shift by `π`.
+3. **To the places.** The record's Čerednik–Drinfeld theorem (proved) says the Frobenius matrix, read through the
+   matching `e`, is that Hecke matrix. So Frobenius is the shift (`frob_eq_shift_of_matrix`) and an involution
+   (`frob_involution_of_shift`, `frob_involution_of_cerednikDrinfeld`).
+
+With it, the flip theorems need no hypothesis on Frobenius:
+- `exists_flipOdd_iff_of_cerednikDrinfeld`: the odd sector at `X₀(N)` is nonzero iff Frobenius moves some supersingular
+  place;
+- `invariant_flipOdd_iff_of_cerednikDrinfeld`: for any group of permutations commuting with Frobenius (the Atkin–Lehner
+  involutions), the invariant odd sector is nonzero iff Frobenius sends some place outside its orbit.
+
+Their inputs are the Čerednik–Drinfeld data:
+- the definite algebra ramified at `p`;
+- a supersingular curve whose endomorphism ring is a maximal order;
+- the Eichler order of level `N`;
+- the matching `e` with its kernel-ideal condition.
+
+At level 1 the record's FLT input statement `…exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring`
+asserts such a matching exists.
