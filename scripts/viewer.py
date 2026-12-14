@@ -205,6 +205,7 @@ AREA_OF_PREFIX = {
     'RH.MassCongruence': 5,
     'RH.LucasDiophantine': 5,
     'RH.AbcRow': 5, 'OAI.NumberTheory.ABC': 5,
+    'RH.FreyStitch': 5,
     'RH.ShtukaMassLaw': 9,
     'RH.CodeLadder': 9,
     'RH.CMCorners': 5,
