@@ -2,6 +2,8 @@ import Vendor.Whole.Dec14.OggShtuka.OggShtuka
 import Vendor.Whole.Dec14.OggShtuka.OggRings
 import Vendor.Whole.Dec14.OggShtuka.OggDeuring
 import Vendor.Whole.Dec14.OggShtuka.OggAtkinLehner
+import Vendor.Whole.Dec14.OggShtuka.OggFrobInvolution
+import Vendor.Whole.Dec14.OggShtuka.OggFrobCD
 
 #print axioms RH.OggShtuka.Tp_eq
 #print axioms RH.OggShtuka.Tp_apply
@@ -41,3 +43,10 @@ import Vendor.Whole.Dec14.OggShtuka.OggAtkinLehner
 #print axioms RH.OggShtuka.atkinLehnerAut_frobeniusGeomLevel
 #print axioms RH.OggShtuka.atkinLehnerPerm_frobOnPlaces
 #print axioms RH.OggShtuka.frob_comm_atkinLehnerPerm
+#print axioms RH.OggShtuka.finiteIdeleDiagonal_algebraMap_comm
+#print axioms RH.OggShtuka.classSetShift_classSetShift
+#print axioms RH.OggShtuka.frob_involution_of_shift
+#print axioms RH.OggShtuka.frob_eq_shift_of_matrix
+#print axioms RH.OggShtuka.frob_involution_of_cerednikDrinfeld
+#print axioms RH.OggShtuka.exists_flipOdd_iff_of_cerednikDrinfeld
+#print axioms RH.OggShtuka.invariant_flipOdd_iff_of_cerednikDrinfeld

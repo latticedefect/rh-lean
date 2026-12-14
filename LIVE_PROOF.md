@@ -5336,3 +5336,12 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
     `X₀(N)/w_s` is `𝔽_p`-rational. That is the condition measured in `moonshine_levels`.
   - Left as a hypothesis: Frobenius commutes with `w_s` on places. Proved the same day (Tom: "Yes, prove it"):
     both orders send `j ↦ j(sτ)^p` and `j(Nτ) ↦ j(Mτ)^p` (`frob_comm_atkinLehnerPerm`).
+
+### 2026-12-14 — Frobenius is an involution of the supersingular places (Tom: "Yes, go after it"; `intake/raw/plans_2026-12-14/ogg_shtuka/NOTES.md` §7)
+
+- LEAN (`OggFrobInvolution.lean`, `OggFrobCD.lean`, 7 theorems, standard axioms):
+  - On the class set, the shift by a uniformiser `π` with `π·π = p·u` squares to the identity.
+  - The FLT tree's prime-Hecke theorem says the Hecke matrix at the ramified prime is that shift.
+  - The record's Čerednik–Drinfeld theorem says Frobenius on the supersingular places is that matrix. So Frobenius is
+    an involution, under the Čerednik–Drinfeld data.
+  - The shtuka's flip theorems (at `X₀(N)` and on Atkin–Lehner quotients) now hold with no hypothesis on Frobenius.
