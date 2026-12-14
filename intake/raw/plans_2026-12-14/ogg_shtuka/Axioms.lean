@@ -38,3 +38,6 @@ import Vendor.Whole.Dec14.OggShtuka.OggAtkinLehner
 #print axioms RH.OggShtuka.atkinLehnerEquiv_apply
 #print axioms RH.OggShtuka.Tp_invariant_flipOdd_iff
 #print axioms RH.OggShtuka.Tp_plus_flipOdd_iff
+#print axioms RH.OggShtuka.atkinLehnerAut_frobeniusGeomLevel
+#print axioms RH.OggShtuka.atkinLehnerPerm_frobOnPlaces
+#print axioms RH.OggShtuka.frob_comm_atkinLehnerPerm

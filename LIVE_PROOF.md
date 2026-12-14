@@ -5334,4 +5334,5 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   - For any group commuting with an involution, the invariant odd vectors are nonzero iff some orbit moves.
   - On the shtuka, the operator at `p` has a nonzero `w_s`-invariant odd vector iff not every supersingular point of
     `X₀(N)/w_s` is `𝔽_p`-rational. That is the condition measured in `moonshine_levels`.
-  - Left as a hypothesis: Frobenius commutes with `w_s` on places.
+  - Left as a hypothesis: Frobenius commutes with `w_s` on places. Proved the same day (Tom: "Yes, prove it"):
+    both orders send `j ↦ j(sτ)^p` and `j(Nτ) ↦ j(Mτ)^p` (`frob_comm_atkinLehnerPerm`).
