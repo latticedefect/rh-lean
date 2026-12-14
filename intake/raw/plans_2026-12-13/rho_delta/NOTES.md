@@ -240,7 +240,7 @@ unconditional (`#print axioms`: `[propext, Classical.choice, Quot.sound]`, from 
 **Rank 16: over `ℚ(ζ₅₀₄₀)`, the tear, the mend.**
 - `WovenAt5040 ρ S`: woven to `τ(p)` at every prime `p ≡ 1 (mod 5040)` outside `S`. `wovenAt5040_iff`: the same as
   every Frobenius element fixing a primitive 5040th root of unity, over a prime outside `S ∪ {2, 3, 5, 7}`, having trace
-  `τ(p)`. 2, 3, 5, 7 enter because they divide 5040, not because a representation sees them. That such a `ρ` exists
+  `τ(p)`. 2, 3, 5, 7 enter because they divide 5040, not because a Frobenius element sees them; a representation sees them through inertia, and the twist mod 5040 is read off there (`RH.ShellDoor`, `../../plans_2026-12-14/shell_door/NOTES.md`). That such a `ρ` exists
   (grh-compact plus a `Δ → U(2)` transfer) is not proved.
 - `tear`: if `ρ` is continuous and `WovenAt5040 ρ S`, then `ρ ⊗ χ₋₃` is continuous and `WovenAt5040` too, and has trace
   `−tr ρ(σ)` at every Frobenius element over `p ≡ 2 (mod 3)`.
