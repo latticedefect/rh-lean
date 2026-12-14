@@ -124,6 +124,34 @@ Still between this and `PlaceCongruence`:
 - **Level `N`.** Places carry `j_N`; the Kronecker pairing of `j` and `j_N` needs the moduli interpretation (FLT's
   `Gamma0Pair`, `ModuliPoint`).
 
+## Piece 1, first part: FLT's characteristic-`0` model is its model over `ℚ̄` (`CharZeroModel.lean`, Tom: "Yes, piece 1")
+
+In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/CharZeroModel.lean`: 5 theorems and 3 definitions, standard
+axioms.
+- **`laurentBaseChange_modularFunctionFieldFull`**: for every field `L ⊇ ℚ` and every `N`, the base change of
+  `modularFunctionFieldFull N` (the field of `J₀(N)`) to `L` is `modularFunctionFieldFullC L N`, the field the FLT tree
+  builds over any `L`. Proved by `coeffEmb_image_divisorExpansions` (`j(q^d) ↦ j(q^d)`, from FLT's `coeffMap_qExpand`,
+  `coeffMap_jqModC`) and induction on the adjoined field.
+- **`laurentBaseChange_modularFunctionFieldFull_one`**: at level 1 it is the `j`-line `modularFunctionFieldC L 1`.
+- **`jLineEquiv`, `placeOfJ`, `jBar`, `eq_placeOfJ`**: the places of `J₀(1)`'s model are the places `j = a`; such a place
+  is determined by the value of `j` (through `eq_charLGeomPlaceOfPoint`, which holds over any field).
+
+What FLT already had for the rest of piece 1 (proved, in `Vendor/FLT/Theorems`):
+- `finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi`: over any field `K` with `N ≠ 0` in `K`, the degree of
+  `X₀(N)`'s field over `K(j)` is `ψ(N)`.
+- `transcendental_jqModC`.
+- `ModularPolynomialData.fibrePoly_j_eq_prod_veluQuotient_j_of_transcendental`: the roots of `Φ_ℓ(j(E), Y)` are the
+  `j`-invariants of the `ℓ + 1` Vélu quotients (the moduli reading, for level `N`).
+- `CharLSpecialFibreLevelNDictionary`.
+
+Left in piece 1 at level 1:
+- **(b) `T_ℓ` of a place as the roots of `Φ_ℓ`.** `heckeDivBar (P_a) = Σ_b P_b` over the roots of `Φ_ℓ(·, a)`. The route is
+  FLT's norm formula: `T_ℓ(div(j − a)) = div(N(j(q^ℓ) − a))`, with `N(j(q^ℓ) − a) = ±Φ_ℓ(j, a)` from the degree `ℓ + 1` and
+  `Φ_ℓ(j, j(q^ℓ)) = 0`. Also needed: the divisor of a polynomial in `j`, and `T_ℓ(P_∞) = (ℓ + 1) P_∞`.
+- **(c) FLT's place reduction on `placeOfJ`.** `r(placeOfJ a) = P_ā`. The route is the divisor clause of
+  `IsLaurentPlaceReduction` applied to `j − a`, given the divisors `P_a − P_∞` and `P_ā − P_∞` of `j − a` on the two
+  sides.
+
 ## Open: `JZeroReduction`, and where it can be filled from
 
 - **FLT's q-expansion reduction** (statements in the tree, hypotheses of `ramanujan_ssGenus`):

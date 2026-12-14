@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
+import Vendor.Whole.Dec14.MixedEichlerShimura.CharZeroModel
 import Vendor.Whole.Dec14.MixedEichlerShimura.LevelOneCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.PicCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
@@ -33,3 +34,8 @@ import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 #print axioms RH.MixedEichlerShimura.verOnPlaces_charLGeomPlaceOfPoint
 #print axioms RH.MixedEichlerShimura.heckeFibreGeomLevel_charLGeomPlaceOfPoint
 #print axioms RH.MixedEichlerShimura.specializeModuli_heckeModuli
+#print axioms RH.MixedEichlerShimura.coeffEmb_image_divisorExpansions
+#print axioms RH.MixedEichlerShimura.laurentBaseChange_modularFunctionFieldFull
+#print axioms RH.MixedEichlerShimura.laurentBaseChange_modularFunctionFieldFull_one
+#print axioms RH.MixedEichlerShimura.jLineEquiv_jBar
+#print axioms RH.MixedEichlerShimura.eq_placeOfJ
