@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec14.AbcRow.AbcRow
 import Vendor.Whole.Dec14.AbcRow.AbcWire
+import Vendor.Whole.Dec14.AbcRow.AbcHeight
 
 #print axioms RH.AbcRow.radical_le
 #print axioms RH.AbcRow.radical_pow_mul_pow_mul_pow
@@ -20,3 +21,15 @@ import Vendor.Whole.Dec14.AbcRow.AbcWire
 #print axioms RH.AbcRow.abc_ufm
 #print axioms RH.AbcRow.abc_both_sides
 #print axioms RH.AbcRow.fermat_both_sides
+#print axioms RH.AbcRow.padicValuation_div_eq_one_iff
+#print axioms RH.AbcRow.valuation_eq_one_iff
+#print axioms RH.AbcRow.absNorm_eq_natGenerator
+#print axioms RH.AbcRow.natGenerator_injective
+#print axioms RH.AbcRow.finsum_places_dvd
+#print axioms RH.AbcRow.places_iff
+#print axioms RH.AbcRow.logarithmicRadical_rat
+#print axioms RH.AbcRow.absoluteLogHeight_rat
+#print axioms RH.AbcRow.exists_triple
+#print axioms RH.AbcRow.abc_height_rat
+#print axioms RH.AbcRow.abc_of_height_rat
+#print axioms RH.AbcRow.abc_iff_height_rat
