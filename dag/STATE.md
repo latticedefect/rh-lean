@@ -107,6 +107,13 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       weight dLog at every t ∈ H, once N b² < X (ExcessJoin.excess_iff_charSums_of_large); with plans_2026-12-13/twin_gold_fqt
       (RH.TwinGoldFqt.windowed_pole, dictionary): the pole argument of Lichtman's F_q[T] twin primes and the windowed Landau
       step are one statement in two coordinates (α = q^ρ, x = q^s)
+    ← grh-compact's New.grh (Alpöge's proof, Anthropic's rewrite, lsernau/grh-lean @72fead1), the whole cone of New.Main in
+      the tree at Ports/GrhCompact (lean_lib GrhCompact, 795/795 built, 62 -- PORT: lines in 43 of the 290 files copied
+      2026-12-14; Tom: "just port it", "just fix the errors"; intake/raw/plans_2026-12-14/grh_full_port/): New.grh :
+      DirichletLNonvanishingRightOfHalf on [propext, Classical.choice, Quot.sound], New.zeta_zeros_on_line New.grh :
+      RiemannHypothesis; New.grh has exactly the type of the GRH root RH.generalized_riemann_hypothesis (checked in
+      grh_full_port/Axioms.lean); the root file is not yet closed through Solutions/ (a separate step); his lifted rows
+      (New.Rows.*: MemberOrthogonality, Separation, RowVolume, StackedDeterminants) are built
     ← RH.ProfileZ.everyCharacter_of_profiles (intake, standard axioms): natural-number distance profiles with the level's
       twisted inequalities on windows, OPEN (profile_on_windows); exact by sz_eq_sum_moebius (Sz = Σ μ(j) Sl(x/j)), and
       riemannHypothesis_of_moebius_bound: a one-sided bound on that smoothed Möbius sum gives RH through the sealed GzDoor

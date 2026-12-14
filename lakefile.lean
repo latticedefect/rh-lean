@@ -39,10 +39,12 @@ lean_lib «Definitions» where
 
 /-- grh-compact's cone of `sphericalCompat_std` (lsernau/grh-lean @72fead10, `grh-compact/src`, Apache-2.0), under its own
 module names `Lib.*`, repaired for this pin with `-- PORT:` lines (Tom 2026-12-13: the ports in their own libraries, built
-only when targeted). Options are grh-compact's lakefile's. Notes: intake/raw/plans_2026-12-13/rho_delta/NOTES.md. -/
+only when targeted). Options are grh-compact's lakefile's. Notes: intake/raw/plans_2026-12-13/rho_delta/NOTES.md.
+Since 2026-12-14 the whole proof (`New.*`, `Statements`; Tom: "copy it over the parts and just port it", "just fix the
+errors"). Notes: intake/raw/plans_2026-12-14/grh_full_port/NOTES.md. -/
 lean_lib «GrhCompact» where
   srcDir := "Ports/GrhCompact"
-  globs := #[.submodules `Lib]
+  globs := #[.submodules `Lib, .submodules `New, .one `Statements]
   leanOptions := #[⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩, ⟨`maxSynthPendingDepth, (3 : Nat)⟩,
     ⟨`maxHeartbeats, (4000000 : Nat)⟩]
   moreLeanArgs := #["--tstack=400000"]
