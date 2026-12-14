@@ -203,6 +203,7 @@ AREA_OF_PREFIX = {
     'RH.HorizonHecke': 4, 'RH.KerrCFT': 4, 'RH.DoubleCopy': 4, 'RH.FrobeniusCouplings': 4, 'RH.HeckeAngleLaw': 4, 'RH.Exchange167': 4, 'RH.FabricEntropy': 4, 'RH.HeckeLeeYang': 2,
     'RH.MassCongruence': 5,
     'RH.LucasDiophantine': 5,
+    'RH.AbcRow': 5, 'OAI.NumberTheory.ABC': 5,
     'RH.ShtukaMassLaw': 9,
     'RH.CodeLadder': 9,
     'RH.CMCorners': 5,
