@@ -288,6 +288,17 @@ theorem local_le_shifted {t a lam κ : ℝ} (ht : 0 < t) (ha : 0 < a) (hlam : 0 
   rw [← Real.log_inv]
   exact Real.log_le_log hpos (by simpa [hr] using htot)
 
+/-- Tags add in the pressure (the product rule after separation, paper (r:separatephases)): `n` separated factors locked
+to the same power, each with local valuations `v i d ≥ κ d`, give the quantum the valuation `Σ_i v i d ≥ n κ d`, so the
+local pressure is at most OpenAI's `potential t (a + λ n κ)`: `n` tags are `n` times the chemical potential. -/
+theorem local_le_shifted_tags {t a lam κ : ℝ} (ht : 0 < t) (ha : 0 < a) (hlam : 0 ≤ lam) (hκ : 0 ≤ κ) {n : ℕ}
+    (v : Fin n → ℕ → ℝ) (hv : ∀ i d, κ * d ≤ v i d) :
+    Summable (fun d : ℕ => Real.exp (-(a * d + lam * ∑ i, v i d) / t)) ∧
+      Real.log (∑' d : ℕ, Real.exp (-(a * d + lam * ∑ i, v i d) / t)) ≤ potential t (a + lam * (n * κ)) := by
+  refine local_le_shifted ht ha hlam (by positivity) (fun d => ∑ i, v i d) (fun d => ?_)
+  calc (n : ℝ) * κ * d = ∑ _i : Fin n, κ * d := by simp [Finset.sum_const]; ring
+    _ ≤ ∑ i, v i d := Finset.sum_le_sum fun i _ => hv i d
+
 /-- The Boltzmann bound behind the arithmetic side (paper, "Summing over the primes"): if `k` of `ℓ` degrees go to the
 output and the net chemical potential `R` per quantum (tags at the band primes minus the archimedean size) must be paid by
 the binomial entropy, `k R ≤ log C(ℓ, k)`, then `k/ℓ ≤ e^{1 − R}`. -/

@@ -5173,3 +5173,21 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
       net against the archimedean energy is `R = −2.86, −2.96, −2.24, −2.15, −2.37`, so `e^{1−R} = 23–52` constrains
       nothing at the true primes.
   - Not computed: multi-tag local pressure, OpenAI's actual multi-clause Bose systems, the exchange term.
+
+### 2026-12-14 — several tags in the pressure (Tom: "Yes, multi-tag"; receipt `compute/receipts/2026-12-14_multi_tag`)
+
+- TEST + NEG (2026-12-14, `compute/sage/multi_tag/`, PARTIAL):
+  - **Proved and measured:** tags add only for separated factors. `n` factors with their own Dwork phases, locked to the
+    same power, give `n` times the chemical potential (`RH.TensorPhysics.local_le_shifted_tags`, standard axioms; now 20
+    theorems). Measured, below `G(a + nμ_p)` at all 144 grid points, and exactly `n` times the one-tag value at the band
+    primes (0.97–1.04 at `p ≤ 7`).
+  - **The shortcut gives one tag.** One phase raised to the `n`-th power (`θ^n`) carries one tag: `p²/(p−1)²·μ_p` at
+    the band primes for every `n`, and the same slope as `θ` to six digits for `p ∤ n`. It fails the `n`-tag test at
+    every point for `p ≥ 5`.
+  - **The cap holds.** `m d_p < 1` at every `X = 10⁴ … 10⁸` (about `0.8/√X`).
+  - **NEG** (hypotheses refuted on this grid):
+    - "exactly `n`" holds only at band primes;
+    - at `p = 2, 3` the shortcut passes the `n`-tag test with few quanta occupied, where `d/(p−1) ≥ n d d_p` for
+      `n ≤ p²/(p−1)²`; its slope still gives one tag;
+    - powering the phase by a multiple of `p` does not give slope `≥ 1` (`0.34 < 3 d_p` at `p = 3`). It is not the
+      paper's multiple-of-`p` rule, which concerns a signal in `pR`.

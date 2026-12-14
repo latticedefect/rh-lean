@@ -19,3 +19,4 @@ import Vendor.Whole.Dec14.TensorPhysics.TensorPhysics
 #print axioms RH.TensorPhysics.saving_bounds
 #print axioms RH.TensorPhysics.local_le_shifted
 #print axioms RH.TensorPhysics.boltzmann_fraction
+#print axioms RH.TensorPhysics.local_le_shifted_tags

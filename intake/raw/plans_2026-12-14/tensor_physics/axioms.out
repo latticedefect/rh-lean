@@ -17,3 +17,4 @@
 'RH.TensorPhysics.saving_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TensorPhysics.local_le_shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TensorPhysics.boltzmann_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TensorPhysics.local_le_shifted_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
