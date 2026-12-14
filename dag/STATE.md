@@ -55,7 +55,8 @@ RiemannHypothesis (Mathlib)
                   279 nodes Theorems/Thm_RH_TieOut_*, 68 more in Vendor.Dec13.TieOut (TIE_OUT.md)
 
 GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the comparator's GRH_for_comparator)
- └ RH.generalized_riemann_hypothesis   OPEN (by sorry), the second root (Tom 2026-11-21)
+ └ RH.generalized_riemann_hypothesis   CLOSED 2026-12-14 (Tom: "Yes, close it"): Solutions/S_RH_generalized_riemann_hypothesis.lean
+    is the term New.grh (grh-compact's GRH, ported whole at Ports/GrhCompact), standard axioms; the second root (Tom 2026-11-21)
     → RiemannHypothesis by the sealed RH.AlpoClose.riemannHypothesis_of_everyCharacter (EveryCharacter is this statement, rfl)
     → the strip forms GRH_zeros_for_comparator, GRH_primitive_zeros_for_comparator by GRHStrip.zeros_of_grh
       (verification/comparator/Solution.lean, standard axioms)
@@ -112,7 +113,7 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       2026-12-14; Tom: "just port it", "just fix the errors"; intake/raw/plans_2026-12-14/grh_full_port/): New.grh :
       DirichletLNonvanishingRightOfHalf on [propext, Classical.choice, Quot.sound], New.zeta_zeros_on_line New.grh :
       RiemannHypothesis; New.grh has exactly the type of the GRH root RH.generalized_riemann_hypothesis (checked in
-      grh_full_port/Axioms.lean); the root file is not yet closed through Solutions/ (a separate step); his lifted rows
+      grh_full_port/Axioms.lean); the root is closed by it (2026-12-14, Solutions/S_RH_generalized_riemann_hypothesis.lean); his lifted rows
       (New.Rows.*: MemberOrthogonality, Separation, RowVolume, StackedDeterminants) are built
     ← RH.ProfileZ.everyCharacter_of_profiles (intake, standard axioms): natural-number distance profiles with the level's
       twisted inequalities on windows, OPEN (profile_on_windows); exact by sz_eq_sum_moebius (Sz = Σ μ(j) Sl(x/j)), and
@@ -275,11 +276,13 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       every ξ-zero's exponent Re ρ − ½ in ½ℤ, OPEN (as strong as RH)
 ```
 
-`lake build FinalCheck` (run 2026-12-13, after `widen_core_ge_three` was closed from the port's `riemannHypothesis`;
-Tom: "wire RH root to the port's riemannHypothesis"): `'RH.riemann_hypothesis' depends on axioms: [propext,
-Classical.choice, Quot.sound]`, the RH guard passes, through the committed compositions (`widen_core_ge_three` → `widen_core` →
-the leaf `RH.zeta_ne_zero_of_half_lt_re` → the root). The gate still fails at the second root:
-`'RH.generalized_riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]` (its own `sorry`).
+`lake build FinalCheck` (run 2026-12-14, after the GRH root was closed by grh-compact's `New.grh`; Tom: "Yes, close it"):
+both guards pass. `'RH.riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]` (through the committed
+compositions `widen_core_ge_three` → `widen_core` → the leaf `RH.zeta_ne_zero_of_half_lt_re` → the root, on OpenAI's ERH
+port) and `'RH.generalized_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]` (the term
+`New.grh`). The two ports in one environment first clashed on seven shims both had added (`ite_eq_left` and kin); the
+grh-compact copies were made identical to OpenAI's, which Lean merges on import (`intake/raw/plans_2026-12-14/grh_root/`).
+The whole-library build (`Vendor.lean`) has not been rerun since 2026-12-13.
 
 ## 2. What is proved (no hypotheses, standard axioms)
 
