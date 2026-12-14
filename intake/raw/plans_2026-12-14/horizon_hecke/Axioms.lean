@@ -1,0 +1,36 @@
+import Vendor.Whole.Dec14.HorizonHecke.HorizonHecke
+
+#print axioms RH.HorizonHecke.degree_mul
+#print axioms RH.HorizonHecke.degree_pos
+#print axioms RH.HorizonHecke.one_lt_degree
+#print axioms RH.HorizonHecke.degree_sub_one_mul
+#print axioms RH.HorizonHecke.hecke_eq
+#print axioms RH.HorizonHecke.horizon_is_hecke_factor
+#print axioms RH.HorizonHecke.horizon_iff_root
+#print axioms RH.HorizonHecke.hecke_spectral
+#print axioms RH.HorizonHecke.hecke_exchange
+#print axioms RH.HorizonHecke.exchange_spectral
+#print axioms RH.HorizonHecke.hecke_cosh
+#print axioms RH.HorizonHecke.hecke_sub_ramanujan
+#print axioms RH.HorizonHecke.ramanujan_le_hecke
+#print axioms RH.HorizonHecke.hecke_eq_ramanujan_iff
+#print axioms RH.HorizonHecke.hecke_min
+#print axioms RH.HorizonHecke.heat_min
+#print axioms RH.HorizonHecke.freeEnergy_neg_iff
+#print axioms RH.HorizonHecke.freeEnergy_one
+#print axioms RH.HorizonHecke.hecke_one
+#print axioms RH.HorizonHecke.heat_one
+#print axioms RH.HorizonHecke.hawkingPage_is_vacuum_boost
+#print axioms RH.HorizonHecke.window_eq_gap_floor
+#print axioms RH.HorizonHecke.heat_window
+#print axioms RH.HorizonHecke.temp_ratio
+#print axioms RH.HorizonHecke.r1_couplingStar_eq_temp_ratio
+#print axioms RH.HorizonHecke.matter_le_hecke
+#print axioms RH.HorizonHecke.photon_cost
+#print axioms RH.HorizonHecke.degree_int
+#print axioms RH.HorizonHecke.degree_four
+#print axioms RH.HorizonHecke.degree_three
+#print axioms RH.HorizonHecke.temp_ratio_ads5
+#print axioms RH.HorizonHecke.temp_ratio_ads4
+#print axioms RH.HorizonHecke.photon_cost_ads5
+#print axioms RH.HorizonHecke.photon_cost_ads4
