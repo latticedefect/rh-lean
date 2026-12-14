@@ -3280,7 +3280,9 @@ import Vendor.Whole.Dec14.Exchange167.Exchange167
 import Vendor.Whole.Dec14.FabricEntropy.FabricEntropy
 import Vendor.Whole.Dec14.FrobeniusCouplings.FrobeniusCouplings
 import Vendor.Whole.Dec14.HeckeAngleLaw.HeckeAngleLaw
+import Vendor.Whole.Dec14.HeckeGauge.HeckeGauge
 import Vendor.Whole.Dec14.HeckeLeeYang.HeckeLeeYang
+import Vendor.Whole.Dec14.HorizonFreeEnergy.HorizonFreeEnergy
 import Vendor.Whole.Dec14.HorizonHecke.HorizonHecke
 import Vendor.Whole.Dec14.KerrCFT.KerrCFT
 import Vendor.Whole.Dec14.ProofStitch.ProofStitch
