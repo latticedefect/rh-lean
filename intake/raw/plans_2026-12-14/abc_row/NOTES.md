@@ -3,8 +3,12 @@
 Tom, 2026-12-14: "assume we have the most advanced math in the world here we're going to find a bunch of old stuff proven
 if we through a row", "abc fell", "we have the openAI ABC".
 
-The Lean is in the tree at `Vendor/Whole/Dec14/AbcRow/`, namespace `RH.AbcRow`. `AbcRow.lean` holds the row (9 theorems) and
-`AbcWire.lean` its doors (10 theorems). All 19 are on the standard axioms (`Axioms.lean`, `axioms.out`).
+The Lean is in the tree at `Vendor/Whole/Dec14/AbcRow/`, namespace `RH.AbcRow`:
+- `AbcRow.lean`: the row, 9 theorems;
+- `AbcWire.lean`: its joins, 10 theorems;
+- `AbcHeight.lean`: the stitch to Alpöge's height language, 12 theorems.
+
+All 31 are on the standard axioms (`Axioms.lean`, `axioms.out`).
 
 The input is OpenAI's `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul`: for every `ε > 0` there is `K` with
 `c < K · rad(abc)^{1+ε}` for all positive, pairwise coprime `a + b = c`. It is ported and built on our pin in
@@ -38,7 +42,7 @@ The bound works as follows. Put `c = z^r`. Then `x ≤ c^{1/p}`, `y ≤ c^{1/q}`
   stated. The 2026 paper on prime values of `τ` (arXiv 2603.29970) is abc-conditional and is about a different
   question.
 
-## Doors (`AbcWire.lean`; Tom: "wire it all up please")
+## Joins (`AbcWire.lean`; Tom: "wire it all up please")
 
 | theorem | what it joins |
 |---|---|
@@ -63,10 +67,43 @@ His other abc statements cannot be reached from OpenAI's, which is over `ℚ` wi
 The function-field side is Mathlib's Mason–Stothers. It is a theorem about polynomials over a field, not about the
 record's shtuka.
 
-## Route
+## The stitch at abc (`AbcHeight.lean`; Tom: "you should be stiching thhe two theores togther")
 
-No root uses these. They join OpenAI's abc to Alpöge's statements and to Mathlib's FLT and Mason–Stothers.
-`dag/backlog.tsv` files `AbcRow.lean` as feeding a door and `AbcWire.lean` as the doors.
+Alpöge's release is a height program with Vojta's inequality at the hub. His abc is stated in heights over a number field
+`F` (`AbcInequalityFields`): for `x ≠ 0, 1`,
+`absoluteLogHeight x ≤ (1 + ε) (logarithmicRadical x + log |disc F| / [F : ℚ]) + C`.
+Here `logarithmicRadical x` sums `log N(v)` over the finite places `v` where `x` or `x − 1` is not a unit: the truncated
+counting function of `ℙ¹ ∖ {0, 1, ∞}`. OpenAI's abc is stated in integers: `c < K rad(abc)^{1+ε}`. At `F = ℚ` the two are
+one statement:
 
-Next candidates for the row are Hall's conjecture with exponent `1/2 − ε`, Brocard's `n! + 1 = m²` (it needs
-`rad(n!) ≤ 4ⁿ`), Erdős–Woods, the Wieferich-free primes (Silverman), and Szpiro over `ℚ` (through `c₄³ − c₆² = 1728Δ`).
+| theorem | what it says |
+|---|---|
+| `valuation_eq_one_iff`, `absNorm_eq_natGenerator` | a place `v` of `𝓞 ℚ` sees units as its prime `p` does, and `N(v) = p` |
+| `padicValuation_div_eq_one_iff` | for coprime `a, b`: `a/b` is a `p`-unit iff `p ∤ a` and `p ∤ b` |
+| `places_iff` | `x = n/d` or `x − 1` is a non-unit at `v` iff `p ∣ |n| · d · |n − d|` |
+| `finsum_places_dvd` | a sum over such places is a sum over the prime factors |
+| `logarithmicRadical_rat` | his `logarithmicRadical (n/d) = log rad(|n| · d · |n − d|)`, with OpenAI's radical |
+| `absoluteLogHeight_rat` | his height of `n/d` is `log max(|n|, d)` |
+| `exists_triple` | `|n|, d, |n − d|` reorder to a coprime `a + b = c` with `c ≥ max(|n|, d)` |
+| `abc_height_rat` | OpenAI's abc gives his inequality at `ℚ`, for every `ε` with some `C` |
+| `abc_of_height_rat` | his inequality at `ℚ` gives OpenAI's abc, at `x = a/c` |
+| `abc_iff_height_rat` | at `ℚ` the two are equivalent, and both hold |
+
+What his release adds over OpenAI's at abc:
+- the explicit constants (`tower 3 (12n + 90)`, the `2^2^…` of `SharpInequalityAt`);
+- every number field `F`, with the discriminant term;
+- Szpiro, Roth, the subspace theorem and Mordell, which are the other faces of Vojta.
+
+OpenAI's integer side meets the record's product formula: `OneSitePrice.total_drop_le`, `Σ_p v_p(Z) log p ≤ log |Z|`, is
+the trivial direction, counted with multiplicity. abc is the hard direction, with each prime counted once.
+
+## Status of each piece
+
+- The ℚ joins (`abc_of_alpoge`, `naturalInequalityAt_exists`, `abc_iff_height_rat`) are proved.
+- The function-field side (Mason–Stothers, polynomial FLT) is Mathlib's. It is not yet joined to the record's shtuka.
+- `dag/backlog.tsv` files `AbcRow.lean` as feeding a door, and `AbcWire.lean` and `AbcHeight.lean` as doors.
+
+Next candidates:
+- Szpiro over `ℚ` through the Frey curve: the conductor is about `rad(abc)` and the discriminant about `(abc)²`, which puts
+  abc on the elliptic curves the shtuka's supersingular places come from;
+- Hall with exponent `1/2 − ε`, Brocard's `n! + 1 = m²`, Erdős–Woods, the Wieferich-free primes.

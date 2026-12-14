@@ -54,8 +54,13 @@ Levent Alpöge released 41 Lean statements as `statements_only` (`upstream/`).
   `Σ mult_p log p ≤ log |Z|`. The radical replaces the multiplicity.
 - OpenAI's `ArithmeticBound` is a height inequality of the same shape for tensors: `ProductFormulaAt`, a weighted sum
   over places bounded by the archimedean size. `levelZ_manySite` is its many-site arithmetic side.
-- **No statement of rh-lean implies or is implied by** abc, Szpiro, Roth, subspace, Mordell, Faltings or Vojta. The
-  record has only the trivial direction.
+- The hard direction is in the record since 2026-12-14: OpenAI's abc, ported (`../../plans_2026-12-14/abc_port/`). At `ℚ`
+  it is Alpöge's height inequality `AbcInequalityFields` read at `F = ℚ`, with some constant
+  (`RH.AbcRow.abc_iff_height_rat`, `Vendor/Whole/Dec14/AbcRow/AbcHeight.lean`). His `logarithmicRadical` at `x = n/d` is
+  `log rad(|n| · d · |n − d|)` and his height is `log max(|n|, d)`. His `AbcInequalityRationals` implies OpenAI's and holds
+  with some constant (`RH.AbcRow.abc_of_alpoge`, `naturalInequalityAt_exists`). What his statements add at `ℚ` is the
+  explicit constant, and beyond `ℚ` the number fields. No statement of rh-lean implies or is implied by Szpiro, Roth,
+  subspace, Mordell, Faltings or Vojta.
 
 **The Galois side.**
 - `SerreUniformityQuestion`, `TorsionConjecture`, `HeightConjecture` and `LangSilvermanConjecture` use the Galois action
@@ -82,9 +87,9 @@ data and conductors. Lean treats two copies of a structure as different types, e
 | ExtendedRiemannHypothesis | every number field: an entire `(s−1)ζ_F`, all zeros with `Re s > 0` on `Re s = ½` | `RH.OpenAIERH.CriticalLine`; RH root; `KerrPicture` | **proved**: ⇔ `CriticalLine ∧ NoZeroRightOfOne`; ⇒ RH root; ⇒ `KerrPicture`; ⇒ GRH root open |
 | ArtinHolomorphy | Artin `L` of nontrivial irreducible ρ is entire | `ArtinCriticalStrip` | neither implies the other |
 | DedekindConjecture | `ζ_K/ζ_k` and the compositum quotient are entire | — | unrelated (classically follows from Artin) |
-| VojtaConjecture | Vojta's inequality, explicit error terms | `levelZ_manySite`, `ArithmeticBound` (same shape) | hub; rh-lean has only the trivial direction |
-| AbcInequalityRationals | abc over ℚ, constant `tower 3 (12n+90)` | `sum_mult_log_le_log_abs`, `total_drop_le` | hard direction of our product formula; unrelated as implication |
-| AbcInequalityFields | abc over number fields, three forms | same | same |
+| VojtaConjecture | Vojta's inequality, explicit error terms | `levelZ_manySite`, `ArithmeticBound` (same shape) | hub; its `ℙ¹ ∖ {0, 1, ∞}` case over `ℚ` is abc, proved (OpenAI) |
+| AbcInequalityRationals | abc over ℚ, constant `tower 3 (12n+90)` | OpenAI's `abc.variants.lt_constant_mul` (port) | **implies OpenAI's** (`abc_of_alpoge`); holds with some constant (`naturalInequalityAt_exists`) |
+| AbcInequalityFields | abc over number fields, three forms | OpenAI's abc (port) | **at `ℚ` with some constant ⇔ OpenAI's abc** (`abc_iff_height_rat`) |
 | AbcInequalityRelative | relative and constant-slope abc | same | same |
 | SzpiroConjecture | Szpiro over number fields and over ℚ | — | unrelated (classically ⇐ abc) |
 | SzpiroConjectureSharp | sharp Szpiro, `j`-height, Faltings height, Tamagawa | — | unrelated |
