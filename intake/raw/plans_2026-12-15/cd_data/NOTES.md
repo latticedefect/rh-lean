@@ -29,7 +29,7 @@ statements, and the `IsModuliPlaceOf` theorems beyond their names.
 | `N = 1`, `m`, `hm₁`, `hmN`, `hm`, `R`, `hR`, `hRN` | the Eichler order of level `N` | level-one bookkeeping | expected immediate with `m = 1`, `R = Λ₁` (`conjByFiniteIdele Λ 1 = Λ`, `1` in the box, `relIndex_self`); **not written** |
 | **`hdef : IsDefiniteRamifiedExactlyAt a b q'`** | `a < 0`, `b < 0`, and at every finite place `v`, `ℍ ⊗ ℚ_v` is a division algebra exactly when `v = q'` | **quaternion, local** | **proved at the five algebras** (`RH.CdData.isDefiniteRamifiedExactlyAt_two` … `_thirteen`, below). Before that no instance was proved in the record or the FLT tree, which only used it as a hypothesis, and none was found in OpenAI's statement list |
 | `X₁`, `hss`, `θ₁`, `hθ₁`, `hθ₁Λ` | a supersingular curve whose endomorphism ring is `Λ₁` (Deuring) | FLT statement | `RHIntake.FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder`, imported as a `Prop`; its input is `hdef` |
-| `e`, `he` | the matching `ClassSet ≃ ssPlaces`, with the moduli-place condition the Čerednik–Drinfeld theorem needs | FLT statement plus a **bridge** | the FLT input `CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` gives `e` at level one, but in **kernel-ideal / `j`-invariant form**, not the moduli-place form `he`. A bridge is needed, through the FLT tree's `IsModuliPlaceOf` theorems (`eq_of_isModuliPlaceOf`, `isModuliPlaceOf_nonempty`, `IsModuliPlaceOf_mem_toValuationSubring_of_isIntegral_jModElt`). It also needs `Fintype (ClassSet …)`, which at class number one follows from `classNumberOne_two`/`_three` (open at `5, 7, 13`) |
+| `e`, `he` | the matching `ClassSet ≃ ssPlaces`, with the moduli-place condition the Čerednik–Drinfeld theorem needs | FLT statement plus a **bridge**, **bridge proved** (`RH.CdData.he_of_matching`, below) | the FLT input `CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` gives `e` at level one, but in **kernel-ideal / `j`-invariant form**, not the moduli-place form `he`. A bridge was needed, through the FLT tree's `IsModuliPlaceOf` theorems (`eq_of_isModuliPlaceOf`, `isModuliPlaceOf_nonempty`, `IsModuliPlaceOf_mem_toValuationSubring_of_isIntegral_jModElt`). It also needs `Fintype (ClassSet …)`, which at class number one follows from `classNumberOne_two`/`_three` (open at `5, 7, 13`) |
 | `data`, `hKr` | the modular polynomial `Φ_{q'}` and Kronecker's congruence | FLT theorems and statements | existence in the tree: `ModularCurve.PhiGen_exists_modularPolynomialData_coeff_eq`, `exists_modularPolynomialData_evalSymm` (`Vendor/FLT/Theorems`). Kronecker: `ModularCurve_kroneckerCongruence`, an FLT statement covering every `data` |
 | `hlegs`, `hw` | integrality of the two degeneracy maps; positive widths | FLT statements | `ModularCurve_heckeAlphaCIntegral_unconditional`, `…BetaC…`, `ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces` |
 | the 19 inputs of `ramanujan_ssGenus` | the FLT tree's statements behind `ramanujan_every_level` | FLT statements | imported, as everywhere in the record |
@@ -37,7 +37,7 @@ statements, and the `IsModuliPlaceOf` theorems beyond their names.
 
 So, apart from the FLT tree's statements (which the record treats as proved in the FLT tree and imports as `Prop`s):
 - **`IsDefiniteRamifiedExactlyAt`** was the only quaternion-side fact nothing proved; it is now proved at the five algebras.
-- **The `he` bridge** is the only missing join between FLT statements.
+- **The `he` bridge** was the only missing join between FLT statements; it is now proved (`he_of_matching`).
 - **The level-one bookkeeping** is unwritten.
 
 ## `IsDefiniteRamifiedExactlyAt` at the five algebras
@@ -168,8 +168,8 @@ At `2, 3, 5, 7, 13` these five discharge it.
   - `cd_shift_three` (`Lam1 0`), `cd_shift_five` (`Lam0 1`) and `cd_shift_seven` (`Lam1 1`);
   - in each, Čerednik–Drinfeld's adelic `π` (the FLT tree's prime Hecke set `= πU`) shifts the class set as the
     global `j` does.
-- The other doors are not instantiated. Their remaining hypotheses (the `he` bridge and the FLT statements) are still
-  open.
+- The other doors are not instantiated. Their remaining hypotheses are the FLT statements; the `he` bridge is proved in
+  the next section.
 
 **Not written.**
 - The same three steps give the families `(−1, −p)`, `p ≡ 3 mod 4`, and `(−3, −p)`, `p ≡ 2 mod 3`, which `CMFrobFixed`,
@@ -178,4 +178,77 @@ At `2, 3, 5, 7, 13` these five discharge it.
     quadratic reciprocity.
   - At odd `ℓ ∤ ab`: `not_aniso_odd`.
   - At `2`, and at `3` for `(−3, −p)`: one `r ≡ 1 mod 8` (or `≡ 1 mod 3`) for each residue of `p`.
-- **The `he` bridge** (item 3 of the recommended order) is not started.
+- **The `he` bridge** (item 3 of the recommended order): done in the next section.
+
+## Done (Tom: "Yes, start it"): the `he` bridge
+
+**What it proves.**
+- FLT's level-one matching statement gives the matching `e` together with `he` (`he_of_matching`).
+- So `cd_ss_shtuka_ramanujan_maximal` holds with `e`, `he` replaced by that one FLT statement and finiteness of the
+  class set (`cd_ss_shtuka_ramanujan_of_matching`).
+- The Čerednik–Drinfeld shtuka on the supersingular genus, Ramanujan at every `ℓ ≠ q'`, then rests on:
+  - the FLT tree's statements;
+  - the quaternion data `hdef`, `γ`, `Λ₁ = span ℤ v`;
+  - Deuring's `X₁`, `θ₁`.
+
+Four modules in `Vendor/Whole/Dec15/CdData/`, 16 theorems, standard axioms (`axioms.out`). Every FLT result used is a
+theorem of the FLT tree (`p2m_exact_reverting`), not a statement:
+- `exists_isDualPair_of_mem_rationalHomSet`, `comp_mem_rationalHomSet`;
+- `Affine.Point.exists_zsmul_eq_of_isAlgClosed`, `exists_addEquiv_point_variableChange`;
+- `isModuliPlaceOf_nonempty`;
+- `Place.evalAt_congr`, `Place.evalAt_algebraMap`;
+- `ofFiniteIdele_eq_ofFiniteIdele_iff`, `ofFiniteIdele_diagonal_mul`.
+
+From Mathlib it uses `exists_variableChange_of_j_eq` (equal `j` gives isomorphic curves over a separably closed
+field).
+
+**`HeClass`: same target, same class** (the direction of Deuring's correspondence the bridge needs).
+
+| theorem | statement |
+|---|---|
+| `classSet_mk_eq_of_ofFiniteIdele_eq_smul` | `L_{x'} = g·L_x` with `g ∈ B×` gives `[x'] = [x]` |
+| `dual_comp_comp`, `comp_dual_comp`, `intCast_end_apply`, `eq_of_star_mul_eq` | the algebra of dual pairs on points, and solving `v*(d y₀) = c (d' y₁)` |
+| **`classSet_eq_of_kernelIdealSet`** | two nonzero isogenies `χ, χ' : X₁ → W` with `θ₁(I(χ)) = (d·L_x)*`, `θ₁(I(χ')) = (d'·L_{x'})*` give `[x'] = [x]` |
+
+Proof of the last row:
+- with `σ` dual to `χ`, `(ρχ)(σχ') = n·(ρχ')` for every `ρ : W → X₁`;
+- `v = θ₁(σχ')` is a unit, since `(σχ')(σ'χ) = (σ'χ)(σχ') = n n'`;
+- so `L_{x'} = (n⁻¹ d'⁻¹ v* d)·L_x`.
+
+**`HeSupersingular`: a curve isogenous to `X₁` is supersingular.**
+
+| theorem | statement |
+|---|---|
+| `eq_zero_of_pow_smul` | no `p`-torsion gives no `p^k`-torsion |
+| **`noTorsion_of_isogeny`** | a nonzero isogeny `X₁ → W` with `X₁` supersingular: `W` has no point of order `q'`. A point `P` of order `q'` has a `q'^N`-th root `Q` (`N = n`, divisibility), `σQ = 0`, so `nQ = 0` and `q'^{N+1} ∣ n = N` |
+| **`mem_ssJSet_of_isogeny`** | `W.j ∈ ssJSet q' κ`: every curve with the same `j` is a change of variables of `W` |
+
+**`HePlace`: the level-one moduli place of `W` is a supersingular place.**
+
+| theorem | statement |
+|---|---|
+| `comapHom`, `mem_maximalIdeal_of_eq_comap`, `mk_ne_zero` | nonunits pull back along a comap of valuation rings |
+| `isModuliPlaceOf_moduliPlaceOfPoint_one`, `isModuliPlaceOf_moduliPlace_one` | `moduliPlace κ 1 W C`, `C` trivial, is a moduli place of a point with `j = W.j` |
+| **`exists_ssPlace_of_moduliPlace_one`** | for `W.j` supersingular, the restriction `V` of the moduli place to `κ(j)` is in `ssPlaces q' 1 κ` with `V(j) = W.j` |
+
+How the last row's facts come out of FLT's `ModuliTestDatum`:
+- `j − W.j` is a nonunit, giving `V(j) = W.j` by `evalAt_congr`;
+- the residue field is `κ` through `res`, so `V` is rational;
+- `j` and `j(q^1)` map to the curve's `j` in the valuation ring, so `V` is affine.
+
+**`HeBridge`: the bridge and the door.**
+
+| theorem | statement |
+|---|---|
+| **`he_of_matching`** | a matching `Φ : ClassSet ≃ ssPlaces q' 1 κ` in FLT's form satisfies `he`. For `χ : X₁ → W`: `W` is supersingular, its moduli place `V` is `Φ(x')` for some `x'`, the matching gives `χ' : X₁ → W` in the class `x'`, and same target gives same class, so `Φ(x) = V` |
+| **`cd_ss_shtuka_ramanujan_of_matching`** | `cd_ss_shtuka_ramanujan_maximal` with `e`, `he` replaced by `CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` and `Fintype (ClassSet …)` |
+
+**Not written.**
+- The instance at `2, 3, 5, 7, 13`, with `hdef`, `γ`, `v`, `Λ₁` filled in from the theorems above. What it would
+  still take as hypotheses:
+  - Deuring's `X₁`, `θ₁` (the FLT statement `WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder`);
+  - `A` over `q'` (the FLT statement `ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure`);
+  - the residue-field instances;
+  - `Fintype (ClassSet …)`, which class number one gives at `2` and `3`;
+  - `data`, `hKr`, `hlegs`, `hw` (FLT theorems and statements).
+- The families `(−1, −p)` and `(−3, −p)` of the previous section.
