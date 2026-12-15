@@ -3347,6 +3347,7 @@ import Vendor.Whole.Dec14.AbcSubspace.AbcSubspace
 import Vendor.Whole.Dec14.AbsoluteShtuka.AbsoluteShtuka
 import Vendor.Whole.Dec14.AlphaDigits.AlphaDigits
 import Vendor.Whole.Dec14.AlpogeVerified.AlpogeVerified
+import Vendor.Whole.Dec14.BealBridge.BealBridge
 import Vendor.Whole.Dec14.CMCorners.CMCorners
 import Vendor.Whole.Dec14.CdBalance.CdBalance
 import Vendor.Whole.Dec14.CdBalance.CdClassOne
