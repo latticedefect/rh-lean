@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting the integers where they come from</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#04060d; --panel:rgba(10,14,28,.80); --ink:#ebe7dc; --muted:#9aa1b7; --faint:#5f6784; --line:rgba(120,140,200,.18);
+  --accent:#a9c0ff;
+  --z:#fff1cf; --zi:#86e1f2; --h:#c8baff; --o:#f2c46c; --pink:#ff9fc3;
+  --ok:#8fe3a8; --bad:#ff7a7a;
+  --k-p:#8fe3a8; --k-v:#86e1f2; --k-i:#c8baff; --k-o:#ff9fc3; --k-r:#f2c46c; --k-c:#d9dce8;
+  --serif:"Iowan Old Style","Charter","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:13px/1.5 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:11px;color:#c9d3f0;overflow-wrap:anywhere}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 46%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+#left{position:fixed;left:16px;top:14px;bottom:62px;width:300px;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+#left .panel{position:static;pointer-events:auto}
+#title{padding:11px 14px 11px;flex:none}
+#title h1{margin:0;font:600 19px/1.2 var(--serif);letter-spacing:.2px}
+#title .sub{margin-top:6px;color:var(--muted);font-size:12px}
+#title .badge{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:99px;border:1px solid rgba(242,196,108,.45);
+  color:var(--o);font-size:11px;letter-spacing:.2px}
+#title .home{display:block;margin-bottom:6px;font-size:11.5px;color:var(--muted)}
+#tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px 10px;flex:none}
+#tabs button{text-align:left;padding:6px 8px;line-height:1.25}
+#tabs button b{display:block;font:600 10px/1 var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+#tabs button.on b{color:var(--o)}
+#controls{padding:9px 14px 11px;flex:0 1 auto;min-height:0;overflow:auto}
+#controls h2,#side h2{margin:10px 0 6px;font:600 10.5px/1 var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--faint)}
+#controls h2:first-child{margin-top:2px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:12px var(--sans);color:var(--ink);background:rgba(40,52,92,.55);border:1px solid rgba(140,160,220,.22);
+  border-radius:8px;padding:5px 9px;cursor:pointer}
+button:hover{border-color:rgba(169,192,255,.6)}
+button.on{background:rgba(242,196,108,.16);border-color:rgba(242,196,108,.7);color:var(--o)}
+select{font:12px var(--mono);color:var(--ink);background:rgba(10,14,28,.85);border:1px solid rgba(140,160,220,.25);border-radius:6px;padding:3px 4px;width:100%}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;color:#d6d9e6}
+.toggles input{accent-color:#f2c46c}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.tbl td,.tbl th{padding:3px 4px 3px 0;vertical-align:top;border-top:1px solid rgba(120,140,200,.10);text-align:left}
+.tbl th{font:600 10px/1.2 var(--sans);letter-spacing:.8px;text-transform:uppercase;color:var(--faint);border-top:none}
+.tbl tr.cur td{color:var(--ink)} .tbl tr:not(.cur) td{color:var(--muted)}
+.tbl td.n{text-align:right;font-family:var(--serif);font-size:13px;white-space:nowrap}
+.tbl td.yes{color:var(--ok)!important} .tbl td.no{color:var(--pink)!important}
+#holes{display:block;width:100%;height:auto;margin:4px 0 2px;border-radius:8px;background:rgba(6,9,20,.55);border:1px solid var(--line)}
+.readout{margin-top:8px;padding:7px 9px;border-radius:8px;background:rgba(6,9,20,.6);border:1px solid var(--line);font-size:11.5px;color:#cfd4e6}
+.readout div{margin:2px 0}
+.readout .m{font-family:var(--mono);font-size:10.5px;color:#e4e8f5}
+.readout .y{color:var(--ok);font-weight:600} .readout .x{color:var(--pink);font-weight:600}
+.sel3{display:grid;grid-template-columns:18px 1fr;gap:4px 6px;align-items:center}
+.sel3 b{font:600 13px var(--serif);color:var(--zi)}
+#side{right:16px;top:14px;width:356px;max-height:calc(100vh - 84px);overflow:auto;padding:12px 15px 12px;font-size:12.5px}
+#cap .step{font:600 10.5px/1 var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+#cap h3{margin:0 0 6px;font:600 17px/1.25 var(--serif)}
+#cap .map{margin:0 0 9px;padding:7px 9px;border-radius:8px;background:rgba(6,9,20,.6);border:1px solid var(--line);font:13px/1.45 var(--serif);color:#f3ecd9}
+#cap .map b{font:600 10px/1 var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:4px}
+#cap p{margin:0 0 8px;color:#d8dcea}
+#cap .box{margin:8px 0;padding:7px 9px;border-radius:8px;background:rgba(6,9,20,.6);border:1px solid var(--line)}
+#cap .box h4{margin:0 0 4px;font:600 10px/1.2 var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--faint)}
+#cap .box p{margin:0 0 6px;font-size:12px}
+#cap .lean{margin-top:4px;padding:7px 9px;border-radius:8px;background:rgba(6,9,20,.6);border:1px solid var(--line)}
+#cap .lean .it{margin:4px 0;color:#cfd4e6;font-size:12px}
+#cap .lean .it .w{display:block;margin-left:2px;color:#b8bed3}
+#cap .note{color:var(--muted);font-size:12px}
+.k{display:inline-block;padding:0 6px;margin-right:5px;border-radius:99px;font:600 9.5px/16px var(--sans);letter-spacing:.4px;text-transform:uppercase;border:1px solid;white-space:nowrap;vertical-align:1px}
+.k.p{color:var(--k-p);border-color:rgba(143,227,168,.45)}
+.k.v{color:var(--k-v);border-color:rgba(134,225,242,.45)}
+.k.i{color:var(--k-i);border-color:rgba(200,186,255,.45)}
+.k.o{color:var(--k-o);border-color:rgba(255,159,195,.45)}
+.k.r{color:var(--k-r);border-color:rgba(242,196,108,.45)}
+.k.c{color:var(--k-c);border-color:rgba(217,220,232,.35);border-style:dashed}
+.legend{margin:0 0 10px;padding:2px 2px 0;display:grid;grid-template-columns:auto 1fr;gap:5px 9px;align-items:center;font-size:12px;color:#cfd4e6}
+.dot{width:11px;height:11px;border-radius:50%;margin-left:4px;box-shadow:0 0 8px currentColor}
+.sw{width:22px;height:0;border-top:2px solid;margin-left:-1px}
+#klegend{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 6px;align-items:center;font-size:11.5px;color:#b8bed3}
+#timeline{left:334px;right:388px;bottom:58px;padding:10px 16px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+#play{width:38px;height:38px;border-radius:50%;padding:0;font-size:15px;display:flex;align-items:center;justify-content:center}
+.track{position:relative;padding-top:2px}
+#s{width:100%;accent-color:#f2c46c;margin:0;height:22px}
+.ticks{position:relative;height:30px;margin:0 9px 0 9px}
+.tick{position:absolute;transform:translateX(-50%);text-align:center;cursor:pointer;user-select:none;top:0}
+.tick b{display:block;font:600 16px/1.1 var(--serif);color:var(--faint);transition:color .3s}
+.tick span{display:block;font-size:10px;color:var(--faint);white-space:nowrap;letter-spacing:.3px}
+.tick.cur b{color:var(--o)} .tick.cur span{color:#cfd4e6}
+#stagename{grid-column:2;font-size:11.5px;color:var(--muted);margin-top:-2px}
+#meet{left:334px;right:388px;bottom:58px;padding:8px 12px 9px;display:none}
+#meet .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:11px;color:var(--muted)}
+#meet .hd b{font:600 10px/1 var(--sans);letter-spacing:1.3px;text-transform:uppercase;color:var(--faint)}
+#meetgrid{display:grid;grid-template-columns:64px repeat(30,1fr);gap:2px;align-items:center}
+#meetgrid .rl{font:12px var(--serif);color:#d6d9e6;white-space:nowrap}
+#meetgrid .c{height:17px;border-radius:3px;font:9px/17px var(--mono);text-align:center;color:rgba(255,255,255,.0);cursor:pointer;background:rgba(80,90,130,.12);position:relative}
+#meetgrid .c.on{color:rgba(10,12,22,.85)}
+#meetgrid .c.cur{outline:1.5px solid #fff1cf;outline-offset:0}
+#meetgrid .nh{font:10px/1 var(--mono);color:var(--faint);text-align:center;cursor:pointer}
+#meetgrid .nh.cur{color:var(--o);font-weight:700}
+#big{position:fixed;left:50%;top:16px;transform:translateX(-50%);text-align:center;pointer-events:none;user-select:none;white-space:nowrap}
+#big .num{font:300 50px/1 var(--serif);color:rgba(243,236,217,.9);letter-spacing:-.5px;text-shadow:0 0 24px rgba(242,196,108,.25)}
+#big .num i{font-style:normal;color:rgba(200,206,226,.35);transition:color .4s}
+#big .num i.on{color:rgba(255,236,200,.95)}
+#big .num small{font-size:24px;color:rgba(200,206,226,.45);margin:0 8px;vertical-align:middle}
+#big .what{font:13px var(--serif);color:rgba(200,206,226,.75);margin-top:5px;letter-spacing:.3px}
+#status{left:16px;right:16px;bottom:10px;padding:6px 12px;font-size:11.5px;color:#cfd4e6;display:flex;flex-wrap:wrap;gap:3px 13px;align-items:center}
+#status .ok{color:var(--ok);font-weight:600}
+#status .fail{color:var(--bad);font-weight:700}
+#status .h{color:var(--faint);letter-spacing:1.2px;text-transform:uppercase;font-size:10px}
+#status [data-tip]{cursor:help}
+#tip{position:fixed;z-index:30;pointer-events:none;max-width:360px;padding:8px 11px;border-radius:9px;background:rgba(8,11,24,.94);
+  border:1px solid rgba(169,192,255,.3);font-size:12px;color:#e6e9f4;display:none;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#tip b{font-weight:600}
+#tip .t2{color:var(--muted);font-size:11.5px}
+#tip .mono{font-family:var(--mono);font-size:10.5px;color:#c9d3f0}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font:14px var(--serif);letter-spacing:.5px;pointer-events:none}
+body.bare #controls,body.bare #side,body.bare #status,body.bare #timeline,body.bare #meet,body.bare #tabs{display:none}
+body.bare #title{opacity:.55}
+body.shot #tip{display:none!important}
+.lbl{position:absolute;font:11px/1.15 var(--sans);color:rgba(214,220,238,.85);text-shadow:0 0 6px #000,0 0 2px #000;white-space:nowrap;pointer-events:none;user-select:none;transform:translate(10px,-50%);transition:opacity .25s}
+.lbl::before{content:"";position:absolute;left:-9px;top:50%;width:6px;height:1px;background:currentColor;opacity:.6}
+.lbl.z{color:#fff1cf} .lbl.zi{color:#9be6f7} .lbl.h{color:#d8ccff} .lbl.o{color:#f6d48a} .lbl.pink{color:#ffb3d1}
+.lbl.big{font:600 13px/1.2 var(--serif)}
+.lbl.under{transform:translate(-50%,0)} .lbl.under::before{display:none}
+.lbl.flip{transform:translate(calc(-100% - 10px),-50%)}
+.lbl.flip::before{left:auto;right:-9px}
+.bb{font-family:"STIXGeneral","STIX Two Math","Cambria Math","Apple Symbols",serif;font-style:normal}
+#fano{display:block;width:100%;max-width:300px;height:auto;margin:4px auto 2px}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="vignette"></div>
+<div id="labels"></div>
+<div id="loading">Loading three.js</div>
+
+<div id="big"><div class="num" id="bigNum"></div><div class="what" id="bigWhat"></div></div>
+
+<div id="left">
+<div id="title" class="panel">
+  <a class="home" href="index.html">&larr; the viewer</a>
+  <h1>Meeting the integers where they come from</h1>
+  <div class="sub">The integer rings of the four normed division algebras: &#8484;, &#8484;[i], the Hurwitz quaternions and the octavians. How each doubles into the next, what each doubling costs, and how every whole number is met again from above as a norm.</div>
+  <span class="badge">our reading of a phrase of Levent Alp&ouml;ge&rsquo;s, not his words</span>
+</div>
+<div id="tabs" class="panel"></div>
+<div id="controls" class="panel"></div>
+</div>
+
+<div id="side" class="panel"><div id="cap"></div><div id="klegend"></div></div>
+
+<div id="timeline" class="panel">
+  <button id="play" title="Play (space)">&#9654;</button>
+  <div class="track">
+    <input type="range" id="s" min="0" max="3" step="0.001" value="0" aria-label="Stage">
+    <div class="ticks" id="ticks"></div>
+  </div>
+  <div id="stagename"></div>
+</div>
+
+<div id="meet" class="panel">
+  <div class="hd"><b>Which n each ring meets, n = 1 to 30</b><span id="meetnote">click a cell to pick n; the number is the count of elements of norm n</span></div>
+  <div id="meetgrid"></div>
+</div>
+
+<div id="status" class="panel"><span class="h">Self-check</span><span>running</span></div>
+<div id="tip"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ======================================================================================
+   DATA FROM THE TREE: each block names its file and line; extracted from the Lean sources, not retyped
+   ====================================================================================== */
+// RH.Connect.Octavians, Definitions/Def_RH_Lattice_Octavians.lean: Omega, the 240 unit octavians in doubled coordinates (x0 real, x1..x7) l.220
+const OMEGA = [
+  [-2, 0, 0, 0, 0, 0, 0, 0], [-1, -1, -1, 0, -1, 0, 0, 0], [-1, -1, -1, 0, 1, 0, 0, 0], [-1, -1, 0, -1, 0, -1, 0, 0],
+  [-1, -1, 0, -1, 0, 1, 0, 0], [-1, -1, 0, 0, 0, 0, -1, -1], [-1, -1, 0, 0, 0, 0, -1, 1], [-1, -1, 0, 0, 0, 0, 1, -1],
+  [-1, -1, 0, 0, 0, 0, 1, 1], [-1, -1, 0, 1, 0, -1, 0, 0], [-1, -1, 0, 1, 0, 1, 0, 0], [-1, -1, 1, 0, -1, 0, 0, 0],
+  [-1, -1, 1, 0, 1, 0, 0, 0], [-1, 0, -1, -1, 0, 0, -1, 0], [-1, 0, -1, -1, 0, 0, 1, 0], [-1, 0, -1, 0, 0, -1, 0, -1],
+  [-1, 0, -1, 0, 0, -1, 0, 1], [-1, 0, -1, 0, 0, 1, 0, -1], [-1, 0, -1, 0, 0, 1, 0, 1], [-1, 0, -1, 1, 0, 0, -1, 0],
+  [-1, 0, -1, 1, 0, 0, 1, 0], [-1, 0, 0, -1, -1, 0, 0, -1], [-1, 0, 0, -1, -1, 0, 0, 1], [-1, 0, 0, -1, 1, 0, 0, -1],
+  [-1, 0, 0, -1, 1, 0, 0, 1], [-1, 0, 0, 0, -1, -1, -1, 0], [-1, 0, 0, 0, -1, -1, 1, 0], [-1, 0, 0, 0, -1, 1, -1, 0],
+  [-1, 0, 0, 0, -1, 1, 1, 0], [-1, 0, 0, 0, 1, -1, -1, 0], [-1, 0, 0, 0, 1, -1, 1, 0], [-1, 0, 0, 0, 1, 1, -1, 0],
+  [-1, 0, 0, 0, 1, 1, 1, 0], [-1, 0, 0, 1, -1, 0, 0, -1], [-1, 0, 0, 1, -1, 0, 0, 1], [-1, 0, 0, 1, 1, 0, 0, -1],
+  [-1, 0, 0, 1, 1, 0, 0, 1], [-1, 0, 1, -1, 0, 0, -1, 0], [-1, 0, 1, -1, 0, 0, 1, 0], [-1, 0, 1, 0, 0, -1, 0, -1],
+  [-1, 0, 1, 0, 0, -1, 0, 1], [-1, 0, 1, 0, 0, 1, 0, -1], [-1, 0, 1, 0, 0, 1, 0, 1], [-1, 0, 1, 1, 0, 0, -1, 0],
+  [-1, 0, 1, 1, 0, 0, 1, 0], [-1, 1, -1, 0, -1, 0, 0, 0], [-1, 1, -1, 0, 1, 0, 0, 0], [-1, 1, 0, -1, 0, -1, 0, 0],
+  [-1, 1, 0, -1, 0, 1, 0, 0], [-1, 1, 0, 0, 0, 0, -1, -1], [-1, 1, 0, 0, 0, 0, -1, 1], [-1, 1, 0, 0, 0, 0, 1, -1],
+  [-1, 1, 0, 0, 0, 0, 1, 1], [-1, 1, 0, 1, 0, -1, 0, 0], [-1, 1, 0, 1, 0, 1, 0, 0], [-1, 1, 1, 0, -1, 0, 0, 0],
+  [-1, 1, 1, 0, 1, 0, 0, 0], [0, -2, 0, 0, 0, 0, 0, 0], [0, -1, -1, -1, 0, 0, 0, -1], [0, -1, -1, -1, 0, 0, 0, 1],
+  [0, -1, -1, 0, 0, -1, -1, 0], [0, -1, -1, 0, 0, -1, 1, 0], [0, -1, -1, 0, 0, 1, -1, 0], [0, -1, -1, 0, 0, 1, 1, 0],
+  [0, -1, -1, 1, 0, 0, 0, -1], [0, -1, -1, 1, 0, 0, 0, 1], [0, -1, 0, -1, -1, 0, -1, 0], [0, -1, 0, -1, -1, 0, 1, 0],
+  [0, -1, 0, -1, 1, 0, -1, 0], [0, -1, 0, -1, 1, 0, 1, 0], [0, -1, 0, 0, -1, -1, 0, -1], [0, -1, 0, 0, -1, -1, 0, 1],
+  [0, -1, 0, 0, -1, 1, 0, -1], [0, -1, 0, 0, -1, 1, 0, 1], [0, -1, 0, 0, 1, -1, 0, -1], [0, -1, 0, 0, 1, -1, 0, 1],
+  [0, -1, 0, 0, 1, 1, 0, -1], [0, -1, 0, 0, 1, 1, 0, 1], [0, -1, 0, 1, -1, 0, -1, 0], [0, -1, 0, 1, -1, 0, 1, 0],
+  [0, -1, 0, 1, 1, 0, -1, 0], [0, -1, 0, 1, 1, 0, 1, 0], [0, -1, 1, -1, 0, 0, 0, -1], [0, -1, 1, -1, 0, 0, 0, 1],
+  [0, -1, 1, 0, 0, -1, -1, 0], [0, -1, 1, 0, 0, -1, 1, 0], [0, -1, 1, 0, 0, 1, -1, 0], [0, -1, 1, 0, 0, 1, 1, 0],
+  [0, -1, 1, 1, 0, 0, 0, -1], [0, -1, 1, 1, 0, 0, 0, 1], [0, 0, -2, 0, 0, 0, 0, 0], [0, 0, -1, -1, -1, -1, 0, 0],
+  [0, 0, -1, -1, -1, 1, 0, 0], [0, 0, -1, -1, 1, -1, 0, 0], [0, 0, -1, -1, 1, 1, 0, 0], [0, 0, -1, 0, -1, 0, -1, -1],
+  [0, 0, -1, 0, -1, 0, -1, 1], [0, 0, -1, 0, -1, 0, 1, -1], [0, 0, -1, 0, -1, 0, 1, 1], [0, 0, -1, 0, 1, 0, -1, -1],
+  [0, 0, -1, 0, 1, 0, -1, 1], [0, 0, -1, 0, 1, 0, 1, -1], [0, 0, -1, 0, 1, 0, 1, 1], [0, 0, -1, 1, -1, -1, 0, 0],
+  [0, 0, -1, 1, -1, 1, 0, 0], [0, 0, -1, 1, 1, -1, 0, 0], [0, 0, -1, 1, 1, 1, 0, 0], [0, 0, 0, -2, 0, 0, 0, 0],
+  [0, 0, 0, -1, 0, -1, -1, -1], [0, 0, 0, -1, 0, -1, -1, 1], [0, 0, 0, -1, 0, -1, 1, -1], [0, 0, 0, -1, 0, -1, 1, 1],
+  [0, 0, 0, -1, 0, 1, -1, -1], [0, 0, 0, -1, 0, 1, -1, 1], [0, 0, 0, -1, 0, 1, 1, -1], [0, 0, 0, -1, 0, 1, 1, 1],
+  [0, 0, 0, 0, -2, 0, 0, 0], [0, 0, 0, 0, 0, -2, 0, 0], [0, 0, 0, 0, 0, 0, -2, 0], [0, 0, 0, 0, 0, 0, 0, -2],
+  [0, 0, 0, 0, 0, 0, 0, 2], [0, 0, 0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 2, 0, 0], [0, 0, 0, 0, 2, 0, 0, 0],
+  [0, 0, 0, 1, 0, -1, -1, -1], [0, 0, 0, 1, 0, -1, -1, 1], [0, 0, 0, 1, 0, -1, 1, -1], [0, 0, 0, 1, 0, -1, 1, 1],
+  [0, 0, 0, 1, 0, 1, -1, -1], [0, 0, 0, 1, 0, 1, -1, 1], [0, 0, 0, 1, 0, 1, 1, -1], [0, 0, 0, 1, 0, 1, 1, 1],
+  [0, 0, 0, 2, 0, 0, 0, 0], [0, 0, 1, -1, -1, -1, 0, 0], [0, 0, 1, -1, -1, 1, 0, 0], [0, 0, 1, -1, 1, -1, 0, 0],
+  [0, 0, 1, -1, 1, 1, 0, 0], [0, 0, 1, 0, -1, 0, -1, -1], [0, 0, 1, 0, -1, 0, -1, 1], [0, 0, 1, 0, -1, 0, 1, -1],
+  [0, 0, 1, 0, -1, 0, 1, 1], [0, 0, 1, 0, 1, 0, -1, -1], [0, 0, 1, 0, 1, 0, -1, 1], [0, 0, 1, 0, 1, 0, 1, -1],
+  [0, 0, 1, 0, 1, 0, 1, 1], [0, 0, 1, 1, -1, -1, 0, 0], [0, 0, 1, 1, -1, 1, 0, 0], [0, 0, 1, 1, 1, -1, 0, 0],
+  [0, 0, 1, 1, 1, 1, 0, 0], [0, 0, 2, 0, 0, 0, 0, 0], [0, 1, -1, -1, 0, 0, 0, -1], [0, 1, -1, -1, 0, 0, 0, 1],
+  [0, 1, -1, 0, 0, -1, -1, 0], [0, 1, -1, 0, 0, -1, 1, 0], [0, 1, -1, 0, 0, 1, -1, 0], [0, 1, -1, 0, 0, 1, 1, 0],
+  [0, 1, -1, 1, 0, 0, 0, -1], [0, 1, -1, 1, 0, 0, 0, 1], [0, 1, 0, -1, -1, 0, -1, 0], [0, 1, 0, -1, -1, 0, 1, 0],
+  [0, 1, 0, -1, 1, 0, -1, 0], [0, 1, 0, -1, 1, 0, 1, 0], [0, 1, 0, 0, -1, -1, 0, -1], [0, 1, 0, 0, -1, -1, 0, 1],
+  [0, 1, 0, 0, -1, 1, 0, -1], [0, 1, 0, 0, -1, 1, 0, 1], [0, 1, 0, 0, 1, -1, 0, -1], [0, 1, 0, 0, 1, -1, 0, 1],
+  [0, 1, 0, 0, 1, 1, 0, -1], [0, 1, 0, 0, 1, 1, 0, 1], [0, 1, 0, 1, -1, 0, -1, 0], [0, 1, 0, 1, -1, 0, 1, 0],
+  [0, 1, 0, 1, 1, 0, -1, 0], [0, 1, 0, 1, 1, 0, 1, 0], [0, 1, 1, -1, 0, 0, 0, -1], [0, 1, 1, -1, 0, 0, 0, 1],
+  [0, 1, 1, 0, 0, -1, -1, 0], [0, 1, 1, 0, 0, -1, 1, 0], [0, 1, 1, 0, 0, 1, -1, 0], [0, 1, 1, 0, 0, 1, 1, 0],
+  [0, 1, 1, 1, 0, 0, 0, -1], [0, 1, 1, 1, 0, 0, 0, 1], [0, 2, 0, 0, 0, 0, 0, 0], [1, -1, -1, 0, -1, 0, 0, 0],
+  [1, -1, -1, 0, 1, 0, 0, 0], [1, -1, 0, -1, 0, -1, 0, 0], [1, -1, 0, -1, 0, 1, 0, 0], [1, -1, 0, 0, 0, 0, -1, -1],
+  [1, -1, 0, 0, 0, 0, -1, 1], [1, -1, 0, 0, 0, 0, 1, -1], [1, -1, 0, 0, 0, 0, 1, 1], [1, -1, 0, 1, 0, -1, 0, 0],
+  [1, -1, 0, 1, 0, 1, 0, 0], [1, -1, 1, 0, -1, 0, 0, 0], [1, -1, 1, 0, 1, 0, 0, 0], [1, 0, -1, -1, 0, 0, -1, 0],
+  [1, 0, -1, -1, 0, 0, 1, 0], [1, 0, -1, 0, 0, -1, 0, -1], [1, 0, -1, 0, 0, -1, 0, 1], [1, 0, -1, 0, 0, 1, 0, -1],
+  [1, 0, -1, 0, 0, 1, 0, 1], [1, 0, -1, 1, 0, 0, -1, 0], [1, 0, -1, 1, 0, 0, 1, 0], [1, 0, 0, -1, -1, 0, 0, -1],
+  [1, 0, 0, -1, -1, 0, 0, 1], [1, 0, 0, -1, 1, 0, 0, -1], [1, 0, 0, -1, 1, 0, 0, 1], [1, 0, 0, 0, -1, -1, -1, 0],
+  [1, 0, 0, 0, -1, -1, 1, 0], [1, 0, 0, 0, -1, 1, -1, 0], [1, 0, 0, 0, -1, 1, 1, 0], [1, 0, 0, 0, 1, -1, -1, 0],
+  [1, 0, 0, 0, 1, -1, 1, 0], [1, 0, 0, 0, 1, 1, -1, 0], [1, 0, 0, 0, 1, 1, 1, 0], [1, 0, 0, 1, -1, 0, 0, -1],
+  [1, 0, 0, 1, -1, 0, 0, 1], [1, 0, 0, 1, 1, 0, 0, -1], [1, 0, 0, 1, 1, 0, 0, 1], [1, 0, 1, -1, 0, 0, -1, 0],
+  [1, 0, 1, -1, 0, 0, 1, 0], [1, 0, 1, 0, 0, -1, 0, -1], [1, 0, 1, 0, 0, -1, 0, 1], [1, 0, 1, 0, 0, 1, 0, -1],
+  [1, 0, 1, 0, 0, 1, 0, 1], [1, 0, 1, 1, 0, 0, -1, 0], [1, 0, 1, 1, 0, 0, 1, 0], [1, 1, -1, 0, -1, 0, 0, 0],
+  [1, 1, -1, 0, 1, 0, 0, 0], [1, 1, 0, -1, 0, -1, 0, 0], [1, 1, 0, -1, 0, 1, 0, 0], [1, 1, 0, 0, 0, 0, -1, -1],
+  [1, 1, 0, 0, 0, 0, -1, 1], [1, 1, 0, 0, 0, 0, 1, -1], [1, 1, 0, 0, 0, 0, 1, 1], [1, 1, 0, 1, 0, -1, 0, 0],
+  [1, 1, 0, 1, 0, 1, 0, 0], [1, 1, 1, 0, -1, 0, 0, 0], [1, 1, 1, 0, 1, 0, 0, 0], [2, 0, 0, 0, 0, 0, 0, 0]];
+// RH.Connect.Octavians, Definitions/Def_RH_Lattice_Octavians.lean: simpleRoots, eight units with Gram 2 cartanE8 (simple_gram) l.398
+const SIMPLE = [
+  [-2, 0, 0, 0, 0, 0, 0, 0], [0, -2, 0, 0, 0, 0, 0, 0], [1, 0, -1, -1, 0, 0, -1, 0], [0, 1, 0, 1, -1, 0, 1, 0],
+  [0, 0, 0, 0, 2, 0, 0, 0], [0, 0, 1, -1, -1, -1, 0, 0], [0, 0, 0, 0, 0, 2, 0, 0], [0, 0, 0, 1, 0, -1, -1, -1]];
+// RH.Connect.Octavians, Definitions/Def_RH_Lattice_Octavians.lean: cartanE8 l.335, cartanE8Inv l.348, coxE8 l.362
+const CARTAN = [[2, 0, -1, 0, 0, 0, 0, 0], [0, 2, 0, -1, 0, 0, 0, 0], [-1, 0, 2, -1, 0, 0, 0, 0], [0, -1, -1, 2, -1, 0, 0, 0], [0, 0, 0, -1, 2, -1, 0, 0], [0, 0, 0, 0, -1, 2, -1, 0], [0, 0, 0, 0, 0, -1, 2, -1], [0, 0, 0, 0, 0, 0, -1, 2]];
+const CARTAN_INV = [[4, 5, 7, 10, 8, 6, 4, 2], [5, 8, 10, 15, 12, 9, 6, 3], [7, 10, 14, 20, 16, 12, 8, 4], [10, 15, 20, 30, 24, 18, 12, 6], [8, 12, 16, 24, 20, 15, 10, 5], [6, 9, 12, 18, 15, 12, 8, 4], [4, 6, 8, 12, 10, 8, 6, 3], [2, 3, 4, 6, 5, 4, 3, 2]];
+const COX = [[0, 1, 0, 0, 0, 0, 0, -1], [0, 0, 1, 0, 0, 0, 0, -1], [1, 1, 0, 0, 0, 0, 0, -1], [0, 1, 1, 0, 0, 0, 0, -1], [0, 0, 0, 1, 0, 0, 0, -1], [0, 0, 0, 0, 1, 0, 0, -1], [0, 0, 0, 0, 0, 1, 0, -1], [0, 0, 0, 0, 0, 0, 1, -1]];
+// RH.Connect.Octavians, Definitions/Def_RH_Lattice_Octavians.lean: fanoLines l.169 (0-based thesis indices; point i is the unit e(i+1))
+const FANO_LINES = [[0, 1, 2], [0, 3, 4], [0, 5, 6], [1, 3, 5], [1, 4, 6], [2, 3, 6], [2, 4, 5]];
+// RH.CodeLadder.hamGen, Vendor/Whole/Dec14/CodeLadder/CodeLadder.lean l.429 (affGen 3 = hamGen: RH.CodeDescent.affGen_three)
+const HAMGEN = [[1, 1, 1, 1, 1, 1, 1, 1], [0, 1, 0, 1, 0, 1, 0, 1], [0, 0, 1, 1, 0, 0, 1, 1], [0, 0, 0, 0, 1, 1, 1, 1]];
+// RH.Cert.IcosianE8, Certificates/Cert_icosianE8.lean: Uz, the 120 unit icosians, doubled, over {1, φ} × {1, i, j, k} l.19
+const CERT_UZ = [
+  [-2, 0, 0, 0, 0, 0, 0, 0], [-1, 0, -1, 0, -1, 0, -1, 0], [-1, 0, -1, 0, -1, 0, 1, 0], [-1, 0, -1, 0, 1, 0, -1, 0], [-1, 0, -1, 0, 1, 0, 1, 0], [-1, 0, 1, -1, 0, 0, 0, -1],
+  [-1, 0, 1, -1, 0, 0, 0, 1], [-1, 0, 0, -1, 1, -1, 0, 0], [-1, 0, 0, -1, -1, 1, 0, 0], [-1, 0, 0, 0, 0, -1, 1, -1], [-1, 0, 0, 0, 0, -1, -1, 1], [-1, 0, 0, 0, 0, 1, 1, -1],
+  [-1, 0, 0, 0, 0, 1, -1, 1], [-1, 0, 1, 0, -1, 0, -1, 0], [-1, 0, 1, 0, -1, 0, 1, 0], [-1, 0, 1, 0, 1, 0, -1, 0], [-1, 0, 1, 0, 1, 0, 1, 0], [-1, 0, 0, 1, 1, -1, 0, 0],
+  [-1, 0, 0, 1, -1, 1, 0, 0], [-1, 0, -1, 1, 0, 0, 0, -1], [-1, 0, -1, 1, 0, 0, 0, 1], [1, -1, -1, 0, 0, -1, 0, 0], [1, -1, -1, 0, 0, 1, 0, 0], [1, -1, 0, -1, 0, 0, -1, 0],
+  [1, -1, 0, -1, 0, 0, 1, 0], [1, -1, 0, 0, -1, 0, 0, -1], [1, -1, 0, 0, -1, 0, 0, 1], [1, -1, 0, 0, 1, 0, 0, -1], [1, -1, 0, 0, 1, 0, 0, 1], [1, -1, 1, 0, 0, -1, 0, 0],
+  [1, -1, 1, 0, 0, 1, 0, 0], [1, -1, 0, 1, 0, 0, -1, 0], [1, -1, 0, 1, 0, 0, 1, 0], [0, -1, -1, 0, 0, 0, 1, -1], [0, -1, -1, 0, 0, 0, -1, 1], [0, -1, 1, -1, -1, 0, 0, 0],
+  [0, -1, 1, -1, 1, 0, 0, 0], [0, -1, 0, 0, 1, -1, -1, 0], [0, -1, 0, 0, 1, -1, 1, 0], [0, -1, 0, 0, -1, 1, -1, 0], [0, -1, 0, 0, -1, 1, 1, 0], [0, -1, 1, 0, 0, 0, 1, -1],
+  [0, -1, 1, 0, 0, 0, -1, 1], [0, -1, -1, 1, -1, 0, 0, 0], [0, -1, -1, 1, 1, 0, 0, 0], [0, 0, -2, 0, 0, 0, 0, 0], [0, 0, -1, 0, 1, -1, 0, -1], [0, 0, -1, 0, 1, -1, 0, 1],
+  [0, 0, -1, 0, -1, 1, 0, -1], [0, 0, -1, 0, -1, 1, 0, 1], [0, 0, 1, -1, 0, -1, -1, 0], [0, 0, 1, -1, 0, -1, 1, 0], [0, 0, 1, -1, 0, 1, -1, 0], [0, 0, 1, -1, 0, 1, 1, 0],
+  [0, 0, 0, -1, -1, 0, 1, -1], [0, 0, 0, -1, -1, 0, -1, 1], [0, 0, 0, -1, 1, 0, 1, -1], [0, 0, 0, -1, 1, 0, -1, 1], [0, 0, 0, 0, -2, 0, 0, 0], [0, 0, 0, 0, 0, 0, -2, 0],
+  [0, 0, 0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 2, 0, 0, 0], [0, 0, 2, 0, 0, 0, 0, 0], [0, 0, 1, 0, 1, -1, 0, -1], [0, 0, 1, 0, 1, -1, 0, 1], [0, 0, 1, 0, -1, 1, 0, -1],
+  [0, 0, 1, 0, -1, 1, 0, 1], [0, 0, 0, 1, -1, 0, 1, -1], [0, 0, 0, 1, -1, 0, -1, 1], [0, 0, 0, 1, 1, 0, 1, -1], [0, 0, 0, 1, 1, 0, -1, 1], [0, 0, -1, 1, 0, -1, -1, 0],
+  [0, 0, -1, 1, 0, -1, 1, 0], [0, 0, -1, 1, 0, 1, -1, 0], [0, 0, -1, 1, 0, 1, 1, 0], [2, 0, 0, 0, 0, 0, 0, 0], [1, 0, -1, 0, -1, 0, -1, 0], [1, 0, -1, 0, -1, 0, 1, 0],
+  [1, 0, -1, 0, 1, 0, -1, 0], [1, 0, -1, 0, 1, 0, 1, 0], [1, 0, 1, -1, 0, 0, 0, -1], [1, 0, 1, -1, 0, 0, 0, 1], [1, 0, 0, -1, 1, -1, 0, 0], [1, 0, 0, -1, -1, 1, 0, 0],
+  [1, 0, 0, 0, 0, -1, 1, -1], [1, 0, 0, 0, 0, -1, -1, 1], [1, 0, 0, 0, 0, 1, 1, -1], [1, 0, 0, 0, 0, 1, -1, 1], [1, 0, 1, 0, -1, 0, -1, 0], [1, 0, 1, 0, -1, 0, 1, 0],
+  [1, 0, 1, 0, 1, 0, -1, 0], [1, 0, 1, 0, 1, 0, 1, 0], [1, 0, 0, 1, 1, -1, 0, 0], [1, 0, 0, 1, -1, 1, 0, 0], [1, 0, -1, 1, 0, 0, 0, -1], [1, 0, -1, 1, 0, 0, 0, 1],
+  [0, 1, -1, 0, 0, 0, 1, -1], [0, 1, -1, 0, 0, 0, -1, 1], [0, 1, 1, -1, -1, 0, 0, 0], [0, 1, 1, -1, 1, 0, 0, 0], [0, 1, 0, 0, 1, -1, -1, 0], [0, 1, 0, 0, 1, -1, 1, 0],
+  [0, 1, 0, 0, -1, 1, -1, 0], [0, 1, 0, 0, -1, 1, 1, 0], [0, 1, 1, 0, 0, 0, 1, -1], [0, 1, 1, 0, 0, 0, -1, 1], [0, 1, -1, 1, -1, 0, 0, 0], [0, 1, -1, 1, 1, 0, 0, 0],
+  [-1, 1, -1, 0, 0, -1, 0, 0], [-1, 1, -1, 0, 0, 1, 0, 0], [-1, 1, 0, -1, 0, 0, -1, 0], [-1, 1, 0, -1, 0, 0, 1, 0], [-1, 1, 0, 0, -1, 0, 0, -1], [-1, 1, 0, 0, -1, 0, 0, 1],
+  [-1, 1, 0, 0, 1, 0, 0, -1], [-1, 1, 0, 0, 1, 0, 0, 1], [-1, 1, 1, 0, 0, -1, 0, 0], [-1, 1, 1, 0, 0, 1, 0, 0], [-1, 1, 0, 1, 0, 0, -1, 0], [-1, 1, 0, 1, 0, 0, 1, 0]];
+// RH.Cert.IcosianE8, Certificates/Cert_icosianE8.lean: Bz l.20, G l.23, U l.24, V l.25, Qf l.28, E8 l.32
+const CERT_BZ = [[1, 0, 0, 0, 0, 1, 1, 1], [0, 1, 0, 0, 1, 1, 1, 0], [0, 0, 1, 0, 1, 1, 0, 1], [0, 0, 0, 1, 1, 0, 1, 1], [0, 0, 0, 0, 2, 0, 0, 0], [0, 0, 0, 0, 0, 2, 0, 0], [0, 0, 0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 0, 0, 2]];
+const CERT_G = [[4, 3, 3, 3, 1, 2, 2, 3], [3, 4, 3, 2, 2, 3, 1, 1], [3, 3, 4, 3, 2, 3, 1, 2], [3, 2, 3, 4, 1, 1, 2, 3], [1, 2, 2, 1, 2, 2, 0, 0], [2, 3, 3, 1, 2, 4, 0, 0], [2, 1, 1, 2, 0, 0, 2, 2], [3, 1, 2, 3, 0, 0, 2, 4]];
+const CERT_U = [[0, 0, 0, 0, 0, 1, 0, -2], [0, 0, 0, 0, 0, -1, 1, 1], [0, 1, 0, 0, 1, -2, 0, 0], [0, -1, 1, 0, -1, 1, 0, 0], [0, -1, -1, 1, 0, 1, -1, 0], [0, 0, 0, 0, -1, 1, 0, 0], [1, 0, -1, 0, 1, -1, 0, 0], [-1, 0, 0, 0, 0, 0, 0, 1]];
+const CERT_V = [[-1, 0, -1, -1, 0, -1, -1, -2], [-1, 0, -1, -2, 0, -1, -2, -2], [-1, 0, -1, -1, 0, -2, -2, -2], [-1, 1, -1, -2, 1, -2, -3, -3], [-1, 0, -2, -2, 0, -3, -2, -2], [-1, 0, -2, -2, 0, -2, -2, -2], [0, 1, -1, -1, 0, -1, -1, -1], [-1, 0, -1, -1, 0, -1, -1, -1]];
+const CERT_QF = [[1, 1, 0, 0, 0, 0, 0, 0], [1, 2, 0, 0, 0, 0, 0, 0], [0, 0, 1, 1, 0, 0, 0, 0], [0, 0, 1, 2, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1, 0, 0], [0, 0, 0, 0, 1, 2, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1], [0, 0, 0, 0, 0, 0, 1, 2]];
+const CERT_E8 = [[2, 0, -1, 0, 0, 0, 0, 0], [0, 2, 0, -1, 0, 0, 0, 0], [-1, 0, 2, -1, 0, 0, 0, 0], [0, -1, -1, 2, -1, 0, 0, 0], [0, 0, 0, -1, 2, -1, 0, 0], [0, 0, 0, 0, -1, 2, -1, 0], [0, 0, 0, 0, 0, -1, 2, -1], [0, 0, 0, 0, 0, 0, -1, 2]];
+// RH.Cert.IcosianE8, Certificates/Cert_icosianE8.lean: C, the units in the basis Bz (units_mem_span: C Bz = Uz) l.21
+const CERT_C = [
+  [-2, 0, 0, 0, 0, 1, 1, 1], [-1, 0, -1, 0, 0, 1, 0, 1], [-1, 0, -1, 0, 0, 1, 1, 1], [-1, 0, -1, 0, 1, 1, 0, 1], [-1, 0, -1, 0, 1, 1, 1, 1], [-1, 0, 1, -1, 0, 0, 1, 0],
+  [-1, 0, 1, -1, 0, 0, 1, 1], [-1, 0, 0, -1, 1, 0, 1, 1], [-1, 0, 0, -1, 0, 1, 1, 1], [-1, 0, 0, 0, 0, 0, 1, 0], [-1, 0, 0, 0, 0, 0, 0, 1], [-1, 0, 0, 0, 0, 1, 1, 0],
+  [-1, 0, 0, 0, 0, 1, 0, 1], [-1, 0, 1, 0, -1, 0, 0, 0], [-1, 0, 1, 0, -1, 0, 1, 0], [-1, 0, 1, 0, 0, 0, 0, 0], [-1, 0, 1, 0, 0, 0, 1, 0], [-1, 0, 0, 1, 0, 0, 0, 0],
+  [-1, 0, 0, 1, -1, 1, 0, 0], [-1, 0, -1, 1, 0, 1, 0, 0], [-1, 0, -1, 1, 0, 1, 0, 1], [1, -1, -1, 0, 1, 0, 0, 0], [1, -1, -1, 0, 1, 1, 0, 0], [1, -1, 0, -1, 1, 0, 0, 0],
+  [1, -1, 0, -1, 1, 0, 1, 0], [1, -1, 0, 0, 0, 0, 0, -1], [1, -1, 0, 0, 0, 0, 0, 0], [1, -1, 0, 0, 1, 0, 0, -1], [1, -1, 0, 0, 1, 0, 0, 0], [1, -1, 1, 0, 0, -1, 0, -1],
+  [1, -1, 1, 0, 0, 0, 0, -1], [1, -1, 0, 1, 0, 0, -1, -1], [1, -1, 0, 1, 0, 0, 0, -1], [0, -1, -1, 0, 1, 1, 1, 0], [0, -1, -1, 0, 1, 1, 0, 1], [0, -1, 1, -1, 0, 0, 1, 0],
+  [0, -1, 1, -1, 1, 0, 1, 0], [0, -1, 0, 0, 1, 0, 0, 0], [0, -1, 0, 0, 1, 0, 1, 0], [0, -1, 0, 0, 0, 1, 0, 0], [0, -1, 0, 0, 0, 1, 1, 0], [0, -1, 1, 0, 0, 0, 1, -1],
+  [0, -1, 1, 0, 0, 0, 0, 0], [0, -1, -1, 1, 0, 1, 0, 0], [0, -1, -1, 1, 1, 1, 0, 0], [0, 0, -2, 0, 1, 1, 0, 1], [0, 0, -1, 0, 1, 0, 0, 0], [0, 0, -1, 0, 1, 0, 0, 1],
+  [0, 0, -1, 0, 0, 1, 0, 0], [0, 0, -1, 0, 0, 1, 0, 1], [0, 0, 1, -1, 0, -1, 0, 0], [0, 0, 1, -1, 0, -1, 1, 0], [0, 0, 1, -1, 0, 0, 0, 0], [0, 0, 1, -1, 0, 0, 1, 0],
+  [0, 0, 0, -1, 0, 0, 1, 0], [0, 0, 0, -1, 0, 0, 0, 1], [0, 0, 0, -1, 1, 0, 1, 0], [0, 0, 0, -1, 1, 0, 0, 1], [0, 0, 0, 0, -1, 0, 0, 0], [0, 0, 0, 0, 0, 0, -1, 0],
+  [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 2, 0, -1, -1, 0, -1], [0, 0, 1, 0, 0, -1, 0, -1], [0, 0, 1, 0, 0, -1, 0, 0], [0, 0, 1, 0, -1, 0, 0, -1],
+  [0, 0, 1, 0, -1, 0, 0, 0], [0, 0, 0, 1, -1, 0, 0, -1], [0, 0, 0, 1, -1, 0, -1, 0], [0, 0, 0, 1, 0, 0, 0, -1], [0, 0, 0, 1, 0, 0, -1, 0], [0, 0, -1, 1, 0, 0, -1, 0],
+  [0, 0, -1, 1, 0, 0, 0, 0], [0, 0, -1, 1, 0, 1, -1, 0], [0, 0, -1, 1, 0, 1, 0, 0], [2, 0, 0, 0, 0, -1, -1, -1], [1, 0, -1, 0, 0, 0, -1, 0], [1, 0, -1, 0, 0, 0, 0, 0],
+  [1, 0, -1, 0, 1, 0, -1, 0], [1, 0, -1, 0, 1, 0, 0, 0], [1, 0, 1, -1, 0, -1, 0, -1], [1, 0, 1, -1, 0, -1, 0, 0], [1, 0, 0, -1, 1, -1, 0, 0], [1, 0, 0, -1, 0, 0, 0, 0],
+  [1, 0, 0, 0, 0, -1, 0, -1], [1, 0, 0, 0, 0, -1, -1, 0], [1, 0, 0, 0, 0, 0, 0, -1], [1, 0, 0, 0, 0, 0, -1, 0], [1, 0, 1, 0, -1, -1, -1, -1], [1, 0, 1, 0, -1, -1, 0, -1],
+  [1, 0, 1, 0, 0, -1, -1, -1], [1, 0, 1, 0, 0, -1, 0, -1], [1, 0, 0, 1, 0, -1, -1, -1], [1, 0, 0, 1, -1, 0, -1, -1], [1, 0, -1, 1, 0, 0, -1, -1], [1, 0, -1, 1, 0, 0, -1, 0],
+  [0, 1, -1, 0, 0, 0, 0, 0], [0, 1, -1, 0, 0, 0, -1, 1], [0, 1, 1, -1, -1, -1, 0, 0], [0, 1, 1, -1, 0, -1, 0, 0], [0, 1, 0, 0, 0, -1, -1, 0], [0, 1, 0, 0, 0, -1, 0, 0],
+  [0, 1, 0, 0, -1, 0, -1, 0], [0, 1, 0, 0, -1, 0, 0, 0], [0, 1, 1, 0, -1, -1, 0, -1], [0, 1, 1, 0, -1, -1, -1, 0], [0, 1, -1, 1, -1, 0, -1, 0], [0, 1, -1, 1, 0, 0, -1, 0],
+  [-1, 1, -1, 0, 0, 0, 0, 1], [-1, 1, -1, 0, 0, 1, 0, 1], [-1, 1, 0, -1, 0, 0, 0, 1], [-1, 1, 0, -1, 0, 0, 1, 1], [-1, 1, 0, 0, -1, 0, 0, 0], [-1, 1, 0, 0, -1, 0, 0, 1],
+  [-1, 1, 0, 0, 0, 0, 0, 0], [-1, 1, 0, 0, 0, 0, 0, 1], [-1, 1, 1, 0, -1, -1, 0, 0], [-1, 1, 1, 0, -1, 0, 0, 0], [-1, 1, 0, 1, -1, 0, -1, 0], [-1, 1, 0, 1, -1, 0, 0, 0]];
+// RH.Cert.IcosianE8, Certificates/Cert_icosianE8.lean: D, the basis in the units (basis_mem_span: D Uz = Bz) l.22
+const CERT_D = [
+  [0, 0, 0, -1, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1],
+  [-1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+  [1, -1, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1],
+  [1, -1, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, -1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1],
+  [0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [1, 0, 0, -1, 0, -2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1]];
+// compute/receipts/2026-12-13_glued_genus_g2_hecke/RESULTS.md: "degree at p (Macdonald)", read from the receipt
+const RECEIPT_G2 = {2: 126, 3: 1092, 5: 19530, 7: 137256, 11: 1948716, 13: 5229042};
+
+
+/* ======================================================================================
+   ARITHMETIC
+   ====================================================================================== */
+const SQ5 = Math.sqrt(5), PHI = (1 + SQ5) / 2, PSI = (1 - SQ5) / 2;
+const MINUS = '−';
+const num = n => (n < 0 ? MINUS + Math.abs(n) : String(n));
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+const sub = n => String(n).split('').map(d => SUB[+d]).join('');
+const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+const nrm = a => Math.sqrt(dot(a, a));
+const scl = (a, k) => Array.from(a, v => v * k);
+const vadd = (a, b) => Array.from(a, (v, i) => v + b[i]);
+const vsub = (a, b) => Array.from(a, (v, i) => v - b[i]);
+const mm = (A, B) => A.map(r => B[0].map((_, j) => { let s = 0; for (let k = 0; k < r.length; k++) s += r[k] * B[k][j]; return s; }));
+const tr = A => A[0].map((_, j) => A.map(r => r[j]));
+const mv = (A, x) => A.map(r => dot(r, x));
+const eye = n => Array.from({length: n}, (_, i) => Array.from({length: n}, (_, j) => +(i === j)));
+const zeros = (r, c) => Array.from({length: r}, () => new Array(c).fill(0));
+const matEq = (A, B, tol = 0) => A.length === B.length && A.every((r, i) => r.length === B[i].length && r.every((v, j) => Math.abs(v - B[i][j]) <= tol));
+const key = v => Array.from(v, x => (Math.abs(x) < 1e-12 ? 0 : x)).join(',');
+const popc = w => { let n = 0; while (w) { w &= w - 1; n++; } return n; };
+const E = k => { const v = new Array(8).fill(0); v[k] = 1; return v; };
+function det(A) { A = A.map(r => r.slice()); const n = A.length; let d = 1;
+  for (let i = 0; i < n; i++) { let p = i; for (let k = i + 1; k < n; k++) if (Math.abs(A[k][i]) > Math.abs(A[p][i])) p = k;
+    if (Math.abs(A[p][i]) < 1e-13) return 0; if (p !== i) { [A[p], A[i]] = [A[i], A[p]]; d = -d; } d *= A[i][i];
+    for (let k = i + 1; k < n; k++) { const f = A[k][i] / A[i][i]; for (let j = i; j < n; j++) A[k][j] -= f * A[i][j]; } }
+  return d; }
+function inv(A) { const n = A.length; const M = A.map((r, i) => [...r, ...eye(n)[i]]);
+  for (let i = 0; i < n; i++) { let p = i; for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[p][i])) p = k;
+    [M[p], M[i]] = [M[i], M[p]]; const d = M[i][i]; for (let j = 0; j < 2 * n; j++) M[i][j] /= d;
+    for (let k = 0; k < n; k++) if (k !== i) { const f = M[k][i]; for (let j = 0; j < 2 * n; j++) M[k][j] -= f * M[i][j]; } }
+  return M.map(r => r.slice(n)); }
+function gs(R) { const out = []; for (const r of R) { let v = Array.from(r); for (const q of out) v = vsub(v, scl(q, dot(v, q))); const n = nrm(v); out.push(n > 1e-12 ? scl(v, 1 / n) : v); } return out; }
+function polar(X) { let Y = X.map(r => r.slice()); for (let k = 0; k < 30; k++) { if (Math.abs(det(Y)) < 1e-10) return eye(X.length); const I = tr(inv(Y)); Y = Y.map((r, i) => r.map((v, j) => 0.5 * (v + I[i][j]))); } return Y; }
+// rows of B turned (inside their own span) to be as close as possible to the rows of A
+const alignTo = (A, B) => mm(polar(mm(A, tr(B))), B);
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// every permutation of 0..n-1 (Heap), the same array passed each time
+function forPerms(n, f) { const a = Array.from({length: n}, (_, i) => i), c = new Array(n).fill(0); if (f(a) === false) return; let i = 0;
+  while (i < n) { if (c[i] < i) { if (i % 2 === 0) [a[0], a[i]] = [a[i], a[0]]; else [a[c[i]], a[i]] = [a[i], a[c[i]]]; if (f(a) === false) return; c[i]++; i = 0; } else { c[i] = 0; i++; } } }
+const divisors = n => { const d = []; for (let k = 1; k <= n; k++) if (n % k === 0) d.push(k); return d; };
+const ease = u => { u = Math.min(1, Math.max(0, u)); return u * u * u * (u * (u * 6 - 15) + 10); };
+const bell = (s, a, b, fade = 0.5) => Math.max(0, Math.min(1, (s - (a - fade)) / fade, ((b + fade) - s) / fade));
+const fmt = n => n.toLocaleString('en-CA');
+
+/* ======================================================================================
+   THE TREE'S OPERATIONS, TRANSCRIBED (each names its Lean source)
+   ====================================================================================== */
+// RH.Connect.Octavians.Oct.mul, Definitions/Def_RH_Lattice_Octavians.lean l.72, term by term
+function omul(x, y) {
+  const [x0, x1, x2, x3, x4, x5, x6, x7] = x, [y0, y1, y2, y3, y4, y5, y6, y7] = y;
+  return [x0 * y0 - x1 * y1 - x2 * y2 - x3 * y3 - x4 * y4 - x5 * y5 - x6 * y6 - x7 * y7,
+    x0 * y1 + y0 * x1 + (x2 * y3 - x3 * y2 + x4 * y5 - x5 * y4 - x6 * y7 + x7 * y6),
+    x0 * y2 + y0 * x2 + (- x1 * y3 + x3 * y1 + x4 * y6 - x6 * y4 + x5 * y7 - x7 * y5),
+    x0 * y3 + y0 * x3 + (x1 * y2 - x2 * y1 + x4 * y7 - x7 * y4 - x5 * y6 + x6 * y5),
+    x0 * y4 + y0 * x4 + (- x1 * y5 + x5 * y1 - x2 * y6 + x6 * y2 - x3 * y7 + x7 * y3),
+    x0 * y5 + y0 * x5 + (x1 * y4 - x4 * y1 - x2 * y7 + x7 * y2 + x3 * y6 - x6 * y3),
+    x0 * y6 + y0 * x6 + (x1 * y7 - x7 * y1 + x2 * y4 - x4 * y2 - x3 * y5 + x5 * y3),
+    x0 * y7 + y0 * x7 + (- x1 * y6 + x6 * y1 + x2 * y5 - x5 * y2 + x3 * y4 - x4 * y3)];
+}
+const oconj = x => x.map((v, i) => (i ? -v : v));            // Oct.conj, l.118
+const onormSq = x => dot(x, x);                               // Oct.normSq, l.92
+// halfMul, l.292: the product of doubled vectors, halved
+function halfMul(u, v) { const p = omul(u, v); return p.every(t => t % 2 === 0) ? p.map(t => t / 2) : null; }
+// coords l.418, fromCoords l.429, coxAct l.441
+const coordsOf = u => mv(CARTAN_INV, SIMPLE.map(b => dot(b, u) / 2));
+const fromCoords = c => Array.from({length: 8}, (_, j) => c.reduce((s, ci, i) => s + ci * SIMPLE[i][j], 0));
+const coxAct = u => fromCoords(mv(COX, coordsOf(u)));
+// OnLine l.321: support on the real axis plus a Fano line
+const onLine = (l, u) => u.every((v, i) => i === 0 || v === 0 || l.includes(i - 1));
+// RH.DLadder.Four.hq, Definitions/Def_RH_DLadderFour.lean l.174; hnorm l.402 (4 N = (2m+s)² + (2n+s)² + (2r+s)² + s²)
+const hq = (m, n, r, s) => [m + s / 2, n + s / 2, r + s / 2, s / 2];
+const hnorm = (m, n, r, s) => m * m + n * n + r * r + s * s + m * s + n * s + r * s;
+// Mathlib's quaternion product on (re, i, j, k); ofQuat, l.157
+const qmul = ([a1, b1, c1, d1], [a2, b2, c2, d2]) => [a1 * a2 - b1 * b2 - c1 * c2 - d1 * d2, a1 * b2 + b1 * a2 + c1 * d2 - d1 * c2,
+  a1 * c2 - b1 * d2 + c1 * a2 + d1 * b2, a1 * d2 + b1 * c2 - c1 * b2 + d1 * a2];
+const ofQuat = q => [q[0], q[1], q[2], q[3], 0, 0, 0, 0];
+// RH.CodeDescent.affGen, Vendor/Whole/Dec14/CodeDescent/CodeDescent.lean l.764: row 0 all ones, row i + 1 the i-th bit
+// of the point (pt, l.81). Words as bit masks over the 2^m points.
+function affWords(m) { const N = 1 << m, rows = [(2 ** N) - 1]; for (let i = 0; i < m; i++) { let w = 0; for (let x = 0; x < N; x++) if ((x >> i) & 1) w |= 1 << x; rows.push(w); }
+  const S = new Set([0]); for (const r of rows) for (const w of [...S]) S.add(w ^ r); return S; }
+// RH.OpenAIERH.Tensor.code, Vendor/Whole/Dec12/OpenaiErh/CodeTensor.lean l.39: code(a, x) = (−1)^{a·x}
+const codeT = (a, x) => ((popc(a & x) & 1) ? -1 : 1);
+// The Cayley–Dickson double (a, b)(c, d) = (ac − d̄b, da + bc̄) of the tree's product: the sedenions, for one check only
+const sedMul = (x, y) => { const a = x.slice(0, 8), b = x.slice(8), c = y.slice(0, 8), d = y.slice(8);
+  return [...vsub(omul(a, c), omul(oconj(d), b)), ...vadd(omul(d, a), omul(b, oconj(c)))]; };
+
+/* names */
+const eName = k => (k === 0 ? '1' : 'e' + sub(k));
+function octName(u) { // u doubled
+  const nz = u.map((v, i) => [v, i]).filter(([v]) => v !== 0);
+  if (nz.length === 1) { const [v, i] = nz[0]; return (v < 0 ? MINUS : '') + (v === 2 || v === -2 ? eName(i) : Math.abs(v / 2) + eName(i)); }
+  if (nz.every(([v]) => Math.abs(v) === 1)) return '½(' + nz.map(([v, i], j) => (j === 0 ? (v < 0 ? MINUS : '') : (v < 0 ? ' ' + MINUS + ' ' : ' + ')) + eName(i)).join('') + ')';
+  return '(' + u.map(v => num(v / 2)).join(', ') + ')';
+}
+const QN = ['1', 'i', 'j', 'k'];
+function quatName(q) { // q real (re, i, j, k), entries in ½ℤ
+  const fr = v => { const a = Math.abs(v); return a === 0.5 ? '½' : Number.isInteger(a) ? String(a) : (2 * a) + '/2'; };
+  const t = q.map((v, i) => [v, i]).filter(([v]) => v !== 0);
+  if (!t.length) return '0';
+  if (t.every(([v]) => Math.abs(v) === 0.5) && t.length === 4) return '½(' + t.map(([v, i], j) => (j === 0 ? (v < 0 ? MINUS : '') : (v < 0 ? ' ' + MINUS + ' ' : ' + ')) + QN[i]).join('') + ')';
+  return t.map(([v, i], j) => { const c = fr(v); const body = i === 0 ? c : (c === '1' ? QN[i] : c + QN[i]); return (j === 0 ? (v < 0 ? MINUS : '') : (v < 0 ? ' ' + MINUS + ' ' : ' + ')) + body; }).join('');
+}
+
+// a + bφ with a, b in ½ℤ
+const half = v => { const a = Math.abs(v); return a === 0.5 ? '\u00bd' : Number.isInteger(a) ? String(a) : (2 * a) + '/2'; };
+function zphi(a, b) { if (!a && !b) return '0'; let t = a ? (a < 0 ? MINUS : '') + half(a) : '';
+  if (b) { const c = half(b) === '1' ? '' : half(b); t += (a ? (b < 0 ? ' ' + MINUS + ' ' : ' + ') : (b < 0 ? MINUS : '')) + c + '\u03c6'; } return t; }
+
+// 𝕆, 𝕊, 𝔽 lie outside the basic plane and most text fonts lack them: draw them in STIX
+const bb = h => String(h).replace(/[\u{1D546}\u{1D54A}\u{1D53D}]/gu, c => `<span class='bb'>${c}</span>`);
+
+/* ======================================================================================
+   THE CHECKS (run on load; the status line shows them)
+   ====================================================================================== */
+const CHECKS = [];
+const chk = (ok, label, detail) => { CHECKS.push({ ok: !!ok, label, detail }); if (!ok) console.warn('CHECK FAILED', label, detail); };
+const NMAX = 30;
+const OSET = new Set(OMEGA.map(key));
+const OIDX = new Map(OMEGA.map((u, i) => [key(u), i]));
+
+/* ---------- units of the four rings, and the four rungs of the code tower ---------- */
+let unitsZ = 0; for (let a = -3; a <= 3; a++) if (a * a === 1) unitsZ++;
+let unitsZi = 0; for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) if (a * a + b * b === 1) unitsZi++;
+// the Hurwitz order by its definition (hq), every element of norm at most 30
+const HUR = []; // {q, n, lip}
+const rH = new Array(NMAX + 1).fill(0);
+for (let m = -11; m <= 11; m++) for (let n = -11; n <= 11; n++) for (let r = -11; r <= 11; r++) for (let s = -11; s <= 11; s++) {
+  const h = hnorm(m, n, r, s); if (h > NMAX) continue; rH[h]++; if (h > 0) HUR.push({ q: hq(m, n, r, s), n: h, lip: s % 2 === 0 }); }
+const HUR_UNITS = HUR.filter(h => h.n === 1).map(h => h.q);
+const omegaNorm4 = OMEGA.every(u => onormSq(u) === 4);
+// the lattice of m holes, Λ_m = Construction A of RM(1, m) (RH.CodeDescent.lam), and its minimal shell by brute force
+const LAM = [];
+for (let m = 0; m <= 3; m++) {
+  const N = 1 << m, W = affWords(m), target = [1, 1, 2, 4][m], shell = [];
+  const y = new Array(N).fill(0);
+  const rec = (i, s) => { if (s > target) return; if (i === N) { if (s === target) { let w = 0; for (let k = 0; k < N; k++) if (y[k] & 1) w |= 1 << k; if (W.has(w)) shell.push(y.slice()); } return; }
+    for (let v = -2; v <= 2; v++) { y[i] = v; rec(i + 1, s + v * v); } y[i] = 0; };
+  rec(0, 0); LAM.push({ m, N, words: W.size, shell });
+}
+chk(unitsZ === 2 && unitsZi === 4 && HUR_UNITS.length === 24 && OMEGA.length === 240 && OSET.size === 240 && omegaNorm4 &&
+  LAM.map(l => l.shell.length).join() === '2,4,24,240',
+  'units 2, 4, 24, 240',
+  `Units counted from each ring's own definition: a² = 1 in ℤ has ${unitsZ} solutions; a² + b² = 1 has ${unitsZi}; the tree's Hurwitz order (RH.DLadder.Four.hq, hnorm = 1) has ${HUR_UNITS.length}; Omega has ${OMEGA.length} entries, ${OSET.size} distinct, every one of doubled norm 4 (Omega_length, Omega_nodup, Omega_norm). The minimal shells of Λ₀..Λ₃, Construction A of RM(1, m) built from affGen m, counted by brute force: ${LAM.map(l => l.shell.length).join(', ')} (units_tower).`);
+
+/* ---------- the norm is multiplicative; the 240 are closed under the product ---------- */
+const H2 = HUR_UNITS.map(q => ofQuat(q.map(v => 2 * v)));
+let hMul = 0, hOfQ = 0; for (const p of H2) for (const q of H2) { const r = omul(p, q); if (onormSq(r) === onormSq(p) * onormSq(q)) hMul++;
+  if (key(r) === key(ofQuat(qmul(p.slice(0, 4), q.slice(0, 4))))) hOfQ++; }
+let oMul = 0, oClosed = 0; for (const u of OMEGA) for (const v of OMEGA) { const p = omul(u, v); if (onormSq(p) === 16) oMul++; const w = halfMul(u, v); if (w && OSET.has(key(w))) oClosed++; }
+chk(hMul === 576 && hOfQ === 576 && oMul === 57600 && oClosed === 57600,
+  '|ab| = |a| |b|',
+  `All ${H2.length}² = 576 pairs of Hurwitz units: N(pq) = N(p) N(q) for ${hMul}, and the tree's Oct.mul on ofQuat p, ofQuat q equals ofQuat of Mathlib's quaternion product for ${hOfQ} (ofQuat_mul, which also tests this page's copy of Oct.mul). All 240² = 57600 pairs of octavian units: N(uv) = 1 for ${oMul} (Oct_normSq_mul), and uv lies in Omega for ${oClosed}: the 240 are closed under the product.`);
+
+/* ---------- associativity fails; alternativity holds ---------- */
+const nA_l = omul(omul(E(1), E(3)), E(4)), nA_r = omul(E(1), omul(E(3), E(4)));
+const witness = key(nA_l) !== key(nA_r);
+const rng = mulberry32(240);
+let assocSample = 0; const NSAMP = 20000;
+for (let t = 0; t < NSAMP; t++) { const a = OMEGA[Math.floor(rng() * 240)], b = OMEGA[Math.floor(rng() * 240)], c = OMEGA[Math.floor(rng() * 240)];
+  if (key(omul(omul(a, b), c)) === key(omul(a, omul(b, c)))) assocSample++; }
+const QLINE = [0, 1, 6, 7]; // the Fano line [0, 5, 6] of fanoLines (e₁, e₆, e₇) with the real axis
+const HIN = OMEGA.map((u, i) => i).filter(i => OMEGA[i].every((v, k) => v === 0 || QLINE.includes(k)));
+let hAssoc = 0, hClosed = 0;
+for (const i of HIN) for (const j of HIN) { const w = halfMul(OMEGA[i], OMEGA[j]); if (w && HIN.includes(OIDX.get(key(w)))) hClosed++;
+  for (const k of HIN) if (key(omul(omul(OMEGA[i], OMEGA[j]), OMEGA[k])) === key(omul(OMEGA[i], omul(OMEGA[j], OMEGA[k])))) hAssoc++; }
+let altL = 0, altR = 0, flex = 0;
+for (const x of OMEGA) { const xx = omul(x, x); for (const y of OMEGA) {
+  if (key(omul(x, omul(x, y))) === key(omul(xx, y))) altL++;
+  if (key(omul(omul(y, x), x)) === key(omul(y, xx))) altR++;
+  if (key(omul(x, omul(y, x))) === key(omul(omul(x, y), x))) flex++; } }
+chk(witness && assocSample < NSAMP && hAssoc === 24 ** 3 && hClosed === 576,
+  'a(bc) ≠ (ab)c found',
+  `The tree's witness: (e₁e₃)e₄ = (${nA_l.map(num).join(', ')}) but e₁(e₃e₄) = (${nA_r.map(num).join(', ')}) (Oct_not_assoc). In ${fmt(NSAMP)} random triples of octavian units, ${fmt(assocSample)} associate (${(100 * assocSample / NSAMP).toFixed(1)}%). The 24 units on the quaternion line {1, e₁, e₆, e₇} are closed under the product (${hClosed} of 576 pairs) and all ${fmt(24 ** 3)} of their triples associate (${fmt(hAssoc)}).`);
+chk(altL === 57600 && altR === 57600 && flex === 57600,
+  'alternative on all pairs',
+  `For all 57600 pairs x, y of octavian units: x(xy) = (xx)y holds ${fmt(altL)} times (Oct_alternative_left, proved for every x, y); (yx)x = y(xx) ${fmt(altR)} times and x(yx) = (xy)x ${fmt(flex)} times (the right and flexible laws, checked here only).`);
+
+/* ---------- the Fano plane: 168; Hamming's code: 168 and 1344 ---------- */
+const lineKey = l => l.slice().sort((a, b) => a - b).join(',');
+const LINESET = new Set(FANO_LINES.map(lineKey));
+let fanoAut = 0; forPerms(7, p => { if (FANO_LINES.every(l => LINESET.has(lineKey(l.map(x => p[x]))))) fanoAut++; });
+let fanoPairs = true; for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) if (i !== j && FANO_LINES.filter(l => l.includes(i) && l.includes(j)).length !== 1) fanoPairs = false;
+const HAMW = (() => { const S = new Set([0]); for (const r of HAMGEN) { let w = 0; r.forEach((b, j) => { if (b & 1) w |= 1 << j; }); for (const x of [...S]) S.add(x ^ w); } return S; })();
+const HAM7 = new Set([...HAMW].map(w => w >> 1)); // coordinate 0 deleted
+const ham7min = Math.min(...[...HAM7].filter(w => w).map(popc));
+let hamAut7 = 0; forPerms(7, p => { for (const w of HAM7) { let t = 0; for (let i = 0; i < 7; i++) if ((w >> i) & 1) t |= 1 << p[i]; if (!HAM7.has(t)) return; } hamAut7++; });
+let hamAut8 = 0; forPerms(8, p => { for (const w of HAMW) { let t = 0; for (let i = 0; i < 8; i++) if ((w >> i) & 1) t |= 1 << p[i]; if (!HAMW.has(t)) return; } hamAut8++; });
+const HAM_W3 = [...HAM7].filter(w => popc(w) === 3).map(w => [0, 1, 2, 3, 4, 5, 6].filter(i => (w >> i) & 1));
+let hamFanoIso = 0; let hamFanoMap = null;
+forPerms(7, p => { if (HAM_W3.every(l => LINESET.has(lineKey(l.map(x => p[x]))))) { hamFanoIso++; if (!hamFanoMap) hamFanoMap = p.slice(); } });
+chk(fanoAut === 168 && fanoPairs, 'Fano 168',
+  `Of the 5040 permutations of the seven points, ${fanoAut} carry the tree's lineSets to itself (fano_aut_card); any two points lie on exactly one line (fano_pairs).`);
+chk(HAMW.size === 16 && HAM7.size === 16 && ham7min === 3 && hamAut7 === 168 && hamAut8 === 1344 && HAM_W3.length === 7 && hamFanoIso === 168,
+  'Hamming 168 and 1344',
+  `hamGen spans ${HAMW.size} words; with coordinate 0 deleted it is a [7, 4, 3] code (${HAM7.size} words, least weight ${ham7min}). ${hamAut7} of the 5040 coordinate permutations keep the [7, 4, 3] code, and ${hamAut8} of the 40320 keep the [8, 4, 4] code (8 · 168). Its ${HAM_W3.length} words of weight 3 are the lines of a Fano plane: ${hamFanoIso} bijections carry them onto the tree's fanoLines. So the code's symmetries are the plane's: the same 168.`);
+
+/* ---------- counts of norm n, n ≤ 30, by brute force against the formulas ---------- */
+const chi4 = d => (d % 2 === 0 ? 0 : d % 4 === 1 ? 1 : -1);
+const F_Z = n => (Number.isInteger(Math.sqrt(n)) ? 2 : 0);
+const F_ZI = n => 4 * divisors(n).reduce((s, d) => s + chi4(d), 0);
+const F_LIP = n => 8 * divisors(n).filter(d => d % 4).reduce((s, d) => s + d, 0);
+const F_HUR = n => 24 * divisors(n).filter(d => d % 2).reduce((s, d) => s + d, 0);
+const F_OCT = n => 240 * divisors(n).reduce((s, d) => s + d ** 3, 0);
+const rZ = new Array(NMAX + 1).fill(0), rZI = new Array(NMAX + 1).fill(0), rLIP = new Array(NMAX + 1).fill(0);
+for (let a = -6; a <= 6; a++) { if (a * a <= NMAX) rZ[a * a]++; for (let b = -6; b <= 6; b++) { const n2 = a * a + b * b; if (n2 <= NMAX) rZI[n2]++;
+  for (let c = -6; c <= 6; c++) for (let d = -6; d <= 6; d++) { const n4 = n2 + c * c + d * d; if (n4 <= NMAX) rLIP[n4]++; } } }
+// the octavian lattice in doubled coordinates is {y : y mod 2 in the code of Omega's supports}; count every y ∈ ℤ⁸
+// coordinate by coordinate (a sum over all of ℤ⁸, kept exact), not by any formula
+const OCODE = (() => { const S = new Set([0]); for (const u of OMEGA) { let w = 0; u.forEach((v, i) => { if (v & 1) w |= 1 << i; }); for (const x of [...S]) S.add(x ^ w); } return S; })();
+const OCODE_BASIS = (() => { const b = [], span = new Set([0]); for (const w of OCODE) if (!span.has(w)) { b.push(w); for (const s of [...span]) span.add(s ^ w); } return b; })();
+const rOCT = (() => { const L = 4 * NMAX; let cnt = Array.from({length: L + 1}, () => new Float64Array(16)); cnt[0][0] = 1;
+  for (let i = 0; i < 8; i++) { const col = OCODE_BASIS.reduce((m, w, r) => m | (((w >> i) & 1) << r), 0); const nx = Array.from({length: L + 1}, () => new Float64Array(16));
+    for (let s = 0; s <= L; s++) for (let q = 0; q < 16; q++) { const c = cnt[s][q]; if (!c) continue; for (let y = -11; y <= 11; y++) { const t = s + y * y; if (t <= L) nx[t][q ^ ((y & 1) ? col : 0)] += c; } }
+    cnt = nx; }
+  return Array.from({length: NMAX + 1}, (_, n) => cnt[4 * n][0]); })();
+// inside the octavians: the elements of norm n on the quaternion line {1, e₁, e₆, e₇}
+const rHIN = new Array(NMAX + 1).fill(0);
+for (let a = -11; a <= 11; a++) for (let b = -11; b <= 11; b++) for (let c = -11; c <= 11; c++) for (let d = -11; d <= 11; d++) {
+  const s = a * a + b * b + c * c + d * d; if (s % 4 || s > 4 * NMAX) continue; let w = 0; [a, b, c, d].forEach((v, j) => { if (v & 1) w |= 1 << QLINE[j]; }); if (OCODE.has(w)) rHIN[s / 4]++; }
+const COUNT_ROWS = [
+  { id: 'z', name: 'ℤ', brute: rZ, f: F_Z },
+  { id: 'zi', name: 'ℤ[i]', brute: rZI, f: F_ZI },
+  { id: 'lip', name: 'ℤ⁴', brute: rLIP, f: F_LIP },
+  { id: 'h', name: 'Hurwitz', brute: rH, f: F_HUR },
+  { id: 'o', name: 'octavians', brute: rOCT, f: F_OCT }];
+const countBad = [];
+for (let n = 1; n <= NMAX; n++) for (const r of COUNT_ROWS) if (r.brute[n] !== r.f(n)) countBad.push(`${r.name} at ${n}: ${r.brute[n]} vs ${r.f(n)}`);
+for (let n = 1; n <= NMAX; n++) if (rHIN[n] !== F_HUR(n)) countBad.push(`Hurwitz line at ${n}`);
+let lagrange = true; for (let n = 1; n <= NMAX; n++) if (!(rLIP[n] > 0 && rH[n] > 0 && rOCT[n] > 0)) lagrange = false;
+chk(!countBad.length && lagrange && OCODE.size === 16,
+  'counts for n ≤ 30',
+  `For every n from 1 to 30, counted by brute force and compared with the formula: ℤ, a² = n; ℤ[i], a² + b² = n against 4 Σ χ₋₄(d) (two_squares_count); ℤ⁴ against 8 Σ d over d | n with 4 ∤ d (jacobi_four_squares); the Hurwitz order, every hq m n r s with hnorm = n, against 24 Σ d over odd d | n (card_S_eq); the octavians, every y ∈ ℤ⁸ with y mod 2 in Omega's code (${OCODE.size} words) and y·y = 4n, against 240 σ₃(n) (rE8_eq), and the octavians on the line {1, e₁, e₆, e₇} against 24 Σ d over odd d | n again. ${countBad.length ? 'Mismatches: ' + countBad.join('; ') : 'No mismatch.'} Every n ≥ 1 is a norm of a Hurwitz quaternion and of an octavian${lagrange ? '' : ' (FAILED)'}.`);
+
+/* ---------- the E8 Cartan matrix from the simple roots ---------- */
+const SIMPLE_IN = SIMPLE.every(b => OSET.has(key(b)));
+const GRAM = mm(SIMPLE, tr(SIMPLE));
+const gramOK = GRAM.every((r, i) => r.every((v, j) => v === 2 * CARTAN[i][j]));
+const cartanInvOK = matEq(mm(CARTAN, CARTAN_INV), eye(8));
+const cartanDet = Math.round(det(CARTAN));
+let distOK = 0; for (const u of OMEGA) { const pr = OMEGA.map(v => dot(u, v) / 2); const c = [2, 1, 0, -1, -2].map(t => pr.filter(x => x === t).length); if (c.join() === '1,56,126,56,1') distOK++; }
+let integral = true; for (const u of OMEGA) for (const v of OMEGA) if (dot(u, v) % 2) integral = false;
+const QLINES = FANO_LINES.map(l => OMEGA.filter(u => onLine(l, u)).length);
+let roundtrip = 0; for (const u of OMEGA) if (key(fromCoords(coordsOf(u))) === key(u)) roundtrip++;
+chk(SIMPLE_IN && gramOK && cartanInvOK && cartanDet === 1 && distOK === 240 && integral && QLINES.join() === '8,8,24,8,24,24,8' && roundtrip === 240,
+  'E8 Cartan matrix',
+  `The eight simpleRoots lie in Omega (simple_mem) and their dot products are 2 · cartanE8 entry for entry (simple_gram): ${GRAM.map(r => '[' + r.map(v => v / 2).map(num).join(' ') + ']').join(' ')}. cartanE8 · cartanE8Inv = I, det cartanE8 = ${cartanDet}. Every unit pairs with the 240 at 2, 1, 0, −1, −2 exactly 1, 56, 126, 56, 1 times (${distOK} of 240, Omega_e8_distribution); every dot product is even (Omega_integral); the Fano lines carry ${QLINES.join(', ')} units (Omega_quaternion_lines); fromCoords (coords u) = u for ${roundtrip} (coords_roundtrip).`);
+
+/* ---------- the Coxeter element and its plane ---------- */
+const COXM = mm(mm(mm(tr(SIMPLE), COX), CARTAN_INV), SIMPLE).map(r => r.map(v => v / 2)); // coxAct as a matrix on ℝ⁸
+const MP = [eye(8)]; for (let k = 1; k <= 30; k++) MP.push(mm(MP[k - 1], COXM));
+const coxOrth = matEq(mm(tr(COXM), COXM), eye(8), 1e-12), cox30 = matEq(MP[30], eye(8), 1e-9);
+let coxMem = 0, coxOrb = 0; for (const u of OMEGA) { if (OSET.has(key(coxAct(u)))) coxMem++; const c = coordsOf(u);
+  const pw = k => key(mv(MP[0].length && powInt(k), c)); if (pw(30) === key(c) && pw(6) !== key(c) && pw(10) !== key(c) && pw(15) !== key(c)) coxOrb++; }
+function powInt(k) { if (!powInt.c) powInt.c = { 0: eye(8) }; if (!powInt.c[k]) { let P = eye(8); for (let i = 0; i < k; i++) P = mm(P, COX); powInt.c[k] = P; } return powInt.c[k]; }
+function eigPlane(m, seed) { // the plane on which COXM turns by 2πm/30: projector (2/30) Σ_k cos(2πmk/30) M^k
+  const P = zeros(8, 8); for (let k = 0; k < 30; k++) { const c = 2 / 30 * Math.cos(2 * Math.PI * m * k / 30); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) P[i][j] += c * MP[k][i][j]; }
+  let v = mv(P, seed); v = scl(v, 1 / nrm(v)); let w = mv(COXM, v); w = vsub(w, scl(v, dot(w, v))); w = scl(w, 1 / nrm(w)); return [v, w]; }
+const SEED = [0.9, 0.31, -0.62, 0.17, 0.48, -0.37, 0.77, 0.12];
+const [CU1, CU2] = eigPlane(1, SEED), [CD1, CD2] = eigPlane(11, SEED), [CW1] = eigPlane(7, SEED);
+const OM = OMEGA.map(u => u.map(v => v / 2)); // norm 1
+const RING_R = OM.map(x => Math.hypot(dot(x, CU1), dot(x, CU2)));
+const RINGS = [...new Set(RING_R.map(r => r.toFixed(6)))].map(Number).sort((a, b) => a - b);
+const RING_OF = RING_R.map(r => RINGS.findIndex(q => Math.abs(q - r) < 1e-5));
+const ringCounts = RINGS.map((_, i) => RING_OF.filter(x => x === i).length);
+const RING_SEGS = []; for (let r = 0; r < 8; r++) { const ids = OM.map((x, i) => i).filter(i => RING_OF[i] === r).sort((a, b) => Math.atan2(dot(OM[a], CU2), dot(OM[a], CU1)) - Math.atan2(dot(OM[b], CU2), dot(OM[b], CU1)));
+  ids.forEach((id, k) => RING_SEGS.push([id, ids[(k + 1) % ids.length], r])); }
+const OUTER_LEFT = OM.map((x, i) => i).filter(i => RING_OF[i] === 7).reduce((b, i) => (dot(OM[i], CU2) - 0.35 * dot(OM[i], CU1) > dot(OM[b], CU2) - 0.35 * dot(OM[b], CU1) ? i : b));
+chk(coxOrth && cox30 && coxMem === 240 && coxOrb === 240 && RINGS.length === 8 && ringCounts.every(c => c === 30),
+  'Coxeter: 8 rings of 30',
+  `coxAct as a matrix on ℝ⁸ (½ Bᵀ coxE8 cartanE8Inv B, B the simple roots) is orthogonal and its 30th power is the identity. It maps every unit into Omega (${coxMem}, coxAct_mem) and every orbit has exactly 30 elements (${coxOrb}: coxE8³⁰ fixes the coordinates, coxE8⁶, ¹⁰, ¹⁵ do not; coxAct_orbits). On the plane where it turns by 12° the 240 units fall on ${RINGS.length} rings of ${ringCounts.join(', ')}.`);
+
+/* ---------- the code tower meets the rings: Λ₁, Λ₂, Λ₃ up to similarity or coordinates ---------- */
+const LAM3 = new Set(LAM[3].shell.map(key));
+let piCount = 0, piFix0 = 0, PI = null;
+const SUPP = [...new Set(OMEGA.map(u => u.reduce((m, v, i) => m | ((v & 1) << i), 0)))].filter(w => w);
+const HAM4 = new Set([...HAMW].filter(w => popc(w) === 4));
+forPerms(8, p => { for (const s of SUPP) { let t = 0; for (let i = 0; i < 8; i++) if ((s >> i) & 1) t |= 1 << p[i]; if (!HAM4.has(t)) return; }
+  piCount++; if (p[0] === 0) { piFix0++; if (!PI) PI = p.slice(); } });
+const permute = (u, p) => { const y = new Array(8).fill(0); u.forEach((v, i) => { y[p[i]] = v; }); return y; };
+const omegaIsLam3 = PI && OMEGA.every(u => LAM3.has(key(permute(u, PI)))) && LAM3.size === 240;
+const PI_SWAPS = PI ? PI.map((v, i) => [i, v]).filter(([i, v]) => i < v).map(([i, v]) => `${i} ↔ ${v}`) : [];
+const LAM2 = new Set(LAM[2].shell.map(key));
+const onePlusI = [1, 1, 0, 0];
+const lam2isHur = HUR_UNITS.every(q => LAM2.has(key(qmul(onePlusI, q)))) && new Set(HUR_UNITS.map(q => key(qmul(onePlusI, q)))).size === 24;
+const lam1isZi = LAM[1].shell.length === 4 && LAM[1].shell.every(y => y[0] * y[0] + y[1] * y[1] === 1);
+chk(omegaIsLam3 && lam2isHur && lam1isZi,
+  'Ω = Λ₃ shell',
+  `${piCount} permutations of the eight coordinates carry Omega's 14 supports onto the 14 weight-4 words of hamGen (the order of the [8, 4, 4] code's group again), ${piFix0} of them fixing the real axis. The first, ${PI ? PI_SWAPS.join(', ') || 'the identity' : 'none'}, carries Omega onto the 240 minimal vectors of Λ₃ exactly: ${omegaIsLam3 ? 'equal as sets' : 'NOT equal'}. Λ₂'s 24 vectors (±1, ±1, 0, 0) are (1 + i) times the 24 Hurwitz units, q ↦ (1 + i) q, a similarity scaling norms by 2: ${lam2isHur ? 'equal as sets' : 'NOT equal'}. Λ₁'s 4 are the units of ℤ[i] (gauss_units, proved). These are checks on this page, not theorems of the tree.`);
+
+/* ---------- the icosian certificate, and the octavians onto the icosians ---------- */
+const certC = matEq(mm(CERT_C, CERT_BZ), CERT_UZ), certD = matEq(mm(CERT_D, CERT_UZ), CERT_BZ);
+const certN = mm(mm(CERT_UZ, CERT_QF), tr(CERT_UZ)).every((r, i) => r[i] === 4);
+const certG = matEq(mm(mm(CERT_BZ, CERT_QF), tr(CERT_BZ)), CERT_G.map(r => r.map(v => 2 * v)));
+const certE8 = matEq(mm(mm(tr(CERT_U), CERT_G), CERT_U), CERT_E8), certUV = matEq(mm(CERT_U, CERT_V), eye(8));
+const sameCartan = matEq(CARTAN, CERT_E8);
+const WICO = mm(tr(CERT_U), CERT_BZ); // the icosian basis with Gram E8
+const toIco = u => { const c = coordsOf(u); return WICO[0].map((_, j) => c.reduce((s, ci, i) => s + ci * WICO[i][j], 0)); };
+const UZSET = new Set(CERT_UZ.map(key));
+const phiInvZ = v => { const o = []; for (let t = 0; t < 4; t++) { const a = v[2 * t], b = v[2 * t + 1]; o.push(b - a, a); } return o; }; // (a + bφ)(φ − 1)
+const UZPSET = new Set(CERT_UZ.map(r => key(phiInvZ(r))));
+const ICO = OMEGA.map(u => toIco(u));
+const icoU = ICO.filter(v => UZSET.has(key(v))).length, icoP = ICO.filter(v => UZPSET.has(key(v))).length;
+const C1 = Math.sqrt((1 + 1 / SQ5) / 2), C2 = Math.sqrt((1 - 1 / SQ5) / 2);
+const realPic = (v, f) => [0, 1, 2, 3].map(t => (v[2 * t] + v[2 * t + 1] * f) / 2);
+const TICO = zeros(8, 8); // octavian ℝ⁸ (norm 1 roots) → first real picture ⊕ second, scaled: an isometry
+for (let k = 0; k < 8; k++) { const v = toIco(scl(E(k), 2)); const col = [...scl(realPic(v, PHI), C1), ...scl(realPic(v, PSI), C2)]; for (let r = 0; r < 8; r++) TICO[r][k] = col[r]; }
+const tOrth = matEq(mm(tr(TICO), TICO), eye(8), 1e-12);
+const FOLD = OM.map(x => mv(TICO, x));
+const FOLD_R = FOLD.map(y => Math.hypot(y[0], y[1], y[2], y[3]));
+const outerN = FOLD_R.filter(r => Math.abs(r - C1) < 1e-9).length, innerN = FOLD_R.filter(r => Math.abs(r - C1 / PHI) < 1e-9).length;
+chk(certC && certD && certN && certG && certE8 && certUV && sameCartan && icoU === 120 && icoP === 120 && tOrth && outerN === 120 && innerN === 120,
+  'icosians: E8 again',
+  `The certificate's identities recomputed: C Bz = Uz, D Uz = Bz, every unit of twisted norm 1, 2G = Bz Qf Bzᵀ, Uᵀ G U = E8 (icosian_isometric_E8), U V = I: ${[certC, certD, certN, certG, certE8, certUV].every(Boolean) ? 'all hold' : 'NOT all hold'}. The octavians' cartanE8 and the certificate's E8 are the same matrix (${sameCartan ? 'entry for entry' : 'NOT equal'}). Sending each simple root to the matching icosian basis vector (Uᵀ Bz) sends Omega onto ${icoU} unit icosians and ${icoP} unit icosians times 1/φ. With the two real pictures √5 ↦ ±√5 scaled by √((1 ± 1/√5)/2) the map is an isometry of ℝ⁸ (${tOrth ? 'orthogonal' : 'NOT orthogonal'}); the first picture puts 120 roots at radius ${C1.toFixed(4)} and 120 at ${(C1 / PHI).toFixed(4)}, ratio φ (the golden fold, fold_image).`);
+
+/* ---------- the octonion genus: the numbers ---------- */
+// Bernoulli numbers by the recurrence Σ_{k ≤ n} C(n+1, k) B_k = 0, exact (Mathlib's bernoulli agrees at even indices)
+function bernoulli(N) { const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+  const norm = ([p, q]) => { if (q < 0n) { p = -p; q = -q; } const g = gcd(p, q) || 1n; return [p / g, q / g]; };
+  const add = (x, y) => norm([x[0] * y[1] + y[0] * x[1], x[1] * y[1]]), mulq = (x, y) => norm([x[0] * y[0], x[1] * y[1]]);
+  const C = (n, k) => { let r = 1n; for (let i = 0n; i < BigInt(k); i++) r = r * (BigInt(n) - i) / (i + 1n); return r; };
+  const B = [[1n, 1n]]; for (let n = 1; n <= N; n++) { let s = [0n, 1n]; for (let k = 0; k < n; k++) s = add(s, mulq([C(n + 1, k), 1n], B[k])); B.push(norm([-s[0], s[1] * BigInt(n + 1)])); }
+  return B; }
+const BERN = bernoulli(6);
+const g2F2 = 2 ** 6 * (2 ** 6 - 1) * (2 ** 2 - 1);
+const absQ = ([p, q]) => [p < 0n ? -p : p, q];
+const massNum = absQ(BERN[2])[0] * absQ(BERN[6])[0], massDen = absQ(BERN[2])[1] * 2n * absQ(BERN[6])[1] * 6n * 4n;
+const g2Degree = p => { let s = 0; for (let j = 0; j < 6; j++) s += p ** (j + 1); return s; };
+const recOK = Object.entries(RECEIPT_G2).every(([p, v]) => g2Degree(+p) === v);
+const sumExpOK = [2, 3, 5, 7, 11, 13].every(p => g2Degree(p) + 1 === [0, 1, 2, 3, 4, 5, 6].reduce((s, i) => s + p ** i, 0));
+const e8Nb = p => { let s = 0; for (let j = 0; j < 7; j++) s += p ** j; return s + p ** 3; };
+const e8NbOK = [2, 3, 5, 7, 11, 13].every(p => e8Nb(p) === (p ** 4 - 1) * (p ** 3 + 1) / (p - 1));
+const theta1 = 240 * divisors(1).reduce((s, d) => s + d ** 3, 0);
+chk(g2F2 === 12096 && massNum === 1n && massDen === 12096n && recOK && sumExpOK && e8NbOK && theta1 === OMEGA.length,
+  'octonion genus numbers',
+  `|G₂(𝔽₂)| = 2⁶(2⁶ − 1)(2² − 1) = ${g2F2} (g2F2Order_eq). Bernoulli numbers by their recurrence: B₂ = ${BERN[2][0]}/${BERN[2][1]}, B₆ = ${BERN[6][0]}/${BERN[6][1]}, so |B₂/2| · |B₆/6| / 4 = ${massNum}/${massDen} (g2Mass; mass_octGenus says it is the mass 1/12096 of one class of weight 12096). g2Degree p = p + p² + ⋯ + p⁶ equals the receipt's Macdonald degrees at 2, 3, 5, 7, 11, 13 (${recOK ? 'all six' : 'NOT all'}), and g2Degree p + 1 = 1 + p + ⋯ + p⁶ (sum_g2Exps). e8Neighbours p = (p⁴ − 1)(p³ + 1)/(p − 1) at the same primes (${e8NbOK ? 'all' : 'NOT all'}). rank8.theta at n = 1 is 240 σ₃(1) = ${theta1} = Omega.length (theta_octGenus_one).`);
+
+/* ---------- doubling once more: the sedenions have zero divisors ---------- */
+let ZD = null;
+outer: for (let p = 1; p < 16; p++) for (let q = p + 1; q < 16; q++) for (let r = 1; r < 16; r++) for (let s = r + 1; s < 16; s++) for (const sg of [1, -1]) {
+  const x = new Array(16).fill(0); x[p] = 1; x[q] = 1; const y = new Array(16).fill(0); y[r] = 1; y[s] = sg; if (sedMul(x, y).every(v => v === 0)) { ZD = { p, q, r, s, sg }; break outer; } }
+const sedOct = OMEGA.slice(0, 40).every(u => OMEGA.slice(0, 40).every(v => key(sedMul([...u, ...new Array(8).fill(0)], [...v, ...new Array(8).fill(0)]).slice(0, 8)) === key(omul(u, v))));
+const zdName = ZD ? `(e${sub(ZD.p)} + e${sub(ZD.q)})(e${sub(ZD.r)} ${ZD.sg > 0 ? '+' : MINUS} e${sub(ZD.s)}) = 0` : 'none found';
+chk(ZD && sedOct, 'sedenions break the norm',
+  `Doubling the tree's product once more by Cayley–Dickson, (a, b)(c, d) = (ac − d̄b, da + bc̄), gives a 16-dimensional algebra that restricts to Oct.mul on the first half (${sedOct ? 'checked on 1600 pairs' : 'NOT'}). It has zero divisors: ${zdName}, two elements of norm 2 whose product has norm 0, so N(xy) = N(x) N(y) fails. Hurwitz's theorem (cited) says it must fail beyond dimension 8.`);
+
+/* ---------- the quaternions inside the octavians, and the doubling 𝕆 = ℍ ⊕ ℍℓ ---------- */
+const I_ = E(1), J_ = E(6), K_ = omul(E(1), E(6)); // k = e₁e₆ by the tree's product
+const kIdx = K_.findIndex(v => v !== 0), kSign = K_[kIdx];
+const hinStd = new Set(HIN.map(i => { const u = OMEGA[i]; return key([u[0] / 2, u[1] / 2, u[6] / 2, (kSign * u[kIdx]) / 2]); }));
+const hinIsHur = kIdx === 7 && HUR_UNITS.every(q => hinStd.has(key(q))) && hinStd.size === 24;
+const HSPAN = [0, 1, 6, 7], LSPAN = [2, 3, 4, 5];
+const inSpan = (v, S) => v.every((x, i) => x === 0 || S.includes(i));
+const subalg = HSPAN.every(a => HSPAN.every(b => inSpan(omul(E(a), E(b)), HSPAN)));
+const hEll = HSPAN.every(a => inSpan(omul(E(a), E(2)), LSPAN)) && new Set(HSPAN.map(a => omul(E(a), E(2)).findIndex(v => v))).size === 4;
+const ijk = key(omul(I_, J_)) === key(scl(omul(J_, I_), -1));
+chk(hinIsHur && subalg && hEll && ijk,
+  'ℍ inside 𝕆',
+  `With i = e₁, j = e₆ and k = e₁e₆ = ${kSign < 0 ? MINUS : ''}e${sub(kIdx)} (the tree's product), the 24 units on {1, e₁, e₆, e₇} are exactly ±1, ±i, ±j, ±k, ½(±1 ± i ± j ± k), the Hurwitz units of hq (${hinIsHur ? 'equal as sets' : 'NOT equal'}). span{1, e₁, e₆, e₇} is closed under the product (${subalg ? 'a subalgebra' : 'NOT closed'}), and multiplying it by ℓ = e₂ gives span{e₂, e₃, e₄, e₅} (${hEll ? 'yes' : 'NO'}), so 𝕆 = ℍ ⊕ ℍℓ in these coordinates. ij = ${MINUS}ji (${ijk ? 'yes' : 'NO'}).`);
+
+const ALL_OK = CHECKS.every(c => c.ok);
+
+/* ======================================================================================
+   GEOMETRY USED BY THE PANELS
+   ====================================================================================== */
+// tower level of each unit: 0 ℤ, 1 ℤ[i], 2 Hurwitz (on {1, e₁, e₆, e₇}), 3 octavians
+const LEVEL = OMEGA.map(u => { const S = u.map((v, i) => (v ? i : -1)).filter(i => i >= 0);
+  if (S.every(i => i === 0)) return 0; if (S.every(i => i <= 1)) return 1; if (S.every(i => QLINE.includes(i))) return 2; return 3; });
+const LEVEL_COUNT = [0, 1, 2, 3].map(l => LEVEL.filter(x => x <= l).length);
+const CD_A = [[0], [0, 1], [0, 1, 6, 7]];       // the old ring's coordinates at each doubling
+const cdSplit = (x, k) => { const a = x.map((v, i) => (CD_A[k].includes(i) ? v : 0)); return [a, vsub(x, a)]; };
+// E8 edges: unit pairs at 60° (doubled dot 2)
+const E8EDGES = []; for (let i = 0; i < 240; i++) for (let j = i + 1; j < 240; j++) if (dot(OMEGA[i], OMEGA[j]) === 2) E8EDGES.push([i, j]);
+// the Coxeter frame: plane (12°), depth from the 11th exponent's plane, a fourth row from the 7th
+const F_COX = gs([CU1, CU2, CD1, CW1]);
+// the four-dimensional frame of the Hurwitz units: coordinates (1, e₁, e₆, e₇)
+const B4 = [E(0), E(1), E(6), E(7)];
+function rot4(a, b, c) { // turns of ℝ⁴ in the planes (0, 2), (1, 3) and (0, 1)
+  const T = (i, j, t) => { const M = eye(4); M[i][i] = Math.cos(t); M[j][j] = Math.cos(t); M[i][j] = -Math.sin(t); M[j][i] = Math.sin(t); return M; };
+  return mm(T(0, 1, c), mm(T(1, 3, b), T(0, 2, a))); }
+const frame4 = (R, basis) => R.map(r => basis.reduce((acc, b, j) => vadd(acc, scl(b, r[j])), new Array(8).fill(0)));
+const TILT = rot4(0.55, 0.38, 0.0);
+const F_HUR0 = frame4(TILT, B4);
+const F_COX_P1 = F_COX; // the Coxeter plane stays the screen plane
+// the code frame (panel 4): the code tensor's rows W_a(i) = (−1)^{a·π(i)}/√8, tilted so that shared shadows separate
+const WAL = a => Array.from({length: 8}, (_, i) => codeT(a, PI ? PI[i] : i) / Math.sqrt(8));
+const TAU = 0.22;
+const R3 = (() => { const a = 0.5, b = -0.62; const X = [[1, 0, 0], [0, Math.cos(a), -Math.sin(a)], [0, Math.sin(a), Math.cos(a)]], Y = [[Math.cos(b), 0, Math.sin(b)], [0, 1, 0], [-Math.sin(b), 0, Math.cos(b)]]; return mm(X, Y); })();
+const F_CODE = (() => { const A = mm(R3, [WAL(1), WAL(2), WAL(4)]), T = mm(R3, [WAL(6), WAL(5), WAL(3)]);
+  return gs([...A.map((r, i) => vadd(scl(r, Math.cos(TAU)), scl(T[i], Math.sin(TAU)))), WAL(7)]); })();
+const F_COX_P4 = F_COX;
+// the fold frame (panel 4): a turning 3-frame of the first real picture, pulled back through the isometry
+const F_FOLD = t => { const R = rot4(0.5 + 0.21 * t, 0.3 + 0.13 * t, 0.2); return R.map(r => { const row = [...r, 0, 0, 0, 0]; return mv(tr(TICO), row); }); };
+const F_FOLD_AL = (() => { const W = polar(mm(F_COX_P4, tr(F_FOLD(0)))); return W; })();
+const foldFrame = t => mm(F_FOLD_AL, F_FOLD(t));
+// 600-cell edges in the fold picture
+const FOLD_OUT = FOLD_R.map(r => r > (C1 + C1 / PHI) / 2);
+const CELL600 = []; { const eo = C1 / PHI, ei = C1 / PHI / PHI;
+  for (let i = 0; i < 240; i++) for (let j = i + 1; j < 240; j++) if (FOLD_OUT[i] === FOLD_OUT[j]) { const d = Math.hypot(...[0, 1, 2, 3].map(t => FOLD[i][t] - FOLD[j][t])); if (Math.abs(d - (FOLD_OUT[i] ? eo : ei)) < 1e-9) CELL600.push([i, j]); } }
+// the cube of the code: the eight axes ±e_i at the points of F₂³; edges where the points differ in one bit
+const CUBE_EDGES = []; if (PI) for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) if (popc(PI[i] ^ PI[j]) === 1) CUBE_EDGES.push([i, j]);
+
+/* ======================================================================================
+   SCENE
+   ====================================================================================== */
+const stageEl = $('stage');
+function $(id) { return document.getElementById(id); }
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+stageEl.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x04060d);
+const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.05, 200);
+const CAM0 = new THREE.Vector3(0, 0, 9.2);
+camera.position.copy(CAM0);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
+controls.minDistance = 3; controls.maxDistance = 22; controls.rotateSpeed = 0.7;
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.66, 0.5, 0.15);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+{ // faint dust far behind, for depth
+  const n = 2600, p = new Float32Array(n * 3), r = mulberry32(7);
+  for (let i = 0; i < n; i++) { const u = r() * 2 - 1, t = r() * 2 * Math.PI, R = 28 + r() * 30; const q = Math.sqrt(1 - u * u); p.set([R * q * Math.cos(t), R * u, R * q * Math.sin(t)], 3 * i); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.07, color: 0x46507a, transparent: true, opacity: 0.55, depthWrite: false }))); }
+
+const VERT_PROJ = `
+  uniform vec4 uF[8]; uniform float uScale, uPersp;
+  vec4 proj8(vec4 p0, vec4 p1, out float k) {
+    float x = dot(p0, uF[0]) + dot(p1, uF[1]);
+    float y = dot(p0, uF[2]) + dot(p1, uF[3]);
+    float z = dot(p0, uF[4]) + dot(p1, uF[5]);
+    float w = dot(p0, uF[6]) + dot(p1, uF[7]);
+    k = 1.0 / max(0.25, 1.0 - uPersp * w);
+    return vec4(vec3(x, y, z) * k * uScale, 1.0);
+  }`;
+const uPR = { value: 1 };
+function frameUniform() { return { value: Array.from({length: 8}, () => new THREE.Vector4()) }; }
+function setFrame(U, F) { // F: 4 rows of 8 (rows past the given ones are zero)
+  for (let r = 0; r < 4; r++) { const row = F[r] || new Array(8).fill(0); U.value[2 * r].set(row[0], row[1], row[2], row[3]); U.value[2 * r + 1].set(row[4], row[5], row[6], row[7]); } }
+// a cloud of points in ℝ⁸, drawn through a frame
+function makeCloud(n, opts = {}) {
+  const g = new THREE.BufferGeometry();
+  const p0 = new Float32Array(n * 4), p1 = new Float32Array(n * 4), col = new Float32Array(n * 3), sz = new Float32Array(n).fill(1);
+  g.setAttribute('p0', new THREE.BufferAttribute(p0, 4)); g.setAttribute('p1', new THREE.BufferAttribute(p1, 4));
+  g.setAttribute('col', new THREE.BufferAttribute(col, 3)); g.setAttribute('sz', new THREE.BufferAttribute(sz, 1));
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 50);
+  const U = { uF: frameUniform(), uScale: { value: 1 }, uPersp: { value: 0 }, uPR, uSize: { value: opts.size ?? 0.09 }, uGain: { value: 1 } };
+  const m = new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+    vertexShader: VERT_PROJ + `
+      uniform float uPR, uSize, uGain; attribute vec4 p0; attribute vec4 p1; attribute vec3 col; attribute float sz; varying vec3 vCol;
+      void main() { float k; vec4 p = proj8(p0, p1, k); vec4 mvp = modelViewMatrix * p; gl_Position = projectionMatrix * mvp;
+        vCol = col * uGain * mix(1.0, k, 0.6); gl_PointSize = max(1.0, sz * uSize * k * uPR * 900.0 / -mvp.z); }`,
+    fragmentShader: `varying vec3 vCol; void main() { vec2 d = gl_PointCoord - 0.5; float r2 = dot(d, d) * 4.0; if (r2 > 1.0) discard;
+      float a = exp(-r2 * 4.2) * (1.0 - r2) + 0.6 * exp(-r2 * 26.0); gl_FragColor = vec4(vCol * a, 1.0); }` });
+  const o = new THREE.Points(g, m); o.frustumCulled = false;
+  const api = { o, g, U, n, p0, p1, col, sz, pts: new Array(n).fill(null),
+    setPoint(i, x, c, s = 1) { p0.set([x[0], x[1], x[2], x[3]], 4 * i); p1.set([x[4] || 0, x[5] || 0, x[6] || 0, x[7] || 0], 4 * i); if (c) col.set(c, 3 * i); sz[i] = s; api.pts[i] = x; },
+    dirty() { for (const k of ['p0', 'p1', 'col', 'sz']) g.attributes[k].needsUpdate = true; },
+    count(k) { g.setDrawRange(0, k); } };
+  return api;
+}
+// line segments in ℝ⁸
+function makeLines(n) {
+  const g = new THREE.BufferGeometry();
+  const p0 = new Float32Array(n * 8), p1 = new Float32Array(n * 8), col = new Float32Array(n * 6);
+  g.setAttribute('p0', new THREE.BufferAttribute(p0, 4)); g.setAttribute('p1', new THREE.BufferAttribute(p1, 4)); g.setAttribute('col', new THREE.BufferAttribute(col, 3));
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 6), 3));
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 50);
+  const U = { uF: frameUniform(), uScale: { value: 1 }, uPersp: { value: 0 }, uAlpha: { value: 1 } };
+  const m = new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+    vertexShader: VERT_PROJ + `uniform float uAlpha; attribute vec4 p0; attribute vec4 p1; attribute vec3 col; varying vec3 vC;
+      void main() { float k; vec4 p = proj8(p0, p1, k); gl_Position = projectionMatrix * modelViewMatrix * p; vC = col * uAlpha * mix(1.0, k, 0.5); }`,
+    fragmentShader: `varying vec3 vC; void main() { gl_FragColor = vec4(vC, 1.0); }` });
+  const o = new THREE.LineSegments(g, m); o.frustumCulled = false;
+  const api = { o, g, U, n,
+    setSeg(i, a, b, c) { p0.set([a[0], a[1], a[2], a[3]], 8 * i); p1.set([a[4] || 0, a[5] || 0, a[6] || 0, a[7] || 0], 8 * i);
+      p0.set([b[0], b[1], b[2], b[3]], 8 * i + 4); p1.set([b[4] || 0, b[5] || 0, b[6] || 0, b[7] || 0], 8 * i + 4); if (c) { col.set(c, 6 * i); col.set(c, 6 * i + 3); } },
+    setCol(i, c) { col.set(c, 6 * i); col.set(c, 6 * i + 3); },
+    dirty() { for (const k of ['p0', 'p1', 'col']) g.attributes[k].needsUpdate = true; },
+    count(k) { g.setDrawRange(0, 2 * k); } };
+  return api;
+}
+const apply = (objs, F, scale, persp = 0, zs = 1) => { const G = zs === 1 ? F : F.map((r, i) => (i === 2 ? scl(r, zs) : r)); objs.forEach(a => { setFrame(a.U.uF, G); a.U.uScale.value = scale; a.U.uPersp.value = persp; }); };
+// screen position of a point of ℝ⁸ drawn by an object (same arithmetic as the shader)
+const _v = new THREE.Vector3();
+function screenOf(obj, x) { const F = obj.U.uF.value, P = obj.U.uPersp.value, S = obj.U.uScale.value;
+  const r = i => F[2 * i].x * x[0] + F[2 * i].y * x[1] + F[2 * i].z * x[2] + F[2 * i].w * x[3] + F[2 * i + 1].x * (x[4] || 0) + F[2 * i + 1].y * (x[5] || 0) + F[2 * i + 1].z * (x[6] || 0) + F[2 * i + 1].w * (x[7] || 0);
+  const k = 1 / Math.max(0.25, 1 - P * r(3));
+  _v.set(r(0) * k * S, r(1) * k * S, r(2) * k * S).applyMatrix4(obj.o.matrixWorld).project(camera);
+  if (_v.z > 1) return null; return [(_v.x * 0.5 + 0.5) * window.innerWidth, (1 - (_v.y * 0.5 + 0.5)) * window.innerHeight]; }
+
+const C3 = (r, g, b, k = 1) => [r * k, g * k, b * k];
+const COL = { z: C3(1.0, 0.92, 0.76), zi: C3(0.36, 0.86, 1.0), h: C3(0.66, 0.54, 1.0), o: C3(1.0, 0.68, 0.28), pink: C3(1.0, 0.42, 0.66), white: C3(1, 1, 1) };
+const LV_COL = [COL.z, COL.zi, COL.h, COL.o];
+const css = c => { const m = Math.max(...c, 1e-6); return `rgb(${c.map(v => Math.round(Math.min(1, v / m) * 255)).join(',')})`; };
+const mix3 = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const ringCol = r => mix3([0.55, 0.46, 1.0], [1.0, 0.7, 0.28], r / 7);
+
+/* ======================================================================================
+   STATUS KINDS, CAPTIONS, LABELS
+   ====================================================================================== */
+const KINDS = { p: 'proved in the tree', v: 'verified outside', i: 'input or cited', o: 'open', r: 'our reading', c: 'checked on this page' };
+const chip = k => `<span class="k ${k}">${KINDS[k]}</span>`;
+const item = (k, name, what) => `<div class="it">${chip(k)}${name ? `<code>${name}</code>` : ''}<span class="w">${what}</span></div>`;
+const leanBox = (items, title = 'Behind each element') => `<div class="lean"><div style="color:var(--faint);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:3px">${title}</div>${items.join('')}</div>`;
+$('klegend').innerHTML = [['p', 'a Lean theorem in rh-lean, on the standard axioms'], ['v', 'a Lean theorem in another project (ym_gap), not in this tree'], ['i', 'a definition taken as data, a receipt, or a published result cited'], ['o', 'not stated, or stated and not proved, in the tree'], ['r', 'how this page reads the mathematics; not a theorem'], ['c', 'computed in your browser on load; see the status line']]
+  .map(([k, t]) => `${chip(k)}<span>${t}</span>`).join('');
+
+const LABELS = [];
+function addLabel(cls, html) { const el = document.createElement('div'); el.className = 'lbl ' + cls; el.innerHTML = bb(html); el.style.opacity = 0; $('labels').appendChild(el); const L = { el, on: false }; LABELS.push(L); return L; }
+function placeLabel(L, obj, x, op) { if (!op || op < 0.01 || !state.labels) { L.el.style.opacity = 0; return; } const p = screenOf(obj, x); if (!p) { L.el.style.opacity = 0; return; }
+  L.el.classList.toggle('flip', p[0] > window.innerWidth - 600); L.el.style.left = p[0] + 'px'; L.el.style.top = p[1] + 'px'; L.el.style.opacity = op; }
+function placeLabelAt(L, v3, op) { if (!op || op < 0.01 || !state.labels) { L.el.style.opacity = 0; return; } _v.copy(v3).project(camera); if (_v.z > 1) { L.el.style.opacity = 0; return; }
+  L.el.style.left = ((_v.x * 0.5 + 0.5) * window.innerWidth) + 'px'; L.el.style.top = ((1 - (_v.y * 0.5 + 0.5)) * window.innerHeight) + 'px'; L.el.style.opacity = op; }
+const hideLabels = list => list.forEach(L => { L.el.style.opacity = 0; });
+
+const QS = new URLSearchParams(location.search);
+const state = { panel: Math.max(1, Math.min(4, +(QS.get('p') || 1))), labels: true, rotating: QS.get('rot') !== '0', edges: true, domTip: false };
+if (QS.has('shot')) document.body.classList.add('shot');
+
+/* ======================================================================================
+   PANEL 1: THE DOUBLING TOWER
+   ====================================================================================== */
+const P1 = (() => {
+  const group = new THREE.Group(); scene.add(group);
+  const cloud = makeCloud(240, { size: 0.1 }); group.add(cloud.o);
+  const NE = E8EDGES.length + 1 + 4;
+  const lines = makeLines(NE); group.add(lines.o);
+  const ringL = makeLines(RING_SEGS.length); group.add(ringL.o);
+  RING_SEGS.forEach(([i, j, r], n) => ringL.setSeg(n, OM[i], OM[j], scl(ringCol(r), 0.55))); ringL.dirty();
+  const segs = []; // {i, j, kind}
+  const iPos1 = OIDX.get(key([2, 0, 0, 0, 0, 0, 0, 0])), iNeg1 = OIDX.get(key([-2, 0, 0, 0, 0, 0, 0, 0]));
+  segs.push({ i: iNeg1, j: iPos1, kind: 0 });
+  const ZI = OMEGA.map((u, i) => i).filter(i => LEVEL[i] <= 1);
+  for (let a = 0; a < ZI.length; a++) for (let b = a + 1; b < ZI.length; b++) if (dot(OMEGA[ZI[a]], OMEGA[ZI[b]]) === 0) segs.push({ i: ZI[a], j: ZI[b], kind: 1 });
+  for (const [i, j] of E8EDGES) segs.push({ i, j, kind: Math.max(LEVEL[i], LEVEL[j]) <= 2 ? 2 : 3 });
+  lines.count(segs.length);
+  // faint integers: ℤ on the real line, ℤ[i] as a grid
+  const dust = makeCloud(60, { size: 0.075 }); group.add(dust.o);
+  const DUST = []; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) DUST.push([a, b]);
+  DUST.forEach(([a, b], i) => dust.setPoint(i, [a, b, 0, 0, 0, 0, 0, 0], [0, 0, 0], 1)); dust.count(DUST.length); dust.dirty();
+  const objs = [cloud, lines, dust, ringL];
+  const st = { s: Math.max(0, Math.min(3, +(QS.get('s') ?? 0))), target: null, playing: !QS.has('s'), hold: 1.2, theta: 0 };
+  const L = {
+    one: addLabel('z big', '1'), mone: addLabel('z', MINUS + '1'), i: addLabel('zi big', 'i = e' + sub(1)),
+    j: addLabel('h', 'j = e' + sub(6)), k: addLabel('h', `k = e${sub(1)}e${sub(6)} = ${kSign < 0 ? MINUS : ''}e${sub(kIdx)}`),
+    w: addLabel('h', 'ω = ½(1 + i + j + k)'), off: addLabel('o', octName([1, 1, 1, 0, 1, 0, 0, 0]) + ', off the quaternions'),
+    rings: addLabel('o big', '8 rings of 30'), zl: addLabel('z', 'the integers ℤ'), gl: addLabel('zi', 'the Gaussian integers ℤ[i]') };
+  const ANCH = { one: iPos1, mone: iNeg1, i: OIDX.get(key([0, 2, 0, 0, 0, 0, 0, 0])), j: OIDX.get(key([0, 0, 0, 0, 0, 0, 2, 0])),
+    k: OIDX.get(key(scl(E(kIdx), 2 * kSign))), w: OIDX.get(key([1, 1, 0, 0, 0, 0, 1, kSign > 0 ? 1 : -1].map((v, i) => (i === kIdx ? kSign : v)))),
+    off: OIDX.get(key([1, 1, 1, 0, 1, 0, 0, 0])) };
+  const STAGES = [
+    { tick: 'ℤ', n: 2, title: 'ℤ: two units', short: 'ℤ',
+      map: 'N(a) = a². The units are the a with N(a) = 1: a = ±1.',
+      body: ['Start with the integers. Their units are ±1, two points on a line. In the code picture this is Λ₀, one coordinate and no hole: its minimal vectors are the same two points.'],
+      lean: [item('p', 'RH.CodeDescent.units_tower', 'the minimal shells of Λ₀, Λ₁, Λ₂, Λ₃ have 2, 4, 24, 240 vectors'),
+        item('r', null, 'reading Λ₀ as ℤ: the Cayley–Dickson names are a reading in CodeDescent, except at Λ₁')] },
+    { tick: 'ℤ[i]', n: 4, title: 'ℤ[i]: a square of four', short: 'ℤ[i]',
+      map: '(a, b) ↦ a + b i, with i² = −1. A new unit (a, b) rises from its old part a as b grows from 0.',
+      body: ['Double ℤ by pairs. The new direction is i, and the units are ±1, ±i: a square. The old units stay where they were; the new ones rise out of the origin along the new axis.',
+        'One hole: the 2 × 2 sign table of ℤ/2, (−1)^(ax). Λ₁ = ℤ² with the norm a² + b², and its four minimal vectors are exactly the units of ℤ[i]. This is the one rung where the tree proves the Cayley–Dickson name.'],
+      lean: [item('p', 'RH.CodeDescent.gaussian_units_card', 'ℤ[i] has exactly 4 units'),
+        item('p', 'RH.CodeDescent.gauss_units', 'a + b i is a unit exactly when (a, b) is a minimal vector of Λ₁'),
+        item('p', 'RH.CodeDescent.code_succ', 'one more hole multiplies the code tensor by one more factor hole(s, t)'),
+        item('p', 'RH.Connect.Octavians.eI_sq', 'each imaginary unit of the octonions squares to −1')] },
+    { tick: 'Hurwitz', n: 24, title: 'The Hurwitz quaternions: the 24-cell', short: 'Hurwitz',
+      map: 'ℍ = ℂ ⊕ ℂ j. Each unit splits as a + b j with a in ℤ[i]’s plane; the 20 new ones rise from a.',
+      body: ['Double again. The Hurwitz order adds ω = ½(1 + i + j + k) to ℤ[i, j], and has 24 units: ±1, ±i, ±j, ±k and ½(±1 ± i ± j ± k), the binary tetrahedral group. Their convex hull is the 24-cell, turning here in four dimensions and seen in perspective from the fourth.',
+        `Inside the octavians, three Fano lines carry 24 units each. This tower uses the line through e₁, e₆, e₇: with i = e₁, j = e₆ and k = e₁e₆ = ${kSign < 0 ? MINUS : ''}e${sub(kIdx)}, computed with the tree’s product, those 24 are exactly the Hurwitz units.`,
+        'Two holes: Λ₂ = D₄, whose 24 minimal vectors are (±1, ±1, 0, 0). They are (1 + i) times the Hurwitz units, a similarity that doubles every norm (checked here). The tree has the Hurwitz order itself, RH.DLadder.Four.Hur; CodeDescent’s name “Hurwitz” for Λ₂ is a reading.'],
+      lean: [item('p', 'RH.DLadder.Four.card_S_eq', 'the Hurwitz quaternions of norm n number 24 Σ d over odd d | n; at n = 1, the 24 units'),
+        item('p', 'RH.Connect.Octavians.Omega_quaternion_lines', 'the seven Fano lines carry 8, 8, 24, 8, 24, 24, 8 units'),
+        item('p', 'RH.Connect.Octavians.ofQuat_mul', 'Mathlib’s quaternions multiply inside Oct as they do in ℍ'),
+        item('p', 'RH.CodeDescent.lam_two_shell', 'the norm-2 vectors of Λ₂ are (±1, ±1, 0, 0)'),
+        item('c', null, 'Λ₂’s 24 = (1 + i) · Hurwitz units; the 24 on {1, e₁, e₆, e₇} = the Hurwitz units of hq'),
+        item('o', null, 'Λ₂ ≅ the Hurwitz order as a ring: no theorem in the tree')] },
+    { tick: 'octavians', n: 240, title: 'The octavians: 240 roots of E8', short: 'octavians',
+      map: '𝕆 = ℍ ⊕ ℍℓ, ℓ = e₂. Each unit splits as a + bℓ with a in the quaternions; the 216 new ones rise from a.',
+      body: ['Double once more. Coxeter’s integral octonions, the octavians, have 240 units: the roots of E8. They are drawn in the Coxeter plane of E8, where a Coxeter element turns by 12°, with a second eigenplane for depth: 8 rings of 30.',
+        `Three holes: Λ₃, Construction A of the Hamming code, is the tree’s E8, and its 240 minimal vectors are the tree’s Omega once coordinates ${PI_SWAPS.join(', ') || '(none)'} are exchanged (found here). Four holes and beyond, the minimal vectors are only ±2eᵢ: the doubling of units stops at three holes, as the doubling of algebras stops at 𝕆.`],
+      lean: [item('p', 'RH.Connect.Octavians.Omega_length', 'Omega has 240 entries; Omega_nodup, Omega_norm: distinct, all of norm 1'),
+        item('p', 'RH.Connect.Octavians.simple_gram', 'eight units with Gram matrix 2 · cartanE8, the E8 Cartan matrix'),
+        item('p', 'RH.CodeDescent.lam_three', 'Λ₃ is the tree’s E8 (cA, constructionA_e8)'),
+        item('p', 'RH.Connect.Octavians.coxAct_orbits', 'every orbit of the Coxeter element has exactly 30 units'),
+        item('p', 'RH.CodeDescent.latDet_eq_one_iff', 'det Λₘ = 1 exactly at m = 3; lam_roots: only ±2eᵢ from m = 4'),
+        item('c', null, `Omega = the 240 minimal vectors of Λ₃ after exchanging ${PI_SWAPS.join(', ')}`),
+        item('o', null, 'Λ₃ ≅ the octavians as a ring: no theorem in the tree; CodeDescent calls the name a reading')] }];
+  // the hole canvas and the tower table
+  let holesCtx = null;
+  function controlsHTML() {
+    return `<h2>The holes: one more per doubling</h2><canvas id="holes" width="544" height="200"></canvas>
+      <table class="tbl" id="towerT"><tr><th>m</th><th>Λₘ</th><th style="text-align:right">min.</th><th style="text-align:right">det</th><th>read as</th></tr>
+      ${[['0', 'ℤ', 2, '1/2', 'ℤ'], ['1', 'ℤ²', 4, '1/4', 'ℤ[i] (proved)'], ['2', 'D₄', 24, '1/4', 'Hurwitz'], ['3', 'E8', 240, '1', 'octavians'], ['4', 'Λ₄', 32, '64', 'stops: ±2eᵢ only']]
+        .map((r, i) => `<tr data-i="${i}"><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table>
+      <div class="note" style="color:var(--muted);font-size:11px;margin-top:4px">Λₘ: Construction A of RM(1, m), ½ x·y (<code>lam</code>); min.: <code>units_tower</code>, <code>lam_roots</code>; det: <code>latDet_values</code>.</div>
+      <h2>Show</h2><div class="toggles"><label><input type="checkbox" id="tEdges" checked> Edges</label><label><input type="checkbox" id="tLabels" checked> Labels</label></div>
+      <h2>View</h2><div class="btns"><button id="rot" class="${state.rotating ? 'on' : ''}">Turning</button><button id="reset">Reset view</button><button id="hide">Hide panels</button></div>`;
+  }
+  function drawHoles(s) {
+    const cv = $('holes'); if (!cv) return; holesCtx = holesCtx || cv.getContext('2d'); const g = holesCtx; const W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    const k = Math.min(3, Math.floor(s + 1e-6)), fr = s - k, mid = fr > 1e-6, u = mid ? ease(fr) : 1, m = mid ? k + 1 : k, N = 1 << m, cell = 23 * (8 / N);
+    const x0 = 12, y0 = 8, size = cell * N;
+    for (let a = 0; a < N; a++) for (let x = 0; x < N; x++) {
+      const newQ = mid && (a >= N / 2 || x >= N / 2); const alpha = newQ ? u : 1; if (alpha <= 0) continue;
+      const v = codeT(a, x); g.globalAlpha = alpha; g.fillStyle = v > 0 ? 'rgba(242,196,108,0.85)' : 'rgba(120,104,230,0.85)';
+      g.shadowColor = v > 0 ? 'rgba(242,196,108,0.9)' : 'rgba(150,130,255,0.9)'; g.shadowBlur = 8;
+      g.fillRect(x0 + x * cell + 1.5, y0 + a * cell + 1.5, cell - 3, cell - 3); }
+    g.shadowBlur = 0; g.globalAlpha = 1;
+    if (mid) { g.strokeStyle = 'rgba(255,241,207,0.5)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x0 + size / 2, y0 - 4); g.lineTo(x0 + size / 2, y0 + size + 4); g.moveTo(x0 - 4, y0 + size / 2); g.lineTo(x0 + size + 4, y0 + size / 2); g.stroke(); }
+    g.fillStyle = '#ebe7dc'; g.font = '600 26px "Iowan Old Style", Georgia, serif'; g.fillText(m ? `${m} hole${m === 1 ? '' : 's'}` : 'no hole', 222, 40);
+    g.fillStyle = '#9aa1b7'; g.font = '19px "Avenir Next", Avenir, sans-serif';
+    const lines = [`the ${N} × ${N} sign table (−1)^(a·x)`, m ? 'the hole tensored ' + m + ' time' + (m === 1 ? '' : 's') : 'one coordinate, no hole', 'rows ± are the words of RM(1, ' + m + ')', mid ? 'doubling: [[H, H], [H, −H]]' : ['Λ₀ = ℤ', 'Λ₁ = ℤ²', 'Λ₂ = D₄', 'Λ₃ = E8'][m]];
+    lines.forEach((t, i) => g.fillText(t, 222, 76 + i * 27));
+    g.fillStyle = 'rgba(242,196,108,0.9)'; g.fillRect(222, 178, 14, 14); g.fillStyle = '#9aa1b7'; g.fillText('+1', 242, 191);
+    g.fillStyle = 'rgba(120,104,230,0.9)'; g.fillRect(292, 178, 14, 14); g.fillStyle = '#9aa1b7'; g.fillText('−1', 312, 191);
+  }
+  function caption() {
+    const i = Math.round(st.s), S = STAGES[i];
+    return `<div class="step">Panel 1 · stage ${i + 1} of 4 · ${S.short}</div><h3>${S.title}</h3>
+      <div class="map"><b>The doubling</b>${S.map}</div>
+      <div class="legend">${LV_COL.slice(0, i + 1).map((c, l) => `<span class="dot" style="color:${css(c)};background:${css(c)}"></span><span>${['the units of ℤ', 'new in ℤ[i]', 'new in the Hurwitz order', 'new in the octavians'][l]}: ${[2, 2, 20, 216][l]}</span>`).join('')}</div>
+      ${S.body.map(p => `<p>${p}</p>`).join('')}${leanBox(S.lean)}`;
+  }
+  function update(dt, time) {
+    const s = st.s;
+    if (state.rotating) st.theta += dt * 0.32;
+    const fl = Math.min(3, Math.floor(s + 1e-9)), g = s >= 3 ? 1 : ease(s - fl);
+    const vis = new Array(240), X = new Array(240);
+    for (let i = 0; i < 240; i++) {
+      const L_ = LEVEL[i], x = OM[i]; let a = 0, pos = x;
+      if (L_ <= fl) a = 1; else if (L_ === fl + 1) { const [A, B] = cdSplit(x, L_ - 1); pos = vadd(A, scl(B, g)); a = g; } else { a = 0; pos = new Array(8).fill(0); }
+      vis[i] = a; X[i] = pos;
+      const c = LV_COL[L_], boost = L_ === 3 ? 0.55 + 0.45 * (1 - ease(s - 2.6)) : 1;
+      cloud.setPoint(i, pos, scl(c, a * boost * (L_ <= 1 ? 1.6 : 1.1)), L_ <= 1 ? 1.6 : (L_ === 2 ? 1.25 : 1.0)); }
+    cloud.dirty();
+    const wZ = bell(s, 0, 0.6, 0.6), wZI = bell(s, 1, 1.4, 0.6), w24 = bell(s, 2, 2.35, 0.65), wE8 = ease((s - 2.4) / 0.6);
+    segs.forEach((sg, n) => { const a = Math.min(vis[sg.i], vis[sg.j]); const w = state.edges ? [wZ, wZI, 0.65 * w24 + 0.08 * wE8, 0.03 * wE8][sg.kind] : 0;
+      const c = sg.kind === 0 ? COL.z : sg.kind === 1 ? COL.zi : sg.kind === 2 ? mix3(COL.h, COL.o, wE8 * 0.6) : COL.o;
+      lines.setSeg(n, X[sg.i], X[sg.j], scl(c, a * w * (sg.kind <= 1 ? 0.75 : 0.55))); });
+    lines.dirty();
+    const dz = bell(s, 0, 1.2, 0.7);
+    DUST.forEach(([a, b], i) => { const onLineZ = b === 0; const w = onLineZ ? bell(s, 0, 1.4, 0.7) : bell(s, 1, 1.4, 0.6); dust.col.set(scl(onLineZ ? COL.z : COL.zi, 0.6 * w), 3 * i); });
+    dust.dirty();
+    // frames
+    const w4 = ease(s - 1), w8 = ease(s - 2);
+    const R = mm(rot4(st.theta * 0.9 * w4, st.theta * 0.9 * PHI * w4, 0), rot4(0.55 * w4, 0.38 * w4, 0));
+    const FH = frame4(R, B4);
+    const F = w8 > 0 ? gs(FH.map((r, i) => vadd(scl(r, 1 - w8), scl(F_COX_P1[i], w8)))) : FH;
+    const scale = 1.2 + 0.42 * w4 + 0.25 * w8;
+    apply([cloud, lines, dust, ringL], F, scale, 0.42 * bell(s, 2, 2, 0.75), 1 - 0.7 * w8);
+    ringL.U.uAlpha.value = state.edges ? ease((s - 2.7) / 0.3) : 0;
+    // world motion
+    const wob = ease(s - 1.6);
+    group.rotation.y = wob * (0.35 - 0.17 * w8) * Math.sin(time * 0.13); group.rotation.x = wob * (0.16 - 0.08 * w8) * Math.sin(time * 0.09);
+    group.updateMatrixWorld();
+    // labels
+    placeLabel(L.one, cloud, X[ANCH.one], bell(s, 0, 1.3, 0.4)); placeLabel(L.mone, cloud, X[ANCH.mone], bell(s, 0, 1.3, 0.4));
+    placeLabel(L.i, cloud, X[ANCH.i], vis[ANCH.i] * bell(s, 1, 2.15, 0.35)); placeLabel(L.j, cloud, X[ANCH.j], vis[ANCH.j] * bell(s, 2, 2.15, 0.25));
+    placeLabel(L.k, cloud, X[ANCH.k], vis[ANCH.k] * bell(s, 2, 2.15, 0.25)); placeLabel(L.w, cloud, X[ANCH.w], vis[ANCH.w] * bell(s, 2, 2.15, 0.25));
+    placeLabel(L.off, cloud, X[ANCH.off], vis[ANCH.off] * bell(s, 2.55, 2.7, 0.25));
+    const outer = OUTER_LEFT;
+    placeLabel(L.rings, cloud, X[outer], bell(s, 3, 3, 0.4));
+    placeLabel(L.zl, dust, [2, 0, 0, 0, 0, 0, 0, 0], bell(s, 0, 0.6, 0.4) * 0.9); placeLabel(L.gl, dust, [2, -2, 0, 0, 0, 0, 0, 0], bell(s, 1, 1.3, 0.4) * 0.9);
+    drawHoles(s);
+    document.querySelectorAll('#towerT tr[data-i]').forEach(t => t.classList.toggle('cur', +t.dataset.i === Math.round(s)));
+  }
+  function pick(mx, my) { let best = null, bd = 13 * 13; const s = st.s, fl = Math.floor(s + 1e-9);
+    for (let i = 0; i < 240; i++) { if (LEVEL[i] > fl + (s - fl > 0.5 ? 1 : 0)) continue; const p = screenOf(cloud, cloud.pts[i]); if (!p) continue; const d = (p[0] - mx) ** 2 + (p[1] - my) ** 2; if (d < bd) { bd = d; best = i; } }
+    if (best === null) return null; const u = OMEGA[best], L_ = LEVEL[best];
+    const qn = L_ <= 2 ? quatName([u[0] / 2, u[1] / 2, u[6] / 2, kSign * u[kIdx] / 2]) : null;
+    return `<b>${octName(u)}</b>${qn ? ` <span class="t2">= ${qn} in ℍ</span>` : ''}<br>${['a unit of ℤ', 'a unit of ℤ[i]', 'a Hurwitz unit, on the line {1, e₁, e₆, e₇}', 'an octavian unit off that line'][L_]}<br><span class="mono">doubled (${u.map(num).join(', ')})</span><br><span class="t2">${L_ === 3 ? `Coxeter ring ${RING_OF[best] + 1} of 8. ` : ''}Every unit has norm 1 (Omega_norm).</span>`; }
+  return { group, objs, st, STAGES, caption, controlsHTML, update, pick, labels: Object.values(L), ticks: STAGES.map(S => [S.n, S.tick]), max: 3,
+    big: () => { const i = Math.round(st.s); return { num: [2, 4, 24, 240].map((n, j) => `<i class="${j <= i ? 'on' : ''}">${n}</i>`).join('<small>→</small>'), what: 'the units of ℤ, ℤ[i], the Hurwitz quaternions, the octavians' }; },
+    stageName: s => (Math.abs(s - Math.round(s)) < 1e-6 ? STAGES[Math.round(s)].title : `doubling ${STAGES[Math.floor(s)].short} → ${STAGES[Math.floor(s) + 1].short}: each new unit rises from its old part`) };
+})();
+
+/* ======================================================================================
+   PANEL 2: WHAT EACH DOUBLING COSTS
+   ====================================================================================== */
+const P2 = (() => {
+  const group = new THREE.Group(); scene.add(group);
+  const cloud = makeCloud(240, { size: 0.085 }); group.add(cloud.o);
+  const lines = makeLines(E8EDGES.length); group.add(lines.o);
+  const hl = makeCloud(7, { size: 0.2 }); group.add(hl.o);
+  const hlL = makeLines(4); group.add(hlL.o);
+  OM.forEach((x, i) => cloud.setPoint(i, x, scl(LEVEL[i] === 3 ? ringCol(RING_OF[i]) : LV_COL[LEVEL[i]], LEVEL[i] === 3 ? 0.42 : 0.9), LEVEL[i] === 3 ? 1 : 1.2)); cloud.dirty();
+  E8EDGES.forEach(([i, j], n) => lines.setSeg(n, OM[i], OM[j], scl(mix3(ringCol(RING_OF[i]), ringCol(RING_OF[j]), 0.5), 0.022))); lines.dirty();
+  const ringL = makeLines(RING_SEGS.length); group.add(ringL.o);
+  RING_SEGS.forEach(([i, j, r], n) => ringL.setSeg(n, OM[i], OM[j], scl(ringCol(r), 0.3))); ringL.dirty();
+  const objs = [cloud, lines, hl, hlL, ringL];
+  const st = { a: OIDX.get(key([0, 2, 0, 0, 0, 0, 0, 0])), b: OIDX.get(key([0, 0, 0, 2, 0, 0, 0, 0])), c: OIDX.get(key([0, 0, 0, 0, 2, 0, 0, 0])) };
+  const NAMES = ['a', 'b', 'c', 'ab', 'bc', '(ab)c', 'a(bc)'];
+  const HLC = [COL.zi, COL.zi, COL.zi, COL.h, COL.h, COL.o, COL.pink];
+  const L = NAMES.map((n, i) => addLabel(['zi', 'zi', 'zi', 'h', 'h', 'o', 'pink'][i] + ' big', n));
+  let R = null;
+  function compute() {
+    const a = OMEGA[st.a], b = OMEGA[st.b], c = OMEGA[st.c];
+    const ab = halfMul(a, b), ba = halfMul(b, a), bc = halfMul(b, c), abc = halfMul(ab, c), a_bc = halfMul(a, bc);
+    const aa = halfMul(a, a), bb = halfMul(b, b);
+    const altL = key(halfMul(a, halfMul(a, b))) === key(halfMul(aa, b)), altR = key(halfMul(halfMul(b, a), a)) === key(halfMul(b, aa));
+    const flex = key(halfMul(a, halfMul(b, a))) === key(halfMul(halfMul(a, b), a));
+    const nm = onormSq(ab) === onormSq(a) * onormSq(b) / 4;
+    R = { a, b, c, ab, ba, bc, abc, a_bc, comm: key(ab) === key(ba), assoc: key(abc) === key(a_bc), altL, altR, flex, nm,
+      inH: [a, b, c].every(u => u.every((v, k) => v === 0 || QLINE.includes(k))) };
+    const P = [a, b, c, ab, bc, abc, a_bc].map(u => u.map(v => v / 2));
+    P.forEach((x, i) => hl.setPoint(i, x, scl(HLC[i], i >= 5 ? 1.6 : 1.25), i >= 5 ? 1.25 : 1)); hl.dirty();
+    const O = new Array(8).fill(0);
+    hlL.setSeg(0, O, P[0], scl(COL.zi, 0.35)); hlL.setSeg(1, O, P[1], scl(COL.zi, 0.35)); hlL.setSeg(2, O, P[2], scl(COL.zi, 0.35));
+    hlL.setSeg(3, P[5], P[6], scl(COL.pink, R.assoc ? 0 : 1.1)); hlL.dirty();
+    R.P = P;
+    const ro = $('ro'); if (ro) ro.innerHTML = readout();
+    ['sa', 'sb', 'sc'].forEach((id, k) => { const e = $(id); if (e) e.value = [st.a, st.b, st.c][k]; });
+  }
+  const yes = (t, ok) => `<span class="${ok ? 'y' : 'x'}">${ok ? '✓' : '✗'} ${t}</span>`;
+  function readout() { if (!R) return '';
+    return `<div><span class="m">ab = ${octName(R.ab)}</span>, <span class="m">ba = ${octName(R.ba)}</span><br>${yes(R.comm ? 'ab = ba' : 'ab ≠ ba', R.comm)}</div>
+      <div><span class="m">(ab)c = ${octName(R.abc)}</span><br><span class="m">a(bc) = ${octName(R.a_bc)}</span><br>${yes(R.assoc ? '(ab)c = a(bc)' : '(ab)c ≠ a(bc)', R.assoc)}</div>
+      <div>${yes('a(ab) = (aa)b', R.altL)} &nbsp; ${yes('(ba)a = b(aa)', R.altR)} &nbsp; ${yes('a(ba) = (ab)a', R.flex)}</div>
+      <div>${yes('N(ab) = N(a) N(b) = 1', R.nm)}</div>
+      <div style="color:var(--muted)">${R.inH ? 'a, b, c all lie in the quaternions {1, e₁, e₆, e₇}: they must associate.' : 'Not all in one quaternion line: they may fail to associate. Any two always generate an associative subalgebra (Artin, cited).'}</div>`; }
+  function setTriple(a, b, c) { st.a = a; st.b = b; st.c = c; compute(); }
+  const rnd = mulberry32(17);
+  const ri = () => Math.floor(rnd() * 240);
+  function controlsHTML() {
+    const opts = OMEGA.map((u, i) => `<option value="${i}">${octName(u)}</option>`).join('');
+    return `<h2>Pick three units of the octavians</h2>
+      <div class="sel3"><b>a</b><select id="sa">${opts}</select><b>b</b><select id="sb">${opts}</select><b>c</b><select id="sc">${opts}</select></div>
+      <div class="btns" style="margin-top:8px"><button id="bW">e₁, e₃, e₄ (Oct_not_assoc)</button><button id="bH">inside ℍ</button><button id="bR">random</button><button id="bN">random, not associative</button></div>
+      <div class="readout" id="ro"></div>
+      <h2>Show</h2><div class="toggles"><label><input type="checkbox" id="tEdges" checked> E8 edges</label><label><input type="checkbox" id="tLabels" checked> Labels</label></div>
+      <h2>View</h2><div class="btns"><button id="rot" class="${state.rotating ? 'on' : ''}">Turning</button><button id="reset">Reset view</button><button id="hide">Hide panels</button></div>`; }
+  function wire() {
+    ['sa', 'sb', 'sc'].forEach((id, k) => $(id).addEventListener('change', e => { const v = +e.target.value; if (k === 0) st.a = v; else if (k === 1) st.b = v; else st.c = v; compute(); }));
+    $('bW').addEventListener('click', () => setTriple(OIDX.get(key([0, 2, 0, 0, 0, 0, 0, 0])), OIDX.get(key([0, 0, 0, 2, 0, 0, 0, 0])), OIDX.get(key([0, 0, 0, 0, 2, 0, 0, 0]))));
+    $('bH').addEventListener('click', () => setTriple(HIN[Math.floor(rnd() * 24)], HIN[Math.floor(rnd() * 24)], HIN[Math.floor(rnd() * 24)]));
+    $('bR').addEventListener('click', () => setTriple(ri(), ri(), ri()));
+    $('bN').addEventListener('click', () => { for (let t = 0; t < 500; t++) { const a = ri(), b = ri(), c = ri(); if (key(halfMul(halfMul(OMEGA[a], OMEGA[b]), OMEGA[c])) !== key(halfMul(OMEGA[a], halfMul(OMEGA[b], OMEGA[c])))) { setTriple(a, b, c); return; } } });
+    compute(); }
+  const TABLE = [['ℝ', 1, [1, 1, 1, 1, 1]], ['ℂ', 2, [0, 1, 1, 1, 1]], ['ℍ', 4, [0, 0, 1, 1, 1]], ['𝕆', 8, [0, 0, 0, 1, 1]], ['𝕊', 16, [0, 0, 0, 0, 0]]];
+  function caption() {
+    return `<div class="step">Panel 2 · the price of each doubling</div><h3>What each doubling costs</h3>
+      <div class="map"><b>ℝ ⊂ ℂ ⊂ ℍ ⊂ 𝕆</b>Each step doubles the dimension and gives something up. The norm stays multiplicative all the way to 8, and then stops.</div>
+      <table class="tbl"><tr><th></th><th>dim</th><th>ordered</th><th>comm.</th><th>assoc.</th><th>altern.</th><th>|xy| = |x||y|</th></tr>
+      ${TABLE.map(([n, d, f]) => `<tr class="cur"><td style="font-family:var(--serif);font-size:14px">${n}</td><td>${d}</td>${f.map(v => `<td class="${v ? 'yes' : 'no'}">${v ? '✓' : '✗'}</td>`).join('')}</tr>`).join('')}</table>
+      <p style="margin-top:8px"><b>ℝ → ℂ</b> loses order: i² = −1, and in an ordered ring every square is at least 0.</p>
+      <p><b>ℂ → ℍ</b> loses commutativity: ij = k but ji = −k (with i = e₁, j = e₆, computed with the tree’s product).</p>
+      <p><b>ℍ → 𝕆</b> loses associativity: (e₁e₃)e₄ ≠ e₁(e₃e₄). It keeps alternativity: x(xy) = (xx)y. ${fmt(assocSample)} of ${fmt(NSAMP)} random triples of units associate.</p>
+      <p><b>𝕆 → 𝕊</b>: the sedenions. The norm is multiplicative in ℝ, ℂ, ℍ and 𝕆 (in 𝕆 it is the composition law) and by Hurwitz’s theorem in no other dimension. Doubling the tree’s product once more, this page finds ${zdName}: a zero divisor.</p>
+      ${leanBox([item('p', 'RH.Connect.Octavians.Oct.normSq_mul', 'N(xy) = N(x) N(y) for octonions over any commutative ring'),
+        item('p', 'RH.Connect.Octavians.Oct.not_assoc', '(e₁e₃)e₄ ≠ e₁(e₃e₄)'),
+        item('p', 'RH.Connect.Octavians.Oct.alternative_left', 'x(xy) = (xx)y for all x, y'),
+        item('p', 'RH.Connect.Octavians.Oct.mul_conj_self', 'x x̄ = N(x)'),
+        item('p', 'RH.Connect.Octavians.eI_sq', 'e₁², …, e₇² = −1'),
+        item('p', 'RH.Connect.Octavians.product_on_lines', 'eᵢeⱼ = ±eₖ, k the third point of their Fano line'),
+        item('i', null, 'Hurwitz’s theorem (1898): a real composition algebra with no zero divisors has dimension 1, 2, 4 or 8'),
+        item('i', null, 'Artin’s theorem: any two octonions generate an associative subalgebra'),
+        item('c', null, 'right alternativity and flexibility on all 57600 pairs; ij = −ji; the sedenion zero divisor')])}`; }
+  function update(dt, time) {
+    if (state.rotating) { group.rotation.y = 0.42 * Math.sin(time * 0.12); group.rotation.x = 0.14 * Math.sin(time * 0.08); }
+    group.updateMatrixWorld();
+    apply(objs, F_COX, 2.55, 0, 0.3);
+    lines.U.uAlpha.value = state.edges ? 1 : 0; ringL.U.uAlpha.value = state.edges ? 1 : 0;
+    if (R) L.forEach((l, i) => placeLabel(l, hl, R.P[i], i >= 5 && R.assoc && i === 6 ? 0 : 1));
+  }
+  function pick(mx, my) { let best = null, bd = 12 * 12; for (let i = 0; i < 240; i++) { const p = screenOf(cloud, OM[i]); if (!p) continue; const d = (p[0] - mx) ** 2 + (p[1] - my) ** 2; if (d < bd) { bd = d; best = i; } }
+    if (best === null) return null; const u = OMEGA[best];
+    return `<b>${octName(u)}</b><br><span class="t2">${['a unit of ℤ', 'a unit of ℤ[i]', 'a Hurwitz unit', 'an octavian unit'][LEVEL[best]]}, Coxeter ring ${RING_OF[best] + 1}</span><br><span class="t2">click to make it a; shift-click b; alt-click c</span>`; }
+  function click(mx, my, ev) { let best = null, bd = 12 * 12; for (let i = 0; i < 240; i++) { const p = screenOf(cloud, OM[i]); if (!p) continue; const d = (p[0] - mx) ** 2 + (p[1] - my) ** 2; if (d < bd) { bd = d; best = i; } }
+    if (best === null) return; if (ev.altKey) st.c = best; else if (ev.shiftKey) st.b = best; else st.a = best; compute(); }
+  return { group, objs, caption, controlsHTML, wire, update, pick, click, labels: L, compute,
+    big: () => ({ num: R && !R.assoc ? '(ab)c <small>≠</small> a(bc)' : '(ab)c <small>=</small> a(bc)', what: R ? `a = ${octName(R.a)}, b = ${octName(R.b)}, c = ${octName(R.c)}` : '' }) };
+})();
+
+/* ======================================================================================
+   PANEL 3: EVERY n IS A NORM
+   ====================================================================================== */
+const P3 = (() => {
+  const group = new THREE.Group(); scene.add(group);
+  const POS = { z: [-2.05, 1.15, 0], zi: [-2.05, -0.35, 0], h: [-0.6, 0.25, 0], o: [1.32, 0.25, 0] };
+  const RAD = { z: 0.34, zi: 0.48, h: 0.7, o: 0.95 };
+  const sub3 = {}; for (const k of Object.keys(POS)) { const g = new THREE.Group(); g.position.set(...POS[k]); group.add(g); sub3[k] = g; }
+  const cz = makeCloud(2, { size: 0.16 }), czi = makeCloud(80, { size: 0.12 }), ch = makeCloud(1200, { size: 0.1 }), co = makeCloud(280000, { size: 0.05 });
+  const rings = { zi: makeLines(96), h: makeLines(96), o: makeLines(96), z: makeLines(1) };
+  sub3.z.add(cz.o); sub3.zi.add(czi.o); sub3.h.add(ch.o); sub3.o.add(co.o);
+  for (const k of ['z', 'zi', 'h', 'o']) sub3[k].add(rings[k].o);
+  // reference circles (unit circle in the frame's xy-plane) and the real line for ℤ
+  for (const k of ['zi', 'h', 'o']) { for (let i = 0; i < 96; i++) { const a = 2 * Math.PI * i / 96, b = 2 * Math.PI * (i + 1) / 96; rings[k].setSeg(i, [Math.cos(a), Math.sin(a), 0, 0, 0, 0, 0, 0], [Math.cos(b), Math.sin(b), 0, 0, 0, 0, 0, 0], scl(k === 'zi' ? COL.zi : k === 'h' ? COL.h : COL.o, 0.08)); } rings[k].count(96); rings[k].dirty(); setFrame(rings[k].U.uF, [E(0), E(1), E(2), E(3)]); }
+  rings.z.setSeg(0, [-1.35, 0, 0, 0, 0, 0, 0, 0], [1.35, 0, 0, 0, 0, 0, 0, 0], scl(COL.z, 0.12)); rings.z.count(1); rings.z.dirty(); setFrame(rings.z.U.uF, [E(0), E(1), E(2), E(3)]);
+  const objs = [cz, czi, ch, co, ...Object.values(rings)];
+  const st = { n: Math.max(1, Math.min(NMAX, +(QS.get('n') || 5))), playing: false, acc: 0, theta: 0, built: -1, oN: 0, drawO: true, oPts: null };
+  const OCT_DRAW_MAX = 10;
+  const lbl = { z: addLabel('z big under', ''), zi: addLabel('zi big under', ''), h: addLabel('h big under', ''), o: addLabel('o big under', '') };
+  // the octavian shell of norm n: every y ∈ ℤ⁸ with y·y = 4n and y mod 2 in Omega's code
+  function octShell(n) { const T = 4 * n, out = [], y = new Array(8).fill(0); const lim = Math.floor(Math.sqrt(T));
+    const rec = (i, s, w) => { if (i === 8) { if (s === T && OCODE.has(w)) out.push(y.slice()); return; } const rem = T - s; const m = Math.floor(Math.sqrt(rem));
+      if (i === 7) { for (const v of m * m === rem ? (m ? [m, -m] : [0]) : []) { y[7] = v; rec(8, T, w | ((v & 1) << 7)); } y[7] = 0; return; }
+      for (let v = -m; v <= m; v++) { y[i] = v; rec(i + 1, s + v * v, w | ((v & 1) << i)); } y[i] = 0; };
+    rec(0, 0, 0); return out; }
+  function build() {
+    const n = st.n, rn = Math.sqrt(n);
+    // ℤ
+    let k = 0; const sq = Math.round(Math.sqrt(n)); if (sq * sq === n) { cz.setPoint(0, [1, 0, 0, 0, 0, 0, 0, 0], scl(COL.z, 1.6), 1.2); cz.setPoint(1, [-1, 0, 0, 0, 0, 0, 0, 0], scl(COL.z, 1.6), 1.2); k = 2; }
+    cz.count(k); cz.dirty();
+    // ℤ[i]
+    k = 0; for (let a = -6; a <= 6; a++) for (let b = -6; b <= 6; b++) if (a * a + b * b === n) czi.setPoint(k++, [a / rn, b / rn, 0, 0, 0, 0, 0, 0], scl(COL.zi, 1.4), 1); czi.count(k); czi.dirty();
+    // Hurwitz
+    k = 0; for (const h of HUR) if (h.n === n) ch.setPoint(k++, scl(h.q, 1 / rn).concat([0, 0, 0, 0]), h.lip ? scl(COL.h, 1.35) : scl(COL.pink, 1.15), h.lip ? 1.05 : 0.95); ch.count(k); ch.dirty();
+    // octavians
+    st.drawO = n <= OCT_DRAW_MAX;
+    if (st.drawO) { const Y = octShell(n); st.oPts = Y; st.oN = Y.length;
+      Y.forEach((y, i) => { const onH = y.every((v, j) => v === 0 || QLINE.includes(j)); const x = y.map(v => v / (2 * rn)); const rc = Math.hypot(dot(x, CU1), dot(x, CU2)); co.setPoint(i, x, onH ? scl(COL.h, 1.5) : scl(ringCol(7 * Math.min(1, rc / 0.92)), Math.max(0.02, 0.8 / Math.pow(Y.length / 240, 0.5))), onH ? 1.35 : 1); });
+      co.count(Y.length); co.dirty(); co.U.uSize.value = Y.length > 20000 ? 0.03 : Y.length > 3000 ? 0.038 : 0.055; }
+    else { co.count(0); st.oPts = null; st.oN = 0; }
+    st.built = n;
+    $('nval') && ($('nval').textContent = n);
+    const tb = $('cntT'); if (tb) tb.innerHTML = tableRows();
+    buildMeet();
+  }
+  const fstr = { z: 'n a square', zi: '4 Σ χ₋₄(d)', lip: '8 Σ d, 4 ∤ d', h: '24 Σ d, d odd', o: '240 σ₃(n)' };
+  const leanOf = { z: '', zi: 'two_squares_count', lip: 'jacobi_four_squares', h: 'card_S_eq', o: 'rE8_eq' };
+  function tableRows() { const n = st.n; return COUNT_ROWS.map(r => `<tr class="cur" data-tip="<b>${r.name}</b>, norm ${n}: ${fmt(r.f(n))} by the formula, ${fmt(r.brute[n])} by brute force${leanOf[r.id] ? `<br><span class='mono'>${leanOf[r.id]}</span>` : ''}"><td style="font-family:var(--serif)">${r.name}</td><td>${fstr[r.id]}</td><td class="n">${fmt(r.f(n))}</td></tr>`).join(''); }
+  function controlsHTML() {
+    return `<h2>Pick n</h2><div style="display:flex;align-items:center;gap:8px"><button id="nm">−</button><input type="range" id="nr" min="1" max="${NMAX}" step="1" value="${st.n}" style="flex:1;accent-color:#f2c46c"><button id="np">+</button><b id="nval" style="font:600 20px var(--serif);min-width:26px;text-align:right">${st.n}</b></div>
+      <div class="btns" style="margin-top:6px"><button id="nplay">Play 1 to 30</button></div>
+      <h2>Elements of norm n</h2><table class="tbl"><tr><th>ring</th><th>formula</th><th style="text-align:right">count</th></tr><tbody id="cntT">${tableRows()}</tbody></table>
+      <div class="note" style="color:var(--muted);font-size:11px;margin-top:5px">ℤ⁴: the Lipschitz quaternions (violet in the Hurwitz shell); the Hurwitz order adds the half-integer ones (pink). In the octavian shell the Hurwitz quaternions on {1, e₁, e₆, e₇} are violet. Octavian shells drawn up to n = ${OCT_DRAW_MAX}.</div>
+      <h2>Show</h2><div class="toggles"><label><input type="checkbox" id="tLabels" checked> Labels</label></div>
+      <h2>View</h2><div class="btns"><button id="rot" class="${state.rotating ? 'on' : ''}">Turning</button><button id="reset">Reset view</button><button id="hide">Hide panels</button></div>`; }
+  function setN(n) { st.n = Math.max(1, Math.min(NMAX, n)); build(); $('nr') && ($('nr').value = st.n); refreshCaption(); }
+  function wire() { $('nr').addEventListener('input', e => { st.playing = false; setN(+e.target.value); }); $('nm').addEventListener('click', () => { st.playing = false; setN(st.n - 1); }); $('np').addEventListener('click', () => { st.playing = false; setN(st.n + 1); });
+    $('nplay').addEventListener('click', () => { st.playing = !st.playing; if (st.playing && st.n >= NMAX) setN(1); st.acc = 0; }); }
+  function buildMeet() {
+    const el = $('meetgrid'); if (!el) return; const n0 = st.n;
+    const rows = [['ℤ', rZ, COL.z], ['ℤ[i]', rZI, COL.zi], ['Hurwitz', rH, COL.h], ['octavians', rOCT, COL.o]];
+    let h = '<div></div>' + Array.from({length: NMAX}, (_, i) => `<div class="nh${i + 1 === n0 ? ' cur' : ''}" data-n="${i + 1}">${i + 1}</div>`).join('');
+    for (const [nm, r, c] of rows) { const mx = Math.log(Math.max(...r.slice(1)) + 1);
+      h += `<div class="rl">${nm}</div>` + Array.from({length: NMAX}, (_, i) => { const n = i + 1, v = r[n]; const t = v ? 0.35 + 0.65 * Math.log(v + 1) / mx : 0;
+        return `<div class="c${v ? ' on' : ''}${n === n0 ? ' cur' : ''}" data-n="${n}" data-tip="<b>${nm}, norm ${n}</b><br>${fmt(v)} element${v === 1 ? '' : 's'}${v ? '' : ': ' + nm + ' does not meet ' + n}" style="${v ? `background:${css(c)};opacity:${t.toFixed(2)};color:rgba(10,12,22,${t > 0.6 ? 0.9 : 0})` : ''}">${v > 999 ? '' : v || ''}</div>`; }).join(''); }
+    el.innerHTML = bb(h);
+    el.querySelectorAll('[data-n]').forEach(c => c.addEventListener('click', () => { st.playing = false; setN(+c.dataset.n); }));
+  }
+  function caption() {
+    const n = st.n;
+    return `<div class="step">Panel 3 · meeting the integers from above</div><h3>Every n is a norm</h3>
+      <div class="map"><b>N(x) = x x̄</b>Each ring lands back on the whole numbers through its norm. Pick n; each ring shows its elements of norm n, drawn on a sphere of radius √n scaled to one size.</div>
+      <p>ℤ meets n only when n is a square. ℤ[i] meets n exactly when every prime 3 mod 4 divides n an even number of times: 1, 2, 4, 5, 8, 9, 10, 13, … From the Hurwitz quaternions up every n ≥ 1 is met: Lagrange’s four squares. For n = ${n}: ${COUNT_ROWS.map(r => `${r.name} ${fmt(r.f(n))}`).join(', ')}.</p>
+      <p>The octavian counts are the coefficients of E₄ = 1 + 240 Σ σ₃(n) qⁿ, the theta series of E8. An octavian of norm n is a vector of E8 with vᵀE₈v = 2n, because the simple roots form a basis with Gram matrix 2 · cartanE8 (simple_gram, simple_mem, coords_roundtrip); the page also counts the octavians directly.</p>
+      <p class="note">Our reading of “meeting the integers where they come from”: each ring of the tower comes back to ℤ through its norm, and the higher rings meet all of it, each n with a count that is a divisor sum. The phrase is Levent Alpöge’s; the reading is ours.</p>
+      ${leanBox([item('p', 'RH.DLadder.Low.two_squares_count', '#{(a, b) : a² + b² = n} = 4 Σ χ₋₄(d) over d | n'),
+        item('p', 'RH.DLadder.Four.jacobi_four_squares', '#{v ∈ ℤ⁴ : |v|² = n} = 8 Σ d over d | n with 4 ∤ d'),
+        item('p', 'Nat.sum_four_squares', 'Lagrange: every n is a sum of four squares (Mathlib; also from Jacobi, whose sum is at least 8)'),
+        item('p', 'RH.DLadder.Four.card_S_eq', '#{Hurwitz quaternions of norm n} = 24 Σ d over odd d | n'),
+        item('p', 'RH.DLadder.rE8_eq', '#{v : vᵀE₈v = 2n} = 240 σ₃(n) for n ≥ 1'),
+        item('p', 'RH.DLadder.thetaE8MF_eq_E4', 'Θ_E8 = E₄ as modular forms of weight 4'),
+        item('p', 'RH.CodeDescent.theta_map', 'W₈(θ₃(2τ), θ₂(2τ)) has E₄’s coefficients to q¹¹: the code’s enumerator goes to E₄'),
+        item('p', 'RH.CodeDescent.theta_roots', 'W₈’s q¹ coefficient 240 is the number of units of Λ₃'),
+        item('p', 'RH.DLadder.ZE8_eq_zeta', 'Z_E8(s) = 240 · 2⁻ˢ ζ(s) ζ(s − 3)'),
+        item('i', 'RH.GluedGenus.rank8', 'the genus data sets theta n = 240 σ₃(n) by definition'),
+        item('c', null, 'every count above for n ≤ 30, by brute force'),
+        item('r', null, '“meeting the integers from above”')])}`; }
+  function update(dt, time) {
+    if (st.built !== st.n) build();
+    if (st.playing) { st.acc += dt; if (st.acc > 1.1) { st.acc = 0; if (st.n >= NMAX) st.playing = false; else setN(st.n + 1); } }
+    if (state.rotating) st.theta += dt * 0.3;
+    const id8 = [E(0), E(1), E(2), E(3)];
+    apply([cz], id8, RAD.z, 0); apply([czi], id8, RAD.zi, 0);
+    const R = rot4(st.theta * 0.8, st.theta * 0.8 * PHI, 0.4);
+    apply([ch], mm(R, [[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0]]), RAD.h, 0.36);
+    apply([co], F_COX, RAD.o, 0, 0.4);
+    for (const k of ['z', 'zi', 'h', 'o']) { rings[k].U.uScale.value = RAD[k]; }
+    sub3.o.rotation.y = state.rotating ? 0.5 * Math.sin(time * 0.15) : 0; sub3.o.rotation.x = 0.12 * Math.sin(time * 0.1);
+    sub3.h.rotation.y = 0.2 * Math.sin(time * 0.11);
+    group.updateMatrixWorld();
+    const n = st.n;
+    lbl.z.el.innerHTML = `ℤ · ${F_Z(n)}`; lbl.zi.el.innerHTML = `ℤ[i] · ${F_ZI(n)}`; lbl.h.el.innerHTML = `Hurwitz · ${fmt(F_HUR(n))}`;
+    lbl.o.el.innerHTML = `octavians · ${fmt(F_OCT(n))}${st.drawO ? '' : ' <span style="font:11px var(--sans);color:#9aa1b7">(not drawn)</span>'}`;
+    for (const k of ['z', 'zi', 'h', 'o']) { const v = new THREE.Vector3(0, -RAD[k] - (k === 'z' ? 0.16 : 0.12), 0); sub3[k].localToWorld(v); placeLabelAt(lbl[k], v, 1); }
+  }
+  function pick(mx, my) {
+    let best = null, bd = 11 * 11;
+    const test = (cl, x, info) => { const p = screenOf(cl, x); if (!p) return; const d = (p[0] - mx) ** 2 + (p[1] - my) ** 2; if (d < bd) { bd = d; best = info; } };
+    const rn = Math.sqrt(st.n);
+    for (let i = 0; i < cz.g.drawRange.count && i < 2; i++) test(cz, cz.pts[i], `<b>${num(Math.round(cz.pts[i][0] * rn))}</b> in ℤ, norm ${st.n}`);
+    for (let i = 0; i < Math.min(czi.g.drawRange.count, 80); i++) { const x = czi.pts[i]; test(czi, x, `<b>${quatName([Math.round(x[0] * rn), Math.round(x[1] * rn), 0, 0])}</b> in ℤ[i], norm ${st.n}`); }
+    for (let i = 0; i < Math.min(ch.g.drawRange.count, 1200); i++) { const x = ch.pts[i]; const q = x.slice(0, 4).map(v => Math.round(v * rn * 2) / 2); test(ch, x, `<b>${quatName(q)}</b><br>a Hurwitz quaternion of norm ${st.n}${q.every(Number.isInteger) ? ', in ℤ⁴ (Lipschitz)' : ', half-integer'}`); }
+    if (st.oPts && st.oPts.length <= 60000) st.oPts.forEach((y, i) => test(co, co.pts[i], `<b>${octName(y)}</b><br>an octavian of norm ${st.n}${y.every((v, j) => v === 0 || QLINE.includes(j)) ? ', on the quaternion line' : ''}<br><span class="mono">doubled (${y.map(num).join(', ')})</span>`));
+    return best; }
+  return { group, objs, caption, controlsHTML, wire, update, pick, labels: Object.values(lbl), st, build,
+    big: () => ({ num: `n <small>=</small> ${st.n}`, what: `norm ${st.n}: ℤ ${F_Z(st.n)} · ℤ[i] ${F_ZI(st.n)} · Hurwitz ${fmt(F_HUR(st.n))} · octavians ${fmt(F_OCT(st.n))}` }) };
+})();
+
+/* ======================================================================================
+   PANEL 4: THE OTHER WAYS TO E8
+   ====================================================================================== */
+const P4 = (() => {
+  const group = new THREE.Group(); scene.add(group);
+  const cloud = makeCloud(240, { size: 0.095 }); group.add(cloud.o);
+  const lines = makeLines(E8EDGES.length); group.add(lines.o);
+  const cell = makeLines(CELL600.length); group.add(cell.o);
+  const cube = makeLines(CUBE_EDGES.length); group.add(cube.o);
+  const ringL = makeLines(RING_SEGS.length); group.add(ringL.o);
+  RING_SEGS.forEach(([i, j, r], n) => ringL.setSeg(n, OM[i], OM[j], scl(ringCol(r), 0.45))); ringL.dirty();
+  E8EDGES.forEach(([i, j], n) => lines.setSeg(n, OM[i], OM[j], scl(mix3(ringCol(RING_OF[i]), ringCol(RING_OF[j]), 0.5), 0.05))); lines.dirty();
+  CELL600.forEach(([i, j], n) => cell.setSeg(n, OM[i], OM[j], scl(FOLD_OUT[i] ? [1.0, 0.75, 0.38] : [0.36, 0.84, 1.0], FOLD_OUT[i] ? 0.13 : 0.09))); cell.dirty();
+  CUBE_EDGES.forEach(([i, j], n) => cube.setSeg(n, E(i), E(j), scl(COL.zi, 0.6))); cube.dirty();
+  const objs = [cloud, lines, cell, cube, ringL];
+  const st = { s: Math.max(0, Math.min(2, +(QS.get('s') ?? 0))), target: null, playing: false, hold: 0, t: 0 };
+  const L = { cube: addLabel('zi big', 'the cube 𝔽₂³: the eight coordinates'), word: addLabel('zi', ''), rings: addLabel('o big', 'the octavians: 8 rings of 30'),
+    outer: addLabel('o big', 'outer 600-cell: the 120 unit icosians'), inner: addLabel('zi big', 'inner 600-cell: 1/φ times them') };
+  const halfInt = OMEGA.map(u => u.some(v => v & 1));
+  const STAGES = [
+    { tick: 'codes', title: 'The code road: Hamming, Construction A', short: 'codes',
+      map: 'y ∈ ℤ⁸ with y mod 2 a word of the [8, 4, 4] Hamming code, and the form ½ y·y',
+      body: ['The eight coordinates are the eight points of the cube 𝔽₂³. They are drawn at the corners of a cube by the code tensor’s own rows (−1)^(a·x), tilted a little so that points sharing a shadow separate. The 14 words of weight 4 are the 14 affine planes of the cube, a Steiner system S(3, 4, 8).',
+        'Construction A of the code, with half the dot product, is E8: 16 vectors ±2eᵢ (cyan) and 224 vectors (±1)⁴ on the 14 planes (gold). Exchange two coordinates and they are the tree’s Omega, doubled.'],
+      lean: [item('p', 'RH.OpenAIERH.Tensor.constructionA_e8', 'Construction A of the rung-3 code with ½ x·y is isometric to ℤ⁸ with E8’s Cartan form, determinant 1'),
+        item('p', 'RH.CodeDescent.affGen_three', 'the generator of RM(1, 3) is the tree’s hamGen'),
+        item('p', 'RH.CodeDescent.lam_three', 'Λ₃ = the tree’s E8'),
+        item('p', 'RH.CodeDescent.ham_steiner', 'every 3 points lie in exactly one weight-4 word: S(3, 4, 8)'),
+        item('c', null, `Omega = Λ₃’s 240 after exchanging ${PI_SWAPS.join(', ')}; 1344 such coordinate maps, 168 fixing the real axis`)] },
+    { tick: 'octavians', title: 'The algebra road: the octavians', short: 'octavians',
+      map: '240 unit octavians; the E8 Cartan matrix from eight of them',
+      body: ['The octavians are the doubling road of panel 1. The seven imaginary units multiply along the seven lines of a Fano plane, eᵢeⱼ = ±eₖ, and the plane has 168 symmetries.',
+        'The picture is the Coxeter plane of E8 with depth from a second eigenplane; the Coxeter element turns each ring of 30 by one step.'],
+      lean: [item('p', 'RH.Connect.Octavians.simple_gram', 'Gram of the simple roots = 2 · cartanE8'),
+        item('p', 'RH.Connect.Octavians.product_on_lines', 'products of imaginary units follow the Fano lines'),
+        item('p', 'RH.Connect.Octavians.fano_aut_card', 'the Fano plane has 168 automorphisms'),
+        item('p', 'RH.Connect.Octavians.coxAct_mem', 'the Coxeter element permutes the 240'),
+        item('p', 'RH.Connect.Octavians.lattice_ring', 'products of simple roots stay in the lattice')] },
+    { tick: 'icosians', title: 'The golden road: the icosians over ℤ[φ]', short: 'icosians',
+      map: 'quaternions over ℤ[φ] spanned by the 120 unit icosians; norm α + β√5 ↦ α + β',
+      body: ['The icosians are quaternions with coefficients in ℤ[φ], spanned by the 120 unit icosians, the vertices of the 600-cell. With the golden-twisted norm they are E8. Each icosian has two real pictures, √5 ↦ +√5 and √5 ↦ −√5, so ℝ⁸ = ℝ⁴ ⊕ ℝ⁴; this view is the first picture, the golden fold.',
+        'The 240 roots go one to one onto two 600-cells: the 120 unit icosians and the same 120 times 1/φ. Here the map is the composite: octavian coordinates to the icosian basis whose Gram matrix is E8, then the real picture. <a href="projection.html?s=2">The golden fold in the Leech projection</a>.'],
+      lean: [item('p', 'RH.Cert.IcosianE8.icosian_isometric_E8', 'Uᵀ G U = the E8 Cartan matrix: a decide certificate in the Certificates library, which this checkout has not built; the page recomputes it'),
+        item('p', 'RH.Connect.H4Fold.fold_image', 'the fold sends the roots onto 2 · units ∪ 2φ⁻¹ · units'),
+        item('p', 'RH.Connect.H4Fold.fold_injOn', 'one to one on the 240 roots'),
+        item('p', 'GoldenIcosian.e8_twisted_trace', 'the E8 norm is the twisted trace of the two real pictures'),
+        item('p', 'GoldenIcosian.units_length', '120 unit icosians'),
+        item('c', null, 'the octavians go onto 120 units and 120 units × 1/φ; the map is an isometry; radii in ratio φ')] }];
+  function fanoSVG() {
+    // a drawing of the Fano plane: corners, edge midpoints, centre; its 7 lines; matched to fanoLines by a search
+    const A = [150, 18], B = [22, 240], C = [278, 240], mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const Pn = [A, B, C, mid(A, B), mid(B, C), mid(C, A), [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3]];
+    const DL = [[0, 3, 1], [1, 4, 2], [2, 5, 0], [0, 6, 4], [1, 6, 5], [2, 6, 3], [3, 4, 5]];
+    const DLS = new Set(DL.map(lineKey)); let map = null; forPerms(7, p => { if (FANO_LINES.every(l => DLS.has(lineKey(l.map(x => p[x]))))) { map = p.slice(); return false; } });
+    const pos = i => Pn[map[i]];
+    let h = `<svg id="fano" viewBox="0 0 300 262">`;
+    for (const l of DL.slice(0, 6)) { const [a, , b] = l; h += `<line x1="${Pn[a][0]}" y1="${Pn[a][1]}" x2="${Pn[b][0]}" y2="${Pn[b][1]}" stroke="rgba(242,196,108,.55)" stroke-width="1.6"/>`; }
+    const G = Pn[6], rIn = Math.hypot(Pn[3][0] - G[0], Pn[3][1] - G[1]);
+    h += `<circle cx="${G[0]}" cy="${G[1]}" r="${rIn}" fill="none" stroke="rgba(242,196,108,.55)" stroke-width="1.6"/>`;
+    for (let i = 0; i < 7; i++) { const [x, y] = pos(i); const prods = []; for (let j = 0; j < 7; j++) if (j !== i) { const p = omul(E(i + 1), E(j + 1)); const k = p.findIndex(v => v); prods.push(`e${sub(i + 1)}e${sub(j + 1)} = ${p[k] < 0 ? MINUS : ''}e${sub(k)}`); }
+      h += `<g data-tip="<b>e${sub(i + 1)}</b>, point ${i} of fanoLines<br><span class='t2'>${prods.join(', ')}</span>"><circle cx="${x}" cy="${y}" r="13" fill="rgba(10,14,28,.95)" stroke="#f2c46c" stroke-width="1.6"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Iowan Old Style, Georgia, serif" font-size="13" fill="#fff1cf">e${sub(i + 1)}</text></g>`; }
+    return h + '</svg>'; }
+  function controlsHTML() {
+    return `<h2>Show</h2><div class="toggles"><label><input type="checkbox" id="tEdges" checked> Edges</label><label><input type="checkbox" id="tLabels" checked> Labels</label></div>
+      <h2>The 168, twice</h2>${fanoSVG()}
+      <div class="readout"><div><span class="k p">proved in the tree</span> the Fano plane of fanoLines has <b>${fanoAut}</b> automorphisms (<code>fano_aut_card</code>)</div>
+      <div><span class="k v">verified outside</span> the [7, 4, 3] Hamming code has 168 coordinate symmetries (<code>YangMills.E8Names.codeLabellings_length</code>, ym_gap)</div>
+      <div><span class="k c">checked on this page</span> hamGen without coordinate 0: <b>${hamAut7}</b>; its 7 weight-3 words are a Fano plane, so the two groups are one group; the [8, 4, 4] code: <b>${hamAut8}</b> = 8 · 168</div>
+      <div><span class="k i">input or cited</span> that group is GL(3, 2), of order 168</div></div>
+      <h2>View</h2><div class="btns"><button id="rot" class="${state.rotating ? 'on' : ''}">Turning</button><button id="reset">Reset view</button><button id="hide">Hide panels</button></div>`; }
+  function caption() {
+    const i = Math.round(st.s), S = STAGES[i];
+    return `<div class="step">Panel 4 · stage ${i + 1} of 3 · ${S.short}</div><h3>${S.title}</h3>
+      <div class="map"><b>The road</b>${S.map}</div>${S.body.map(p => `<p>${p}</p>`).join('')}${leanBox(S.lean)}
+      <div class="box"><h4>Where the three roads meet</h4><p>All three give the same matrix, the E8 Cartan matrix in Bourbaki’s numbering: the octavians’ simple roots (simple_gram), Construction A’s basis (constructionA_e8), the icosian basis (icosian_isometric_E8). The octavians’ cartanE8 and the certificate’s E8 are equal entry for entry (checked). The 240 are one set of points seen three ways; the slider moves between the three isometries.</p></div>
+      <div class="box"><h4>The octonion genus</h4>
+      <p>${chip('p')}<code>RH.GluedGenus.octGenus</code>: one class, weight |G₂(𝔽₂)| = 12096 (<code>g2F2Order_eq</code>); mass 1/12096 = |ζ(−1)ζ(−5)|/4 (<code>mass_octGenus</code>); Hecke eigenvalue p + p² + ⋯ + p⁶ at every prime (<code>isHeckeEigen_octGenus</code>); balanced (<code>balanced_octGenus</code>); first theta coefficient 240 = Omega.length (<code>theta_octGenus_one</code>).</p>
+      <p>${chip('p')}<code>holonomy_octGenus</code>: every eigen-system of its gluing, shifted by one, p ↦ a(p) + 1, is the Frobenius trace system of a continuous 7-dimensional ℓ-adic representation of Gal(ℚ̄/ℚ); <code>hasGaloisRep_octGenus</code> gives one, ε⁰ ⊕ ε¹ ⊕ ⋯ ⊕ ε⁶ at ℓ = 2. For E8 no shift is needed: <code>globalHolonomy_rank8</code>.</p>
+      <p>${chip('i')}What is proved is about this data. That the octavians’ automorphism group is G₂ over ℤ, with one class (Gross, 1996), is cited; the Hecke degree is a receipt (compute/receipts/2026-12-13_glued_genus_g2_hecke); theta is E8’s by definition (rank8.theta = 240 σ₃(n)).</p>
+      <p>${chip('o')}GlobalHolonomy octGenus as written, with traces a(p) and no shift, is not stated in the tree.</p></div>`; }
+  function update(dt, time) {
+    const s = st.s; if (state.rotating) st.t += dt;
+    const k = Math.min(1, Math.floor(s)), u = ease(s - k);
+    const FA = k === 0 ? F_CODE : F_COX_P4, FB = k === 0 ? F_COX_P4 : foldFrame(st.t);
+    const F = u <= 0 ? FA : u >= 1 ? FB : gs(FA.map((r, i) => vadd(scl(r, 1 - u), scl(FB[i], u))));
+    const SC = [2.15, 2.05, 2.05], scale = SC[k] + (SC[k + 1] - SC[k]) * u;
+    const persp = 0.2 * bell(s, 2, 2, 0.6);
+    const wc = bell(s, 0, 0, 0.7), wo = bell(s, 1, 1, 0.7), wi = bell(s, 2, 2, 0.7);
+    apply(objs, F, scale, persp, 1 - 0.7 * wo);
+    for (let i = 0; i < 240; i++) {
+      const cCode = halfInt[i] ? scl(COL.o, 0.8) : scl(COL.zi, 1.7), cOct = scl(ringCol(RING_OF[i]), 0.95), cIco = FOLD_OUT[i] ? [1.0, 0.75, 0.38] : [0.36, 0.84, 1.0];
+      const tot = wc + wo + wi || 1; const c = [0, 1, 2].map(j => (cCode[j] * wc + cOct[j] * wo + cIco[j] * wi) / tot);
+      cloud.setPoint(i, OM[i], c, halfInt[i] ? 1 : 1.25 * (1 - wc) + 1.6 * wc); }
+    cloud.dirty();
+    lines.U.uAlpha.value = state.edges ? 0.12 + wo * 0.35 : 0; ringL.U.uAlpha.value = state.edges ? wo : 0; cell.U.uAlpha.value = state.edges ? wi : 0; cube.U.uAlpha.value = state.edges ? wc : 0;
+    if (state.rotating) { group.rotation.y = 0.4 * Math.sin(time * 0.12); group.rotation.x = 0.14 * Math.sin(time * 0.085); }
+    group.updateMatrixWorld();
+    // labels
+    const ext = (sel, f) => sel.reduce((b, i) => (f(i) > f(b) ? i : b), sel[0]);
+    const proj = (i, r) => dot(OM[i], F[r]);
+    placeLabel(L.cube, cloud, OM[ext([0, 1, 2, 3, 4, 5, 6, 7].map(k => OIDX.get(key(scl(E(k), 2)))), i => proj(i, 0) + proj(i, 1))], wc);
+    const ringI = OM.map((_, i) => i).filter(i => RING_OF[i] === 7);
+    placeLabel(L.rings, cloud, OM[ext(ringI, i => proj(i, 0) + proj(i, 1))], wo);
+    const outI = OM.map((_, i) => i).filter(i => FOLD_OUT[i]), inI = OM.map((_, i) => i).filter(i => !FOLD_OUT[i]);
+    placeLabel(L.outer, cloud, OM[ext(outI, i => proj(i, 0) + 0.4 * proj(i, 1))], wi); placeLabel(L.inner, cloud, OM[ext(inI, i => -proj(i, 0) - 0.3 * proj(i, 1))], wi);
+    placeLabel(L.word, cloud, OM[0], 0);
+  }
+  function pick(mx, my) { let best = null, bd = 12 * 12; for (let i = 0; i < 240; i++) { const p = screenOf(cloud, OM[i]); if (!p) continue; const d = (p[0] - mx) ** 2 + (p[1] - my) ** 2; if (d < bd) { bd = d; best = i; } }
+    if (best === null) return null; const u = OMEGA[best], y = permute(u, PI), v = ICO[best];
+    const icoStr = '(' + [0, 1, 2, 3].map(t => zphi(v[2 * t] / 2, v[2 * t + 1] / 2)).join(', ') + ')';
+    return `<b>${octName(u)}</b><br><span class="t2">as a vector of Λ₃ (Construction A of Hamming):</span> <span class="mono">(${y.map(num).join(', ')})</span><br><span class="t2">as an icosian, coefficients of 1, i, j, k:</span> <span class="mono">${icoStr}</span><br><span class="t2">${FOLD_OUT[best] ? 'a unit icosian: the outer 600-cell' : 'a unit icosian times 1/φ: the inner 600-cell'}; Coxeter ring ${RING_OF[best] + 1}</span>`; }
+  return { group, objs, st, STAGES, caption, controlsHTML, update, pick, labels: Object.values(L), ticks: STAGES.map(S => ['', S.tick]), max: 2,
+    big: () => ({ num: 'three roads to E8', what: STAGES[Math.round(st.s)].title }),
+    stageName: s => (Math.abs(s - Math.round(s)) < 1e-6 ? STAGES[Math.round(s)].title : `from ${STAGES[Math.floor(s)].short} to ${STAGES[Math.floor(s) + 1].short}: the frame turns from one isometry to the next`) };
+})();
+
+/* ======================================================================================
+   UI
+   ====================================================================================== */
+const PANELS = [P1, P2, P3, P4];
+const TAB_NAMES = [['1', 'The doubling tower'], ['2', 'What each doubling costs'], ['3', 'Every n is a norm'], ['4', 'Other ways to E8']];
+$('tabs').innerHTML = TAB_NAMES.map(([k, t], i) => `<button data-p="${i + 1}"><b>Panel ${k}</b>${t}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b => b.addEventListener('click', () => setPanel(+b.dataset.p)));
+const sl = $('s');
+function cur() { return PANELS[state.panel - 1]; }
+let lastCap = '';
+function refreshCaption() { const P = cur(); const html = P.caption(); if (html !== lastCap) { $('cap').innerHTML = bb(html); lastCap = html; } }
+function setPanel(p) {
+  state.panel = p; const P = cur();
+  PANELS.forEach((Q, i) => { Q.group.visible = i === p - 1; if (i !== p - 1) hideLabels(Q.labels); });
+  $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.p === p));
+  $('controls').innerHTML = bb(P.controlsHTML()); lastCap = ''; refreshCaption();
+  const hasTL = !!P.ticks; $('timeline').style.display = hasTL ? '' : 'none'; $('meet').style.display = p === 3 ? 'block' : 'none';
+  if (hasTL) { sl.max = P.max; sl.value = P.st.s; $('ticks').innerHTML = ''; P.ticks.forEach(([n, t], i) => { const el = document.createElement('div'); el.className = 'tick'; el.style.left = (100 * i / P.max) + '%'; el.innerHTML = bb(`<b>${n || i + 1}</b><span>${t}</span>`); el.addEventListener('click', () => { P.st.playing = false; setPlayIcon(); P.st.target = i; }); $('ticks').appendChild(el); }); setPlayIcon(); }
+  const te = $('tEdges'); if (te) { te.checked = state.edges; te.addEventListener('change', e => { state.edges = e.target.checked; }); }
+  const tl = $('tLabels'); if (tl) { tl.checked = state.labels; tl.addEventListener('change', e => { state.labels = e.target.checked; }); }
+  $('rot') && $('rot').addEventListener('click', () => { state.rotating = !state.rotating; $('rot').classList.toggle('on', state.rotating); });
+  $('reset') && $('reset').addEventListener('click', () => { camera.position.copy(CAM0); controls.target.set(0, 0, 0); });
+  $('hide') && $('hide').addEventListener('click', () => document.body.classList.toggle('bare'));
+  if (P.wire) P.wire();
+  if (p === 3) P3.build();
+  const u = new URL(location.href); u.searchParams.set('p', p); history.replaceState(null, '', u);
+}
+function setPlayIcon() { const P = cur(); if (!P.st || P.st.s === undefined) return; $('play').innerHTML = P.st.playing ? '&#10073;&#10073;' : '&#9654;'; }
+$('play').addEventListener('click', () => { const P = cur(); if (!P.ticks) return; if (!P.st.playing && P.st.s > P.max - 0.001) P.st.s = 0; P.st.playing = !P.st.playing; P.st.hold = P.st.playing ? 0.8 : 0; P.st.target = null; setPlayIcon(); });
+sl.addEventListener('input', () => { const P = cur(); if (!P.ticks) return; P.st.playing = false; setPlayIcon(); P.st.target = null; P.st.s = +sl.value; });
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT' || (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && e.target.type !== 'range')) return;
+  const P = cur();
+  if (e.key >= '1' && e.key <= '4') setPanel(+e.key);
+  else if (e.key === ' ') { e.preventDefault(); $('play').click(); }
+  else if (e.key === 'ArrowRight' && P.ticks) { e.preventDefault(); P.st.playing = false; setPlayIcon(); P.st.target = Math.min(P.max, Math.floor(P.st.s + 1e-6) + 1); }
+  else if (e.key === 'ArrowLeft' && P.ticks) { e.preventDefault(); P.st.playing = false; setPlayIcon(); P.st.target = Math.max(0, Math.ceil(P.st.s - 1e-6) - 1); }
+  else if (e.key === 'ArrowRight' && state.panel === 3) { P3.st.playing = false; $('np').click(); }
+  else if (e.key === 'ArrowLeft' && state.panel === 3) { P3.st.playing = false; $('nm').click(); }
+  else if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('bare');
+});
+// status line
+{ const el = $('status'); el.innerHTML = '<span class="h">Self-check</span>';
+  CHECKS.forEach(c => { const sp = document.createElement('span'); sp.innerHTML = bb(`<span class="${c.ok ? 'ok' : 'fail'}">${c.ok ? '✓' : '✗'}</span> ${c.label}`); sp.dataset.tip = `<b>${c.label}</b><br><span class="t2">${c.detail}</span>`; el.appendChild(sp); });
+  const sp = document.createElement('span'); sp.style.marginLeft = 'auto'; sp.style.color = ALL_OK ? 'var(--ok)' : 'var(--bad)';
+  sp.textContent = ALL_OK ? `all ${CHECKS.length} checks pass` : `${CHECKS.filter(c => !c.ok).length} of ${CHECKS.length} checks fail`; el.appendChild(sp); }
+// tooltips
+const tip = $('tip');
+function showTip(html, x, y) { tip.innerHTML = bb(html); tip.style.display = 'block'; const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(window.innerWidth - w - 8, x + 14) + 'px'; tip.style.top = Math.max(8, Math.min(window.innerHeight - h - 8, y - h - 10)) + 'px'; }
+document.addEventListener('mouseover', e => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t) { state.domTip = true; showTip(t.dataset.tip, e.clientX, e.clientY); } });
+document.addEventListener('mouseout', e => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t) { state.domTip = false; tip.style.display = 'none'; } });
+const mouse = { x: -1, y: -1, moved: false, inside: false, down: false, dx: 0, dy: 0 };
+renderer.domElement.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true; mouse.inside = true; });
+renderer.domElement.addEventListener('pointerleave', () => { mouse.inside = false; if (!state.domTip) tip.style.display = 'none'; });
+renderer.domElement.addEventListener('pointerdown', e => { mouse.down = true; mouse.dx = e.clientX; mouse.dy = e.clientY; });
+window.addEventListener('pointerup', e => { mouse.down = false; if (Math.hypot(e.clientX - mouse.dx, e.clientY - mouse.dy) < 4 && e.target === renderer.domElement && cur().click) cur().click(e.clientX, e.clientY, e); });
+
+/* ======================================================================================
+   LOOP
+   ====================================================================================== */
+const clock = new THREE.Clock();
+let time = 0, pickTimer = 0;
+const STEP_SECONDS = 3.2, HOLD_SECONDS = 2.6;
+function resize() { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h); composer.setSize(w, h); bloom.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); uPR.value = renderer.getPixelRatio() * h / 900; }
+window.addEventListener('resize', resize); resize();
+function stepTimeline(P, dt) {
+  const st = P.st;
+  if (st.playing) { if (st.hold > 0) { st.hold -= dt; if (st.hold <= 0) st.target = Math.min(P.max, Math.round(st.s) + 1); } else if (st.target === null) st.hold = HOLD_SECONDS; }
+  if (st.target !== null) { const d = st.target - st.s, step = dt / STEP_SECONDS;
+    if (Math.abs(d) <= step) { st.s = st.target; st.target = null; if (st.playing) { if (st.s >= P.max) { st.playing = false; setPlayIcon(); } else st.hold = HOLD_SECONDS; } }
+    else st.s += Math.sign(d) * step; }
+  if (+sl.value !== st.s) sl.value = st.s;
+  document.querySelectorAll('.tick').forEach((t, j) => t.classList.toggle('cur', j === Math.round(st.s)));
+  $('stagename').innerHTML = bb(P.stageName(st.s));
+}
+let lastBig = '';
+function frame() {
+  const dt = Math.min(0.05, clock.getDelta()); time += dt;
+  const P = cur();
+  if (P.ticks) stepTimeline(P, dt);
+  P.update(dt, time);
+  controls.update();
+  refreshCaption();
+  const b = P.big(); const bk = b.num + b.what; if (bk !== lastBig) { $('bigNum').innerHTML = bb(b.num); $('bigWhat').innerHTML = bb(b.what); lastBig = bk; }
+  pickTimer -= dt;
+  if (mouse.inside && !mouse.down && !state.domTip && mouse.moved && pickTimer <= 0) { mouse.moved = false; pickTimer = 0.04; const h = P.pick(mouse.x, mouse.y); if (h) showTip(h, mouse.x, mouse.y); else tip.style.display = 'none'; }
+  composer.render();
+  requestAnimationFrame(frame);
+}
+setPanel(state.panel);
+$('loading').remove();
+window.__integers = { CHECKS, ALL_OK, PI, LEVEL_COUNT, RINGS, ringCounts, rOCT, rH, state, PANELS, setPanel, F_COX, TICO, ZD };
+requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>
