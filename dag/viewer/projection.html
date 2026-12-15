@@ -139,6 +139,7 @@ body.shot #tip{display:none!important}
     <label><input type="checkbox" id="tEdges" checked> Edges and rings</label>
     <label><input type="checkbox" id="tOther" checked> Other shells, dimmed</label>
     <label><input type="checkbox" id="tLabels" checked> Labels</label>
+    <label title="At the ℝ⁴ stage: σ, √5 ↦ −√5, carries the φ-picture to the ψ-picture"><input type="checkbox" id="tSwap"> Galois swap, at the ℝ⁴ stage</label>
   </div>
   <h2>View</h2>
   <div class="btns">
@@ -606,6 +607,43 @@ chk(cmRoots && cmOrder === 30 && Math.abs(K1[0][0] + K1[1][1] + K1[2][2] + K1[3]
   '8 × 30 rings',
   `q ↦ a q b (a, b unit icosians of orders 5 and 6, rows ${IA} and ${IB} of Uz), in both real pictures, maps the roots to roots and has order ${cmOrder}; on the fold's ℝ⁴ it turns by 12° and 132° (trace 1/φ). The shtuka page's own recipe, run here on Construction A of Hamming, gives h = ${E8P.h} and rank ${E8P.rank}; an isometry J (orthogonal to ${jOrth.toExponential(1)}) takes the brick's roots onto that page's roots with J c = c' J (error ${jComm.toExponential(1)}). Its plane u₁, u₂ pulled back lies inside the fold's ℝ⁴, so E8's Coxeter plane is H4's, and the 240 roots fall on 8 rings of 30, at both lengths. The points equal the shtuka page's, ring for ring.`);
 
+/* ---------- 5b. The Galois swap: σ, √5 ↦ −√5, exchanges the two real pictures of each icosian ---------- */
+// On the certificate's list (doubled coordinates a + bφ over 1, i, j, k): σ(a + bφ) = (a + b) − bφ, since σ(φ) = ψ = 1 − φ.
+const conjRow = r => { const o = []; for (let t = 0; t < 4; t++) o.push(r[2 * t] + r[2 * t + 1], -r[2 * t + 1]); return o; };
+const jkRow = c => [c[0], c[1], c[2], c[3], c[6], c[7], c[4], c[5]];
+const UZKEYS = new Set(UZ.map(r => r.join(',')));
+const SIGMA_ALONE = UZ.filter(r => UZKEYS.has(conjRow(r).join(','))).length;
+const SIGMA_JK = UZ.every(r => UZKEYS.has(jkRow(conjRow(r)).join(',')));
+// The turn of ℝ⁸ = ℝ⁴ ⊕ ℝ⁴ (the φ-picture and the ψ-picture, O8 above) that carries the first picture onto the second,
+// followed by the reflection T: j ↔ k. Q(θ) = O8ᵀ [[cos θ, sin θ·T], [−sin θ·T, cos θ]] O8; Q(0) = 1, F1·Q(π/2) = T·F2.
+const TJK = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]];
+function swapQ(th) {
+  const c = Math.cos(th), s = Math.sin(th);
+  const B = Array.from({length: 8}, (_, i) => Array.from({length: 8}, (_, j) =>
+    (i < 4) === (j < 4) ? (i === j ? c : 0) : (i < 4 ? s * TJK[i][j - 4] : -s * TJK[i - 4][j])));
+  return mm(tr(O8), mm(B, O8));
+}
+const QSW = swapQ(Math.PI / 2);
+const qSigned = QSW.every(r => r.every(v => Math.abs(v) < 1e-12 || Math.abs(Math.abs(v) - 1) < 1e-12) && r.filter(v => Math.abs(v) > 0.5).length === 1);
+const QSW_TXT = (() => { const X = '₀₁₂₃₄₅₆₇'; return '(' + QSW.map(r => { const j = r.findIndex(v => Math.abs(v) > 0.5); return (r[j] < 0 ? '−' : '') + 'x' + X[j]; }).join(', ') + ')'; })();
+const qPicture = maxErr(mm(F1, QSW), mm(TJK, F2));
+const qSquare = maxErr(mm(QSW, QSW), eye(8).map(r => r.map(v => -v)));
+const qRoots = OWN.every(s => OWNKEYS.has(mv(QSW, s.y).map(v => Math.round(v * S8)).join(',')));
+const qSpheres = OWN.every(s => Math.abs(nrm(mv(F1, mv(QSW, s.y))) - (s.outer ? OWN_CELLS.lo : OWN_CELLS.hi)) < 1e-9);
+let qEdges = 0, qChords = 0;
+for (let i = 0; i < OWN.length; i++) for (let j = i + 1; j < OWN.length; j++) {
+  const a = OWN[i], b = OWN[j]; if (a.outer !== b.outer) continue;
+  const R1 = a.outer ? OWN_CELLS.hi : OWN_CELLS.lo, R2 = a.outer ? OWN_CELLS.lo : OWN_CELLS.hi;
+  if (Math.abs(nrm(vsub(a.h4, b.h4)) - R1 / PHI) > 1e-9) continue;
+  qEdges++;
+  if (Math.abs(nrm(vsub(mv(F1, mv(QSW, a.y)), mv(F1, mv(QSW, b.y)))) - PHI * R2) < 1e-9) qChords++;
+}
+const SITEKEYS = new Set(sites.map(s => s.x.join(',')));
+const qSites = sites.filter(s => SITEKEYS.has(mv(QSW, s.y).map(v => Math.round(v * S8)).join(','))).length;
+chk(SIGMA_JK && SIGMA_ALONE < 120 && qSigned && qPicture < 1e-12 && qSquare < 1e-12 && qRoots && qSpheres && qEdges === 1440 && qChords === 1440,
+  'Galois swap',
+  `On the certificate's 120 unit icosians, σ: √5 ↦ −√5 sends a + bφ to (a + b) − bφ. σ alone keeps ${SIGMA_ALONE} of them in the list; σ followed by the reflection j ↔ k keeps all 120 (exact, on the integers). In ℝ⁸ = ℝ⁴ ⊕ ℝ⁴, the turn from the φ-picture to the ψ-picture followed by j ↔ k (error ${qPicture.toExponential(1)}) ends at the signed permutation x ↦ ${QSW_TXT} of the brick, whose square is −1 (error ${qSquare.toExponential(1)}). It maps the 240 roots onto themselves and the outer 600-cell (radius ${OWN_CELLS.hi.toFixed(4)}) onto the inner (radius ${OWN_CELLS.lo.toFixed(4)}) and back. All ${qChords} of the ${qEdges} edges of the two 600-cells land on chords φ times the radius: vertices go to vertices, edges do not. It maps ${qSites} of the 2641 image points onto image points.`);
+
 /* ---------- 6. What survives each map ---------- */
 // distinct image points, with a tolerance of 1e-7 (the coordinates are irrational from stage 4 on)
 function survive(f, set = sites, tag) { const P = set.map(s => ({ p: f(s), s })).sort((a, b) => a.p[0] - b.p[0]); const G = [];
@@ -867,6 +905,16 @@ const STAGES = [
     legend: () => [['dot', PAL_BASE[4][0], 'innermost ring'], ['dot', PAL_BASE[4][7], 'outermost ring'], ['sw', PAL_BASE[4][4], 'each ring, a 30-gon'], ['sw', [0.8, 0.75, 0.7], 'E8 root edges (6720), faint']] }
 ];
 const KIND = { p: 'proved', i: 'cited', o: 'open', c: 'computed' };
+// the Galois swap at the ℝ⁴ stage: shown in place of the body while the swap is on
+const SWAP_BODY = () => [
+  `Each icosian has two real pictures, one for √5 ↦ +√5 and one for √5 ↦ −√5, and the Galois automorphism σ of ℚ(√5), φ ↦ ψ = −1/φ, exchanges them. Drawn: the turn of ℝ⁸ = ℝ⁴ ⊕ ℝ⁴ that carries the first picture onto the second at constant E8 norm, followed by the reflection j ↔ k.`,
+  `It sends the outer 600-cell, the unit icosians, onto the inner one, 1/φ times them, and the inner onto the outer: the two spheres trade places. The 240 roots go to roots, and ${qSites === sites.length ? `all ${sites.length} image points go to image points: the picture lands on itself` : `${qSites} of the ${sites.length} image points go to image points`}. The end of the turn is a signed permutation of the brick's eight coordinates, x ↦ ${QSW_TXT}, whose square is −1.`,
+  `Vertices go to vertices, edges do not: each 600-cell edge, of length r/φ, lands on a chord of length φr, so the gold edges become long chords. On the same 120 vertices those chords are the edges of Coxeter's star polytope {3, 3, 5/2} (the name is cited; the lengths are checked here).`,
+  `Why the reflection: the icosians are not Galois-stable. σ alone keeps ${SIGMA_ALONE} of the certificate's 120 unit icosians in the list, σ followed by j ↔ k keeps all 120: the conjugate icosians are the mirror image. So the swap holds up to a reflection and the scale φ.`];
+const SWAP_LEAN = [L('p', 'RH.Connect.H4Fold.fold_real_conj', 'the ψ-picture is the fold at ψ, the Galois conjugate of the fold'),
+  L('p', 'RH.Connect.H4Fold.norm_eq_twisted_trace', 'the E8 norm is the twisted trace of the two pictures'),
+  L('p', 'RH.Cert.IcosianE8.icosian_isometric_E8', 'the certificate whose units are checked'),
+  L('c', 'computed here', 'the turn, its signed permutation, σ on the 120 units, edges to chords')];
 
 /* ======================================================================================
    UI
@@ -874,7 +922,10 @@ const KIND = { p: 'proved', i: 'cited', o: 'open', c: 'computed' };
 const $ = id => document.getElementById(id);
 const sl = $('s');
 const QS = new URLSearchParams(location.search);
-const state = { s: Math.max(0, Math.min(4, +(QS.get('s') || 0))), target: null, playing: false, hold: 0, rotating: true, per: true, edges: true, other: true, labels: true, follow: true, userCam: false };
+const state = { s: Math.max(0, Math.min(4, +(QS.get('s') || 0))), target: null, playing: false, hold: 0, rotating: true, per: true, edges: true, other: true, labels: true, follow: true, userCam: false,
+  swap: false, swapT: 0, swapHold: null };
+// ?swap=1 turns the swap on (and goes to the ℝ⁴ stage); ?swaphold=0.5 holds it at that fraction of the turn, for still renders
+if (QS.get('swap') === '1' || QS.has('swaphold')) { state.swap = true; state.s = 2; if (QS.has('swaphold')) state.swapHold = Math.max(0, Math.min(1, +QS.get('swaphold'))); }
 // ticks
 STAGES.forEach((st, i) => { const t = document.createElement('div'); t.className = 'tick'; t.style.left = (i * 25) + '%'; t.innerHTML = `<b>${st.dim}</b><span>${st.tick}</span>`;
   t.addEventListener('click', () => { state.playing = false; setPlayIcon(); state.target = i; }); $('ticks').appendChild(t); });
@@ -894,6 +945,8 @@ $('tEdges').addEventListener('change', e => { state.edges = e.target.checked; })
 $('tOther').addEventListener('change', e => { state.other = e.target.checked; fillPal(state.other); });
 $('tLabels').addEventListener('change', e => { state.labels = e.target.checked; });
 $('tFollow').addEventListener('change', e => { state.follow = e.target.checked; trailLen = 0; });
+$('tSwap').checked = state.swap;
+$('tSwap').addEventListener('change', e => { state.swap = e.target.checked; state.swapHold = null; if (state.swap && Math.abs(state.s - 2) > 0.02) { state.playing = false; setPlayIcon(); state.target = 2; } });
 $('another').addEventListener('click', () => { followSite = (followSite + 37 + Math.floor(Math.random() * 150)) % OWN.length; trailLen = 0; state.follow = true; $('tFollow').checked = true; });
 function setRotate(on) { state.rotating = on; $('rot').classList.toggle('on', on); }
 $('rot').addEventListener('click', () => setRotate(!state.rotating));
@@ -925,21 +978,23 @@ document.addEventListener('mouseout', e => { const t = e.target.closest && e.tar
 let lastCapKey = '';
 function caption(s) {
   const i = Math.round(s), st = STAGES[i];
-  const key = i + ':' + state.per; if (key === lastCapKey) return; lastCapKey = key;
-  $('cap').innerHTML = `<div class="step">Stage ${i + 1} of 5 · ${st.short}</div><h3>${st.title}</h3>
-    <div class="map"><b>The map</b>${st.map}</div><div class="legend" id="legend"></div>${st.body.map(p => `<p>${p}</p>`).join('')}
-    <div class="lean"><div style="color:var(--faint);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:3px">In the tree</div>${st.lean.map(l => `<div><span class="k ${l.k}">${KIND[l.k]}</span><code>${l.name}</code><br><span style="margin-left:62px;display:inline-block">${l.what}</span></div>`).join('')}</div>`;
-  const leg = state.per ? st.legend() : STAGES[0].legend().concat([['dot', [0.7, 0.7, 0.7], 'colours mix where shapes share a point']]);
+  const sw = i === 2 && state.swapT > 0.5;
+  const key = i + ':' + state.per + ':' + sw; if (key === lastCapKey) return; lastCapKey = key;
+  $('cap').innerHTML = `<div class="step">Stage ${i + 1} of 5 · ${st.short}${sw ? ' · Galois swap' : ''}</div><h3>${sw ? 'The Galois swap: √5 ↦ −√5' : st.title}</h3>
+    <div class="map"><b>The map</b>${sw ? 'q ↦ the same icosian read at ψ = −1/φ instead of φ, then j ↔ k: a turn of ℝ⁸ = ℝ⁴ ⊕ ℝ⁴ through 90°' : st.map}</div><div class="legend" id="legend"></div>${(sw ? SWAP_BODY() : st.body).map(p => `<p>${p}</p>`).join('')}
+    <div class="lean"><div style="color:var(--faint);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:3px">In the tree</div>${(sw ? SWAP_LEAN : st.lean).map(l => `<div><span class="k ${l.k}">${KIND[l.k]}</span><code>${l.name}</code><br><span style="margin-left:62px;display:inline-block">${l.what}</span></div>`).join('')}</div>`;
+  const leg = state.per ? (sw ? [['dot', PAL_BASE[2][1], 'the unit icosians, conjugated: now the inner sphere'], ['dot', PAL_BASE[2][2], '1/φ times them, conjugated: now the outer'],
+    ['sw', GOLD, 'their old edges: chords φ times the radius'], ['dot', PAL_BASE[2][5].map(v => v * 3), 'centre and next shell, dimmed']] : st.legend()) : STAGES[0].legend().concat([['dot', [0.7, 0.7, 0.7], 'colours mix where shapes share a point']]);
   $('legend').innerHTML = leg.map(([t, c, txt]) => t === 'dot' ? `<span class="dot" style="color:${css(c)};background:${css(c)}"></span><span>${txt}</span>` : `<span class="sw" style="border-color:${css(c)}"></span><span>${txt}</span>`).join('');
   document.querySelectorAll('.tick').forEach((t, j) => t.classList.toggle('cur', j === i));
   document.querySelectorAll('#survive tr[data-i]').forEach(t => t.classList.toggle('cur', +t.dataset.i === i));
   $('bigNum').innerHTML = i === 0 ? '24' : `${STAGES[i - 1].dim}<small>→</small>${st.dim}`;
-  $('bigWhat').textContent = ['196560 minimal vectors', 'one of three E8 blocks', 'the golden fold to H4', 'icosahedral shells', 'the 30-fold Coxeter plane'][i];
+  $('bigWhat').textContent = sw ? 'the golden fold, Galois-swapped: √5 ↦ −√5' : ['196560 minimal vectors', 'one of three E8 blocks', 'the golden fold to H4', 'icosahedral shells', 'the 30-fold Coxeter plane'][i];
 }
 
 /* labels in the scene: anchored at sites, shown near their stage */
 const LABELS = [];
-function addLabel(cls, html, siteOf, win) { const el = document.createElement('div'); el.className = 'lbl ' + cls; el.innerHTML = html; $('labels').appendChild(el); LABELS.push({ el, siteOf, win }); }
+function addLabel(cls, html, siteOf, win) { const el = document.createElement('div'); el.className = 'lbl ' + cls; el.innerHTML = html; el.style.opacity = 0; $('labels').appendChild(el); const o = { el, siteOf, win, html }; LABELS.push(o); return o; }
 const extremal = (set, f) => set.reduce((a, b) => (f(b) > f(a) ? b : a));
 const fr1 = FR[1], fr2 = FR[2], fr3 = FR[3];
 const proj = (F, s) => F.map(r => dot(r.slice(0, 8), s.y));
@@ -947,8 +1002,8 @@ addLabel('', 'the centre ×4320', () => sites.find(s => s.cls8 === 0), [0.7, 1.4
 addLabel('gold', 'an E8 root ×512', () => extremal(SHADOW, s => proj(fr1, s)[0] - 0.3 * proj(fr1, s)[1]), [0.7, 1.45]);
 addLabel('cyan', 'next shell ×32', () => extremal(sites.filter(s => s.cls8 === 2), s => -proj(fr1, s)[0] - 0.2 * proj(fr1, s)[1]), [0.7, 1.45]);
 addLabel('pink', 'the brick’s own √2·E8 ×1', () => extremal(OWN, s => -proj(fr1, s)[0] + 0.4 * proj(fr1, s)[1]), [0.7, 1.45]);
-addLabel('gold', 'outer 600-cell: unit icosians', () => extremal(OWN.filter(s => s.outer), s => proj(fr2, s)[0]), [1.6, 2.45]);
-addLabel('cyan', 'inner 600-cell: × 1/φ', () => extremal(OWN.filter(s => !s.outer), s => -proj(fr2, s)[0]), [1.6, 2.45]);
+addLabel('gold', 'outer 600-cell: unit icosians', () => extremal(OWN.filter(s => s.outer), s => proj(fr2, s)[0]), [1.6, 2.45]).swapHtml = 'a unit icosian, conjugated: now on the inner sphere';
+addLabel('cyan', 'inner 600-cell: × 1/φ', () => extremal(OWN.filter(s => !s.outer), s => -proj(fr2, s)[0]), [1.6, 2.45]).swapHtml = '1/φ times one, conjugated: now on the outer sphere';
 addLabel('gold', 'icosahedron: the golden jitterbug', () => extremal(OWN.filter(s => s.outer && s.layer === 1), s => proj(fr3, s)[0] + proj(fr3, s)[1]), [2.6, 3.45]);
 addLabel('violet', 'dodecahedron', () => extremal(OWN.filter(s => s.outer && s.layer === 2), s => -proj(fr3, s)[0] + 0.3 * proj(fr3, s)[1]), [2.6, 3.45]);
 addLabel('gold', '8 rings of 30', () => extremal(OWN.filter(s => s.ring === 7), s => s.c2[0] + s.c2[1]), [3.6, 4.01]);
@@ -1031,7 +1086,16 @@ function frame() {
     else state.s += Math.sign(d) * step; }
   if (+sl.value !== state.s) sl.value = state.s;
   const s = state.s;
-  const { F, k, u } = frameOf(s);
+  let { F, k, u } = frameOf(s);
+  // the Galois swap: only at the ℝ⁴ stage; leaving it turns the swap off
+  if (state.swap && Math.abs(s - 2) > 0.35 && state.target !== 2) { state.swap = false; state.swapHold = null; $('tSwap').checked = false; }
+  const swapWant = state.swapHold !== null ? state.swapHold : (state.swap && Math.abs(s - 2) < 0.02 ? 1 : 0);
+  if (state.swapHold !== null) state.swapT = swapWant;
+  else if (state.swapT !== swapWant) state.swapT = swapWant > state.swapT ? Math.min(swapWant, state.swapT + dt / 2.6) : Math.max(swapWant, state.swapT - dt / 2.6);
+  if (state.swapT > 1e-5) {
+    const Qt = swapQ((Math.PI / 2) * ease(state.swapT));
+    F = F.map(r => { const n = r.slice(); for (let c = 0; c < 8; c++) { let v = 0; for (let m = 0; m < 8; m++) v += r[m] * Qt[m][c]; n[c] = v; } return n; });
+  }
   const f = k === 3 ? u : 0; // flatness, 1 at the Coxeter plane
   // uniforms
   const uf = U.uF.value; for (let r = 0; r < 3; r++) for (let c = 0; c < 24; c++) uf[r * 24 + c] = F[r][c] / S8;
@@ -1040,7 +1104,7 @@ function frame() {
   // lines
   const lineF8 = new Float32Array(24); for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) lineF8[r * 8 + c] = F[r][c] / S8;
   const showLines = state.edges && s >= 1;
-  const a600 = showLines ? bell(s, 2, 2, 0.7) : 0, aIco = showLines ? bell(s, 3, 3, 0.55) : 0, aRing = showLines ? bell(s, 4, 4, 0.45) : 0, aE8 = showLines ? bell(s, 4, 4, 0.3) : 0;
+  const a600 = showLines ? bell(s, 2, 2, 0.7) * (1 - 0.78 * state.swapT) : 0, aIco = showLines ? bell(s, 3, 3, 0.55) : 0, aRing = showLines ? bell(s, 4, 4, 0.45) : 0, aE8 = showLines ? bell(s, 4, 4, 0.3) : 0;
   [[L600, a600], [LICO, aIco], [LRING, aRing], [LE8, aE8]].forEach(([L_, a]) => { L_.m.uniforms.uF8.value = lineF8; L_.m.uniforms.uAlpha.value = a; L_.o.visible = a > 0.001; });
   // auto-orbit: about y in 3D, relaxing to a flat spin about z as the plane flattens
   if (state.rotating) { spinY += dt * 0.11 * (1 - f); spinZ += dt * 0.05 * f; }
@@ -1067,7 +1131,9 @@ function frame() {
   const W = window.innerWidth, H = window.innerHeight;
   const place = (el, p3, op) => { tmpV.set(p3[0], p3[1], p3[2]).applyMatrix4(world.matrixWorld).project(camera);
     if (tmpV.z > 1 || op <= 0.01) { el.style.opacity = 0; return; } const X = (tmpV.x * 0.5 + 0.5) * W; el.classList.toggle('flip', X > W - 560); el.style.left = X + 'px'; el.style.top = ((1 - (tmpV.y * 0.5 + 0.5)) * H) + 'px'; el.style.opacity = op; };
-  LABELS.forEach(l => { const st = l.siteOf(); if (!l.site) l.site = st; const op = state.labels && state.per ? bell(s, l.win[0] + 0.25, l.win[1] - 0.25, 0.25) : 0; place(l.el, F.map(r => dot(r.slice(0, 8), l.site.y)), op); });
+  LABELS.forEach(l => { const st = l.siteOf(); if (!l.site) l.site = st; const op = state.labels && state.per ? bell(s, l.win[0] + 0.25, l.win[1] - 0.25, 0.25) : 0;
+    const h = l.swapHtml && state.swapT > 0.5 ? l.swapHtml : l.html; if (l.el.innerHTML !== h) l.el.innerHTML = h;
+    place(l.el, F.map(r => dot(r.slice(0, 8), l.site.y)), op * (l.swapHtml ? Math.abs(1 - 2 * state.swapT) : 1)); });
   if (state.follow && state.labels) { followLabel.textContent = 'one E8 root'; place(followLabel, pF, 1); } else followLabel.style.opacity = 0;
   // hover
   if (mouse.inside && !mouse.down && !state.domTip && (mouse.moved || Math.abs(s - lastS) > 1e-9)) {
@@ -1081,7 +1147,7 @@ function frame() {
   requestAnimationFrame(frame);
 }
 $('loading').remove();
-window.__projection = { CHECKS, SURV, SURV_ROOTS, sites, STAGES, state, frameOf, geoErr, J, E8P };
+window.__projection = { CHECKS, SURV, SURV_ROOTS, sites, STAGES, state, frameOf, geoErr, J, E8P, QSW, QSW_TXT, SIGMA_ALONE, swapQ };
 requestAnimationFrame(frame);
 </script>
 </body>
