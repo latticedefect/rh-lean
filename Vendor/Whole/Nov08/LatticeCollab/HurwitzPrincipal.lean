@@ -1,4 +1,4 @@
-import HurwitzDivision
+import Vendor.Whole.Nov08.LatticeCollab.HurwitzDivision
 
 namespace DesertOctavian.V172
 
@@ -56,7 +56,8 @@ theorem hurwitz_right_ideal_principal (I : Set Q) (hI : IsHurwitzRightIdeal I)
 /-- The integer-coordinate carrier has exactly the ordered four-square norm. -/
 theorem integerQ_normSq (v : IVec) :
     Quaternion.normSq (integerQ v) = ((∑ i : Fin 4, v i ^ 2 : ℤ) : ℚ) := by
-  simp [Quaternion.normSq_def', integerQ, Fin.sum_univ_succ]
+  -- PORT: the projection lemmas of `integerQ` (HurwitzOrder), not the definition; was `simp [Quaternion.normSq_def', integerQ, Fin.sum_univ_succ]`
+  simp [Quaternion.normSq_def', Fin.sum_univ_succ]
   ring
 
 /-- Integral coordinates can be chosen without changing the entire right

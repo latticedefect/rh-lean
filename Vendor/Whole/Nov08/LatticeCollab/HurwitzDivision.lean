@@ -1,4 +1,4 @@
-import HurwitzOrder
+import Vendor.Whole.Nov08.LatticeCollab.HurwitzOrder
 namespace DesertOctavian.V172
 /-- The squared distances to suitable points of the integer and half-integer
 cosets have sum at most one quarter, in each rational coordinate. -/
@@ -27,7 +27,8 @@ theorem exists_hurwitz_near (x : Q) :
   let w : IVec := ![mr, mi, mj, mk]
   have hsum : Quaternion.normSq (x - integerQ v) +
       Quaternion.normSq (x - halfQ w) ≤ 1 := by
-    simp [Quaternion.normSq_def', integerQ, halfQ, v, w]
+    -- PORT: the projection lemmas of `integerQ`, `halfQ` (HurwitzOrder), not the definitions; was `simp [Quaternion.normSq_def', integerQ, halfQ, v, w]`
+    simp [Quaternion.normSq_def', v, w]
     linarith
   by_cases hint : Quaternion.normSq (x - integerQ v) ≤ 1 / 2
   · exact ⟨integerQ v, integerQ_isHurwitz v, hint⟩
