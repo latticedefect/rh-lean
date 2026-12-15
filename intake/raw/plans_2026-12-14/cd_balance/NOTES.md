@@ -1,10 +1,10 @@
 # cd_balance: Čerednik–Drinfeld at the lattice level, with ∞ as a leg
 
-Tom, 2026-12-14: "what passes at cerdnik frinkeilf or are you forgetting something", then "Yes, build it".
+Tom, 2026-12-14: "what passes at cerdnik frinkeilf or are you forgetting something", then "Yes, build it"; then "identify the
+global π with cd_frobenius's adelic one and get it in".
 
-The Lean is in the tree at `Vendor/Whole/Dec14/CdBalance/CdBalance.lean`, module `Vendor.Whole.Dec14.CdBalance.CdBalance`,
-namespace `RH.CdBalance`: 14 theorems and 6 definitions, all on `[propext, Classical.choice, Quot.sound]` (`Axioms.lean`,
-`axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
+The Lean is in the tree at `Vendor/Whole/Dec14/CdBalance/`, namespace `RH.CdBalance`: `CdBalance.lean` (14 theorems,
+6 definitions) and `CdGlobal.lean` (15 theorems, 1 definition), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
 (`Definitions/Def_QuaternionAlgebra_ReducedNorm.lean`), and changes neither.
 
 ## What the record had
@@ -45,6 +45,37 @@ of absolute value `√q`, `α/√q` on the unit circle), and the `1/2` the recor
 - The Hurwitz order (the maximal order at `q' = 2`): its basis has half-integers; test 1 is run on the Lipschitz order.
 - `degChangeInf` is a formula; Mathlib's `ZLattice.covolume_comap` covers measure-preserving maps only, so the archimedean
   term is not derived from covolumes here. Its meaning in Lean is `nrd_mulRight_div` (the isometry).
-- The global `π` here and the adelic `π` of `cd_frobenius` are not identified; the moduli-level and lattice-level
-  statements stand side by side.
 - The Frey modification (`freyMod_not_balanced`) is not touched: it stays unbalanced, with Szpiro at the legs.
+
+## The global `π` is the adelic `π` (`CdGlobal.lean`; Tom: "identify the global π with cd_frobenius's adelic one and get it in")
+
+`cd_frobenius` works on the class set `ℍ[ℚ]ˣ \ (ℍ ⊗ 𝔸_f)ˣ / U` with an adelic `π`. The FLT tree's
+`exists_primeHeckeSet_eq_setOf_mul_of_isDefiniteRamifiedExactlyAt` gives it at the ramified prime `q'` of a definite
+algebra:
+- the prime Hecke set at `q'` is the coset `πU`;
+- the Hecke matrix is the shift by `π`;
+- the lattice of `π` is `{h ∈ R | h = 0 ∨ q' ∣ nrd h}`.
+
+The FLT tree also has `ofFiniteIdele_one` (`Λ̂ ∩ ℍ = Λ`), `ofFiniteIdele_diagonal_mul` (a global element acts by left
+multiplication) and `ofFiniteIdele_eq_ofFiniteIdele_iff` (lattices agree iff the ideles differ by the stabilizer).
+
+| theorem | statement |
+|---|---|
+| `toMatrix_mulLeft`, `det_mulLeft` | `det(x ↦ γx) = nrd(γ)²` |
+| `relIndex_map_of_det`, `relIndex_mulLeft` | `[I : f(I)] = |det f|` for invertible `f`; `[I : γI] = nrd(γ)²` |
+| `leftMod`, `leftMod_down_up`, `leftMod_balancedInf_iff` | `I ↦ γI` as a modification: `q²` and `1`; balanced with `∞` exactly at `c = 1/q` |
+| `classSetShift_mul_of_mem`, `shift_eq_of_mem_primeHeckeSet` | the shift by `n u` (`u ∈ U`) is the shift by `n`; every element of the prime Hecke set gives the shift by `π` |
+| `ofFiniteIdele_diagonal` | the lattice of the diagonal idele of `γ` is `γR` |
+| **`diag_mem_primeHeckeSet_iff`**, **`diag_mem_primeHeckeSet_iff_nrd`** | **the diagonal image of `γ` is in the prime Hecke set (the coset `πU`) iff `γR` is the lattice of `π`, iff `γR = {h ∈ R \| h = 0 ∨ q' ∣ nrd h}`** |
+| `cd_frobenius_global` | under `cd_frobenius`'s hypotheses, for such `γ`: Frobenius sends the place of `c` to the place of `c·γ`, and the Hecke operator at `q'` is the shift by `γ` |
+| **`cd_frobenius_global_of_cerednikDrinfeld`** | **on the record's full CD data, for `γ` generating the prime of the Eichler order above `q'`: `diag γ ∈ πU`, and Frobenius on the supersingular places is the shift by the global `γ`** |
+| `smul_toAddSubgroup`, **`cd_global_balanced`** | **the same `γ`'s lattice shift `R ↦ γR` has indices `q²`, `1` and is balanced with `∞` as a leg exactly at `c = 1/q`** |
+
+So one `γ` does both jobs. Frobenius on the moduli is the shift `c ↦ c·γ`. The lattice modification `R ↦ γR`, the lattice of
+the adelic `π`, balances with the half twist at `∞`.
+
+**Still assumed, not proved:**
+- That such a `γ` exists. The prime above `q'` is principal only when its class is trivial; the record proves no
+  class-number statement here.
+- `nrd γ = q'`. It is a hypothesis of `cd_global_balanced`; it is not derived here from the identification.
+- A `ℚ`-basis spanning `R`. `IsOrder` gives `FG` and spanning but no explicit basis.
