@@ -2,11 +2,11 @@
 
 Tom, 2026-12-14: "what passes at cerdnik frinkeilf or are you forgetting something", then "Yes, build it"; then "identify the
 global π with cd_frobenius's adelic one and get it in"; then "prove the γ exists for the class number one primes"; then
-"we should have this" (for `2` and `13`).
+"we should have this" (for `2` and `13`); then "Yes, build 13".
 
 The Lean is in the tree at `Vendor/Whole/Dec14/CdBalance/`, namespace `RH.CdBalance`: `CdBalance.lean` (14 theorems,
-6 definitions), `CdGlobal.lean` (15 theorems, 1 definition), `CdGamma.lean` (15 theorems) and `CdGammaTwo.lean` (24 theorems, 4
-definitions), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
+6 definitions), `CdGlobal.lean` (15 theorems, 1 definition), `CdGamma.lean` (15 theorems), `CdGammaTwo.lean` (24 theorems, 4
+definitions) and `CdGammaThirteen.lean` (19 theorems, 9 definitions), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
 (`Definitions/Def_QuaternionAlgebra_ReducedNorm.lean`), and changes neither.
 
 ## What the record had
@@ -109,7 +109,7 @@ the adelic `π`, balances with the half twist at `∞`.
   and `p ∣ 3a + 3b + d`.
 
 **Not reached by the two families:** `2` and `13` (`13 ≡ 1 (mod 12)`; `Lam0 0` at `p = 2` is excluded by the record's
-maximality proof). `2` is done below; `13` is not in the record.
+maximality proof). Both are done below: `2` from the record's Hurwitz order, `13` from an order built here.
 - `IsDefiniteRamifiedExactlyAt` is still a hypothesis wherever the FLT tree's `π` is used (`cd_shift_jB`, `cd_shift_jA`).
   The existence theorems do not need it.
 
@@ -145,5 +145,36 @@ No statement changed.
 | `two_dvd_normForm_iff`, `normForm_hurwitzMul`, `isHurwitzRightIdeal_prime_two` | `2 ∣ normForm c` iff `c₃` and `c₀ + c₁ + c₂` are even; the elements of even norm form a right ideal |
 | **`gamma_two`** | **the Hurwitz order is maximal, and `γ·O = {h ∈ O \| h = 0 ∨ 2 ∣ nrd h}` for a global `γ` with `nrd γ = 2`** (from `hurwitz_right_ideal_principal`; `γ` has the smallest norm in the ideal, which contains `1 + i`) |
 
-So `γ` exists at the class-number-one primes `2, 3, 5, 7`. **`13` is not reached**: it needs a definite algebra ramified
-at `13` with an explicit maximal order, which the record does not have.
+So `γ` exists at the class-number-one primes `2, 3, 5, 7`; `13` is the next section.
+
+## `γ` at `13`: Pizer's order in `(−2, −13)` (`CdGammaThirteen.lean`; Tom: "Yes, build 13")
+
+**Why a new order.** `13 ≡ 5 (mod 8)` and `13 ≡ 1 (mod 12)`, so neither family reaches it. The record has no order in a
+definite algebra ramified at `13` (searched above). For `p ≡ 5 (mod 8)`, Pizer's algebra is `(−2, −p)` with the order
+`ℤ⟨(1 + j + k)/2, (i + 2j + k)/4, j, k⟩`. Here that is `B13 = ℍ[ℚ, −2, −13]` and `O13`.
+
+**Quick test (Python, before the Lean).**
+- The 16 products of the basis have integer coordinates.
+- The trace form `trd(gᵢ gⱼ)` has determinant `−169 = −13²`, so the reduced discriminant is `13`.
+- The witness `j · w = h` holds on 200 random coordinates.
+- The identity `8 nrd h = 2a² + b² + 13(2(a + b + 2c)² + (2a + b + 4d)²)` holds on 200 random coordinates.
+- The squares mod `13` are `0, 1, 3, 4, 9, 10, 12`, and `−2 ≡ 11` is not among them.
+
+**Proved** (`CdGammaThirteen.lean`, no hypothesis on the algebra):
+
+| theorem | statement |
+|---|---|
+| `mul_formula13`, `mem_O13`, **`isOrder_O13`** | the product of two integer combinations of `g₀ … g₃` in coordinates (integer structure constants); `O13` is an order |
+| `dvd13_of_two_sq_add_sq` | `13 ∣ 2u² + w²` forces `13 ∣ u`, `13 ∣ w` (`−2` is not a square mod `13`, by `decide` on `ZMod 13`) |
+| `coords13_of_integral`, **`isMaximalOrder_O13`** | an element of an order containing `O13` has integral `trd(x g₀) = x₀ − 13x₂ − 26x₃`, `trd(x g₁) = −(x₁ + 13x₂ + 13x₃)`, `trd(x j) = −26x₂`, `trd(x k) = −52x₃` and `nrd x`. The norm gives `26A² + 13B² + 2X₂² + X₃² = 104 N`, so `13 ∣ X₂, X₃`, and the traces then give integer coordinates. The `2`-part needs no norm condition, because `O13` is its own trace dual at `2`. **Maximal** |
+| `nrd_O13_coords`, `eq_zero_of_nrd_eq_zero_B13` | `nrd = 10a² + 5b² + 13(c² + 2d² + ab + ac + bc + 2ad + bd)` in coordinates; definiteness |
+| `j13Unit`, `j13_mul_witness`, **`j13_smul_O13`** | `j` is a unit with inverse `−j/13`. `j·O13 = {h ∈ O13 \| h = 0 ∨ 13 ∣ nrd h}`: `13 ∣ nrd h` gives `13 ∣ 2a² + b²`, so `a = 13s`, `b = 13t`, and `j⁻¹h` has coordinates `13s + 13t + 2c`, `−26s − 13t − 4d`, `6s − c + 2d`, `−3t − c + d` |
+| **`gamma_thirteen`** | **`O13` is maximal, and a global `γ = j` with `nrd γ = 13` generates its prime above `13`**, in the form of `gamma_two`, `gamma_three`, `gamma_five` and `gamma_seven` |
+
+So **`γ` exists at all five class-number-one primes `2, 3, 5, 7, 13`**, each with its maximal order proved maximal.
+
+**Not done.**
+- The `cd_shift` corollary, which needs `IsDefiniteRamifiedExactlyAt` as a hypothesis, is not written for `2` or `13`.
+  `diag_mem_primeHeckeSet_iff_nrd` with `gamma_two` or `gamma_thirteen` gives it the same way as `cd_shift_jB`.
+- The family `p ≡ 5 (mod 8)` is not stated. The proof uses `13` only through `−2` not being a square mod `13` and
+  through the integer witnesses.

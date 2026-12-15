@@ -2,6 +2,7 @@ import Vendor.Whole.Dec14.CdBalance.CdBalance
 import Vendor.Whole.Dec14.CdBalance.CdGlobal
 import Vendor.Whole.Dec14.CdBalance.CdGamma
 import Vendor.Whole.Dec14.CdBalance.CdGammaTwo
+import Vendor.Whole.Dec14.CdBalance.CdGammaThirteen
 
 #print axioms RH.CdBalance.toMatrix_mulRight
 #print axioms RH.CdBalance.det_mulRight
@@ -64,3 +65,22 @@ import Vendor.Whole.Dec14.CdBalance.CdGammaTwo
 #print axioms RH.CdBalance.isHurwitzRightIdeal_prime_two
 #print axioms RH.CdBalance.gamma_two
 #print axioms DesertOctavian.V172.hurwitz_right_ideal_principal
+#print axioms RH.CdBalance.mul_formula13
+#print axioms RH.CdBalance.memO13_zero
+#print axioms RH.CdBalance.memO13_add
+#print axioms RH.CdBalance.memO13_mul
+#print axioms RH.CdBalance.mem_O13
+#print axioms RH.CdBalance.g13_0_mem
+#print axioms RH.CdBalance.g13_1_mem
+#print axioms RH.CdBalance.g13_2_mem
+#print axioms RH.CdBalance.g13_3_mem
+#print axioms RH.CdBalance.eq_rat_comb13
+#print axioms RH.CdBalance.isOrder_O13
+#print axioms RH.CdBalance.dvd13_of_two_sq_add_sq
+#print axioms RH.CdBalance.coords13_of_integral
+#print axioms RH.CdBalance.isMaximalOrder_O13
+#print axioms RH.CdBalance.nrd_O13_coords
+#print axioms RH.CdBalance.eq_zero_of_nrd_eq_zero_B13
+#print axioms RH.CdBalance.j13_mul_witness
+#print axioms RH.CdBalance.j13_smul_O13
+#print axioms RH.CdBalance.gamma_thirteen
