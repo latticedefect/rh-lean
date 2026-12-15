@@ -1,0 +1,911 @@
+file	theorems	covered	uncovered_names	verdict	basis
+intake/raw/scratch_2026-11-05/work_band/Ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_band/AxE8.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_band/Band.lean	19	15	Band.two_combMass_x₀,Band.combMass_x₀_le,Band.farFloor_gt,Band.hδ	thesis-derived	open RiemannHypothesis
+intake/raw/scratch_2026-11-05/work_band/IcosianE8.lean	3	3		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_band/Lucas.lean	5	5		covered	identical text: Vendor/Whole/Oct30/Lucas.lean
+intake/raw/scratch_2026-11-05/work_band/Num45.lean	11	3	Num45.w1_re,Num45.tail_summable',Num45.summable_terms,Num45.partial_sum,Num45.archKernel_45_gt,Num45.term_le,Num45.re_digamma_45,Num45.archKernel_45_le	thesis-derived	import RiemannHypothesis.ArchKernel; open RiemannHypothesis
+intake/raw/scratch_2026-11-05/work_hammer/AllSealed.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-05/work_hammer/CubicDisc.lean	1	1		covered	identical text: intake/raw/plans_2026-11-05/hammer/CubicDisc.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/DLadderMap.lean	4	4		covered	identical text: intake/raw/plans_2026-11-05/hammer/DLadderMap.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/DeBruijnWired.lean	175	175		covered	identical text: intake/raw/plans_2026-11-05/hammer/DeBruijnWired.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/Doors.lean	0	0		covered	identical text: intake/raw/plans_2026-11-05/hammer/uncompiled/Doors.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/EFBridge.lean	205	205		covered	identical text: Vendor/Whole/Nov05/EFBridge.lean (same body; namespace/#print/comment lines differ) [also thesis: import(thesis file) Mathlib.Algebra.Notation.Support; import(thesis file) Mathlib.Analysis.SpecialFunctions.Log.Basic]
+intake/raw/scratch_2026-11-05/work_hammer/EulerPoisson.lean	5	5		covered	identical text: intake/raw/plans_2026-11-05/hammer/EulerPoisson.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/GalerkinStep.lean	2	2		covered	identical text: intake/raw/plans_2026-11-05/hammer/GalerkinStep.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/GaussBoundary.lean	4	4		covered	identical text: intake/raw/plans_2026-11-05/hammer/GaussBoundary.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/Hardy.lean	52	50	iteratedDeriv_jacobiTheta₂_zero,norm_iteratedDeriv_theta4_sector_le'	UNIQUE	
+intake/raw/scratch_2026-11-05/work_hammer/HardyAxCheck.lean	52	50	RH.Plans.Hardy.iteratedDeriv_jacobiTheta₂_zero,RH.Plans.Hardy.norm_iteratedDeriv_theta4_sector_le'	UNIQUE	
+intake/raw/scratch_2026-11-05/work_hammer/HodgeOfDensity.lean	5	5		covered	identical text: intake/raw/plans_2026-11-05/hammer/HodgeOfDensity.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/JensenClosed.lean	189	189		covered	identical text: intake/raw/plans_2026-11-05/hammer/JensenClosed.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/L1.lean	0	0		covered	identical text: intake/raw/plans_2026-11-05/hammer/uncompiled/L1.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/LineCount.lean	11	11		covered	identical text: intake/raw/plans_2026-11-05/line_count/LineCount.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/MagicAttempt.lean	7	7		covered	identical text: intake/raw/plans_2026-11-05/hammer/uncompiled/MagicAttempt.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/NaturalOfMeasure.lean	9	9		covered	identical text: intake/raw/plans_2026-11-05/hammer/NaturalOfMeasure.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/PacketFlip.lean	3	3		covered	identical text: intake/raw/plans_2026-11-05/hammer/PacketFlip.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/PoissonCount.lean	62	62		covered	identical text: intake/raw/plans_2026-11-05/line_count/PoissonCount.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/Regroup.lean	2	2		covered	identical text: intake/raw/plans_2026-11-05/hammer/Regroup.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/ResonanceStrip.lean	6	6		covered	identical text: intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/StripCS.lean	1	1		covered	identical text: intake/raw/plans_2026-11-05/hammer/StripCS.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/Tie.lean	80	80		covered	identical text: intake/raw/plans_2026-11-05/line_count/Tie.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/WeilCohnElkies.lean	51	51		covered	identical text: intake/raw/plans_2026-11-05/hammer/WeilCohnElkies.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/WidenCoreHammer.lean	2	2		covered	identical text: intake/raw/plans_2026-11-05/hammer/WidenCoreHammer.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/WidenDilate.lean	3	3		covered	identical text: intake/raw/plans_2026-11-05/hammer/WidenDilate.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/WidenEps.lean	3	3		covered	identical text: intake/raw/plans_2026-11-05/hammer/WidenEps.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/WidenHammer.lean	4	4		covered	identical text: intake/raw/plans_2026-11-05/hammer/WidenHammer.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/WidenKernelNoGo.lean	2	2		covered	identical text: intake/raw/plans_2026-11-05/hammer/WidenKernelNoGo.lean (same body; namespace/#print/comment lines differ) [also thesis: import(thesis file) Mathlib.Analysis.SpecialFunctions.Log.Basic]
+intake/raw/scratch_2026-11-05/work_hammer/WidenTwo.lean	3	3		covered	identical text: intake/raw/plans_2026-11-05/hammer/WidenTwo.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/WidenTwoQ.lean	1	1		covered	identical text: intake/raw/plans_2026-11-05/hammer/WidenTwoQ.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/WidenTwoTail.lean	4	4		covered	identical text: intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/Wire.lean	94	94		covered	identical text: intake/raw/plans_2026-11-05/line_count/Wire.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/XiLine.lean	8	8		covered	identical text: intake/raw/plans_2026-11-05/hammer/XiLine.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hammer/XiReflect.lean	46	46		covered	identical text: intake/raw/plans_2026-11-05/hammer/XiReflect.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hzero/Ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_hzero/AxSrc.lean	83	83		covered	identical text: intake/raw/plans_2026-11-01/polya/Polya.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-05/work_hzero/head.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-05/work_hzero/tail.lean	16	16		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_hzero/w/src/Plans/Nov01/Polya.lean	83	83		covered	identical text: intake/raw/plans_2026-11-01/polya/Polya.lean
+intake/raw/scratch_2026-11-05/work_hzero/w/used_mods.tmpl.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_spl/check/AxiomCheck.lean	0	0		covered	identical text: intake/raw/plans_2026-11-02/sphere_packing/check/AxiomCheck.lean
+intake/raw/scratch_2026-11-05/work_spl_mi/IntegralB_probe.lean	7	7		covered	all theorem names in tree/plans [also thesis: import(thesis file) SpherePacking.Dim8.MagicFunction.a.Eigenfunction.FourierPermutations; import(thesis file) SpherePacking.Dim8.MagicFunction.b.Eigenfunction.F]
+intake/raw/scratch_2026-11-05/work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean	7	7		covered	all theorem names in tree/plans [also thesis: import(thesis file) SpherePacking.Dim8.MagicFunction.a.Eigenfunction.FourierPermutations; import(thesis file) SpherePacking.Dim8.MagicFunction.b.Eigenfunction.F]
+intake/raw/scratch_2026-11-05/work_spl_mi/scratch.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-05/work_swing/Attempt.lean	4	4		covered	identical text: intake/raw/plans_2026-10-30/window_doors/Attempt.lean [also thesis: import RiemannHypothesis.TheSwing]
+intake/raw/scratch_2026-11-05/work_swing/AxA.lean	0	0		thesis-derived	import RiemannHypothesis.Assembly
+intake/raw/scratch_2026-11-05/work_swing/AxS.lean	0	0		thesis-derived	import RiemannHypothesis.TheSwing
+intake/raw/scratch_2026-11-05/work_swing/Krein.lean	4	4		covered	identical text: intake/raw/plans_2026-10-30/window_doors/Krein.lean [also thesis: import RiemannHypothesis.TheSwing; open RiemannHypothesis]
+intake/raw/scratch_2026-11-05/work_swing/PhotonFree.lean	4	4		covered	identical text: intake/raw/plans_2026-10-30/window_doors/PhotonFree.lean [also thesis: import RiemannHypothesis.PairGramExpansion; import RiemannHypothesis.TheSwing; open RiemannHypothesis]
+intake/raw/scratch_2026-11-05/work_swing/PhotonFreeCriterion.lean	5	5		covered	identical text: intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean [also thesis: import RiemannHypothesis.AnnihilatorAssembly; import RiemannHypothesis.TheSwing; namespace RiemannHypothesis.PhotonFree; namespace RiemannHypothesis.ZoneTwoTape]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/Annihilator.lean	11	11		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/Annihilator.lean [also thesis: import RiemannHypothesis.ExplicitFormulaWindows; import RiemannHypothesis.PairGramExpansion; namespace RiemannHypothesis.Annihilator; open RiemannHypothesis.Exp]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/AnnihilatorAssembly.lean	29	29		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/AnnihilatorAssembly.lean (same body; namespace/#print/comment lines differ) [also thesis: import RiemannHypothesis.AnnihilatorLine; import RiemannHypothesis.AnnihilatorTail; import RiemannHypothesis.Domination; import RiemannHypothesis.KnifeT34; impo]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/AnnihilatorLine.lean	6	6		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/AnnihilatorLine.lean [also thesis: import RiemannHypothesis.Annihilator; import RiemannHypothesis.KnifeConstruction; namespace RiemannHypothesis.AnnihilatorLine; open RiemannHypothesis; open Riem]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/AnnihilatorTail.lean	26	26		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/AnnihilatorTail.lean [also thesis: import RiemannHypothesis.Annihilator; import RiemannHypothesis.KnifeT2Pow; import RiemannHypothesis.KnifeT7Tail; namespace RiemannHypothesis.AnnihilatorTail; op]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/ArchIntegrability.lean	7	7		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/ArchIntegrability.lean [also thesis: import RiemannHypothesis.ArchKernel; import RiemannHypothesis.Payment; namespace RiemannHypothesis; namespace RiemannHypothesis.Payment; open RiemannHypothesis;]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/ArchKernel.lean	20	20		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/ArchKernel.lean [also thesis: import RiemannHypothesis.WeilForm; namespace RiemannHypothesis.ArchKernel; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/ArchWeld.lean	3	3		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/ArchWeld.lean [also thesis: import RiemannHypothesis.WeilForm; namespace RiemannHypothesis.ArchWeld; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/ArchWeldForm.lean	6	6		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/ArchWeldForm.lean [also thesis: import RiemannHypothesis.ArchWeld; import RiemannHypothesis.ExplicitFormulaWindows; namespace RiemannHypothesis.ArchWeldForm; open RiemannHypothesis; open Riema]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/Assembly.lean	27	27		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/Assembly.lean [also thesis: import RiemannHypothesis.ArchWeldForm; import RiemannHypothesis.ExplicitFormula; import RiemannHypothesis.LineShift; import RiemannHypothesis.PoleTerms; import ]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/CombFloor.lean	5	5		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/CombFloor.lean [also thesis: import RiemannHypothesis.WeilForm; namespace RiemannHypothesis.CombFloor; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/CosGaussLadder.lean	5	5		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/CosGaussLadder.lean [also thesis: import RiemannHypothesis.KnifeT2Pow; import RiemannHypothesis.TaperWindow; namespace RiemannHypothesis; open RiemannHypothesis.ExplicitFormulaWindows; thesis so]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/CriterionClosed.lean	1	1		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/CriterionClosed.lean [also thesis: import RiemannHypothesis.AnnihilatorAssembly; namespace RiemannHypothesis; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/Domination.lean	1	1		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/Domination.lean [also thesis: import RiemannHypothesis.WeilForm; import RiemannHypothesis.Xi; namespace RiemannHypothesis; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/ExplicitFormula.lean	10	10		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/ExplicitFormula.lean [also thesis: import RiemannHypothesis.ExplicitFormulaWindows; import RiemannHypothesis.Hadamard; namespace RiemannHypothesis; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/ExplicitFormulaWindows.lean	12	12		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/ExplicitFormulaWindows.lean [also thesis: import RiemannHypothesis.WeilForm; namespace RiemannHypothesis.ExplicitFormulaWindows; open RiemannHypothesis; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/FourLegs.lean	4	4		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/FourLegs.lean [also thesis: import RiemannHypothesis.Domination; import RiemannHypothesis.TowerLimit; namespace RiemannHypothesis; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/GuinandWeil.lean	13	13		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/GuinandWeil.lean [also thesis: import RiemannHypothesis.ArchKernel; import RiemannHypothesis.ArchWeld; import RiemannHypothesis.ExplicitFormulaWindows; namespace RiemannHypothesis.GuinandWeil]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/Hadamard.lean	73	73		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/Hadamard.lean (same body; namespace/#print/comment lines differ) [also thesis: import RiemannHypothesis.Xi; namespace RiemannHypothesis.Xi; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/KnifeConstruction.lean	56	56		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/KnifeConstruction.lean [also thesis: import RiemannHypothesis.Assembly; import RiemannHypothesis.ExplicitFormula; import RiemannHypothesis.Payment; namespace RiemannHypothesis; open RiemannHypothes]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/KnifeT2.lean	46	46		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/KnifeT2.lean [also thesis: import RiemannHypothesis.KnifeConstruction; namespace RiemannHypothesis.KnifeT2; open RiemannHypothesis.ExplicitFormulaWindows; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/KnifeT2Pow.lean	20	20		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/KnifeT2Pow.lean [also thesis: import RiemannHypothesis.GuinandWeil; namespace RiemannHypothesis.KnifeT2Pow; open RiemannHypothesis; open RiemannHypothesis.ExplicitFormulaWindows; open Rieman]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/KnifeT34.lean	37	37		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/KnifeT34.lean [also thesis: import RiemannHypothesis.KnifeConstruction; import RiemannHypothesis.KnifeT2; import RiemannHypothesis.RealZeros; import RiemannHypothesis.XiConj; namespace Rie]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/KnifeT7Margin.lean	11	11		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/KnifeT7Margin.lean [also thesis: import RiemannHypothesis.KnifeT34; namespace RiemannHypothesis; open RiemannHypothesis.ExplicitFormulaWindows; open RiemannHypothesis.Xi; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/KnifeT7MarginRadius.lean	6	6		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/KnifeT7MarginRadius.lean [also thesis: import RiemannHypothesis.KnifeT7Margin; namespace RiemannHypothesis; open RiemannHypothesis.ExplicitFormulaWindows; open RiemannHypothesis.Xi; thesis source tre]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/KnifeT7MarginTaper.lean	4	4		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/KnifeT7MarginTaper.lean [also thesis: import RiemannHypothesis.KnifeT7MarginRadius; import RiemannHypothesis.TaperWindow; namespace RiemannHypothesis; open RiemannHypothesis.ExplicitFormulaWindows; ]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/KnifeT7Tail.lean	11	11		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/KnifeT7Tail.lean [also thesis: import RiemannHypothesis.Hadamard; import RiemannHypothesis.KnifeT2; namespace RiemannHypothesis.KnifeT7Tail; open RiemannHypothesis.ExplicitFormulaWindows; ope]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/LineShift.lean	1	1		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/LineShift.lean [also thesis: namespace RiemannHypothesis.GuinandWeil; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/MellinAtom.lean	1	1		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/MellinAtom.lean [also thesis: import RiemannHypothesis.GuinandWeil; namespace RiemannHypothesis.GuinandWeil; open RiemannHypothesis; open RiemannHypothesis.ExplicitFormulaWindows; open Riema]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/PairGram.lean	2	2		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/PairGram.lean [also thesis: import RiemannHypothesis.WeilForm; namespace RiemannHypothesis.PairGram; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/PairGramExpansion.lean	12	12		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/PairGramExpansion.lean [also thesis: import RiemannHypothesis.ArchIntegrability; import RiemannHypothesis.PairGram; namespace RiemannHypothesis.PairGramExpansion; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/Payment.lean	10	10		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/Payment.lean [also thesis: import RiemannHypothesis.TaperCore; import RiemannHypothesis.Target; namespace RiemannHypothesis.Payment; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/PoleTerms.lean	11	11		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/PoleTerms.lean [also thesis: import RiemannHypothesis.ExplicitFormula; import RiemannHypothesis.MellinAtom; namespace RiemannHypothesis.PoleTerms; open RiemannHypothesis; open RiemannHypoth]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/RealZeros.lean	17	17		covered	identical text: intake/raw/plans_2026-11-01/thesis_xi/RealZeros.lean [also thesis: import RiemannHypothesis.Xi; namespace RiemannHypothesis; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/RightLineComb.lean	3	3		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/RightLineComb.lean [also thesis: import RiemannHypothesis.MellinAtom; namespace RiemannHypothesis.GuinandWeil; open RiemannHypothesis; open RiemannHypothesis.ExplicitFormulaWindows; open Rieman]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/TaperAnnulus.lean	3	3		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/TaperAnnulus.lean [also thesis: import RiemannHypothesis.TaperWindow; namespace RiemannHypothesis; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/TaperAssembly.lean	14	14		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/TaperAssembly.lean [also thesis: import RiemannHypothesis.Annihilator; import RiemannHypothesis.TaperDriftBound; import RiemannHypothesis.TaperMarginRadius; namespace RiemannHypothesis.TaperAss]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/TaperCore.lean	23	23		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/TaperCore.lean [also thesis: namespace RiemannHypothesis; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/TaperDriftBound.lean	15	15		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/TaperDriftBound.lean [also thesis: import RiemannHypothesis.CosGaussLadder; import RiemannHypothesis.TaperAnnulus; namespace RiemannHypothesis.TaperDrift; open RiemannHypothesis.ExplicitFormulaWi]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/TaperMarginRadius.lean	6	6		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/TaperMarginRadius.lean [also thesis: import RiemannHypothesis.KnifeT7MarginTaper; namespace RiemannHypothesis; open RiemannHypothesis.ExplicitFormulaWindows; open RiemannHypothesis.Xi; thesis sourc]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/TaperWindow.lean	19	19		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/TaperWindow.lean [also thesis: import RiemannHypothesis.KnifeConstruction; namespace RiemannHypothesis; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/Target.lean	5	5		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/Target.lean [also thesis: import RiemannHypothesis.WeilForm; namespace RiemannHypothesis; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/TheSwing.lean	30	30		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/TheSwing.lean [also thesis: import RiemannHypothesis.ArchIntegrability; import RiemannHypothesis.Assembly; import RiemannHypothesis.CombFloor; import RiemannHypothesis.TowerLimitClosed; na]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/TowerLimit.lean	1	1		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/TowerLimit.lean [also thesis: import RiemannHypothesis.WeilForm; namespace RiemannHypothesis.TowerLimit; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/TowerLimitClosed.lean	24	24		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/TowerLimitClosed.lean [also thesis: import RiemannHypothesis.CriterionClosed; import RiemannHypothesis.FourLegs; namespace RiemannHypothesis.TowerLimitClosed; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/WeilForm.lean	6	6		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/WeilForm.lean [also thesis: import RiemannHypothesis.Zeros; namespace RiemannHypothesis; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/Xi.lean	9	9		covered	identical text: intake/raw/plans_2026-11-01/thesis_xi/Xi.lean [also thesis: import RiemannHypothesis.Zeros; namespace RiemannHypothesis.Xi; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/XiConj.lean	8	8		covered	identical text: intake/raw/plans_2026-11-01/thesis_xi/XiConj.lean [also thesis: import RiemannHypothesis.Xi; namespace RiemannHypothesis.Xi; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/ZeroSideSwap.lean	23	23		covered	identical text: intake/raw/plans_2026-11-12/thesis_unit11_layout/RiemannHypothesis/ZeroSideSwap.lean [also thesis: import RiemannHypothesis.Hadamard; import RiemannHypothesis.MellinAtom; namespace RiemannHypothesis.Xi; open RiemannHypothesis; open RiemannHypothesis.ExplicitF]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/Zeros.lean	0	0		covered	identical text: intake/raw/plans_2026-11-01/thesis_xi/Zeros.lean [also thesis: namespace RiemannHypothesis; thesis source tree]
+intake/raw/scratch_2026-11-05/work_swing/src/RiemannHypothesis/ZoneTwoTaper.lean	52	52		covered	all theorem names in tree/plans [also thesis: import RiemannHypothesis.AnnihilatorTail; import RiemannHypothesis.Assembly; import RiemannHypothesis.TaperAssembly; namespace RiemannHypothesis.ZoneTwoTaper; o]
+intake/raw/scratch_2026-11-05/work_unit27/Ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_unit27/w/src/Plans/Nov02/ArchLogSharp.lean	20	20		covered	identical text: intake/raw/plans_2026-11-02/digamma_fix/ArchLogSharp.lean
+intake/raw/scratch_2026-11-05/work_unit27/w/src/Plans/Nov02/BalanceResidue.lean	7	7		covered	identical text: intake/raw/plans_2026-11-02/digamma_fix/BalanceResidue.lean
+intake/raw/scratch_2026-11-05/work_unit27/w/src/Plans/Nov02/DigammaQuarter.lean	48	48		covered	identical text: intake/raw/plans_2026-11-02/digamma_fix/DigammaQuarter.lean
+intake/raw/scratch_2026-11-05/work_unit27/w/src/Plans/Nov02/GhostDigamma.lean	48	48		covered	identical text: intake/raw/plans_2026-11-02/ghost_digamma/GhostDigamma.lean
+intake/raw/scratch_2026-11-05/work_unit27/w/src/Plans/Nov02/LevyEnergy.lean	19	19		covered	identical text: intake/raw/plans_2026-11-02/digamma_fix/LevyEnergy.lean
+intake/raw/scratch_2026-11-05/work_unit27/w/used_mods.tmpl.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_unit28/Ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_unit28/w/src/Plans/Nov02/ArchEnclosure.lean	84	84		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit28/w/src/Plans/Nov02/BandHM.lean	14	14		covered	identical text: intake/raw/plans_2026-11-02/band_hM/BandHM.lean
+intake/raw/scratch_2026-11-05/work_unit28/w/used_mods.tmpl.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_unit29/Ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_unit29/w/src/Plans/Nov02/CascadeBridge.lean	84	84		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit29/w/src/Plans/Nov02/CastelnuovoSeveri.lean	2	2		covered	identical text: intake/raw/plans_2026-11-02/weil_cs/CastelnuovoSeveri.lean
+intake/raw/scratch_2026-11-05/work_unit29/w/src/Plans/Nov02/DLadder.lean	44	44		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit29/w/src/Plans/Nov02/DLadderFour.lean	187	187		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit29/w/src/Plans/Nov02/DLadderLow.lean	85	85		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit29/w/src/Plans/Nov02/E8Absorption.lean	80	80		covered	identical text: intake/raw/plans_2026-11-02/e8_hodge/E8Absorption.lean
+intake/raw/scratch_2026-11-05/work_unit29/w/src/Plans/Nov02/E8Hodge.lean	53	53		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit29/w/src/Plans/Nov02/HodgeRealisation.lean	28	28		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit29/w/src/Plans/Nov02/Hum167.lean	8	8		covered	identical text: intake/raw/plans_2026-11-02/hum167/Hum167.lean
+intake/raw/scratch_2026-11-05/work_unit29/w/src/Plans/Nov02/NaturalHodge.lean	90	90		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit29/w/used_mods.tmpl.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_unit30/Ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_unit30/w/src/Plans/Nov02/BKBoundary.lean	71	71		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit30/w/src/Plans/Nov02/BKDensity.lean	9	9		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit30/w/src/Plans/Nov02/BKHeisenberg.lean	66	66		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit30/w/src/Plans/Nov02/BKModular.lean	71	71		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit30/w/src/Plans/Nov02/BKOperator.lean	2	2		covered	identical text: intake/raw/plans_2026-11-02/berrykeating/BKOperator.lean
+intake/raw/scratch_2026-11-05/work_unit30/w/src/Plans/Nov02/BKPlancherel.lean	38	38		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-05/work_unit30/w/src/Plans/Nov02/BKTheta.lean	14	14		covered	identical text: intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean
+intake/raw/scratch_2026-11-05/work_unit30/w/src/Plans/Nov02/BerryKeating.lean	11	11		covered	identical text: intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean
+intake/raw/scratch_2026-11-05/work_unit30/w/src/Plans/Nov02/LPMargin.lean	25	25		covered	identical text: intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean
+intake/raw/scratch_2026-11-05/work_unit30/w/src/Plans/Nov02/LaxMilgram.lean	3	3		covered	identical text: intake/raw/plans_2026-11-02/lax_milgram/LaxMilgram.lean
+intake/raw/scratch_2026-11-05/work_unit30/w/used_mods.tmpl.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_unit32/Ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-05/work_unit32/w/src/Plans/Nov05/Hardy.lean	52	52		covered	identical text: intake/raw/plans_2026-11-05/hardy/Hardy.lean
+intake/raw/scratch_2026-11-05/work_unit32/w/used_mods.tmpl.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/session_92ee3691/AxD.lean	3	3		covered	identical text: intake/raw/plans_2026-11-05/hammer/WidenDilate.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/AxK.lean	2	2		covered	identical text: intake/raw/plans_2026-11-05/hammer/WidenKernelNoGo.lean (same body; namespace/#print/comment lines differ) [also thesis: import(thesis file) Mathlib.Analysis.SpecialFunctions.Log.Basic]
+intake/raw/scratch_2026-11-07/session_92ee3691/BL.lean	27	6	RH.BrandtLevels.mulVec_dot,RH.BrandtLevels.L23.KQ_symm,RH.BrandtLevels.L23.WK,RH.BrandtLevels.L23.WW,RH.BrandtLevels.L23.WB,RH.BrandtLevels.L23.quad,RH.BrandtLevels.L23.right,RH.BrandtLevels.L23.pos,RH.BrandtLevels.L23.hodge,RH.BrandtLevels.L67.KQ_symm,RH.BrandtLevels.L67.WK,RH.BrandtLevels.L67.WW,RH.BrandtLevels.L67.WB,RH.BrandtLevels.L67.quad,RH.BrandtLevels.L67.right,RH.BrandtLevels.L67.pos,RH.BrandtLevels.L67.hodge,RH.BrandtLevels.photon_sq_eq_of_embed,RH.BrandtLevels.level23_photon_sq,RH.BrandtLevels.level67_photon_sq,RH.BrandtLevels.no_embed_23_67	UNIQUE	
+intake/raw/scratch_2026-11-07/session_92ee3691/CC.lean	8	8		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/CC2.lean	17	17		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/CC3.lean	17	17		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/CC4.lean	30	30		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/CC5.lean	30	30		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/CW.lean	9	9		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/CW2.lean	9	9		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/Coset.lean	8	8		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/DC.lean	4	4		covered	identical text: Vendor/Whole/Nov05/DimCascade.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/FM.lean	10	9	RH.FLTLaws.smul_def	UNIQUE	
+intake/raw/scratch_2026-11-07/session_92ee3691/GF.lean	2	2		covered	identical text: intake/raw/plans_2026-11-06/golden_fold/GoldenFoldVacuous.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/HF.lean	1	1		covered	identical text: intake/raw/plans_2026-11-06/flt_laws/HeckeForget.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/L2.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/session_92ee3691/L41.lean	23	23		covered	identical text: intake/raw/plans_2026-11-06/flt_laws/Order167.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/L42.lean	23	23		covered	identical text: intake/raw/plans_2026-11-06/flt_laws/Order167.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/M8.lean	253	253		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/M8b.lean	259	259		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/M8c.lean	289	289		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/M8d.lean	315	315		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/M8e.lean	322	322		covered	identical text: intake/raw/plans_2026-11-03/fill/FillM8.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/ML.lean	11	11		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/ML2.lean	12	12		covered	identical text: intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/MassFormula_before.lean	0	0		covered	identical text: Definitions/Def_RH_Lattice_MassFormula.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/O167.lean	8	8		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/O2.lean	8	8		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/O3.lean	12	12		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/OM.lean	19	19		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/OM2.lean	19	19		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/OM3.lean	19	19		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/WL.lean	10	10		covered	identical text: intake/raw/plans_2026-11-05/dimension_collapse/WLevel.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/WidenAttempts.lean	16	0	a01,a02,a03,a04,a05,a06,a07,a08,a09,a10,a11,a12,a13,a14,a15,a16	UNIQUE	
+intake/raw/scratch_2026-11-07/session_92ee3691/abstract.lean	7	7		covered	identical text: intake/raw/plans_2026-11-07/weil_positivity/WeilStepEnd.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/ax33.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/session_92ee3691/ax34.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/session_92ee3691/ax35.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/session_92ee3691/ax36.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/session_92ee3691/ax37.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/session_92ee3691/ax38.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/session_92ee3691/ax39.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/session_92ee3691/ax40.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/session_92ee3691/ax41.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/session_92ee3691/ax42.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_L_ne_zero_of_stages.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_L_ne_zero_of_stages.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_affine_inverse.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_leaf_of_leeYang_stages.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_leaf_of_leeYang_stages.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_photonFree_of_leeYang_stages.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_photonFree_of_leeYang_stages.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_realZeros_of_leeYang.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_realZeros_of_leeYang.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_rh_iff_realRooted_approximants.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_rh_iff_realRooted_approximants.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_rh_of_deBruijn_sequence.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_rh_of_deBruijn_sequence.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_rh_of_leeYang_approximants.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_rh_of_leeYang_approximants.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_rh_of_realRooted_polynomials.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_rh_of_realRooted_polynomials.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_rh_of_siteProd_approximants.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_rh_of_siteProd_approximants.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_siteProd_LY.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_siteProd_SI.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_siteProd_differentiable.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_siteProd_realZeros.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_siteProd_realZeros.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_stability_of_leeYang_stages.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_stability_of_leeYang_stages.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_widenCore_of_leeYang_stages.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_widenCore_of_leeYang_stages.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_widen_core_iff_riemannHypothesis.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectLeeYang_widen_core_iff_riemannHypothesis.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectLeeYang_zeros_on_circle.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_B167_apply_eq.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_B167_eq_brandt167.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_J167_eq_Jsealed.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_Jmass_nonneg.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_Jmass_symm.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_Jsealed_nonneg.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_Jsealed_symm.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_brandt167_two_circle_theorems.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_brandt167_two_circle_theorems.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_eichler_mass.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_exists_ne_zero_of_isOpen.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_exists_ne_zero_of_isOpen.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_ihara_factor_eq_site.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_ihara_factor_eq_site.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_ising167_centered_zeros_real.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_ising167_centered_zeros_real.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_ising167_ne_zero.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_ising167_ne_zero_sealed.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_ising167_zeros_on_circle.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_ising167_zeros_on_circle_sealed.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_isingZ_inv.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_isingZ_inv.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_isingZ_ne_zero_of_norm_gt_one.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_isingZ_ne_zero_of_norm_gt_one.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_leeYang_limit_realZeros.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_leeYang_limit_realZeros.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_norm_wFug.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_primeFugacity_eq_wFug.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_primeFugacity_eq_wFug.lean (same body; namespace/#print/comment lines differ) [also thesis: import(thesis file) Mathlib.Analysis.SpecialFunctions.Log.Basic]
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_primonZ_differentiable.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_primonZ_differentiable.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_ramanujan_iff_site.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_realRooted_limit_realZeros.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_realRooted_limit_realZeros.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_rh_of_leeYang_ising_approximants.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_rh_of_leeYang_ising_approximants.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_rh_of_leeYang_ising_diagonal.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_rh_of_leeYang_ising_diagonal.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_rh_of_primon_stages.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_rh_of_primon_stages.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_rh_of_xiIsLeeYangLimit.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_wZ_differentiable.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_wZ_eq_sum.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_wZ_eq_sum.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_ConnectRuelle_wZ_zeros_real.lean	1	1		covered	identical text: Theorems/Thm_RH_ConnectRuelle_wZ_zeros_real.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_GalerkinStep_galerkin_nonneg.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_GalerkinStep_galerkin_nonneg.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_GalerkinStep_schur_two.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_ResonanceStrip_casimir_ne_photon.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_ResonanceStrip_casimir_re_pos.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_ResonanceStrip_completedRiemannZeta_eq_zero.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_ResonanceStrip_completedRiemannZeta_eq_zero.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_ResonanceStrip_denom_ne_zero_of_half_le_re.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_ResonanceStrip_denom_ne_zero_of_half_le_re.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_ResonanceStrip_resonance_left_of_half.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_ResonanceStrip_resonance_left_of_half.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_ResonanceStrip_zeta_resonance_strip.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_ResonanceStrip_zeta_resonance_strip.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_StripCS_autocorr_le_edge.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_StripCS_autocorr_le_edge.lean (same body; namespace/#print/comment lines differ) [also thesis: import(thesis file) Mathlib.Analysis.SpecialFunctions.Log.Basic]
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenEps_abs_primeCos_le.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenEps_kernel_ineq_eventually_eps.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_WidenEps_kernel_ineq_eventually_eps.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenEps_kernel_ineq_fails_at_zero.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_WidenEps_kernel_ineq_fails_at_zero.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenHammer_arch_drop.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenHammer_weilForm_dilate.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_WidenHammer_weilForm_dilate.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenHammer_weilForm_step_eq.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_WidenHammer_weilForm_step_eq.lean (same body; namespace/#print/comment lines differ) [also thesis: import(thesis file) Mathlib.Analysis.SpecialFunctions.Log.Basic]
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenHammer_widen_iff_dilation.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_WidenHammer_widen_iff_dilation.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenKernelNoGo_kernel_ineq_not_eventually_lam.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_WidenKernelNoGo_kernel_ineq_not_eventually_lam.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenKernelNoGo_widen_step_kernel_fails.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_WidenKernelNoGo_widen_step_kernel_fails.lean (same body; namespace/#print/comment lines differ) [also thesis: import(thesis file) Mathlib.Analysis.SpecialFunctions.Log.Basic]
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenTwoQ_rung_two_Q.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_WidenTwoQ_rung_two_Q.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenTwoTail_K2_tail.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenTwoTail_k_24.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenTwoTail_partial_24.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenTwoTail_sqrt2_log2_lt.lean	1	1		covered	all theorem names in tree/plans [also thesis: import(thesis file) Mathlib.Analysis.SpecialFunctions.Log.Basic]
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenTwo_primeComb_two.lean	1	1		covered	all theorem names in tree/plans [also thesis: import(thesis file) Mathlib.Analysis.SpecialFunctions.Log.Basic]
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenTwo_weilForm_two_fourier.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_WidenTwo_weilForm_two_fourier.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Hammer_WidenTwo_widenCore_two_iff.lean	1	1		covered	identical text: Theorems/Thm_RH_Hammer_WidenTwo_widenCore_two_iff.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_AsanoLemma_asano_general.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_AsanoLemma_biaffine_split.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_AsanoLemma_biaffine_split.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_AsanoLemma_exists_unit_aligning.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Brandt167_B167_pair_sum_range.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Brandt167_J167_le_one.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Brandt167_J167_nonneg.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Brandt167_J167_symm.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Brandt167_brandt167_zeros_on_circle.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Brandt167_isingWeight_compl.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_Brandt167_isingWeight_compl.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Brandt167_isingZ_diag_eq_sum.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_Brandt167_isingZ_diag_eq_sum.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Brandt167_isingZ_diag_self_inversive.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_Brandt167_isingZ_diag_self_inversive.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Brandt167_lee_yang_brandt167.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_BrandtData_B167_eichler_relation.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_BrandtData_B167_threeRegular.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_BrandtData_B167_threeRegular.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_BrandtData_eichlerWeights_pos.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_BrandtData_eichlerWeights_pos.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_BrandtData_orbitA_divisibility.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_BrandtData_orbitA_divisibility.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_BrandtData_orbitA_kernel_ne_zero.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_BrandtData_orbitA_kernel_ne_zero.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Full_brandt_ising_nonvanishing_real.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_Full_brandt_ising_nonvanishing_real.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Full_single_edge_nonvanishing.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Full_uncoupled_base.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_edge_step.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_edge_step.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_isingWeight_updateEdge_ij.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_isingWeight_updateEdge_ij.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_isingWeight_updateEdge_io.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_isingWeight_updateEdge_io.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_isingWeight_updateEdge_ne.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_isingWeight_updateEdge_ne.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_isingWeight_updateEdge_oj.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_isingWeight_updateEdge_oj.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_isingZ_eq_sum.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_isingZ_eq_sum.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_isingZ_zero.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_ising_weight_empty.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_ising_weight_empty.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_ising_weight_le_one.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_ising_weight_le_one.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_ising_weight_pos.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_ising_weight_pos.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_lee_yang_at_level_167.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_lee_yang_at_level_167.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_lee_yang_n_spin_ferromagnetic.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_lee_yang_n_spin_ferromagnetic.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_ruelle_asano_factorization.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_ruelle_asano_factorization.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_ruelle_core.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_ruelle_core.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_ruelle_core_aux.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_ruelle_core_aux.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_updateEdge_comm.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_updateEdge_nonneg.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_updateEdge_symm.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_NSpinFull_updateEdge_updateEdge_cancel.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_NSpinFull_updateEdge_updateEdge_cancel.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_PrimonFerromagnet_free_gas_zero_re_half.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_PrimonFerromagnet_free_gas_zero_re_half.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_PrimonFerromagnet_norm_primeFugacity.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_PrimonFerromagnet_norm_primeFugacity.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_PrimonFerromagnet_primonZ_ne_zero_of_half_lt_re.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_PrimonFerromagnet_primonZ_ne_zero_of_half_lt_re.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_PrimonFerromagnet_primonZ_ne_zero_of_re_lt_half.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_PrimonFerromagnet_primonZ_ne_zero_of_re_lt_half.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_PrimonFerromagnet_primonZ_zero_coupling.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_PrimonFerromagnet_primonZ_zero_coupling.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_PrimonFerromagnet_primonZ_zero_re.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_PrimonFerromagnet_primonZ_zero_re.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Proof_base_case_nonvanishing.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Proof_blaschke_norm_eq_on_circle.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Proof_blaschke_real.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Proof_lee_yang_circle_two_spins.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Proof_lee_yang_three_spins_real.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_Proof_lee_yang_three_spins_real.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Proof_lee_yang_two_spins.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Proof_no_zeros_outside_of_no_zeros_inside.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_Proof_no_zeros_outside_of_no_zeros_inside.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Proof_normSq_le_one_of_norm_le_one.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Proof_norm_mul_lt_one.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Proof_uncoupled_nonvanishing.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Ruelle_Proof_zeros_on_unit_circle.lean	1	1		covered	identical text: Theorems/Thm_RH_Ruelle_Proof_zeros_on_unit_circle.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_SquareWave_S_neg.lean	1	1		covered	identical text: Theorems/Thm_RH_SquareWave_S_neg.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_SquareWave_S_periodic.lean	1	1		covered	identical text: Theorems/Thm_RH_SquareWave_S_periodic.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_SquareWave_arg_one_add.lean	1	1		covered	identical text: Theorems/Thm_RH_SquareWave_arg_one_add.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_SquareWave_arg_one_sub.lean	1	1		covered	identical text: Theorems/Thm_RH_SquareWave_arg_one_sub.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_SquareWave_cauchy_odd.lean	1	1		covered	identical text: Theorems/Thm_RH_SquareWave_cauchy_odd.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_SquareWave_cos_odd_eq.lean	1	1		covered	identical text: Theorems/Thm_RH_SquareWave_cos_odd_eq.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_SquareWave_hasSum_odd_log.lean	1	1		covered	identical text: Theorems/Thm_RH_SquareWave_hasSum_odd_log.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_SquareWave_sWP_eq.lean	1	1		covered	identical text: Theorems/Thm_RH_SquareWave_sWP_eq.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_SquareWave_squareWaveConverges.lean	1	1		covered	identical text: Theorems/Thm_RH_SquareWave_squareWaveConverges.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_SquareWave_tendsto_S_of_sin_neg.lean	1	1		covered	identical text: Theorems/Thm_RH_SquareWave_tendsto_S_of_sin_neg.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_SquareWave_tendsto_S_of_sin_pos.lean	1	1		covered	identical text: Theorems/Thm_RH_SquareWave_tendsto_S_of_sin_pos.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_SquareWave_tendsto_S_pos.lean	1	1		covered	identical text: Theorems/Thm_RH_SquareWave_tendsto_S_pos.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Thesis_CC_Skel_Fill_N1_of_M3_M5.lean	1	1		covered	identical text: Theorems/Thm_RH_Thesis_CC_Skel_Fill_N1_of_M3_M5.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Thesis_CC_Skel_Fill_N2_of_U.lean	1	1		covered	identical text: Theorems/Thm_RH_Thesis_CC_Skel_Fill_N2_of_U.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Thesis_CC_Skel_Fill_eps_form_bound_of_upper.lean	1	1		covered	identical text: Theorems/Thm_RH_Thesis_CC_Skel_Fill_eps_form_bound_of_upper.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Thesis_CC_Skel_Fill_sonTr_eq_zero_of_no_sonin.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Thesis_CC_Skel_Fill_sonTr_family_le.lean	1	1		covered	identical text: Theorems/Thm_RH_Thesis_CC_Skel_Fill_sonTr_family_le.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/before/Thm_RH_Thesis_CC_Skel_Fill_sonin_trace_identity_of_parts.lean	1	1		covered	identical text: Theorems/Thm_RH_Thesis_CC_Skel_Fill_sonin_trace_identity_of_parts.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/chk.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/session_92ee3691/d16t.lean	4	4		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/data501.lean	0	0		covered	no theorems; all defs in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/data835.lean	0	0		covered	no theorems; all defs in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/e8t.lean	3	2	latB_H	UNIQUE	
+intake/raw/scratch_2026-11-07/session_92ee3691/emb.lean	19	19		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/hodge_check.lean	53	53		covered	identical text: intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/session_92ee3691/l23.lean	10	2	T23.KQ_symm,T23.KR_symm,T23.BKR,T23.B_apply,T23.quad,T23.BH_right,T23.hodge,T23.pos	UNIQUE	
+intake/raw/scratch_2026-11-07/session_92ee3691/norm.lean	2	0	unitary_eq,unitary_strictMono	UNIQUE	
+intake/raw/scratch_2026-11-07/session_92ee3691/part3.lean	6	6		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/part4.lean	30	30		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/part5a.lean	15	15		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/part5b.lean	11	11		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/part6.lean	7	7		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/ruelle_ax.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/session_92ee3691/t835.lean	1	0	sa835	UNIQUE	
+intake/raw/scratch_2026-11-07/session_92ee3691/trace.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/session_92ee3691/trace2.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/Bet.lean	86	86		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/BridgeConnect.lean	3	3		covered	identical text: Vendor/Nov01/BridgeConnect.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/BridgeGramPhotonSplit.lean	9	9		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/BridgeHalfChain.lean	29	29		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/BridgeVisibleZeros.lean	13	13		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/ConnesVSFull.lean	56	56		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/Counting.lean	66	66		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/Doubling.lean	36	36		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/FirstFailure.lean	2	2		covered	identical text: Vendor/Nov01/FirstFailure.lean
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/Flips.lean	43	43		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/OriginalMellinRH.lean	30	30		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/PathsCasimir.lean	8	8		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/RiemannRoch.lean	43	43		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/Shedding.lean	4	4		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/Span.lean	11	11		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/SpecGraphExamples.lean	21	21		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/session_92ee3691/vold/WeightDynamic.lean	5	5		covered	identical text: Vendor/Nov01/WeightDynamic.lean
+intake/raw/scratch_2026-11-07/work_connect167/Equal.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_connect167/Stubs.lean	6	6		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/work_hammer/CollapseBridge.lean	214	214		covered	identical text: intake/raw/plans_2026-11-05/dimension_collapse/CollapseBridge.lean (same body; namespace/#print/comment lines differ) [also thesis: import(thesis file) Mathlib.Algebra.Notation.Support; import(thesis file) Mathlib.Analysis.SpecialFunctions.Log.Basic]
+intake/raw/scratch_2026-11-07/work_hammer/JHCollapse.lean	202	202		covered	identical text: intake/raw/plans_2026-11-05/dimension_collapse/JensenHardyCollapse.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/work_hammer/_chain.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_hodge/p1.lean	55	52	RH.NaturalHodgeWiring.unitPhoton_eq,RH.NaturalHodgeWiring.pc_smul_photon,RH.NaturalHodgeWiring.pc_photonProj	UNIQUE	
+intake/raw/scratch_2026-11-07/work_hodge/p2.lean	52	52		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/work_hodge/t0.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_kappa/KappaCandidates.lean	12	1	RH.Bridge.KappaRH.visible_on_line_of_kappaOne,RH.Bridge.KappaRH.riemannHypothesis_of_kappaOne,RH.Bridge.KappaRH.xi_differentiable,RH.Bridge.KappaRH.xi_nonzero,RH.Bridge.KappaRH.xi_symm,RH.Bridge.KappaRH.xi_conj,RH.Bridge.KappaRH.xi_hpartner,RH.Bridge.KappaRH.riemannHypothesis_iff_xi,RH.Bridge.KappaRH.visible_on_line_of_kappaXi,RH.Bridge.KappaRH.riemannHypothesis_of_kappaXi,RH.Bridge.KappaRH.kappaXi_of_riemannHypothesis_simple	UNIQUE	
+intake/raw/scratch_2026-11-07/work_kappa/KappaRH_repointed.lean	17	17		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/work_kappa/KappaRHr.lean	17	17		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/work_kappa/TypeEq.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_kappa/ax17.lean	17	17		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/work_kappa/bridge_port/KappaRH.lean	17	17		covered	identical text: intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (same body; namespace/#print/comment lines differ)
+intake/raw/scratch_2026-11-07/work_rung/OperatorDoor.lean	12	12		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/work_rung/OperatorDoor_isometry.bak.lean	7	7		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/work_rung/RungMap.lean	28	28		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/ax_BrandtCharpoly.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/ax_DimCascade.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/ax_DimensionCollapse.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/ax_DoorCascade.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/ax_EsTower.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/ax_FillM13.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/ax_FillM3M7.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/ax_FillM8.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/ax_Hodge.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/ax_WLevel.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/t1.lean	0	0	(defs only) toBridge	UNIQUE	
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/t2.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/t3.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/t4.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/t5.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/t6.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B1/t7.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run_CD.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run_CO.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run_DD.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run_DL.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run_DW.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run_FD.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run_GB.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run_J.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run_JC.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run_JH.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run_LC.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_run_PF.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/ax_template.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/t1.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/t2.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/t3.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/t4.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/t5.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B2/t6.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax1.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax_Scan.plans_2026_10_30.ZetaPoleDoor.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax_Scan.plans_2026_11_05.dimension_collapse.CollapseBridge.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax_Scan.plans_2026_11_05.hammer.DLadderMap.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax_Scan.plans_2026_11_05.hammer.HodgeOfDensity.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax_Scan.plans_2026_11_05.hammer.NaturalOfMeasure.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax_Scan.plans_2026_11_05.hammer.XiLine.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax_Scan.plans_2026_11_05.hammer.XiReflect.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax_Scan.plans_2026_11_05.line_count.EFBridge.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax_Scan.plans_2026_11_05.line_count.LineCount.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax_Scan.plans_2026_11_05.line_count.PoissonCount.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax_Scan.plans_2026_11_05.line_count.Tie.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ax_Scan.plans_2026_11_05.line_count.Wire.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/dag1.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/dag2.lean	8	0	chk_xi_one_sub,chk_zero_ne_zero,chk_summable,chk_order,chk_xi_zero,chk_int_cos,chk_mul,chk_odd	UNIQUE	
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/dag3.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/dag4.lean	5	0	c1,c2,c3,c4,c5	UNIQUE	
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ef1.lean	1	0	wire_from_ef	UNIQUE	
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ef2.lean	0	0	(defs only) pn	UNIQUE	
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ml.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/nat1.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/nat2.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_10_30.window_doors.Lucas.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_10_31.connes_consani.Main.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_10_31.connes_consani.Open.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_10_31.sonnet_grind.ArchFacts.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_10_31.sonnet_grind.FourthMoment.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_10_31.sonnet_grind.Hurwitz.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_10_31.sonnet_grind.SquareWave.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_10_31.sonnet_grind.Stitch.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_01.ccfill.CCFill.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_03.attack_thermal.ArchSplit.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_03.door_widen.DoorWiden.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_03.stitches.Stitches.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_03.widen_prime.WidenPrime.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_05.hammer.GalerkinStep.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_05.hammer.ResonanceStrip.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_05.hammer.StripCS.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_05.hammer.WidenCoreHammer.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_05.hammer.WidenDilate.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_05.hammer.WidenEps.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_05.hammer.WidenHammer.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_05.hammer.WidenKernelNoGo.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_05.hammer.WidenTwo.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_05.hammer.WidenTwoQ.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/ax_plans_2026_11_05.hammer.WidenTwoTail.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/deps_main.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/t1.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/t2.lean	2	0	pf3_iff,pf3_iff_Q	UNIQUE	
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/t3.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/t4.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/t5.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/t6.lean	1	0	pfLevel_iff_hop	UNIQUE	
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/t7.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/t8.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/t_arch.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_0.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_1.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_10.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_11.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_12.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_13.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_14.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_15.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_16.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_17.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_18.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_19.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_2.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_20.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_21.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_22.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_23.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_24.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_3.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_4.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_5.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_6.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_7.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_8.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/ax_9.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c1.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c10.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c11.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c2.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c3.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c3b.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c3c.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c4.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c5.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c6.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c7.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c8.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/c9.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/ce.lean	6	6		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/work_scan/agent_B5/chk/ce2.lean	6	6		covered	all theorem names in tree/plans
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/chk/a.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/chk/a2.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/chk/a3.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/chk/a4.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/chk/a5.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/chk/b1.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/chk/c1.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/dump.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/ex0.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/ex1.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/ex2.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_attack_curves_Rankin.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_attack_curves_Rung.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_companion_Companion.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_fold_orbits_FoldOrbits.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_horn_Horn.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_horn_v2_HornWick.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_ladder_ring_LadderRing.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_rh_curves_PointCounts.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_rh_curves_TriangleGroups.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_scan_check_feeds.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_scattering_Scattering.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_screw_Screw.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_sheet_swap_SheetSwap.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_stepanov_chase_StepanovChase.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_triangle_family_TriangleFamily.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_triangle_geometric_Scattering.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_triangle_geometric_TriangleGeometric.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B6/run_triangle_trace_EllipticLimit.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B7/ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B7/ax1.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B7/ax2.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B7/deps1.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B7/deps2.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B7/pol.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B7/ty1.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B7/ty2.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B7/v1.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B7/v2.lean	2	0	xl,xl'	UNIQUE	
+intake/raw/scratch_2026-11-07/work_scan/agent_B7/v3.lean	1	0	xl	UNIQUE	
+intake/raw/scratch_2026-11-07/work_scan/agent_B7/v4.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Door3Gas.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_10_31.connes_vansuijlekom.Finite.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_10_31.connes_vansuijlekom.Full.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_10_31.doubling.Doubling.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.bet.Bet.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.collab.OriginalMellinRH.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.counting.Counting.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.doors.door1.Door1.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.doors.door2.Door2.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.doors.door3.B_scratch.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.doors.door3.Door3.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.doors.door3.Gas_scratch.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.doors.door4.Door4.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.doors.ghost.Ghost.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.doors.hzero.HZero.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.flips.Flips.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.paths.Casimir.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.paths.FirstFailure.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.paths.KreinGuptaBleuler.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.paths.Shedding.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.paths.SpecZCohomology.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.paths.WeightDynamic.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.paths.WeilHodge.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.paths.WeilRiemannRoch.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.riemannroch.RiemannRoch.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.span.Span.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_Scan.plans_2026_11_01.specz_examples.SpecGraphExamples.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_bridge_port.ArgumentPrinciple.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_bridge_port.Connect.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_bridge_port.GramPhotonSplit.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_bridge_port.HalfChain.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_bridge_port.KappaRH.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/aud_bridge_port.VisibleZeros.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__0.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__1.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__10.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__11.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__12.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__13.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__14.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__15.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__16.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__17.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__18.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__2.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__3.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__4.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__5.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__6.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__7.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__8.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.counting.Counting__9.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.B_scratch__0.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.B_scratch__1.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.B_scratch__2.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__0.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__1.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__10.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__11.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__12.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__13.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__14.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__15.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__16.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__2.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__3.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__4.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__6.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__7.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__8.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.door3.Door3__9.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.hzero.HZero__0.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.hzero.HZero__1.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.hzero.HZero__3.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.hzero.HZero__4.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.hzero.HZero__5.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.hzero.HZero__6.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.hzero.HZero__7.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk2_Scan.plans_2026_11_01.doors.hzero.HZero__8.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk3.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk4.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk5a.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk5b.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk5c.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk6.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_10_31.connes_vansuijlekom.Finite.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_10_31.connes_vansuijlekom.Full.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_10_31.doubling.Doubling.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.bet.Bet.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.counting.Counting.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.doors.door1.Door1.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.doors.door2.Door2.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.doors.door3.B_scratch.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.doors.door3.Door3.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.doors.door4.Door4.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.doors.ghost.Ghost.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.doors.hzero.HZero.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.paths.Casimir.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.paths.KreinGuptaBleuler.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.paths.SpecZCohomology.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.paths.WeilRiemannRoch.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_Scan.plans_2026_11_01.riemannroch.RiemannRoch.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_bridge_port.ArgumentPrinciple.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/chk_bridge_port.KappaRH.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/fpscan_Door3Gas.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/hash_Scan.plans_2026_10_31.connes_vansuijlekom.Finite.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/hash_Scan.plans_2026_10_31.connes_vansuijlekom.Full.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/hash_Scan.plans_2026_11_01.doors.door3.Door3.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/hash_Scan.plans_2026_11_01.doors.hzero.HZero.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/hash_tmpl.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/t1.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_scan/agent_B8/tmpl.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Plans.Nov01.Ruelle.AsanoLemma.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Plans.Nov01.Ruelle.Brandt167.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Plans.Nov01.Ruelle.BrandtData.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Plans.Nov01.Ruelle.Full.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Plans.Nov01.Ruelle.NSpinFull.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Plans.Nov01.Ruelle.Proof.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_30.ZetaPoleDoor.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_30.window_doors.Lucas.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.cfsg.A4S4.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.connes_consani.Main.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.connes_consani.Open.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.connes_vansuijlekom.Finite.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.connes_vansuijlekom.Full.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.doubling.Doubling.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.golden_icosian.GoldenSplit.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.golden_icosian.IcosianData.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.golden_icosian.IcosianGroup.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.sonnet_grind.ArchFacts.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.sonnet_grind.FourthMoment.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.sonnet_grind.Hurwitz.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.sonnet_grind.SquareWave.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.sonnet_grind.Stitch.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.sonnet_grind.Unfilled.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.thermo_47.Core.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.thermo_47.Jitter.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.thermo_47.Packing.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.thermo_47.Theta.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_10_31.thermo_47.Tower.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.bet.Bet.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.bostconnes.BCGNS.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.bostconnes.BCPartition.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.bostconnes.BCSpec.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.ccfill.CCFill.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.collab.OriginalMellinRH.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.connect_groups.BrandtCharpoly.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.connect_groups.BrandtGolden.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.connect_groups.CoxeterFrobenius.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.connect_groups.E8Arithmetic.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.connect_groups.Octavians.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.connect_groups.OrderLadder.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.connect_leeyang.Composites.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.connect_leeyang.XiHub.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.counting.Counting.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.debruijn.Connect.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.debruijn.DeBruijnLadder.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.doors.door1.Door1.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.doors.door2.Door2.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.doors.door3.B_scratch.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.doors.door3.Door3.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.doors.door3.Gas_scratch.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.doors.door4.Door4.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.doors.ghost.Ghost.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.doors.hzero.HZero.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.e8fold.E8Fold.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.flips.Flips.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.hodge.Hodge.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.jensen.Jensen.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.jensen.LogConcave.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.packing.E8Theta.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.packing.MassFormula.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.packing_mine.DualCertificate.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.packing_mine.GeomTail.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.paths.Casimir.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.paths.FirstFailure.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.paths.KreinGuptaBleuler.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.paths.Shedding.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.paths.SpecZCohomology.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.paths.WeightDynamic.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.paths.WeilHodge.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.paths.WeilRiemannRoch.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.riemannroch.RiemannRoch.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.scattering.Scattering.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.span.Span.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_01.specz_examples.SpecGraphExamples.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_02.es_tower.EsTower.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_02.rh_curves.PointCounts.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_02.rh_curves.TriangleGroups.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_02.triangle_trace.EllipticLimit.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.attack_curves.Rankin.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.attack_curves.Rung.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.attack_thermal.ArchSplit.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.companion.Companion.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.door_cascade.DoorCascade.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.door_debruijn.DoorDeBruijn.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.door_widen.DoorWiden.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.fill.FillDeBruijn.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.fill.FillM13.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.fill.FillM3M7.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.fill.FillM8.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.fold_door.FoldDoor.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.fold_orbits.FoldOrbits.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.golden_digamma.GoldenDigamma.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.horn.Horn.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.horn_v2.HornWick.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.ladder_ring.LadderRing.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.scan.check_feeds.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.screw.Screw.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.sheet_swap.SheetSwap.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.stepanov_chase.StepanovChase.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.stitches.Stitches.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.triangle_family.TriangleFamily.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.triangle_geometric.Scattering.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.triangle_geometric.TriangleGeometric.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_03.widen_prime.WidenPrime.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.dimension_collapse.CollapseBridge.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.dimension_collapse.DimCascade.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.dimension_collapse.DimensionCollapse.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.dimension_collapse.JensenHardyCollapse.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.dimension_collapse.WLevel.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.CubicDisc.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.DLadderMap.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.DeBruijnWired.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.EulerPoisson.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.GalerkinStep.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.GaussBoundary.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.HodgeOfDensity.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.JensenClosed.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.NaturalOfMeasure.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.PacketFlip.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.Regroup.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.ResonanceStrip.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.StripCS.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.WeilCohnElkies.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.WidenCoreHammer.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.WidenDilate.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.WidenEps.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.WidenHammer.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.WidenKernelNoGo.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.WidenTwo.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.WidenTwoQ.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.WidenTwoTail.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.XiLine.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.hammer.XiReflect.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.line_count.EFBridge.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.line_count.LineCount.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.line_count.PoissonCount.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.line_count.Tie.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_05.line_count.Wire.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/Scan.plans_2026_11_06.golden_fold.GoldenFoldVacuous.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/bridge_port.ArgumentPrinciple.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/bridge_port.Connect.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/bridge_port.GramPhotonSplit.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/bridge_port.HalfChain.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/bridge_port.KappaRH.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/fp/bridge_port.VisibleZeros.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_scan/sealed.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_unit42/kappa_check/ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_unit42/kappa_check/ax2.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_unit44/ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_unit45/ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_unit46/ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_unit46/dupscan_u46.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_unit47/ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_unit47/dupscan_u47.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-07/work_unit48/attempt_rungMap_all.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_unit48/ax.lean	0	0		check-file	path/name
+intake/raw/scratch_2026-11-07/work_unit48/dup_check.lean	0	0		check-file	no uncovered declarations
+intake/raw/scratch_2026-11-07/work_unit48/dupscan_u48.lean	0	0		check-file	meta tooling
+intake/raw/scratch_2026-11-08/session_f88c6cba/GapsAx.lean	16	16		covered	identical text: intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-11-16/modular_bootstrap/scratch/PaperScratch.lean	3	1	RH.Bootstrap.PaperScratch.strip_blaschke,RH.Bootstrap.PaperScratch.strip_blaschke_vacuum	UNIQUE	
+intake/raw/plans_2026-11-17/ghost_parity/scratch/WeakGhost.lean	5	3	RH.GhostParity.Scratch.weakGhost_iff,RH.GhostParity.Scratch.not_weakGhost_one_one	UNIQUE	
+intake/raw/plans_2026-11-17/real_axis_door/scratch/HeckeKernelQuick.lean	6	0	RH.Connections.NullWindow.vanish_of_le,RH.Connections.NullWindow.isWindow_heckeW_sq,RH.Connections.NullWindow.weilBInf_heckeW_symm,RH.Connections.NullWindow.weilBInf_heckeW_xiCut_tendsto_zero,RH.Connections.NullWindow.kernel_hecke_eigen,RH.Connections.NullWindow.heckeW_kernelTransform	UNIQUE	
+intake/raw/plans_2026-11-17/real_axis_door/scratch/MolQuick.lean	5	5		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-17/ym_gap_newer/scratch/Tables.lean	5	1	RH.YMGapNewer.Scratch.brandt167_eq_frozen,RH.YMGapNewer.Scratch.mass167_eq_frozen,RH.YMGapNewer.Scratch.brandt167_three_eq_sealed,RH.YMGapNewer.Scratch.brandt23_eq_sealed	UNIQUE	
+intake/raw/plans_2026-11-18/band_level_four/scratch/BandFour_axioms.lean	32	32		covered	identical text: Vendor/Whole/Nov18/BandFour.lean (same body; namespace/#print/comment lines differ) [also thesis: open RiemannHypothesis.FiniteCertificate; open RiemannHypothesis.WindowL2]
+intake/raw/plans_2026-11-18/band_level_four/scratch/bignum_test.lean	0	0		check-file	no uncovered declarations
+intake/raw/plans_2026-11-18/hamming_hodge/scratch/NoFiniteHome.lean	2	0	RH.HammingHodge.not_finiteDimensional_home,RH.HammingHodge.not_hamming_home	UNIQUE	
+intake/raw/plans_2026-11-18/levinson_reflection/scratch/PartA.lean	19	19		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-18/levinson_reflection/scratch/PartD1.lean	16	2	RH.LevinsonReflection.abs_integral_le_of_supp,RH.LevinsonReflection.log_le_two_sqrt,RH.LevinsonReflection.two_cosTransform_eq,RH.LevinsonReflection.two_sinTransform_eq,RH.LevinsonReflection.abs_transform_le,RH.LevinsonReflection.abs_sinTransform_le,RH.LevinsonReflection.abs_integral_sub_le,RH.LevinsonReflection.tendsto_of_abs_sub_le,RH.LevinsonReflection.rpow_neg_three_halves,RH.LevinsonReflection.arch_integrand_le,RH.LevinsonReflection.tendsto_cosTransform,RH.LevinsonReflection.tendsto_sinTransform,RH.LevinsonReflection.tendsto_autocorr,RH.LevinsonReflection.weilS_tendsto	UNIQUE	
+intake/raw/plans_2026-11-19/flt_ramanujan/scratch/defs/Def_ModularCurve_ComponentGroupHecke.lean	8	8		covered	identical text: Vendor/FLT/Definitions/Def_ModularCurve_ComponentGroupHecke.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-11-19/flt_ramanujan/scratch/defs/Def_ModularCurve_ToricMonodromyPart.lean	1	1		covered	identical text: Vendor/FLT/Definitions/Def_ModularCurve_ToricMonodromyPart.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-11-20/alpo_formalism/scratch/cheb_spec.lean	0	0		check-file	no uncovered declarations
+intake/raw/plans_2026-11-20/alpo_formalism/scratch/tails_check.lean	0	0		check-file	no uncovered declarations
+intake/raw/plans_2026-11-20/alpo_formalism/scratch/tails_spec.lean	0	0		check-file	no uncovered declarations
+intake/raw/plans_2026-11-20/alpo_skeleton/scratch/brandt_block.lean	14	14		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/alpo_skeleton/scratch/hadamard.lean	1	0	hadamard_rows	UNIQUE	
+intake/raw/plans_2026-11-20/alpo_skeleton/scratch/lift_lemmas.lean	4	4		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/alpo_skeleton/scratch/n4_one.lean	1	0	rh_of_windowBound_one	UNIQUE	
+intake/raw/plans_2026-11-20/alpo_skeleton/scratch/n4_one_gz.lean	1	0	cyc_one_Gm	UNIQUE	
+intake/raw/plans_2026-11-20/alpo_skeleton/scratch/n4s_block.lean	11	11		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/alpo_skeleton/scratch/names.lean	0	0		check-file	no uncovered declarations
+intake/raw/plans_2026-11-20/family_door/scratch/Axioms.lean	45	45		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/family_door/scratch/AxiomsEvery.lean	50	50		covered	identical text: intake/raw/plans_2026-11-20/family_door/FamilyDoor.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-11-20/golden_rungs/scratch/T0.lean	0	0		check-file	no uncovered declarations
+intake/raw/plans_2026-11-20/gz_auxiliary/scratch/GzAuxiliary_new.lean	8	8		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/gz_auxiliary/scratch/Mult_test.lean	12	12		covered	identical text: intake/raw/plans_2026-11-20/gz_auxiliary/GzAuxiliary.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-11-20/gz_auxiliary/scratch/append.lean	2	2		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/gz_auxiliary/scratch/ax_tail.lean	0	0		check-file	no uncovered declarations
+intake/raw/plans_2026-11-20/gz_auxiliary/scratch/axioms_check.lean	8	8		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/gz_auxiliary/scratch/mult_block.lean	4	4		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/gz_auxiliary/scratch/tail.lean	6	6		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/kerr_of_rh/scratch/KerrMechanism_axioms.lean	7	7		covered	identical text: intake/raw/plans_2026-11-20/kerr_of_rh/KerrMechanism.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-11-20/kerr_of_rh/scratch/KerrOfRH_axioms.lean	9	9		covered	identical text: Vendor/Whole/Nov20/KerrOfRH/KerrOfRH.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-11-20/kerr_of_rh/scratch/imports_smoke.lean	0	0		check-file	no uncovered declarations
+intake/raw/plans_2026-11-20/letters_characters/scratch/AxiomsCheck.lean	33	33		covered	identical text: intake/raw/plans_2026-11-20/letters_characters/LettersCharacters.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-11-20/letters_characters/scratch/coins_body.lean	14	14		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/level_join/scratch/head.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/level_join/scratch/phi4cert_block.lean	360	360		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/level_join/scratch/phi4cert_head.lean	13	13		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/level_join/scratch/phi4cert_tail.lean	4	4		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/level_join/scratch/tail.lean	12	12		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-20/rank_bound/scratch/axioms.lean	0	0		check-file	path/name
+intake/raw/plans_2026-11-20/real_zeros/scratch/UpperLandau_axioms.lean	5	5		covered	identical text: intake/raw/plans_2026-11-20/real_zeros/UpperLandau.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-11-20/real_zeros/scratch/UpperLandau_deps.lean	5	5		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-21/closed_polynomial/scratch/ClosedPolynomial.template.lean	42	42		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-21/closed_polynomial/scratch/sum_test.lean	0	0		covered	no theorems; all defs in tree/plans
+intake/raw/plans_2026-11-21/dag_pass/scratch/Holes.lean	0	0		check-file	meta tooling
+intake/raw/plans_2026-11-21/dag_pass/scratch/SearchHole.lean	2	0	hole_exact,hole_aesop	UNIQUE	
+intake/raw/plans_2026-11-21/windowed_landau/scratch/axioms_check.lean	1	1		covered	all theorem names in tree/plans
+intake/raw/plans_2026-11-22/hecke_touch/scratch/EvenFour.lean	4	0	RH.GoldbachInput.four_of_ternaryFrom,RH.GoldbachInput.four_of_ternary,RH.GoldbachInput.two_or_four_of_ternary,RH.GoldbachInput.ternary_of_binary	UNIQUE	
+intake/raw/plans_2026-11-22/hecke_touch/scratch/PlattFromGRH.lean	2	0	RH.GoldbachInput.plattGRH_of_everyCharacter,RH.GoldbachInput.plattGRH_of_vWin_hyps	UNIQUE	
+intake/raw/plans_2026-12-12/openai_erh/scratch/countjoin_sum_try.lean	7	7		covered	all theorem names in tree/plans
+intake/raw/plans_2026-12-12/openai_erh/scratch/enum_speed_try.lean	2	0	rm_min_count_small,rm_min_count_4096	UNIQUE	
+intake/raw/plans_2026-12-12/openai_erh/scratch/eulerfactors_port_try.lean	0	0		covered	no theorems; all defs in tree/plans
+intake/raw/plans_2026-12-12/openai_erh/scratch/excessjoin_axioms.lean	4	4		covered	identical text: Vendor/Whole/Dec12/OpenaiErh/ExcessJoin.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-12-12/openai_erh/scratch/excessjoin_try.lean	3	3		covered	all theorem names in tree/plans
+intake/raw/plans_2026-12-12/openai_erh/scratch/hecke_door_try.lean	4	4		covered	all theorem names in tree/plans
+intake/raw/plans_2026-12-12/openai_erh/scratch/manysite_axioms.lean	11	11		covered	identical text: Vendor/Whole/Dec12/OpenaiErh/ManySitePrice.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-12-12/openai_erh/scratch/manysitelevelz_axioms.lean	5	5		covered	identical text: Vendor/Whole/Dec12/OpenaiErh/ManySiteLevelZ.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-12-12/openai_erh/scratch/onesite_axioms.lean	8	8		covered	identical text: Vendor/Whole/Dec12/OpenaiErh/OneSitePrice.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-12-12/openai_erh/scratch/onesite_try.lean	8	8		covered	all theorem names in tree/plans
+intake/raw/plans_2026-12-12/openai_erh/scratch/ratzeta_try.lean	4	3	card_absNorm_eq_one	UNIQUE	
+intake/raw/plans_2026-12-12/openai_erh/scratch/under_try.lean	0	0		check-file	no uncovered declarations
+intake/raw/plans_2026-12-12/poincare_em/scratch/PoincareEMTest.lean	6	0	RH.PoincareEM.log_lcm_eq_psi,RH.PoincareEM.two_cpow_norm_eq_one_iff,RH.PoincareEM.norm_eq_one_of_geom_sum_eq_zero,RH.PoincareEM.phi_eq,RH.PoincareEM.phi_zero_re,RH.PoincareEM.transfer_fails	UNIQUE	
+intake/raw/plans_2026-12-13/rh_tie_out/scratch/TrySmallSrc.lean	15	15		covered	all theorem names in tree/plans
+intake/raw/plans_2026-12-13/rh_tie_out/scratch/partial.lean	0	0		covered	no theorems; all defs in tree/plans
+intake/raw/plans_2026-12-13/rh_tie_out/scratch/try_small.lean	0	0		check-file	no uncovered declarations
+intake/raw/plans_2026-12-13/twin_gold_fqt/scratch/PoleArgument_axioms.lean	3	3		covered	identical text: intake/raw/plans_2026-12-13/twin_gold_fqt/PoleArgument.lean (same body; namespace/#print/comment lines differ)
+intake/raw/plans_2026-12-13/twin_gold_fqt/scratch/UnifiedPole_axioms.lean	6	6		covered	identical text: intake/raw/plans_2026-12-13/twin_gold_fqt/UnifiedPole.lean (same body; namespace/#print/comment lines differ)
