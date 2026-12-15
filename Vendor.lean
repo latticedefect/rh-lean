@@ -3440,6 +3440,7 @@ import Vendor.Whole.Dec14.Turyn.Turyn
 import Vendor.Whole.Dec14.TwistLadder.TwistLadder
 import Vendor.Whole.Dec14.VertexWalks.VertexWalks
 import Vendor.Whole.Dec14.ZetaLadder.ZetaLadder
+import Vendor.Whole.Dec15.CdData.CdInstances
 import Vendor.Whole.Dec15.CdData.CdShift
 import Vendor.Whole.Dec15.CdData.HeBridge
 import Vendor.Whole.Dec15.CdData.HeClass

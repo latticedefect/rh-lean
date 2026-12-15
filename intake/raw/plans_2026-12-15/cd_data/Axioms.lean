@@ -1,6 +1,6 @@
 import Vendor.Whole.Dec15.CdData.LocalDivision
 import Vendor.Whole.Dec15.CdData.CdShift
-import Vendor.Whole.Dec15.CdData.HeBridge
+import Vendor.Whole.Dec15.CdData.CdInstances
 
 #print axioms RH.CdData.nrd_eq
 #print axioms RH.CdData.coe_eq_mk
@@ -74,3 +74,9 @@ import Vendor.Whole.Dec15.CdData.HeBridge
 #print axioms RH.CdData.exists_ssPlace_of_moduliPlace_one
 #print axioms RH.CdData.he_of_matching
 #print axioms RH.CdData.cd_ss_shtuka_ramanujan_of_matching
+#print axioms RH.CdData.cd_ss_shtuka_ramanujan_of_deuring
+#print axioms RH.CdData.cd_ss_shtuka_ramanujan_two
+#print axioms RH.CdData.cd_ss_shtuka_ramanujan_three
+#print axioms RH.CdData.cd_ss_shtuka_ramanujan_five
+#print axioms RH.CdData.cd_ss_shtuka_ramanujan_seven
+#print axioms RH.CdData.cd_ss_shtuka_ramanujan_thirteen

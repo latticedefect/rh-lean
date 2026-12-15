@@ -243,12 +243,38 @@ How the last row's facts come out of FLT's `ModuliTestDatum`:
 | **`he_of_matching`** | a matching `Φ : ClassSet ≃ ssPlaces q' 1 κ` in FLT's form satisfies `he`. For `χ : X₁ → W`: `W` is supersingular, its moduli place `V` is `Φ(x')` for some `x'`, the matching gives `χ' : X₁ → W` in the class `x'`, and same target gives same class, so `Φ(x) = V` |
 | **`cd_ss_shtuka_ramanujan_of_matching`** | `cd_ss_shtuka_ramanujan_maximal` with `e`, `he` replaced by `CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` and `Fintype (ClassSet …)` |
 
-**Not written.**
-- The instance at `2, 3, 5, 7, 13`, with `hdef`, `γ`, `v`, `Λ₁` filled in from the theorems above. What it would
-  still take as hypotheses:
-  - Deuring's `X₁`, `θ₁` (the FLT statement `WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder`);
-  - `A` over `q'` (the FLT statement `ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure`);
-  - the residue-field instances;
-  - `Fintype (ClassSet …)`, which class number one gives at `2` and `3`;
-  - `data`, `hKr`, `hlegs`, `hw` (FLT theorems and statements).
-- The families `(−1, −p)` and `(−3, −p)` of the previous section.
+**Not written** in this section: the families `(−1, −p)` and `(−3, −p)` of the previous section.
+
+## Done (Tom: "Yes, build it"): the instance at `2, 3, 5, 7, 13`
+
+`Vendor/Whole/Dec15/CdData/CdInstances.lean`, 6 theorems, standard axioms.
+
+| theorem | statement |
+|---|---|
+| **`cd_ss_shtuka_ramanujan_of_deuring`** | `cd_ss_shtuka_ramanujan_of_matching` with `X₁`, `hss`, `θ₁` taken from the FLT statement `WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder` |
+| **`cd_ss_shtuka_ramanujan_two`** | `(−1, −1)`, the Hurwitz order, `vHurwitz`: `∃ γ, nrd γ = 2 ∧` the Čerednik–Drinfeld shtuka on the supersingular genus exists and is Ramanujan at every `ℓ ≠ 2` |
+| **`cd_ss_shtuka_ramanujan_three`** | the same for `Lam1 0` in `(−1, −3)` at `3` |
+| **`cd_ss_shtuka_ramanujan_five`** | the same for `Lam0 1` in `(−3, −5)` at `5` |
+| **`cd_ss_shtuka_ramanujan_seven`** | the same for `Lam1 1` in `(−1, −7)` at `7` |
+| **`cd_ss_shtuka_ramanujan_thirteen`** | the same for `O13` in `(−2, −13)` at `13` |
+
+**Discharged by the record's theorems:**
+- `hdef`: `isDefiniteRamifiedExactlyAt_*`;
+- the maximal order and `γ`: `gamma_*`;
+- the generators: `hurwitzOrder_eq_span`, `span_vLam1`, `span_vLam0`, `span_v13`;
+- the matching `e`, `he`: `he_of_matching`;
+- at `2` and `3`, finiteness of the class set: it has one element (`classNumberOne_two`, `classNumberOne_three`).
+
+**Still hypotheses:**
+- the FLT tree's statements:
+  - the twenty of `cd_ss_shtuka_ramanujan_maximal`;
+  - the level-one matching;
+  - Deuring's curve;
+- a valuation ring `A` of `ℚ̄` over `q'`, with its residue-field instances (closed, characteristic `q'`, algebraic over
+  `𝔽_{q'}`; in the record these come from `hAlgCl`, `charP_residueField_of_liesOverPrime_def` and the FLT input
+  `ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat`);
+- `Fintype (ssPlaces …)` (the FLT input `ModularCurve_ssPlaces_finite`);
+- the modular-polynomial data with Kronecker's congruence, integral legs and positive widths (the FLT statements
+  `hKrC`, `hα`, `hβ`, `hWpos` give them for every `data`);
+- at `5`, `7`, `13`: `Fintype (ClassSet …)`. Neither the record nor the FLT tree proves finiteness of a class set beyond
+  class number one at `2` and `3`.
