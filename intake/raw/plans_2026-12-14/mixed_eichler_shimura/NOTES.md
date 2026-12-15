@@ -164,8 +164,34 @@ In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/PlaceReduction.lean`: 3 t
   translate between order and membership.
 - **Input.** `HasPrincipalDivisors` on the characteristic-`0` model, as in FLT's own statements.
 
-So at level 1 FLT's reduction of places is the specialization of `j`-values. Piece (b) remains: FLT's `T_ℓ`
-(`heckeDivBar`) of the place `j = a` is the sum of the places `j = b` over the roots of `Φ_ℓ`.
+So at level 1 FLT's reduction of places is the specialization of `j`-values. FLT's `T_ℓ` of `j = a` is piece (b), below.
+
+## Piece (b): FLT's `T_ℓ` of `j = a` as the roots of `Φ_ℓ` (`HeckeRoots.lean`, Tom: "Yes, do (b)")
+
+In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/HeckeRoots.lean`: 44 theorems, standard axioms.
+- **`heckeDivBar_placeOfJ`**: let `L` be algebraically closed of characteristic `0`, `ℓ` prime, and `data` any
+  `ModularPolynomialData ℓ`. Given FLT's `T_ℓ` inputs (`hα`, `hβ`, `HasPrincipalDivisors` on both models, `FiniteAlong`,
+  `NormFormulaAlong`), `T_ℓ(j = a) = Σ (j = b)`. The sum runs over the roots `b` of `Φ_ℓ(a, Y)`, with multiplicity.
+- **Proof.**
+  1. FLT's `T_ℓ` is `α_* β^*`. By FLT's norm formula, `T_ℓ(div f) = div(Norm(β f))` (`heckeDivBar_div`).
+  2. `Norm(β(j − a)) = (−1)^(ℓ+1) Φ_ℓ(j, a)` (`norm_beta_jBar_sub`). The level-`ℓ` field is `F(j(q^ℓ))`
+     (`adjoin_betaJ_eq_top`), and `Φ_ℓ(j, Y)` is the minimal polynomial of `j(q^ℓ)`. That uses FLT's
+     `irreducible_map_ratFunc_of_natCast_ne_zero`, moved along `L(X) ≅ L(j)`, and `ModularPolynomialData.eval_eq_zero`.
+     The norm is then read off the power basis (`norm_sub_algebraMap_of_adjoin_eq_top`).
+  3. The places of the `j`-line are `j = b` and the poles of `j` (`placeOfJ_or_pole`). At `j = b`, a polynomial in `j` has
+     order equal to its root multiplicity at `b` (`ord_placeOfJ_aeval`, with `X − b` a uniformizer).
+  4. `T_ℓ` keeps poles over poles (`heckeDivBar_pole_support`) and places `j = b` over places `j = b'`
+     (`heckeDivBar_finite_support`). If `j` is integral at a place of the level-`ℓ` curve, so is `j(q^ℓ)`, since
+     `Φ_ℓ` is monic and valuation rings are integrally closed; by symmetry, the converse holds too.
+  5. Write `(j = a) = div(j − a) + P` with `P` on the poles. At `j = b`, `T_ℓ(j = a)` has multiplicity
+     `ord_b Φ_ℓ(j, a) = mult_b Φ_ℓ(X, a) = mult_b Φ_ℓ(a, Y)`.
+- **Symmetry is no longer a hypothesis.** FLT's `evalSymm_of_prime` proves `EvalSymm` for every `ModularPolynomialData`
+  at a prime. `swapBivar_eq_of_evalSymm` turns it into `Φ_ℓ(X, a) = Φ_ℓ(a, X)` (`phiAt_eq_phiFibre`).
+- **Door that applies it: none yet.** The join to `PlaceCongruence 1` at `j = a` with `a ∈ A` is not written. It would
+  combine `heckeDivBar_placeOfJ`, `reduction_placeOfJ` (each root `b` is integral, a root of the monic
+  `kroneckerFibre`), `roots_kroneckerFibre_residue` (the roots reduce to `ā^ℓ` once and `ā^{1/ℓ}` `ℓ` times) and
+  `heckeFibreGeomLevel_charLGeomPlaceOfPoint`. After that join, `PlaceCongruence 1` would still need `j = a` with
+  `a ∉ A` and the cusp.
 
 ## Join 1: the congruence on places to the shtuka (`JZeroJoin.lean`, Tom: "Yes, join 1 first")
 
@@ -194,7 +220,7 @@ with a full Hecke family) stays; this one is the sharper.
 
 How the level-1 files relate: `KroneckerRoots → LevelOneCongruence → CharZeroModel → PlaceReduction` prove
 `PlaceCongruence`'s content on the `j`-line (points, FLT's places, the characteristic-`0` model, the reduction of places),
-except piece (b). They are the level-1 template; the shtuka's route uses `SpecialFibreData` at the level `p` of
+and `HeckeRoots` proves piece (b); the join of the five to `PlaceCongruence 1` is not written. They are the level-1 template; the shtuka's route uses `SpecialFibreData` at the level `p` of
 `ramanujan_ssGenus`.
 
 ## Open: `JZeroReduction`, and where it can be filled from
