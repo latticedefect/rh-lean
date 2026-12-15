@@ -3,12 +3,15 @@ import Vendor.FLT.Definitions.Def_ModularCurve_HeckeOperator
 import Vendor.FLT.Definitions.Def_ModularCurve_PhiGen
 import Vendor.FLT.Theorems.Thm_ModularCurve_ModularPolynomialData_irreducible_map_ratFunc_of_natCast_ne_zero
 import Vendor.FLT.Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
+import Vendor.FLT.Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_prime
+import Vendor.FLT.Theorems.Thm_ModularCurve_swapBivar_eq_of_evalSymm
+import Vendor.FLT.Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
+import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 
 /-!
 # Piece (b), skeleton: FLT's `T_ℓ` of the place `j = a` is the sum over the roots of `Φ_ℓ`
 
-Intake skeleton (Tom: "Yes, do (b)"): steps 1–4 proved, steps 5–6 named with `sorry`, filled one at a time and then moved
-into the tree. On the characteristic-`0` `j`-line `F = laurentBaseChange L (modularFunctionFieldFull 1)`, with
+Intake skeleton (Tom: "Yes, do (b)"), filled one step at a time and then moved into the tree. On the characteristic-`0` `j`-line `F = laurentBaseChange L (modularFunctionFieldFull 1)`, with
 `F' = …(modularFunctionFieldFull ℓ)`, `α : F → F'` the inclusion and `β : F → F'` the map `q ↦ q^ℓ`, FLT's `T_ℓ` is
 `heckeDivBar = α_* ∘ β^*`.
 1. `β^*(div f) = div(β f)` (FLT's `pullbackAlong_apply`, `Place.ord_restrictAlong`).
@@ -283,6 +286,77 @@ theorem dedekindPsi_of_prime {p : ℕ} (hp : p.Prime) : dedekindPsi p = p + 1 :=
 theorem ringHom_ext_intPoly {S : Type*} [Ring S] {f g : ℤ[X] →+* S} (h : f X = g X) : f = g :=
   Polynomial.ringHom_ext (fun a => RingHom.congr_fun (RingHom.ext_int (f.comp C) (g.comp C)) a) h
 
+/-- If `Φ` is monic in `Y`, `x` lies in a valuation ring and `Φ(x, y) = 0`, then `y` lies in it too (valuation rings are
+integrally closed). -/
+theorem mem_of_eval₂_eq_zero {E : Type*} [Field E] (u : ValuationSubring E) {Φ : ℤ[X][X]} (hmon : Φ.Monic)
+    {x y : E} (hx : x ∈ u) (h : Φ.eval₂ (eval₂RingHom (Int.castRingHom E) x) y = 0) : y ∈ u := by
+  apply mem_of_isIntegral u
+  refine ⟨Φ.map (eval₂RingHom (Int.castRingHom u) ⟨x, hx⟩), hmon.map _, ?_⟩
+  have hc : (algebraMap u E).comp (eval₂RingHom (Int.castRingHom u) ⟨x, hx⟩) =
+      eval₂RingHom (Int.castRingHom E) x := by
+    apply ringHom_ext_intPoly
+    rw [RingHom.comp_apply, coe_eval₂RingHom, coe_eval₂RingHom, eval₂_X, eval₂_X]
+    rfl
+  rw [eval₂_map, hc]
+  exact h
+
+/-- `(−1)^n` has order `0`, so it does not change the order of `g`. -/
+theorem ord_neg_one_pow_mul {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) (n : ℕ) {g : F}
+    (hg : g ≠ 0) : v.ord ((-1) ^ n * g) = v.ord g := by
+  have h1 : v.ord (-1 : F) = 0 := by
+    have h := Place.ord_mul v (neg_ne_zero.2 (one_ne_zero (α := F))) (neg_ne_zero.2 (one_ne_zero (α := F)))
+    rw [neg_one_mul, neg_neg, Place.ord_one] at h
+    omega
+  rw [Place.ord_mul v (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero)) hg, ← zpow_natCast, Place.ord_zpow, h1, mul_zero,
+    zero_add]
+
+/-! ## Support of a correspondence on a single place -/
+
+section CorrespondenceSupport
+
+variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [HasPrincipalDivisors K F']
+
+/-- Membership in the restriction of a place along `φ` is membership of the image under `φ`. -/
+theorem mem_restrictAlong_iff (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (u : Place K F') (x : F) :
+    x ∈ (u.restrictAlong φ hφ).toValuationSubring ↔ φ x ∈ u.toValuationSubring := Iff.rfl
+
+/-- If no place of `F'` lies over `w` along `φ` and over `v` along `ψ`, the correspondence `ψ_* φ^*` sends every multiple
+of `w` to a divisor vanishing at `v`. -/
+theorem correspondence_single_apply_eq_zero (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
+    (hψ : ψ.toRingHom.IsIntegral) (w v : Place K F) (n : ℤ)
+    (h : ∀ u : Place K F', u.restrictAlong φ hφ = w → u.restrictAlong ψ hψ ≠ v) :
+    Divisor.correspondence φ ψ hφ hψ (Finsupp.single w n) v = 0 := by
+  classical
+  rw [Divisor.correspondence_apply, Divisor.pullbackAlong_single, map_sum, Finsupp.finsetSum_apply]
+  refine Finset.sum_eq_zero fun u hu => ?_
+  rw [Divisor.pushforwardAlong_single, Finsupp.single_apply, if_neg (h u (Place.mem_fiberAlong.1 hu))]
+
+/-- If `t` is not integral at `w`, is integral at `v`, and `ψ t` integral forces `φ t` integral at every place of `F'`,
+the correspondence `ψ_* φ^*` sends every multiple of `w` to a divisor vanishing at `v`. -/
+theorem correspondence_single_apply_eq_zero_of_not_mem (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
+    (hψ : ψ.toRingHom.IsIntegral) (w v : Place K F) (n : ℤ) (t : F) (hw : t ∉ w.toValuationSubring)
+    (hv : t ∈ v.toValuationSubring)
+    (h : ∀ u : Place K F', ψ t ∈ u.toValuationSubring → φ t ∈ u.toValuationSubring) :
+    Divisor.correspondence φ ψ hφ hψ (Finsupp.single w n) v = 0 := by
+  refine correspondence_single_apply_eq_zero φ ψ hφ hψ w v n fun u huw huv => hw ?_
+  rw [← huv] at hv
+  rw [← huw]
+  exact h u hv
+
+/-- If `t` is integral at `w`, not integral at `v`, and `φ t` integral forces `ψ t` integral at every place of `F'`,
+the correspondence `ψ_* φ^*` sends every multiple of `w` to a divisor vanishing at `v`. -/
+theorem correspondence_single_apply_eq_zero_of_mem (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
+    (hψ : ψ.toRingHom.IsIntegral) (w v : Place K F) (n : ℤ) (t : F) (hw : t ∈ w.toValuationSubring)
+    (hv : t ∉ v.toValuationSubring)
+    (h : ∀ u : Place K F', φ t ∈ u.toValuationSubring → ψ t ∈ u.toValuationSubring) :
+    Divisor.correspondence φ ψ hφ hψ (Finsupp.single w n) v = 0 := by
+  refine correspondence_single_apply_eq_zero φ ψ hφ hψ w v n fun u huw huv => hv ?_
+  rw [← huw] at hw
+  rw [← huv]
+  exact h u hw
+
+end CorrespondenceSupport
+
 /-! ## Steps 3–6 at level `1` -/
 
 section LevelOne
@@ -432,6 +506,109 @@ theorem norm_beta_jBar_sub (a : L) :
   rw [hβ, norm_sub_algebraMap_of_adjoin_eq_top _ _ (phiJ_irreducible L data) (phiJ_monic L data)
     (by rw [aeval_def]; exact eval₂_betaJ_phiJ L data) (adjoin_betaJ_eq_top L), natDegree_phiJ, eval_phiJ_algebraMap]
 
+/-- `Φ_ℓ(a, Y)` is monic in `Y`. -/
+theorem phiFibre_monic (a : L) : (phiFibre L data a).Monic := data.monic.map _
+
+/-- **`Φ_ℓ(X, a) = Φ_ℓ(a, X)`**, by the symmetry of `Φ_ℓ` at a prime (FLT's `evalSymm_of_prime`,
+`swapBivar_eq_of_evalSymm`). -/
+theorem phiAt_eq_phiFibre (a : L) : phiAt L data a = phiFibre L data a := by
+  have hsw := swapBivar_eq_of_evalSymm (ModularPolynomialData.evalSymm_of_prime ℓ data)
+  have hhom : (evalRingHom (C a)).comp (mapRingHom (mapRingHom (Int.castRingHom L))) =
+      (mapRingHom (eval₂RingHom (Int.castRingHom L) a)).comp swapBivar := by
+    apply Polynomial.ringHom_ext'
+    · apply ringHom_ext_intPoly
+      simp [swapBivar_C_X]
+    · simp [swapBivar_X]
+  have h := RingHom.congr_fun hhom data.Φ
+  simp only [RingHom.comp_apply, coe_evalRingHom, coe_mapRingHom, hsw] at h
+  exact h
+
+/-- A polynomial in `j` is the image of the same polynomial in `X` under `L(X) ≅ L(j)`. -/
+theorem aeval_jBar_eq (g : L[X]) : aeval (jBar L) g = jLineRatFunc L (algebraMap L[X] (RatFunc L) g) := by
+  rw [← jLineRatFunc_X, aeval_algHom_apply, ← RatFunc.algebraMap_X, aeval_algebraMap_apply, aeval_X_left_apply]
+
+/-- `j` is transcendental over `L`: a nonzero polynomial in `j` is nonzero. -/
+theorem aeval_jBar_ne_zero {g : L[X]} (hg : g ≠ 0) : aeval (jBar L) g ≠ 0 := by
+  rw [aeval_jBar_eq, map_ne_zero_iff _ (jLineRatFunc L).injective,
+    map_ne_zero_iff _ (IsFractionRing.injective L[X] (RatFunc L))]
+  exact hg
+
+/-- The places `j = a` are distinct for distinct `a`. -/
+theorem placeOfJ_injective : Function.Injective (placeOfJ L) := fun _ _ h =>
+  charLGeomPlaceOfPoint_injective L
+    ((Place.congrEquiv (jLineEquiv L).toRingEquiv (fun c => (jLineEquiv L).commutes c)).symm.injective h)
+
+/-- `j` is integral at the place `j = b`. -/
+theorem jBar_mem_placeOfJ (b : L) : jBar L ∈ (placeOfJ L b).toValuationSubring := by
+  have hmem : ∀ y, y ∈ (placeOfJ L b).toValuationSubring ↔
+      jLineEquiv L y ∈ (charLGeomPlaceOfPoint L b).toValuationSubring := by
+    intro y
+    simp [placeOfJ, Place.congrEquiv_symm_apply, Place.congrRingEquiv_toValuationSubring]
+  rw [hmem, jLineEquiv_jBar]
+  exact jElt_mem_charLGeomPlaceOfPoint L b
+
+open Classical in
+/-- The sum of the places `j = b'` over a multiset has multiplicity at `j = b` the count of `b`. -/
+theorem sum_placeOfJ_apply (s : Multiset L) (b : L) :
+    (s.map fun b' => Finsupp.single (placeOfJ L b') (1 : ℤ)).sum (placeOfJ L b) = s.count b := by
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons b' s ih =>
+    rw [Multiset.map_cons, Multiset.sum_cons, Finsupp.add_apply, ih, Multiset.count_cons, Finsupp.single_apply]
+    by_cases h : b = b'
+    · subst h
+      simp [add_comm]
+    · rw [if_neg (fun h' => h (placeOfJ_injective L h').symm), if_neg h]
+      simp
+
+/-- The sum of the places `j = b'` over a multiset vanishes at a pole of `j`. -/
+theorem sum_placeOfJ_apply_pole (s : Multiset L) (v : Place L (laurentBaseChange L (modularFunctionFieldFull 1)))
+    (hv : jBar L ∉ v.toValuationSubring) :
+    (s.map fun b' => Finsupp.single (placeOfJ L b') (1 : ℤ)).sum v = 0 := by
+  classical
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons b' s ih =>
+    rw [Multiset.map_cons, Multiset.sum_cons, Finsupp.add_apply, ih, Finsupp.single_apply,
+      if_neg (fun (h : placeOfJ L b' = v) => hv (h ▸ jBar_mem_placeOfJ L b')), add_zero]
+
+/-- The coefficient embedding carries a relation `P(x, y) = 0` over `ℚ((q))` to the same relation in an intermediate
+field of `L((q))` whose elements expand to `x` and `y`. -/
+theorem eval₂_eq_zero_of_coeffEmb {E : IntermediateField L (LaurentSeries L)} (P : ℤ[X][X])
+    {x y : LaurentSeries ℚ} (hxy : P.eval₂ (aeval (R := ℤ) x).toRingHom y = 0) {X₁ X₂ : E}
+    (h₁ : (X₁ : LaurentSeries L) = coeffEmb L x) (h₂ : (X₂ : LaurentSeries L) = coeffEmb L y) :
+    P.eval₂ (eval₂RingHom (Int.castRingHom E) X₁) X₂ = 0 := by
+  have hc : (E.val : E →+* LaurentSeries L).comp (eval₂RingHom (Int.castRingHom E) X₁) =
+      (coeffEmb L).comp (aeval (R := ℤ) x).toRingHom := by
+    apply ringHom_ext_intPoly
+    rw [RingHom.comp_apply, RingHom.comp_apply, coe_eval₂RingHom, eval₂_X]
+    simpa using h₁
+  have h₂' : (E.val : E →+* LaurentSeries L) X₂ = coeffEmb L y := h₂
+  have h := congrArg (coeffEmb L) hxy
+  rw [hom_eval₂, map_zero, ← hc, ← h₂', ← hom_eval₂] at h
+  exact (E.val : E →+* LaurentSeries L).injective (h.trans (map_zero _).symm)
+
+theorem coe_alphaJ : ((heckeAlphaBar L 1 ℓ (jBar L) : laurentBaseChange L (modularFunctionFieldFull (1 * ℓ))) :
+    LaurentSeries L) = coeffEmb L jq := by
+  rw [coe_heckeAlphaBar]
+
+theorem coe_betaJ : ((heckeBetaBar L 1 ℓ (jBar L) : laurentBaseChange L (modularFunctionFieldFull (1 * ℓ))) :
+    LaurentSeries L) = coeffEmb L (jqN ℓ) := by
+  show qExpand L ℓ (coeffEmb L jq) = coeffEmb L (qExpand ℚ ℓ jq)
+  rw [coeffEmb, coeffMap_qExpand]
+
+/-- `Φ_ℓ(α j, β j) = 0` in the level-`ℓ` field (FLT's `ModularPolynomialData.eval_eq_zero`). -/
+theorem phi_alphaJ_betaJ :
+    data.Φ.eval₂ (eval₂RingHom (Int.castRingHom _) (heckeAlphaBar L 1 ℓ (jBar L))) (heckeBetaBar L 1 ℓ (jBar L)) = 0 :=
+  eval₂_eq_zero_of_coeffEmb L data.Φ (x := jq) (y := jqN ℓ) data.eval_eq_zero (coe_alphaJ L) (coe_betaJ L)
+
+/-- `Φ_ℓ(β j, α j) = 0` in the level-`ℓ` field, by the symmetry of `Φ_ℓ` (FLT's `evalSymm_of_prime`). -/
+theorem phi_betaJ_alphaJ :
+    data.Φ.eval₂ (eval₂RingHom (Int.castRingHom _) (heckeBetaBar L 1 ℓ (jBar L))) (heckeAlphaBar L 1 ℓ (jBar L)) = 0 :=
+  eval₂_eq_zero_of_coeffEmb L data.Φ (x := jqN ℓ) (y := jq)
+    (((ModularPolynomialData.evalSymm_of_prime ℓ data) jq (jqN ℓ)).symm.trans data.eval_eq_zero)
+    (coe_betaJ L) (coe_alphaJ L)
+
 /-- **Step 4a.** Every place of the characteristic-`0` `j`-line is a place `j = b` or a pole of `j`. -/
 theorem placeOfJ_or_pole (w : Place L (laurentBaseChange L (modularFunctionFieldFull 1))) :
     (∃ b : L, w = placeOfJ L b) ∨ jBar L ∉ w.toValuationSubring := by
@@ -472,24 +649,72 @@ theorem ord_placeOfJ_aeval (g : L[X]) (hg : g ≠ 0) (b : L) :
     Place.ord_congrRingEquiv (ratFuncEquivCharLOneC L).toRingEquiv (fun c => (ratFuncEquivCharLOneC L).commutes c) _ x
   rw [h1, step2, step1, ord_placeOfPoint_algebraMap g hg b]
 
-/-- **Step 5.** `T_ℓ` of a pole of `j` is supported on poles of `j`. -/
+/-- **Step 5.** `T_ℓ` of a multiple of a pole of `j` vanishes at every place where `j` is integral: over such a place
+`j(q^ℓ)` is integral, as a root of `Φ_ℓ(j, Y)`, monic in `Y`. -/
 theorem heckeDivBar_pole_support (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : HeckeBetaBarIntegral L 1 ℓ)
     [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (1 * ℓ)))]
     (w : Place L (laurentBaseChange L (modularFunctionFieldFull 1))) (hw : jBar L ∉ w.toValuationSubring)
-    (v : Place L (laurentBaseChange L (modularFunctionFieldFull 1))) (hv : jBar L ∈ v.toValuationSubring) :
-    heckeDivBar hα hβ (Finsupp.single w 1) v = 0 := by
-  sorry
+    (v : Place L (laurentBaseChange L (modularFunctionFieldFull 1))) (hv : jBar L ∈ v.toValuationSubring) (n : ℤ) :
+    heckeDivBar hα hβ (Finsupp.single w n) v = 0 := by
+  obtain ⟨data, -⟩ := exists_modularPolynomialData_evalSymm ℓ
+  exact correspondence_single_apply_eq_zero_of_not_mem (heckeBetaBar L 1 ℓ) (heckeAlphaBar L 1 ℓ) hβ hα w v n
+    (jBar L) hw hv fun u hu => mem_of_eval₂_eq_zero u.toValuationSubring data.monic hu (phi_alphaJ_betaJ L data)
 
+/-- **Step 5b.** `T_ℓ` of a multiple of a place where `j` is integral vanishes at every pole of `j`: by the symmetry of
+`Φ_ℓ`, `j` is a root of `Φ_ℓ(j(q^ℓ), Y)`, monic in `Y`. -/
+theorem heckeDivBar_finite_support (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : HeckeBetaBarIntegral L 1 ℓ)
+    [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (1 * ℓ)))]
+    (w : Place L (laurentBaseChange L (modularFunctionFieldFull 1))) (hw : jBar L ∈ w.toValuationSubring)
+    (v : Place L (laurentBaseChange L (modularFunctionFieldFull 1))) (hv : jBar L ∉ v.toValuationSubring) (n : ℤ) :
+    heckeDivBar hα hβ (Finsupp.single w n) v = 0 := by
+  obtain ⟨data, -⟩ := exists_modularPolynomialData_evalSymm ℓ
+  exact correspondence_single_apply_eq_zero_of_mem (heckeBetaBar L 1 ℓ) (heckeAlphaBar L 1 ℓ) hβ hα w v n
+    (jBar L) hw hv fun u hu => mem_of_eval₂_eq_zero u.toValuationSubring data.monic hu (phi_betaJ_alphaJ L data)
+
+open Classical in
 /-- **Step 6.** FLT's `T_ℓ` of the place `j = a` is the sum of the places `j = b` over the roots of `Φ_ℓ(a, Y)`, with
 multiplicity. -/
-theorem heckeDivBar_placeOfJ (hsymm : EvalSymm data.Φ) (hα : HeckeAlphaBarIntegral L 1 ℓ)
-    (hβ : HeckeBetaBarIntegral L 1 ℓ)
+theorem heckeDivBar_placeOfJ (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : HeckeBetaBarIntegral L 1 ℓ)
     [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (1 * ℓ)))]
     [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull 1))]
     (hfin : FiniteAlong L (heckeAlphaBar L 1 ℓ)) (hN : NormFormulaAlong L (heckeAlphaBar L 1 ℓ) hfin) (a : L) :
     heckeDivBar hα hβ (Finsupp.single (placeOfJ L a) 1) =
       ((phiFibre L data a).roots.map fun b => Finsupp.single (placeOfJ L b) (1 : ℤ)).sum := by
-  sorry
+  have hfX : jBar L - algebraMap L (laurentBaseChange L (modularFunctionFieldFull 1)) a = aeval (jBar L) (X - C a) := by
+    rw [map_sub, aeval_X, aeval_C]
+  have hf : jBar L - algebraMap L (laurentBaseChange L (modularFunctionFieldFull 1)) a ≠ 0 := by
+    rw [hfX]
+    exact aeval_jBar_ne_zero L (X_sub_C_ne_zero a)
+  obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := L) _ hf
+  obtain ⟨P, hPdef⟩ : ∃ P : Divisor L (laurentBaseChange L (modularFunctionFieldFull 1)),
+      P = Finsupp.single (placeOfJ L a) 1 - D := ⟨_, rfl⟩
+  have hsplit : Finsupp.single (placeOfJ L a) 1 = D + P := by rw [hPdef, add_sub_cancel]
+  have hP : ∀ b, P (placeOfJ L b) = 0 := by
+    intro b
+    rw [hPdef, Finsupp.sub_apply, hD, hfX, ord_placeOfJ_aeval L _ (X_sub_C_ne_zero a), rootMultiplicity_X_sub_C,
+      Finsupp.single_apply]
+    by_cases h : a = b
+    · subst h
+      simp
+    · rw [if_neg (fun h' => h (placeOfJ_injective L h')), if_neg (Ne.symm h)]
+      simp
+  have hTP : ∀ v, jBar L ∈ v.toValuationSubring → heckeDivBar hα hβ P v = 0 := by
+    intro v hv
+    rw [← Finsupp.sum_single P, map_finsuppSum, Finsupp.sum, Finsupp.finsetSum_apply]
+    refine Finset.sum_eq_zero fun w hw => ?_
+    rcases placeOfJ_or_pole L w with ⟨b, rfl⟩ | hpole
+    · exact absurd (hP b) (Finsupp.mem_support_iff.1 hw)
+    · exact heckeDivBar_pole_support L hα hβ w hpole v hv _
+  have hphi : phiAt L data a ≠ 0 := by
+    rw [phiAt_eq_phiFibre]
+    exact (phiFibre_monic L data a).ne_zero
+  ext v
+  rcases placeOfJ_or_pole L v with ⟨b, rfl⟩ | hpole
+  · rw [hsplit, map_add, Finsupp.add_apply,
+      hTP _ (jBar_mem_placeOfJ L b), add_zero, heckeDivBar_div hα hβ hfin hN _ hf D hD, norm_beta_jBar_sub L data a,
+      ord_neg_one_pow_mul _ _ (aeval_jBar_ne_zero L hphi), ord_placeOfJ_aeval L _ hphi, sum_placeOfJ_apply,
+      count_roots, phiAt_eq_phiFibre]
+  · rw [heckeDivBar_finite_support L hα hβ _ (jBar_mem_placeOfJ L a) v hpole, sum_placeOfJ_apply_pole L _ v hpole]
 
 end LevelOne
 
