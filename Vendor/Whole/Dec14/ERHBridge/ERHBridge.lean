@@ -6,7 +6,7 @@ import Vendor.Whole.Dec13.AlpogeStatements.ExtendedRiemannHypothesis
 # Bridge theorems between the formal statements of the Extended Riemann Hypothesis, closed on the tree
 
 Tom pasted the bridge file in chat ("we know how to glue the geometry and extended RH"). It is ported raw below.
-Every name is under `RH.ERHBridge`, the pasted `#print axioms` lines are dropped (the axiom check is
+Every name is under `RH.ERHBridge`, the pasted `#print axioms` lines are dropped (the check of axioms is
 `intake/raw/plans_2026-12-14/erh_bridge/Axioms.lean`), and the mis-decoded characters are restored.
 
 The pasted file's own header:
