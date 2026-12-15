@@ -7,21 +7,26 @@ import Vendor.Whole.Dec14.CdBalance.CdGammaThirteen
 `RH.AbsoluteShtuka.AbsShtuka` asks for balance at the finite primes (`[L : L ⊓ L'] = [L' : L ⊓ L']`), which the
 Čerednik–Drinfeld shift `R ↦ γR` misses by `2 log q`. Here `∞` is a leg and balance is read off the covolume:
 
-* **the modification** (`InfModification`): real lattices `L' ≤ L` of `ℝ^ι` (spans of real bases), legs at the primes of
-  the index, and a scale `c > 0` of the form at `∞` on `L'`;
-* **balanced with `∞` as a leg** (`InfModification.BalancedInf`): `L` and `√c·L'` have the same covolume.
-  `balancedInf_iff` shows this is `degChangeInf = 0`, by `degChangeInf_eq_log_covolume`;
-* **the shtuka** (`AbsShtukaInf`): such a modification with one leg, balanced at `∞`, with the moduli, class map, count
-  and Frobenius equation of `RH.AbsoluteShtuka.AbsShtuka` (`AbsShtukaInf.ofInf`);
+* **scaling any lattice** (`scaleLattice`, `covolume_scaleLattice`): for a lattice `L` of `ℝ^ι`, `s·L` (the pullback by
+  `x ↦ s⁻¹x`) has covolume `|s|ⁿ covol L`;
+* **the modification** (`InfModification`): two lattices `L`, `L'` of `ℝ^ι` (discrete, spanning), legs at the primes of
+  the indices `[L : L ⊓ L']`, `[L' : L ⊓ L']`, and a scale `c > 0` of the form at `∞` on `L'`;
+* **the `∞` leg from covolumes** (`span_inf_eq_top`, `InfModification.degChangeInf_eq_covolume`): `L ⊓ L'` is a lattice
+  (finite index), and `covol (L ⊓ L') = [L : L ⊓ L'] covol L = [L' : L ⊓ L'] covol L'`, so `degChangeInf` is
+  `log covol L − log covol (√c·L')`;
+* **balanced with `∞` as a leg** (`InfModification.BalancedInf`, `balancedInf_iff`): `covol L = covol (√c·L')`, equivalent
+  to `degChangeInf = 0`;
+* **the shtuka** (`AbsShtukaInf`): such a modification with one leg, balanced at `∞`, with the moduli, class map, count and
+  Frobenius equation of `RH.AbsoluteShtuka.AbsShtuka` (`AbsShtukaInf.ofInf`);
+* **E8, with no hypothesis** (`e8InfMod`, `e8ShtukaInf`): Kneser's step of E8 at every prime `p`, read in `ℝ⁸`
+  (`LegModification.mapInj`, `realLat`), at scale `1`, with the genus of rank 8 and `globalHolonomy_rank8`;
 * **Čerednik–Drinfeld** (`cdInfMod`, `exists_cdInfMod`): for a definite `ℍ[ℚ, a, b]`, an order `O = span ℤ v` and a `γ`
   with `nrd γ = q` prime and `γO ⊆ O`, the real lattices of `O` and `γO` with scale `q⁻¹` form a modification with
-  `legs = {q}`, `down = q²` (covolume ratio), `up = 1`, balanced with `∞` as a leg and not at the finite legs;
-* **at the class-number-one primes** (`cd_inf_two`, `cd_inf_three`, `cd_inf_five`, `cd_inf_seven`, `cd_inf_thirteen`):
-  the `γ` of `gamma_two` … `gamma_thirteen` gives this modification for the Hurwitz order, `Lam1 0`, `Lam0 1`, `Lam1 1`
-  and `O13`.
+  `legs = {q}`, `down = q²` (covolume ratio), `up = 1`, balanced with `∞` as a leg and not at the finite legs; at the
+  class-number-one primes (`cd_inf_two` … `cd_inf_thirteen`) from `gamma_two` … `gamma_thirteen`.
 
-What is not built: the moduli and Frobenius equation of the quaternion class set (`AbsShtukaInf.ofInf` takes them as
-inputs), the case where neither lattice contains the other, and the tie of the lattices to `GluedGenus`.
+What is not built: the moduli and Frobenius equation of the quaternion class set (inputs of `AbsShtukaInf.ofInf` for the
+Čerednik–Drinfeld modification), and the tie of the lattices to `GluedGenus`.
 -/
 
 set_option autoImplicit false
@@ -33,52 +38,143 @@ open scoped Quaternion Pointwise
 
 namespace RH.CdBalance
 
+section Lattices
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- `x ↦ s • x` on `ℝ^ι`, a continuous linear equivalence for `s ≠ 0`. -/
+def scaleEquiv (s : ℝ) (hs : s ≠ 0) : (ι → ℝ) ≃L[ℝ] (ι → ℝ) :=
+  (LinearEquiv.smulOfUnit (Units.mk0 s hs)).toContinuousLinearEquiv
+
+omit [DecidableEq ι] in
+theorem scaleEquiv_apply (s : ℝ) (hs : s ≠ 0) (x : ι → ℝ) : scaleEquiv s hs x = s • x := rfl
+
+omit [DecidableEq ι] in
+theorem scaleEquiv_symm_apply (s : ℝ) (hs : s ≠ 0) (x : ι → ℝ) : (scaleEquiv s hs).symm x = s⁻¹ • x := by
+  rw [ContinuousLinearEquiv.symm_apply_eq, scaleEquiv_apply, smul_smul, mul_inv_cancel₀ hs, one_smul]
+
+/-- **`s·L`**: the lattice `L` with lengths scaled by `s` (the form scaled by `s²`), as the pullback of `L` by
+`x ↦ s⁻¹x`. -/
+abbrev scaleLattice (L : Submodule ℤ (ι → ℝ)) (s : ℝ) (hs : s ≠ 0) : Submodule ℤ (ι → ℝ) :=
+  ZLattice.comap ℝ L (scaleEquiv (ι := ι) s⁻¹ (inv_ne_zero hs)).toLinearMap
+
+/-- **Scaling multiplies covolume by `|s|ⁿ`**, for any lattice of `ℝ^ι`. -/
+theorem covolume_scaleLattice (L : Submodule ℤ (ι → ℝ)) [DiscreteTopology L] [IsZLattice ℝ L] (s : ℝ)
+    (hs : s ≠ 0) :
+    ZLattice.covolume (scaleLattice L s hs) = |s| ^ Fintype.card ι * ZLattice.covolume L := by
+  let b := IsZLattice.basis L
+  let e := (scaleEquiv (ι := ι) s⁻¹ (inv_ne_zero hs)).toLinearEquiv
+  rw [ZLattice.covolume_eq_det L b, ZLattice.covolume_eq_det _ (b.ofZLatticeComap ℝ L e)]
+  have h : Matrix.of (Subtype.val ∘ ⇑(b.ofZLatticeComap ℝ L e)) = s • Matrix.of (Subtype.val ∘ ⇑b) := by
+    ext i j
+    have e1 : e.symm (b i).1 = s • (b i).1 := by
+      show (scaleEquiv (ι := ι) s⁻¹ (inv_ne_zero hs)).toLinearEquiv.symm _ = _
+      rw [ContinuousLinearEquiv.coe_symm_toLinearEquiv, scaleEquiv_symm_apply, inv_inv]
+    simp [Module.Basis.ofZLatticeComap_apply, e1]
+  rw [h, Matrix.det_smul, abs_mul, abs_pow]
+
+omit [Fintype ι] [DecidableEq ι] in
+/-- **A sublattice of finite index still spans**: if `L` spans and `[L : L ⊓ L']` is finite, `L ⊓ L'` spans. -/
+theorem span_inf_eq_top (L L' : Submodule ℤ (ι → ℝ)) (hL : Submodule.span ℝ (L : Set (ι → ℝ)) = ⊤)
+    (h : (L.toAddSubgroup ⊓ L'.toAddSubgroup).relIndex L.toAddSubgroup ≠ 0) :
+    Submodule.span ℝ ((L ⊓ L' : Submodule ℤ (ι → ℝ)) : Set (ι → ℝ)) = ⊤ := by
+  rw [eq_top_iff, ← hL, Submodule.span_le]
+  intro x hx
+  obtain ⟨n, hn, -, hmem⟩ := AddSubgroup.exists_nsmul_mem_of_relIndex_ne_zero h hx
+  have hm : n • x ∈ (L ⊓ L' : Submodule ℤ (ι → ℝ)) :=
+    Submodule.mem_inf.mpr ⟨(AddSubgroup.mem_inf.mp (AddSubgroup.mem_inf.mp hmem).1).1,
+      (AddSubgroup.mem_inf.mp (AddSubgroup.mem_inf.mp hmem).1).2⟩
+  have hx' : x = (n : ℝ)⁻¹ • (n • x) := by
+    rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul, inv_mul_cancel₀ (by exact_mod_cast hn.ne'), one_smul]
+  rw [SetLike.mem_coe, hx']
+  exact Submodule.smul_mem _ _ (Submodule.subset_span hm)
+
+end Lattices
+
 section InfShtuka
 
-/-- **A modification with `∞` as a leg.** Real lattices `L' ≤ L` of `ℝ^ι`, spanned by real bases `w` and `v`, with finite
-legs as in `LegModification` and a scale `c > 0` of the form at `∞` on `L'`. -/
+/-- **A modification with `∞` as a leg.** Two lattices `L`, `L'` of `ℝ^ι` (discrete and spanning, Mathlib's
+`IsZLattice`), the finite legs of `LegModification`, and a scale `c > 0` of the form at `∞` on `L'`. -/
 structure InfModification (ι : Type*) [Fintype ι] [DecidableEq ι] extends
     RH.AbsoluteShtuka.LegModification (ι → ℝ) where
-  v : Module.Basis ι ℝ (ι → ℝ)
-  w : Module.Basis ι ℝ (ι → ℝ)
-  L_eq : L = (Submodule.span ℤ (Set.range v)).toAddSubgroup
-  L'_eq : L' = (Submodule.span ℤ (Set.range w)).toAddSubgroup
-  le : Submodule.span ℤ (Set.range w) ≤ Submodule.span ℤ (Set.range v)
+  Lz : Submodule ℤ (ι → ℝ)
+  L'z : Submodule ℤ (ι → ℝ)
+  [discL : DiscreteTopology Lz]
+  [zlatL : IsZLattice ℝ Lz]
+  [discL' : DiscreteTopology L'z]
+  [zlatL' : IsZLattice ℝ L'z]
+  L_eq : L = Lz.toAddSubgroup
+  L'_eq : L' = L'z.toAddSubgroup
   scale : ℝ
   scale_pos : 0 < scale
+
+attribute [instance] InfModification.discL InfModification.zlatL InfModification.discL' InfModification.zlatL'
 
 namespace InfModification
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (E : InfModification ι)
 
+/-- **`degChangeInf` is the drop in log covolume**: `log covol L − log covol (√c·L')`. The finite part comes from
+`covol (L ⊓ L') = [L : L ⊓ L'] covol L = [L' : L ⊓ L'] covol L'`, the `∞` part from `covolume_scaleLattice`. -/
+theorem degChangeInf_eq_covolume :
+    degChangeInf E.toLegModification (Fintype.card ι) E.scale =
+      Real.log (ZLattice.covolume E.Lz) -
+        Real.log (ZLattice.covolume (scaleLattice E.L'z (Real.sqrt E.scale) (Real.sqrt_pos.mpr E.scale_pos).ne')) := by
+  have hdown : (E.Lz.toAddSubgroup ⊓ E.L'z.toAddSubgroup).relIndex E.Lz.toAddSubgroup = E.down := by
+    rw [RH.AbsoluteShtuka.LegModification.down, E.L_eq, E.L'_eq]
+  have hup : (E.Lz.toAddSubgroup ⊓ E.L'z.toAddSubgroup).relIndex E.L'z.toAddSubgroup = E.up := by
+    rw [RH.AbsoluteShtuka.LegModification.up, E.L_eq, E.L'_eq]
+  have hd0 : E.down ≠ 0 := E.down_ne_zero
+  have hu0 : E.up ≠ 0 := E.up_ne_zero
+  have : DiscreteTopology ↥(E.Lz ⊓ E.L'z) :=
+    DiscreteTopology.of_subset (inferInstance : DiscreteTopology E.Lz) (fun _ hx => (Submodule.mem_inf.mp hx).1)
+  have : IsZLattice ℝ (E.Lz ⊓ E.L'z) :=
+    ⟨span_inf_eq_top E.Lz E.L'z IsZLattice.span_top (by rw [hdown]; exact hd0)⟩
+  have h1 : ZLattice.covolume (E.Lz ⊓ E.L'z) / ZLattice.covolume E.Lz =
+      ((E.Lz.toAddSubgroup ⊓ E.L'z.toAddSubgroup).relIndex E.Lz.toAddSubgroup : ℝ) :=
+    ZLattice.covolume_div_covolume_eq_relIndex (E.Lz ⊓ E.L'z) E.Lz inf_le_left
+  have h2 : ZLattice.covolume (E.Lz ⊓ E.L'z) / ZLattice.covolume E.L'z =
+      ((E.Lz.toAddSubgroup ⊓ E.L'z.toAddSubgroup).relIndex E.L'z.toAddSubgroup : ℝ) :=
+    ZLattice.covolume_div_covolume_eq_relIndex (E.Lz ⊓ E.L'z) E.L'z inf_le_right
+  rw [hdown] at h1
+  rw [hup] at h2
+  have hA := ZLattice.covolume_pos E.Lz
+  have hB := ZLattice.covolume_pos E.L'z
+  have hC := ZLattice.covolume_pos (E.Lz ⊓ E.L'z)
+  have e1 : Real.log (ZLattice.covolume (E.Lz ⊓ E.L'z)) - Real.log (ZLattice.covolume E.Lz) = Real.log E.down := by
+    rw [← Real.log_div hC.ne' hA.ne', h1]
+  have e2 : Real.log (ZLattice.covolume (E.Lz ⊓ E.L'z)) - Real.log (ZLattice.covolume E.L'z) = Real.log E.up := by
+    rw [← Real.log_div hC.ne' hB.ne', h2]
+  have hs : 0 < Real.sqrt E.scale := Real.sqrt_pos.mpr E.scale_pos
+  rw [covolume_scaleLattice, abs_of_pos hs, Real.log_mul (pow_ne_zero _ hs.ne') hB.ne', Real.log_pow,
+    Real.log_sqrt E.scale_pos.le, degChangeInf, RH.AbsoluteShtuka.LegModification.degChange]
+  linear_combination e1 - e2
+
 /-- **Balanced with `∞` as a leg**: `L` and `√c·L'` have the same covolume. -/
 def BalancedInf : Prop :=
-  ZLattice.covolume (Submodule.span ℤ (Set.range E.v)) =
-    ZLattice.covolume (Submodule.span ℤ (Set.range
-      (scaleBasis E.w (Real.sqrt E.scale) (Real.sqrt_pos.mpr E.scale_pos).ne')))
+  ZLattice.covolume E.Lz =
+    ZLattice.covolume (scaleLattice E.L'z (Real.sqrt E.scale) (Real.sqrt_pos.mpr E.scale_pos).ne')
 
 /-- **Covolume balance is `degChangeInf = 0`.** -/
 theorem balancedInf_iff : E.BalancedInf ↔ degChangeInf E.toLegModification (Fintype.card ι) E.scale = 0 := by
-  rw [degChangeInf_eq_log_covolume E.toLegModification E.v E.w E.L_eq E.L'_eq E.le E.scale E.scale_pos, sub_eq_zero]
+  rw [E.degChangeInf_eq_covolume, sub_eq_zero]
   constructor
   · intro h
     rw [BalancedInf] at h
     rw [h]
   · intro h
-    exact Real.log_injOn_pos (Set.mem_Ioi.mpr (ZLattice.covolume_pos (Submodule.span ℤ (Set.range E.v))))
-      (Set.mem_Ioi.mpr (ZLattice.covolume_pos (Submodule.span ℤ (Set.range
-        (scaleBasis E.w (Real.sqrt E.scale) (Real.sqrt_pos.mpr E.scale_pos).ne'))))) h
+    exact Real.log_injOn_pos (Set.mem_Ioi.mpr (ZLattice.covolume_pos E.Lz))
+      (Set.mem_Ioi.mpr (ZLattice.covolume_pos
+        (scaleLattice E.L'z (Real.sqrt E.scale) (Real.sqrt_pos.mpr E.scale_pos).ne'))) h
 
 end InfModification
 
-/-- **An absolute shtuka with `∞` as a leg.** A modification of real lattices with one finite leg, balanced with `∞` as a
-leg, with the moduli, class map, count and Frobenius equation of `RH.AbsoluteShtuka.AbsShtuka`. -/
+/-- **An absolute shtuka with `∞` as a leg.** A modification of lattices of `ℝ^ι` with one finite leg, balanced with `∞`
+as a leg, with the moduli, class map, count and Frobenius equation of `RH.AbsoluteShtuka.AbsShtuka`. -/
 structure AbsShtukaInf (ι : Type*) [Fintype ι] [DecidableEq ι] extends InfModification ι where
   leg : ℕ
   legs_eq : legs = {leg}
-  balancedInf : ZLattice.covolume (Submodule.span ℤ (Set.range v)) =
-    ZLattice.covolume (Submodule.span ℤ (Set.range
-      (scaleBasis w (Real.sqrt scale) (Real.sqrt_pos.mpr scale_pos).ne')))
+  balancedInf : toInfModification.BalancedInf
   moduli : RH.AbsoluteShtuka.LegModuli
   cls : AddSubgroup (ι → ℝ) → moduli.X
   counted : 0 < moduli.hecke leg (cls L) (cls L')
@@ -239,12 +335,11 @@ def cdInfMod (ha : a < 0) (hb : b < 0) (v : Fin 4 → ℍ[ℚ, a, b]) (hv : (coo
   up_legs := by
     rw [inf_eq_right.mpr (Submodule.toAddSubgroup_mono (cd_le ha hb v hv γ _ hγv)), AddSubgroup.relIndex_self]
     simp
-  v := realBasis ha hb v hv
-  w := realBasis ha hb (fun i => γ * v i)
-    (det_coordMatrix_mulLeft_ne_zero v hv γ (by rw [hq]; exact_mod_cast hp.out.ne_zero))
+  Lz := Submodule.span ℤ (Set.range (realBasis ha hb v hv))
+  L'z := Submodule.span ℤ (Set.range (realBasis ha hb (fun i => γ * v i)
+    (det_coordMatrix_mulLeft_ne_zero v hv γ (by rw [hq]; exact_mod_cast hp.out.ne_zero))))
   L_eq := rfl
   L'_eq := rfl
-  le := cd_le ha hb v hv γ _ hγv
   scale := (q : ℝ)⁻¹
   scale_pos := inv_pos.mpr (by exact_mod_cast hp.out.pos)
 
@@ -265,7 +360,7 @@ theorem cdInfMod_balancedInf (ha : a < 0) (hb : b < 0) (v : Fin 4 → ℍ[ℚ, a
     (γ : ℍ[ℚ, a, b]) (hγv : ∀ i, γ * v i ∈ Submodule.span ℤ (Set.range v)) (q : ℕ) [hp : Fact q.Prime]
     (hq : nrd γ = q) : (cdInfMod ha hb v hv γ hγv q hq).BalancedInf := by
   dsimp only [InfModification.BalancedInf, cdInfMod]
-  rw [covolume_scaleBasis, covolume_realBasis_mulLeft ha hb v γ hv, hq]
+  rw [covolume_scaleLattice, covolume_realBasis_mulLeft ha hb v γ hv, hq]
   have hqpos : (0 : ℝ) < q := by exact_mod_cast hp.out.pos
   have h4 : |Real.sqrt ((q : ℝ)⁻¹)| ^ Fintype.card (Fin 4) = ((q : ℝ) ^ 2)⁻¹ := by
     rw [abs_of_pos (Real.sqrt_pos.mpr (inv_pos.mpr hqpos)), Fintype.card_fin, show (4 : ℕ) = 2 * 2 from rfl,
@@ -388,5 +483,192 @@ theorem cd_inf_two : ∃ γ : (ℍ[ℚ, -1, -1])ˣ, nrd (γ : ℍ[ℚ, -1, -1]) 
   exact ⟨γ, hγ, exists_cdInfMod (by norm_num) (by norm_num) vHurwitz hmax.isOrder 2 γ (by rw [hγ]; norm_num) h⟩
 
 end ClassNumberOne
+
+section E8Inf
+
+open RH.AbsoluteShtuka
+
+variable {V W : Type*} [AddCommGroup V] [AddCommGroup W]
+
+theorem relIndex_map_inf_left (H K : AddSubgroup V) (f : V →+ W) (hf : Function.Injective f) :
+    (H.map f ⊓ K.map f).relIndex (H.map f) = (H ⊓ K).relIndex H := by
+  rw [← AddSubgroup.map_inf_eq H K f hf, AddSubgroup.relIndex_map_map_of_injective _ _ hf]
+
+theorem relIndex_map_inf_right (H K : AddSubgroup V) (f : V →+ W) (hf : Function.Injective f) :
+    (H.map f ⊓ K.map f).relIndex (K.map f) = (H ⊓ K).relIndex K := by
+  rw [← AddSubgroup.map_inf_eq H K f hf, AddSubgroup.relIndex_map_map_of_injective _ _ hf]
+
+/-- **A modification read through an injective additive map**: the images of `L` and `L'`, the same legs; the indices
+are unchanged (`mapLeg_down`, `mapLeg_up`). -/
+def mapLeg (E : LegModification V) (f : V →+ W) (hf : Function.Injective f) : LegModification W where
+  L := E.L.map f
+  L' := E.L'.map f
+  legs := E.legs
+  legs_prime := E.legs_prime
+  down_ne_zero := by rw [relIndex_map_inf_left E.L E.L' f hf]; exact E.down_ne_zero
+  up_ne_zero := by rw [relIndex_map_inf_right E.L E.L' f hf]; exact E.up_ne_zero
+  down_legs := by rw [relIndex_map_inf_left E.L E.L' f hf]; exact E.down_legs
+  up_legs := by rw [relIndex_map_inf_right E.L E.L' f hf]; exact E.up_legs
+
+theorem mapLeg_down (E : LegModification V) (f : V →+ W) (hf : Function.Injective f) :
+    (mapLeg E f hf).down = E.down :=
+  relIndex_map_inf_left E.L E.L' f hf
+
+theorem mapLeg_up (E : LegModification V) (f : V →+ W) (hf : Function.Injective f) :
+    (mapLeg E f hf).up = E.up :=
+  relIndex_map_inf_right E.L E.L' f hf
+
+/-- `ℚⁿ → ℝⁿ`. -/
+def castR (n : ℕ) : (Fin n → ℚ) →+ (Fin n → ℝ) := AddMonoidHom.compLeft (Rat.castHom ℝ).toAddMonoidHom (Fin n)
+
+theorem castR_apply (n : ℕ) (x : Fin n → ℚ) (i : Fin n) : castR n x i = (x i : ℝ) := rfl
+
+theorem castR_injective (n : ℕ) : Function.Injective (castR n) := fun x y h => funext fun i => by
+  have := congrFun h i
+  rw [castR_apply, castR_apply] at this
+  exact_mod_cast this
+
+/-- **The real lattice** of a subgroup of `ℚⁿ`: its image in `ℝⁿ`. -/
+def realLat (n : ℕ) (H : AddSubgroup (Fin n → ℚ)) : Submodule ℤ (Fin n → ℝ) :=
+  AddSubgroup.toIntSubmodule (H.map (castR n))
+
+theorem mem_realLat {n : ℕ} {H : AddSubgroup (Fin n → ℚ)} {x : Fin n → ℝ} :
+    x ∈ realLat n H ↔ ∃ y ∈ H, castR n y = x := by
+  rw [realLat, ← SetLike.mem_coe, AddSubgroup.coe_toIntSubmodule, SetLike.mem_coe, AddSubgroup.mem_map]
+
+/-- **Discrete**: a subgroup of `ℝⁿ` whose coordinates lie in `N⁻¹ℤ` sits in the lattice `N⁻¹ℤⁿ`. -/
+theorem discreteTopology_of_int (n N : ℕ) (hN : 0 < N) (H : Submodule ℤ (Fin n → ℝ))
+    (h : ∀ x ∈ H, ∃ z : Fin n → ℤ, ∀ i, (N : ℝ) * x i = z i) : DiscreteTopology H := by
+  have hN0 : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
+  have hN' : ((N : ℝ)⁻¹) ≠ 0 := inv_ne_zero hN0
+  let b := scaleBasis (Pi.basisFun ℝ (Fin n)) (N : ℝ)⁻¹ hN'
+  refine DiscreteTopology.of_subset (inferInstance : DiscreteTopology (Submodule.span ℤ (Set.range b))) ?_
+  intro x hx
+  obtain ⟨z, hz⟩ := h x hx
+  have hx' : x = ∑ i, z i • b i := by
+    funext j
+    have hj : x j = (z j : ℝ) * (N : ℝ)⁻¹ := by
+      rw [← hz j]
+      field_simp
+    rw [hj, Finset.sum_apply]
+    simp [b, scaleBasis_apply, Pi.single_apply, zsmul_eq_mul]
+  rw [SetLike.mem_coe, hx']
+  exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
+
+/-- **Spanning**: a subgroup of `ℝⁿ` containing a fixed nonzero multiple of each basis vector spans. -/
+theorem span_top_of_smul_single (n : ℕ) (H : Submodule ℤ (Fin n → ℝ)) (c : ℝ) (hc : c ≠ 0)
+    (h : ∀ i, c • (Pi.single i 1 : Fin n → ℝ) ∈ H) : Submodule.span ℝ (H : Set (Fin n → ℝ)) = ⊤ := by
+  rw [eq_top_iff, ← (Pi.basisFun ℝ (Fin n)).span_eq, Submodule.span_le]
+  rintro _ ⟨i, rfl⟩
+  have e : (Pi.basisFun ℝ (Fin n)) i = c⁻¹ • (c • (Pi.single i 1 : Fin n → ℝ)) := by
+    rw [smul_smul, inv_mul_cancel₀ hc, one_smul, Pi.basisFun_apply]
+  rw [SetLike.mem_coe, e]
+  exact Submodule.smul_mem _ _ (Submodule.subset_span (h i))
+
+theorem e8_disc (p : ℕ) (hp : p.Prime) : DiscreteTopology (realLat 8 (e8Kneser p hp).L) := by
+  refine discreteTopology_of_int 8 1 one_pos _ fun x hx => ?_
+  obtain ⟨y, hy, rfl⟩ := mem_realLat.mp hx
+  obtain ⟨u, -, rfl⟩ := AddSubgroup.mem_map.mp hy
+  exact ⟨u, fun i => by simp [castR_apply, castVec]⟩
+
+theorem e8_span (p : ℕ) (hp : p.Prime) :
+    Submodule.span ℝ ((realLat 8 (e8Kneser p hp).L : Submodule ℤ (Fin 8 → ℝ)) : Set (Fin 8 → ℝ)) = ⊤ := by
+  refine span_top_of_smul_single 8 _ 2 two_ne_zero fun i => mem_realLat.mpr
+    ⟨castVec 8 ((2 : ℤ) • Pi.single i 1), ⟨_, two_smul_mem_cA _, rfl⟩, ?_⟩
+  funext j
+  rw [castR_apply]
+  by_cases hij : j = i
+  · subst hij
+    simp [castVec]
+  · simp [castVec, hij]
+
+theorem e8_zlat (p : ℕ) (hp : p.Prime) :
+    @IsZLattice ℝ _ _ _ _ (realLat 8 (e8Kneser p hp).L) (e8_disc p hp) :=
+  @IsZLattice.mk ℝ _ _ _ _ _ (e8_disc p hp) (e8_span p hp)
+
+theorem e8_disc' (p : ℕ) (hp : p.Prime) : DiscreteTopology (realLat 8 (e8Kneser p hp).L') := by
+  refine discreteTopology_of_int 8 p hp.pos _ fun x hx => ?_
+  obtain ⟨y, hy, rfl⟩ := mem_realLat.mp hx
+  obtain ⟨m, hm, k, rfl⟩ := ((e8Kneser p hp).mem_L'_iff).mp hy
+  obtain ⟨um, -, rfl⟩ := AddSubgroup.mem_map.mp ((e8Kneser p hp).M_le_L hm)
+  refine ⟨(p : ℤ) • um + k • e8V p, fun i => ?_⟩
+  have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
+  have hw : (e8Kneser p hp).w = (p : ℚ)⁻¹ • castVec 8 (e8V p) := rfl
+  have key : (p : ℚ) * (castVec 8 um + k • (e8Kneser p hp).w) i = ((p * um i + k * e8V p i : ℤ) : ℚ) := by
+    rw [hw, Pi.add_apply, Pi.smul_apply, Pi.smul_apply]
+    simp only [castVec, AddMonoidHom.compLeft_apply, Function.comp_apply, Int.coe_castAddHom, smul_eq_mul,
+      zsmul_eq_mul]
+    push_cast
+    field_simp
+  have hz : ((((p : ℤ) • um + k • e8V p) i : ℤ) : ℝ) = (((p * um i + k * e8V p i : ℤ) : ℚ) : ℝ) := by
+    simp
+  rw [castR_apply, hz, ← key]
+  push_cast
+  ring
+
+theorem e8_relIndex (p : ℕ) (hp : p.Prime) :
+    ((realLat 8 (e8Kneser p hp).L).toAddSubgroup ⊓ (realLat 8 (e8Kneser p hp).L').toAddSubgroup).relIndex
+      (realLat 8 (e8Kneser p hp).L).toAddSubgroup = p := by
+  rw [realLat, realLat, AddSubgroup.toIntSubmodule_toAddSubgroup, AddSubgroup.toIntSubmodule_toAddSubgroup,
+    relIndex_map_inf_left _ _ _ (castR_injective 8)]
+  exact (e8Kneser p hp).down_eq
+
+theorem e8_zlat' (p : ℕ) (hp : p.Prime) :
+    @IsZLattice ℝ _ _ _ _ (realLat 8 (e8Kneser p hp).L') (e8_disc' p hp) := by
+  refine @IsZLattice.mk ℝ _ _ _ _ _ (e8_disc' p hp) ?_
+  have h := span_inf_eq_top (realLat 8 (e8Kneser p hp).L) (realLat 8 (e8Kneser p hp).L') (e8_span p hp)
+    (by rw [e8_relIndex]; exact hp.ne_zero)
+  rw [eq_top_iff, ← h]
+  exact Submodule.span_mono fun _ hx => (Submodule.mem_inf.mp hx).2
+
+/-- **E8's Kneser step at `p`, with `∞` as a leg**: the lattices `E8` and its `p`-neighbour read in `ℝ⁸`, the leg `p`,
+scale `1`. -/
+noncomputable def e8InfMod (p : ℕ) (hp : p.Prime) : InfModification (Fin 8) where
+  toLegModification := mapLeg (e8Kneser p hp).toLegModification (castR 8) (castR_injective 8)
+  Lz := realLat 8 (e8Kneser p hp).L
+  L'z := realLat 8 (e8Kneser p hp).L'
+  discL := e8_disc p hp
+  zlatL := e8_zlat p hp
+  discL' := e8_disc' p hp
+  zlatL' := e8_zlat' p hp
+  L_eq := (AddSubgroup.toIntSubmodule_toAddSubgroup _).symm
+  L'_eq := (AddSubgroup.toIntSubmodule_toAddSubgroup _).symm
+  scale := 1
+  scale_pos := one_pos
+
+theorem e8InfMod_down_up (p : ℕ) (hp : p.Prime) : (e8InfMod p hp).down = p ∧ (e8InfMod p hp).up = p := by
+  obtain ⟨-, hd, hu, -⟩ := (e8Kneser p hp).kneser_shtuka
+  exact ⟨(mapLeg_down (e8Kneser p hp).toLegModification (castR 8) (castR_injective 8)).trans hd,
+    (mapLeg_up (e8Kneser p hp).toLegModification (castR 8) (castR_injective 8)).trans hu⟩
+
+/-- **Balanced with `∞` as a leg, at scale `1`**: `E8` and its neighbour have the same covolume (both indices are `p`). -/
+theorem e8InfMod_balancedInf (p : ℕ) (hp : p.Prime) : (e8InfMod p hp).BalancedInf := by
+  rw [InfModification.balancedInf_iff, degChangeInf, RH.AbsoluteShtuka.LegModification.degChange]
+  obtain ⟨hd, hu⟩ := e8InfMod_down_up p hp
+  have hs : (e8InfMod p hp).scale = 1 := rfl
+  rw [hd, hu, hs, Real.log_one]
+  ring
+
+/-- **E8 at `p` is an absolute shtuka with `∞` as a leg, with no hypothesis**: Kneser's step read in `ℝ⁸`, balanced at
+`∞` at scale `1`, with the genus of rank 8 (one class, `e8Neighbours p` neighbours) as the moduli and its Frobenius
+equation `globalHolonomy_rank8`. -/
+noncomputable def e8ShtukaInf (p : ℕ) (hp : p.Prime) : AbsShtukaInf (Fin 8) where
+  toInfModification := e8InfMod p hp
+  leg := p
+  legs_eq := rfl
+  balancedInf := e8InfMod_balancedInf p hp
+  moduli := ofGenus RH.GluedGenus.rank8
+  cls _ := (0 : Fin 1)
+  counted := e8Neighbours_pos p
+  frobenius := RH.GluedGenus.globalHolonomy_rank8
+
+/-- `e8ShtukaInf` is balanced both ways: at the finite leg (`down = up = p`) and with `∞` as a leg. -/
+theorem e8ShtukaInf_balanced (p : ℕ) (hp : p.Prime) :
+    (e8ShtukaInf p hp).Balanced ∧ degChangeInf (e8ShtukaInf p hp).toLegModification 8 1 = 0 := by
+  obtain ⟨hd, hu⟩ := e8InfMod_down_up p hp
+  refine ⟨(RH.AbsoluteShtuka.LegModification.balanced_iff _).mpr (hd.trans hu.symm), ?_⟩
+  exact (e8ShtukaInf p hp).degChangeInf_eq_zero
+
+end E8Inf
 
 end RH.CdBalance
