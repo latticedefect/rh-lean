@@ -112,7 +112,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .fig{margin:0;min-width:0}
 .fig svg{display:block;width:100%;height:auto;overflow:visible}
 .fig h4{margin:0 0 2px;font-size:13.5px;font-weight:500;color:var(--ink)}
-.fig .fc{font-size:12px;color:var(--muted);margin:0 0 6px}
+.fig .fc,p.fc{font-size:12px;color:var(--muted);margin:0 0 6px}
 .g-hole{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px 40px}
 .g-hole .r2{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;grid-column:1/-1}
 .g-2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px 40px;align-items:start}
@@ -169,6 +169,123 @@ svg .wire{stroke:var(--line);stroke-width:1}
 canvas#treeC{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;aspect-ratio:1/1}
 
 @media (max-width:760px){input[type=range]{width:min(170px,42vw)} .ctl output{min-width:0} .controls{gap:12px 24px}}
+
+/* ---------- status legend (every claim) ---------- */
+:root{--st-p:#5fd39a;--st-v:#8fb0ff;--st-i:#e6b35a;--st-o:#ff7aa6}
+.st{display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1 var(--sans);letter-spacing:.01em;padding:3px 9px 3px 7px;border-radius:999px;
+  border:1px solid color-mix(in srgb,currentColor 50%,transparent);white-space:nowrap;vertical-align:1px;cursor:help;background:color-mix(in srgb,currentColor 6%,transparent)}
+.st::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;box-sizing:border-box}
+.st-p{color:var(--st-p)} .st-v{color:var(--st-v)} .st-v::before{border-radius:1px;transform:rotate(45deg) scale(.84)}
+.st-i{color:var(--st-i)} .st-i::before{background:transparent;box-shadow:inset 0 0 0 1.6px currentColor}
+.st-o{color:var(--st-o)} .st-o::before{background:transparent;border:1.4px dashed currentColor;width:9px;height:9px}
+.stline{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+#tip code.ln{display:inline-block;font-size:11px;color:var(--accent);margin-top:2px}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 26px;margin:6px 0 22px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0))}
+.legend .li{font-size:12.5px;line-height:1.45;color:var(--muted)} .legend .li .st{margin-bottom:6px}
+.legend .foot{grid-column:1/-1;font-size:12px;color:var(--faint);border-top:1px solid var(--grid);padding-top:8px}
+@media (max-width:980px){.legend{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.legend{grid-template-columns:1fr}}
+
+/* ---------- the synthesis (hero) ---------- */
+.kicker{display:inline-flex;gap:10px;align-items:center;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--photon-hi);margin:0 0 12px;
+  padding:4px 12px 4px 10px;border:1px solid rgba(242,196,108,.35);border-radius:999px;background:rgba(242,196,108,.05)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--photon-hi);box-shadow:0 0 10px var(--photon-hi)}
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:24px 34px;align-items:start}
+@media (max-width:1140px){.hero2{grid-template-columns:1fr}}
+.hero-fig{position:relative;border-radius:18px;background:radial-gradient(ellipse 60% 55% at 56% 34%,rgba(143,118,240,.10),rgba(12,16,32,0) 70%),radial-gradient(ellipse 80% 40% at 50% 92%,rgba(200,144,42,.06),rgba(12,16,32,0) 70%)}
+.hero-fig svg{cursor:default}
+.feq{border-left:1px solid var(--line);padding:2px 0 4px 26px}
+@media (max-width:1140px){.feq{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}}
+.feq h3,.acard h3{display:flex;align-items:center;gap:10px}
+.nbadge{display:inline-grid;place-items:center;width:22px;height:22px;flex:none;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font:600 12px/1 var(--sans)}
+.feq .lead{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.fr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;padding:9px 0;border-top:1px solid var(--grid);font-size:13px;line-height:1.45}
+.fr .k{font-family:var(--serif);font-size:15px;color:var(--ink)} .fr .k small{display:block;font-family:var(--sans);font-size:11px;color:var(--faint)}
+.fr .v .st{margin:0 4px 3px 0}
+.fr .v{color:var(--muted)} .fr .v b{font-weight:500;color:var(--ink)}
+.openlist{margin:16px 0 0;padding:12px 14px;border:1px dashed rgba(255,122,166,.4);border-radius:12px;font-size:13px;color:var(--muted)}
+.openlist ul{margin:6px 0 0;padding-left:18px} .openlist li{margin:2px 0}
+.anat{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px;margin-top:24px}
+.acard{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 16px 13px;background:linear-gradient(180deg,rgba(22,29,56,.72),rgba(17,23,44,.25))}
+.acard h3{font-size:18px;margin:0}
+.acard p{font-size:13px;line-height:1.5;color:var(--muted);margin:7px 0 9px}
+.acard p b{font-weight:500;color:var(--ink)}
+.acard .chips2{display:flex;flex-wrap:wrap;gap:5px}
+.acard .see{font-size:12px;margin-top:9px;color:var(--faint)} .acard .see a{margin-right:8px}
+details.checks{margin:20px 0 0;font-size:12.5px;color:var(--muted)}
+details.checks summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.checks summary::-webkit-details-marker{display:none}
+.ckbadge{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;border:1px solid rgba(95,211,154,.5);color:var(--st-p);font-weight:500}
+.ckbadge::before{content:'✓'} .ckbadge.bad{border-color:var(--gap);color:var(--gap-hi)} .ckbadge.bad::before{content:'✗'}
+.ckbadge.run{border-color:var(--faint);color:var(--muted)} .ckbadge.run::before{content:'…'}
+.ckgrid{columns:3 300px;column-gap:30px;margin-top:12px}
+.ckgrid h5{font:500 12px var(--sans);color:var(--ink);margin:10px 0 4px;break-after:avoid}
+.ck{break-inside:avoid;display:flex;gap:7px;padding:1.5px 0;line-height:1.4}
+.ck b{color:var(--st-p);font-weight:500} .ck.bad b{color:var(--gap-hi)}
+
+/* ---------- new panels ---------- */
+.sub-h{font-size:22px;margin:34px 0 4px}
+.g-lad{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px 40px;margin-top:22px;align-items:start}
+.g-tur{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px 40px;align-items:start}
+.g-walsh{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px 34px;margin-top:22px;align-items:start}
+.g-klo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.1fr);gap:22px 32px;align-items:start}
+.g-jb{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px 40px;align-items:start}
+.g-frey{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 40px;align-items:start}
+.g-inv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 30px}
+.g-abc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px 44px;align-items:start}
+@media (max-width:1080px){.g-klo{grid-template-columns:1fr 1fr} .g-klo>:last-child{grid-column:1/-1}}
+@media (max-width:980px){.g-lad,.g-tur,.g-walsh,.g-jb,.g-frey,.g-abc,.g-klo{grid-template-columns:1fr} .g-inv{grid-template-columns:1fr}}
+table.stair{border-collapse:separate;border-spacing:3px;width:100%;font-size:12px}
+table.stair th{font-weight:500;color:var(--faint);text-align:right;padding:0 7px 2px;font-size:11.5px}
+table.stair th:first-child{text-align:left}
+table.stair td{background:var(--soft);border-radius:6px;padding:5px 8px;text-align:right;font-family:var(--serif);font-size:13.5px;white-space:nowrap;color:var(--ink)}
+table.stair td.lb{background:transparent;text-align:left;font-family:var(--sans);font-size:12px;color:var(--muted);white-space:normal;line-height:1.3;padding-left:0}
+table.stair td.lb b{display:block;font-weight:500;color:var(--ink);font-size:12.5px}
+table.stair td.del{background:repeating-linear-gradient(135deg,rgba(224,80,138,.13) 0 3px,transparent 3px 7px);box-shadow:inset 0 0 0 1px rgba(224,80,138,.35);color:var(--gap-hi);text-align:center;font-family:var(--sans);font-size:11px}
+table.stair td.first{box-shadow:inset 0 0 0 1px var(--matter),0 0 14px rgba(32,164,196,.18);color:var(--matter-hi)}
+table.stair td.root{box-shadow:inset 0 0 0 1px var(--photon);color:var(--photon-hi)}
+table.stair tr.ghost td:not(.lb){opacity:.78}
+table.tw{border-collapse:collapse;width:100%;font-size:12.5px}
+table.tw th{font-weight:500;color:var(--muted);text-align:right;border-bottom:1px solid var(--line);padding:4px 6px}
+table.tw th:first-child,table.tw td:first-child{text-align:left}
+table.tw td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--grid);font-family:var(--serif);font-size:13.5px}
+table.tw td.y{color:var(--st-p)} table.tw td.n{color:var(--faint)}
+table.tw tr.on td{background:rgba(169,192,255,.07)}
+table.tw tr.gold td:first-child{color:var(--leech-hi)}
+.design{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px}
+.design .big{font-family:var(--serif);font-size:34px;line-height:1;color:var(--ink);margin-right:6px;transition:color .25s}
+.design .big.five{color:var(--leech-hi);text-shadow:0 0 18px rgba(143,118,240,.6)}
+.pill{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.ok{border-color:rgba(95,211,154,.55);color:var(--st-p)} .pill.no{border-color:rgba(224,80,138,.45);color:var(--gap-hi)}
+canvas#jbC{display:block;width:100%;max-width:600px;margin:0 auto;aspect-ratio:1/1;height:auto;cursor:grab;touch-action:none;border-radius:16px;
+  background:radial-gradient(circle at 50% 46%,rgba(143,118,240,.10),rgba(12,16,32,0) 62%)}
+canvas#jbC:active{cursor:grabbing}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+.pcell{display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--line);border-radius:10px;background:transparent;padding:4px 2px 4px;cursor:pointer;color:var(--muted);font:inherit;font-size:11.5px;line-height:1.25}
+.pcell:hover{border-color:var(--faint);color:var(--ink)}
+.pcell b{font-family:var(--serif);font-weight:400;font-size:14px;color:var(--ink)}
+.pcell.bad{border-color:rgba(200,144,42,.55);background:rgba(200,144,42,.05)}
+.pcell.two{opacity:.55}
+.pcell[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 0 16px rgba(169,192,255,.18)}
+.num-in{width:128px;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:3px 8px;font:inherit;font-size:13px}
+.num-in:focus{outline:none;border-color:var(--accent)}
+#freyErr{color:var(--gap-hi)}
+.ledger{display:flex;flex-direction:column}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+.lrow:first-child{border-top:0;padding-top:2px}
+.lrow h4{margin:0;font:500 14px var(--sans);color:var(--ink)}
+.lrow .f{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.45}
+.lrow .d{font-size:12.5px;color:var(--muted);line-height:1.5}
+.lrow .s{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+header.top nav a[aria-current="true"]{color:var(--ink);background:var(--soft)}
+@media (max-width:1420px){header.top .ttl{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .spin{animation:spin 260s linear infinite;transform-box:view-box}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .pulse{animation:pulse 3.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+}
 @media (prefers-reduced-motion:no-preference){
   .rung.enter,.step.enter{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
   @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -190,24 +307,165 @@ canvas#treeC{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;
   <a class="home" href="index.html">rh-lean viewer</a>
   <span class="ttl">The shtuka, geometrically</span>
   <nav aria-label="Panels">
-    <a href="#ladder">Ladder</a><a href="#hole">Black hole</a><a href="#ads">Horizon</a><a href="#tree">Tree</a><a href="#lucas">Lucas</a><a href="#codes">Codes</a><a href="#mass">Mass law</a>
+    <a href="#shtuka">Shtuka</a><a href="#ladder">Ladder</a><a href="#ladders">Three ladders</a><a href="#turyn">Turyn</a><a href="#twist">Twist</a><a href="#jitterbug">Jitterbug</a><a href="#hole">Black hole</a><a href="#frey">Frey</a><a href="#abc">abc</a><a href="#ads">Horizon</a><a href="#tree">Tree</a><a href="#lucas">Lucas</a><a href="#codes">Codes</a><a href="#mass">Mass law</a>
   </nav>
 </header>
 
 <main>
-<section id="ladder" class="hero">
+<section id="shtuka" class="hero">
+  <p class="kicker"><i></i>The record's current reading, 14 December 2026: a picture to test, not a theorem</p>
   <h1>The shtuka, geometrically</h1>
-  <p class="lede">One object at every dimension 8k and every prime p: the genus of even unimodular lattices of rank 8k, glued at p. Each rung is one dimension. Pick a rung to read its numbers.</p>
-  <div class="hero-grid">
+  <p class="lede">What the shtuka likely is, put together from what the tree proved today: a lattice with legs at the places of ℚ, a Frobenius equation, Frobenius pairs that turn at good primes and stretch at bad ones, and rungs built from one tensor and one twist. Every claim carries its status. Hover a status to see its Lean name.</p>
+  <div class="legend" id="legend"></div>
+  <div class="hero2">
+    <figure class="fig hero-fig">
+      <svg id="heroS" viewBox="0 0 820 650" role="img" aria-label="The candidate shtuka: the E8 lattice with one leg to each place of Q"></svg>
+      <p class="cap" id="heroCap"></p>
+    </figure>
+    <aside class="feq" id="feq" aria-label="The Frobenius equation and what is open"></aside>
+  </div>
+  <div class="anat" id="anat"></div>
+  <details class="checks" id="checks"><summary></summary><div class="ckgrid"></div></details>
+</section>
+
+<section id="ladder">
+  <h2>The ladder of genera</h2>
+  <p class="cap">One object at every dimension 8k and every prime p: the genus of even unimodular lattices of rank 8k, glued at p. Each rung is one dimension. Pick a rung to read its numbers.</p>
+  <div class="stline" id="st-ladder"></div>
+  <div class="hero-grid" style="margin-top:18px">
     <div class="ladder" id="ladderRows"></div>
     <aside class="card" id="card" aria-live="polite"></aside>
   </div>
-  <p class="cap src">Discs: the classes of each genus, area proportional to the mass weight 1/|Aut|, normalised per rung (classes too small to draw are shown as points). Bit grids: generator rows of the code whose Construction A gives a class (filled = 1); hover a grid to see its class. Orders of Aut from <code>RH.ShtukaMassLaw.aut16</code> and <code>RH.Rank24Ladder.niemeier</code> (Conway–Sloane, cited there); code rows from <code>RH.CodeLadder</code> (<code>hamMask</code>, <code>d16Mask</code>, <code>golayMask</code>) and <code>RH.OpenAIERH.Tensor</code> (<code>rmMasksF</code>, <code>qrBasisF</code>). Lean: <code>RH.ShtukaFamily</code>, <code>RH.CodeLadder</code>, <code>RH.ShtukaRungs.rank32_rung_on_genus</code>, <code>RH.ShtukaMassLaw</code>.</p>
+  <p class="cap src">Discs: the classes of each genus, area proportional to the mass weight 1/|Aut|, normalised per rung (classes too small to draw are shown as points). Bit grids: generator rows of the code whose Construction A gives a class (filled = 1); hover a grid to see its class. Orders of Aut from <code>RH.ShtukaMassLaw.aut16</code> and <code>RH.Rank24Ladder.niemeier</code> (Conway–Sloane, cited there); code rows from <code>RH.CodeLadder</code> (<code>hamMask</code>, <code>d16Mask</code>, <code>golayMask</code>) and <code>RH.OpenAIERH.Tensor</code> (<code>rmMasksF</code>, <code>qrBasisF</code>). Lean: <code>RH.ShtukaFamily</code>, <code>RH.CodeLadder</code>, <code>RH.ShtukaRungs.rank32_rung_on_genus</code>, <code>RH.ShtukaMassLaw</code>; new on 14 December: <code>RH.ShtukaThree</code> (rank 24), <code>RH.AbsoluteShtuka.e8Shtuka</code> (rank 8), <code>RH.LeechLattice</code>.</p>
+</section>
+
+<section id="ladders">
+  <h2>Three ladders and the Δ-step</h2>
+  <p class="cap">Three families of codes give even unimodular lattices by Construction A: blocks of Hamming at every rank 8k, the middle Reed–Muller code at every rank 2<sup>2r+1</sup>, and the extended quadratic-residue code at rank p + 1 for every prime p ≡ 7 mod 8. Going down, the same tensor gives ℤ, ℤ², D₄, E₈. Going up, every 24 dimensions one more Δ deletes one more shell.</p>
+  <div class="stline" id="st-ladders"></div>
+  <figure class="fig" style="margin-top:16px">
+    <h4>The rungs, rank 8 to 256</h4>
+    <p class="fc">Square-root scale in rank. Hover a rung for its code, index and Lean name; the lit columns are where the ladders meet.</p>
+    <svg id="ladS" viewBox="0 0 1200 290" role="img" aria-label="Three ladders of even unimodular lattices"></svg>
+  </figure>
+  <div class="g-lad">
+    <figure class="fig">
+      <h4>Down to one hole</h4>
+      <p class="fc">Minimal vectors of Construction A of RM(1, m), counted here by enumeration and drawn in each lattice's Coxeter plane.</p>
+      <svg id="descS" viewBox="0 0 560 220" role="img" aria-label="Minimal vectors of Z, Z^2, D4, E8"></svg>
+      <dl class="read" id="descRead" style="margin-top:10px"></dl>
+    </figure>
+    <figure class="fig">
+      <h4>Every 24 dimensions one more Δ</h4>
+      <p class="fc">Lattices: the one modular form 1 + O(q<sup>m+1</sup>) of weight 12m, solved here from the basis E₄<sup>3(m−j)</sup>Δ<sup>j</sup>. Column n counts vectors of norm 2n. Hatched cells are the shells the Δs delete.</p>
+      <div id="deltaLat"></div>
+      <p class="fc" style="margin-top:14px">Codes: the one enumerator with A₄ = ⋯ = A<sub>4m</sub> = 0, solved here from W₈<sup>3(m−j)</sup>D<sup>j</sup>. Column w counts words of weight w.</p>
+      <div id="deltaCode"></div>
+    </figure>
+  </div>
+  <h3 class="sub-h">The Leech lattice</h3>
+  <dl class="read" id="leechRead" style="max-width:1080px;margin-top:10px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)"></dl>
+  <p class="cap src">Rungs: <code>RH.PrimeLadder.three_ladders</code>, <code>ladders_meet</code>, <code>qr_evenUnimodular</code>, <code>rung48</code>, <code>rung32_not_isometric</code>; <code>RH.CodeLadder.e8Pow_lattice</code>; <code>RH.CodeDescent.rm_middle_even_unimodular</code>, <code>rung32_both</code>. Descent: <code>RH.CodeDescent.units_tower</code>, <code>lam_index</code>, <code>latDet_eq_one_iff</code>, <code>lam_two_shell</code>, <code>gaussian_units_card</code>. Δ-step: <code>RH.DeltaStep.delta_step</code>, <code>code_extremal_unique</code>, <code>lat_extremal_unique</code>, <code>latExt_one/two/three</code>, <code>extremal48</code>, <code>extremal72</code>, <code>image_q1</code>, <code>golay_vs_leech</code>, <code>image_not_extremal</code>. Leech: <code>RH.LeechLattice.leech_no_roots</code>, <code>leech_shell_two</code>, <code>theta_coeff_two</code>, <code>golayLeech_eq</code>, <code>leech_a1_neighbours</code>. Cited, not in Lean: Gleason; the theta map beyond q¹¹; that the weight-24 and weight-36 extremal forms are theta series of lattices; QR(47)'s minimum distance (Sage in the record, recounted on this page).</p>
+</section>
+
+<section id="turyn">
+  <h2>Turyn: tensors plus one twist</h2>
+  <p class="cap">Hamming is OpenAI's tensor: its words are the rows of the code tensor tpow(hole, 3). Golay is not a tensor power. It is three copies of that code glued by (a + x, b + x, a + b + x), with the x copy relabelled by field inversion on 𝔽₈, a move outside the tensor's symmetries. Without the twist the same glue gives Hamming³.</p>
+  <div class="stline" id="st-turyn"></div>
+  <div class="controls"><div class="ctl">Third copy <span class="seg" id="twSeg"><button data-tw="1" aria-pressed="true">twisted by x ↦ x⁻¹</button><button data-tw="0" aria-pressed="false">untwisted</button></span></div></div>
+  <div class="g-tur">
+    <figure class="fig">
+      <h4>The 12 generator rows, glued</h4>
+      <p class="fc" id="turFc"></p>
+      <svg id="turG" viewBox="0 0 660 300" role="img" aria-label="Turyn generator matrix"></svg>
+    </figure>
+    <figure class="fig">
+      <h4>Weights of all 4096 words</h4>
+      <p class="fc">Counted here over every word; log scale. Ghost bars: the other choice.</p>
+      <svg id="turW" viewBox="0 0 520 260" role="img" aria-label="Weight distribution"></svg>
+      <dl class="read" id="turRead" style="margin-top:8px"></dl>
+    </figure>
+  </div>
+  <div class="g-walsh">
+    <figure class="fig">
+      <h4>The twist on 𝔽₈<sup>×</sup></h4>
+      <p class="fc">αⁱ around the circle, α³ = α + 1. Inversion pairs αⁱ with α⁷⁻ⁱ and fixes 1.</p>
+      <svg id="f8S" viewBox="0 0 300 290" role="img" aria-label="Inversion on F8"></svg>
+    </figure>
+    <figure class="fig">
+      <h4>Code transform of each relabelled row</h4>
+      <p class="fc">OpenAI's walsh of the seven nonconstant rows of the tensor's code after relabelling, at the 8 points of the cube. An affine relabelling keeps one spike of ±8; the inversion spreads every row flat at ±4 on four points.</p>
+      <svg id="walshS" viewBox="0 0 880 300" role="img" aria-label="Walsh spectra"></svg>
+    </figure>
+  </div>
+  <div class="g-tur" style="margin-top:22px">
+    <figure class="fig">
+      <h4>Leech from three E₈s</h4>
+      <p class="fc">The same glue on lattices. A is the Hadamard doubling of E₈, B is A moved by four simple reflections, and A ∩ B = 2E₈. Rows (a, 0, a), (0, b, b), (x, x, x) with a, b in A and x in B.</p>
+      <svg id="l3S" viewBox="0 0 660 250" role="img" aria-label="Three E8 blocks glued"></svg>
+    </figure>
+    <dl class="read" id="l3Read"></dl>
+  </div>
+  <p class="cap src">Lean: <code>RH.Turyn.golay_from_tensor</code>, <code>turyn_eq_golay</code>, <code>turyn_wcount</code>, <code>turyn_minWeight</code>, <code>turyn0_wcount_four</code>, <code>turyn0_eq_ham3</code>, <code>inv8_apn</code>, <code>inter_of_apn</code>, <code>inter_H_piH</code>, <code>inv8_not_affine</code>, <code>walsh_affine</code>, <code>walsh_inv8</code>, <code>leech_from_three_E8</code>, <code>leechT_even</code>, <code>leechT_no_roots</code>, <code>leechT_lattice</code>, <code>latA_inf_latB</code>; OpenAI's <code>CodeTensor.code_eq_tpow</code>. Cited: Conway's theorem (an even unimodular rank-24 lattice with no roots is Leech); the Sage receipt finds the isometry and counts 196560 minimal vectors. Not yet tied: <code>turyn_leech_isometric</code> to <code>RH.LeechLattice</code>.</p>
+</section>
+
+<section id="twist">
+  <h2>The twist across dimensions</h2>
+  <p class="cap">The same inversion on 𝔽<sub>2ⁿ</sub> for n = 3 to 8. Its Walsh transform is the Kloosterman sum, W(u, v) = K(uv), and K(a) is a point count: #E<sub>a</sub>(𝔽<sub>q</sub>) = q + K(a) for E<sub>a</sub>: y² + xy = x³ + a. So the twist's spectrum is a Frobenius trace on the spin circle. The member a = 0 is the node, the Frey collapse.</p>
+  <div class="stline" id="st-twist"></div>
+  <div class="controls"><div class="ctl">Field 𝔽<sub>2ⁿ</sub> <span class="seg" id="nSeg"></span></div></div>
+  <div class="g-klo">
+    <figure class="fig">
+      <h4 id="kloT">Kloosterman spectrum</h4>
+      <p class="fc">Every K(a), a in 𝔽<sub>q</sub>, computed here. Shaded: Weil's window |K − 1| ≤ 2√q.</p>
+      <svg id="kloS" viewBox="0 0 520 270" role="img" aria-label="Kloosterman spectrum"></svg>
+    </figure>
+    <figure class="fig">
+      <h4>On the spin circle</h4>
+      <p class="fc">t = 1 − K(a) = 2√q cos θ for a ≠ 0. The node a = 0 sits on the hyperbola.</p>
+      <svg id="kloC" viewBox="0 0 340 300" role="img" aria-label="Kloosterman angles on the spin circle"></svg>
+    </figure>
+    <div>
+      <table class="tw" id="twTbl"></table>
+      <h4 style="margin:18px 0 4px;font-size:13.5px;font-weight:500">Going up is the Lucas tower (n = 3)</h4>
+      <p class="fc">K over 𝔽<sub>8ᵏ</sub> at a in 𝔽₈, summed directly here, against 1 − V<sub>k</sub>(1 − K₈(a), 8).</p>
+      <table class="tw" id="towTbl"></table>
+    </div>
+  </div>
+  <dl class="read" id="twRead" style="margin-top:18px;max-width:1080px;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)"></dl>
+  <p class="cap src">Lean: <code>RH.TwistLadder.apn_iff</code>, <code>walsh_eq_kloosterman</code>, <code>walsh_eq_code_walsh</code>, <code>curve_count</code>, <code>kloosterman_tower</code>, <code>kloosterman_lucas</code>, <code>kloosterman_rotation</code>, <code>spectrum_3</code>…<code>spectrum_8</code>, <code>walsh_max_3</code>…<code>walsh_max_8</code>, <code>almostBent_3</code>, <code>not_almostBent_4</code>…<code>8</code>, <code>weil_3_to_8</code>, <code>diffUniformity_3_to_8</code>, <code>lucas_tower_1</code>…<code>4</code>, <code>tower_fails_at_zero</code>; <code>RH.FreyCollapse.kloostermanCurve_zero</code>. Cited: the zeta function of E<sub>a</sub> at general n (the input of <code>kloosterman_lucas</code>), Lachaud–Wolfmann's value set beyond n = 8. Sage only: the twisted Turyn code at length 96.</p>
+</section>
+
+<section id="jitterbug">
+  <h2>The jitterbug</h2>
+  <p class="cap">One twist t folds Fuller's jitterbug. The twelve points are the cyclic shifts of (0, ±1, ±t), and eight equilateral triangles ride along at every t. At t = 1 the cuboctahedron, the 12 neighbours of FCC; at t = 1/φ the icosahedron; at t = 0 the octahedron with every vertex twice.</p>
+  <div class="stline" id="st-jb"></div>
+  <div class="controls">
+    <label class="ctl">Twist <input type="range" id="tSlider" min="0" max="1" step="0.001" value="0.618" aria-label="Twist t"><output id="tOut">t = 0.618</output></label>
+    <div class="ctl"><button class="badge" data-t="0">octahedron, t = 0</button><button class="badge" data-t="gold">icosahedron, t = 1/φ</button><button class="badge" data-t="1">cuboctahedron, t = 1</button><button class="badge" id="jbPlay">play the fold</button></div>
+  </div>
+  <div class="g-jb">
+    <figure class="fig">
+      <canvas id="jbC" width="600" height="600" aria-label="The jitterbug in 3D; drag to turn"></canvas>
+      <p class="cap">Drag to turn it. Amber: the eight rigid triangles. Violet dashes: the six mirror pairs (0, 1, ±t) and their shifts, which become edges exactly at t = 1/φ, closing the icosahedron's 30 edges.</p>
+    </figure>
+    <div>
+      <div class="design" id="jbDesign"></div>
+      <figure class="fig">
+        <h4>The degree-4 test, Σx⁴ − 3Σx²y² = 4(t⁴ − 3t² + 1)</h4>
+        <p class="fc">Zero exactly when the 12 points are a 4-design, hence a 5-design: on [0, 1] only at t = 1/φ.</p>
+        <svg id="jbS" viewBox="0 0 440 180" role="img" aria-label="Design defect against t"></svg>
+      </figure>
+      <dl class="read" id="jbRead" style="margin-top:10px"></dl>
+    </div>
+  </div>
+  <p class="cap src">Lean: <code>RH.Jitterbug.isDesign_three</code>, <code>isDesign_five_iff</code>, <code>not_isDesign_six</code>, <code>design_strength</code>, <code>unfold_unique</code>, <code>tri_equilateral</code>, <code>edge_eq_mirror_iff</code>, <code>equiangular_iff</code>, <code>twist_forty_seven</code>, <code>twist_lucas</code>, <code>golden_wick</code>, <code>P_one_eq_D3_min</code>, <code>P_zero</code>, <code>fuller_jitterbug</code>, <code>design_ladder</code>. Cited: the sphere moments that define a design (Delsarte–Goethals–Seidel), the uniqueness of six equiangular lines. Strength on this page: every monomial up to degree 7 averaged over the 12 points against the sphere.</p>
 </section>
 
 <section id="hole">
   <h2>The black hole at a prime</h2>
-  <p class="cap">Gluing once at p is a Hecke step of degree q + 1 with q = p. The photon is a boost; matter is a rotation; the gap is the lag between them. Lean: <code>RH.BoostRotation</code>, <code>RH.KerrCFT</code>, <code>RH.KerrComplexTime</code>, <code>RH.ShtukaRungs</code>.</p>
+  <p class="cap">Gluing once at p is a Hecke step of degree q + 1 with q = p. The photon is a boost; matter is a rotation; the gap is the lag between them. Lean: <code>RH.BoostRotation</code>, <code>RH.KerrCFT</code>, <code>RH.KerrComplexTime</code>, <code>RH.ShtukaRungs</code>. The Frey switch below uses this same unit picture.</p>
+  <div class="stline" id="st-hole"></div>
   <div class="controls">
     <label class="ctl">Prime <input type="range" id="pSlider" min="0" max="10" step="1" value="0" aria-label="Prime p"><output id="pOut">p = 2</output></label>
     <div class="ctl">Rung <span class="seg" id="rungSeg"></span></div>
@@ -239,9 +497,83 @@ canvas#treeC{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;
   <p class="cap src">Matter angles: cos θ = a(p)/(2p<sup>(w−1)/2</sup>) for the weight-w cusp form, a(p) computed here from q-expansions (Δ = q∏(1 − qⁿ)²⁴; E₄Δ, E₆Δ, E₄²Δ, E₄E₆Δ), drawn at q = p. Rank 16 matter is the Δ block (Chenevier–Lannes, cited in <code>RH.ShtukaMassLaw</code>); rank 24 shows the five Eisenstein modes of <code>RH.Rank24Ladder</code>; rank 8 has no matter (<code>RH.ShtukaFamily.rank8_only_photon</code>). Ergosurfaces r = M ± √(M² − a² cos²θ) from <code>RH.KerrComplexTime</code>.</p>
 </section>
 
+<section id="frey">
+  <h2>The Frey switch</h2>
+  <p class="cap">Take a + b = c with a, b coprime and the Frey curve E: y² = x(x − a)(x + b). At a good prime the Frobenius pair (α, p/α) sits on the spin circle |α| = √p and a<sub>p</sub> = 2√p cos θ: a rotation. At an odd prime of abc the curve collapses to a node and the pair is (ε, εp) on the real axis: the vacuum pair, a boost. Every count below is made here, prime by prime.</p>
+  <div class="stline" id="st-frey"></div>
+  <div class="controls">
+    <div class="ctl">Triple <span class="chips" id="freyChips" role="group" aria-label="Preset triples"></span></div>
+    <form class="ctl" id="freyForm" autocomplete="off">or a <input class="num-in" id="fa" inputmode="numeric" aria-label="a"> b <input class="num-in" id="fb" inputmode="numeric" aria-label="b"> <button class="badge" type="submit">use</button> <span id="freyErr" class="sub"></span></form>
+  </div>
+  <div class="eq" id="freyTriple" style="margin:0 0 14px"></div>
+  <div class="g-frey">
+    <figure class="fig">
+      <h4>Every prime below 200 at once</h4>
+      <p class="fc">λ/(2√p) in the unit picture of the black-hole panel. Good primes at (cos θ, ± sin θ) on the circle; odd primes of abc at ε(cosh η, ± sinh η) on the hyperbola, η = ½ log p, the right branch when the node splits.</p>
+      <svg id="freyU" viewBox="0 0 620 400" role="img" aria-label="Frobenius pairs of every prime below 200"></svg>
+      <div class="key" id="freyKey"></div>
+    </figure>
+    <div>
+      <figure class="fig">
+        <h4 id="fdTitle"></h4>
+        <p class="fc">Drawn log-polar: radius log|z| / log √p, so the spin circle |z| = √p has radius 1, ε sits at the centre and εp at radius 2.</p>
+        <svg id="freyD" viewBox="0 0 420 210" role="img" aria-label="The selected prime's Frobenius pair"></svg>
+      </figure>
+      <dl class="read" id="freyRead" style="margin-top:8px"></dl>
+    </div>
+  </div>
+  <figure class="fig" style="margin-top:20px">
+    <h4>Prime by prime: circle or axis</h4>
+    <p class="fc">Each cell: the Frobenius pair at p, log-polar as above, with a<sub>p</sub> = p + 1 − #E(𝔽<sub>p</sub>) counted with the node. Click a prime to read it.</p>
+    <div class="pgrid" id="freyGrid"></div>
+  </figure>
+  <h3 class="sub-h">One move in three places: u ↦ u⁻¹</h3>
+  <div class="g-inv" style="margin-top:12px">
+    <figure class="fig">
+      <h4>Golay's twist on 𝔽₈<sup>×</sup></h4>
+      <svg id="invA" viewBox="0 0 300 270" role="img" aria-label="Inversion on F8"></svg>
+      <p class="fc">x ↦ x⁻¹ pairs αⁱ with α⁷⁻ⁱ. It is the one relabelling Turyn needs, and it lies outside the tensor's affine symmetries.</p>
+    </figure>
+    <figure class="fig">
+      <h4 id="invBt">−P on the node</h4>
+      <svg id="invB" viewBox="0 0 300 270" role="img" aria-label="Inversion on the node"></svg>
+      <p class="fc" id="invBc"></p>
+    </figure>
+    <figure class="fig">
+      <h4>Ver = p/Fr in Hecke</h4>
+      <svg id="invC" viewBox="0 0 300 270" role="img" aria-label="z to p over z"></svg>
+      <p class="fc" id="invCc"></p>
+    </figure>
+  </div>
+  <p class="cap src">Lean: <code>RH.FreyCollapse.frey_switch</code>, <code>card_frey_mod_p</code>, <code>ap_with_node_eq</code>, <code>apOfModel_frey_bad</code>, <code>frey_padic</code>, <code>toUnits</code>, <code>uOf_neg</code>, <code>x_eq_of_uOf</code>, <code>torus_equiv</code>, <code>cayley_eq_tate</code>, <code>tate_inversion</code> (from the FLT tree's <code>TateCurve.pointX_inv</code>, <code>pointY_inv</code>), <code>frobenius_add_verschiebung</code>, <code>axis_verschiebung</code>, <code>split_pair_vacuum</code>; <code>RH.FreyStitch.freyAB_spin_circle</code>, <code>hasse_bound</code>, <code>freyAB_matter</code>, <code>freyAB_trace_dvd_iff</code>; <code>RH.Turyn.inv8_inv8</code>. Cited: the second ℓ-adic eigenvalue εp (Tate's uniformisation). The prime 2 is not treated: the model need not be minimal there.</p>
+</section>
+
+<section id="abc">
+  <h2>abc and the arithmetic</h2>
+  <p class="cap">Four forms of abc now sit in or beside the tree, with different constants and different status, and the Frey curve carries them to Szpiro and down the chain to modularity. Quality q = log c / log rad(abc) of the triples is computed here.</p>
+  <div class="stline" id="st-abc"></div>
+  <div class="g-abc" style="margin-top:16px">
+    <div class="ledger" id="abcLedger"></div>
+    <div>
+      <figure class="fig">
+        <h4>The Frey chain</h4>
+        <p class="fc">From a triple to the end of Fermat. Hover a step for its Lean name.</p>
+        <svg id="chainS" viewBox="0 0 460 520" role="img" aria-label="The Frey chain"></svg>
+      </figure>
+      <figure class="fig" style="margin-top:14px">
+        <h4>Quality of the triples</h4>
+        <p class="fc">log c against log rad(abc) for the ten triples of the Frey receipt; above the line c exceeds rad(abc).</p>
+        <svg id="qualS" viewBox="0 0 460 280" role="img" aria-label="Quality of abc triples"></svg>
+      </figure>
+    </div>
+  </div>
+  <p class="cap src">Lean: <code>RH.AbcRow.conjecture</code> (OpenAI's <code>OAI.NumberTheory.ABC.abc.variants.lt_constant_mul</code>, 508 of 508 modules built on our pin), <code>RH.AbcRow.fermat_catalan</code>, <code>asymptotic_fermat</code>; <code>RH.AbcSubspace.abc_effective_of_subspace</code>, <code>abc_effective_mul</code>, <code>singleBound_eq</code>; <code>RH.AbcFormalConjectures.fc_all</code>; <code>RH.ERHBridge.fc_all</code>; <code>RH.AlpogeVerified.abc_explicit</code>, <code>abc_effective</code>, <code>szpiro_overRationals</code>, <code>cm_form_all</code>; <code>RH.FreyStitch.conductor_freyCurve</code>, <code>freyPackage_szpiro</code>, <code>abc_iff_freySzpiro</code>, <code>serreLevel_frey</code>, <code>cuspForm_Gamma0_two_eq_zero</code>, <code>noLevelTwo</code>, <code>no_freyPackage_of_modularity</code>, <code>freyPackage_p_bounded</code>; <code>RH.AbsoluteShtuka.frey_szpiro_legs</code>. Alpöge's 41: Sutherland's report, 14 December 2026, recorded in <code>RH.AlpogeVerified</code>; the proofs are not in this tree.</p>
+</section>
+
 <section id="ads">
   <h2>The horizon is a Hecke factor</h2>
   <p class="cap">The AdS<sub>d+1</sub> Schwarzschild hole with r₊ = ρR has λ = 4πRT/(d − 2) = qρ + 1/ρ, q = d/(d − 2); its horizon equation is 1 − λρ + qρ² = 0. Lean: <code>RH.HorizonHecke</code>.</p>
+  <div class="stline" id="st-ads"></div>
   <div class="controls">
     <label class="ctl">Boundary dimension <input type="range" id="dSlider" min="3" max="11" step="0.01" value="4" aria-label="Boundary dimension d"><output id="dOut">d = 4</output></label>
     <div class="ctl"><button class="badge" data-d="4">d = 4: q = 2, AdS₅</button><button class="badge" data-d="3">d = 3: q = 3, AdS₄</button></div>
@@ -259,6 +591,7 @@ canvas#treeC{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;
 <section id="tree">
   <h2>The Hecke tree and its trap</h2>
   <p class="cap">The (q + 1)-regular tree with a defect V at the root. A bound state exists exactly when V &gt; 2 sinh η = (q − 1)/√q; its amplitude on sphere r is (e<sup>−ξ</sup>/√q)<sup>r</sup> with V = 2 sinh(η + ξ). Lean: <code>RH.TreeTrapping</code>.</p>
+  <div class="stline" id="st-tree"></div>
   <div class="controls">
     <label class="ctl">Degree <input type="range" id="qSlider" min="2" max="5" step="1" value="2" aria-label="q"><output id="qOut">q = 2</output></label>
     <label class="ctl">Defect <input type="range" id="vSlider" min="0" max="2.25" step="0.005" value="1.5" aria-label="Defect V"><output id="vOut">V = 1.500</output></label>
@@ -286,6 +619,7 @@ canvas#treeC{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;
 <section id="lucas">
   <h2>Lucas ladders and the Diophantine invariant</h2>
   <p class="cap">Gluing k times at one prime is the recursion a<sub>k+2</sub> = λa<sub>k+1</sub> − q a<sub>k</sub>: the Lucas sequences U(λ, q), V(λ, q). Their invariant V<sub>k</sub>² − (λ² − 4q)U<sub>k</sub>² = 4q<sup>k</sup> is a norm equation. Lean: <code>RH.LucasDiophantine</code>.</p>
+  <div class="stline" id="st-lucas"></div>
   <div class="controls">
     <label class="ctl">Prime <input type="range" id="pSlider2" min="0" max="10" step="1" value="0" aria-label="Prime p"><output id="pOut2">p = 2</output></label>
     <div class="ctl">Step <span class="seg" id="modeSeg"><button data-m="p" aria-pressed="true">q = p, Δ's angle</button><button data-m="p11" aria-pressed="false">q = p¹¹, Δ itself</button></span></div>
@@ -313,14 +647,16 @@ canvas#treeC{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;
 <section id="codes">
   <h2>Codes to zeta</h2>
   <p class="cap">Duursma's zeta polynomial of each code, its zeros against the circle |T| = 1/√2 (on T = 2<sup>−s</sup> this is Re s = ½). Code RH: every zero on the circle. Each zero has a Hecke value λ = 1/T + 2T at q = 2, shown on the strip below it. Lean: <code>RH.CodeLadder</code> (<code>ham_duursma</code>, <code>ham2_duursma</code>, <code>golay_duursma</code>, <code>ham3_duursma</code>, <code>not_ham3_codeRH</code>).</p>
+  <div class="stline" id="st-codes"></div>
   <div class="g-codes" id="codeGrid"></div>
   <div class="key" style="margin-top:12px"><span><i style="background:var(--matter)"></i>zero on the circle</span><span><i style="background:var(--gap)"></i>zero off the circle</span><span><i style="background:transparent;box-shadow:inset 0 0 0 1.5px var(--photon)"></i>photon poles, (1 − T)(1 − 2T) = 0</span><span><i class="ln" style="background:var(--matter);opacity:.5"></i>band |λ| ≤ 2√2</span></div>
-  <p class="cap">Roots computed here from the polynomials in <code>RH.CodeLadder</code> by Durand–Kerner. The photon's Hecke value at q = 2 is 3, the Hawking–Page point of AdS₅ (<code>code_photon_touch</code>); Hamming³'s two real zeros map into the window between 2√2 and 3 (<code>ham3_mode_in_window</code>).</p>
+  <p class="cap">Roots computed here from the polynomials in <code>RH.CodeLadder</code> by Durand–Kerner. The photon's Hecke value at q = 2 is 3, the Hawking–Page point of AdS₅ (<code>code_photon_touch</code>); Hamming³'s two real zeros map into the window between 2√2 and 3 (<code>ham3_mode_in_window</code>). Golay itself is three copies of Hamming's tensor and one twist (see <a href="#turyn">Turyn</a>); its Δ-step partner at rank 48 is QR(47) (see <a href="#ladders">Three ladders</a>).</p>
 </section>
 
 <section id="mass">
   <h2>The mass law, drawn</h2>
   <p class="cap">For a reciprocal gluing with constant row sums, the numerator of the mass Σ 1/|Aut| divides the cusp determinant, the product of the cusp gaps. Lean: <code>RH.ShtukaMassLaw</code>, <code>RH.ExchangeCoupling</code>.</p>
+  <div class="stline" id="st-mass"></div>
   <div class="g-mass">
     <figure class="fig">
       <h4>Rank 16 at p = 2</h4>
@@ -367,6 +703,10 @@ function sciL(l,d=3){ // from log10
 }
 const sci=(x,d=3)=>x===0?'0':(x<0?MINUS:'')+sciL(Math.log10(Math.abs(x)),d);
 function bigShow(b,max=30){ const s=(b<0n?-b:b).toString(); return s.length<=max?grp(b):`${(b<0n?MINUS:'')+sciL(blog10(b))} <small>(${s.length} digits)</small>`; }
+/* ---------- self-check registry: every computed number is tested on load ---------- */
+const CHECKS=new Map();
+function chk(cond,label,group='Earlier panels'){const ok=!!cond;const prev=CHECKS.get(label);
+  CHECKS.set(label,{ok:ok&&(prev?prev.ok:true),group});if(!ok)console.error('[self-check] failed: '+label);return ok;}
 
 /* =====================================================================
    Exact arithmetic: BigInt rationals, Bernoulli numbers, Siegel's mass
@@ -417,8 +757,8 @@ const ELL={12:691n,16:3617n,18:43867n,20:283n*617n,22:131n*593n}; // Eisenstein 
 const tau=p=>DELTA[p];
 const cosAngle=(a,w,p)=>Number(a)/(2*Math.pow(p,(w-1)/2));
 // quiet checks against numbers stated in the tree
-console.assert(tau(2)===-24n&&tau(3)===252n,'tau');
-console.assert([12,16,18,20,22].map(w=>bracket(24-w,2)*(1n+ipow(2,w-1)-FORM[w][2])).join()==='8488935,8301015,8290863,7857495,6292323','rank-24 gaps at 2');
+chk(tau(2)===-24n&&tau(3)===252n,'τ(2) = −24 and τ(3) = 252 from Δ = q∏(1 − qⁿ)²⁴');
+chk([12,16,18,20,22].map(w=>bracket(24-w,2)*(1n+ipow(2,w-1)-FORM[w][2])).join()==='8488935,8301015,8290863,7857495,6292323','rank-24 mode gaps at 2: 8488935, 8301015, 8290863, 7857495, 6292323');
 
 /* =====================================================================
    Codes: generator rows as bit masks (coordinate j is bit j)
@@ -429,7 +769,7 @@ const GOLAY=[13062145,4845570,13938692,7221256,10170384,11952160,15515712,201945
 const RM25=[4294967295,2863311530,3435973836,4042322160,4278255360,4294901760,2290649224,2694881440,2852170240,2863267840,3233857728,3422604288,3435921408,4026593280,4042260480,4278190080]; // rmMasksF
 const QR31=[1843574857,1539666067,931848487,1863696974,1579910301,1012336955,2024673910,1901864173,1656244699,1165005751,182527855,365055710,730111420,1460222840,772962033,4294967295]; // qrBasisF
 const hamPow=k=>{const r=[];for(let b=0;b<k;b++)for(const m of HAM)r.push(m*2**(8*b));return r};
-console.assert(hamPow(3).join()==='255,170,204,240,65280,43520,52224,61440,16711680,11141120,13369344,15728640','ham3Mask');
+chk(hamPow(3).join()==='255,170,204,240,65280,43520,52224,61440,16711680,11141120,13369344,15728640','Hamming³ rows equal RH.CodeLadder.ham3Mask');
 const pop=x=>{x=x>>>0;let c=0;while(x){x&=x-1;c++}return c};
 function weightDist(masks){const k=masks.length,cnt={};let w=0;
   for(let g=0;g<(1<<k);g++){if(g){const b=31-Math.clz32(g&-g);w=(w^masks[b])>>>0}const c=pop(w);cnt[c]=(cnt[c]||0)+1}return cnt}
@@ -460,7 +800,7 @@ const G16={classes:[{name:'E₈ ⊕ E₈',aut:2n*696729600n**2n},{name:'D₁₆�
 const G24={classes:NIEMEIER.map(([cs,g])=>({name:rootName(cs),aut:cs.reduce((p,c)=>p*weylOf(c),1n)*g,h:cs.length?coxOf(cs[0]):0,leech:!cs.length,glue:g}))};
 for(const G of [G8,G16,G24]){const W=weights(G.classes.map(c=>c.aut));G.W=W;G.classes.forEach((c,i)=>{c.m=W.m[i];c.share=W.share[i]})}
 const MASS={8:siegelMass(8),16:siegelMass(16),24:siegelMass(24),32:siegelMass(32)};
-console.assert(G16.W.S===MASS[16].n&&G24.W.S===MASS[24].n&&G24.W.L===MASS[24].d,'weights sum to the mass numerator');
+chk(G16.W.S===MASS[16].n&&G24.W.S===MASS[24].n&&G24.W.L===MASS[24].d,'mass weights sum to Siegel’s mass numerator at ranks 16 and 24');
 
 const CODES={
   8:[{label:'Hamming',masks:hamPow(1),n:8,d:4,cls:0}],
@@ -612,7 +952,7 @@ function renderCard(){
   let h='';
   const n=r||8*st.k8, k=n/8;
   // photon count
-  const A=bracket(4*k,p), Bv=ipow(p,4*k-1)+1n, N=A*Bv; console.assert(N===photonCount(n,p),'photonCount_shtuka');
+  const A=bracket(4*k,p), Bv=ipow(p,4*k-1)+1n, N=A*Bv; chk(N===photonCount(n,p),'photon count = U·V (photonCount_shtuka) at every rung and prime shown');
   const photon=`<div class="blk"><div class="lab">Photon count at p = ${p}</div>${chips}
     <div class="fml" style="margin-top:8px">N${sub(n)}(p) = (1 + p + ⋯ + p${sup(4*k-1)})(p${sup(4*k-1)} + 1)</div>
     <div class="val big">${bigShow(N,40)}</div>
@@ -624,7 +964,10 @@ function renderCard(){
     h=`<h3>Rank 8</h3><div class="who">One class, E₈. Its code: Hamming [8, 4, 4].</div>${photon}${massBlk()}
      <div class="blk"><div class="lab">Mass numerator</div><div class="val big">1</div></div>
      <div class="blk"><div class="lab">Mass law</div><div class="fml">1 divides everything: one class, no cusp gap.</div>
-     <div class="note">Rank 8 has no matter (<code>RH.ShtukaFamily.rank8_only_photon</code>).</div></div>`;
+     <div class="note">Rank 8 has no matter (<code>RH.ShtukaFamily.rank8_only_photon</code>).</div></div>
+     <div class="blk"><div class="lab">An absolute shtuka at every prime ${ST('p','RH.AbsoluteShtuka.e8Shtuka; RH.AbsoluteShtuka.kneser_shtuka; RH.GluedGenus.globalHolonomy_rank8')}</div>
+     <div class="fml">E₈'s Kneser step at p = ${p}: index ${p} down and up, balanced; the Frobenius equation holds with no hypothesis.</div>
+     <div class="note">v = (${kneserE8(p).v.map(sn).join(', ')}), y = (${kneserE8(p).y.map(sn).join(', ')}); the moduli count photonCount(8, ${p}) = ${bigShow(photonCount(8,p))} one-leg steps. See <a href="#shtuka">the shtuka</a>.</div></div>`;
   } else if(r===16){
     const g=bracket(4,p)*(1n+ipow(p,11)-tau(p)); const ok=g%MASS[16].n===0n;
     const [wE,wD]=G16.classes.map(c=>c.m), N16=MASS[16].n;
@@ -646,18 +989,23 @@ function renderCard(){
      <div class="blk"><div class="lab">Mass law at p = ${p}</div>
      <div class="fml">The numerator divides g. Each of its primes divides a mode gap [24 − w]ₚ(1 + p<sup>w−1</sup> − a(p)):</div>
      <table>${rows}</table>${at2}
-     <div class="note">Gaps computed here from the q-expansions; <code>RH.Rank24Ladder.massPrimes_dvd_gaps</code>, <code>RH.ShtukaMassLaw.niemeier_mass_law</code>.</div></div>`;
+     <div class="note">Gaps computed here from the q-expansions; <code>RH.Rank24Ladder.massPrimes_dvd_gaps</code>, <code>RH.ShtukaMassLaw.niemeier_mass_law</code>.</div></div>
+     <div class="blk"><div class="lab">The shtuka at rank 24 ${ST('i','RH.ShtukaThree.shtukaThree','table','Chenevier–Lannes’ 2-neighbour table, entries cited.')} ${ST('p','RH.ShtukaThree.rowSum_two; RH.ShtukaThree.massGap_two_attained; RH.ShtukaThree.connected_two; RH.ShtukaThree.cuspDet_two')}</div>
+     <div class="fml">At p = 2: rows sum to ${grp(NV2[0])}, the mass gap is ${grp(NV2[0]-NV2[1])} = 3⁵·5²·691, and the 2-neighbour graph is connected (Leech at depth 5 from D₂₄).</div>
+     <div class="note">Leech is in the tree: no roots, ${grp(DLAT[1].f[2])} vectors of norm 4 (<code>RH.LeechLattice</code>). Golay is three Hamming tensors and one twist (<a href="#turyn">Turyn</a>).</div></div>`;
   } else if(r===32){
     const F=factorTree(m.n);
     h=`<h3>Rank 32</h3><div class="who">Code-built classes E₈⁴, RM(2, 5) and QR(31), not isometric. The class count is not in the tree; the mass bounds it below.</div>${photon}${massBlk(`<div class="note">Every |Aut| ≥ 2 (±1), so there are more than 2 × mass ≈ ${sciL(lm+Math.log10(2))} classes.</div>`)}
      <div class="blk"><div class="lab">Mass numerator</div><div class="val">${bigShow(m.n,34)}</div><div class="fml" style="margin-top:2px">= ${fstr(F.f)}${F.rest===1n?'':' · '+grp(F.rest)}</div><div class="note">= 3617 · N₁₂N₁₆ ⋯ N₃₀ with N<sub>k</sub> the numerator of ζ(1 − k) (<code>siegelMass_32_num_eq_breaks</code>)</div></div>
-     <div class="blk"><div class="lab">Mass law</div><div class="fml">This numerator divides the cusp determinant of every reciprocal p-neighbour gluing.</div><div class="note">The rank-32 gaps are not in the tree (<code>shtuka32_breaks_law</code>, with Siegel's formula cited).</div></div>`;
+     <div class="blk"><div class="lab">Mass law</div><div class="fml">This numerator divides the cusp determinant of every reciprocal p-neighbour gluing.</div><div class="note">The rank-32 gaps are not in the tree (<code>shtuka32_breaks_law</code>, with Siegel's formula cited).</div></div>
+     <div class="blk"><div class="lab">On all three ladders ${ST('p','RH.PrimeLadder.three_ladders; RH.CodeDescent.rung32_both; RH.PrimeLadder.rung32_not_isometric')}</div><div class="fml">Hamming⁴ on the block ladder, RM(2, 5) on the hole ladder (5 holes), QR(31) on the prime ladder; the last two are not isometric. See <a href="#ladders">three ladders</a>.</div></div>`;
   } else {
     const kchips=`<div class="chips" role="group" aria-label="k">${[5,6,7,8,9,10,11,12].map(j=>`<button data-k="${j}" aria-pressed="${j===st.k8}">${j}</button>`).join('')}</div>`;
     h=`<h3>Rank 8k</h3><div class="who">One rung for every k. Hamming<sup>k</sup> gives E₈<sup>k</sup> on each; the photon count and the mass law are stated at every rung.</div>
      <div class="blk"><div class="lab">k (rank ${n})</div>${kchips}</div>${photon}${massBlk(`<div class="note">So more than ${sciL(lm+Math.log10(2))} classes.</div>`)}
      <div class="blk"><div class="lab">Mass numerator</div><div class="val">${bigShow(m.n,30)}</div><div class="note">Computed here from Bernoulli numbers. Its primes are in the tree only up to weight 32.</div></div>
-     <div class="blk"><div class="lab">Mass law</div><div class="fml">With Siegel's mass formula (cited), its numerator divides the cusp determinant of every reciprocal p-neighbour gluing.</div><div class="note"><code>RH.ShtukaMassLaw.shtuka_siegel_law</code></div></div>`;
+     <div class="blk"><div class="lab">Mass law</div><div class="fml">With Siegel's mass formula (cited), its numerator divides the cusp determinant of every reciprocal p-neighbour gluing.</div><div class="note"><code>RH.ShtukaMassLaw.shtuka_siegel_law</code></div></div>
+     <div class="blk"><div class="lab">Three ladders ${ST('p','RH.PrimeLadder.three_ladders')}</div><div class="fml">${n%8===0&&isPrimeN(n-1)&&(n-1)%8===7?`Rank ${n} is also on the prime ladder: QR(${n-1}).`:'Blocks reach every rank 8k; holes reach 2<sup>2r+1</sup>; primes reach p + 1 for p ≡ 7 mod 8.'} Every 24 dimensions one more Δ (<a href="#ladders">Δ-step</a>).</div></div>`;
   }
   c.innerHTML=h;
   c.querySelectorAll('button[data-p]').forEach(b=>b.addEventListener('click',()=>setP(+b.dataset.p)));
@@ -666,7 +1014,7 @@ function renderCard(){
 // Nebe–Venkov's T2 eigenvalues (RH.ShtukaMassLaw.nebeVenkovT2, cited)
 const NV2=[8390655n,4192830n,2098332n,1049832n,533160n,519120n,268560n,244800n,145152n,126000n,99792n,91152n,89640n,69552n,51552n,45792n,35640n,21600n,17280n,5040n,-7920n,-16128n,-48528n,-98280n];
 const GAPS2=NV2.slice(1).map(l=>NV2[0]-l);
-console.assert(NV2[0]===photonCount(24,2),'N24(2)');
+chk(NV2[0]===photonCount(24,2),'Nebe–Venkov’s top eigenvalue = N₂₄(2) = 8390655');
 
 /* =====================================================================
    2. The black hole at a prime
@@ -1105,7 +1453,7 @@ function renderMass(){
    loop(ex,RE,true,N-b); loop(dx,RD,false,N-c);
    disc(ex,RE,'E₈ ⊕ E₈',mE,aE); disc(dx,RD,'D₁₆⁺',mD,aD);
   }
-  console.assert(b*mE===c*mD,'reciprocity');
+  chk(b*mE===c*mD,'rank-16 reciprocity b·m(E₈²) = c·m(D₁₆⁺)');
   $('#m16Eq').innerHTML=`Reciprocity: ${grp(b)} · ${grp(mE)} = ${grp(c)} · ${grp(mD)} = ${grp(b*mE)}<br>
    Weights: ${grp(mE)} + ${grp(mD)} = ${grp(mE+mD)} <span class="m">the mass numerator</span><br>
    One cusp gap: b + c = ${grp(b+c)} = ${grp(mE+mD)} · ${grp((b+c)/(mE+mD))} <span class="m">remainder ${grp((b+c)%(mE+mD))}</span><br>
@@ -1135,11 +1483,873 @@ function renderMass(){
   }
   const m=MASS[24]; const F=factorTree(m.n); const prod=GAPS2.reduce((a,b_)=>a*b_,1n);
   $('#m24Eq').innerHTML=`Σ mᵢ = ${grp(G24.W.S)}<br>= ${fstr(F.f)} <span class="m">the numerator of Siegel's mass (its denominator has ${m.d.toString().length} digits)</span><br>
-   At p = 2: ∏ of the 23 cusp gaps N₂₄(2) − λᵢ, a ${prod.toString().length}-digit integer, leaves remainder ${grp(prod%m.n)} on division by it.`;
+   At p = 2: ∏ of the 23 cusp gaps N₂₄(2) − λᵢ, a ${prod.toString().length}-digit integer, leaves remainder ${grp(prod%m.n)} on division by it. <span class="m">Since 14 December this is a theorem at p = 2: the 2-neighbour matrix from the published table has these 24 eigenvalues (<code>RH.ShtukaThree.charpoly_two</code>, <code>cuspDet_two</code>).</span>`;
   // table
   $('#m24Tbl').innerHTML=`<table><thead><tr><th>class</th><th class="r">h</th><th class="r">|Aut|</th><th class="r">weight m</th><th class="r">share %</th></tr></thead><tbody>${
     G24.classes.map(c=>`<tr><td>${c.name}</td><td class="r">${c.h}</td><td class="r">${grp(c.aut)}</td><td class="r">${grp(c.m)}</td><td class="r">${c.share<1e-4?sci(c.share*100,2):(c.share*100).toFixed(4)}</td></tr>`).join('')}</tbody></table>`;
 }
+
+/* =====================================================================
+   8. Status chips, delegated tooltips, the visible self-check
+   ===================================================================== */
+const STL={p:'Proved in the tree',v:'Verified outside the tree',i:'Input or hypothesis',o:'Open'};
+const STS={p:'proved',v:'verified outside',i:'input',o:'open'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const leanList=l=>l?l.split(/\s*;\s*/).map(x=>`<code class="ln">${x}</code>`).join('<br>'):'';
+const stTip=(k,lean,note)=>`<b>${STL[k]}</b>${note?`<br>${note}`:''}${lean?`<br>${leanList(lean)}`:''}`;
+function ST(k,lean,label,note){return `<span class="st st-${k}" tabindex="0" data-tip="${esc(stTip(k,lean,note))}">${label||STS[k]}</span>`}
+function stGlyph(par,x,y,k,r=4.5,at={}){const c=css('--st-'+k);
+  if(k==='p') return S('circle',{cx:x,cy:y,r,fill:c,...at},par);
+  if(k==='v') return S('rect',{x:x-r*.75,y:y-r*.75,width:r*1.5,height:r*1.5,fill:c,transform:`rotate(45 ${x} ${y})`,...at},par);
+  if(k==='i') return S('circle',{cx:x,cy:y,r:r-.6,fill:'none',stroke:c,'stroke-width':1.5,...at},par);
+  return S('circle',{cx:x,cy:y,r:r-.4,fill:'none',stroke:c,'stroke-width':1.3,'stroke-dasharray':'2 1.6',...at},par);}
+function marker(par,x,y,n){const g=S('g',{},par);S('circle',{cx:x,cy:y,r:10,fill:css('--bg'),stroke:css('--accent'),'stroke-width':1.1},g);
+  T(g,x,y+4,String(n),'',{'text-anchor':'middle',fill:css('--accent'),'font-weight':600,'font-size':'11.5px'});return g}
+// delegated tooltips for anything with data-tip (chips, SVG groups)
+const tipEl=e=>e.target&&e.target.closest?e.target.closest('[data-tip]'):null;
+document.addEventListener('pointerover',e=>{const el=tipEl(e);if(!el)return;tip.innerHTML=el.dataset.tip;tip.hidden=false;moveTip(e)});
+document.addEventListener('pointermove',e=>{if(tipEl(e))moveTip(e)});
+document.addEventListener('pointerout',e=>{const el=tipEl(e);if(el&&!(e.relatedTarget&&el.contains(e.relatedTarget)))tip.hidden=true});
+document.addEventListener('focusin',e=>{const el=tipEl(e);if(!el)return;tip.innerHTML=el.dataset.tip;tip.hidden=false;const r=el.getBoundingClientRect();moveTip({clientX:r.left,clientY:r.bottom})});
+document.addEventListener('focusout',e=>{if(tipEl(e))tip.hidden=true});
+let PENDING=0;
+function renderChecks(){const det=$('#checks');if(!det)return;
+  const all=[...CHECKS.entries()],bad=all.filter(([,v])=>!v.ok);
+  const cls=bad.length?'bad':PENDING?'run':'';
+  det.querySelector('summary').innerHTML=`<span class="ckbadge ${cls}">${bad.length?`${bad.length} of ${all.length} checks fail`:`${all.length} of ${all.length} checks pass`}${PENDING?', one still counting':''}</span><span>Self-check on load: every number this page computes is tested against the record. Open for the list.</span>`;
+  const groups={};for(const [k,v] of all)(groups[v.group]||(groups[v.group]=[])).push([k,v]);
+  det.querySelector('.ckgrid').innerHTML=Object.entries(groups).map(([g,rows])=>`<h5>${g}</h5>`+rows.map(([k,v])=>`<div class="ck ${v.ok?'':'bad'}"><b>${v.ok?'✓':'✗'}</b><span>${k}</span></div>`).join('')).join('');}
+
+/* =====================================================================
+   9. Arithmetic for the new panels
+   ===================================================================== */
+const isPrimeN=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const primesBelow=N=>{const r=[];for(let n=2;n<N;n++)if(isPrimeN(n))r.push(n);return r};
+const P200=primesBelow(200);
+const gcdN=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const modp=(x,p)=>((x%p)+p)%p;
+function powmod(b,e,p){b=modp(b,p);let r=1;while(e>0){if(e%2===1)r=r*b%p;b=b*b%p;e=Math.floor(e/2)}return r}
+const invmod=(a,p)=>powmod(a,p-2,p);
+const CHIS={};function chiTable(p){if(CHIS[p])return CHIS[p];const t=new Int8Array(p);for(let x=1;x<p;x++)t[x*x%p]=1;for(let x=1;x<p;x++)if(!t[x])t[x]=-1;return CHIS[p]=t}
+function factorN(n){const f=[];for(let d=2;d*d<=n;d++){if(n%d===0){let e=0;while(n%d===0){n/=d;e++}f.push([d,e])}}if(n>1)f.push([n,1]);return f}
+const radN=n=>factorN(n).reduce((r,[p])=>r*p,1);
+function primitiveRoot(p){const fs=factorN(p-1).map(x=>x[0]);for(let g=2;g<p;g++)if(fs.every(f=>powmod(g,(p-1)/f,p)!==1))return g;return 1}
+function fmtFactor(n){return factorN(n).map(([p,e])=>p+(e>1?sup(e):'')).join('·')||'1'}
+const vdot=(a,b)=>a.reduce((s_,v,i)=>s_+v*b[i],0);
+const sn=v=>String(v).replace(/-/g,MINUS);
+
+/* ---------- the descent: Construction A of RM(1, m), and Coxeter planes ---------- */
+function rmOneCode(m){const n=1<<m;const rows=[(1<<n)-1];for(let i=0;i<m;i++){let w=0;for(let x=0;x<n;x++)if(x>>i&1)w|=1<<x;rows.push(w)}
+  const C=new Set([0]);for(const r of rows)for(const s_ of [...C])C.add(s_^r);return {n,code:C,dim:rows.length}}
+function minVectors(m){const {n,code,dim}=rmOneCode(m);const R=2,B=2*R+1,total=B**n;let best=Infinity,list=[];const x=new Array(n);
+  for(let k=0;k<total;k++){let t=k,w=0,nn=0;for(let i=0;i<n;i++){const v=t%B-R;t=(t-t%B)/B;x[i]=v;if(v&1)w|=1<<i;nn+=v*v}
+    if(!nn||!code.has(w))continue;if(nn<best){best=nn;list=[]}if(nn===best)list.push(x.slice())}
+  return {m,n,dim,best,count:list.length,list,index:2**(n-dim)}}
+function coxeterPlane(roots){const n=roots[0].length;
+  const f=Array.from({length:n},(_,i)=>1+i*0.1945+i*i*0.0071);
+  const pos=roots.filter(r=>vdot(r,f)>0);const key=r=>r.join(',');const PS=new Set(pos.map(key));
+  const simple=pos.filter(r=>!pos.some(a=>PS.has(r.map((v,i)=>v-a[i]).join(','))));
+  const refl=(v,a)=>{const k=2*vdot(v,a)/vdot(a,a);return v.map((x,i)=>x-k*a[i])};
+  const cox=v=>simple.reduce((w,a)=>refl(w,a),v);const h=roots.length/simple.length;
+  let acc=Array(n).fill(0),w=Array.from({length:n},(_,i)=>Math.sin(1.7*i+0.3)+0.5);
+  for(let k=0;k<h;k++){const c=Math.cos(2*Math.PI*k/h);acc=acc.map((x,i)=>x+c*w[i]);w=cox(w)}
+  const nrm=a=>Math.sqrt(vdot(a,a));const u1=acc.map(x=>x/nrm(acc));const wu=cox(u1);
+  const cs=Math.cos(2*Math.PI/h),sn=Math.sin(2*Math.PI/h);let u2=wu.map((x,i)=>(x-cs*u1[i])/sn);const n2=nrm(u2);u2=u2.map(x=>x/n2);
+  const pts=roots.map(r=>[vdot(r,u1),vdot(r,u2)]);const rad=new Map();
+  pts.forEach(([x,y])=>{const k=Math.hypot(x,y).toFixed(5);rad.set(k,(rad.get(k)||0)+1)});
+  const radii=[...rad.keys()].map(Number).sort((a,b)=>a-b);
+  return {h,rank:simple.length,pts,rings:[...rad.entries()].sort((a,b)=>+a[0]-+b[0]).map(e=>e[1]),radii,ringOf:([x,y])=>radii.findIndex(r=>Math.abs(r-Math.hypot(x,y))<1e-4)}}
+const DESC=[0,1,2,3].map(minVectors);
+const E8P=coxeterPlane(DESC[3].list), D4P=coxeterPlane(DESC[2].list);
+chk(DESC.map(d=>d.count).join()==='2,4,24,240','units of Λ₀, Λ₁, Λ₂, Λ₃ counted here: 2, 4, 24, 240 (units_tower)','Three ladders and the Δ-step');
+chk(DESC.map(d=>d.index).join()==='1,1,2,16','index [ℤⁿ : Λₘ] = 2^(2ᵐ − m − 1): 1, 1, 2, 16 (lam_index)','Three ladders and the Δ-step');
+chk(E8P.h===30&&E8P.rank===8&&E8P.rings.length===8&&E8P.rings.every(c=>c===30),'E₈ in its Coxeter plane: rank 8, h = 30, 8 rings of 30 roots','Drawing');
+chk(DESC[2].list.every(v=>v.filter(x=>x).length===2&&v.every(x=>Math.abs(x)<=1)),'the 24 minimal vectors of Λ₂ are (±1, ±1, 0, 0) and permutations (lam_two_shell)','Three ladders and the Δ-step');
+
+/* ---------- three ladders and the QR codes ---------- */
+const LAD=(()=>{const N=256;const blocks=[];for(let k=1;8*k<=N;k++)blocks.push({n:8*k,k,ie:4*k});
+  const holes=[1,2,3,4].map(r=>({n:2**(2*r+1),r,ie:4**r}));
+  const primes=primesBelow(N).filter(p=>p%8===7).map(p=>({n:p+1,p,ie:(p+1)/2}));return {N,blocks,holes,primes}})();
+chk([...LAD.blocks,...LAD.holes,...LAD.primes].every(r=>r.n%8===0&&2*r.ie===r.n),'every rung has rank ≡ 0 mod 8 and index 2 to the rank/2: 2⁴ᵏ, 2 to the 4ʳ, 2 to the (p + 1)/2','Three ladders and the Δ-step');
+function extQR(p){const Qs=new Set();for(let x=1;x<p;x++)Qs.add(x*x%p);const n=p+1;const M=[];
+  for(let k=0;k<p;k++){const r=new Uint8Array(n);let par=0;for(let j=0;j<p;j++)if(Qs.has(((j-k)%p+p)%p)){r[j]=1;par^=1}r[p]=par;M.push(r)}
+  let rk=0;for(let c=0;c<n&&rk<M.length;c++){let pv=-1;for(let i=rk;i<M.length;i++)if(M[i][c]){pv=i;break}if(pv<0)continue;[M[rk],M[pv]]=[M[pv],M[rk]];
+    for(let i=0;i<M.length;i++)if(i!==rk&&M[i][c])for(let j=0;j<n;j++)M[i][j]^=M[rk][j];rk++}
+  const rows=M.slice(0,rk);
+  const halves=rows.map(r=>{let lo=0,hi=0;for(let j=0;j<n;j++)if(r[j]){if(j<24)lo|=1<<j;else hi|=1<<(j-24)}return [lo,hi]});
+  const ok=rows.every(r=>r.reduce((a,v)=>a+v,0)%4===0)&&rows.every(r=>rows.every(t=>r.reduce((a,v,i)=>a+(v&t[i]),0)%2===0));
+  return {p,n,k:rk,halves,ok}}
+const PC16=new Uint8Array(65536);for(let i=1;i<65536;i++)PC16[i]=PC16[i>>1]+(i&1);
+const pc32=x=>PC16[x&0xffff]+PC16[x>>>16];
+function grayDist(halves){const k=halves.length,N=2**k,d={0:1};let lo=0,hi=0;
+  for(let i=1;i<N;i++){const b=31-Math.clz32(i&-i);lo^=halves[b][0];hi^=halves[b][1];const w=pc32(lo)+pc32(hi);d[w]=(d[w]||0)+1}return d}
+const distStr=d=>Object.keys(d).map(Number).sort((a,b)=>a-b).map(w=>`${w}:${d[w]}`).join(',');
+const QRC={};for(const p of [7,23,31]){QRC[p]=extQR(p);QRC[p].dist=grayDist(QRC[p].halves)}
+chk(QRC[7].ok&&distStr(QRC[7].dist)===distStr(weightDist(HAM)),'QR(7) extended: self-dual, doubly even, the weights of Hamming (E₈ on all three ladders)','Three ladders and the Δ-step');
+chk(QRC[23].ok&&distStr(QRC[23].dist)===distStr(weightDist(GOLAY)),'QR(23) extended: the weights of the tree’s Golay code, 1, 759, 2576, 759, 1 (extQRCode_eq_golayGen)','Three ladders and the Δ-step');
+chk(QRC[31].ok&&distStr(QRC[31].dist)===distStr(weightDist(QR31)),'QR(31) extended: the weights of the tree’s qrBasisF at rank 32','Three ladders and the Δ-step');
+
+/* ---------- the Δ-step: unitriangular solves in BigInt ---------- */
+function serPow(a,k){let r=zser();r[0]=1n;for(let i=0;i<k;i++)r=smul(r,a);return r}
+function extremalSolve(A,B,m){const G=[];for(let j=0;j<=m;j++)G.push(smul(serPow(A,3*(m-j)),serPow(B,j)));
+  const tri=G.every((g,j)=>g[j]===1n&&g.slice(0,j).every(x=>x===0n));
+  const c=[1n];for(let i=1;i<=m;i++){let s_=0n;for(let j=0;j<i;j++)s_+=c[j]*G[j][i];c.push(-s_)}
+  const f=zser();for(let j=0;j<=m;j++)for(let n=0;n<NSER;n++)f[n]+=c[j]*G[j][n];return {c,f,G,tri}}
+const W8T=zser();W8T[0]=1n;W8T[1]=14n;W8T[2]=1n;
+const D24T=zser();[0n,1n,-4n,6n,-4n,1n].forEach((v,i)=>D24T[i]=v);
+const DLAT={},DCOD={},DIMG={};
+for(let m=1;m<=3;m++){DLAT[m]=extremalSolve(E4,DELTA,m);DCOD[m]=extremalSolve(W8T,D24T,m);
+  const f=zser();for(let j=0;j<=m;j++)for(let n=0;n<NSER;n++)f[n]+=DCOD[m].c[j]*16n**BigInt(j)*DLAT[m].G[j][n];DIMG[m]=f;}
+const W8CUBE=serPow(W8T,3);
+{const g='Three ladders and the Δ-step';
+ chk([1,2,3].every(m=>DLAT[m].tri&&DCOD[m].tri),'E₄^(3(m−j))Δʲ and W₈^(3(m−j))Dʲ are unitriangular for m = 1, 2, 3',g);
+ chk(DLAT[1].c.join()==='1,-720'&&DLAT[2].c.join()==='1,-1440,125280'&&DLAT[3].c.join()==='1,-2160,965520,-27302400','extremal forms solved: E₄³ − 720Δ; E₄⁶ − 1440E₄³Δ + 125280Δ²; E₄⁹ − 2160E₄⁶Δ + 965520E₄³Δ² − 27302400Δ³ (latExt_one/two/three)',g);
+ chk([1,2,3].every(m=>DLAT[m].f.slice(1,m+1).every(x=>x===0n))&&DLAT[1].f[2]===196560n&&DLAT[1].f[3]===16773120n&&DLAT[2].f[3]===52416000n&&DLAT[2].f[4]===39007332000n&&DLAT[3].f[4]===6218175600n,'shells deleted and the first survivors: 196560, 52416000, 6218175600; q³ = 16773120 at 24, q⁴ = 39007332000 at 48 (extremal_kissing)',g);
+ chk(DCOD[1].c.join()==='1,-42'&&DCOD[2].c.join()==='1,-84,246'&&DCOD[3].c.join()==='1,-126,3015,-4398'&&[1,2,3].every(m=>DCOD[m].c[1]===-42n*BigInt(m)),'extremal enumerators: W₈³ − 42D; W₈⁶ − 84W₈³D + 246D²; W₈⁹ − 126W₈⁶D + 3015W₈³D² − 4398D³; c₁ = −42m (extC_zero_one)',g);
+ chk(DCOD[1].f.slice(0,5).join()==='1,0,759,2576,759'&&DCOD[2].f.slice(3,7).join()==='17296,535095,3995376,7681680'&&DCOD[3].f[4]===249849n,'code coefficients: 759, 2576 (Golay); A₁₂ = 17296 … A₂₄ = 7681680 (length 48); A₁₆ = 249849 (length 72)',g);
+ chk([1,2,3].every(m=>DIMG[m][1]===48n*BigInt(m))&&720n-16n*42n===48n,'theta image of the extremal code has q¹ = 720m − 16·42m = 48m; 720 − 672 = 48 (image_q1, golay_vs_leech)',g);
+ chk(DIMG[2].slice(2,4).join()==='4512,70982784'&&DIMG[3].slice(2,5).join()==='10224,477120,16390564848','images at 48 and 72: 4512, 70982784; 10224, 477120, 16390564848 (image48, image72)',g);
+ chk(E4[1]===BigInt(DESC[3].count),'E₈’s theta is E₄: its q¹ = 240 = the roots counted in the descent',g);
+ chk(DIMG[1][1]===2n*24n,'Golay’s Construction A has exactly the 48 roots ±2eᵢ, since its minimum weight 8 is at least 5 (constrA_roots)',g);
+}
+
+/* ---------- Turyn: Hamming tensor and the inversion twist ---------- */
+const F8P=0b1011;
+function f8mul(a,b){let r=0;while(b){if(b&1)r^=a;b>>=1;a<<=1;if(a&8)a^=F8P}return r}
+const INV8=[...Array(8)].map((_,a)=>{if(!a)return 0;for(let b=1;b<8;b++)if(f8mul(a,b)===1)return b;return -1});
+const APOW=[1];for(let i=1;i<7;i++)APOW.push(f8mul(APOW[i-1],2));
+const bdot=(a,x)=>pop(a&x)&1;
+function hamWord(a,b,perm){let w=0;for(let x=0;x<8;x++)if(bdot(a,perm?perm[x]:x)^b)w|=1<<x;return w}
+const H_ROWS=[hamWord(0,1),hamWord(1,0),hamWord(2,0),hamWord(4,0)];
+const PH_ROWS=[hamWord(0,1,INV8),hamWord(1,0,INV8),hamWord(2,0,INV8),hamWord(4,0,INV8)];
+const spanSet=rows=>{const C=new Set([0]);for(const r of rows)for(const x of [...C])C.add(x^r);return C};
+const HSET=spanSet(H_ROWS),PHSET=spanSet(PH_ROWS);
+const TUR={1:[...H_ROWS.map(a=>a|(a<<16)),...H_ROWS.map(a=>(a<<8)|(a<<16)),...PH_ROWS.map(x=>x|(x<<8)|(x<<16))]};
+TUR[0]=[...TUR[1].slice(0,8),...H_ROWS.map(x=>x|(x<<8)|(x<<16))];
+const TURW={1:weightDist(TUR[1]),0:weightDist(TUR[0])};
+function walshRows(perm){const R=[];for(let a=1;a<8;a++){const row=[];for(let u=0;u<8;u++){let s_=0;for(let x=0;x<8;x++)s_+=(bdot(a,perm[x])^bdot(u,x))?-1:1;row.push(s_)}R.push(row)}return R}
+const AFF8=[...Array(8)].map((_,x)=>f8mul(3,x)^5);
+const WAFF=walshRows(AFF8),WINV=walshRows(INV8);
+{const g='Turyn';
+ chk(INV8.join()==='0,1,5,6,7,2,3,4'&&INV8.every((v,i)=>INV8[v]===i),'field inversion on 𝔽₈ (α³ = α + 1) is ![0,1,5,6,7,2,3,4], an involution (inv8_mul, inv8_inv8)',g);
+ chk(H_ROWS.join()===HAM.join(),'the tensor’s code, affine functions on the cube, is the tree’s hamMask row for row',g);
+ chk([...HSET].filter(x=>PHSET.has(x)).sort((a,b)=>a-b).join()==='0,255','H ∩ π(H) = {0, 𝟙} (inter_H_piH)',g);
+ let apn=true;for(let a=1;a<8;a++){const h=new Array(8).fill(0);for(let x=0;x<8;x++)h[INV8[x^a]^INV8[x]]++;if(Math.max(...h)>2)apn=false}
+ chk(apn,'inversion is APN: x ↦ π(x + a) + π(x) is at most 2-to-1 (inv8_apn)',g);
+ let agl=0,hit=0;for(let c0=1;c0<8;c0++)for(let c1=1;c1<8;c1++)for(let c2=1;c2<8;c2++){const img=x=>((x&1)?c0:0)^((x&2)?c1:0)^((x&4)?c2:0);
+   if(new Set([0,1,2,3,4,5,6,7].map(img)).size<8)continue;for(let t=0;t<8;t++){agl++;if([0,1,2,3,4,5,6,7].every(x=>(img(x)^t)===INV8[x]))hit++}}
+ chk(agl===1344&&hit===0,'inversion is none of the 1344 affine maps of the cube (inv8_not_affine)',g);
+ chk(distStr(TURW[1])==='0:1,8:759,12:2576,16:759,24:1'&&distStr(TURW[1])===distStr(weightDist(GOLAY)),'twisted glue: 4096 words, weights 1, 759, 2576, 759, 1, minimum 8, the weights of golayGen (turyn_wcount)',g);
+ chk(TURW[0][4]===42&&distStr(TURW[0])===distStr(weightDist(hamPow(3))),'untwisted glue: Hamming³, 42 words of weight 4 (turyn0_wcount_four)',g);
+ chk(TURW[0][4]*16+48===3*DESC[3].count&&BigInt(TURW[0][4]*16)===672n&&serPow(E4,3)[1]===720n,'42 words × 16 signs = 672 roots, plus 48 = 720 = 3·240, the q¹ of E₄³',g);
+ chk(WAFF.every(r=>r.filter(v=>v).length===1&&r.some(v=>Math.abs(v)===8)),'affine relabelling x ↦ 3x + 5: every row one spike of ±8 (walsh_affine)',g);
+ chk(WINV.every(r=>r.every(v=>v===0||Math.abs(v)===4)&&r.filter(v=>v).length===4),'inversion: every value 0 or ±4, four nonzero per row, energy 64 (walsh_inv8)',g);
+}
+
+/* ---------- the twist across dimensions: inversion on F_{2^n} ---------- */
+const TW_R={3:3,4:3,5:9,6:3,7:3,8:29};
+function gf2n(n,poly){const q=1<<n;const mul=(a,b)=>{let r=0;while(b){if(b&1)r^=a;b>>=1;a<<=1;if(a&q)a^=poly}return r};
+  const pw=(x,e)=>{let r=1;while(e){if(e&1)r=mul(r,x);x=mul(x,x);e>>=1}return r};
+  const inv=new Int32Array(q);for(let x=1;x<q;x++)inv[x]=pw(x,q-2);
+  let mask=0,field=true;for(let i=0;i<n;i++){let y=1<<i,t=0;for(let k=0;k<n;k++){t^=y;y=mul(y,y)}if(t>1)field=false;if(t===1)mask|=1<<i}
+  for(let x=1;x<q&&field;x++)if(mul(x,inv[x])!==1)field=false;
+  const chi=z=>{z&=mask;z^=z>>>16;z^=z>>>8;z^=z>>>4;z^=z>>>2;z^=z>>>1;return (z&1)?-1:1};
+  return {n,q,poly,mul,pw,inv,chi,field}}
+const TW={};
+for(let n=3;n<=8;n++){const F=gf2n(n,(1<<n)|TW_R[n]);const q=F.q;const K=new Int32Array(q);
+  for(let a=0;a<q;a++){let s_=0;for(let x=0;x<q;x++)s_+=F.chi(F.inv[x]^F.mul(a,x));K[a]=s_}
+  const spec=new Map();for(const k of K)spec.set(k,(spec.get(k)||0)+1);
+  let du=0;const h=new Int32Array(q);for(let a=1;a<q;a++){h.fill(0);for(let x=0;x<q;x++){const v=F.inv[x^a]^F.inv[x];if(++h[v]>du)du=h[v]}}
+  const maxW=Math.max(...[...K].map(Math.abs));
+  const ab=n%2===1&&[...K].filter(v=>v).every(v=>Math.abs(v)===2**((n+1)/2));
+  const weil=[...K].every(k=>(k-1)**2<=4*q);
+  let walshOK=null,countOK=null;
+  if(n<=6){walshOK=true;for(let u=1;u<q&&walshOK;u++)for(let v=0;v<q;v++){let s_=0;for(let x=0;x<q;x++)s_+=F.chi(F.mul(u,F.inv[x])^F.mul(v,x));if(s_!==K[F.mul(u,v)]){walshOK=false;break}}
+    countOK=true;for(let a=0;a<q&&countOK;a++){let cnt=1;for(let x=0;x<q;x++){const rhs=F.mul(F.mul(x,x),x)^a;for(let y=0;y<q;y++)if((F.mul(y,y)^F.mul(x,y))===rhs)cnt++}if(cnt!==q+K[a])countOK=false}}
+  TW[n]={F,K,spec,du,maxW,ab,weil,walshOK,countOK};}
+const SPEC_REC={3:'-4:1,0:4,4:3',4:'-4:4,0:6,4:4,8:2',5:'-8:5,-4:5,0:6,4:10,8:5,12:1',6:'-12:6,-8:7,-4:12,0:13,4:6,8:9,12:8,16:3',
+  7:'-20:7,-16:7,-12:8,-8:21,-4:7,0:15,4:21,8:7,12:14,16:14,20:7',8:'-28:8,-24:16,-20:8,-16:18,-12:24,-8:16,-4:32,0:17,4:16,8:20,12:16,16:16,20:16,24:20,28:8,32:5'};
+const specStr=m=>[...m.entries()].sort((a,b)=>a[0]-b[0]).map(([k,v])=>`${k}:${v}`).join(',');
+// the Lucas tower at n = 3: K over F_{8^k} at a in F_8, against 1 - V_k(1 - K_8(a), 8)
+const lucasVn=(t,q,k)=>{let a=2,b=t;if(k===0)return 2;for(let i=1;i<k;i++){[a,b]=[b,t*b-q*a]}return b};
+const TOWER=(()=>{const out={};for(const [N,poly] of [[6,67],[9,545],[12,4179]]){const F=gf2n(N,poly);const k=N/3;
+  const sub=[];for(let x=0;x<F.q;x++)if(F.pw(x,8)===x)sub.push(x);
+  const tr8=y=>y^F.mul(y,y)^F.pw(y,4);const rows=[];
+  for(const a of sub){if(!a)continue;let Ks=0;for(const x of sub)Ks+=tr8(F.inv[x]^F.mul(a,x))?-1:1;
+    let Kb=0;for(let x=0;x<F.q;x++)Kb+=F.chi(F.inv[x]^F.mul(a,x));rows.push({Ks,Kb,pred:1-lucasVn(1-Ks,8,k)})}
+  let K0=0;for(let x=0;x<F.q;x++)K0+=F.chi(F.inv[x]);out[k]={field:F.field,sub:sub.length,rows,K0}}return out})();
+{const g='The twist across dimensions';
+ chk([3,4,5,6,7,8].every(n=>TW[n].F.field),'𝔽₈ … 𝔽₂₅₆ built from the record’s polynomials (R = 3, 3, 9, 3, 3, 29): every nonzero element inverts',g);
+ chk([3,4,5,6,7,8].every(n=>specStr(TW[n].spec)===SPEC_REC[n]),'every Kloosterman value with its multiplicity, n = 3 to 8, equals the record’s table (spectrum_3 … spectrum_8)',g);
+ chk([3,4,5,6,7,8].map(n=>TW[n].maxW).join()==='4,8,12,16,20,32','max |W| = 4, 8, 12, 16, 20, 32 for n = 3 to 8 (walsh_max_3 … walsh_max_8)',g);
+ chk([3,4,5,6,7,8].every(n=>TW[n].du===(n%2?2:4)),'differential uniformity 2 at odd n, 4 at even n: APN exactly when n is odd (apn_iff, diffUniformity_3_to_8)',g);
+ chk(TW[3].ab&&[4,5,6,7,8].every(n=>!TW[n].ab),'almost bent only at n = 3 (almostBent_3, not_almostBent_4 … 8)',g);
+ chk([3,4,5,6,7,8].every(n=>TW[n].weil),'(K − 1)² ≤ 4q for every a, n = 3 to 8 (weil_3_to_8)',g);
+ chk([3,4,5,6].every(n=>TW[n].walshOK),'W(u, v) = K(uv) for every u ≠ 0 and v, n = 3 to 6, summed directly (walsh_eq_kloosterman)',g);
+ chk([3,4,5,6].every(n=>TW[n].countOK),'#Eₐ(𝔽_q) = q + K(a) for y² + xy = x³ + a, every a, n = 3 to 6, by counting points (curve_count)',g);
+ chk([2,3,4].every(k=>TOWER[k].field&&TOWER[k].sub===8&&TOWER[k].rows.every(r=>r.Kb===r.pred)),'Lucas tower: K over 𝔽₆₄, 𝔽₅₁₂, 𝔽₄₀₉₆ at a in 𝔽₈ˣ equals 1 − V_k(1 − K₈(a), 8) (lucas_tower_2 … 4)',g);
+ chk([2,3,4].every(k=>TOWER[k].K0===0)&&1-lucasVn(1,8,4)===-96,'at the node a = 0, K = 0 at every level, while 1 − V₄(1, 8) = −96 (tower_fails_at_zero)',g);
+}
+
+/* ---------- the jitterbug ---------- */
+const PHI=(1+Math.sqrt(5))/2;
+function jbPts(t){const base=[[0,1,t],[0,1,-t],[0,-1,t],[0,-1,-t]];const out=[];for(const v of base)out.push(v,[v[2],v[0],v[1]],[v[1],v[2],v[0]]);return out}
+function jbTris(t){const T_=[];for(const e of [[1,1,1],[1,1,-1],[1,-1,1],[1,-1,-1],[-1,1,1],[-1,1,-1],[-1,-1,1],[-1,-1,-1]])
+  T_.push([[0,1,t],[t,0,1],[1,t,0]].map(v=>v.map((x,i)=>x*e[i])));return T_}
+function jbMirrors(t){const M=[];for(const s of [1,-1]){M.push([[0,s,t],[0,s,-t]],[[t,0,s],[-t,0,s]],[[s,t,0],[s,-t,0]])}return M}
+const dfact=n=>n<=0?1:n*dfact(n-2);
+const sphereMom=(a,b,c)=>(a%2||b%2||c%2)?0:dfact(a-1)*dfact(b-1)*dfact(c-1)/dfact(a+b+c+1);
+function degreeOK(pts,d){const U=pts.map(v=>{const r=Math.hypot(...v);return v.map(x=>x/r)});
+  for(let a=0;a<=d;a++)for(let b=0;a+b<=d;b++){const c=d-a-b;let s_=0;for(const u of U)s_+=u[0]**a*u[1]**b*u[2]**c;if(Math.abs(s_/U.length-sphereMom(a,b,c))>1e-9)return false}return true}
+function designStrength(pts,maxd=7){for(let d=1;d<=maxd;d++)if(!degreeOK(pts,d))return d-1;return maxd}
+const d2=(u,v)=>u.reduce((s_,x,i)=>s_+(x-v[i])**2,0);
+{const g='The jitterbug';
+ chk([0,.2,.5,.8,1].every(t=>designStrength(jbPts(t))===3)&&designStrength(jbPts(1/PHI))===5&&designStrength(jbPts(PHI))===5,'strength 3 at t = 0, 0.2, 0.5, 0.8, 1 and exactly 5 at t = 1/φ and φ (design_strength)',g);
+ chk(!degreeOK(jbPts(1/PHI),6),'never a 6-design: degree 6 fails at t = 1/φ (not_isDesign_six)',g);
+ chk([.3,.7].every(t=>{const P_=jbPts(t);return Math.abs(P_.reduce((s_,v)=>s_+v[0]**4,0)-4*(1+t**4))<1e-12&&Math.abs(P_.reduce((s_,v)=>s_+v[0]**2*v[1]**2,0)-4*t*t)<1e-12}),'moments Σx⁴ = 4(1 + t⁴), Σx²y² = 4t² (mom_P)',g);
+ chk([.25,.5,1/PHI,1].every(t=>jbTris(t).every(T_=>[0,1,2].every(i=>Math.abs(d2(T_[i],T_[(i+1)%3])-2*(t*t-t+1))<1e-12))),'all 24 triangle edges have squared length 2(t² − t + 1) (tri_equilateral)',g);
+ {const t=1/PHI;chk(Math.abs((2*t)**2-2*(t*t-t+1))<1e-12&&Math.abs(t**8+t**-8-47)<1e-9&&Math.abs(t*t+t**-2-3)<1e-12,'at t = 1/φ: the mirror pairs become edges, t² + t⁻² = 3, t⁸ + t⁻⁸ = 47 (edge_eq_mirror_iff, twist_forty_seven)',g);}
+ chk(Math.abs(Math.tanh(Math.log(PHI))-1/Math.sqrt(5))<1e-14&&Math.abs(Math.sinh(Math.log(PHI))-.5)<1e-14,'golden Wick pair: tanh(log φ) = 1/√5, sinh(log φ) = ½ (golden_wick)',g);
+ {const P_=jbPts(1/PHI);let ok=true;for(let i=0;i<12;i++)for(let j=0;j<12;j++){if(i===j)continue;const c=vdot(P_[i],P_[j])/(1+PHI**-2);const c2=c*c;if(!(Math.abs(c2-1)<1e-9||Math.abs(c2-.2)<1e-9))ok=false}
+  chk(ok,'at t = 1/φ the 12 points span six equiangular lines, squared cosines 1 or 1/5 (equiangular_iff)',g);}
+ {const P_=jbPts(1);chk(new Set(P_.map(v=>v.join())).size===12&&P_.every(v=>vdot(v,v)===2)&&P_.every((v,i)=>P_.every((w,j)=>i===j||vdot(v,w)/2<=.5)),'t = 1: 12 distinct points of norm 2, cosines at most ½: the cuboctahedron, FCC’s 12 (P_one_eq_D3_min, cuboct_kissing)',g);}
+ {const P_=jbPts(0);chk(new Set(P_.map(v=>v.map(x=>x+0).join())).size===6,'t = 0: the octahedron ±eᵢ, each vertex twice (P_zero)',g);}
+}
+
+/* ---------- the Frey curve y^2 = x(x - a)(x + b) mod p ---------- */
+function freyAt(a,b,p){
+  if(p===2) return {p,kind:'two'};
+  const A=modp(a,p),B=modp(b,p),C=modp(a+b,p),chi=chiTable(p);
+  let Naff=0;for(let x=0;x<p;x++){const f=x*modp(x-A,p)%p*((x+B)%p)%p;Naff+=1+(f===0?0:chi[f])}
+  const ap=p-Naff;
+  if(A===0||B===0||C===0){const cc=A===0?B:B===0?modp(-A,p):A;
+    return {p,kind:'bad',Naff,ap,eps:chi[cc],c:cc,nodeX:(A===0||B===0)?0:A,smooth:Naff,which:A===0?'a':B===0?'b':'c'}}
+  return {p,kind:'good',Naff,ap,theta:Math.acos(ap/(2*Math.sqrt(p)))};}
+function deuring(A,B,p){const m=(p-1)/2;let s_=0,C=1;for(let i=0;i<=m;i++){if(i>0)C=C*((m-i+1)%p)%p*invmod(i,p)%p;
+  s_=(s_+C*C%p*powmod(-A,m-i,p)%p*powmod(B,i,p))%p}return modp(s_*powmod(4,m,p),p)}
+// the node: smooth points by t = y/x on y^2 = X^2(X + c), X = x - nodeX; Cayley u = (t - s)/(t + s), s^2 = c
+function nodeGroup(a,b,p){const F=freyAt(a,b,p);if(F.kind!=='bad')return null;const c=F.c;const pts=[];
+  const mulNS=(u,v)=>[(u[0]*v[0]+u[1]*v[1]%p*c)%p,(u[0]*v[1]+u[1]*v[0])%p];
+  if(F.eps===1){let s_=1;while(s_*s_%p!==c)s_++;
+    for(let t=0;t<p;t++){if(t*t%p===c)continue;const X=modp(t*t-c,p);pts.push({t,X,Y:X*t%p,u:modp(t-s_,p)*invmod(modp(t+s_,p),p)%p,x:modp(X+F.nodeX,p)})}
+    const g=primitiveRoot(p),lg=new Map();let v=1;for(let k=0;k<p-1;k++){lg.set(v,k);v=v*g%p}
+    pts.forEach(P_=>{P_.k=lg.get(P_.u)});return {F,split:true,order:p-1,pts,s:s_,g,inv:u=>invmod(u,p)}}
+  for(let t=0;t<p;t++){const X=modp(t*t-c,p),d=invmod(X,p);pts.push({t,X,Y:X*t%p,u:[modp(t*t+c,p)*d%p,modp(-2*t,p)*d%p],x:modp(X+F.nodeX,p)})}
+  const key=u=>u[0]*p+u[1];const ordOf=u=>{let v=u,k=1;while(!(v[0]===1&&v[1]===0)){v=mulNS(v,u);k++;if(k>p+2)return -1}return k};
+  const gen=pts.map(P_=>P_.u).find(u=>ordOf(u)===p+1);const lg=new Map();let v=[1,0];for(let k=0;k<=p;k++){lg.set(key(v),k);v=mulNS(v,gen)}
+  pts.forEach(P_=>{P_.k=lg.get(key(P_.u))});return {F,split:false,order:p+1,pts,gen}}
+function freyChecks(a,b){const rows=P200.map(p=>freyAt(a,b,p));const bad=rows.filter(r=>r.kind==='bad'),good=rows.filter(r=>r.kind==='good');
+  const okBad=bad.every(r=>r.ap===r.eps&&Math.abs(r.eps)===1&&r.smooth===r.p-r.eps);
+  const okGood=good.every(r=>r.ap*r.ap<4*r.p);
+  const okDeu=good.filter(r=>r.p>3).every(r=>(r.ap===0)===(deuring(modp(a,r.p),modp(b,r.p),r.p)===0));
+  let okNode=true;for(const r of bad){const G=nodeGroup(a,b,r.p),p=r.p;
+    for(const P_ of G.pts){const f=P_.x*modp(P_.x-a,p)%p*modp(P_.x+b,p)%p;if(P_.Y*P_.Y%p!==f)okNode=false;
+      const Q_=G.pts.find(q=>q.t===modp(-P_.t,p));if(!Q_||Q_.x!==P_.x)okNode=false;
+      if(G.split){if(Q_.u*P_.u%p!==1)okNode=false;const den=modp(P_.u+invmod(P_.u,p)-2,p);if(modp(4*r.c*invmod(den,p),p)!==P_.X)okNode=false}
+      else if(!(Q_.u[0]===P_.u[0]&&Q_.u[1]===modp(-P_.u[1],p)))okNode=false;}
+    if(new Set(G.pts.map(P_=>P_.k)).size!==G.pts.length||G.pts.some(P_=>P_.k===0))okNode=false;}
+  return {okBad,okGood,okDeu,okNode,bad,good}}
+const FREY_PRESETS=[[1,8,'1 + 8 = 9'],[5,27,'5 + 27 = 32'],[3,125,'3 + 125 = 128'],[1,4374,'1 + 2·3⁷ = 5⁴·7']];
+{const g='The Frey switch';
+ for(const [a,b,lab] of FREY_PRESETS){const R=freyChecks(a,b);
+  chk(R.okBad,`${lab}: at every odd prime of abc, a_p = ε = ±1 counting the node and #E_ns(𝔽_p) = p − ε (ap_with_node_eq, card_frey_mod_p)`,g);
+  chk(R.okGood,`${lab}: a_p² < 4p at all ${R.good.length} good primes below 200 (hasse_bound, freyAB_matter)`,g);
+  chk(R.okDeu,`${lab}: p ∣ a_p exactly when p divides Deuring’s polynomial, at every good p from 5 to 199 (freyAB_trace_dvd_iff)`,g);
+  chk(R.okNode,`${lab}: on the node, −P is u ↦ u⁻¹, u and u⁻¹ share x = 4c/(u + u⁻¹ − 2), every point on E (uOf_neg, x_eq_of_uOf, torus_equiv)`,g);}
+}
+function kneserE8(p){if(p===2)return {v:[3,1,1,1,1,1,1,1],y:[0,2,0,0,0,0,0,0]};const N=(p*p-1)/4;const m=Math.floor(Math.sqrt(N));
+  for(let a=m;a>=0;a--)for(let b=Math.min(a,Math.floor(Math.sqrt(N-a*a)));b>=0;b--)for(let c=Math.min(b,Math.floor(Math.sqrt(N-a*a-b*b)));c>=0;c--){
+    const r=N-a*a-b*b-c*c,d=Math.round(Math.sqrt(r));if(d*d===r&&d<=c){const f=[a,b,c,d];return {v:[2,4*a,4*b,4*c,4*d,0,0,0],y:[1-2*(a+b+c+d),1,1,1,1,1,1,1],f}}}return null}
+
+/* ---------- supersingular j in F_p and the Monster ---------- */
+const MONSTER_ORDER=2n**46n*3n**20n*5n**9n*7n**6n*11n**2n*13n**3n*17n*19n*23n*29n*31n*41n*47n*59n*71n;
+const MONSTER_SET=new Set(P200.filter(p=>MONSTER_ORDER%BigInt(p)===0n));
+function ssInFp(p){if(p===2||p===3)return {ss:1,inFp:1};const chi=chiTable(p);let inFp=0;
+  const count=(A,B)=>{let n=1;for(let x=0;x<p;x++){const f=modp((x*x%p*x+A*x+B)%p,p);n+=1+(f===0?0:chi[f])}return n};
+  for(let j=0;j<p;j++){let A,B;if(j===0){A=0;B=1}else if(j===1728%p){A=1;B=0}else{const k=j*invmod(modp(1728-j,p),p)%p;A=3*k%p;B=2*k%p}if(count(A,B)===p+1)inFp++}
+  return {ss:Math.floor(p/12)+({1:0,5:1,7:1,11:2})[p%12],inFp}}
+const SS=new Map(P200.map(p=>[p,ssInFp(p)]));
+const OGG_SET=new Set(P200.filter(p=>SS.get(p).ss===SS.get(p).inFp));
+{const g='The synthesis';
+ chk(MONSTER_ORDER.toString()==='808017424794512875886459904961710757005754368000000000','the Monster’s order 2⁴⁶·3²⁰·5⁹·7⁶·11²·13³·17·19·23·29·31·41·47·59·71 (primeFactors_monsterOrder)',g);
+ chk([...OGG_SET].join()===[...MONSTER_SET].join()&&OGG_SET.size===15,'below 200, every supersingular j lies in 𝔽_p exactly at the 15 primes of the Monster’s order (Ogg; counted here)',g);
+}
+
+/* ---------- abc arithmetic ---------- */
+const TRIPLES10=[[1,8],[5,27],[3,125],[1,4374],[1,48],[1,63],[1,80],[1,242],[32,49],[2,6436341]];
+const quality=(a,b)=>Math.log(a+b)/Math.log(radN(a*b*(a+b)));
+const LLB=76*Math.log10(96)+14*Math.log10(2)+Math.log10(Math.log10(2)); // log10 log10 B, B = 2^(96^76 * 2^14)
+{const g='abc';
+ chk(TRIPLES10.every(([a,b])=>gcdN(a,b)===1)&&2+3**10*109===23**5&&1+2*3**7===5**4*7,'the ten receipt triples are coprime; 2 + 3¹⁰·109 = 23⁵ and 1 + 2·3⁷ = 5⁴·7',g);
+ chk(Math.abs(quality(2,6436341)-1.6299)<1e-4&&Math.abs(quality(1,4374)-1.5679)<1e-4,'quality of 2 + 3¹⁰·109 = 23⁵ is 1.6299, of 1 + 2·3⁷ = 5⁴·7 is 1.5679',g);
+ chk(LLB>154.3&&LLB<154.4,'B = 2^(96⁷⁶·2¹⁴): log₁₀ log₁₀ B = 154.35, so B ≈ 10 to the 2.22 × 10¹⁵⁴ (singleBound_eq)',g);
+ const mu=3,nu2=[0,1].filter(x=>(x*x+1)%2===0).length,nu3=[0,1].filter(x=>(x*x+x+1)%2===0).length,nuInf=2;
+ chk(nu2===1&&nu3===0&&1+mu/12-nu2/4-nu3/3-nuInf/2===0,'genus of X₀(2) by the classical formula: 1 + 3/12 − 1/4 − 0 − 1 = 0, so dim S₂(Γ₀(2)) = 0',g);
+}
+
+/* =====================================================================
+   10. The synthesis (hero)
+   ===================================================================== */
+st.tw=1;st.n=3;st.t=1/PHI;st.fa=1;st.fb=4374;st.fp=7;
+let FREY=P200.map(p=>freyAt(st.fa,st.fb,p));
+const cP_=()=>css('--photon'),cPh_=()=>css('--photon-hi'),cM_=()=>css('--matter'),cMh_=()=>css('--matter-hi'),cL_=()=>css('--leech'),cLh_=()=>css('--leech-hi'),cG_=()=>css('--gap'),cGh_=()=>css('--gap-hi');
+function tripleLabel(a,b){const c=a+b;const nice=(n)=>{const f=factorN(n);return f.length===1&&f[0][1]===1?String(n):f.map(([p,e])=>p+(e>1?sup(e):'')).join('·')};
+  const P_=FREY_PRESETS.find(([x,y])=>x===a&&y===b);return P_?P_[2]:`${grp(a)} + ${grp(b)} = ${grp(c)}`}
+function pairGlyph(par,cx,cy,R,F,big){const g=S('g',{},par);
+  if(F.kind==='two'){S('circle',{cx,cy,r:R,fill:'none',stroke:css('--faint'),'stroke-width':1,'stroke-dasharray':'2 2'},g);T(g,cx,cy+4,'2','sm',{'text-anchor':'middle',fill:css('--faint')});return g}
+  if(F.kind==='good'){S('circle',{cx,cy,r:R,fill:cM_(),'fill-opacity':.06,stroke:cM_(),'stroke-width':big?1.6:1.2},g);
+    S('line',{x1:cx-R*1.25,x2:cx+R*1.25,y1:cy,y2:cy,stroke:css('--line'),'stroke-width':1},g);
+    const x=cx+R*Math.cos(F.theta),y=R*Math.sin(F.theta);
+    if(big)S('line',{x1:x,x2:x,y1:cy-y,y2:cy+y,class:'guide'},g);
+    dot(g,x,cy-y,big?5:2.9,cMh_(),!!big);dot(g,x,cy+y,big?4:2.5,cM_(),false,{'fill-opacity':.7});return g}
+  S('circle',{cx,cy,r:R,fill:'none',stroke:cM_(),'stroke-opacity':.35,'stroke-width':1,'stroke-dasharray':'2 2.5'},g);
+  S('line',{x1:cx-R*(big?2.35:2.2),x2:cx+R*(big?2.35:2.2),y1:cy,y2:cy,stroke:cP_(),'stroke-opacity':.55,'stroke-width':big?1.4:1.1},g);
+  dot(g,cx,cy,big?5:2.9,cPh_(),!!big);dot(g,cx+F.eps*2*R,cy,big?5.5:3.3,cP_(),true);return g}
+
+function renderLegend(){
+  $('#legend').innerHTML=`<div class="li">${ST('p',null,'proved in the tree')}<br>A Lean theorem in this tree on the standard axioms only (propext, Classical.choice, Quot.sound).</div>
+   <div class="li">${ST('v','RH.AlpogeVerified.Verified','verified outside the tree')}<br>Alpöge's 41 statements, proved in the Alpöge–Anonymous–Claude projects and checked in Sutherland's report, recorded in RH.AlpogeVerified. The proofs are not in this tree.</div>
+   <div class="li">${ST('i',null,'input or hypothesis')}<br>A cited theorem, a published table, a Sage receipt, or a hypothesis that a theorem takes.</div>
+   <div class="li">${ST('o',null,'open')}<br>Not proved here or outside. Each one is named below.</div>
+   <div class="foot">Every number on this page is computed here and checked on load (the list is at the end of this section), or quoted from a named theorem with its Lean name in a hover or a footnote.</div>`}
+
+function renderHero(){
+  const svg=$('#heroS');clr(svg);
+  const defs=S('defs',{},svg);
+  const hg=S('radialGradient',{id:'e8halo'},defs);
+  [[0,.26],[.55,.08],[1,0]].forEach(([o,a])=>S('stop',{offset:o,'stop-color':cL_(),'stop-opacity':a},hg));
+  const lg=S('linearGradient',{id:'legGrad',x1:0,y1:0,x2:0,y2:1},defs);
+  S('stop',{offset:0,'stop-color':cLh_(),'stop-opacity':.65},lg);S('stop',{offset:1,'stop-color':cPh_(),'stop-opacity':.55},lg);
+  const cx=520,cy=200,R=148;
+  // ---- the rungs (left ladder)
+  {const x0=60,x1=96,y=r=>300-(r-8)/64*252;const g=S('g',{},svg);
+   S('line',{x1:x0,x2:x0,y1:y(8)+12,y2:y(72)-14,stroke:css('--faint'),'stroke-width':1.2},g);S('line',{x1:x1,x2:x1,y1:y(8)+12,y2:y(72)-14,stroke:css('--faint'),'stroke-width':1.2},g);
+   for(let r=8;r<=72;r+=8){const yy=y(r),dl=r%24===0;S('line',{x1:x0,x2:x1,y1:yy,y2:yy,stroke:dl?cGh_():css('--muted'),'stroke-width':dl?2:1.2,'stroke-opacity':dl?.9:.7},g);
+     T(g,x0-8,yy+4,String(r),'sm',{'text-anchor':'end',fill:dl||r===8?css('--ink'):css('--muted')});}
+   const ann=[[8,'p','E₈: the hole’s tensor, cubed','RH.CodeDescent.shtuka_from_one_hole; OpenAI CodeTensor.code_eq_tpow'],
+     [24,'p','+Δ: Leech, no roots','RH.Turyn.golay_from_tensor; RH.Turyn.leech_from_three_E8; RH.DeltaStep.golay_vs_leech'],
+     [48,'p','+Δ: norms 2 and 4 gone','RH.DeltaStep.latExt_two; RH.DeltaStep.lat_extremal_unique'],[72,'p','+Δ: norms 2, 4, 6 gone','RH.DeltaStep.latExt_three']];
+   for(const [r,k,txt,lean] of ann){const a=S('g',{'data-tip':stTip(k,lean,txt+(r===24?'. Golay is three tensors and one twist; Leech is three E₈s glued the same way.':''))},g);stGlyph(a,x1+14,y(r),k,3.8);T(a,x1+24,y(r)+4,txt,'sm halo',{fill:r%24===0?cGh_():css('--ink')});}
+   T(g,(x0+x1)/2,y(72)-24,'rungs','sm',{'text-anchor':'middle',fill:css('--muted')});marker(svg,x0-28,y(72)-28,5);
+   S('path',{d:`M${x1} ${y(8)} C ${x1+140} ${y(8)+10}, ${cx-R-60} ${cy+70}, ${cx-R*0.94} ${cy+R*0.32}`,fill:'none',stroke:cLh_(),'stroke-opacity':.35,'stroke-dasharray':'3 4'},svg);}
+  // ---- the bundle: E8 in its Coxeter plane
+  {S('circle',{cx,cy,r:R*1.25,fill:'url(#e8halo)'},svg);
+   S('circle',{cx,cy,r:R*1.06,fill:'none',stroke:css('--accent'),'stroke-opacity':.22,'stroke-width':1,'stroke-dasharray':'1 5'},svg);
+   const spin=S('g',{class:'spin',style:`transform-origin:${cx}px ${cy}px`},svg);
+   const sc=R/E8P.radii[E8P.radii.length-1];const nr=E8P.radii.length;
+   const pal=i=>{const t=i/(nr-1);return t<.5?cLh_():t<.8?cPh_():cPh_()};
+   const byRing=Array.from({length:nr},()=>[]);E8P.pts.forEach(p_=>byRing[E8P.ringOf(p_)].push(p_));
+   byRing.forEach((ps,i)=>{ps.sort((a,b)=>Math.atan2(a[1],a[0])-Math.atan2(b[1],b[0]));
+     S('path',{d:path(ps.map(([x,y])=>[cx+x*sc,cy-y*sc]))+'Z',fill:'none',stroke:pal(i),'stroke-opacity':.14+.05*i/nr,'stroke-width':.8},spin);});
+   byRing.forEach((ps,i)=>ps.forEach(([x,y])=>S('circle',{cx:cx+x*sc,cy:cy-y*sc,r:1.5+1.6*i/(nr-1),fill:pal(i),'fill-opacity':.55+.45*i/(nr-1),filter:i>=nr-2?'url(#glow)':null},spin)));
+   const tipE8=stTip('p','RH.CodeLadder.e8Pow_lattice; RH.CodeDescent.units_tower; RH.AbsoluteShtuka.e8Shtuka','E₈ = Construction A of Hamming, even unimodular. Its 240 roots are counted on this page and drawn in the Coxeter plane, 8 rings of 30.');
+   S('circle',{cx,cy,r:R,fill:'transparent','data-tip':tipE8},svg);
+   marker(svg,cx-R*0.78,cy-R*0.86,1);
+   const lx=cx+R+26;
+   T(svg,lx,cy-44,'the bundle','ser',{'font-style':'italic'});
+   ['even unimodular,','rank 8k, one class','of its genus.','E₈ shown: 240 roots,','counted here.'].forEach((s_,i)=>T(svg,lx,cy-24+i*15,s_,'sm',{fill:i<3?css('--ink'):css('--muted')}));
+   S('path',{d:`M${cx+R*1.06*Math.cos(-.35)} ${cy-R*1.06*Math.sin(-.35)} L ${lx-6} ${cy+72}`,stroke:css('--accent'),'stroke-opacity':.4,'stroke-width':.8},svg);
+   T(svg,lx,cy+76,'the metric at ∞:','sm',{fill:css('--accent')});T(svg,lx,cy+91,'the quadratic form','sm',{fill:css('--accent')});}
+  // ---- the golden twist inset
+  {const gx=748,gy=50,sc=24,pts=jbPts(1/PHI);const a=.62,b=.38;
+   const rot=v=>{const [x,y,z]=v;const x1=x*Math.cos(a)+z*Math.sin(a),z1=-x*Math.sin(a)+z*Math.cos(a);return [x1,y*Math.cos(b)-z1*Math.sin(b),y*Math.sin(b)+z1*Math.cos(b)]};
+   const g=S('g',{'data-tip':stTip('p','RH.Jitterbug.isDesign_five_iff; RH.Jitterbug.twist_forty_seven; RH.Jitterbug.golden_wick','The jitterbug at t = 1/φ: a 5-design exactly here, t⁸ + t⁻⁸ = 47, tanh(log φ) = 1/√5.')},svg);
+   const E=[];for(let i=0;i<12;i++)for(let j=i+1;j<12;j++)if(Math.abs(d2(pts[i],pts[j])-(2/PHI)**2)<1e-9)E.push([i,j]);
+   const Pp=pts.map(rot);E.forEach(([i,j])=>S('line',{x1:gx+Pp[i][0]*sc,y1:gy-Pp[i][1]*sc,x2:gx+Pp[j][0]*sc,y2:gy-Pp[j][1]*sc,stroke:cLh_(),'stroke-opacity':.45+.25*((Pp[i][2]+Pp[j][2])/2.4+.5),'stroke-width':1},g));
+   Pp.forEach(([x,y,z])=>S('circle',{cx:gx+x*sc,cy:gy-y*sc,r:1.8+.7*z,fill:cLh_()},g));
+   T(svg,gx,gy+46,'golden twist, t = 1/φ','sm',{'text-anchor':'middle',fill:cLh_()});T(svg,gx,gy+60,'5-design; t⁸ + t⁻⁸ = 47','sm',{'text-anchor':'middle'});
+   marker(svg,gx-44,gy-30,6);}
+  // ---- the places of Q, with legs
+  const places=['∞',...P200.slice(0,12)],x0=112,x1=792,ys=500,Rg=10.5;
+  const sx=i=>x0+i*(x1-x0)/(places.length-1);
+  {const g=S('g',{},svg);
+   S('line',{x1:x0-30,x2:x1+20,y1:ys,y2:ys,stroke:css('--line'),'stroke-width':1},g);
+   places.forEach((pl,i)=>{const ang=Math.PI*(0.9-0.8*i/(places.length-1));const sxp=cx+R*Math.cos(ang),syp=cy+R*Math.sin(ang);
+     const X=sx(i),inf=pl==='∞';
+     S('path',{d:`M${sxp.toFixed(1)} ${syp.toFixed(1)} C ${(sxp+(sxp-cx)*.25).toFixed(1)} ${(syp+70).toFixed(1)}, ${X} ${ys-110}, ${X} ${ys-Rg-(inf?9:5)}`,fill:'none',stroke:inf?cGh_():'url(#legGrad)','stroke-width':inf?1.4:1.2,'stroke-opacity':inf?.85:.8,'stroke-dasharray':inf?'4 4':null},g);});}
+  places.forEach((pl,i)=>{const X=sx(i);
+    if(pl==='∞'){const g=S('g',{'data-tip':`<b>∞, the real place</b><br>The quadratic form is the metric here. The tests of the candidate say ∞ must be a leg: the Frey modification is never balanced at the primes alone, and Čerednik–Drinfeld's shift has index q′² one way.<br>${stTip('o','RH.AbsoluteShtuka.freyMod_not_balanced','∞ as a leg is not built.')}`},svg);
+      S('ellipse',{cx:X,cy:ys,rx:14,ry:7,transform:`rotate(-24 ${X} ${ys})`,fill:'none',stroke:css('--accent'),'stroke-width':1.3},g);
+      S('circle',{cx:X,cy:ys,r:19,fill:'none',stroke:cGh_(),'stroke-width':1.1,'stroke-dasharray':'3 3',class:'pulse'},g);
+      T(svg,X,ys+34,'∞','ser',{'text-anchor':'middle'});return}
+    const p=pl,F=FREY.find(r=>r.p===p),K=kneserE8(p);
+    const vv=vdot(K.v,K.v),yv=vdot(K.y,K.v);
+    const pair=F.kind==='good'?`good prime: a<sub>p</sub> = ${sn(F.ap)}, the pair √p·e^(±iθ) on the spin circle, θ = ${(F.theta*180/Math.PI).toFixed(1)}°`:F.kind==='bad'?`prime of abc: a node, ε = ${F.eps>0?'+1':'−1'}, the pair (${F.eps>0?'1':'−1'}, ${F.eps>0?'':'−'}${p}) on the axis`:'the record does not treat 2 (the model need not be minimal)';
+    const g=S('g',{'data-tip':`<b>p = ${p}</b>${MONSTER_SET.has(p)?' <span class="m">a Monster prime</span>':''}<br><b>Leg:</b> E₈'s Kneser step, index ${p} down and ${p} up, balanced.<br><span class="m">v = (${K.v.map(sn).join(', ')}), y = (${K.y.map(sn).join(', ')})<br>v·v = ${vv} = 4p², y·v = ${yv}</span><br>${stTip('p','RH.AbsoluteShtuka.kneser_shtuka; RH.AbsoluteShtuka.e8Shtuka')}<br><b>Frobenius pair</b> of the Frey curve of ${tripleLabel(st.fa,st.fb)}: ${pair}.`,style:'cursor:help'},svg);
+    S('circle',{cx:X,cy:ys,r:Rg*2.5,fill:'transparent'},g);pairGlyph(g,X,ys,Rg,F);
+    T(svg,X,ys+34,String(p),'ser',{'text-anchor':'middle',fill:F.kind==='bad'?cPh_():css('--ink')});});
+  // the inversion arc between a circle and an axis
+  {const kind=i=>i>0?FREY.find(r=>r.p===places[i]).kind:null;let iB=-1,iG=-1;
+   for(let i=2;i<places.length;i++){if(kind(i)==='bad'&&kind(i+1)==='good'){iB=i;iG=i+1;break}if(kind(i)==='good'&&kind(i+1)==='bad'&&places[i+1]!==2){iG=i;iB=i+1;break}}
+   if(iB<0){iB=places.findIndex((pl,i)=>i>0&&kind(i)==='bad'&&pl!==2);iG=places.findIndex((pl,i)=>i>0&&kind(i)==='good')}
+   if(iB>0){
+     if(iG>0){const xa=sx(iG),xb=sx(iB),mid=(xa+xb)/2,top=ys-64;
+       const arc=S('path',{d:`M${xa} ${ys-Rg-5} Q ${mid} ${top-6} ${xb} ${ys-Rg-5}`,fill:'none',stroke:cLh_(),'stroke-width':1.3,'marker-start':'url(#arr)','marker-end':'url(#arr)'},svg);
+       const lab=S('g',{'data-tip':stTip('p','RH.FreyCollapse.uOf_neg; RH.FreyCollapse.tate_inversion; RH.FreyCollapse.frobenius_add_verschiebung; RH.Turyn.inv8_inv8','One move: Golay’s twist on 𝔽₈ˣ, −P on the Tate curve’s 𝔾_m, and Ver = p/Fr in Hecke.')},svg);
+       T(lab,mid,top-14,'u ↦ u⁻¹','ser halo',{'text-anchor':'middle',fill:cLh_()});marker(svg,mid+(xb>xa?-46:46),top-18,4);}}}
+  // the legs' label
+  {marker(svg,x0-2,ys+62,2);T(svg,x0+14,ys+66,'legs: one Kneser step at each prime, index p down and p up, balanced by the product formula','sm',{fill:css('--ink')});
+   marker(svg,x0-2,ys+84,7);T(svg,x0+14,ys+88,'∞: the tests say it must be a leg too; not built','sm',{fill:cGh_()});}
+  // ---- the Monster strip
+  {const y=612,xs=160,xe=800;T(svg,20,y+4,'Monster primes','sm',{fill:css('--ink')});marker(svg,140,y,6);
+   S('line',{x1:xs-4,x2:xe+4,y1:y,y2:y,stroke:css('--line')},svg);
+   P200.forEach((p,i)=>{const X=xs+i*(xe-xs)/(P200.length-1),on=OGG_SET.has(p),ss=SS.get(p);
+     const g=S('g',{'data-tip':`<b>p = ${p}</b><br>${ss.ss} supersingular j-invariant${ss.ss>1?'s':''}, ${ss.inFp} in 𝔽<sub>p</sub> (counted here)<br>${on?'Frobenius fixes every supersingular place':'Frobenius moves some supersingular place'}; ${MONSTER_SET.has(p)?'p divides':'p does not divide'} the Monster’s order<br>${stTip('i','RH.OggShtuka (node Ogg); RH.OggShtuka.Tp_eq_one_iff','Ogg’s statement is an input here; the count of supersingular j is Deuring’s (cited).')}`},svg);
+     S('rect',{x:X-6,y:y-12,width:12,height:24,fill:'transparent'},g);
+     if(on){S('circle',{cx:X,cy:y,r:3.6,fill:cPh_(),filter:'url(#glow)'},g)}else S('circle',{cx:X,cy:y,r:1.6,fill:css('--faint')},g);
+     if(on&&(p===2||p===71||p===47))T(svg,X,y+18,String(p),'sm',{'text-anchor':'middle',fill:cPh_()});});
+   T(svg,xe,y-12,'lit: every supersingular j in 𝔽_{p}, p < 200','sm',{'text-anchor':'end'});}
+  $('#heroCap').innerHTML=`Disc: E₈'s 240 roots in its Coxeter plane, computed here, the bundle at rank 8 and the one fully proved instance. Legs: one per place; at a prime, E₈'s Kneser step of index p (hover a station for its v and y). Glyphs: the Frobenius pair at p of the Frey curve of ${tripleLabel(st.fa,st.fb)} (choose another in <a href="#frey">the Frey panel</a>): circle at a good prime, axis at an odd prime of abc, drawn log-polar. Bottom: primes below 200, lit where Frobenius fixes every supersingular place.`;
+}
+
+function renderFeq(){
+  const gap=NV2[0]-NV2[1];
+  chk(gap===4197825n&&gap===3n**5n*5n**2n*691n,'rank-24 mass gap at 2: 8390655 − 4192830 = 4197825 = 3⁵·5²·691 (massGap_two_attained)','The synthesis');
+  chk(photonCount(8,2)===135n,'E₈’s moduli count photonCount(8, 2) = 127 + 8 = 135 one-leg steps at 2 (legCount_shtuka)','The synthesis');
+  $('#feq').innerHTML=`<h3><span class="nbadge">3</span>The Frobenius equation</h3>
+  <p class="lead">Hecke at p equals Frobenius at p: every Hecke eigensystem of the genus is the list of Frobenius traces of an ℓ-adic representation of Gal(ℚ̄/ℚ). This is GlobalHolonomy.</p>
+  <div class="fr"><div class="k">rank 8</div><div class="v">${ST('p','RH.GluedGenus.globalHolonomy_rank8; RH.AbsoluteShtuka.e8Shtuka; RH.AbsoluteShtuka.legCount_shtuka')} <b>Proved.</b> E₈ is a full absolute shtuka at every prime with no hypothesis; its moduli count ${photonCount(8,2)} one-leg steps at 2.</div></div>
+  <div class="fr"><div class="k">photon<small>every rank</small></div><div class="v">${ST('p','RH.ShtukaFamily.photon_woven; RH.ShtukaFamily.hasGaloisRep_photon')} <b>Proved.</b> R₈ₖ is a sum of powers of the cyclotomic character at every rank 8k.</div></div>
+  <div class="fr"><div class="k">rank 16</div><div class="v">${ST('i','RH.ShtukaFamily.shtukaTwo_G; RH.GluedGenus.globalHolonomy_rank16_of_count','CLSpectrum and DeligneDelta','The Chenevier–Lannes spectrum at odd p; Deligne’s ρ_Δ.')} <b>Built on inputs:</b> the Chenevier–Lannes spectrum at odd p, and Deligne's ρ<sub>Δ</sub> for the matter.</div></div>
+  <div class="fr"><div class="k">rank 24</div><div class="v">${ST('i','RH.ShtukaThree.shtukaThree','published table','Chenevier–Lannes’ 2-neighbour table (after Borcherds), entries cited.')} ${ST('p','RH.ShtukaThree.rowSum_two; RH.ShtukaThree.massGap_two; RH.ShtukaThree.massGap_two_attained; RH.ShtukaThree.connected_two; RH.ShtukaThree.charpoly_two')} <b>Built at p = 2</b> from the published table; on it, proved: rows sum to ${grp(NV2[0])}, the mass gap is ${grp(gap)} = 3⁵·5²·691, and the graph is connected.</div></div>
+  <div class="fr"><div class="k">matter<small>rank 16 up</small></div><div class="v">${ST('o','RH.ShtukaFamily.shtuka_every_dimension; RH.ShtukaFamily.globalHolonomy_of_5040','open','Given as hypotheses: QuadraticDescent, the unitary transfer, Twist5040.')} ${ST('i',null,'three inputs')} Rests on quadratic descent, the unitary transfer and the 5040 twist.</div></div>
+  <div class="openlist"><h3 style="font-size:17px;margin:0"><span class="nbadge" style="border-color:var(--st-o);color:var(--st-o)">7</span> Open</h3>
+   <ul><li>Matter's Frobenius from rank 16 up. ${ST('o','RH.ShtukaFamily.shtuka_every_dimension')}</li>
+   <li>The Frey curve's ℓ-adic representation. ${ST('o','RH.FreyStitch.freyAB_galoisTrace_eq_apOfModel','open','The trace on E[n] is built where Frobenius has a cyclic vector; continuity, unramifiedness and T_ℓ ≅ ℤ_ℓ² are missing.')}</li>
+   <li>Modularity and Mazur–Ribet. ${ST('o','RH.FreyStitch.no_freyPackage_of_modularity','open','Stated as SemistableModularity and MazurRibet; taken as hypotheses.')}</li>
+   <li>∞ as a leg. ${ST('o','RH.AbsoluteShtuka.freyMod_not_balanced')}</li></ul>
+   <div style="margin-top:6px">None of Alpöge's 41 closes them. ${ST('v','RH.AlpogeVerified')}</div></div>`;}
+
+function renderAnat(){
+  const card=(n,title,body,chips,links)=>`<article class="acard"><h3><span class="nbadge">${n}</span>${title}</h3><p>${body}</p><div class="chips2">${chips}</div><div class="see">See ${links.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}</div></article>`;
+  $('#anat').innerHTML=[
+   card(1,'Bundle','An <b>even unimodular lattice of rank 8k</b>, one class of its genus. The quadratic form is the metric at ∞; the integral structure sits at each prime. Hamming<sup>k</sup> gives E₈<sup>k</sup> on every rung.',
+     ST('p','RH.CodeLadder.e8Pow_lattice; RH.CodeLadder.rung_on_family')+ST('p','RH.PrimeLadder.three_ladders','three ladders'),[['ladder','Ladder'],['ladders','Three ladders']]),
+   card(2,'Legs','A leg at p is a <b>Kneser step</b> L ⊇ L ∩ L′ ⊆ L′ of index p down and p up. Off the legs L and L′ agree, and the degree change Σ v<sub>p</sub> log p balances by the product formula. The test it fails: the Frey modification is never balanced, and Čerednik–Drinfeld’s shift has index q′² one way, so <b>∞ must be a leg</b>.',
+     ST('p','RH.AbsoluteShtuka.kneser_shtuka; RH.AbsoluteShtuka.LegModification.agree_off_legs; RH.AbsoluteShtuka.LegModification.degChange_eq_sum; RH.AbsoluteShtuka.LegModification.balanced_iff')+ST('p','RH.AbsoluteShtuka.freyMod_not_balanced','Frey fails')+ST('i',null,'CD fails','Index q′² of the quaternion shift: standard, not proved in the tree.')+ST('o',null,'∞ as a leg'),[['frey','Frey switch'],['abc','abc']]),
+   card(4,'Frobenius pairs','At a good prime (α, p/α) lies on the <b>spin circle</b> |α| = √p: matter, a rotation. At an odd prime of abc the Frey curve is a node and the pair is <b>(ε, εp) on the axis</b>: the vacuum pair, a boost. The inversion u ↦ u⁻¹ is the move between them.',
+     ST('p','RH.FreyCollapse.frey_switch; RH.FreyStitch.freyAB_spin_circle; RH.FreyCollapse.split_pair_vacuum; RH.FreyCollapse.uOf_neg')+ST('i',null,'second eigenvalue εp','Tate’s uniformisation, cited; point counts see only ε.'),[['frey','Frey switch'],['hole','Black hole'],['twist','Twist']]),
+   card(5,'Rungs','Built from <b>OpenAI’s tensor plus one twist</b>: Hamming is tpow(hole, 3), Golay is three copies glued with one inversion, Leech is three E₈s glued the same way. Every 24 dimensions <b>one more Δ</b> deletes one more shell.',
+     ST('p','RH.Turyn.golay_from_tensor; RH.Turyn.leech_from_three_E8')+ST('i',null,'that it is Leech','Conway’s theorem, cited; Sage finds the isometry.')+ST('p','RH.DeltaStep.delta_step','Δ-step'),[['turyn','Turyn'],['ladders','Δ-step'],['twist','Twist']]),
+   card(6,'The synthesis','The <b>golden twist</b>: the jitterbug is a 5-design only at t = 1/φ, where t⁸ + t⁻⁸ = 47 and tanh(log φ) = 1/√5. The <b>Monster primes</b>: where Frobenius fixes every supersingular place; below 200 this page finds exactly the 15 primes of the Monster’s order.',
+     ST('p','RH.Jitterbug.isDesign_five_iff; RH.Jitterbug.twist_forty_seven; RH.Jitterbug.golden_wick')+ST('i','RH.OggShtuka (node Ogg)','Ogg','Taken as input; measured to 9999 in the record’s receipt.'),[['jitterbug','Jitterbug']]),
+  ].join('');}
+
+function renderStlines(){
+  const L={ladder:ST('p','RH.ShtukaFamily; RH.CodeLadder.rung_on_family; RH.ShtukaMassLaw')+ST('p','RH.ShtukaThree; RH.AbsoluteShtuka.e8Shtuka','new on 14 Dec')+ST('i',null,'|Aut| orders','Conway–Sloane, cited in RH.Rank24Ladder.niemeier.'),
+   ladders:ST('p','RH.PrimeLadder.three_ladders; RH.CodeDescent.units_tower; RH.DeltaStep.delta_step')+ST('p','RH.LeechLattice.leech_no_roots; RH.LeechLattice.leech_shell_two','Leech in the tree')+ST('i',null,'Gleason, theta map','Cited: Gleason’s theorem, the theta map beyond q¹¹.')+ST('i',null,'QR(47) d = 12','Sage in the record; recounted on this page.'),
+   turyn:ST('p','RH.Turyn.golay_from_tensor; RH.Turyn.walsh_inv8; RH.Turyn.walsh_affine; RH.Turyn.turyn0_wcount_four')+ST('p','RH.Turyn.leech_from_three_E8','Leech from three E₈s')+ST('i',null,'Conway','An even unimodular rank-24 lattice with no roots is Leech: cited.')+ST('o','RH.Turyn (turyn_leech_isometric, not built)','tie to RH.LeechLattice'),
+   twist:ST('p','RH.TwistLadder.apn_iff; RH.TwistLadder.walsh_eq_kloosterman; RH.TwistLadder.curve_count; RH.TwistLadder.walsh_max_3; RH.TwistLadder.lucas_tower_1')+ST('i','RH.TwistLadder.kloosterman_lucas','zeta of Eₐ, general n','The curve’s zeta function and Hasse’s bound at general n are hypotheses of kloosterman_lucas.')+ST('i',null,'Sage only: length 96','Twisted Turyn from RM(2, 5): [96, 48, 16], against 8 untwisted.'),
+   jb:ST('p','RH.Jitterbug.design_strength; RH.Jitterbug.isDesign_five_iff; RH.Jitterbug.golden_wick; RH.Jitterbug.fuller_jitterbug')+ST('i',null,'sphere moments','Designs by moments: Delsarte–Goethals–Seidel, cited.'),
+   hole:ST('p','RH.BoostRotation; RH.KerrCFT; RH.KerrComplexTime; RH.ShtukaRungs')+ST('i',null,'rank-16 matter','The Δ block, Chenevier–Lannes, cited.'),
+   frey:ST('p','RH.FreyCollapse.frey_switch; RH.FreyStitch.freyAB_spin_circle; RH.FreyCollapse.tate_inversion')+ST('i',null,'εp','The second ℓ-adic eigenvalue, from Tate’s uniformisation: cited.')+ST('o',null,'ℓ-adic representation'),
+   abc:ST('p','RH.AbcRow.conjecture; RH.AbcSubspace.abc_effective_of_subspace; RH.FreyStitch.cuspForm_Gamma0_two_eq_zero')+ST('v','RH.AlpogeVerified.abc_explicit; RH.AlpogeVerified.szpiro_overRationals')+ST('i',null,'modularity, Mazur–Ribet','Stated, taken as hypotheses.'),
+   ads:ST('p','RH.HorizonHecke'),tree:ST('p','RH.TreeTrapping'),lucas:ST('p','RH.LucasDiophantine'),
+   codes:ST('p','RH.CodeLadder.golay_codeRH; RH.CodeLadder.not_ham3_codeRH; RH.CodeLadder.code_photon_touch'),
+   mass:ST('p','RH.ShtukaMassLaw; RH.ExchangeCoupling')+ST('i',null,'Nebe–Venkov','The 24 eigenvalues of T₂, cited via Dummigan–Fretwell.')+ST('p','RH.ShtukaThree.cuspDet_two; RH.ShtukaThree.charpoly_two','now a theorem at p = 2')};
+  for(const k in L){const el=$('#st-'+k);if(el)el.innerHTML=L[k]}}
+
+/* =====================================================================
+   11. Three ladders and the Δ-step
+   ===================================================================== */
+function renderLadders(){
+  const svg=$('#ladS');clr(svg);const W=1200,ml=180,mr=36,N=256;const X=n=>ml+Math.sqrt(n/N)*(W-ml-mr);
+  const lanes=[['blocks','p','Blocks','8k, Hamming^{k}',70,'RH.CodeLadder.e8Pow_lattice; RH.PrimeLadder.three_ladders'],['holes','p','Holes','2^{2r+1}, RM(r, 2r + 1)',136,'RH.CodeDescent.rm_middle_even_unimodular; RH.PrimeLadder.three_ladders'],['primes','p','Primes','p + 1, p ≡ 7 mod 8, QR(p)',202,'RH.PrimeLadder.qr_evenUnimodular; RH.PrimeLadder.three_ladders']];
+  const yAx=246;
+  for(let n=8;n<=N;n+=8)S('line',{x1:X(n),x2:X(n),y1:44,y2:yAx,class:'gridl',opacity:.6},svg);
+  S('line',{x1:X(0)-6,x2:X(N)+6,y1:yAx,y2:yAx,class:'axis'},svg);
+  [8,24,32,48,64,96,128,160,192,256].forEach(n=>{S('line',{x1:X(n),x2:X(n),y1:yAx,y2:yAx+4,class:'axis'},svg);T(svg,X(n),yAx+17,String(n),'sm',{'text-anchor':'middle'})});
+  T(svg,X(N),yAx+34,'rank (square-root scale)','sm',{'text-anchor':'end'});
+  const meets=[[8,'E₈ on all three','RH.PrimeLadder.ladders_meet: rank 8, 240 roots; QR(7) is Hamming relabelled.','p'],[24,'QR(23) = Golay','RH.PrimeLadder.extQRCode_eq_golayGen; ladders_meet: 48 roots.','p'],[32,'RM(2, 5) ≠ QR(31)','RH.PrimeLadder.rung32_not_isometric: both even unimodular, 64 roots, not isometric.','p'],[48,'QR(47): d = 12','RH.DeltaStep.qr47_rung; RH.PrimeLadder.rung48. Minimum distance 12: Sage in the record, recounted on this page.','i'],[128,'rank 128 on all three','Computed here: the ranks meet. Whether the three lattices agree is not in the tree.','o']];
+  meets.forEach(([n,lab,tipT,k],i)=>{const x=X(n);const g=S('g',{'data-tip':stTip(k,null,tipT)},svg);
+    S('rect',{x:x-9,y:40,width:18,height:yAx-40,rx:9,fill:css('--accent'),'fill-opacity':.07},g);
+    const ly=i%2?30:16;S('line',{x1:x,x2:x,y1:ly+4,y2:44,stroke:css('--accent'),'stroke-opacity':.4,'stroke-width':.8},g);stGlyph(g,x-6-lab.length*2.9,ly-4,k,3.4);T(g,x,ly,lab,'sm halo',{'text-anchor':'middle',fill:css('--accent')});});
+  lanes.forEach(([key,k,name,sub_,y,lean])=>{const g=S('g',{'data-tip':stTip(k,lean,`${name}: even unimodular at every rank on this lane, index 2 to the rank/2.`)},svg);
+    stGlyph(g,14,y-4,k,4);T(g,26,y,name,'ser');T(g,26,y+16,sub_,'sm');
+    S('line',{x1:X(0)-4,x2:X(N)+4,y1:y,y2:y,stroke:css('--line')},svg);});
+  const col={blocks:cP_(),holes:cL_(),primes:cM_()},colh={blocks:cPh_(),holes:cLh_(),primes:cMh_()};
+  LAD.blocks.forEach(r=>{const g=S('g',{'data-tip':`<b>rank ${r.n}: Hamming${sup(r.k)}</b><br>E₈${sup(r.k)}, index 2${sup(r.ie)}<br>${stTip('p','RH.CodeLadder.e8Pow_lattice; RH.CodeLadder.rung_on_family')}`},svg);
+    S('rect',{x:X(r.n)-4.5,y:70-4.5,width:9,height:9,rx:2,fill:col.blocks,stroke:css('--bg'),'stroke-width':1.5},g);});
+  LAD.holes.forEach(r=>{if(r.n>N){const g=S('g',{'data-tip':`<b>rank ${r.n}: RM(${r.r}, ${2*r.r+1})</b>, index 2^${r.ie}, off this scale`},svg);T(g,X(N)+8,140,`${r.n} →`,'sm',{fill:colh.holes});return}
+    const g=S('g',{'data-tip':`<b>rank ${r.n}: RM(${r.r}, ${2*r.r+1})</b><br>the middle Reed–Muller code, self-dual and doubly even; index 2^${r.ie}${r.n===8?'<br>3 holes: the tree’s E₈':r.n===32?'<br>5 holes: Rung32.rm_lattice (rung32_both)':''}<br>${stTip('p','RH.CodeDescent.rm_middle_even_unimodular; RH.CodeDescent.rung32_both')}`},svg);
+    dot(g,X(r.n),136,6,col.holes,true);});
+  LAD.primes.forEach((r,i)=>{const x=X(r.n);const dist=r.p===47&&QR47?`<br>weights counted here: A₁₂ = ${grp(QR47[12])}, minimum distance 12`:'';
+    const g=S('g',{'data-tip':`<b>rank ${r.n}: QR(${r.p}) extended</b><br>self-dual, doubly even, index 2^${r.ie}${dist}<br>${stTip('p','RH.PrimeLadder.qr_evenUnimodular'+(r.p===47?'; RH.DeltaStep.qr47_rung':''))}`},svg);
+    S('path',{d:`M${x} ${202-7}L${x+7} 202L${x} ${202+7}L${x-7} 202Z`,fill:col.primes,stroke:css('--bg'),'stroke-width':1.5,filter:r.p===47?'url(#glow)':null},g);
+    T(svg,x,202+(i%2?-12:21),String(r.p),'sm',{'text-anchor':'middle',fill:colh.primes});});}
+
+function renderDescent(){
+  const svg=$('#descS');clr(svg);const names=['Λ₀ = ℤ','Λ₁ = ℤ²','Λ₂ ≅ D₄','Λ₃ = E₈'],sub_=['RM(1, 0)','RM(1, 1)','RM(1, 2)','RM(1, 3), Hamming'];
+  DESC.forEach((d,m)=>{const cx=70+m*140,cy=92,R=56;let pts;
+    if(m===0)pts=[[-1,0],[1,0]];else if(m===1)pts=d.list.map(v=>[v[0],v[1]]);else{const P_=m===2?D4P:E8P;const mx=P_.radii[P_.radii.length-1];pts=P_.pts.map(([x,y])=>[x/mx,y/mx])}
+    S('circle',{cx,cy,r:R+6,fill:'none',stroke:css('--line'),'stroke-dasharray':'1 4'},svg);
+    pts.forEach(([x,y])=>S('circle',{cx:cx+x*R,cy:cy-y*R,r:m===3?1.7:m===2?3:4,fill:m===3?cPh_():cLh_(),filter:m<3?'url(#glow)':null},svg));
+    T(svg,cx,cy+R+26,names[m],'ser',{'text-anchor':'middle'});T(svg,cx,cy+R+42,`${d.count} units · ${sub_[m]}`,'sm',{'text-anchor':'middle'});
+    if(m<3){const ax=cx+R+12;S('line',{x1:ax,x2:ax+16,y1:cy,y2:cy,stroke:css('--faint'),'marker-end':'url(#arr)'},svg)}});
+  T(svg,280,14,'each step is Plotkin’s (u | u + v): the code tensor is the hole to the power m','sm',{'text-anchor':'middle'});
+  $('#descRead').innerHTML=`<dt>units, counted here</dt><dd>${DESC.map(d=>d.count).join(', ')} ${ST('p','RH.CodeDescent.units_tower')}</dd>
+   <dt>index [ℤⁿ : Λₘ] = 2^(2ᵐ − m − 1)</dt><dd>${DESC.map(d=>d.index).join(', ')} ${ST('p','RH.CodeDescent.lam_index')}</dd>
+   <dt>determinant 1</dt><dd>only at m = 3 <small>Λ₁ = ℤ[i]; m ≤ 2 not even integral</small> ${ST('p','RH.CodeDescent.latDet_eq_one_iff; RH.CodeDescent.gaussian_units_card; RH.CodeDescent.lam_not_integral')}</dd>
+   <dt>up again: RM(r, 2r + 1) is self-dual and doubly even</dt><dd>ranks 8, 32, 128, … ${ST('p','RH.CodeDescent.rm_middle_even_unimodular; RH.CodeDescent.rm_unimodular_iff')}</dd>`;}
+
+function fmtCoef(b){const s_=b.toString();return s_.length<=10?grp(b):`${sciL(blog10(b),3)}`}
+function formulaStr(c,A,B){return c.map((x,j)=>{const m=c.length-1,ea=3*(m-j),eb=j;const mon=(ea?A+(ea>1?sup(ea):''):'')+(eb?B+(eb>1?sup(eb):''):'');
+  const ab=x<0n?-x:x;const coef=ab===1n&&mon?'':grp(ab);return (j===0?(x<0n?MINUS:''):(x<0n?` ${MINUS} `:' + '))+coef+mon}).join('')}
+function renderDelta(){
+  const cols=[0,1,2,3,4];
+  const row=(lb,sub_,f,m,kind,lean,ghost)=>`<tr class="${ghost?'ghost':''}"><td class="lb" data-tip="${esc(stTip('p',lean,sub_))}"><b>${lb}</b>${sub_}</td>${cols.map(n=>{const v=f[n];
+    if(n===0)return `<td>1</td>`;if(v===0n&&n<=m)return `<td class="del" title="deleted">0</td>`;
+    const cls=(n===m+1&&kind==='ext')?'first':(n===1&&v!==0n&&kind!=='ext')?'root':'';return `<td class="${cls}" title="${v.toString()}">${fmtCoef(v)}</td>`}).join('')}</tr>`;
+  const E4row=zser();for(let n=0;n<NSER;n++)E4row[n]=E4[n];
+  $('#deltaLat').innerHTML=`<table class="stair"><thead><tr><th>rank, form</th>${cols.map(n=>`<th>norm ${2*n}</th>`).join('')}</tr></thead><tbody>
+   ${row('8','E₄: E₈ has roots',E4row,0,'img','RH.CodeDescent.theta_map')}
+   ${row('24',formulaStr(DLAT[1].c,'E₄','Δ')+': Leech',DLAT[1].f,1,'ext','RH.DeltaStep.latExt_one; RH.DeltaStep.latExt_one_eq_leech')}
+   ${row('24',formulaStr([1n,-672n],'E₄','Δ')+': Golay’s image',DIMG[1],0,'img','RH.DeltaStep.golay_vs_leech; RH.CodeDescent.theta_roots',true)}
+   ${row('48','extremal, m = 2',DLAT[2].f,2,'ext','RH.DeltaStep.latExt_two; RH.DeltaStep.extremal_kissing')}
+   ${row('48','image of the extremal code',DIMG[2],0,'img','RH.DeltaStep.image48; RH.DeltaStep.image_not_extremal',true)}
+   ${row('72','extremal, m = 3',DLAT[3].f,3,'ext','RH.DeltaStep.latExt_three')}
+   ${row('72','image of the extremal code',DIMG[3],0,'img','RH.DeltaStep.image72; RH.DeltaStep.image_q1',true)}</tbody></table>`;
+  const ccols=[0,1,2,3,4];
+  const crow=(lb,sub_,f,m,lean,ghost,extra)=>`<tr class="${ghost?'ghost':''}"><td class="lb" data-tip="${esc(stTip('p',lean,sub_))}"><b>${lb}</b>${sub_}${extra||''}</td>${ccols.map(n=>{const v=f[n];
+    if(n===0)return `<td>1</td>`;if(v===0n&&n<=m)return `<td class="del">0</td>`;const cls=n===m+1&&m>0?'first':(n===1&&v!==0n)?'root':'';return `<td class="${cls}">${grp(v)}</td>`}).join('')}</tr>`;
+  const qr=QR47?` <span style="color:var(--matter-hi)">QR(47) counted here: the same, d = 12</span>`:' <span style="color:var(--faint)">QR(47): counting…</span>';
+  $('#deltaCode').innerHTML=`<table class="stair"><thead><tr><th>length, enumerator</th>${ccols.map(n=>`<th>weight ${4*n}</th>`).join('')}</tr></thead><tbody>
+   ${crow('24','W₈³: Hamming³, no D',W8CUBE,0,'RH.CodeLadder.wEnum_hamPow; RH.Turyn.turyn0_wcount_four',true)}
+   ${crow('24',formulaStr(DCOD[1].c,'W₈','D')+': Golay',DCOD[1].f,1,'RH.DeltaStep.extC_one; RH.DeltaStep.golay_is_extremal')}
+   ${crow('48',formulaStr(DCOD[2].c,'W₈','D'),DCOD[2].f,2,'RH.DeltaStep.extC_two; RH.DeltaStep.extremal48',false,`<br>${qr}`)}
+   ${crow('72','extremal, m = 3',DCOD[3].f,3,'RH.DeltaStep.extC_three; RH.DeltaStep.extremal72')}</tbody></table>`;}
+
+function renderLeech(){
+  const L=DLAT[1].f;
+  $('#leechRead').innerHTML=`<dt>Θ<sub>Λ</sub> = E₄³ − 720Δ, solved here</dt><dd>1 + 0q + ${grp(L[2])}q² + ${grp(L[3])}q³ + ⋯ ${ST('p','RH.DeltaStep.latExt_one; RH.DeltaStep.latExt_one_eq_leech')}</dd>
+   <dt>no roots: the q¹ coefficient is 0</dt><dd>${grp(L[1])} ${ST('p','RH.LeechLattice.leech_no_roots; RH.LeechLattice.theta_coeff_one')}</dd>
+   <dt>vectors of norm 4: the q² coefficient</dt><dd>${grp(L[2])} ${ST('p','RH.LeechLattice.leech_shell_two; RH.LeechLattice.leechMin_ncard; RH.LeechLattice.theta_coeff_two')}</dd>
+   <dt>720 − 672 = 48: Golay’s Construction A keeps the roots ±2eᵢ</dt><dd>${grp(DIMG[1][1])} roots, so the Δ-step from codes never reaches Leech ${ST('p','RH.DeltaStep.golay_vs_leech; RH.DeltaStep.image_not_extremal')}</dd>
+   <dt>the Golay link</dt><dd><small>√8Λ’s all-even vectors read the tree’s Golay code under one permutation; Λ and N(A₁²⁴) are 2-neighbours</small> ${ST('p','RH.LeechLattice.golayLeech_eq; RH.LeechLattice.leechCode_golay; RH.LeechLattice.leech_a1_neighbours')}</dd>
+   <dt>Leech from three E₈s</dt><dd><small>even, unimodular, rank 24, no roots</small> ${ST('p','RH.Turyn.leech_from_three_E8')} ${ST('i',null,'that it is Leech','Conway’s theorem, cited.')}</dd>
+   <dt>the next Δ, rank 48: q³ = ${grp(DLAT[2].f[3])}</dt><dd><small>a coefficient of a modular form; that it is the theta series of a lattice (P₄₈p, P₄₈q, P₄₈n) is cited</small> ${ST('p','RH.DeltaStep.latExt_two')} ${ST('i',null,'a lattice','Cited, not proved.')}</dd>`;}
+
+/* =====================================================================
+   12. Turyn, and the twist across dimensions
+   ===================================================================== */
+function renderTuryn(){
+  const tw=st.tw,rows=TUR[tw],svg=$('#turG');clr(svg);
+  document.querySelectorAll('#twSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tw===tw)));
+  $('#turFc').textContent=tw?'Rows (a, 0, a), (0, b, b), (x, x, x) with a, b in H and x in π(H): each word is (a + x, b + x, a + b + x).':'The same glue with x also in H: the words are all of H³.';
+  const ml=128,mt=34,cs=21;const groups=[['a, rows of H',cPh_()],['b, rows of H',cMh_()],[tw?'x, rows of π(H)':'x, rows of H',tw?cLh_():css('--muted')]];
+  ['a + x','b + x','a + b + x'].forEach((t,i)=>T(svg,ml+i*8*cs+4*cs,mt-12,t,'ser',{'text-anchor':'middle'}));
+  for(let i=0;i<12;i++){const grpI=Math.floor(i/4),col=groups[grpI][1];
+    for(let j=0;j<24;j++){const on=Math.floor(rows[i]/2**j)%2===1;
+      S('rect',{x:ml+j*cs+1,y:mt+i*cs+(grpI*6)+1,width:cs-2,height:cs-2,rx:3,fill:on?col:css('--line'),'fill-opacity':on?(grpI===2&&tw?.95:.8):.45,filter:on&&grpI===2&&tw?'url(#glow)':null},svg)}}
+  groups.forEach(([t,col],k)=>{const y=mt+k*(4*cs+6)+2*cs+4;T(svg,ml-12,y,t,'sm',{'text-anchor':'end',fill:col})});
+  for(let b=1;b<3;b++)S('line',{x1:ml+b*8*cs,x2:ml+b*8*cs,y1:mt-4,y2:mt+12*cs+16,stroke:css('--faint'),'stroke-width':1},svg);
+  // weights
+  const ws=$('#turW');clr(ws);const W=520,H=260,mlw=46,mb=36,mtw=40;const wts=[0,4,8,12,16,20,24];const Y=v=>H-mb-(Math.log10(v)/Math.log10(5000))*(H-mb-mtw);
+  [1,10,100,1000].forEach(v=>{S('line',{x1:mlw,x2:W-10,y1:Y(v),y2:Y(v),class:'gridl'},ws);T(ws,mlw-6,Y(v)+4,grp(v),'sm',{'text-anchor':'end'})});
+  const bw=(W-mlw-20)/wts.length;
+  wts.forEach((w,i)=>{const x=mlw+i*bw+bw*.2,cur=TURW[tw][w]||0,oth=TURW[1-tw][w]||0;
+    if(oth)S('rect',{x:x+bw*.3,y:Y(oth),width:bw*.32,height:Y(1)-Y(oth)+6,rx:3,fill:'none',stroke:css('--faint'),'stroke-dasharray':'3 2'},ws);
+    if(cur){const g=S('g',{'data-tip':`<b>weight ${w}</b>: ${grp(cur)} words ${tw?'(twisted)':'(untwisted)'}<br><span class="m">other choice: ${grp(oth)}</span>`},ws);
+      S('rect',{x,y:Y(cur),width:bw*.36,height:Y(1)-Y(cur)+6,rx:3,fill:w===4?cGh_():tw?cLh_():css('--muted'),'fill-opacity':.85},g);
+      T(ws,x+bw*.18,Y(cur)-6,grp(cur),'sm',{'text-anchor':'middle',fill:css('--ink')});}
+    T(ws,mlw+i*bw+bw*.38,H-mb+16,String(w),'sm',{'text-anchor':'middle',fill:w===4?cGh_():css('--muted')});});
+  T(ws,W-10,H-6,'weight','sm',{'text-anchor':'end'});
+  T(ws,mlw,14,tw?'weight 4: no words. The twist kills every one.':'weight 4: 42 words; with signs 42·16 = 672 roots, plus the 48 roots ±2eᵢ, E₈³’s 720','sm',{fill:cGh_()});
+  $('#turRead').innerHTML=`<dt>words, minimum weight</dt><dd>${grp(Object.values(TURW[tw]).reduce((a,b)=>a+b,0))}, ${Math.min(...Object.keys(TURW[tw]).map(Number).filter(w=>w))} ${tw?ST('p','RH.Turyn.turyn_wcount; RH.Turyn.turyn_minWeight; RH.Turyn.turyn_eq_golay'):ST('p','RH.Turyn.turyn0_wcount_four; RH.Turyn.turyn0_eq_ham3')}</dd>
+   <dt>which code</dt><dd>${tw?'Golay, the tree’s golayGen relabelled':'Hamming³, the block rung E₈³'} <small>weights match, counted here</small></dd>
+   <dt>H ∩ π(H)</dt><dd>{0, 𝟙} <small>forced for any APN π</small> ${ST('p','RH.Turyn.inter_of_apn; RH.Turyn.inter_H_piH')}</dd>`;}
+function drawF8Wheel(svg,W,H){clr(svg);const cx=W/2,cy=H/2+2,R=Math.min(W,H)/2-40;const ang=i=>-Math.PI/2+2*Math.PI*i/7;const P_=i=>[cx+R*Math.cos(ang(i)),cy+R*Math.sin(ang(i))];
+  S('circle',{cx,cy,r:R,fill:'none',stroke:css('--line')},svg);
+  for(let i=1;i<=3;i++){const [x1,y1]=P_(i),[x2,y2]=P_(7-i);S('line',{x1:x1-9,y1,x2:x2+9,y2,stroke:cLh_(),'stroke-width':1.5,'stroke-opacity':.8,'marker-start':'url(#arr)','marker-end':'url(#arr)'},svg)}
+  for(let i=0;i<7;i++){const [x,y]=P_(i),v=APOW[i];const g=S('g',{'data-tip':`<b>α${sup(i)}</b> = ${v} as bits ${v.toString(2).padStart(3,'0')}<br>inverse α${sup((7-i)%7)} = ${APOW[(7-i)%7]}; inv8[${v}] = ${INV8[v]}`},svg);
+    dot(g,x,y,i===0?6:5,i===0?cPh_():cLh_(),true);const lx=cx+(R+22)*Math.cos(ang(i)),ly=cy+(R+22)*Math.sin(ang(i));T(g,lx,ly+4,`α${sup(i)}`,'ser',{'text-anchor':'middle'})}
+  dot(svg,cx,cy-10,3.5,css('--muted'),false);T(svg,cx,cy+6,'0 ↦ 0','sm halo',{'text-anchor':'middle'});
+  T(svg,P_(0)[0]+14,P_(0)[1]-12,'1 fixed','sm',{fill:cPh_()});}
+function renderWalsh(){const svg=$('#walshS');clr(svg);const W=880,H=300,pw=410,mt=40,rh=34,ml=54;
+  [[WAFF,'affine x ↦ 3x + 5: one spike of ±8',cP_(),cPh_(),0],[WINV,'inversion x ↦ x⁻¹: flat at ±4',cL_(),cLh_(),pw+40]].forEach(([Wr,title,col,colh,ox])=>{
+    T(svg,ox+ml,mt-18,title,'ser');const cw=(pw-ml)/8;
+    for(let u=0;u<8;u++)T(svg,ox+ml+u*cw+cw/2,mt+7*rh+18,u.toString(2).padStart(3,'0'),'sm',{'text-anchor':'middle',fill:css('--faint')});
+    Wr.forEach((row,a)=>{const y=mt+a*rh+rh/2;T(svg,ox+ml-10,y+4,`row ${a+1}`,'sm',{'text-anchor':'end'});S('line',{x1:ox+ml,x2:ox+pw,y1:y,y2:y,stroke:css('--line')},svg);
+      row.forEach((v,u)=>{if(!v)return;const x=ox+ml+u*cw+cw*.25,h=v/8*(rh/2-2);
+        const g=S('g',{'data-tip':`row ${a+1} at u = ${u.toString(2).padStart(3,'0')}: <b>${v>0?'+':MINUS}${Math.abs(v)}</b>`},svg);
+        S('rect',{x,y:h>0?y-h:y,width:cw*.5,height:Math.abs(h),rx:2,fill:Math.abs(v)===8?colh:col,filter:Math.abs(v)===8?'url(#glow)':null},g);});});});}
+function renderL3(){const svg=$('#l3S');clr(svg);const W=660,cy=118,R=52,xs=[110,330,550];const sc=R/E8P.radii[E8P.radii.length-1];
+  xs.forEach((x,i)=>{S('circle',{cx:x,cy,r:R+8,fill:'url(#e8halo)'},svg);
+    E8P.pts.forEach(([px,py])=>S('circle',{cx:x+px*sc,cy:cy-py*sc,r:1.1,fill:cPh_(),'fill-opacity':.75},svg));
+    T(svg,x,cy+R+28,['block 1: a + x','block 2: b + x','block 3: a + b + x'][i],'ser',{'text-anchor':'middle'});});
+  const thread=(ids,col,dy,lab)=>{const pts=ids.map(i=>[xs[i],cy-R-14+dy]);S('path',{d:`M${pts[0][0]-40} ${pts[0][1]} `+pts.map(([x,y])=>`L${x} ${y}`).join(' ')+` L ${pts[pts.length-1][0]+40} ${pts[0][1]}`,fill:'none',stroke:col,'stroke-width':2,'stroke-opacity':.85,'stroke-linecap':'round'},svg);
+    ids.forEach(i=>dot(svg,xs[i],cy-R-14+dy,3.6,col,true));T(svg,xs[ids[ids.length-1]]+48,cy-R-10+dy,lab,'sm',{fill:col})};
+  thread([0,2],cPh_(),-12,'a in A');thread([1,2],cMh_(),-1,'b in A');thread([0,1,2],cLh_(),10,'x in B');
+  T(svg,W/2,22,'A = had(E₈) ≅ √2E₈,  B = s₅s₃s₁s₀(A),  A ∩ B = 2E₈','sm',{'text-anchor':'middle',fill:css('--ink')});
+  $('#l3Read').innerHTML=`<dt>A ∩ B</dt><dd>2E₈ ${ST('p','RH.Turyn.latA_inf_latB; RH.Turyn.latA_eq_had; RH.Turyn.mem_latB_iff')}</dd>
+   <dt>even: 8 ∣ u·u</dt><dd>yes ${ST('p','RH.Turyn.leechT_even')}</dd>
+   <dt>roots: ¼u·u ≥ 4 for u ≠ 0</dt><dd>none ${ST('p','RH.Turyn.leechT_no_roots; RH.Turyn.leechT_min')}</dd>
+   <dt>unimodular, rank 24</dt><dd>Gram determinant ±1 ${ST('p','RH.Turyn.leechT_lattice; RH.Turyn.leech_gram')}</dd>
+   <dt>so it is the Leech lattice</dt><dd><small>Conway’s theorem; the Sage receipt gives the isometry and counts 196560 minimal vectors</small> ${ST('i',null,'Conway, Sage')}</dd>
+   <dt>tie to the ported Leech of RH.LeechLattice</dt><dd><small>turyn_leech_isometric, written but not built</small> ${ST('o')}</dd>
+   <dt>the lattice twist</dt><dd><small>found by search in Sage as four simple reflections; it is not derived from x ↦ x⁻¹</small> ${ST('i',null,'a choice')}</dd>`;}
+
+function renderTwist(){
+  const n=st.n,D=TW[n],q=D.F.q,sq=Math.sqrt(q);
+  document.querySelectorAll('#nSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
+  $('#kloT').textContent=`Kloosterman spectrum over 𝔽${sub(q)}`;
+  {const svg=$('#kloS');clr(svg);const W=520,H=270,ml=40,mr=14,mb=40,mt=40;const lim=Math.ceil((1+2*sq)/4)*4+4;
+   const X=k=>ml+(k+lim)/(2*lim)*(W-ml-mr);const mx=Math.max(...D.spec.values());const Y=c=>H-mb-c/mx*(H-mb-mt);
+   S('rect',{x:X(1-2*sq),y:mt-6,width:X(1+2*sq)-X(1-2*sq),height:H-mb-mt+6,fill:cM_(),'fill-opacity':.08},svg);
+   [1-2*sq,1+2*sq].forEach(v=>S('line',{x1:X(v),x2:X(v),y1:mt-6,y2:H-mb,stroke:cM_(),'stroke-opacity':.6,'stroke-dasharray':'3 3'},svg));
+   T(svg,X(1+2*sq)-4,mt+6,`1 + 2√q = ${fx(1+2*sq,2)}`,'sm',{'text-anchor':'end',fill:cMh_()});
+   S('line',{x1:ml,x2:W-mr,y1:H-mb,y2:H-mb,class:'axis'},svg);
+   const bw=Math.min(16,(W-ml-mr)/(2*lim/4)*.6);
+   for(let k=-lim+4;k<=lim-4;k+=4){if(Math.abs(k)%(lim>40?8:4)===0)T(svg,X(k),H-mb+16,k<0?MINUS+(-k):String(k),'sm',{'text-anchor':'middle'})}
+   [...D.spec.entries()].forEach(([k,c])=>{const g=S('g',{'data-tip':`<b>K = ${sn(k)}</b> for ${c} value${c>1?'s':''} of a${k===0?' (a = 0 among them: the node)':''}<br>#Eₐ(𝔽${sub(q)}) = q + K = ${q+k}; t = 1 − K = ${sn(1-k)}`},svg);
+     S('rect',{x:X(k)-bw/2,y:Y(c),width:bw,height:Y(0)-Y(c),rx:2,fill:Math.abs(k)===D.maxW?cLh_():cL_(),'fill-opacity':.85},g);T(svg,X(k),Y(c)-5,String(c),'sm',{'text-anchor':'middle',fill:css('--ink')});
+     if(k===0){S('rect',{x:X(0)-bw/2,y:Y(1),width:bw,height:Y(0)-Y(1),rx:2,fill:cPh_()},g)}});
+   T(svg,W-mr,H-6,'K(a)','sm',{'text-anchor':'end'});
+   T(svg,ml,14,`max |W| = ${D.maxW}: ${D.ab?`almost bent, every nonzero |W| equals ${2**((n+1)/2)}`:'two or more nonzero sizes, not almost bent'}`,'sm',{fill:css('--ink')});}
+  {const svg=$('#kloC');clr(svg);const W=340,H=300;const F_=fit(W,H,-1.35,2.05,-1.4,1.4,12);
+   S('line',{x1:F_.X(-1.35),x2:F_.X(2.05),y1:F_.Y(0),y2:F_.Y(0),class:'axis'},svg);
+   S('circle',{cx:F_.X(0),cy:F_.Y(0),r:F_.s,fill:cM_(),'fill-opacity':.05,stroke:cM_(),'stroke-width':1.3},svg);
+   const eta=Math.log(q)/2,ch=Math.cosh(eta),sh=Math.sinh(eta);const tm=Math.asinh(1.35);const hp=[];for(let i=0;i<=60;i++){const s_=-tm+2*tm*i/60;hp.push([F_.X(Math.cosh(s_)),F_.Y(Math.sinh(s_))])}
+   S('path',{d:path(hp),fill:'none',stroke:cP_(),'stroke-width':1.1,'stroke-opacity':.7},svg);
+   [...D.spec.entries()].forEach(([k,c])=>{const cnt=k===0?c-1:c;if(!cnt)return;const th=Math.acos((1-k)/(2*sq));const r_=2.4+Math.sqrt(cnt)*1.1;
+     const g=S('g',{'data-tip':`<b>K = ${sn(k)}</b>, ${cnt} nonzero a<br>t = 1 − K = ${sn(1-k)} = 2√q cos θ, θ = ${(th*180/Math.PI).toFixed(1)}°`},svg);
+     dot(g,F_.X(Math.cos(th)),F_.Y(Math.sin(th)),r_,cLh_(),Math.abs(k)===D.maxW);dot(g,F_.X(Math.cos(th)),F_.Y(-Math.sin(th)),r_*.8,cL_(),false,{'fill-opacity':.6});});
+   const ex=Math.min(ch,1.98),ey=Math.min(sh,1.3);const g=S('g',{'data-tip':stTip('p','RH.FreyCollapse.kloostermanCurve_zero; RH.TwistLadder.curve_count',`a = 0: the node y² + xy = x³. #E₀ = q + K(0) = ${q}, so q + 1 − #E₀ = 1 = ε: the split pair (1, q) on the axis, as at a prime of abc (a reading). Drawn at (cosh η, sinh η), η = ½ log q${ch>1.98?', clipped':''}.`)},svg);
+   dot(g,F_.X(ex),F_.Y(ey),5,cPh_(),true);T(svg,F_.X(ex)-6,F_.Y(ey)-9,'a = 0: node','sm halo',{'text-anchor':'end',fill:cPh_()});
+   T(svg,F_.X(-1)-2,F_.Y(-1.22),'spin circle','sm',{fill:cMh_()});}
+  $('#twTbl').innerHTML=`<thead><tr><th>n</th><th>q</th><th>max |W|</th><th>2√q</th><th>uniformity</th><th>APN</th><th>almost bent</th></tr></thead><tbody>${[3,4,5,6,7,8].map(k=>{const d=TW[k];
+    return `<tr class="${k===n?'on':''} ${k===3?'gold':''}"><td>${k}</td><td>${d.F.q}</td><td>${d.maxW}</td><td>${fx(2*Math.sqrt(d.F.q),2)}</td><td>${d.du}</td><td class="${k%2?'y':'n'}">${k%2?'yes':'no'}</td><td class="${d.ab?'y':'n'}">${d.ab?'yes':'no'}</td></tr>`}).join('')}</tbody>`;
+  const cls={};for(const r of TOWER[2].rows){(cls[r.Ks]||(cls[r.Ks]={n:0}));cls[r.Ks].n++}
+  const vals=k=>{const m={};for(const r of TOWER[k].rows)m[r.Ks]=r.Kb;return m};const V2=vals(2),V3=vals(3),V4=vals(4);
+  $('#towTbl').innerHTML=`<thead><tr><th>K₈(a)</th><th>a in 𝔽₈ˣ</th><th>𝔽₆₄</th><th>𝔽₅₁₂</th><th>𝔽₄₀₉₆</th></tr></thead><tbody>${Object.keys(cls).map(Number).sort((a,b)=>a-b).map(k=>`<tr><td>${k<0?MINUS+(-k):k}</td><td>${cls[k].n}</td><td>${V2[k]}</td><td>${V3[k]}</td><td>${V4[k]}</td></tr>`).join('').replace(/-(\d)/g,MINUS+'$1')}
+   <tr><td>node, a = 0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody>`;
+  $('#twRead').innerHTML=`<dt>inversion on 𝔽<sub>2ⁿ</sub> is APN</dt><dd>exactly when n is odd <small>uniformity 2 or 4, counted here for n = 3 to 8</small> ${ST('p','RH.TwistLadder.apn_iff; RH.TwistLadder.diffUniformity_3_to_8')}</dd>
+   <dt>its Walsh transform</dt><dd>W(u, v) = K(uv), the Kloosterman sum <small>checked here for every u, v up to n = 6</small> ${ST('p','RH.TwistLadder.walsh_eq_kloosterman; RH.TwistLadder.walsh_eq_code_walsh')}</dd>
+   <dt>a point count</dt><dd>#Eₐ(𝔽<sub>q</sub>) = q + K(a), Eₐ: y² + xy = x³ + a <small>counted here up to n = 6</small> ${ST('p','RH.TwistLadder.curve_count')}</dd>
+   <dt>so the spectrum is a Frobenius trace</dt><dd>1 − K(a) = 2√q cos θₐ <small>on the spin circle, given Hasse at general n</small> ${ST('p','RH.TwistLadder.kloosterman_rotation; RH.TwistLadder.exists_angle')} ${ST('i','RH.TwistLadder.kloosterman_lucas','zeta of Eₐ','Hasse’s bound and the zeta function at general n are hypotheses.')}</dd>
+   <dt>projection = trace</dt><dd><small>K over 𝔽<sub>2ⁿᵏ</sub> at a in 𝔽<sub>2ⁿ</sub> is a sum of characters of the relative trace</small> ${ST('p','RH.TwistLadder.kloosterman_tower; RH.TwistLadder.walsh_tower')}</dd>
+   <dt>the a = 0 member</dt><dd><small>the node y² + xy = x³, the Frey collapse: see <a href="#frey">the Frey switch</a></small> ${ST('p','RH.FreyCollapse.kloostermanCurve_zero')}</dd>
+   <dt>Sage only: twisted Turyn at length 96</dt><dd><small>from RM(2, 5) and its 𝔽₃₂ inversion: [96, 48], self-dual, doubly even, minimum weight 16 (10230 words), against 8 untwisted; the extremal bound there is 20</small> ${ST('i',null,'Sage only','compute/receipts/2026-12-14_twist_ladder (D); no Lean claim.')}</dd>`;}
+
+/* =====================================================================
+   13. The jitterbug
+   ===================================================================== */
+const JB_KEYS=[[0,1],[1700,1/PHI],[3100,1/PHI],[4700,0],[5400,0],[7000,1/PHI],[8400,1/PHI],[10100,1]];
+const JB={yaw:.7,pitch:.42,drag:null,raf:0,visible:false,last:0,play:null};
+function jbProject(v,W){const [x,y,z]=v;const cy_=Math.cos(JB.yaw),sy=Math.sin(JB.yaw),cp=Math.cos(JB.pitch),sp=Math.sin(JB.pitch);
+  const x1=x*cy_+z*sy,z1=-x*sy+z*cy_;const y2=y*cp-z1*sp,z2=y*sp+z1*cp;const f=4.6/(4.6-z2),sc=W*.27;return [W/2+x1*sc*f,W/2-y2*sc*f,z2]}
+function drawJB(){const cv=$('#jbC');const dpr=window.devicePixelRatio||1;const W=cv.clientWidth||560;
+  if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(W*dpr)}
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,W);
+  const t=st.t,five=Math.abs(t-1/PHI)<0.004;const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(',');
+  const P_=css('--photon'),Ph=css('--photon-hi'),Lh=css('--leech-hi'),Ink=css('--ink');
+  // circumsphere
+  const r0=jbProject([0,0,0],W);ctx.strokeStyle=`rgba(${rgb(css('--accent'))},.10)`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(r0[0],r0[1],W*.27*Math.sqrt(1+t*t),0,2*Math.PI);ctx.stroke();
+  const tris=jbTris(t).map(T_=>{const p=T_.map(v=>jbProject(v,W));return {p,z:(p[0][2]+p[1][2]+p[2][2])/3}}).sort((a,b)=>a.z-b.z);
+  const mir=jbMirrors(t).map(([a,b])=>[jbProject(a,W),jbProject(b,W)]);
+  // back mirrors
+  const drawMir=front=>{ctx.setLineDash([5,5]);for(const [a,b] of mir){const z=(a[2]+b[2])/2;if((z>0)!==front)continue;ctx.strokeStyle=`rgba(${rgb(Lh)},${five?.95:.55})`;ctx.lineWidth=five?2:1.3;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}ctx.setLineDash([])};
+  drawMir(false);
+  for(const {p,z} of tris){const depth=(z+1.6)/3.2;ctx.fillStyle=`rgba(${rgb(five?Lh:P_)},${.10+.22*depth})`;ctx.strokeStyle=`rgba(${rgb(five?Lh:Ph)},${.45+.5*depth})`;ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);ctx.lineTo(p[1][0],p[1][1]);ctx.lineTo(p[2][0],p[2][1]);ctx.closePath();ctx.fill();ctx.stroke()}
+  drawMir(true);
+  const pts=jbPts(t).map(v=>jbProject(v,W)).sort((a,b)=>a[2]-b[2]);
+  for(const [x,y,z] of pts){const a=.5+.5*(z+1.5)/3;ctx.shadowColor=five?Lh:Ph;ctx.shadowBlur=10*a;ctx.fillStyle=`rgba(${rgb(Ink)},${a})`;ctx.beginPath();ctx.arc(x,y,2.4+1.6*a,0,2*Math.PI);ctx.fill()}
+  ctx.shadowBlur=0;ctx.fillStyle=`rgba(${rgb(css('--muted'))},.9)`;ctx.font='12px '+css('--sans');
+  ctx.fillText(t<0.003?'octahedron, each vertex twice':five?'icosahedron: a 5-design':Math.abs(t-1)<0.003?'cuboctahedron: FCC’s 12':'a 3-design',14,W-14);}
+function jbLoop(ts){JB.raf=0;if(!JB.visible)return;const dt=Math.min(50,ts-(JB.last||ts));JB.last=ts;
+  if(JB.play){const el=ts-JB.play.t0,K=JB_KEYS;let i=0;while(i<K.length-2&&el>K[i+1][0])i++;const [a0,v0]=K[i],[a1,v1]=K[i+1];const u=Math.max(0,Math.min(1,(el-a0)/(a1-a0)));const sm=u*u*(3-2*u);
+    const nt=v0+(v1-v0)*sm;if(nt!==st.t){st.t=nt;updateJB(false)}if(el>=K[K.length-1][0]){JB.play=null;st.t=1;updateJB(false)}}
+  if(!JB.drag&&!matchMedia('(prefers-reduced-motion: reduce)').matches)JB.yaw+=dt*0.00018;drawJB();JB.raf=requestAnimationFrame(jbLoop)}
+function jbKick(){if(!JB.raf&&JB.visible)JB.raf=requestAnimationFrame(jbLoop);else if(!JB.visible)drawJB()}
+function updateJB(redraw=true){const t=st.t;$('#tSlider').value=t;$('#tOut').textContent='t = '+t.toFixed(3);
+  document.querySelectorAll('#jitterbug .badge[data-t]').forEach(b=>{const v=b.dataset.t==='gold'?1/PHI:+b.dataset.t;b.setAttribute('aria-pressed',String(Math.abs(t-v)<0.004))});
+  const P_=jbPts(t),s2=degreeOK(P_,2),s4=degreeOK(P_,4),s6=degreeOK(P_,6),str=designStrength(P_);
+  $('#jbDesign').innerHTML=`<span class="big ${str>=5?'five':''}">strength ${str}</span><span class="pill ${s2?'ok':'no'}">degree 2 ${s2?'✓':'✗'}</span><span class="pill ${s4?'ok':'no'}">degree 4 ${s4?'✓':'✗'}</span><span class="pill ${s6?'ok':'no'}">degree 6 ${s6?'✓':'✗'}</span> ${ST('p','RH.Jitterbug.design_strength; RH.Jitterbug.isDesign_five_iff; RH.Jitterbug.not_isDesign_six','proved for every t','Computed here at this t by averaging every monomial up to degree 7 over the 12 points.')}`;
+  {const svg=$('#jbS');clr(svg);const W=440,H=180,ml=36,mr=12,mt=12,mb=32;const X=x=>ml+x*(W-ml-mr),Y=y=>mt+(4.4-y)/8.8*(H-mt-mb);
+   S('line',{x1:X(0),x2:X(1),y1:Y(0),y2:Y(0),class:'axis'},svg);[-4,0,4].forEach(v=>T(svg,ml-6,Y(v)+4,v<0?MINUS+(-v):String(v),'sm',{'text-anchor':'end'}));
+   const f=x=>4*(x**4-3*x*x+1);const pts=[];for(let i=0;i<=200;i++){const x=i/200;pts.push([X(x),Y(f(x))])}
+   S('path',{d:path(pts),fill:'none',stroke:css('--ink'),'stroke-width':1.6},svg);
+   [[0,'octahedron'],[1/PHI,'icosahedron'],[1,'cuboctahedron']].forEach(([x,l],i)=>{S('line',{x1:X(x),x2:X(x),y1:Y(4.4),y2:Y(-4.4),class:'guide'},svg);T(svg,X(x)+(i===2?-4:i===0?4:0),H-8,l,'sm',{'text-anchor':i===2?'end':i===0?'start':'middle',fill:i===1?cLh_():css('--muted')})});
+   dot(svg,X(1/PHI),Y(0),4,cLh_(),true);T(svg,X(1/PHI)+8,Y(0)-8,'1/φ','sm halo',{fill:cLh_()});
+   dot(svg,X(t),Y(f(t)),5.5,cPh_(),true);}
+  const e2=2*(t*t-t+1),m2=(2*t)**2,cn=t/(1+t*t),eta=t>0?-Math.log(t):Infinity;
+  const fmt=v=>isFinite(v)?fx(v,4):'∞';
+  $('#jbRead').innerHTML=`<dt>|v|² = 1 + t²</dt><dd>${fx(1+t*t,4)}</dd>
+   <dt>triangle edge² 2(t² − t + 1); mirror pair² (2t)²</dt><dd>${fx(e2,4)}; ${fx(m2,4)} <small>${Math.abs(e2-m2)<1e-3?'equal: the icosahedron’s 30 edges':'equal only at t² + t − 1 = 0'}</small></dd>
+   <dt>Σx⁴ = 4(1 + t⁴), Σx²y² = 4t²</dt><dd>${fx(P_.reduce((s_,v)=>s_+v[0]**4,0),4)}, ${fx(P_.reduce((s_,v)=>s_+v[0]**2*v[1]**2,0),4)} <small>a 4-design needs Σx⁴ = 3Σx²y²</small></dd>
+   <dt>neighbour cosine t/(1 + t²)</dt><dd>${fx(cn,5)} <small>½ at t = 1, 1/√5 = ${fx(1/Math.sqrt(5),5)} at 1/φ</small></dd>
+   <dt>t² + t⁻², t⁸ + t⁻⁸</dt><dd>${t>0?`${fmt(t*t+t**-2)}, ${fmt(t**8+t**-8)}`:'∞'} <small>3 and 47 at 1/φ: the Lucas orbit 3, 7, 47, 2207</small></dd>
+   <dt>rapidity η = −log t, sinh²η</dt><dd>${fmt(eta)}, ${t>0?fmt(Math.sinh(eta)**2):'∞'} <small>¼ exactly at the golden twist, |η| = log φ</small></dd>
+   <dt>tanh η, the mirror pair’s cosine</dt><dd>${t>0?fx(Math.tanh(eta),5):'1'} <small>1/√5 at 1/φ: the golden Wick pair</small> ${ST('p','RH.Jitterbug.golden_wick; RH.Jitterbug.cos_mirror_eq_tanh')}</dd>`;
+  if(redraw)jbKick();}
+function setupJB(){const cv=$('#jbC');
+  cv.addEventListener('pointerdown',e=>{JB.drag={x:e.clientX,y:e.clientY,yaw:JB.yaw,pitch:JB.pitch};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!JB.drag)return;JB.yaw=JB.drag.yaw+(e.clientX-JB.drag.x)*0.01;JB.pitch=Math.max(-1.4,Math.min(1.4,JB.drag.pitch+(e.clientY-JB.drag.y)*0.01));if(!JB.raf)drawJB()});
+  cv.addEventListener('pointerup',()=>{JB.drag=null});cv.addEventListener('pointercancel',()=>{JB.drag=null});
+  $('#tSlider').addEventListener('input',e=>{JB.play=null;let v=+e.target.value;if(Math.abs(v-1/PHI)<0.0025)v=1/PHI;st.t=v;updateJB()});
+  document.querySelectorAll('#jitterbug .badge[data-t]').forEach(b=>b.addEventListener('click',()=>{JB.play=null;st.t=b.dataset.t==='gold'?1/PHI:+b.dataset.t;updateJB()}));
+  $('#jbPlay').addEventListener('click',()=>{JB.play={t0:performance.now()};st.t=1;updateJB()});
+  new IntersectionObserver(es=>{JB.visible=es[0].isIntersecting;if(JB.visible)jbKick()},{threshold:.05}).observe(cv);
+  updateJB();}
+
+/* =====================================================================
+   14. The Frey switch
+   ===================================================================== */
+function setFrey(a,b,p){st.fa=a;st.fb=b;FREY=P200.map(q=>freyAt(a,b,q));
+  const odd=FREY.filter(r=>r.kind==='bad');if(p!=null)st.fp=p;else st.fp=(odd.length?odd[odd.length-1].p:FREY.find(r=>r.kind==='good').p);
+  renderFrey();renderHero();renderAbcQual();}
+function renderFrey(){
+  const a=st.fa,b=st.fb,c=a+b;
+  $('#freyChips').innerHTML=FREY_PRESETS.map(([x,y,l])=>`<button data-a="${x}" data-b="${y}" aria-pressed="${x===a&&y===b}">${l}</button>`).join('');
+  $('#freyChips').querySelectorAll('button').forEach(bt=>bt.addEventListener('click',()=>{$('#freyErr').textContent='';setFrey(+bt.dataset.a,+bt.dataset.b)}));
+  const rad=radN(a*b*c),badOdd=FREY.filter(r=>r.kind==='bad').map(r=>r.p);const allP=factorN(a*b*c).map(x=>x[0]);
+  const big=allP.filter(p=>p>=200);
+  $('#freyTriple').innerHTML=`${grp(a)} + ${grp(b)} = ${grp(c)} <span class="m">= ${fmtFactor(a)} + ${fmtFactor(b)} = ${fmtFactor(c)}; rad(abc) = ${grp(rad)}, quality ${fx(Math.log(c)/Math.log(rad),4)}; odd primes of abc: ${badOdd.join(', ')||'none below 200'}${big.length?`; above 200, not drawn: ${big.join(', ')}`:''}</span>`;
+  const F=FREY.find(r=>r.p===st.fp)||FREY[1];
+  // unit picture
+  {const svg=$('#freyU');clr(svg);const W=620,H=400,xr=2.35,yr=1.55;const F_=fit(W,H,-xr,xr,-yr,yr,16);
+   S('line',{x1:F_.X(-xr),x2:F_.X(xr),y1:F_.Y(0),y2:F_.Y(0),class:'axis'},svg);S('line',{x1:F_.X(0),x2:F_.X(0),y1:F_.Y(-yr),y2:F_.Y(yr),class:'axis',opacity:.5},svg);
+   S('circle',{cx:F_.X(0),cy:F_.Y(0),r:F_.s,fill:cM_(),'fill-opacity':.05,stroke:cM_(),'stroke-width':1.5},svg);
+   const tm=Math.asinh(yr);[1,-1].forEach(sg=>{const hp=[];for(let i=0;i<=80;i++){const s_=-tm+2*tm*i/80;hp.push([F_.X(sg*Math.cosh(s_)),F_.Y(Math.sinh(s_))])}S('path',{d:path(hp),fill:'none',stroke:cP_(),'stroke-width':1.2,'stroke-opacity':.75},svg)});
+   T(svg,F_.X(-.72),F_.Y(-.86)+14,'x² + y² = 1: rotation','sm',{fill:cMh_(),'text-anchor':'middle'});T(svg,F_.X(xr)-4,F_.Y(-yr)-4,'x² − y² = 1: boost','sm',{fill:cPh_(),'text-anchor':'end'});
+   FREY.forEach(r=>{if(r.kind==='two')return;const sel=r.p===F.p;
+     if(r.kind==='good'){const x=Math.cos(r.theta),y=Math.sin(r.theta);const rr=sel?6:2.2+3*(1-r.p/200);
+       const g=S('g',{'data-tip':`<b>p = ${r.p}</b>, good: a<sub>p</sub> = ${sn(r.ap)}<br>θ = ${(r.theta*180/Math.PI).toFixed(2)}°`,style:'cursor:pointer'},svg);
+       dot(g,F_.X(x),F_.Y(y),rr,sel?cMh_():cM_(),sel,{'fill-opacity':sel?1:.8});dot(g,F_.X(x),F_.Y(-y),rr*.85,cM_(),false,{'fill-opacity':.45});
+       g.addEventListener('click',()=>{st.fp=r.p;renderFrey()});if(sel)T(svg,F_.X(x)+8,F_.Y(y)-8,`p = ${r.p}`,'sm halo',{fill:css('--ink')});}
+     else{const eta=Math.log(r.p)/2;let x=r.eps*Math.cosh(eta),y=Math.sinh(eta),clip=false;if(Math.abs(x)>xr-.08||y>yr-.08){const k=Math.min((xr-.1)/Math.abs(x),(yr-.1)/y);x*=k;y*=k;clip=true}
+       const g=S('g',{'data-tip':`<b>p = ${r.p}</b>, a prime of abc: ε = ${r.eps>0?'+1, split':'−1, non-split'}<br>pair (${sn(r.eps)}, ${sn(r.eps*r.p)}); λ = ε(p + 1) = ${sn(r.eps*(r.p+1))}${clip?'<br>off the frame, drawn at its edge':''}`,style:'cursor:pointer'},svg);
+       dot(g,F_.X(x),F_.Y(y),sel?6:4.5,cPh_(),true);dot(g,F_.X(x),F_.Y(-y),sel?5:3.8,cP_(),false,{'fill-opacity':.6});
+       T(svg,F_.X(x)+(x>0?9:-9),F_.Y(y)+4,String(r.p)+(clip?' →':''),'sm halo',{'text-anchor':x>0?'start':'end',fill:cPh_()});g.addEventListener('click',()=>{st.fp=r.p;renderFrey()});}});
+   $('#freyKey').innerHTML=`<span><i style="background:var(--matter)"></i>good prime: (cos θ, ± sin θ)</span><span><i style="background:var(--photon)"></i>odd prime of abc: ε(cosh η, ± sinh η)</span><span>larger dots: smaller p</span>`;}
+  // detail
+  {const svg=$('#freyD');clr(svg);const cx=104,cy=104,R=48;
+   $('#fdTitle').textContent=F.kind==='good'?`p = ${F.p}: a good prime, on the circle`:F.kind==='bad'?`p = ${F.p}: a prime of abc, on the axis`:'p = 2: not treated';
+   pairGlyph(svg,cx,cy,R,F,true);
+   if(F.kind==='good'){const x=cx+R*Math.cos(F.theta),y=cy-R*Math.sin(F.theta);T(svg,x+8,y-6,'α','ser halo',{fill:cMh_()});T(svg,x+8,cy+R*Math.sin(F.theta)+14,'p/α = ᾱ','sm halo',{fill:cM_()});
+     const arc=[];for(let i=0;i<=20;i++){const a_=F.theta*i/20;arc.push([cx+R*.32*Math.cos(a_),cy-R*.32*Math.sin(a_)])}S('path',{d:path(arc),fill:'none',stroke:cMh_()},svg);}
+   else if(F.kind==='bad'){T(svg,cx,cy+18,`ε = ${F.eps>0?'1':MINUS+'1'}`,'sm halo',{'text-anchor':'middle',fill:cPh_()});T(svg,cx+F.eps*2*R,cy-12,`εp = ${F.eps>0?'':MINUS}${F.p}`,'sm halo',{'text-anchor':'middle',fill:cPh_()});}
+   // the λ line
+   const x0=232,x1=408,y=104,sq=Math.sqrt(F.p||2),lim=F.kind==='bad'?Math.max(F.p+1,2*sq)*1.15:2*sq*1.35;const X=v=>x0+(v+lim)/(2*lim)*(x1-x0);
+   if(F.kind!=='two'){S('line',{x1:x0,x2:x1,y1:y,y2:y,class:'axis'},svg);S('rect',{x:X(-2*sq),width:X(2*sq)-X(-2*sq),y:y-8,height:16,rx:3,fill:cM_(),'fill-opacity':.16},svg);
+     T(svg,(x0+x1)/2,y-30,'λ = α + p/α','ser',{'text-anchor':'middle'});T(svg,X(2*sq),y+26,`2√p = ${fx(2*sq,2)}`,'sm',{'text-anchor':'middle',fill:cMh_()});
+     const lam=F.kind==='good'?F.ap:F.eps*(F.p+1);dot(svg,X(lam),y,5,F.kind==='good'?cMh_():cP_(),true);T(svg,X(lam),y-13,sn(lam),'sm halo',{'text-anchor':'middle',fill:css('--ink')});
+     T(svg,(x0+x1)/2,y+46,F.kind==='good'?'inside the band: a rotation':'outside the band: a boost','sm',{'text-anchor':'middle'});}}
+  // readout
+  let rows='';
+  if(F.kind==='good'){const dz=F.p>3?deuring(modp(a,F.p),modp(b,F.p),F.p):null;
+    rows=`<dt>#E(𝔽<sub>p</sub>), counted here</dt><dd>${F.Naff+1} <small>p + 1 − a<sub>p</sub></small></dd><dt>a<sub>p</sub></dt><dd>${sn(F.ap)}</dd>
+     <dt>Hasse: a<sub>p</sub>² &lt; 4p</dt><dd>${F.ap*F.ap} &lt; ${4*F.p} ${ST('p','RH.FreyStitch.hasse_bound; RH.FreyStitch.freyAB_matter')}</dd>
+     <dt>angle θ, cos θ = a<sub>p</sub>/(2√p)</dt><dd>${(F.theta*180/Math.PI).toFixed(3)}° <small>α = √p·e^(iθ), αᾱ = p</small> ${ST('p','RH.FreyStitch.freyAB_spin_circle; RH.FreyStitch.freyAB_angle')}</dd>
+     ${dz!=null?`<dt>supersingular (p ∣ a<sub>p</sub>)</dt><dd>${F.ap===0?'yes':'no'} <small>Deuring’s polynomial ${dz===0?'vanishes':'does not vanish'} mod p</small> ${ST('p','RH.FreyStitch.freyAB_trace_dvd_iff')}</dd>`:''}`;}
+  else if(F.kind==='bad'){rows=`<dt>p divides</dt><dd>${F.which} <small>the curve is a node</small></dd>
+     <dt>node at x, and c in y² = X²(X + c)</dt><dd>${F.nodeX}, ${F.c} ${ST('p','RH.FreyCollapse.freyAB_node; RH.FreyCollapse.freyC_eq')}</dd>
+     <dt>ε = (c/p)</dt><dd>${F.eps>0?'+1: split':MINUS+'1: non-split'} ${ST('p','RH.FreyCollapse.frey_padic; RH.FreyCollapse.frey_split_iff')}</dd>
+     <dt>#E<sub>ns</sub>(𝔽<sub>p</sub>) = p − ε, counted here</dt><dd>${F.smooth} ${ST('p','RH.FreyCollapse.card_frey_mod_p')}</dd>
+     <dt>a<sub>p</sub> counting the node</dt><dd>${sn(F.ap)} = ε ${ST('p','RH.FreyCollapse.ap_with_node_eq')}</dd>
+     <dt>the FLT tree’s apOfModel (node left out)</dt><dd>${1+F.eps} = 1 + ε ${ST('p','RH.FreyCollapse.apOfModel_frey_bad','proved: a finding')}</dd>
+     <dt>local factor; the pair</dt><dd>1 ${F.eps>0?MINUS:'+'} T; (${sn(F.eps)}, ${sn(F.eps*F.p)}) ${ST('p','RH.FreyCollapse.frey_padic; RH.FreyCollapse.axis_factor')} ${ST('i',null,'εp on T_ℓ','The second eigenvalue: Tate’s uniformisation, cited.')}</dd>`;}
+  else rows=`<dt>p = 2</dt><dd><small>The Frey model need not be minimal at 2; the record does not treat this prime.</small></dd>`;
+  $('#freyRead').innerHTML=rows;
+  // grid
+  $('#freyGrid').innerHTML='';FREY.forEach(r=>{const bt=document.createElement('button');bt.className='pcell '+(r.kind==='bad'?'bad':r.kind==='two'?'two':'');bt.setAttribute('aria-pressed',String(r.p===F.p));
+    const s_=S('svg',{width:64,height:44,viewBox:'0 0 64 44'});pairGlyph(s_,32,22,10,r);bt.appendChild(s_);
+    const lab=document.createElement('span');lab.innerHTML=`<b>${r.p}</b><br>${r.kind==='two'?'not treated':`a<sub>p</sub> = ${String(r.ap).replace('-',MINUS)}`}`;lab.style.textAlign='center';bt.appendChild(lab);
+    bt.setAttribute('aria-label',`p = ${r.p}${r.kind==='bad'?', a prime of abc':''}`);bt.addEventListener('click',()=>{st.fp=r.p;renderFrey()});$('#freyGrid').appendChild(bt)});
+  drawF8Wheel($('#invA'),300,270);renderInvB();renderInvC();}
+function renderInvB(){const svg=$('#invB');clr(svg);const W=300,H=270,cx=W/2,cy=H/2+4,R=96;
+  const F=FREY.find(r=>r.p===st.fp);let p=F&&F.kind==='bad'?F.p:null;if(!p){const bad=FREY.filter(r=>r.kind==='bad');p=bad.length?bad[bad.length-1].p:null}
+  if(!p){T(svg,cx,cy,'no odd prime of abc below 200','sm',{'text-anchor':'middle'});$('#invBc').textContent='';return}
+  const G=nodeGroup(st.fa,st.fb,p);const N=G.order;const ang=k=>-Math.PI/2+2*Math.PI*k/N;const P_=k=>[cx+R*Math.cos(ang(k)),cy+R*Math.sin(ang(k))];
+  $('#invBt').textContent=`−P on the node at p = ${p}`;
+  S('circle',{cx,cy,r:R,fill:'none',stroke:css('--line')},svg);
+  const byK=new Map(G.pts.map(P=>[P.k,P]));
+  for(let k=1;k<N/2;k++){const [x1,y1]=P_(k),[x2,y2]=P_(N-k);S('line',{x1,y1,x2,y2,stroke:cLh_(),'stroke-width':N>40?.7:1.2,'stroke-opacity':N>40?.35:.6},svg)}
+  for(let k=0;k<N;k++){const [x,y]=P_(k),Pt=byK.get(k);const u=G.split?(k===0?1:Pt.u):(k===0?'1':`${Pt.u[0]} + ${Pt.u[1]}s`);
+    const g=S('g',{'data-tip':k===0?`<b>u = 1</b>: the point at infinity, the identity`:`<b>u = ${u}</b>${G.split?'':' <span class="m">(s² = '+G.F.c+')</span>'}<br>P = (${Pt.x}, ${Pt.Y}) on y² = x(x − ${st.fa})(x + ${st.fb}) mod ${p}<br>−P has u⁻¹ and the same x${G.split?`; x − ${G.F.nodeX} = 4c/(u + u⁻¹ − 2) = ${Pt.X}`:''}`},svg);
+    S('circle',{cx:x,cy:y,r:7,fill:'transparent'},g);dot(g,x,y,k===0?5:N>60?1.9:3.6,k===0?cPh_():cLh_(),k===0);
+    if(G.split&&N<=24&&k>0){const lx=cx+(R+15)*Math.cos(ang(k)),ly=cy+(R+15)*Math.sin(ang(k));T(svg,lx,ly+4,String(u),'sm',{'text-anchor':'middle',fill:cLh_()})}}
+  T(svg,cx,cy-R-12,'u = 1: ∞','sm',{'text-anchor':'middle',fill:cPh_()});
+  $('#invBc').innerHTML=G.split?`ε = +1: the smooth points are 𝔽${sub(p)}ˣ, ${N} of them, by u = (t − s)/(t + s), s² = c = ${G.F.c}; −P is u ↦ u⁻¹, and u, u⁻¹ share x = 4c/(u + u⁻¹ − 2), checked at every point. At c = 1/4, u is Tate’s parameter at q = 0, and on the Tate curve 𝔾<sub>m</sub>/q<sup>ℤ</sup> the same law holds. ${ST('p','RH.FreyCollapse.toUnits; RH.FreyCollapse.uOf_neg; RH.FreyCollapse.x_eq_of_uOf; RH.FreyCollapse.cayley_eq_tate; RH.FreyCollapse.tate_inversion; TateCurve.pointX_inv')}`
+    :`ε = −1: the smooth points are the norm-one torus μ${sub(p+1)} in 𝔽<sub>${p}²</sub>, ${N} of them; −P is u ↦ u⁻¹ = ū, checked at every point. ${ST('p','RH.FreyCollapse.torus_equiv; RH.FreyCollapse.freyAB_nonsplit_torus; RH.FreyCollapse.uOf_neg')}`;}
+function renderInvC(){const svg=$('#invC');clr(svg);const W=300,H=270,cx=W/2,cy=H/2+6,R=56;
+  const F=FREY.find(r=>r.p===st.fp);const good=F&&F.kind==='good'?F:FREY.find(r=>r.kind==='good'&&r.p>2);const badL=FREY.filter(r=>r.kind==='bad');const bad=F&&F.kind==='bad'?F:badL[badL.length-1];
+  S('circle',{cx,cy,r:R,fill:cM_(),'fill-opacity':.05,stroke:cM_(),'stroke-width':1.3},svg);S('line',{x1:cx-2.5*R,x2:cx+2.5*R,y1:cy,y2:cy,class:'axis'},svg);
+  T(svg,cx-R*.8,cy+R*.95,'|z| = √p','sm',{'text-anchor':'end',fill:cMh_()});
+  if(good){const x=cx+R*Math.cos(good.theta),y=R*Math.sin(good.theta),sd=(bad&&bad.eps>0)?-1:1;
+    S('path',{d:`M${x+sd*6} ${cy-y+4} C ${x+sd*34} ${cy-y/2}, ${x+sd*34} ${cy+y/2}, ${x+sd*6} ${cy+y-4}`,fill:'none',stroke:cMh_(),'marker-start':'url(#arr)','marker-end':'url(#arr)'},svg);
+    dot(svg,x,cy-y,4.5,cMh_(),true);dot(svg,x,cy+y,4,cM_(),false);T(svg,x,cy-y-11,`α at p = ${good.p}`,'sm halo',{'text-anchor':'middle',fill:cMh_()});T(svg,x,cy+y+18,'p/α = ᾱ','sm halo',{'text-anchor':'middle',fill:cMh_()});}
+  if(bad){const s_=bad.eps;S('path',{d:`M${cx+s_*4} ${cy+8} Q ${cx+s_*R} ${cy+58} ${cx+s_*(2*R-4)} ${cy+8}`,fill:'none',stroke:cPh_(),'marker-start':'url(#arr)','marker-end':'url(#arr)'},svg);
+    dot(svg,cx,cy,4.5,cPh_(),true);dot(svg,cx+s_*2*R,cy,5,cP_(),true);T(svg,cx+s_*2*R,cy-12,`εp`,'sm halo',{'text-anchor':'middle',fill:cPh_()});T(svg,cx+s_*R*1.1,cy+62,`p/ε = εp at p = ${bad.p}`,'sm halo',{'text-anchor':'middle',fill:cPh_()});}
+  T(svg,cx,22,'z ↦ p/z, drawn log-polar','sm',{'text-anchor':'middle',fill:css('--ink')});
+  $('#invCc').innerHTML=`λ = α + p/α is the Hecke factor α² − λα + p = 0. On the circle p/α = ᾱ, a reflection; on the axis p/ε = εp and λ = ε(p + 1), an exchange of 1 and p. Kronecker’s T<sub>ℓ</sub> ≡ Fr + Ver is the same move on points. ${ST('p','RH.FreyCollapse.frobenius_add_verschiebung; RH.FreyCollapse.axis_verschiebung; RH.FreyCollapse.lucasV_axis')} ${ST('p','RH.MixedEichlerShimura','Kronecker')}`;}
+function setupFrey(){$('#fa').value=st.fa;$('#fb').value=st.fb;
+  $('#freyForm').addEventListener('submit',e=>{e.preventDefault();const a=Number($('#fa').value.trim()),b=Number($('#fb').value.trim());const err=$('#freyErr');
+    if(!Number.isInteger(a)||!Number.isInteger(b)||a<1||b<1){err.textContent='a and b must be positive whole numbers';return}
+    if(a+b>2e12){err.textContent='keep a + b below 2 × 10¹²';return}
+    if(gcdN(a,b)!==1){err.textContent=`a and b share the factor ${gcdN(a,b)}`;return}
+    err.textContent='';setFrey(a,b);});}
+
+/* =====================================================================
+   15. abc and the arithmetic
+   ===================================================================== */
+function renderAbc(){
+  const B=sciL(LLB,3);
+  const row=(h,f,d,chips)=>`<div class="lrow"><h4>${h}</h4>${f?`<div class="f">${f}</div>`:''}<div class="d">${d}</div><div class="s">${chips}</div></div>`;
+  $('#abcLedger').innerHTML=[
+   row('OpenAI’s abc','c &lt; K<sub>ε</sub> · rad(abc)<sup>1+ε</sup> for every ε &gt; 0','The exponent is the conjectured one; the constant K<sub>ε</sub> is not computable (its Rational.reduction is deliberately ineffective). Its whole cone, 508 of 508 modules, builds on our pin. On the row: Fermat–Catalan and Fermat for every large n.',
+     ST('p','RH.AbcRow.conjecture; OAI.NumberTheory.ABC.abc.variants.lt_constant_mul; RH.AbcRow.fermat_catalan; RH.AbcRow.asymptotic_fermat')),
+   row('Alpöge’s explicit tower','c ≤ tower 3 (12n + 90) · rad(abc)<sup>1 + 1/(n+1)</sup>, tower 3 x = 2<sup>2<sup>2<sup>x</sup></sup></sup>','The same exponent with a constant written down. Verified outside the tree; not proved here, since it needs the constant of OpenAI’s reduction.',
+     ST('v','RH.AlpogeVerified.abc_explicit')+ST('p','RH.AbcFormalConjectures.fc_all_of_port','his abc ⇒ Formal Conjectures')),
+   row('The effective subspace bound',`c ≤ 2e<sup>B</sup> · rad(abc)<sup>B</sup>, B = 2<sup>96⁷⁶·2¹⁴</sup>`,`Every constant explicit, but the exponent is B, about 10 to the power ${B} (computed here), not 1 + ε. Proved in the tree from Alpöge’s effective subspace theorem, which is a hypothesis here and verified outside.`,
+     ST('p','RH.AbcSubspace.abc_effective_of_subspace; RH.AbcSubspace.abc_effective_mul; RH.AbcSubspace.singleBound_eq','the implication')+ST('i','Alpoge.EffectiveSubspace.Statement','the hypothesis')+ST('v','RH.AlpogeVerified.abc_effective','its proof')),
+   row('Szpiro with the true conductor','|Δ(E)| ≤ K · N<sup>6+ε</sup>, N = rad(abc)','The Frey curve is semistable with conductor exactly rad(abc), so OpenAI’s abc gives Szpiro for it, both ways; in leg form it bounds the degree change of the Frey modification. With Alpöge’s constant: Szpiro over ℚ.',
+     ST('p','RH.FreyStitch.conductor_freyCurve; RH.FreyStitch.freyPackage_szpiro; RH.FreyStitch.abc_iff_freySzpiro; RH.AbsoluteShtuka.frey_szpiro_legs')+ST('v','RH.AlpogeVerified.szpiro_overRationals')),
+   row('Formal Conjectures, closed',null,'The three Formal Conjectures abc statements hold, since OpenAI’s file is that file with proofs. ERH holds for every number field from OpenAI’s dedekindZeta_criticalLine. The totally real and CM form, including zeros with re s ≥ 1, is verified outside.',
+     ST('p','RH.AbcFormalConjectures.fc_all','abc')+ST('p','RH.ERHBridge.fc_all; RH.ERHBridge.oai_challenge_all','ERH')+ST('v','RH.AlpogeVerified.cm_form_all','CM form')),
+   row('S₂(Γ₀(2)) = 0','no cusp form of weight 2 and level 2','Proved by the norm to level one and the level-one dimension formula. The classical genus formula agrees: X₀(2) has genus 1 + 3/12 − 1/4 − 0 − 1 = 0 (computed here).',
+     ST('p','RH.FreyStitch.cuspForm_Gamma0_two_eq_zero; RH.FreyStitch.noLevelTwo')),
+  ].join('');
+  renderChain();renderAbcQual();}
+function renderChain(){const svg=$('#chainS');clr(svg);const W=460,x0=26,w=W-52,h=42,gap=13;
+  const nodes=[[null,'a + b = c, a and b coprime',`selected: ${tripleLabel(st.fa,st.fb)}`,null],
+   ['p','Frey curve E: y² = x(x − a)(x + b)','semistable; conductor = rad(abc)','RH.FreyStitch.conductor_freyCurve; RH.FreyStitch.freyCurve_eq'],
+   ['p','Serre’s level is 2','p ∣ v_{q}(Δ) at odd q, p ∤ v₂(Δ)','RH.FreyStitch.serreLevel_frey'],
+   ['o','its ℓ-adic representation ρ','trace = a_{p} on E[n] in part; continuity, unramified: open','RH.FreyStitch.freyAB_galoisTrace_eq_apOfModel; RH.FreyStitch.tateModule'],
+   ['i','semistable modularity (Wiles)','stated as SemistableModularity','RH.FreyStitch.no_freyPackage_of_modularity'],
+   ['i','level lowering (Mazur–Ribet)','stated as MazurRibet','RH.FreyStitch.no_freyPackage_of_modularity'],
+   [null,'a weight-2 cusp form of level 2','would follow',null],
+   ['p','S₂(Γ₀(2)) = 0','no such form','RH.FreyStitch.cuspForm_Gamma0_two_eq_zero; RH.FreyStitch.noLevelTwo'],
+   ['p','no Frey package: no aᵖ + bᵖ = cᵖ, p ≥ 5','given the two stated inputs','RH.FreyStitch.no_freyPackage_of_modularity; RH.FreyStitch.no_freyPackage']];
+  nodes.forEach(([k,t,s_,lean],i)=>{const y=10+i*(h+gap);const col=k?css('--st-'+k):css('--line');
+    const g=S('g',k?{'data-tip':stTip(k,lean,t)}:{},svg);
+    S('rect',{x:x0,y,width:w,height:h,rx:10,fill:css('--panel'),stroke:col,'stroke-opacity':k?.75:1,'stroke-dasharray':k==='o'?'4 3':null},g);
+    if(k)stGlyph(g,x0+16,y+h/2,k,4.6);T(g,x0+30,y+17,t,'',{fill:css('--ink'),'font-size':'12.5px'});T(g,x0+30,y+32,s_,'sm');
+    if(i<nodes.length-1)S('line',{x1:W/2,x2:W/2,y1:y+h+1,y2:y+h+gap-2,stroke:css('--faint'),'marker-end':'url(#arr)'},svg);});
+}
+function renderAbcQual(){const svg=$('#qualS');if(!svg)return;clr(svg);const W=460,H=280,ml=40,mr=14,mt=14,mb=36;
+  const pts=TRIPLES10.map(([a,b])=>({a,b,x:Math.log(radN(a*b*(a+b))),y:Math.log(a+b)}));const cur={a:st.fa,b:st.fb,x:Math.log(radN(st.fa*st.fb*(st.fa+st.fb))),y:Math.log(st.fa+st.fb)};
+  const xm=Math.max(10,cur.x*1.08),ym=Math.max(16.5,cur.y*1.08);const X=x=>ml+x/xm*(W-ml-mr),Y=y=>H-mb-y/ym*(H-mt-mb);
+  S('line',{x1:X(0),x2:X(xm),y1:Y(0),y2:Y(0),class:'axis'},svg);S('line',{x1:X(0),x2:X(0),y1:Y(0),y2:Y(ym),class:'axis'},svg);
+  [[1,'q = 1'],[1.4,'1.4'],[1.6,'1.6']].forEach(([qq,l])=>{const xe=Math.min(xm,ym/qq);S('line',{x1:X(0),y1:Y(0),x2:X(xe),y2:Y(xe*qq),stroke:qq===1?css('--muted'):css('--line'),'stroke-dasharray':qq===1?null:'3 3'},svg);T(svg,X(xe)-4,Y(xe*qq)+(qq===1?14:-4),l,'sm',{'text-anchor':'end'})});
+  T(svg,X(xm),H-8,'log rad(abc)','sm',{'text-anchor':'end'});T(svg,ml+4,mt+6,'log c','sm');
+  pts.forEach(P_=>{const sel=P_.a===cur.a&&P_.b===cur.b;const qv=P_.y/P_.x;const g=S('g',{'data-tip':`<b>${grp(P_.a)} + ${grp(P_.b)} = ${grp(P_.a+P_.b)}</b><br>rad(abc) = ${grp(radN(P_.a*P_.b*(P_.a+P_.b)))}, quality ${fx(qv,4)}`},svg);dot(g,X(P_.x),Y(P_.y),sel?6:4,qv>1?cPh_():cM_(),sel)});
+  if(!pts.some(P_=>P_.a===cur.a&&P_.b===cur.b))dot(svg,X(cur.x),Y(cur.y),6,cLh_(),true);
+  const top=pts.reduce((m,P_)=>P_.y/P_.x>m.y/m.x?P_:m);T(svg,X(top.x)-10,Y(top.y)+16,`2 + 3¹⁰·109 = 23⁵: q = ${fx(top.y/top.x,4)}`,'sm halo',{'text-anchor':'end',fill:css('--ink')});}
+
+/* =====================================================================
+   16. Deferred: QR(47), all 2^24 words
+   ===================================================================== */
+let QR47=null;
+function runQR47(){PENDING=1;renderChecks();setTimeout(()=>{const t0=performance.now();const C=extQR(47);const d=grayDist(C.halves);QR47=d;PENDING=0;
+  const ext=DCOD[2].f;const same=[0,1,2,3,4,5,6].every(i=>BigInt(d[4*i]||0)===ext[i]);
+  chk(C.ok&&C.k===24&&same&&d[12]===17296&&!d[4]&&!d[8],`QR(47) extended: all 2²⁴ words counted here (${Math.round(performance.now()-t0)} ms): minimum distance 12, A₁₂ = 17296, the extremal enumerator (qr47_rung; d = 12 is Sage in the record)`,'Three ladders and the Δ-step');
+  renderChecks();renderDelta();renderLadders();},350)}
+
+function setupNav(){const links=[...document.querySelectorAll('header.top nav a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a){a.setAttribute('aria-current','true');const nv=a.parentNode;if(a.offsetLeft<nv.scrollLeft||a.offsetLeft+a.offsetWidth>nv.scrollLeft+nv.clientWidth)nv.scrollLeft=a.offsetLeft-24}}})},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s_=>io.observe(s_));}
 
 /* =====================================================================
    Wiring
@@ -1162,7 +2372,16 @@ function init(){
   $('#qSlider').addEventListener('input',e=>{const old=st.q;st.q=+e.target.value;const vo=(old*old-1)/old, vn=(st.q*st.q-1)/st.q;st.V=Math.min(st.V/vo*vn,1.5*vn);const vs=$('#vSlider');vs.max=(1.5*vn).toFixed(3);vs.value=st.V;renderTree()});
   $('#vSlider').addEventListener('input',e=>{st.V=+e.target.value;renderTree()});
   $('#modeSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.mode=b.dataset.m;renderLucas()}));
+  // the new panels
+  $('#nSeg').innerHTML=[3,4,5,6,7,8].map(n=>`<button data-n="${n}">𝔽${sub(2**n)}</button>`).join('');
+  $('#nSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.n=+b.dataset.n;renderTwist()}));
+  $('#twSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.tw=+b.dataset.tw;renderTuryn()}));
+  renderLegend(); renderStlines(); renderHero(); renderFeq(); renderAnat();
+  renderLadders(); renderDescent(); renderDelta(); renderLeech();
+  renderTuryn(); drawF8Wheel($('#f8S'),300,290); renderWalsh(); renderL3(); renderTwist();
+  setupJB(); setupFrey(); renderFrey(); renderAbc(); setupNav();
   setRung(16); renderAdS(); renderTree(); renderLucas(); renderCodes(); renderMass();
+  renderChecks(); runQR47();
   let rt; new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(renderTree,60)}).observe($('#treeC'));
   let rl; new ResizeObserver(()=>{clearTimeout(rl);rl=setTimeout(renderLucas,60)}).observe($('#lucBars').parentNode);
 }
