@@ -3450,6 +3450,9 @@ import Vendor.Whole.Dec15.CdData.LocalDivision
 import Vendor.Whole.Dec15.CdData.LocalForms
 import Vendor.Whole.Dec15.CdData.LocalIso
 import Vendor.Whole.Dec15.CdData.RamifiedExactly
+import Vendor.Whole.Dec15.FamilyNodes.FamilyNodes
+import Vendor.Whole.Dec15.FamilyNodes.QuadDescent
+import Vendor.Whole.Dec15.FamilyNodes.TwistStitch
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition
