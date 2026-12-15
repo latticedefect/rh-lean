@@ -3294,6 +3294,7 @@ import Vendor.Whole.Dec14.FreyStitch.Conductor
 import Vendor.Whole.Dec14.FreyStitch.Deuring
 import Vendor.Whole.Dec14.FreyStitch.FreyModularity
 import Vendor.Whole.Dec14.FreyStitch.FreyStitch
+import Vendor.Whole.Dec14.FreyStitch.FrobeniusTrace
 import Vendor.Whole.Dec14.FreyStitch.LevelTwo
 import Vendor.Whole.Dec14.FreyStitch.TateModule
 import Vendor.Whole.Dec14.FrobeniusCouplings.FrobeniusCouplings
