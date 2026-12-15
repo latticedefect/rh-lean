@@ -61,7 +61,9 @@ The joins between genera:
 
 ## Missing gluings
 
-1. **The Čerednik–Drinfeld shtuka has no moduli attached.**
+1. **The Čerednik–Drinfeld shtuka has no moduli attached.** Wired after this audit, on the supersingular genus rather
+   than `brandtGenus`: `RH.CdBalance.cd_ss_shtuka` and `cd_ss_shtuka_ramanujan` (`CdSSGenus.lean`). They use the
+   Čerednik–Drinfeld data as hypotheses and the Frobenius equation in point form. The original finding:
    - `cd_inf_two` … `cd_inf_thirteen` are balanced modifications (`CdShtuka.lean`), but not `AbsShtukaInf`s.
    - The moduli they call for is `ofGenus (brandtGenus O)`. Its Frobenius equation is `GlobalHolonomy (brandtGenus O)`.
 2. **Class number one, in FLT's sense** (`ClassSet (finiteIdeleStabilizer O)` has one element).

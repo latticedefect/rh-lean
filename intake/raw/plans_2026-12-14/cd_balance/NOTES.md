@@ -5,11 +5,11 @@ global π with cd_frobenius's adelic one and get it in"; then "prove the γ exis
 "we should have this" (for `2` and `13`); then "Yes, build 13"; then "are you building it up from glusing and doing the it with math or just guessing",
 "yes derive it from covolumes"; then "Yes, build it" (the absolute shtuka with ∞ as a leg); then "Yes, extend it" (to lattices that do not contain
 one another, so that E8 is an instance); then "Yes, start it" (class number one and the `ℓ + 1` count, after
-`plans_2026-12-15/gluing_audit/`).
+`plans_2026-12-15/gluing_audit/`); then, redirected to the all-levels supersingular genus, "wire it".
 
 The Lean is in the tree at `Vendor/Whole/Dec14/CdBalance/`, namespace `RH.CdBalance`: `CdBalance.lean` (14 theorems,
 6 definitions), `CdGlobal.lean` (15 theorems, 1 definition), `CdGamma.lean` (15 theorems), `CdGammaTwo.lean` (24 theorems, 4
-definitions) `CdGammaThirteen.lean` (19 theorems, 9 definitions) `CdCovolume.lean` (20 theorems, 6 definitions) `CdShtuka.lean` (47 theorems, 18 definitions and structures) and `CdClassOne.lean` (15 theorems, 2 definitions), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
+definitions) `CdGammaThirteen.lean` (19 theorems, 9 definitions) `CdCovolume.lean` (20 theorems, 6 definitions) `CdShtuka.lean` (47 theorems, 18 definitions and structures) `CdClassOne.lean` (15 theorems, 2 definitions) and `CdSSGenus.lean` (10 theorems, 3 definitions and structures), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
 (`Definitions/Def_QuaternionAlgebra_ReducedNorm.lean`), and changes neither.
 
 ## What the record had
@@ -322,3 +322,40 @@ norm-Euclidean maximal orders over `ℚ` have discriminant `2, 3, 5`).
 - What is missing is the connection from the Čerednik–Drinfeld lattices (`γ`, the real lattices of `CdShtuka`) to that
   genus at every level.
 - `CdClassOne` stays as a proved join of the quaternion class set with Euclidean division at `2` and `3`.
+
+## The Čerednik–Drinfeld shtuka on the supersingular genus (`CdSSGenus.lean`; Tom: "wire it")
+
+**Why.** Tom: "why are you using old math brandt counts", "we have better math", "we've already shonw it at all levels
+and generalized it you're missing the math that connects this". The record's supersingular genus
+`RH.GluedGenus.ssGenus` glues the supersingular places directly:
+- its gluing at the characteristic `q'` is Frobenius on the places by definition (`ssFrobMatrixC`);
+- at `ℓ ≠ q'` it is the supersingular `ℓ`-correspondence, where `ramanujan_ssGenus` (from
+  `ramanujan_every_level`) gives Ramanujan at every prime.
+
+So the moduli of the Čerednik–Drinfeld shtuka should be that genus, not a Brandt module. The connecting math is the
+record's Čerednik–Drinfeld theorem with the global `γ` (`cd_frobenius_global_of_cerednikDrinfeld`): through the
+Deuring matching `e : ClassSet ≃ ssPlaces`, Frobenius on the places is the shift of classes by `γ`.
+
+**Proved** (standard axioms; the Čerednik–Drinfeld data and the FLT tree's statements stay hypotheses, as in the record):
+
+| theorem | statement |
+|---|---|
+| `AbsShtukaInfPt`, `AbsShtukaInfPt.degChangeInf_eq_zero` | the absolute shtuka with `∞` as a leg in Čerednik–Drinfeld form: as `AbsShtukaInf`, with the Frobenius equation at the leg in point form (`PointFrobeniusAt`), the map `Φ` of points part of the type |
+| **`ssGenus_nbr_self`** | in the supersingular genus, `nbr q' i j = [Frob i = j]`: gluing at the characteristic is Frobenius |
+| **`ssGenus_pointFrobeniusAt_of_shift`**, `ssGenus_hecke_shift` | if Frobenius is `e ∘ τ₀ ∘ e⁻¹`, the supersingular genus satisfies `PointFrobeniusAt q'` with `Φ` the geometric Frobenius of the places, and glues `e c` to `e (τ₀ c)` with count `1` |
+| `isCdInf_cdInfMod`, `IsCdInf.L_ne_L'`, `cdCls`, `cdCls_self`, `cdCls_of_ne` | the Čerednik–Drinfeld modification is `IsCdInf`; its lattices differ; the class map `L ↦ x`, `L' ↦ x'` |
+| `cdSSShtuka` | the Čerednik–Drinfeld shtuka on the supersingular genus: `cdInfMod`, the moduli `ofGenus (ssGenus q' κ N …)`, class map `L ↦ e c₀`, `L' ↦ e (τ₀ c₀)`, `Φ` = `frobOnPlacesGeomLevel`, `pt` = the inclusion of the places |
+| **`cd_ss_shtuka`** | **the wiring**: on the Čerednik–Drinfeld data at `q'` and level `N`, with `R = span ℤ v` and a global `γ` (`nrd γ = q'`, `γR` the prime above `q'`), the real lattices of `R`, `γR` at scale `1/q'` with the supersingular genus and the geometric Frobenius form an `AbsShtukaInfPt` with leg `q'` (`τ₀` = the class-set shift by `diag γ`, `c₀` = the class of `1`) |
+| **`cd_ss_shtuka_ramanujan`** | at level one over the residue field of a valuation ring of `ℚ̄` over `q'`, that shtuka exists **and its moduli is Ramanujan at every `ℓ ≠ q'`** (`ramanujan_ssGenus`) |
+
+**So.** The class-number-one primes supply `γ` unconditionally (`gamma_two` … `gamma_thirteen`) and the modification
+(`cd_inf_two` … `cd_inf_thirteen`). Given the record's Čerednik–Drinfeld data, `cd_ss_shtuka` turns each into a shtuka
+whose moduli is the supersingular genus, with Frobenius by definition and Ramanujan at every other prime. No Brandt matrix,
+no (G), no class number and no `ℓ + 1` count is used.
+
+**Open.**
+- The Čerednik–Drinfeld data are hypotheses: the supersingular curve with endomorphism ring `Λ₁`, the matching `e` with
+  its kernel-ideal condition, and `IsDefiniteRamifiedExactlyAt`, which has no proved instance.
+- The FLT statements behind `ramanujan_ssGenus` are hypotheses, as in the record.
+- The Frobenius equation is in point form. The Drinfeld–Lafforgue form `FrobeniusEquation` (`GlobalHolonomy` of the
+  supersingular genus) is not built.

@@ -6,6 +6,7 @@ import Vendor.Whole.Dec14.CdBalance.CdGammaThirteen
 import Vendor.Whole.Dec14.CdBalance.CdCovolume
 import Vendor.Whole.Dec14.CdBalance.CdShtuka
 import Vendor.Whole.Dec14.CdBalance.CdClassOne
+import Vendor.Whole.Dec14.CdBalance.CdSSGenus
 
 #print axioms RH.CdBalance.toMatrix_mulRight
 #print axioms RH.CdBalance.det_mulRight
@@ -170,3 +171,14 @@ import Vendor.Whole.Dec14.CdBalance.CdClassOne
 #print axioms RH.CdBalance.classNumberOne_two
 #print axioms RH.CdBalance.isNormEuclidean_Lam1_zero
 #print axioms RH.CdBalance.classNumberOne_three
+#print axioms RH.CdBalance.AbsShtukaInfPt.degChangeInf_eq_zero
+#print axioms RH.CdBalance.ssGenus_nbr_self
+#print axioms RH.CdBalance.ssGenus_pointFrobeniusAt_of_shift
+#print axioms RH.CdBalance.ssGenus_hecke_shift
+#print axioms RH.CdBalance.IsCdInf.L_ne_L'
+#print axioms RH.CdBalance.isCdInf_cdInfMod
+#print axioms RH.CdBalance.cdCls_self
+#print axioms RH.CdBalance.cdCls_of_ne
+#print axioms RH.CdBalance.cd_ss_shtuka
+#print axioms RH.CdBalance.cd_ss_shtuka_ramanujan
+#print axioms RH.CdBalance.cdSSShtuka
