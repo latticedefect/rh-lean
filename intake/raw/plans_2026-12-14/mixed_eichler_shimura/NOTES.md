@@ -187,11 +187,43 @@ In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/HeckeRoots.lean`: 44 theo
      `ord_b Φ_ℓ(j, a) = mult_b Φ_ℓ(X, a) = mult_b Φ_ℓ(a, Y)`.
 - **Symmetry is no longer a hypothesis.** FLT's `evalSymm_of_prime` proves `EvalSymm` for every `ModularPolynomialData`
   at a prime. `swapBivar_eq_of_evalSymm` turns it into `Φ_ℓ(X, a) = Φ_ℓ(a, X)` (`phiAt_eq_phiFibre`).
-- **Door that applies it: none yet.** The join to `PlaceCongruence 1` at `j = a` with `a ∈ A` is not written. It would
-  combine `heckeDivBar_placeOfJ`, `reduction_placeOfJ` (each root `b` is integral, a root of the monic
-  `kroneckerFibre`), `roots_kroneckerFibre_residue` (the roots reduce to `ā^ℓ` once and `ā^{1/ℓ}` `ℓ` times) and
-  `heckeFibreGeomLevel_charLGeomPlaceOfPoint`. After that join, `PlaceCongruence 1` would still need `j = a` with
-  `a ∉ A` and the cusp.
+- **Door that applies it:** `placeCongruence_one` (below), through `heckeDivBar_placeOfJ_of_div`, the same statement
+  with the divisor of `j − a` as an argument instead of `HasPrincipalDivisors` on the `j`-line.
+
+## The join: `PlaceCongruence 1` (`PlaceCongruenceOne.lean`, Tom: "okay join and wire it all in please")
+
+In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/PlaceCongruenceOne.lean`: 41 theorems and 5 definitions,
+standard axioms.
+- **`placeCongruence_one`**: `PlaceCongruence 1 ℓ A data hKr hα hβ`, i.e. `r_*(T_ℓ P) = Fr_*(r P) + Fr^*(r P)` for
+  every place reduction `r` and every place `P` of `X₀(1)`. It is proved for every prime `ℓ`, every place `A` of `ℚ̄`
+  over `ℓ` with algebraically closed residue field, and every `ModularPolynomialData ℓ` with Kronecker's congruence.
+  It assumes FLT's `T_ℓ` inputs (`hα`, `hβ`, `HasPrincipalDivisors` at level `ℓ`, `FiniteAlong`, `NormFormulaAlong`).
+  No other hypothesis.
+- **The three kinds of place.**
+  1. `j = a` with `a ∈ A` (`placeCongruence_placeOfJ_of_mem`). `T_ℓ(j = a)` is the sum over the roots of `Φ_ℓ(a, Y)`.
+     The roots are integral (`phiFibre_coe`, `roots_kroneckerFibre_map`), and `r(j = b) = (j = b̄)`
+     (`reduction_placeOfJ_coe`). The roots reduce to `ā^ℓ` once and `ā^{1/ℓ}` `ℓ` times
+     (`roots_kroneckerFibre_residue`), which is `heckeFibreGeomLevel_charLGeomPlaceOfPoint`.
+  2. `j = a` with `a ∉ A` (`placeCongruence_placeOfJ_of_not_mem`). No root of `Φ_ℓ(a, Y)` is integral. If `b` were,
+     `a` would be a root of the monic `Φ_ℓ(b, Y)` over `A`, by `eval_phiFibre_eq_eval_phiAt` and `phiAt_eq_phiFibre`.
+     `r` sends each `j = b` to the cusp (`reduction_placeOfJ_of_not_mem`), so both sides are `(ℓ + 1)` times the cusp.
+  3. The cusp (`placeCongruence_cuspJ`). `T_ℓ(∞) = (ℓ + 1)∞` (`heckeDivBar_cuspJ`, from `ord_∞ Φ_ℓ(j, 0) = −(ℓ + 1)`),
+     `r(∞) = ∞̄` (`reduction_cuspJ`), and `Fr` and `Ver` fix `∞̄` (`frobOnPlaces_cuspC`, `verOnPlaces_cuspC`).
+- **The cusp** is defined on `K(X)` as the image of the place `X = 0` under `X ↦ 1/X` (`invX`, `placeInfty`). Facts:
+  - it is the only place where `X` is not integral (`eq_placeInfty`);
+  - `ord_∞ X = −1`, and a polynomial `g` has `ord_∞ g = −deg g` (`ord_placeInfty_algebraMap`, through the reverse
+    polynomial);
+  - on the two `j`-lines it is `cuspJ` (characteristic `0`) and `cuspC` (characteristic `ℓ`).
+- **No principal-divisor hypothesis on the `j`-line.** The divisor of `j − a` is `(j = a) − ∞` (`ord_jBar_sub`). So
+  `heckeDivBar_placeOfJ_of_div` and `reduction_placeOfJ_of_div` (`PlaceReduction.lean`, through
+  `mapDomain_div_jBar_sub`) take it directly. The reductions use only the divisor clause of `IsLaurentPlaceReduction`:
+  on `j` for the cusp, and on `a⁻¹ j − 1` for `a ∉ A`. The latter is integral and reduces to `−1`, so
+  `r_*((j = a) − ∞) = 0`.
+- **Wire.** `SpecialFibreData.ofLevelOne` builds `SpecialFibreData 1 p ℓ A` from its other fields; its `places` field is
+  `placeCongruence_one`. So at level `1`, the open input of `ramanujan_ssGenus_of_specialFibreData` no longer contains
+  `PlaceCongruence`; what is left at level `1` is the reduction (`hIn`), Frobenius to `Fr` and injectivity on torsion.
+  The route quantifies over every level `N`. At level `N > 1`, `PlaceCongruence N` is still open. Its level-`N` form
+  needs `j_N` (the pairing `(j, j_N)` with FLT's moduli and Vélu-quotient theorems); level `1` is the template.
 
 ## Join 1: the congruence on places to the shtuka (`JZeroJoin.lean`, Tom: "Yes, join 1 first")
 
@@ -220,7 +252,7 @@ with a full Hecke family) stays; this one is the sharper.
 
 How the level-1 files relate: `KroneckerRoots → LevelOneCongruence → CharZeroModel → PlaceReduction` prove
 `PlaceCongruence`'s content on the `j`-line (points, FLT's places, the characteristic-`0` model, the reduction of places),
-and `HeckeRoots` proves piece (b); the join of the five to `PlaceCongruence 1` is not written. They are the level-1 template; the shtuka's route uses `SpecialFibreData` at the level `p` of
+and `HeckeRoots` proves piece (b); `PlaceCongruenceOne` joins them into `PlaceCongruence 1`. They are the level-1 template; the shtuka's route uses `SpecialFibreData` at the level `p` of
 `ramanujan_ssGenus`.
 
 ## Open: `JZeroReduction`, and where it can be filled from

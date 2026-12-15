@@ -3363,6 +3363,7 @@ import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 import Vendor.Whole.Dec14.MixedEichlerShimura.LevelOneCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
 import Vendor.Whole.Dec14.MixedEichlerShimura.PicCongruence
+import Vendor.Whole.Dec14.MixedEichlerShimura.PlaceCongruenceOne
 import Vendor.Whole.Dec14.MixedEichlerShimura.PlaceReduction
 import Vendor.Whole.Dec14.OggShtuka.OggAtkinLehner
 import Vendor.Whole.Dec14.OggShtuka.OggDeuring
