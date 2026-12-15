@@ -201,6 +201,7 @@ AREA_OF_PREFIX = {
     'RH.PrimonAverage': 4,
     'RH.HorizonFreeEnergy': 4, 'RH.HeckeGauge': 4,
     'RH.HorizonHecke': 4, 'RH.KerrCFT': 4, 'RH.DoubleCopy': 4, 'RH.FrobeniusCouplings': 4, 'RH.HeckeAngleLaw': 4, 'RH.Exchange167': 4, 'RH.FabricEntropy': 4, 'RH.HeckeLeeYang': 2,
+    'RH.AbsoluteShtuka': 9,
     'RH.ERHBridge': 5,
     'RH.AbcSubspace': 5,
     'RH.AbcFormalConjectures': 5,
