@@ -1,0 +1,9 @@
+file	results stuck there	why not moved
+intake/raw/scratch_2026-11-07/work_kappa/KappaCandidates.lean	PreTower, KappaOne, visible_on_line_of_kappaOne, riemannHypothesis_of_kappaOne, xi_symm, xi_hpartner, KappaXi, visible_on_line_of_kappaXi, riemannHypothesis_of_kappaXi	file has 3 sorry (xi_conj, riemannHypothesis_iff_xi, kappaXi_of_riemannHypothesis_simple) and imports the scratch module KappaRHr
+intake/raw/plans_2026-11-18/levinson_reflection/scratch/PartD1.lean	Part D draft: transform bounds for bumps, tendsto_cosTransform/sinTransform/autocorr, weilS_tendsto (16 theorems)	does not compile: error at line 285 (weilS_tendsto)
+intake/raw/scratch_2026-11-07/work_scan/agent_B4/t2.lean	pf3_iff, pf3_iff_Q (PFLevel 3 as a kernel-positivity condition)	uses RH.Plans.Hammer.WidenTwo/WidenTwoQ names that exist only in intake plans_2026-11-05/hammer
+intake/raw/plans_2026-11-20/alpo_skeleton/scratch/n4_one.lean	rh_of_windowBound_one (N4 at the trivial character gives RH)	needs formB_strip_cyc from intake alpo_skeleton/Skeleton.lean, not in the tree
+intake/raw/plans_2026-11-22/hecke_touch/scratch/PlattFromGRH.lean	PlattGRH, plattGRH_of_everyCharacter, plattGRH_of_vWin_hyps	needs RH_StoppedHole and RH.GRHWire (intake hecke_touch/GRHWire.lean), not in the tree
+intake/raw/plans_2026-11-17/ym_gap_newer/scratch/Tables.lean	ym_gap tables equal rh-lean's B2(167), masses, B3(167), B2(23) (5 decide checks)	needs Vendor.Whole.Nov17.YmGapNewer.Level23, the plans agent's module, not built during this run
+intake/raw/scratch_2026-11-07/work_scan/agent_B3/ef1.lean	wire_from_ef	does not compile with tree imports (EFBridge's private XiZeros/xiDivisor differ from the public ones)
+intake/raw/scratch_2026-11-07/work_hodge/p1.lean	unitPhoton_eq (rfl), pc_smul_photon, pc_photonProj	older draft; the later p2 (in the tree as Vendor/Nov07/NaturalHodgeWiring.lean) dropped these three helper lemmas
