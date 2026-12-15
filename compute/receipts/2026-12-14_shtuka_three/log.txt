@@ -1,0 +1,82 @@
+source sha256 842980b8e08428e8887ae699562dd5e10987b86df3cd92aa52f0d11fa85627ef bytes 199552
+
+== Part A: exact checks ==
+Lean nbr24TwoL equals the source p = 2 table: True
+photonCount 24 2 = 8390655
+(a) row sums = photonCount 24 2: True
+(b) reciprocity N(L,M)|Aut M| = N(M,L)|Aut L|, 576 pairs: True
+(c) charpoly == prod (X - lambda), Nebe-Venkov list: True
+    trace 17924625 = sum 17924625 ; trace B^2 94261092915285 = sum sq 94261092915285
+    Lean eigenvectors: B e_k = lambda_k e_k for all 24: True
+(d) Leech row [(23, 8292375), (24, 98280)] ; A1^24 -> Leech 4096
+    98280 + 8292375 == photonCount: True
+  p =  3: row sums True, reciprocity True, commutes with T2 True, diagonal on the 24 e_k True
+  p =  5: row sums True, reciprocity True, commutes with T2 True, diagonal on the 24 e_k True
+  p =  7: row sums True, reciprocity True, commutes with T2 True, diagonal on the 24 e_k True
+  p = 11: row sums True, reciprocity True, commutes with T2 True, diagonal on the 24 e_k True
+  p = 13: row sums True, reciprocity True, commutes with T2 True, diagonal on the 24 e_k True
+  p = 17: row sums True, reciprocity True, commutes with T2 True, diagonal on the 24 e_k True
+  p = 19: row sums True, reciprocity True, commutes with T2 True, diagonal on the 24 e_k True
+  p = 23: row sums True, reciprocity True, commutes with T2 True, diagonal on the 24 e_k True
+  p = 29: row sums True, reciprocity True, commutes with T2 True, diagonal on the 24 e_k True
+  p = 31: row sums True, reciprocity True, commutes with T2 True, diagonal on the 24 e_k True
+
+== Part B: Monte Carlo 2-neighbours from D24+ (seed 20261214, 10000 samples per class) ==
+D24+ built: det 1 signature (1104, 1) -> class 1
+  class  1 sampled (4 classes found, 75 s)
+  class  4 sampled (7 classes found, 112 s)
+  class  5 sampled (11 classes found, 146 s)
+  class  2 sampled (12 classes found, 192 s)
+  class 10 sampled (16 classes found, 216 s)
+  class  8 sampled (16 classes found, 244 s)
+  class  6 sampled (16 classes found, 277 s)
+  class 14 sampled (20 classes found, 302 s)
+  class 11 sampled (20 classes found, 328 s)
+  class  9 sampled (20 classes found, 357 s)
+  class  7 sampled (20 classes found, 387 s)
+  class  3 sampled (20 classes found, 433 s)
+  class 15 sampled (21 classes found, 456 s)
+  class 17 sampled (21 classes found, 477 s)
+  class 13 sampled (21 classes found, 503 s)
+  class 16 sampled (21 classes found, 531 s)
+  class 18 sampled (22 classes found, 556 s)
+  class 19 sampled (23 classes found, 582 s)
+  class 21 sampled (23 classes found, 606 s)
+  class 12 sampled (23 classes found, 632 s)
+  class 20 sampled (23 classes found, 652 s)
+  class 22 sampled (23 classes found, 672 s)
+  class 23 sampled (24 classes found, 694 s)
+  class 24 sampled (24 classes found, 716 s)
+classes reached: 24 of 24; counted samples: 240000; extra draws: 0
+
+Per row: observed / expected counts (expected = samples * N(L,M) / 8390655), entries with N > 0
+ 1 D24            max|z| 1.18  D24: 27 / 25.3; D16E8: 1739 / 1753.1; A24: 4956 / 4998.8; D12^2: 3278 / 3222.8
+ 2 D16E8          max|z| 1.14  D24: 0 / 0.2; D16E8: 61 / 58.4; E8^3: 11 / 15.3; D12^2: 559 / 585.7; A17E7: 2378 / 2343.2; D10E7^2: 2266 / 2290.5; A15D9: 2626 / 2636.1; D8^3: 2099 / 2070.7
+ 3 E8^3           max|z| 1.22  D16E8: 75 / 65.2; E8^3: 47 / 52.0; D10E7^2: 6984 / 6950.6; D8^3: 2894 / 2932.3
+ 4 A24            max|z| 0.60  D24: 0 / 0.0; A24: 75 / 78.4; A17E7: 1300 / 1289.0; A15D9: 2409 / 2434.8; A12^2: 6216 / 6197.7
+ 5 D12^2          max|z| 1.64  D24: 0 / 0.0; D16E8: 5 / 2.4; D12^2: 89 / 81.7; D10E7^2: 305 / 290.7; A15D9: 1078 / 1074.0; D8^3: 1167 / 1168.1; A12^2: 2446 / 2499.4; A11D7E6: 3843 / 3866.2; D6^4: 1067 / 1017.5
+ 6 A17E7          max|z| 1.70  D16E8: 0 / 0.2; A24: 1 / 1.5; A17E7: 108 / 91.8; D10E7^2: 44 / 52.2; A15D9: 236 / 229.8; A12^2: 767 / 735.2; A11D7E6: 3475 / 3517.8; A9^2D6: 3286 / 3285.5; A8^3: 2083 / 2086.0
+ 7 D10E7^2        max|z| 1.55  D16E8: 0 / 0.2; E8^3: 0 / 0.1; D12^2: 7 / 4.7; A17E7: 34 / 43.9; D10E7^2: 158 / 153.5; A15D9: 69 / 61.8; D8^3: 440 / 425.7; A11D7E6: 3280 / 3306.1; E6^4: 458 / 470.9; A9^2D6: 2813 / 2767.9; D6^4: 2004 / 1986.7; A7^2D5^2: 737 / 778.5
+ 8 A15D9          max|z| 2.04  D16E8: 0 / 0.0; A24: 0 / 0.3; D12^2: 4 / 2.2; A17E7: 34 / 24.0; D10E7^2: 9 / 7.7; A15D9: 92 / 96.1; D8^3: 131 / 138.0; A12^2: 524 / 555.3; A11D7E6: 1217 / 1233.8; A9^2D6: 4109 / 4046.6; A8^3: 1938 / 1963.3; A7^2D5^2: 1942 / 1932.7
+ 9 D8^3           max|z| 1.42  D16E8: 0 / 0.0; E8^3: 0 / 0.0; D12^2: 1 / 0.5; D10E7^2: 12 / 11.2; A15D9: 32 / 29.3; D8^3: 127 / 134.6; A11D7E6: 859 / 820.1; A9^2D6: 1607 / 1640.2; D6^4: 760 / 784.9; A8^3: 1244 / 1249.7; A7^2D5^2: 4936 / 4920.7; D4^6: 422 / 408.8
+10 A12^2          max|z| 1.44  A24: 0 / 0.0; D12^2: 0 / 0.2; A17E7: 4 / 3.1; A15D9: 22 / 22.2; A12^2: 189 / 199.5; A11D7E6: 334 / 319.0; A9^2D6: 1784 / 1779.1; A8^3: 2134 / 2193.4; A7^2D5^2: 1990 / 1974.1; A6^4: 3543 / 3509.4
+11 A11D7E6        max|z| 1.51  D12^2: 0 / 0.0; A17E7: 0 / 1.5; D10E7^2: 0 / 1.7; A15D9: 8 / 5.1; D8^3: 13 / 15.9; A12^2: 41 / 33.0; A11D7E6: 344 / 334.1; E6^4: 24 / 23.1; A9^2D6: 993 / 948.6; D6^4: 227 / 208.1; A8^3: 613 / 604.1; A7^2D5^2: 4204 / 4262.4; A6^4: 2123 / 2174.8; A5^4D4: 1410 / 1387.5
+12 E6^4           max|z| 1.66  D10E7^2: 5 / 5.2; A11D7E6: 527 / 500.4; E6^4: 111 / 103.2; D6^4: 593 / 633.4; A7^2D5^2: 6752 / 6756.0; A5^4D4: 2012 / 2001.8
+13 A9^2D6         max|z| 2.52  A17E7: 0 / 0.1; D10E7^2: 0 / 0.1; A15D9: 0 / 1.3; D8^3: 3 / 2.4; A12^2: 18 / 13.9; A11D7E6: 68 / 71.9; A9^2D6: 441 / 392.1; D6^4: 52 / 52.6; A8^3: 539 / 532.0; A7^2D5^2: 1969 / 1973.2; A6^4: 2594 / 2608.6; A5^4D4: 3536 / 3595.0; A4^6: 780 / 756.8
+14 D6^4           max|z| 1.28  D12^2: 0 / 0.0; D10E7^2: 0 / 0.4; D8^3: 6 / 6.4; A11D7E6: 79 / 87.9; E6^4: 10 / 12.4; A9^2D6: 297 / 292.9; D6^4: 255 / 235.5; A7^2D5^2: 3052 / 3048.0; A6^4: 1208 / 1249.7; A5^4D4: 4412 / 4393.5; D4^6: 481 / 482.7; A3^8: 200 / 190.7
+15 A8^3           max|z| 2.03  A17E7: 0 / 0.0; A15D9: 1 / 0.3; D8^3: 0 / 0.9; A12^2: 3 / 8.1; A11D7E6: 22 / 21.6; A9^2D6: 242 / 251.4; A8^3: 348 / 335.6; A7^2D5^2: 1158 / 1094.7; A6^4: 2733 / 2724.6; A5^4D4: 3144 / 3178.7; A4^6: 2349 / 2384.1
+16 A7^2D5^2       max|z| 3.05  D10E7^2: 0 / 0.0; A15D9: 0 / 0.0; D8^3: 0 / 0.3; A12^2: 1 / 0.6; A11D7E6: 13 / 12.8; E6^4: 0 / 0.9; A9^2D6: 82 / 78.0; D6^4: 20 / 21.6; A8^3: 98 / 91.5; A7^2D5^2: 1157 / 1062.9; A6^4: 1144 / 1161.8; A5^4D4: 3609 / 3700.1; D4^6: 154 / 146.0; A4^6: 3114 / 3139.5; A3^8: 608 / 584.0
+17 A6^4           max|z| 1.37  A12^2: 0 / 0.4; A11D7E6: 2 / 2.1; A9^2D6: 40 / 33.3; D6^4: 3 / 2.9; A8^3: 76 / 73.6; A7^2D5^2: 390 / 375.3; A6^4: 1096 / 1053.9; A5^4D4: 2749 / 2807.1; A4^6: 3882 / 3863.0; A3^8: 1762 / 1788.4
+18 A5^4D4         max|z| 1.51  A11D7E6: 0 / 0.2; E6^4: 0 / 0.0; A9^2D6: 6 / 7.3; D6^4: 1 / 1.6; A8^3: 13 / 13.7; A7^2D5^2: 192 / 191.1; A6^4: 439 / 449.0; A5^4D4: 1966 / 1985.3; D4^6: 72 / 60.3; A4^6: 3673 / 3707.0; A3^8: 3360 / 3298.3; A2^12: 278 / 286.0
+19 D4^6           max|z| 2.25  D8^3: 0 / 0.1; D6^4: 12 / 7.7; A7^2D5^2: 335 / 329.5; A5^4D4: 2696 / 2636.1; D4^6: 237 / 205.1; A4^6: 2816 / 2811.8; A3^8: 3857 / 3954.1; A1^24: 47 / 55.6
+20 A4^6           max|z| 1.00  A9^2D6: 2 / 0.4; A8^3: 0 / 3.0; A7^2D5^2: 49 / 46.9; A6^4: 191 / 178.8; A5^4D4: 1049 / 1072.6; D4^6: 19 / 18.6; A4^6: 3003 / 3018.6; A3^8: 4519 / 4469.3; A2^12: 1168 / 1191.8
+21 A3^8           max|z| 2.39  D6^4: 0 / 0.0; A7^2D5^2: 3 / 3.6; A6^4: 32 / 34.2; A5^4D4: 391 / 394.0; D4^6: 7 / 10.8; A4^6: 1854 / 1845.3; A3^8: 4705 / 4819.1; A2^12: 2875 / 2767.9; A1^24: 133 / 125.1
+22 A2^12          max|z| 1.42  A5^4D4: 38 / 47.8; A4^6: 686 / 688.1; A3^8: 3865 / 3870.6; A2^12: 4807 / 4760.1; A1^24: 604 / 633.4
+23 A1^24          max|z| 0.71  D4^6: 1 / 2.1; A3^8: 1713 / 1736.8; A2^12: 6283 / 6287.5; A1^24: 1997 / 1968.7; Leech: 6 / 4.9
+24 Leech          max|z| 0.27  A1^24: 9880 / 9882.9; Leech: 120 / 117.1
+
+entries with expected >= 5: 168, worst |z| 3.05, chi2 133.5
+entries with expected < 5 (pooled): observed 45, expected 47.4
+observed neighbours in a class where the table has 0: 0
+wall time 716.4 s
+sage -python -I compute/sage/shtuka_three/shtuka_three.py   10000 20261214  704.88s user 4.63s system 98% cpu 12:00.94 total
