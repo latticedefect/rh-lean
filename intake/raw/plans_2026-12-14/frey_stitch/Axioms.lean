@@ -6,6 +6,7 @@ import Vendor.Whole.Dec14.FreyStitch.LevelTwo
 import Vendor.Whole.Dec14.FreyStitch.TateModule
 import Vendor.Whole.Dec14.FreyStitch.FrobeniusTrace
 import Vendor.Whole.Dec14.FreyStitch.SpinCircle
+import Vendor.Whole.Dec14.FreyStitch.LAdicTrace
 
 #print axioms RH.FreyStitch.freyAB_Δ
 #print axioms RH.FreyStitch.freyAB_c₄
@@ -136,3 +137,16 @@ import Vendor.Whole.Dec14.FreyStitch.SpinCircle
 #print axioms RH.FreyStitch.freyAB_card_tower
 #print axioms RH.FreyStitch.freyAB_angle
 #print axioms RH.FreyStitch.freyAB_card_tower_eq_norm
+#print axioms WeilPos.frobenius_charPoly
+#print axioms RH.FreyStitch.sq_sub_trace_add_det
+#print axioms RH.FreyStitch.trace_det_of_quadratic
+#print axioms RH.FreyStitch.exists_eq_smul_of_not_linearIndependent
+#print axioms RH.FreyStitch.exists_linearIndependent_pair
+#print axioms RH.FreyStitch.frobenius_smul_eq
+#print axioms RH.FreyStitch.frobenius_quadratic_torsion
+#print axioms RH.FreyStitch.trace_det_frobenius_torsion
+#print axioms RH.FreyStitch.trace_det_frobenius_prime
+#print axioms RH.FreyStitch.natCard_fixed_frobeniusPoint
+#print axioms RH.FreyStitch.frobeniusTrace_eq_traceOfFrobenius
+#print axioms RH.FreyStitch.freyAB_trace_det_torsion
+#print axioms RH.FreyStitch.freyAB_galoisTrace_eq_apOfModel
