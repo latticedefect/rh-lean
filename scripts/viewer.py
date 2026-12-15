@@ -213,6 +213,7 @@ AREA_OF_PREFIX = {
     'RH.AlpogeVerified': 5,
     'RH.AbsoluteShtuka': 9,
     'RH.CdBalance': 9,
+    'RH.CdData': 9,
     'RH.ERHBridge': 5,
     'RH.AbcSubspace': 5,
     'RH.AbcFormalConjectures': 5,

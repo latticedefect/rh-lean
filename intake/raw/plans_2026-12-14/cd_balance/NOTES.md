@@ -9,7 +9,7 @@ one another, so that E8 is an instance); then "Yes, start it" (class number one 
 
 The Lean is in the tree at `Vendor/Whole/Dec14/CdBalance/`, namespace `RH.CdBalance`: `CdBalance.lean` (14 theorems,
 6 definitions), `CdGlobal.lean` (15 theorems, 1 definition), `CdGamma.lean` (15 theorems), `CdGammaTwo.lean` (24 theorems, 4
-definitions) `CdGammaThirteen.lean` (19 theorems, 9 definitions) `CdCovolume.lean` (20 theorems, 6 definitions) `CdShtuka.lean` (47 theorems, 18 definitions and structures) `CdClassOne.lean` (15 theorems, 2 definitions) and `CdSSGenus.lean` (10 theorems, 3 definitions and structures), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
+definitions) `CdGammaThirteen.lean` (19 theorems, 9 definitions) `CdCovolume.lean` (20 theorems, 6 definitions) `CdShtuka.lean` (47 theorems, 18 definitions and structures) `CdClassOne.lean` (15 theorems, 2 definitions) and `CdSSGenus.lean` (13 theorems, 3 definitions and structures), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
 (`Definitions/Def_QuaternionAlgebra_ReducedNorm.lean`), and changes neither.
 
 ## What the record had
@@ -347,6 +347,7 @@ Deuring matching `e : ClassSet ≃ ssPlaces`, Frobenius on the places is the shi
 | `cdSSShtuka` | the Čerednik–Drinfeld shtuka on the supersingular genus: `cdInfMod`, the moduli `ofGenus (ssGenus q' κ N …)`, class map `L ↦ e c₀`, `L' ↦ e (τ₀ c₀)`, `Φ` = `frobOnPlacesGeomLevel`, `pt` = the inclusion of the places |
 | **`cd_ss_shtuka`** | **the wiring**: on the Čerednik–Drinfeld data at `q'` and level `N`, with `R = span ℤ v` and a global `γ` (`nrd γ = q'`, `γR` the prime above `q'`), the real lattices of `R`, `γR` at scale `1/q'` with the supersingular genus and the geometric Frobenius form an `AbsShtukaInfPt` with leg `q'` (`τ₀` = the class-set shift by `diag γ`, `c₀` = the class of `1`) |
 | **`cd_ss_shtuka_ramanujan`** | at level one over the residue field of a valuation ring of `ℚ̄` over `q'`, that shtuka exists **and its moduli is Ramanujan at every `ℓ ≠ q'`** (`ramanujan_ssGenus`) |
+| `conjByFiniteIdele_one`, `one_mem_finiteAdeleBox`, **`cd_ss_shtuka_ramanujan_maximal`** | level one for a maximal order (`m = 1`, `R = Λ₁`, `N = 1`): the eight Eichler-order hypotheses discharged (Tom: "Yes, start it"; `plans_2026-12-15/cd_data/`) |
 
 **So.** The class-number-one primes supply `γ` unconditionally (`gamma_two` … `gamma_thirteen`) and the modification
 (`cd_inf_two` … `cd_inf_thirteen`). Given the record's Čerednik–Drinfeld data, `cd_ss_shtuka` turns each into a shtuka

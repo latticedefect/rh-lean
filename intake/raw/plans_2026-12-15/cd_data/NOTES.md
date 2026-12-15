@@ -82,3 +82,35 @@ and coordinates. OpenAI's `LocalModel` works with `ℍ[K, a, b]` over a local fi
 3. **The `he` bridge** from FLT's level-one matching statement to the moduli-place form, through `IsModuliPlaceOf`.
 
 After 1–3, `cd_ss_shtuka_ramanujan` at `2, 3, 5, 7, 13` has only the FLT tree's own statements as hypotheses.
+
+## Done (Tom: "Yes, start it")
+
+**1. Level one** (`RH.CdBalance.cd_ss_shtuka_ramanujan_maximal`, in `CdSSGenus.lean`). `cd_ss_shtuka_ramanujan` with
+`m = 1`, `R = Λ₁`, `N = 1`.
+- `conjByFiniteIdele_one`: the conjugate of a lattice by the idele `1` is the lattice.
+- `one_mem_finiteAdeleBox`: `1` lies in the adelic box of an order.
+- The index condition is `relIndex_self`.
+- The eight Eichler-order hypotheses (`m`, `hm₁`, `hmN`, `hm`, `R`, `hR`, `hRN`, `hq'N`) are gone. `he` is stated with
+  `ofFiniteIdele Λ₁ x` (no `· m`).
+
+**2. `IsDefiniteRamifiedExactlyAt` reduced to the reduced norm** (`Vendor/Whole/Dec15/CdData/LocalDivision.lean`,
+namespace `RH.CdData`, 14 theorems, standard axioms, `Axioms.lean`, `axioms.out`):
+
+| theorem | statement |
+|---|---|
+| `nrd_eq`, `coe_eq_mk`, `mul_star_eq_nrd`, `star_mul_eq_nrd` | over a field `K`: `y ȳ = ȳ y = nrd y` |
+| **`isUnit_iff_nrd_ne_zero`** | in `ℍ[K, a, b]`, `y` is a unit exactly when `nrd y ≠ 0` |
+| `rat_smul_mk`, `smul_one_eq`, `algebraMap_rat_eq` | the rational action on `ℍ[K, a, b]` in coordinates |
+| `localBasis`, `toLocal`, `fromLocal`, `toLocal_tmul`, `toLocal_fromLocal`, `fromLocal_toLocal`, `toLocalEquiv` | **base change** `ℍ[ℚ, a, b] ⊗[ℚ] K ≃+* ℍ[K, a, b]` (Mathlib's `QuaternionAlgebra.Basis.liftHom` and `Algebra.TensorProduct.lift`, with an explicit inverse on coordinates) |
+| **`forall_isUnit_tensor_iff`** | every nonzero element of `ℍ[ℚ, a, b] ⊗[ℚ] K` is a unit exactly when `nrd` has no nonzero zero over `K` |
+| **`isDefiniteRamifiedExactlyAt_iff`** | `IsDefiniteRamifiedExactlyAt a b q` holds exactly when `a < 0`, `b < 0`, and at every finite place `v`, `nrd` is anisotropic over `ℚ_v` exactly when `v` is `q` |
+
+**What remains for `hdef` at the five algebras: the local computations.**
+- At `v = q'`: show `nrd` is anisotropic over `ℚ_{q'}`.
+- At every other `v`: show it is isotropic.
+- Mathlib's `Rat.HeightOneSpectrum.adicCompletion.padicEquiv` identifies `v.adicCompletion ℚ` with `ℚ_p`, so this can be
+  done in `ℚ_p` with `PadicInt` and Mathlib's Hensel lemma.
+- The splitting at `v ∤ 2abq'` is one uniform argument: solve mod `v`, then lift.
+- The places `v | 2ab`, `v ≠ q'` are `2` (and `3` for `(−3, −5)`).
+
+**The `he` bridge** (item 3 of the recommended order) is not started.

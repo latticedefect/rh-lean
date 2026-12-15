@@ -349,6 +349,112 @@ theorem cd_ss_shtuka_ramanujan
     hRedInj hRedIn hField hFrob hAlgCl hKrC hα hβ hCorr hWcomm hWexch hWpos hPD q' A hA data hKr hlegs hw ℓ hℓ
   exact ⟨F, hFq, hFc, hFR⟩
 
+/-- The conjugate of a lattice by the idele `1` is the lattice. -/
+theorem conjByFiniteIdele_one (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hfg : Λ.FG)
+    (hspan : Submodule.span ℚ (Λ : Set ℍ[ℚ, a, b]) = ⊤) : Submodule.conjByFiniteIdele Λ 1 = Λ := by
+  conv_rhs => rw [← Submodule.ofFiniteIdele_one Λ hfg hspan]
+  have h1 : (AddMonoidHom.mulRight (((1 : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)⁻¹ :
+      (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)).comp
+      (AddMonoidHom.mulLeft ((1 : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) :
+        ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) =
+      AddMonoidHom.mulLeft ((1 : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) :
+        ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) := by
+    ext x
+    simp
+  ext z
+  rw [Submodule.mem_conjByFiniteIdele_iff, Submodule.mem_ofFiniteIdele_iff, h1]
+
+/-- The idele `1` lies in the adelic box of an order. -/
+theorem one_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) :
+    ((1 : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) ∈
+      Submodule.finiteAdeleBox Λ := by
+  rw [Units.val_one, Algebra.TensorProduct.one_def]
+  exact AddSubgroup.subset_closure ⟨1, hΛ.one_mem, 1, fun v => one_mem _, rfl⟩
+
+set_option synthInstance.maxHeartbeats 1600000 in
+set_option maxHeartbeats 4000000 in
+open Classical in
+/-- **Level one, for a maximal order.** `cd_ss_shtuka_ramanujan` with `m = 1` and `R = Λ₁`: the Eichler-order data
+discharged. On the Čerednik–Drinfeld data for the maximal order `Λ₁ = span ℤ v` (Deuring's curve `X₁` with `θ₁`, the
+matching `e` with `he`) and the FLT tree's statements, the Čerednik–Drinfeld shtuka with the supersingular genus as
+moduli exists, and its moduli is Ramanujan at every `ℓ ≠ q'`. -/
+theorem cd_ss_shtuka_ramanujan_maximal
+    (hToric : ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC)
+    (hComm : ModularCurve_heckeOperatorsCommuteBar)
+    (hES : ModularCurve_frobeniusQuadratic_JZero)
+    (hSMul : ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar)
+    (hWeil : ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.{0})
+    (hRedSmul : ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt)
+    (hRedInj : ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero)
+    (hRedIn : ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd)
+    (hField : ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull)
+    (hFrob : ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure)
+    (hAlgCl : ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.{0})
+    (hKrC : ModularCurve_kroneckerCongruence)
+    (hα : ModularCurve_heckeAlphaCIntegral_unconditional.{0})
+    (hβ : ModularCurve_heckeBetaCIntegral_unconditional.{0})
+    (hCorr : AlgebraicCurve_Divisor_correspondence_single.{0, 0, 0})
+    (hWcomm : ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime.{0})
+    (hWexch : ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime.{0})
+    (hWpos : ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces.{0})
+    (hPD : ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof.{0})
+    (q' : ℕ) [Fact q'.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime q')
+    [IsAlgClosed (IsLocalRing.ResidueField A)] [DecidableEq (IsLocalRing.ResidueField A)]
+    [CharP (IsLocalRing.ResidueField A) q'] [Algebra (ZMod q') (IsLocalRing.ResidueField A)]
+    [Algebra.IsAlgebraic (ZMod q') (IsLocalRing.ResidueField A)]
+    (X₁ : WeierstrassCurve (IsLocalRing.ResidueField A)) [X₁.IsElliptic]
+    (hss : ∀ P : X₁.toAffine.Point, q' • P = 0 → P = 0)
+    (a b : ℚ) (hdef : IsDefiniteRamifiedExactlyAt a b q')
+    (Λ₁ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ₁ : IsMaximalOrder Λ₁)
+    (θ₁ : ↥(WeierstrassCurve.rationalEndSubring (IsLocalRing.ResidueField A) X₁) →+* ℍ[ℚ, a, b])
+    (hθ₁ : Function.Injective θ₁) (hθ₁Λ : Set.range θ₁ = (Λ₁ : Set ℍ[ℚ, a, b]))
+    [Fintype ↥(ssPlaces q' 1 (IsLocalRing.ResidueField A))]
+    (e : ClassSet (Submodule.finiteIdeleStabilizer Λ₁) ≃ ↥(ssPlaces q' 1 (IsLocalRing.ResidueField A)))
+    (he : (∀ (x : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)
+        (W : WeierstrassCurve (IsLocalRing.ResidueField A)) [W.IsElliptic]
+        (χ : X₁.toAffine.Point →+ W.toAffine.Point),
+        χ ∈ WeierstrassCurve.rationalHomSet (IsLocalRing.ResidueField A) X₁ W → χ ≠ 0 →
+        ∀ d : (ℍ[ℚ, a, b])ˣ, θ₁ '' WeierstrassCurve.kernelIdealSet (IsLocalRing.ResidueField A) X₁ W χ =
+          star '' ((d • Submodule.ofFiniteIdele Λ₁ x : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ[ℚ, a, b]) →
+        ∀ (W' : WeierstrassCurve (IsLocalRing.ResidueField A)) [W'.IsElliptic]
+          (ψ : W.toAffine.Point →+ W'.toAffine.Point),
+          ψ ∈ WeierstrassCurve.rationalHomSet (IsLocalRing.ResidueField A) W W' →
+        ∀ (ψ' : W'.toAffine.Point →+ W.toAffine.Point),
+          ψ' ∈ WeierstrassCurve.rationalHomSet (IsLocalRing.ResidueField A) W' W →
+          ψ'.comp ψ = (1 : ℕ) • AddMonoidHom.id _ → ψ.comp ψ' = (1 : ℕ) • AddMonoidHom.id _ →
+        θ₁ '' WeierstrassCurve.kernelIdealSet (IsLocalRing.ResidueField A) X₁ W' (ψ.comp χ) =
+          star '' ((d • Submodule.ofFiniteIdele Λ₁ x : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ[ℚ, a, b]) →
+        IsAddCyclic ψ.ker → Nat.card ψ.ker = 1 →
+        (e (ClassSet.mk (Submodule.finiteIdeleStabilizer Λ₁) x)).1.toValuationSubring =
+          (moduliPlace (IsLocalRing.ResidueField A) 1 W ψ.ker).toValuationSubring.comap
+            (IntermediateField.inclusion (modularFunctionFieldC_le_full (IsLocalRing.ResidueField A) 1)).toRingHom))
+    (data : ModularPolynomialData q') (hKr : KroneckerCongruence q' data)
+    (hlegs : ∀ (ℓ : ℕ) [NeZero ℓ], (heckeAlphaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral ∧
+      (heckeBetaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral)
+    (hw : ∀ x : ↥(ssPlaces q' 1 (IsLocalRing.ResidueField A)), 0 < placeWidthChar q' 1 x.1)
+    (v : Fin 4 → ℍ[ℚ, a, b]) (hRv : Submodule.span ℤ (Set.range v) = Λ₁)
+    (γ : (ℍ[ℚ, a, b])ˣ) (hq : nrd (γ : ℍ[ℚ, a, b]) = q')
+    (hγ : ∀ h : ℍ[ℚ, a, b], h ∈ γ • Λ₁ ↔ h ∈ Λ₁ ∧ (h = 0 ∨ 1 ≤ padicValRat q' (QuaternionAlgebra.nrd h))) :
+    (∃ S : AbsShtukaInfPt (Fin 4) (AlgebraicCurve.Place (IsLocalRing.ResidueField A)
+        (modularFunctionFieldC (IsLocalRing.ResidueField A) 1))
+        (frobOnPlacesGeomLevel (IsLocalRing.ResidueField A) 1 data hKr),
+      IsCdInf v (γ : ℍ[ℚ, a, b]) q' S.toInfModification ∧ S.leg = q' ∧
+        S.moduli = RH.AbsoluteShtuka.ofGenus
+          (RH.GluedGenus.ssGenus q' (IsLocalRing.ResidueField A) 1 data hKr hlegs hw)) ∧
+    ∀ ℓ : Nat.Primes, (ℓ : ℕ) ≠ q' →
+      ∃ F : YangMills.HalfStepFamily
+          (RH.GluedGenus.ssGenus q' (IsLocalRing.ResidueField A) 1 data hKr hlegs hw).ι,
+        F.q = ℓ ∧ (∀ i j, F.count i j =
+          (RH.GluedGenus.ssGenus q' (IsLocalRing.ResidueField A) 1 data hKr hlegs hw).nbr ℓ i j) ∧ F.Ramanujan := by
+  have hΛo := hΛ₁.isOrder
+  have hconj := conjByFiniteIdele_one Λ₁ hΛo.fg hΛo.spanTop
+  have hbox := one_mem_finiteAdeleBox hΛo
+  refine cd_ss_shtuka_ramanujan hToric hComm hES hSMul hWeil hRedSmul hRedInj hRedIn hField hFrob hAlgCl hKrC hα hβ
+    hCorr hWcomm hWexch hWpos hPD q' A hA X₁ hss a b hdef Λ₁ hΛ₁ θ₁ hθ₁ hθ₁Λ 1 hbox ?_ (by rw [hconj]; exact hΛ₁) Λ₁
+    (by rw [hconj, inf_idem]) (AddSubgroup.relIndex_self _) e (by simpa only [mul_one] using he) data hKr hlegs hw
+    v hRv γ hq hγ
+  simpa using hbox
+
 end Wiring
 
 end RH.CdBalance

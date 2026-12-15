@@ -172,3 +172,6 @@
 'RH.CdBalance.cd_ss_shtuka' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CdBalance.cd_ss_shtuka_ramanujan' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CdBalance.cdSSShtuka' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CdBalance.conjByFiniteIdele_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CdBalance.one_mem_finiteAdeleBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CdBalance.cd_ss_shtuka_ramanujan_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
