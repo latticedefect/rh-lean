@@ -1,0 +1,97 @@
+frey_collapse: the Frey curve at the primes of abc
+
+triple 1 + 8 = 9  (ABC = 72, odd primes of abc: [3], conductor of E = 48)
+  p = 3 (p | C): node at x = 1, c = 1, eps = +1, Sage: split, a_p = +1, f_p = 1, Kodaira I4
+    #E_ns(F_p^k): k=1: 2 (p^k - eps^k = 2), k=2: 8 (p^k - eps^k = 8), k=3: 26 (p^k - eps^k = 26)
+    Cayley map: 2 smooth points -> 2 distinct u in F_3^x; u(P+Q) = u(P)u(Q) on all 4 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  good odd primes: p=5: a_p=-2, |a_p|/2sqrt(p)=0.447; p=7: a_p=+0, |a_p|/2sqrt(p)=0.000; p=11: a_p=-4, |a_p|/2sqrt(p)=0.603; p=13: a_p=-2, |a_p|/2sqrt(p)=0.277; p=17: a_p=+2, |a_p|/2sqrt(p)=0.243; p=19: a_p=+4, |a_p|/2sqrt(p)=0.459
+
+triple 5 + 27 = 32  (ABC = 4320, odd primes of abc: [3, 5], conductor of E = 30)
+  p = 3 (p | B): node at x = 0, c = 1, eps = +1, Sage: split, a_p = +1, f_p = 1, Kodaira I6
+    #E_ns(F_p^k): k=1: 2 (p^k - eps^k = 2), k=2: 8 (p^k - eps^k = 8), k=3: 26 (p^k - eps^k = 26)
+    Cayley map: 2 smooth points -> 2 distinct u in F_3^x; u(P+Q) = u(P)u(Q) on all 4 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  p = 5 (p | A): node at x = 0, c = 2, eps = -1, Sage: nonsplit, a_p = -1, f_p = 1, Kodaira I2
+    #E_ns(F_p^k): k=1: 6 (p^k - eps^k = 6), k=2: 24 (p^k - eps^k = 24), k=3: 126 (p^k - eps^k = 126)
+    Cayley map: 6 smooth points -> 6 distinct u in mu_6 in F_5^2; u(P+Q) = u(P)u(Q) on all 36 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  good odd primes: p=7: a_p=-4, |a_p|/2sqrt(p)=0.756; p=11: a_p=+0, |a_p|/2sqrt(p)=0.000; p=13: a_p=+2, |a_p|/2sqrt(p)=0.277; p=17: a_p=+6, |a_p|/2sqrt(p)=0.728; p=19: a_p=-4, |a_p|/2sqrt(p)=0.459; p=23: a_p=+0, |a_p|/2sqrt(p)=0.000
+
+triple 3 + 125 = 128  (ABC = 48000, odd primes of abc: [3, 5], conductor of E = 240)
+  p = 3 (p | A): node at x = 0, c = 2, eps = -1, Sage: nonsplit, a_p = -1, f_p = 1, Kodaira I2
+    #E_ns(F_p^k): k=1: 4 (p^k - eps^k = 4), k=2: 8 (p^k - eps^k = 8), k=3: 28 (p^k - eps^k = 28)
+    Cayley map: 4 smooth points -> 4 distinct u in mu_4 in F_3^2; u(P+Q) = u(P)u(Q) on all 16 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  p = 5 (p | B): node at x = 0, c = 2, eps = -1, Sage: nonsplit, a_p = -1, f_p = 1, Kodaira I6
+    #E_ns(F_p^k): k=1: 6 (p^k - eps^k = 6), k=2: 24 (p^k - eps^k = 24), k=3: 126 (p^k - eps^k = 126)
+    Cayley map: 6 smooth points -> 6 distinct u in mu_6 in F_5^2; u(P+Q) = u(P)u(Q) on all 36 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  good odd primes: p=7: a_p=+4, |a_p|/2sqrt(p)=0.756; p=11: a_p=+0, |a_p|/2sqrt(p)=0.000; p=13: a_p=+2, |a_p|/2sqrt(p)=0.277; p=17: a_p=+6, |a_p|/2sqrt(p)=0.728; p=19: a_p=+4, |a_p|/2sqrt(p)=0.459; p=23: a_p=+0, |a_p|/2sqrt(p)=0.000
+
+triple 1 + 4374 = 4375  (ABC = 19136250, odd primes of abc: [3, 5, 7], conductor of E = 3360)
+  p = 3 (p | B): node at x = 0, c = 2, eps = -1, Sage: nonsplit, a_p = -1, f_p = 1, Kodaira I14
+    #E_ns(F_p^k): k=1: 4 (p^k - eps^k = 4), k=2: 8 (p^k - eps^k = 8), k=3: 28 (p^k - eps^k = 28)
+    Cayley map: 4 smooth points -> 4 distinct u in mu_4 in F_3^2; u(P+Q) = u(P)u(Q) on all 16 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  p = 5 (p | C): node at x = 1, c = 1, eps = +1, Sage: split, a_p = +1, f_p = 1, Kodaira I8
+    #E_ns(F_p^k): k=1: 4 (p^k - eps^k = 4), k=2: 24 (p^k - eps^k = 24), k=3: 124 (p^k - eps^k = 124)
+    Cayley map: 4 smooth points -> 4 distinct u in F_5^x; u(P+Q) = u(P)u(Q) on all 16 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  p = 7 (p | C): node at x = 1, c = 1, eps = +1, Sage: split, a_p = +1, f_p = 1, Kodaira I2
+    #E_ns(F_p^k): k=1: 6 (p^k - eps^k = 6), k=2: 48 (p^k - eps^k = 48), k=3: 342 (p^k - eps^k = 342)
+    Cayley map: 6 smooth points -> 6 distinct u in F_7^x; u(P+Q) = u(P)u(Q) on all 36 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  good odd primes: p=11: a_p=-4, |a_p|/2sqrt(p)=0.603; p=13: a_p=-6, |a_p|/2sqrt(p)=0.832; p=17: a_p=+6, |a_p|/2sqrt(p)=0.728; p=19: a_p=-4, |a_p|/2sqrt(p)=0.459; p=23: a_p=-4, |a_p|/2sqrt(p)=0.417; p=29: a_p=-2, |a_p|/2sqrt(p)=0.186
+
+triple 1 + 48 = 49  (ABC = 2352, odd primes of abc: [3, 7], conductor of E = 336)
+  p = 3 (p | B): node at x = 0, c = 2, eps = -1, Sage: nonsplit, a_p = -1, f_p = 1, Kodaira I2
+    #E_ns(F_p^k): k=1: 4 (p^k - eps^k = 4), k=2: 8 (p^k - eps^k = 8), k=3: 28 (p^k - eps^k = 28)
+    Cayley map: 4 smooth points -> 4 distinct u in mu_4 in F_3^2; u(P+Q) = u(P)u(Q) on all 16 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  p = 7 (p | C): node at x = 1, c = 1, eps = +1, Sage: split, a_p = +1, f_p = 1, Kodaira I4
+    #E_ns(F_p^k): k=1: 6 (p^k - eps^k = 6), k=2: 48 (p^k - eps^k = 48), k=3: 342 (p^k - eps^k = 342)
+    Cayley map: 6 smooth points -> 6 distinct u in F_7^x; u(P+Q) = u(P)u(Q) on all 36 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  good odd primes: p=5: a_p=-2, |a_p|/2sqrt(p)=0.447; p=11: a_p=-4, |a_p|/2sqrt(p)=0.603; p=13: a_p=-2, |a_p|/2sqrt(p)=0.277; p=17: a_p=-6, |a_p|/2sqrt(p)=0.728; p=19: a_p=-4, |a_p|/2sqrt(p)=0.459; p=23: a_p=+0, |a_p|/2sqrt(p)=0.000
+
+triple 1 + 63 = 64  (ABC = 4032, odd primes of abc: [3, 7], conductor of E = 42)
+  p = 3 (p | B): node at x = 0, c = 2, eps = -1, Sage: nonsplit, a_p = -1, f_p = 1, Kodaira I4
+    #E_ns(F_p^k): k=1: 4 (p^k - eps^k = 4), k=2: 8 (p^k - eps^k = 8), k=3: 28 (p^k - eps^k = 28)
+    Cayley map: 4 smooth points -> 4 distinct u in mu_4 in F_3^2; u(P+Q) = u(P)u(Q) on all 16 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  p = 7 (p | B): node at x = 0, c = 6, eps = -1, Sage: nonsplit, a_p = -1, f_p = 1, Kodaira I2
+    #E_ns(F_p^k): k=1: 8 (p^k - eps^k = 8), k=2: 48 (p^k - eps^k = 48), k=3: 344 (p^k - eps^k = 344)
+    Cayley map: 8 smooth points -> 8 distinct u in mu_8 in F_7^2; u(P+Q) = u(P)u(Q) on all 64 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  good odd primes: p=5: a_p=-2, |a_p|/2sqrt(p)=0.447; p=11: a_p=-4, |a_p|/2sqrt(p)=0.603; p=13: a_p=+6, |a_p|/2sqrt(p)=0.832; p=17: a_p=+2, |a_p|/2sqrt(p)=0.243; p=19: a_p=-4, |a_p|/2sqrt(p)=0.459; p=23: a_p=+8, |a_p|/2sqrt(p)=0.834
+
+triple 1 + 80 = 81  (ABC = 6480, odd primes of abc: [3, 5], conductor of E = 240)
+  p = 3 (p | C): node at x = 1, c = 1, eps = +1, Sage: split, a_p = +1, f_p = 1, Kodaira I8
+    #E_ns(F_p^k): k=1: 2 (p^k - eps^k = 2), k=2: 8 (p^k - eps^k = 8), k=3: 26 (p^k - eps^k = 26)
+    Cayley map: 2 smooth points -> 2 distinct u in F_3^x; u(P+Q) = u(P)u(Q) on all 4 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  p = 5 (p | B): node at x = 0, c = 4, eps = +1, Sage: split, a_p = +1, f_p = 1, Kodaira I2
+    #E_ns(F_p^k): k=1: 4 (p^k - eps^k = 4), k=2: 24 (p^k - eps^k = 24), k=3: 124 (p^k - eps^k = 124)
+    Cayley map: 4 smooth points -> 4 distinct u in F_5^x; u(P+Q) = u(P)u(Q) on all 16 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  good odd primes: p=7: a_p=+0, |a_p|/2sqrt(p)=0.000; p=11: a_p=+4, |a_p|/2sqrt(p)=0.603; p=13: a_p=-2, |a_p|/2sqrt(p)=0.277; p=17: a_p=+2, |a_p|/2sqrt(p)=0.243; p=19: a_p=-4, |a_p|/2sqrt(p)=0.459; p=23: a_p=+0, |a_p|/2sqrt(p)=0.000
+
+triple 1 + 242 = 243  (ABC = 58806, odd primes of abc: [3, 11], conductor of E = 1056)
+  p = 3 (p | C): node at x = 1, c = 1, eps = +1, Sage: split, a_p = +1, f_p = 1, Kodaira I10
+    #E_ns(F_p^k): k=1: 2 (p^k - eps^k = 2), k=2: 8 (p^k - eps^k = 8), k=3: 26 (p^k - eps^k = 26)
+    Cayley map: 2 smooth points -> 2 distinct u in F_3^x; u(P+Q) = u(P)u(Q) on all 4 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  p = 11 (p | B): node at x = 0, c = 10, eps = -1, Sage: nonsplit, a_p = -1, f_p = 1, Kodaira I4
+    #E_ns(F_p^k): k=1: 12 (p^k - eps^k = 12), k=2: 120 (p^k - eps^k = 120), k=3: 1332 (p^k - eps^k = 1332)
+    Cayley map: 12 smooth points -> 12 distinct u in mu_12 in F_11^2; u(P+Q) = u(P)u(Q) on all 144 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  good odd primes: p=5: a_p=+2, |a_p|/2sqrt(p)=0.447; p=7: a_p=+4, |a_p|/2sqrt(p)=0.756; p=13: a_p=-2, |a_p|/2sqrt(p)=0.277; p=17: a_p=+2, |a_p|/2sqrt(p)=0.243; p=19: a_p=+4, |a_p|/2sqrt(p)=0.459; p=23: a_p=+0, |a_p|/2sqrt(p)=0.000
+
+triple 32 + 49 = 81  (ABC = 127008, odd primes of abc: [3, 7], conductor of E = 42)
+  p = 3 (p | C): node at x = 2, c = 2, eps = -1, Sage: nonsplit, a_p = -1, f_p = 1, Kodaira I8
+    #E_ns(F_p^k): k=1: 4 (p^k - eps^k = 4), k=2: 8 (p^k - eps^k = 8), k=3: 28 (p^k - eps^k = 28)
+    Cayley map: 4 smooth points -> 4 distinct u in mu_4 in F_3^2; u(P+Q) = u(P)u(Q) on all 16 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  p = 7 (p | B): node at x = 0, c = 3, eps = -1, Sage: nonsplit, a_p = -1, f_p = 1, Kodaira I4
+    #E_ns(F_p^k): k=1: 8 (p^k - eps^k = 8), k=2: 48 (p^k - eps^k = 48), k=3: 344 (p^k - eps^k = 344)
+    Cayley map: 8 smooth points -> 8 distinct u in mu_8 in F_7^2; u(P+Q) = u(P)u(Q) on all 64 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  good odd primes: p=5: a_p=-2, |a_p|/2sqrt(p)=0.447; p=11: a_p=-4, |a_p|/2sqrt(p)=0.603; p=13: a_p=+6, |a_p|/2sqrt(p)=0.832; p=17: a_p=+2, |a_p|/2sqrt(p)=0.243; p=19: a_p=-4, |a_p|/2sqrt(p)=0.459; p=23: a_p=+8, |a_p|/2sqrt(p)=0.834
+
+triple 2 + 6436341 = 6436343  (ABC = 82852996681926, odd primes of abc: [3, 23, 109], conductor of E = 240672)
+  p = 3 (p | B): node at x = 0, c = 1, eps = +1, Sage: split, a_p = +1, f_p = 1, Kodaira I20
+    #E_ns(F_p^k): k=1: 2 (p^k - eps^k = 2), k=2: 8 (p^k - eps^k = 8), k=3: 26 (p^k - eps^k = 26)
+    Cayley map: 2 smooth points -> 2 distinct u in F_3^x; u(P+Q) = u(P)u(Q) on all 4 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  p = 23 (p | C): node at x = 2, c = 2, eps = +1, Sage: split, a_p = +1, f_p = 1, Kodaira I10
+    #E_ns(F_p^k): k=1: 22 (p^k - eps^k = 22), k=2: 528 (p^k - eps^k = 528), k=3: 12166 (p^k - eps^k = 12166)
+    Cayley map: 22 smooth points -> 22 distinct u in F_23^x; u(P+Q) = u(P)u(Q) on all 484 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  p = 109 (p | B): node at x = 0, c = 107, eps = -1, Sage: nonsplit, a_p = -1, f_p = 1, Kodaira I2
+    #E_ns(F_p^k): k=1: 110 (p^k - eps^k = 110), k=2: 11880 (p^k - eps^k = 11880), k=3: 1295030 (p^k - eps^k = 1295030)
+    Cayley map: 110 smooth points -> 110 distinct u in mu_110 in F_109^2; u(P+Q) = u(P)u(Q) on all 12100 pairs: True; u(-P) = 1/u(P): True; x = 4c/(u + 1/u - 2): True
+  good odd primes: p=5: a_p=+2, |a_p|/2sqrt(p)=0.447; p=7: a_p=+0, |a_p|/2sqrt(p)=0.000; p=11: a_p=+0, |a_p|/2sqrt(p)=0.000; p=13: a_p=-6, |a_p|/2sqrt(p)=0.832; p=17: a_p=+6, |a_p|/2sqrt(p)=0.728; p=19: a_p=+0, |a_p|/2sqrt(p)=0.000
+
+failures: 0
+wall time: 5.0 s
