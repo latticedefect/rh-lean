@@ -11,13 +11,15 @@ The Lean is in the tree at `Vendor/Whole/Dec14/FreyStitch/`, namespace `RH.FreyS
 - `LevelTwo.lean`: 6 theorems;
 - `TateModule.lean`: 11 theorems;
 - `FrobeniusTrace.lean`: 18 theorems;
-- `SpinCircle.lean`: 17 theorems.
+- `SpinCircle.lean`: 17 theorems;
+- `LAdicTrace.lean`: 12 theorems.
 
-All 130 are on the standard axioms (`Axioms.lean`, `axioms.out`). They are built on:
+All 142 are on the standard axioms (`Axioms.lean`, `axioms.out`). They are built on:
 - the FLT tree's `FreyPackage.freyCurve`, `WeierstrassCurve.legendreCurve` and `WeierstrassCurve.hasseInvariant`
   (`Vendor/FLT/Definitions/`);
 - `RH.AbcRow` (OpenAI's abc, `../abc_row/`);
-- P2M's `WeilConjectures.hasse_elliptic_curve` (`Vendor/P2M`) and `RH.LucasDiophantine`.
+- P2M's `WeilConjectures.hasse_elliptic_curve` (`Vendor/P2M`) and `RH.LucasDiophantine`;
+- `WeilPos.frobenius_charPoly` (`Vendor/Whole/Nov07/WeilPositivity/HasseElliptic.lean`).
 
 ## What the record had, read before writing
 
@@ -257,13 +259,9 @@ only. Proved here, the two pieces reachable without it:
 So the characteristic polynomial of Frobenius on `E[ℓ]` and `x² − a_p x + p` agree, mod `ℓ`, on whether `1` is a root.
 For the Frey curve they agree mod `2` entirely.
 
-**Still missing for the full formula:**
-- `1 − φ` onto, with kernel `E(𝔽_p)`;
-- the separable degree;
-- the additivity of duals.
-
-With them, the FLT tree's `charPoly_of_dualIsogenyExistence` gives `φ² − a_p φ + p = 0`. From that, `tr = a_p` and
-`det = p` on every `E[ℓⁿ]` with `φ` not scalar.
+The quadratic relation `φ² − tφ + p = 0` was already in the record (`WeilPos.frobenius_charPoly`, with `t` the FLT
+degree trace); `LAdicTrace.lean` below reads it on `E[n]`. What is still missing for `tr = a_p` is one input,
+`#Fix(φ) = d(1 − φ)` (the separable degree of `1 − φ`).
 
 **Missing for the Frey curve over `ℚ`:** identifying `Frob_p ∈ Gal(ℚ̄/ℚ)` on `E[ℓⁿ](ℚ̄)` with Frobenius on the reduction.
 - The FLT tree has reduction onto the `ℓ`-torsion (`exists_reduceHom_eq_of_nsmul_eq_zero_of_natCast_ne_zero`), and both
@@ -310,8 +308,38 @@ other types than the FLT tree's constants of the same names.
 - the record's Lucas side: `lucasV_vacuum`, `lucasV_rotation`, `lucas_norm`, the Frobenius algebra `ℤ[ω]` and Eichler's
   index.
 
-**Still not built:** the `ℓ`-adic side. The counts at every level are proved, but `tr ρ_ℓ(Frob) = a_p` on `T_ℓ` still
-needs the three isogeny facts above.
+The `ℓ`-adic side is the next section.
+
+## The trace of Frobenius on `E[n]` (`LAdicTrace.lean`; Tom: "build the l adic trace", "Yes, wire it")
+
+**What the record had.** `WeilPos.frobenius_charPoly` (intake `plans_2026-11-07/weil_positivity/HasseElliptic.lean`,
+moved into the tree at `Vendor/Whole/Nov07/WeilPositivity/` by another session): for an elliptic `W` over a finite field
+with `q` elements and `k` algebraically closed, the `q`-power Frobenius `π` on `W(k)` satisfies `π² − tπ + q = 0`, with
+`t = d(1 + π) − 1 − q` and `d` the FLT tree's characteristic-free `x`-degree. Searched before writing: P2M's
+`Pic0.trace_pow_torsion_eq_of_pushforwardAlong` (intake fetch, proved; its 2,112-file closure is not compiled); the FLT
+tree's Eichler–Shimura on `Pic⁰` (modular curve only) and its isogeny degrees (`CharZero` only).
+
+**Proved** (`RH.FreyStitch`):
+
+| theorem | statement |
+|---|---|
+| `sq_sub_trace_add_det` | Cayley–Hamilton in rank two: `f² − tr(f) f + det(f) = 0` |
+| `trace_det_of_quadratic` | `f² − tf + q = 0` and a cyclic vector `v` (`v`, `f v` independent) give `tr f = t`, `det f = q` |
+| `exists_linearIndependent_pair` | over a field, a non-scalar endomorphism in rank two has a cyclic vector |
+| `frobenius_smul_eq` | the FLT tree's action of `frobeniusAlgEquivOfAlgebraic` on `W(k)` is `WeilPos.frobeniusPoint` |
+| `frobenius_quadratic_torsion` | `π² − tπ + p = 0` on `E[n]`, as a `ℤ/n`-linear map (the FLT tree's `galoisRepModuleEnd`) |
+| **`trace_det_frobenius_torsion`** | **with a cyclic vector on `E[n]`, `(n : k) ≠ 0`: the FLT tree's `galoisTrace` is `t` and the determinant is `p`, in `ℤ/n`** |
+| `trace_det_frobenius_prime` | at a prime `ℓ ≠ p` where Frobenius on `E[ℓ]` is not scalar: trace `t`, det `p` in `𝔽_ℓ` |
+| `natCard_fixed_frobeniusPoint` | `#{P ∈ W(k) | πP = P} = #W(𝔽_p)` |
+| `frobeniusTrace_eq_traceOfFrobenius` | `#Fix(π) = d(1 − π)` ⇒ `t = p + 1 − #W(𝔽_p)`, the FLT tree's `traceOfFrobenius` |
+| `freyAB_trace_det_torsion` | the Frey curve mod `p`: trace `t_p`, det `p` on `E_{A,B}[n]` |
+| **`freyAB_galoisTrace_eq_apOfModel`** | **with the input `#Fix(π) = d(1 − π)`: `tr(Frob_p \| E_{A,B}[n]) = a_p(E_{A,B})` in `ℤ/n`** |
+
+**Still missing:**
+- `#Fix(π) = d(1 − π)`, the separable degree of `1 − π` in the FLT tree's `x`-degree;
+- the scalar case: where Frobenius is a scalar on `E[n]` (for the Frey curve, `n = 2`), Cayley–Hamilton gives nothing;
+  `freyAB_trace_mod_two` covers `n = 2` directly;
+- `Frob_p ∈ Gal(ℚ̄/ℚ)` on `E_{A,B}[n](ℚ̄)` through reduction (the trace-of-Frobenius section above).
 
 ## Only stated (hypotheses in the record)
 

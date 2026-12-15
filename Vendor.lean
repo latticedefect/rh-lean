@@ -3344,6 +3344,7 @@ import Vendor.Whole.Dec14.FreyStitch.Deuring
 import Vendor.Whole.Dec14.FreyStitch.FreyModularity
 import Vendor.Whole.Dec14.FreyStitch.FreyStitch
 import Vendor.Whole.Dec14.FreyStitch.FrobeniusTrace
+import Vendor.Whole.Dec14.FreyStitch.LAdicTrace
 import Vendor.Whole.Dec14.FreyStitch.LevelTwo
 import Vendor.Whole.Dec14.FreyStitch.SpinCircle
 import Vendor.Whole.Dec14.FreyStitch.TateModule
@@ -3423,6 +3424,7 @@ import Vendor.Whole.Nov07.MaximalLam0
 import Vendor.Whole.Nov07.MonsterFlip
 import Vendor.Whole.Nov07.RealisationNoGo
 import Vendor.Whole.Nov07.RungTwo
+import Vendor.Whole.Nov07.WeilPositivity.HasseElliptic
 import Vendor.Whole.Nov08.Cutoff
 import Vendor.Whole.Nov08.Divisors
 import Vendor.Whole.Nov08.Doubling
