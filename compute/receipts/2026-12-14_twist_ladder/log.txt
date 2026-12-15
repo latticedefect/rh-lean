@@ -1,0 +1,124 @@
+====================================================================================================
+(A) the twist at n = 3..8: models, trace bit, DU, Walsh spectrum by direct summation
+====================================================================================================
+n=3  R=3 (X^3 + R(X) primitive: True)  trace = bit 0: True/True
+      DU = 2   (count distribution over (a!=0, b): {0: 28, 2: 28})
+      K(a) counts over a in F_q: [(-4, 1), (0, 4), (4, 3)]   (= Lean spectrum_3: True)
+      W(u,v), u != 0, direct: [(-4, 7), (0, 28), (4, 21)]   (= (q-1) x K counts: True; W(u,v) = K(uv) for all: True)
+      max|W| = 4   2^((n+1)/2) = 4.0000   2*2^(n/2) = 5.6569   1 + 2*2^(n/2) = 6.6569   almost bent: True
+      nonlinearity 2^(n-1) - max|W|/2 = 2   (K-1)^2 <= 4q for all a: True   sum K = 8   sum K^2 = 64 (q^2 = 64)
+n=4  R=3 (X^4 + R(X) primitive: True)  trace = bit 3: True/True
+      DU = 4   (count distribution over (a!=0, b): {0: 135, 2: 90, 4: 15})
+      K(a) counts over a in F_q: [(-4, 4), (0, 6), (4, 4), (8, 2)]   (= Lean spectrum_4: True)
+      W(u,v), u != 0, direct: [(-4, 60), (0, 90), (4, 60), (8, 30)]   (= (q-1) x K counts: True; W(u,v) = K(uv) for all: True)
+      max|W| = 8   2^((n+1)/2) = 5.6569   2*2^(n/2) = 8.0000   1 + 2*2^(n/2) = 9.0000   almost bent: False
+      nonlinearity 2^(n-1) - max|W|/2 = 4   (K-1)^2 <= 4q for all a: True   sum K = 16   sum K^2 = 256 (q^2 = 256)
+n=5  R=9 (X^5 + R(X) primitive: True)  trace = bit 0: True/True
+      DU = 2   (count distribution over (a!=0, b): {0: 496, 2: 496})
+      K(a) counts over a in F_q: [(-8, 5), (-4, 5), (0, 6), (4, 10), (8, 5), (12, 1)]   (= Lean spectrum_5: True)
+      W(u,v), u != 0, direct: [(-8, 155), (-4, 155), (0, 186), (4, 310), (8, 155), (12, 31)]   (= (q-1) x K counts: True; W(u,v) = K(uv) for all: True)
+      max|W| = 12   2^((n+1)/2) = 8.0000   2*2^(n/2) = 11.3137   1 + 2*2^(n/2) = 12.3137   almost bent: False
+      nonlinearity 2^(n-1) - max|W|/2 = 10   (K-1)^2 <= 4q for all a: True   sum K = 32   sum K^2 = 1024 (q^2 = 1024)
+n=6  R=3 (X^6 + R(X) primitive: True)  trace = bit 5: True/True
+      DU = 4   (count distribution over (a!=0, b): {0: 2079, 2: 1890, 4: 63})
+      K(a) counts over a in F_q: [(-12, 6), (-8, 7), (-4, 12), (0, 13), (4, 6), (8, 9), (12, 8), (16, 3)]   (= Lean spectrum_6: True)
+      W(u,v), u != 0, direct: [(-12, 378), (-8, 441), (-4, 756), (0, 819), (4, 378), (8, 567), (12, 504), (16, 189)]   (= (q-1) x K counts: True; W(u,v) = K(uv) for all: True)
+      max|W| = 16   2^((n+1)/2) = 11.3137   2*2^(n/2) = 16.0000   1 + 2*2^(n/2) = 17.0000   almost bent: False
+      nonlinearity 2^(n-1) - max|W|/2 = 24   (K-1)^2 <= 4q for all a: True   sum K = 64   sum K^2 = 4096 (q^2 = 4096)
+n=7  R=3 (X^7 + R(X) primitive: True)  trace = bit 0: True/True
+      DU = 2   (count distribution over (a!=0, b): {0: 8128, 2: 8128})
+      K(a) counts over a in F_q: [(-20, 7), (-16, 7), (-12, 8), (-8, 21), (-4, 7), (0, 15), (4, 21), (8, 7), (12, 14), (16, 14), (20, 7)]   (= Lean spectrum_7: True)
+      W(u,v), u != 0, direct: [(-20, 889), (-16, 889), (-12, 1016), (-8, 2667), (-4, 889), (0, 1905), (4, 2667), (8, 889), (12, 1778), (16, 1778), (20, 889)]   (= (q-1) x K counts: True; W(u,v) = K(uv) for all: True)
+      max|W| = 20   2^((n+1)/2) = 16.0000   2*2^(n/2) = 22.6274   1 + 2*2^(n/2) = 23.6274   almost bent: False
+      nonlinearity 2^(n-1) - max|W|/2 = 54   (K-1)^2 <= 4q for all a: True   sum K = 128   sum K^2 = 16384 (q^2 = 16384)
+n=8  R=29 (X^8 + R(X) primitive: True)  trace = bit 5: True/True
+      DU = 4   (count distribution over (a!=0, b): {0: 32895, 2: 32130, 4: 255})
+      K(a) counts over a in F_q: [(-28, 8), (-24, 16), (-20, 8), (-16, 18), (-12, 24), (-8, 16), (-4, 32), (0, 17), (4, 16), (8, 20), (12, 16), (16, 16), (20, 16), (24, 20), (28, 8), (32, 5)]   (= Lean spectrum_8: True)
+      W(u,v), u != 0, direct: [(-28, 2040), (-24, 4080), (-20, 2040), (-16, 4590), (-12, 6120), (-8, 4080), (-4, 8160), (0, 4335), (4, 4080), (8, 5100), (12, 4080), (16, 4080), (20, 4080), (24, 5100), (28, 2040), (32, 1275)]   (= (q-1) x K counts: True; W(u,v) = K(uv) for all: True)
+      max|W| = 32   2^((n+1)/2) = 22.6274   2*2^(n/2) = 32.0000   1 + 2*2^(n/2) = 33.0000   almost bent: False
+      nonlinearity 2^(n-1) - max|W|/2 = 112   (K-1)^2 <= 4q for all a: True   sum K = 256   sum K^2 = 65536 (q^2 = 65536)
+
+====================================================================================================
+(B) #E_a(F_q), E_a: y^2 + xy = x^3 + a, against q + K(a)
+====================================================================================================
+n=3  Sage cardinality, a != 0: #E_a = q + K(a) for all 7: True; t = q + 1 - #E = 1 - K(a): True; Hasse: True
+      brute force: all 8 a (a = 0 included): match;  traces t over a != 0: {-3: 3, 1: 3, 5: 1}
+n=4  Sage cardinality, a != 0: #E_a = q + K(a) for all 15: True; t = q + 1 - #E = 1 - K(a): True; Hasse: True
+      brute force: all 16 a (a = 0 included): match;  traces t over a != 0: {-7: 2, -3: 4, 1: 5, 5: 4}
+n=5  Sage cardinality, a != 0: #E_a = q + K(a) for all 31: True; t = q + 1 - #E = 1 - K(a): True; Hasse: True
+      brute force: all 32 a (a = 0 included): match;  traces t over a != 0: {-11: 1, -7: 5, -3: 10, 1: 5, 5: 5, 9: 5}
+n=6  Sage cardinality, a != 0: #E_a = q + K(a) for all 63: True; t = q + 1 - #E = 1 - K(a): True; Hasse: True
+      brute force: all 64 a (a = 0 included): match;  traces t over a != 0: {-15: 3, -11: 8, -7: 9, -3: 6, 1: 12, 5: 12, 9: 7, 13: 6}
+n=7  Sage cardinality, a != 0: #E_a = q + K(a) for all 127: True; t = q + 1 - #E = 1 - K(a): True; Hasse: True
+      brute force: -;  traces t over a != 0: {-19: 7, -15: 14, -11: 14, -7: 7, -3: 21, 1: 14, 5: 7, 9: 21, 13: 8, 17: 7, 21: 7}
+n=8  Sage cardinality, a != 0: #E_a = q + K(a) for all 255: True; t = q + 1 - #E = 1 - K(a): True; Hasse: True
+      brute force: -;  traces t over a != 0: {-31: 5, -27: 8, -23: 20, -19: 16, -15: 16, -11: 16, -7: 20, -3: 16, 1: 16, 5: 32, 9: 16, 13: 24, 17: 18, 21: 8, 25: 16, 29: 8}
+
+====================================================================================================
+(C) the Lucas tower n = 3 -> 3k, k = 1..4; the trace tower
+====================================================================================================
+k=1  F_{2^3} = F_2[X]/(X^3 + R), R=3; F_8 -> F_{2^3}: alpha^j -> beta^(1 j), table [0, 1, 2, 3, 4, 5, 6, 7]; ring map: True True
+      a=0  K_8(a)=  0  K_{8^1}(a)=     0  1 - V_1(1 - K_8(a), 8)=     0  ok
+      a=1  K_8(a)= -4  K_{8^1}(a)=    -4  1 - V_1(1 - K_8(a), 8)=    -4  ok
+      a=2  K_8(a)=  0  K_{8^1}(a)=     0  1 - V_1(1 - K_8(a), 8)=     0  ok
+      a=3  K_8(a)=  4  K_{8^1}(a)=     4  1 - V_1(1 - K_8(a), 8)=     4  ok
+      a=4  K_8(a)=  0  K_{8^1}(a)=     0  1 - V_1(1 - K_8(a), 8)=     0  ok
+      a=5  K_8(a)=  4  K_{8^1}(a)=     4  1 - V_1(1 - K_8(a), 8)=     4  ok
+      a=6  K_8(a)=  0  K_{8^1}(a)=     0  1 - V_1(1 - K_8(a), 8)=     0  ok
+      a=7  K_8(a)=  4  K_{8^1}(a)=     4  1 - V_1(1 - K_8(a), 8)=     4  ok
+k=2  F_{2^6} = F_2[X]/(X^6 + R), R=3; F_8 -> F_{2^6}: alpha^j -> beta^(27 j), table [0, 1, 14, 15, 23, 22, 25, 24]; ring map: True True
+      a=0  K_8(a)=  0  K_{8^2}(a)=     0  1 - V_2(1 - K_8(a), 8)=    16  (a = 0: singular cubic)
+      a=1  K_8(a)= -4  K_{8^2}(a)=    -8  1 - V_2(1 - K_8(a), 8)=    -8  ok
+      a=2  K_8(a)=  0  K_{8^2}(a)=    16  1 - V_2(1 - K_8(a), 8)=    16  ok
+      a=3  K_8(a)=  4  K_{8^2}(a)=     8  1 - V_2(1 - K_8(a), 8)=     8  ok
+      a=4  K_8(a)=  0  K_{8^2}(a)=    16  1 - V_2(1 - K_8(a), 8)=    16  ok
+      a=5  K_8(a)=  4  K_{8^2}(a)=     8  1 - V_2(1 - K_8(a), 8)=     8  ok
+      a=6  K_8(a)=  0  K_{8^2}(a)=    16  1 - V_2(1 - K_8(a), 8)=    16  ok
+      a=7  K_8(a)=  4  K_{8^2}(a)=     8  1 - V_2(1 - K_8(a), 8)=     8  ok
+k=3  F_{2^9} = F_2[X]/(X^9 + R), R=33; F_8 -> F_{2^9}: alpha^j -> beta^(219 j), table [0, 1, 238, 239, 380, 381, 402, 403]; ring map: True True
+      a=0  K_8(a)=  0  K_{8^3}(a)=     0  1 - V_3(1 - K_8(a), 8)=    24  (a = 0: singular cubic)
+      a=1  K_8(a)= -4  K_{8^3}(a)=    -4  1 - V_3(1 - K_8(a), 8)=    -4  ok
+      a=2  K_8(a)=  0  K_{8^3}(a)=    24  1 - V_3(1 - K_8(a), 8)=    24  ok
+      a=3  K_8(a)=  4  K_{8^3}(a)=   -44  1 - V_3(1 - K_8(a), 8)=   -44  ok
+      a=4  K_8(a)=  0  K_{8^3}(a)=    24  1 - V_3(1 - K_8(a), 8)=    24  ok
+      a=5  K_8(a)=  4  K_{8^3}(a)=   -44  1 - V_3(1 - K_8(a), 8)=   -44  ok
+      a=6  K_8(a)=  0  K_{8^3}(a)=    24  1 - V_3(1 - K_8(a), 8)=    24  ok
+      a=7  K_8(a)=  4  K_{8^3}(a)=   -44  1 - V_3(1 - K_8(a), 8)=   -44  ok
+k=4  F_{2^12} = F_2[X]/(X^12 + R), R=83; F_8 -> F_{2^12}: alpha^j -> beta^(585 j), table [0, 1, 937, 936, 1198, 1199, 1799, 1798]; ring map: True True
+      a=0  K_8(a)=  0  K_{8^4}(a)=     0  1 - V_4(1 - K_8(a), 8)=   -96  (a = 0: singular cubic)
+      a=1  K_8(a)= -4  K_{8^4}(a)=    48  1 - V_4(1 - K_8(a), 8)=    48  ok
+      a=2  K_8(a)=  0  K_{8^4}(a)=   -96  1 - V_4(1 - K_8(a), 8)=   -96  ok
+      a=3  K_8(a)=  4  K_{8^4}(a)=    80  1 - V_4(1 - K_8(a), 8)=    80  ok
+      a=4  K_8(a)=  0  K_{8^4}(a)=   -96  1 - V_4(1 - K_8(a), 8)=   -96  ok
+      a=5  K_8(a)=  4  K_{8^4}(a)=    80  1 - V_4(1 - K_8(a), 8)=    80  ok
+      a=6  K_8(a)=  0  K_{8^4}(a)=   -96  1 - V_4(1 - K_8(a), 8)=   -96  ok
+      a=7  K_8(a)=  4  K_{8^4}(a)=    80  1 - V_4(1 - K_8(a), 8)=    80  ok
+Lucas tower holds for every a != 0, k = 1..4: True
+angle form K_k = 1 - 2 q^(k/2) cos(k theta), theta = arccos((1 - K_1)/(2 sqrt 8)): checked to 1e-9 for a != 0
+trace tower n=3 k=2 (all 64 x): Tr_6 = Tr_3 o Tr_rel: True; Tr_rel lands in F_{2^3}: True
+trace tower n=3 k=3 (all 512 x): Tr_9 = Tr_3 o Tr_rel: True; Tr_rel lands in F_{2^3}: True
+trace tower n=4 k=2 (all 256 x): Tr_8 = Tr_4 o Tr_rel: True; Tr_rel lands in F_{2^4}: True
+trace tower n=2 k=3 (all 64 x): Tr_6 = Tr_2 o Tr_rel: True; Tr_rel lands in F_{2^2}: True
+
+====================================================================================================
+(D) Turyn one level up: RM(2,5) and its inversion twist on F_32
+====================================================================================================
+C = RM(2,5) on bit vectors z in F_2^5 = F_32 (model X^5 + X^3 + 1): [32, 16], same code as Sage's RM(2,5) up to coordinate order: weight distribution [1, 0, 0, 0, 0, 0, 0, 0, 620, 0, 0, 0, 13888, 0, 0, 0, 36518, 0, 0, 0, 13888, 0, 0, 0, 620, 0, 0, 0, 0, 0, 0, 0, 1] / Sage [1, 0, 0, 0, 0, 0, 0, 0, 620, 0, 0, 0, 13888, 0, 0, 0, 36518, 0, 0, 0, 13888, 0, 0, 0, 620, 0, 0, 0, 0, 0, 0, 0, 1]
+pi(C) = {c o pi}: [32, 16], self-dual True; C cap pi(C) has dimension 1, weights [0, 32]
+T (twisted, x in pi(C)): [96, 48], self-dual True, doubly even True
+   Sage minimum_distance() (GAP method): did not finish within 300 s; stopped
+   two disjoint information sets, every message of weight <= 8 on each (42.0 s): every codeword of weight <= 17 is found.
+   found, weight: count (exact for weight <= 17): [(16, 10230)]
+   => minimum weight = 16 exactly, with exactly 10230 words of that weight
+   + 400 random information sets, messages of weight <= 2 (0.2 s): distinct low-weight words seen (lower bounds on the counts): [(16, 10230)]
+control (untwisted, x in C): [96, 48], self-dual True, doubly even True
+   Sage minimum_distance() (GAP method): did not finish within 300 s; stopped
+   two disjoint information sets, every message of weight <= 4 on each (0.1 s): every codeword of weight <= 9 is found.
+   found, weight: count (exact for weight <= 9): [(8, 1860), (12, 11520), (16, 53586)]
+   => minimum weight = 8 exactly, with exactly 1860 words of that weight
+   + 50 random information sets, messages of weight <= 2 (0.0 s): distinct low-weight words seen (lower bounds on the counts): [(8, 1860), (12, 11520), (16, 53586)]
+note: the control is C x C x C (a + x, b + x range over C, and a + b + x = (a + x) + (b + x) + x), so its minimum weight is d(C) = 8
+extremal bound at length 96 (doubly-even self-dual): d <= 4*floor(96/24) + 4 = 20; not claimed
+
+STOP conditions hit: 0
+wall time 643.4 s
