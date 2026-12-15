@@ -1,11 +1,13 @@
 import Vendor.Whole.Dec14.MixedEichlerShimura.CharZeroModel
 import Vendor.FLT.Definitions.Def_ModularCurve_HeckeOperator
 import Vendor.FLT.Definitions.Def_ModularCurve_PhiGen
+import Vendor.FLT.Theorems.Thm_ModularCurve_ModularPolynomialData_irreducible_map_ratFunc_of_natCast_ne_zero
+import Vendor.FLT.Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
 
 /-!
 # Piece (b), skeleton: FLT's `T_ℓ` of the place `j = a` is the sum over the roots of `Φ_ℓ`
 
-Intake skeleton (Tom: "Yes, do (b)"): steps 1–2 proved, steps 3–6 named with `sorry`, filled one at a time and then moved
+Intake skeleton (Tom: "Yes, do (b)"): steps 1–4 proved, steps 5–6 named with `sorry`, filled one at a time and then moved
 into the tree. On the characteristic-`0` `j`-line `F = laurentBaseChange L (modularFunctionFieldFull 1)`, with
 `F' = …(modularFunctionFieldFull ℓ)`, `α : F → F'` the inclusion and `β : F → F'` the map `q ↦ q^ℓ`, FLT's `T_ℓ` is
 `heckeDivBar = α_* ∘ β^*`.
@@ -244,6 +246,43 @@ theorem ord_placeOfPoint_algebraMap (g : K[X]) (hg : g ≠ 0) (b : K) :
 
 end RatFuncPlacesClassify
 
+/-! ## Step 3, general: the norm of `y − c` from the minimal polynomial of a generator -/
+
+section NormOfGenerator
+
+variable {F E : Type*} [Field F] [Field E] [Algebra F E]
+
+/-- If `y` generates `E` over `F` and is a root of the monic irreducible `μ`, then `Norm(y − c) = (−1)^deg μ · μ(c)`. -/
+theorem norm_sub_algebraMap_of_adjoin_eq_top (y : E) (μ : F[X]) (hirr : Irreducible μ) (hmon : μ.Monic)
+    (hroot : aeval y μ = 0) (hgen : IntermediateField.adjoin F {y} = ⊤) (c : F) :
+    Algebra.norm F (y - algebraMap F E c) = (-1) ^ μ.natDegree * μ.eval c := by
+  have hmin : μ = minpoly F y := minpoly.eq_of_irreducible_of_monic hirr hroot hmon
+  have hy : IsIntegral F y := ⟨μ, hmon, by rwa [aeval_def] at hroot⟩
+  have hx : IsIntegral F (y - algebraMap F E c) := hy.sub isIntegral_algebraMap
+  have hgen' : IntermediateField.adjoin F {y - algebraMap F E c} = ⊤ := by
+    rw [eq_top_iff, ← hgen, IntermediateField.adjoin_simple_le_iff]
+    have h := add_mem (IntermediateField.mem_adjoin_simple_self F (y - algebraMap F E c))
+      (IntermediateField.algebraMap_mem (IntermediateField.adjoin F {y - algebraMap F E c}) c)
+    rwa [sub_add_cancel] at h
+  have htop : Algebra.adjoin F {y - algebraMap F E c} = ⊤ := by
+    rw [← IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic hx.isAlgebraic, hgen',
+      IntermediateField.top_toSubalgebra]
+  have h := Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly (PowerBasis.ofAdjoinEqTop hx htop)
+  rw [PowerBasis.ofAdjoinEqTop_gen, PowerBasis.ofAdjoinEqTop_dim, minpoly.sub_algebraMap, ← hmin] at h
+  rw [h, natDegree_comp, natDegree_X_add_C, mul_one, coeff_zero_eq_eval_zero, eval_comp, eval_add, eval_X, eval_C,
+    zero_add]
+
+end NormOfGenerator
+
+/-- `ψ(p) = p + 1` for a prime `p`. -/
+theorem dedekindPsi_of_prime {p : ℕ} (hp : p.Prime) : dedekindPsi p = p + 1 := by
+  have h := dedekindPsi_prime_pow p 1 hp one_ne_zero
+  rwa [pow_one, Nat.sub_self, pow_zero] at h
+
+/-- Two ring maps out of `ℤ[X]` agreeing on `X` are equal. -/
+theorem ringHom_ext_intPoly {S : Type*} [Ring S] {f g : ℤ[X] →+* S} (h : f X = g X) : f = g :=
+  Polynomial.ringHom_ext (fun a => RingHom.congr_fun (RingHom.ext_int (f.comp C) (g.comp C)) a) h
+
 /-! ## Steps 3–6 at level `1` -/
 
 section LevelOne
@@ -257,12 +296,141 @@ def phiAt (a : L) : L[X] := (data.Φ.map (mapRingHom (Int.castRingHom L))).eval 
 /-- `Φ_ℓ(a, Y)`: the modular polynomial with its first variable set to `a`, a polynomial in `Y` over `L`. -/
 def phiFibre (a : L) : L[X] := data.Φ.map (eval₂RingHom (Int.castRingHom L) a)
 
+/-- `Φ_ℓ(j, Y)`: the modular polynomial over the characteristic-`0` `j`-line, a polynomial in `Y`. -/
+def phiJ : (laurentBaseChange L (modularFunctionFieldFull 1))[X] :=
+  data.Φ.map (eval₂RingHom (Int.castRingHom _) (jBar L))
+
+theorem phiJ_monic : (phiJ L data).Monic := data.monic.map _
+
+theorem natDegree_phiJ : (phiJ L data).natDegree = ℓ + 1 := by
+  rw [phiJ, data.monic.natDegree_map, data.natDegree_eq, dedekindPsi_of_prime Fact.out]
+
+/-- The `j`-line as `L(X)`, with `X ↦ j`. -/
+def jLineRatFunc : RatFunc L ≃ₐ[L] laurentBaseChange L (modularFunctionFieldFull 1) :=
+  (ratFuncEquivCharLOneC L).trans (jLineEquiv L).symm
+
+theorem jLineRatFunc_X : jLineRatFunc L RatFunc.X = jBar L := by
+  rw [jLineRatFunc, AlgEquiv.trans_apply, ratFuncEquivCharLOneC_X, ← jLineEquiv_jBar, AlgEquiv.symm_apply_apply]
+
+/-- `Φ_ℓ(j, Y)` is irreducible over the `j`-line (FLT's `irreducible_map_ratFunc_of_natCast_ne_zero`, moved along
+`L(X) ≅ L(j)`). -/
+theorem phiJ_irreducible : Irreducible (phiJ L data) := by
+  haveI := algebraRat.charZero L
+  have hFLT := ModularPolynomialData.irreducible_map_ratFunc_of_natCast_ne_zero L ℓ data
+    (Nat.cast_ne_zero.2 (NeZero.ne ℓ))
+  have hmap : phiJ L data = ((data.Φ.map (mapRingHom (Int.castRingHom L))).map
+      (algebraMap L[X] (RatFunc L))).map ((jLineRatFunc L).toRingEquiv : RatFunc L →+* _) := by
+    rw [Polynomial.map_map, Polynomial.map_map, phiJ]
+    congr 1
+    apply ringHom_ext_intPoly
+    simp [jLineRatFunc_X]
+  rw [hmap]
+  exact (MulEquiv.irreducible_iff (Polynomial.mapEquiv (jLineRatFunc L).toRingEquiv)).2 hFLT
+
+/-- `Φ_ℓ(j, j(q^ℓ)) = 0`: `β j` is a root of `Φ_ℓ(j, Y)` over `α` (FLT's `ModularPolynomialData.eval_eq_zero`). -/
+theorem eval₂_betaJ_phiJ :
+    (phiJ L data).eval₂ (heckeAlphaBar L 1 ℓ : _ →+* _) (heckeBetaBar L 1 ℓ (jBar L)) = 0 := by
+  set E := laurentBaseChange L (modularFunctionFieldFull (1 * ℓ))
+  have h1 : (E.val : E →+* LaurentSeries L).comp ((heckeAlphaBar L 1 ℓ : _ →+* E).comp
+      (eval₂RingHom (Int.castRingHom _) (jBar L))) = (coeffEmb L).comp evalAtJ := by
+    apply ringHom_ext_intPoly
+    rw [RingHom.comp_apply, RingHom.comp_apply, RingHom.comp_apply, coe_eval₂RingHom, eval₂_X, evalAtJ_X]
+    show ((heckeAlphaBar L 1 ℓ (jBar L)) : LaurentSeries L) = coeffEmb L jq
+    rw [coe_heckeAlphaBar]
+  have h2 : (E.val : E →+* LaurentSeries L) (heckeBetaBar L 1 ℓ (jBar L)) = coeffEmb L (jqN ℓ) := by
+    show qExpand L ℓ (coeffEmb L jq) = coeffEmb L (qExpand ℚ ℓ jq)
+    rw [coeffEmb, coeffMap_qExpand]
+  have h := congrArg (coeffEmb L) data.eval_eq_zero
+  rw [hom_eval₂, map_zero, ← h1, ← h2, ← hom_eval₂] at h
+  rw [phiJ, eval₂_map]
+  exact (E.val : E →+* LaurentSeries L).injective (h.trans (map_zero _).symm)
+
+/-- `E = F(β j)`: the level-`ℓ` field is generated over the `j`-line by `j(q^ℓ)`. -/
+theorem adjoin_betaJ_eq_top :
+    (letI := algebraAlong (heckeAlphaBar L 1 ℓ);
+      IntermediateField.adjoin (laurentBaseChange L (modularFunctionFieldFull 1))
+        {heckeBetaBar L 1 ℓ (jBar L)}) = ⊤ := by
+  letI := algebraAlong (heckeAlphaBar L 1 ℓ)
+  haveI := isScalarTower_along (heckeAlphaBar L 1 ℓ)
+  set K' := IntermediateField.adjoin (laurentBaseChange L (modularFunctionFieldFull 1))
+    {heckeBetaBar L 1 ℓ (jBar L)} with hK'
+  have hEq := laurentBaseChange_modularFunctionFieldFull L (1 * ℓ)
+  have hmem : ∀ {x : LaurentSeries L}, x ∈ IntermediateField.adjoin L (divisorExpansionsC L (1 * ℓ)) →
+      x ∈ laurentBaseChange L (modularFunctionFieldFull (1 * ℓ)) := fun hx => by rw [hEq]; exact hx
+  have key : ∀ x (hx : x ∈ IntermediateField.adjoin L (divisorExpansionsC L (1 * ℓ))),
+      (⟨x, hmem hx⟩ : laurentBaseChange L (modularFunctionFieldFull (1 * ℓ))) ∈ K' := by
+    intro x hx
+    induction hx using IntermediateField.adjoin_induction with
+    | mem x hx =>
+      obtain ⟨d, hd0, hd, rfl⟩ := hx
+      rw [one_mul] at hd
+      rcases (Fact.out : ℓ.Prime).eq_one_or_self_of_dvd d hd with h1 | hℓ
+      · subst h1
+        convert K'.algebraMap_mem (jBar L) using 1
+        apply Subtype.ext
+        show qExpand L 1 (jqModC L) = ((heckeAlphaBar L 1 ℓ (jBar L)) : LaurentSeries L)
+        rw [coe_heckeAlphaBar, qExpand_one_apply]
+        show jqModC L = coeffEmb L jq
+        rw [coeffEmb, ← jqModC_rat, coeffMap_jqModC]
+      · subst hℓ
+        have hy := IntermediateField.mem_adjoin_simple_self (laurentBaseChange L (modularFunctionFieldFull 1))
+          (heckeBetaBar L 1 d (jBar L))
+        rw [hK']
+        convert hy using 1
+        apply Subtype.ext
+        show qExpand L d (jqModC L) = qExpand L d (coeffEmb L jq)
+        rw [coeffEmb, ← jqModC_rat, coeffMap_jqModC]
+    | algebraMap r =>
+      convert K'.algebraMap_mem (algebraMap L (laurentBaseChange L (modularFunctionFieldFull 1)) r) using 1
+      apply Subtype.ext
+      rw [← IsScalarTower.algebraMap_apply]
+      rfl
+    | add x y hx' hy' hx hy =>
+      have e : (⟨x + y, hmem (add_mem hx' hy')⟩ : laurentBaseChange L (modularFunctionFieldFull (1 * ℓ))) =
+          ⟨x, hmem hx'⟩ + ⟨y, hmem hy'⟩ := Subtype.ext (by rw [IntermediateField.coe_add])
+      rw [e]
+      exact K'.add_mem hx hy
+    | inv x hx' hx =>
+      have e : (⟨x⁻¹, hmem (inv_mem hx')⟩ : laurentBaseChange L (modularFunctionFieldFull (1 * ℓ))) =
+          (⟨x, hmem hx'⟩)⁻¹ := Subtype.ext (by rw [IntermediateField.coe_inv])
+      rw [e]
+      exact K'.inv_mem hx
+    | mul x y hx' hy' hx hy =>
+      have e : (⟨x * y, hmem (mul_mem hx' hy')⟩ : laurentBaseChange L (modularFunctionFieldFull (1 * ℓ))) =
+          ⟨x, hmem hx'⟩ * ⟨y, hmem hy'⟩ := Subtype.ext (by rw [IntermediateField.coe_mul])
+      rw [e]
+      exact K'.mul_mem hx hy
+  rw [eq_top_iff]
+  rintro ⟨z, hz⟩ -
+  have hz' : z ∈ IntermediateField.adjoin L (divisorExpansionsC L (1 * ℓ)) := by
+    have h := hz
+    rw [hEq] at h
+    exact h
+  exact key z hz'
+
+/-- `Φ_ℓ(j, Y)` at `Y = a` is `Φ_ℓ(X, a)` evaluated at `X = j`. -/
+theorem eval_phiJ_algebraMap (a : L) :
+    (phiJ L data).eval (algebraMap L _ a) = aeval (jBar L) (phiAt L data a) := by
+  have hψ : ((aeval (jBar L) : L[X] →ₐ[L] _) : L[X] →+* _).comp (mapRingHom (Int.castRingHom L)) =
+      eval₂RingHom (Int.castRingHom _) (jBar L) := ringHom_ext_intPoly (by simp)
+  have hQ : ∀ Q : L[X][X], aeval (jBar L) (Q.eval (C a)) =
+      Q.eval₂ ((aeval (jBar L) : L[X] →ₐ[L] _) : L[X] →+* _) (algebraMap L _ a) := by
+    intro Q
+    rw [eval, ← RingHom.coe_coe (aeval (jBar L)), hom_eval₂, RingHom.comp_id, RingHom.coe_coe, aeval_C]
+  rw [phiJ, eval_map, phiAt, hQ, eval₂_map, hψ]
+
 /-- **Step 3.** The norm along `α` of `β(j − a)` is `(−1)^(ℓ+1) Φ_ℓ(j, a)`. -/
-theorem norm_beta_jBar_sub (hα : HeckeAlphaBarIntegral L 1 ℓ) (hfin : FiniteAlong L (heckeAlphaBar L 1 ℓ)) (a : L) :
+theorem norm_beta_jBar_sub (a : L) :
     (letI := algebraAlong (heckeAlphaBar L 1 ℓ);
       Algebra.norm _ (heckeBetaBar L 1 ℓ (jBar L - algebraMap L _ a))) =
       (-1) ^ (ℓ + 1) * aeval (jBar L) (phiAt L data a) := by
-  sorry
+  letI := algebraAlong (heckeAlphaBar L 1 ℓ)
+  haveI := isScalarTower_along (heckeAlphaBar L 1 ℓ)
+  have hβ : heckeBetaBar L 1 ℓ (jBar L - algebraMap L _ a) = heckeBetaBar L 1 ℓ (jBar L) -
+      algebraMap _ _ (algebraMap L (laurentBaseChange L (modularFunctionFieldFull 1)) a) := by
+    rw [map_sub, AlgHom.commutes, ← IsScalarTower.algebraMap_apply]
+  rw [hβ, norm_sub_algebraMap_of_adjoin_eq_top _ _ (phiJ_irreducible L data) (phiJ_monic L data)
+    (by rw [aeval_def]; exact eval₂_betaJ_phiJ L data) (adjoin_betaJ_eq_top L), natDegree_phiJ, eval_phiJ_algebraMap]
 
 /-- **Step 4a.** Every place of the characteristic-`0` `j`-line is a place `j = b` or a pole of `j`. -/
 theorem placeOfJ_or_pole (w : Place L (laurentBaseChange L (modularFunctionFieldFull 1))) :
