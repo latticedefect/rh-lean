@@ -3,6 +3,7 @@ import Vendor.Whole.Dec14.CdBalance.CdGlobal
 import Vendor.Whole.Dec14.CdBalance.CdGamma
 import Vendor.Whole.Dec14.CdBalance.CdGammaTwo
 import Vendor.Whole.Dec14.CdBalance.CdGammaThirteen
+import Vendor.Whole.Dec14.CdBalance.CdCovolume
 
 #print axioms RH.CdBalance.toMatrix_mulRight
 #print axioms RH.CdBalance.det_mulRight
@@ -84,3 +85,23 @@ import Vendor.Whole.Dec14.CdBalance.CdGammaThirteen
 #print axioms RH.CdBalance.j13_mul_witness
 #print axioms RH.CdBalance.j13_smul_O13
 #print axioms RH.CdBalance.gamma_thirteen
+#print axioms RH.CdBalance.covolume_span
+#print axioms RH.CdBalance.scaleBasis_apply
+#print axioms RH.CdBalance.covolume_scaleBasis
+#print axioms RH.CdBalance.log_covolume_sub_scale
+#print axioms RH.CdBalance.degChangeInf_eq_log_covolume
+#print axioms RH.CdBalance.repr_basisOneIJK
+#print axioms RH.CdBalance.sum_sq_realEmb
+#print axioms RH.CdBalance.of_realEmb
+#print axioms RH.CdBalance.prod_realScale
+#print axioms RH.CdBalance.det_realEmb
+#print axioms RH.CdBalance.coordMatrix_mulRight
+#print axioms RH.CdBalance.det_coordMatrix_mulRight
+#print axioms RH.CdBalance.det_coordMatrix_ne_zero
+#print axioms RH.CdBalance.basisOfDet_apply
+#print axioms RH.CdBalance.covolume_realBasis
+#print axioms RH.CdBalance.covolume_realBasis_mulRight
+#print axioms RH.CdBalance.det_coordMatrix_mulRight_ne_zero
+#print axioms RH.CdBalance.covolume_cd_scaled
+#print axioms RH.CdBalance.cd_covolume_balanced_iff
+#print axioms RH.CdBalance.cdMod_degChangeInf_eq_covolume
