@@ -2,11 +2,12 @@
 
 Tom, 2026-12-14: "what passes at cerdnik frinkeilf or are you forgetting something", then "Yes, build it"; then "identify the
 global π with cd_frobenius's adelic one and get it in"; then "prove the γ exists for the class number one primes"; then
-"we should have this" (for `2` and `13`); then "Yes, build 13".
+"we should have this" (for `2` and `13`); then "Yes, build 13"; then "are you building it up from glusing and doing the it with math or just guessing",
+"yes derive it from covolumes".
 
 The Lean is in the tree at `Vendor/Whole/Dec14/CdBalance/`, namespace `RH.CdBalance`: `CdBalance.lean` (14 theorems,
 6 definitions), `CdGlobal.lean` (15 theorems, 1 definition), `CdGamma.lean` (15 theorems), `CdGammaTwo.lean` (24 theorems, 4
-definitions) and `CdGammaThirteen.lean` (19 theorems, 9 definitions), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
+definitions) `CdGammaThirteen.lean` (19 theorems, 9 definitions) and `CdCovolume.lean` (20 theorems, 6 definitions), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
 (`Definitions/Def_QuaternionAlgebra_ReducedNorm.lean`), and changes neither.
 
 ## What the record had
@@ -45,8 +46,7 @@ of absolute value `√q`, `α/√q` on the unit circle), and the `1/2` the recor
 ## Not done
 
 - The Hurwitz order (the maximal order at `q' = 2`): its basis has half-integers; test 1 is run on the Lipschitz order.
-- `degChangeInf` is a formula; Mathlib's `ZLattice.covolume_comap` covers measure-preserving maps only, so the archimedean
-  term is not derived from covolumes here. Its meaning in Lean is `nrd_mulRight_div` (the isometry).
+- `degChangeInf` is defined here as a formula. It is derived from covolumes in `CdCovolume.lean` (last section).
 - The Frey modification (`freyMod_not_balanced`) is not touched: it stays unbalanced, with Szpiro at the legs.
 
 ## The global `π` is the adelic `π` (`CdGlobal.lean`; Tom: "identify the global π with cd_frobenius's adelic one and get it in")
@@ -178,3 +178,38 @@ So **`γ` exists at all five class-number-one primes `2, 3, 5, 7, 13`**, each wi
   `diag_mem_primeHeckeSet_iff_nrd` with `gamma_two` or `gamma_thirteen` gives it the same way as `cd_shift_jB`.
 - The family `p ≡ 5 (mod 8)` is not stated. The proof uses `13` only through `−2` not being a square mod `13` and
   through the integer witnesses.
+
+## The `∞` leg from covolumes (`CdCovolume.lean`; Tom: "yes derive it from covolumes")
+
+**Why.** `degChangeInf` was a formula typed in by hand: the finite change plus `−(n/2) log c`. Its docstring said
+that scaling the form by `c` scales the covolume by `c^{n/2}`, but nothing proved it, so "balanced exactly at `c = 1/q`"
+was algebra on that formula. This section derives the term.
+
+**What Mathlib had.**
+- `ZLattice.covolume_eq_det`: covolume is `|det|` of a `ℤ`-basis.
+- `covolume_div_covolume_eq_relIndex`: covolume ratio = index.
+- The `ℤ`-span of a real basis is a `ZLattice`: `Basis.restrictScalars ℤ` with the `ZSpan` instances.
+- `ZLattice.covolume_comap` only for measure-preserving maps. It is not used.
+
+**Proved** (`CdCovolume.lean`, standard axioms):
+
+| theorem | statement |
+|---|---|
+| `covolume_span`, `scaleBasis`, **`covolume_scaleBasis`** | the `ℤ`-span of a real basis `w` of `ℝⁿ` has covolume `\|det w\|`; scaling the basis by `s` multiplies it by `\|s\|ⁿ` |
+| **`log_covolume_sub_scale`**, **`degChangeInf_eq_log_covolume`** | for real lattices `L' ≤ L` with the form on `L'` scaled by `c > 0` (the lattice `√c·L'`): `log covol L − log covol (√c·L') = −log [L : L'] − (n/2) log c`. So `degChangeInf E n c` **is** the drop in log covolume (the change of Arakelov degree `−log covol`) |
+| `realScale`, `realEmb`, `repr_basisOneIJK`, **`sum_sq_realEmb`** | for `a, b < 0`, the coordinates of `ℍ[ℚ, a, b]` scaled by `1, √−a, √−b, √(ab)` embed it in `ℝ⁴`, and the Euclidean form there is `nrd` |
+| `coordMatrix`, `of_realEmb`, `prod_realScale`, `det_realEmb`, `det_coordMatrix_ne_zero`, `basisOfDet`, `realBasis`, **`covolume_realBasis`** | a lattice with `ℚ`-basis `v` becomes the real lattice spanned by `realEmb ∘ v`, with covolume `\|det C(v)\|·ab` (`C` = coordinates in `1, i, j, k`) |
+| `coordMatrix_mulRight`, `det_coordMatrix_mulRight`, **`covolume_realBasis_mulRight`** | `C(vπ) = C(v)·Mᵀ` with `M` the matrix of `x ↦ xπ`, so the real lattice of `Iπ` has covolume `nrd(π)²·covol I`. This comes from `det_mulRight`, not from the index |
+| `covolume_cd_scaled`, **`cd_covolume_balanced_iff`** | `covol (√c·Iπ) = c²q²·covol I`, so `√c·Iπ` and `I` have the same covolume **exactly when `c = q⁻¹`** |
+| **`cdMod_degChangeInf_eq_covolume`** | `degChangeInf (cdMod …) 4 c = log covol I − log covol (√c·Iπ)` for the real lattices |
+
+**Reading.**
+- With `∞` as a leg, "balanced" means the covolume is preserved.
+- For Čerednik–Drinfeld, that holds exactly at the scale where `x ↦ xπ/√q` is an isometry of the definite form.
+- The `1/2` in `q^{−1/2}` is `n/2` with `n = 4`, together with `det(x ↦ xπ) = q²`.
+
+**Not stated.**
+- That `realEmb` maps `AddSubgroup.closure (range bI)` onto the real lattice of `bI`. `cdMod` lives in `ℍ[ℚ, a, b]`,
+  and the bridge to the real lattices is the numerical identity `cdMod_degChangeInf_eq_covolume`.
+- The case where neither lattice contains the other (`L ⊓ L'` as a `ZLattice`).
+- Gluing: the lattices are still not tied to `GluedGenus`, which holds counts, not lattices.
