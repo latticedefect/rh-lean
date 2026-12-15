@@ -255,6 +255,50 @@ How the level-1 files relate: `KroneckerRoots → LevelOneCongruence → CharZer
 and `HeckeRoots` proves piece (b); `PlaceCongruenceOne` joins them into `PlaceCongruence 1`. They are the level-1 template; the shtuka's route uses `SpecialFibreData` at the level `p` of
 `ramanujan_ssGenus`.
 
+## Level `N` (Tom: "Yes, start level N"): what the route needs and what is missing
+
+**Which level the route needs.** `ramanujan_ssGenus` → `ramanujan_every_level_vendored` (`Vendor/Nov19/FLTRamanujanLevels.lean`)
+applies `hES` once, as `hES p r …`: FrobeniusQuadratic on `J₀(p)`, where `p` is the prime of the supersingular genus and
+`r` is an auxiliary torsion prime. So the shtuka needs `PlaceCongruence p` for primes `p ≠ ℓ`, not every `N`. The door
+`frobeniusQuadratic_JZero_of_specialFibreData` asks for `SpecialFibreData` at every `N` only because `hES` is stated
+for every `N`.
+
+**Why level `1` does not carry over.** At level `1` the places are the `j`-values and the cusp: the `j`-line is
+`L(X)`. At level `p`, a place of `X₀(p)` is an elliptic curve with a cyclic subgroup of order `p`. At singular points
+of the plane model `Φ_p(j, j_p) = 0`, the pair `(j, j_p)` does not determine the place. This happens at `j = 0, 1728`,
+and at CM points where two `p`-isogenies have isomorphic targets. So the level-`1` method (divisors of `j − a`,
+norms, root multiplicities) does not pin `T_ℓ` down place by place. FLT's moduli dictionary is the tool.
+
+**What FLT has (`Vendor/FLT`, proved):**
+- the place of a moduli point (`ModuliPoint N K`, `IsModuliPlaceOf`, `ModuliTestDatum`): it exists
+  (`isModuliPlaceOf_nonempty`) and is unique (`eq_of_isModuliPlaceOf`), for `K` algebraically closed with `N ≠ 0` in `K`;
+- its restriction along the forgetful map to level `M ∣ N` (`isModuliPlaceOf_restrictAlong_inclusion`);
+- Frobenius on moduli places is the Frobenius twist of the point (`isModuliPlaceOf_map_frobenius_smul`);
+- Vélu at the function-field level: `j(q^d) ↦ j(E/C_d)` (`exists_equiv_algHom_…_cyclicQuotientJ`,
+  `bijOn_cyclicQuotientJ_isRoot_modularPolynomial_of_transcendental_j`);
+- Vélu's formulas over rings and their compatibility with ring maps (`map_veluXR`, `map_veluQuotient2`);
+- the Tate curve against `j(q^N)` (`cyclicQuotientJ_tateLaurent_baseChange_eq_jqNModC_of_le_zmultiples`).
+
+**Missing, as four pieces of `PlaceCongruence p`:**
+- **(N1) Places of `X₀(p)`.** Every place where `j` is integral is a moduli place (FLT proves existence per point,
+  not this surjectivity); the other places are the two cusps `∞` (FLT's `qInftyPlaceMod`) and `0`.
+- **(N2) `T_ℓ` on moduli places, characteristic `0`.** `T_ℓ(E, C) = Σ_D (E/D, (C + D)/D)` over the `ℓ + 1` subgroups
+  `D` of order `ℓ`. It needs the restriction along `β` (`q ↦ q^ℓ`) of the moduli place of `(E, C, D)` at level `pℓ` to
+  be the moduli place of `(E/D, (C + D)/D)`: a test datum for the quotient (Vélu over the valuation ring), and
+  `j(E/C_{dℓ}) = j((E/D)/C'_d)`.
+- **(N3) Reduction of moduli places.** `r(place of x) = place of x̄` for `x` with good reduction at `A`, from the divisor
+  clause of `IsLaurentPlaceReduction`.
+- **(N4) Eichler–Shimura on moduli points.** For `E` with good reduction at `A` and `ℓ ≠ p`, the `ℓ + 1` quotients
+  `(E/D, (C + D)/D)` reduce to the Frobenius twist `x̄^{(ℓ)}` once and to the point `y` with `y^{(ℓ)} = x̄` `ℓ` times.
+  This is the moduli form of `roots_kroneckerFibre_residue`. It needs the reduction of the isogeny `E → E/D`: the
+  subgroup `D` in the kernel of reduction gives Frobenius, the others give Verschiebung.
+- **(N5) Boundary.** Points with `j ∉ A` (multiplicative reduction) and the two cusps reduce to cusps of `X₀(p)` mod `ℓ`.
+  Which cusp depends on whether `C` lies in the torus (FLT's Tate-curve theorem).
+
+The real content is (N4) with the dictionary (N2), (N3) that carries it to FLT's places. (N1) and (N5) are the
+moduli and boundary bookkeeping. Each of (N2)–(N4) is new Lean on elliptic curves over valuation rings; none is in
+FLT, Mathlib or the ports.
+
 ## Open: `JZeroReduction`, and where it can be filled from
 
 - **FLT's q-expansion reduction** (statements in the tree, hypotheses of `ramanujan_ssGenus`):
