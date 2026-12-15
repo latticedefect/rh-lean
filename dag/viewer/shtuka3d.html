@@ -128,6 +128,30 @@ body.bare #title{opacity:.55}
 #cap table.tw{border-collapse:collapse;margin:2px 0 7px;font-size:11.5px}
 #cap table.tw td{padding:1px 9px 1px 0;color:#d8dcea}
 #cap table.tw td.n{font-family:var(--mono);font-size:11px;color:#ffe7b0}
+/* the guided tour */
+#tour{left:50%;transform:translateX(-50%);bottom:110px;width:min(690px,calc(100vw - 680px));min-width:440px;padding:10px 15px 11px;display:none;z-index:20}
+body.touring #tour{display:block}
+body.touring #controls{display:none}
+#tour .th{display:flex;align-items:center;gap:8px;font:600 10.5px/1 var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--faint)}
+#tour .th span{flex:1}
+#tour .th button{padding:2px 9px;font-size:11px;letter-spacing:0;text-transform:none}
+#tour h3{margin:6px 0 4px;font:600 17px/1.25 var(--serif);color:#f3ecd9}
+#tour .tx{color:#d8dcea;font-size:12.5px;line-height:1.5}
+#tour .opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px;color:var(--muted);font-size:11.5px}
+#tour .opts:empty{display:none}
+#tour .opts button{padding:2px 10px;font-size:11.5px}
+#tour .chips{display:flex;flex-wrap:wrap;gap:4px 13px;margin-top:8px;font-size:11px;line-height:1.35;color:#cfd4e6}
+#tour .chips .ci{display:inline-flex;gap:5px;align-items:baseline}
+#tour .nav{display:flex;align-items:center;gap:8px;margin-top:9px}
+#tour .dots{flex:1;display:flex;gap:7px;justify-content:center;align-items:center}
+#tour .dots span{width:8px;height:8px;border-radius:50%;background:rgba(169,192,255,.25);cursor:pointer}
+#tour .dots span.on{background:var(--photon-hi);box-shadow:0 0 6px var(--photon-hi)}
+#tour .keys{color:var(--faint);font-size:10.5px}
+#tour button:disabled{opacity:.35;cursor:default}
+#status .tsum{display:none;color:var(--muted)}
+body.touring #status .tsum{display:inline}
+#status .ck.off{display:none}
+button.go{background:rgba(242,196,108,.16);border-color:rgba(242,196,108,.7);color:var(--photon-hi)}
 </style>
 <script type="importmap">
 { "imports": {
@@ -172,6 +196,7 @@ body.bare #title{opacity:.55}
   <div id="galmsg"></div>
   <h2>View</h2>
   <div class="btns" id="views">
+    <button id="tourGo" class="go" title="A guided tour in five steps that builds Hecke and Frobenius in the scene (T)">How it works</button>
     <button data-v="overview">Overview</button>
     <button data-v="pinch">Pinched fibre</button>
     <button data-v="const">Constellation</button>
@@ -199,6 +224,14 @@ body.bare #title{opacity:.55}
 
 <div id="status" class="panel"><span class="h">Self-check</span><span>running</span></div>
 <div id="tip"></div>
+<div id="tour" class="panel">
+  <div class="th"><span id="tourStep">How it works</span><button id="tourX" title="Leave the tour (Esc)">Exit</button></div>
+  <h3 id="tourTitle"></h3>
+  <div id="tourText" class="tx"></div>
+  <div id="tourOpts" class="opts"></div>
+  <div id="tourChips" class="chips"></div>
+  <div class="nav"><button id="tourBack">Back</button><span id="tourDots" class="dots"></span><span class="keys">&larr; &rarr; keys, Esc to leave</span><button id="tourNext">Next</button></div>
+</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -1501,6 +1534,7 @@ function setTriple(a, b, animate = true) {
     `<b>y² = x(x ${MINUS} ${a})(x + ${b})</b>, c = ${tri.c}<br>Δ = 16(abc)² = ${tri.Delta.toString()}<br>legs: ${legsTxt}`;
   runChecks();
   buildGal();
+  if (TOUR.on) tourBuild(false);
   if (CAP.pinned) showCaption(CAP.pinned);
 }
 
@@ -1547,9 +1581,39 @@ function runChecks() {
   out.push([G.muOK, G.nMu ? `μ<sub>ℓ</sub> on the node at ${G.nMu} (leg, ℓ) over 𝔽<sub>pᵏ</sub>: ℓ distinct points, ℓP = 0, u(P + Q) = u(P)u(Q), u(Frob P) = u(P)<sup>εp</sup>, u(−P) = u(P)⁻¹${G.nMuSkip ? `; ${G.nMuSkip} skipped, field too large` : ''}` : 'μ<sub>ℓ</sub>: no odd leg other than ℓ',
     'On the Frey curve itself: the node shifted to the origin, t = y/x′, u = (t − s)/(t + s), s² = c']);
   out.push([LIP.ok, `Lipschitz, π = 1 + i: det(x ↦ xπ) = det(x ↦ πx) = ${LIP.detR} = nrd(π)², [I : Iπ] = ${LIP.index} by count, balanced with ∞ only at c = ½`, 'lipschitz_shift, det_mulRight, det_mulLeft, recomputed']);
+  // 6. the tour: How it works (computed once on load, the last two for this triple)
+  const TR = TOURCHK, SSP = [11, 13, 23, 37];
+  out.push([TR.treeOK, `tree at p = 2, 3, 5: p + 1 neighbours each, no cycles, spheres ${[2, 3, 5].map(p => TR.trees[p].sizes.slice(1).join(', ')).join(' | ')}`,
+    'Each lattice a Hermite form of a sublattice of ℤ²; its index-p sublattices, one per line of L/pL; out to distance 4. Sphere sizes: RH.TreeTrapping.sphere, (p + 1)p^(r − 1)']);
+  out.push([TR.e8OK, `isotropic lines of E₈/pE₈: ${TR.e8[2]}, ${TR.e8[3]}, ${TR.e8[5]} = photonCount 8 p at 2, 3, 5`,
+    'Every v in (ℤ/p)⁸ with v·v/2 ≡ 0 on the Gram matrix of E₈ (determinant 1, checked): Kneser p-neighbours; RH.GluedGenus.e8Neighbours']);
+  out.push([TR.kronOK, `Kronecker with BigInt: Φ₂ ≡ (X² ${MINUS} Y)(X ${MINUS} Y²) mod 2, Φ₃ ≡ (X³ ${MINUS} Y)(X ${MINUS} Y³) mod 3`,
+    'ModularCurve.phiTwo, phiThree (FLT tree). In the tree the congruence is the hypothesis ModularCurve.KroneckerCongruence']);
+  out.push([TR.phiOK, `Φ₂(j(q), j(q²)) = 0 to q${sup(TR.m2.upTo)}, Φ₃ to q${sup(TR.m3.upTo)}; Φ₂ at X = Y, X = 1728, X = 0; zeros of Φ₂ mod 2 over 𝔽₁₆ = the two graphs, ${TR.grid.zero.length}`,
+    'j = E₄³/Δ in BigInt; Φ₂(X, X) = −(X − 8000)(X − 1728)(X + 3375)², Φ₂(1728, Y) = (Y − 1728)(Y − 287496)², Φ₂(0, Y) = (Y − 54000)³; crossings at the 4 points of 𝔽₄']);
+  out.push([TR.ssCountOK, `supersingular j at 11, 13, 23, 37: ${SSP.map(p => TR.ss[p].V).join(', ')} = ⌊p/12⌋ + {0, 1, 1, 2} = Eichler's count; Σ 1/|Aut E| = (p ${MINUS} 1)/24`,
+    'By the roots of Deuring\'s polynomial in the field of p² elements (RH.FreyStitch.hasse_legendre), and independently by counting the points of a curve for every j in it']);
+  out.push([TR.regOK, '2-isogeny graphs: 3 edges at every vertex with multiplicity, all supersingular',
+    'The roots of Φ₂(j, Y) in the field of p² elements, multiplicity by the derivatives (p > 3)']);
+  out.push([TR.frobOK, 'Frobenius j ↦ jᵖ: an automorphism of each graph, fixing exactly the j ∈ 𝔽ₚ', 'jᵖ is the conjugation √r ↦ −√r of the field of p² elements, checked']);
+  out.push([TR.oggOK, `Monster: every supersingular j in 𝔽ₚ at 11, 13, 23, not at 37 (${TR.ss[37].fixedIx.length} of ${TR.ss[37].V} fixed); all 5 ≤ p ≤ 71 against the primes of |M|`,
+    'RH.OggShtuka.Ogg is a node in the tree; ogg_monster and ogg_not_monster follow from it. The prime support of monsterOrder is recomputed here']);
+  out.push([TR.specOK, `T₂ spectra: 3, then |λ| ≤ 2√2; at 11 and 37 the rest are 3 ${MINUS} #E(𝔽₂) for X₀(11), 37a1, 37b1`,
+    'Characteristic polynomials by Faddeev and LeVerrier; Eichler–Shimura is cited; the curves are Cremona\'s (LMFDB 11.a2, 37.a1, 37.b2)']);
+  const TC = tourChecks(tri);
+  out.push([TC.ptsOK, TC.p ? `Frobenius on E(𝔽<sub>q</sub>), q = pᵏ, p = ${TC.p}, k = 1, 2: a group map, fixing #E(𝔽ₚ) = ${TC.D[0].N1} points, π² ${MINUS} aₚπ + p = 0, #E = q + 1 ${MINUS} (αᵏ + ᾱᵏ)` : 'Frobenius on points: no good prime 5 to 31',
+    'Every point over the field of pᵏ elements; the group found with generators; Frobenius tested on every point. RH.FreyStitch.freyAB_card_tower, freyAB_spin_circle']);
+  out.push([TC.freyOK, `Frey fibre supersingular ⇔ p ∣ aₚ ⇔ p ∣ deuring ⇔ its j on the graph: ${TC.nGood} good p${TC.ssList.length ? `, supersingular at ${TC.ssList.join(', ')}` : ', none supersingular'}`,
+    `RH.FreyStitch.freyAB_trace_dvd_iff; the j test (p ≤ 97, ${TC.nJ} primes) against Deuring's roots in the field of p² elements`]);
   CHECK.all = out.every(o => o[0]); CHECK.items = out;
   const el = document.getElementById('status');
-  el.innerHTML = `<span class="h">Self-check</span>` + out.map(([ok, t, d]) => `<span${d ? ` title="${d}"` : ''}><span class="${ok ? 'ok' : 'fail'}">${ok ? 'ok' : 'FAIL'}</span> ${t}</span>`).join('');
+  // the step of the tour each check belongs to, in the order pushed above (0: shown in every step)
+  const STEP_OF = [2, 5, 5, 5, 1, 5, 5, 5, 5, 1, 2, 2, 2, 5, 4, 1, 1, 3, 3, 4, 4, 4, 4, 4, 2, 4];
+  const nOK = out.filter(o => o[0]).length;
+  el.innerHTML = `<span class="h">Self-check</span><span class="tsum">${nOK} of ${out.length} ok. This step's checks; all of them when you leave the tour:</span>` +
+    out.map(([ok, t, d], i) => `<span class="ck" data-st="${out.length === STEP_OF.length ? STEP_OF[i] : 0}"${d ? ` title="${d}"` : ''}><span class="${ok ? 'ok' : 'fail'}">${ok ? 'ok' : 'FAIL'}</span> ${t}</span>`).join('');
+  filterStatus();
+  placeTourPanel();
 }
 function galChecks(tri) {
   const id = `chk${tri.a},${tri.b},${APP.nPrimes}`;
@@ -1610,6 +1674,7 @@ function caption(d) {
     `<p>Below, the places of ℚ: ∞, then the primes spaced by log p. Over each prime, the Frey curve of the chosen triple reduced mod p: a smooth torus at a good prime, a torus pinched to a node at a prime of abc. Above, the Hecke side: the rank-24 genus and its 2-neighbour counts, with the rungs at rank 8 and 16.</p>` +
     `<p>Above the chosen fibre floats the Frobenius and Galois layer: E[ℓ] with Frobenius moving its points at a good prime, μ<sub>ℓ</sub> with its Galois orbits at a prime of abc. Click a fibre to move it. Bottom left beside ∞, behind the panels (H hides them, or use the view CD at ∞), an inset: Čerednik and Drinfeld's shift, balanced with ∞ as a leg.</p>` +
     `<p class="note">Hover for a caption and the Lean behind each piece; click to pin it. Drag to look around; H hides the panels.</p>` +
+    `<p class="note"><b>How it works</b> (under View, or T): a tour in five steps that builds, in this scene, where Hecke and Frobenius come from and why they meet.</p>` +
     `<p class="note">The record's own test: as defined, the candidate fails for the Frey modification and for Čerednik and Drinfeld's shift, unless ∞ is a leg. For Čerednik and Drinfeld that fix is now built and proved (RH.CdBalance); for the Frey modification it is not.</p>`};
   case 'spine': return {t: 'The places of ℚ', h: kind('proved') +
     `<p>∞ (the real place) and the primes, spaced by log p. What ties them is the product formula: for a nonzero integer N, log N = Σ vₚ(N) log p over its primes.</p>` + lean('RH.AbsoluteShtuka.log_eq_sum_localDeg')};
@@ -1667,6 +1732,7 @@ function caption(d) {
     `<p class="note">An ornament, read side by side with the rest; no map into the shtuka is claimed.</p>` +
     lean('RH.Jitterbug.isDesign_five_iff', 'RH.Jitterbug.unfold_unique', 'RH.Jitterbug.golden_wick', 'RH.Jitterbug.fuller_jitterbug')};
   case 'etor': case 'tower': case 'mu': case 'kummer': case 'glyph': return galCaption(d.kind);
+  case 'tour': case 'tourobj': return tourCaption(d.step);
   case 'cd': return {t: 'Čerednik–Drinfeld with ∞ as a leg', h: kind('proved') +
     `<p>Čerednik and Drinfeld's shift I ↦ Iπ on a quaternion order. Right multiplication by π has determinant nrd(π)², so [I : Iπ] = nrd(π)² = q² and [Iπ : Iπ] = 1: the degree drops by 2 log q at the finite leg, and no rescaling by ℚˣ closes that when q is not a square.</p>` +
     `<p>With ∞ as a leg, the form at ∞ scaled by c adds ${MINUS}(n/2) log c = ${MINUS}2 log c, so the shift is balanced exactly at c = 1/q. Lengths scale by q<sup>${MINUS}1/2</sup>, and x ↦ xπ is then an isometry onto (Iπ, nrd/q). That ½ is the spin circle's √q: α/√q lies on the unit circle.</p>` +
@@ -1800,8 +1866,906 @@ function tipText(d) {
   case 'cd': return `<b>Čerednik–Drinfeld at ∞</b><br><span class="t2">[I : Iπ] = ${LIP.index}, balanced at c = ½</span>`;
   case 'cdgamma': return `<b>γ</b><br><span class="t2">Frobenius on the moduli, and the balanced lattice shift</span>`;
   case 'cdbar': return `<b>${MINUS}2 log 2 + 2 log 2 = 0</b><br><span class="t2">at c = ½</span>`;
+  case 'tourobj': return `<b>${TOUR_STEPS[d.step - 1].title}</b><br><span class="t2">step ${d.step} of the tour</span>`;
   }
   return '';
+}
+
+/* ======================================================================================
+   HOW IT WORKS: the arithmetic of the tour. Every number the tour draws or prints is computed here, on load,
+   and tested in the self-check line. Nothing below draws.
+   ====================================================================================== */
+
+/* ---------- step 1: the Bruhat–Tits tree of PGL₂(ℚₚ), lattices up to scaling ---------- */
+// A lattice M ⊆ ℤ² of p-power index is kept in Hermite form (a, b; 0, d): rows (a, b) and (0, d), a, d > 0, 0 ≤ b < d.
+// Its class up to scaling is that form with p taken out while p divides a, b and d.
+function btHermite(gens, p) {
+  let rows = gens.map(v => v.slice());
+  for (;;) {
+    const nz = rows.filter(r => r[0] !== 0);
+    if (nz.length <= 1) break;
+    let piv = nz[0]; for (const r of nz) if (Math.abs(r[0]) < Math.abs(piv[0])) piv = r;
+    rows = rows.map(r => { if (r === piv || r[0] === 0) return r; const q = Math.trunc(r[0] / piv[0]); return [r[0] - q * piv[0], r[1] - q * piv[1]]; });
+  }
+  const piv = rows.find(r => r[0] !== 0);
+  let d = 0; for (const r of rows) if (r !== piv) d = gcd(d, Math.abs(r[1]));
+  let a = piv[0], b = piv[1]; if (a < 0) { a = -a; b = -b; }
+  b = md(b, d);
+  while (a % p === 0 && b % p === 0 && d % p === 0) { a /= p; b /= p; d /= p; }
+  return [a, b, d];
+}
+// The p + 1 neighbours of M = ⟨e₁, e₂⟩: its index-p sublattices ⟨e₁ + t e₂, p e₂⟩ (t < p) and ⟨p e₁, e₂⟩, the lines of M/pM.
+function btNeighbours([a, b, d], p) {
+  const out = [];
+  for (let t = 0; t < p; t++) out.push(btHermite([[a, b + t * d], [0, p * d]], p));
+  out.push(btHermite([[p * a, p * b], [0, d]], p));
+  return out;
+}
+// Breadth first from L = ℤ²: each vertex must have p + 1 distinct neighbours, one of them its parent and p of them new
+// (no cycles), its index must be p^r at distance r, and the spheres must be RH.TreeTrapping.sphere: 1, (p + 1)p^(r − 1).
+function btTree(p, depth) {
+  const root = {L: [1, 0, 1], key: '1,0,1', r: 0, parent: null, kids: []};
+  const seen = new Map([[root.key, root]]), levels = [[root]];
+  let degreeOK = true, treeOK = true, indexOK = true;
+  for (let r = 0; r < depth; r++) {
+    const next = [];
+    for (const v of levels[r]) {
+      const nb = btNeighbours(v.L, p), keys = new Set(nb.map(L => L.join(',')));
+      if (keys.size !== p + 1) degreeOK = false;
+      if (v.parent && !keys.has(v.parent.key)) treeOK = false;
+      for (const k of keys) {
+        if (v.parent && k === v.parent.key) continue;
+        if (seen.has(k)) { treeOK = false; continue; }
+        const L = k.split(',').map(Number), w = {L, key: k, r: r + 1, parent: v, kids: []};
+        if (L[0] * L[2] !== p ** (r + 1)) indexOK = false;
+        seen.set(k, w); v.kids.push(w); next.push(w);
+      }
+      if (v.kids.length !== (v.parent ? p : p + 1)) treeOK = false;
+    }
+    levels.push(next);
+  }
+  const sizes = levels.map(l => l.length);
+  const sphereOK = sizes.every((n, r) => n === (r === 0 ? 1 : (p + 1) * p ** (r - 1)));
+  return {p, levels, sizes, degreeOK, treeOK, indexOK, sphereOK, ok: degreeOK && treeOK && indexOK && sphereOK};
+}
+
+/* ---------- E₈ and its p-neighbours: the isotropic lines of E₈/pE₈, counted ---------- */
+const E8_EDGES = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [4, 7]];   // the Dynkin diagram T(2, 3, 5)
+const E8_GRAM = (() => { const G = Array.from({length: 8}, (_, i) => Array.from({length: 8}, (_, j) => (i === j ? 2 : 0)));
+  for (const [i, j] of E8_EDGES) G[i][j] = G[j][i] = -1; return G; })();
+function detBareiss(M) {
+  M = M.map(r => r.map(BigInt)); const n = M.length; let prev = 1n, sign = 1n;
+  for (let k = 0; k < n - 1; k++) {
+    if (M[k][k] === 0n) { let s = k + 1; while (s < n && M[s][k] === 0n) s++; if (s === n) return 0n; [M[k], M[s]] = [M[s], M[k]]; sign = -sign; }
+    for (let i = k + 1; i < n; i++) for (let j = k + 1; j < n; j++) M[i][j] = (M[i][j] * M[k][k] - M[i][k] * M[k][j]) / prev;
+    prev = M[k][k];
+  }
+  return sign * M[n - 1][n - 1];
+}
+// q(v) = v·v/2 = Σ vᵢ² − Σ over the edges vᵢvⱼ; a nonzero v ∈ E₈/pE₈ with q(v) ≡ 0 (mod p) spans an isotropic line
+function e8IsotropicLines(p) {
+  const v = new Int32Array(8), total = p ** 8; let count = 0;
+  for (let n = 1; n < total; n++) {
+    let t = n; for (let i = 0; i < 8; i++) { v[i] = t % p; t = (t - v[i]) / p; }
+    const q = v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3] + v[4] * v[4] + v[5] * v[5] + v[6] * v[6] + v[7] * v[7]
+      - v[0] * v[1] - v[1] * v[2] - v[2] * v[3] - v[3] * v[4] - v[4] * v[5] - v[5] * v[6] - v[4] * v[7];
+    if (q % p === 0) count++;
+  }
+  return count / (p - 1);
+}
+
+/* ---------- step 2: Frobenius on the points of E(𝔽_{pᵏ}) ---------- */
+// Every point of y² = x(x − a)(x + b) over 𝔽_{pᵏ}; the group found as ℤ/n₂ × ℤ/n₁ (n₁ ∣ n₂) with generators P, Q; then
+// Frobenius (x, y) ↦ (xᵖ, yᵖ) read in those coordinates and tested on every point.
+function frobPoints(a, b, p, k) {
+  const F = fieldOf(p, k), q = F.q;
+  const A = fe(F, a), B = fe(F, b), a2 = fsub(F, B, A), a4 = fsub(F, fe(F, 0), fmul(F, A, B));
+  const key = P => (P ? P[0].join(',') + ';' + P[1].join(',') : 'O');
+  const pts = [null];
+  for (let i = 0; i < q; i++) {
+    const x = felt(F, i), f = fmul(F, fmul(F, x, fsub(F, x, A)), fadd(F, x, B));
+    if (fzero(f)) { pts.push([x, f]); continue; }
+    const s = fsqrt(F, f); if (s) pts.push([x, s], [x, fsub(F, fe(F, 0), s)]);
+  }
+  const n = pts.length, fac = [...factor(n).keys()];
+  const add = (P, Q) => addE(F, P, Q, a2, a4), mul = (m, P) => mulE(F, m, P, a2, a4);
+  const order = P => { let o = n; for (const l of fac) while (o % l === 0 && mul(o / l, P) === null) o /= l; return o; };
+  let P = null, n2 = 1;
+  const stride = Math.max(1, Math.floor(n / 61) | 1);
+  for (let i = 1, tries = 0; tries < 80 && n2 < n; tries++, i = 1 + ((i - 1 + stride) % (n - 1))) { const o = order(pts[i]); if (o > n2) { n2 = o; P = pts[i]; } }
+  const n1 = n / n2;
+  let Q = null, ok = Number.isInteger(n1) && n2 % n1 === 0;
+  const inP = new Set(); { let R = null; for (let m = 0; m < n2; m++) { inP.add(key(R)); R = add(R, P); } }
+  if (ok && n1 > 1) for (let i = 1; i < n && !Q; i++) {
+    const S = pts[i]; if (mul(n1, S) !== null) continue;
+    let good = true, T = S;
+    for (let c = 1; c < n1 && good; c++) { if (inP.has(key(T))) good = false; T = add(T, S); }
+    if (good) Q = S;
+  }
+  if (n1 > 1 && !Q) ok = false;
+  const coord = new Map(); let Rb = null;
+  for (let c = 0; c < n1 && ok; c++) { let R = Rb; for (let m = 0; m < n2; m++) { coord.set(key(R), [m, c]); R = add(R, P); } Rb = add(Rb, Q); }
+  const structOK = ok && coord.size === n;
+  const frob = Pt => (Pt ? [fpw(F, Pt[0], p), fpw(F, Pt[1], p)] : null);
+  const C = pts.map(Pt => coord.get(key(Pt))), FC = pts.map(Pt => coord.get(key(frob(Pt))));
+  const fP = structOK ? coord.get(key(frob(P))) : null, fQ = structOK ? (n1 > 1 ? coord.get(key(frob(Q))) : [0, 0]) : null;
+  const lin = ([x, y]) => [md(x * fP[0] + y * fQ[0], n2), md(x * fP[1] + y * fQ[1], n1)];
+  const same = (u, v) => u && v && u[0] === v[0] && u[1] === v[1];
+  const homOK = structOK && !!fP && !!fQ && FC.every(c => c) && pts.every((_, i) => same(lin(C[i]), FC[i]));
+  // the index of each point's image, the orbits, the fixed points and the 𝔽ₚ-points
+  const at = new Map(pts.map((Pt, i) => [C[i] ? C[i].join(',') : 'x' + i, i]));
+  const img = FC.map(c => (c ? at.get(c.join(',')) : -1));
+  const seen = new Uint8Array(n), cyc = [];
+  for (let i = 0; i < n; i++) { if (seen[i] || img[i] < 0) continue; let j = i, L = 0; while (!seen[j]) { seen[j] = 1; j = img[j]; L++; } cyc.push(L); }
+  const fixed = img.filter((j, i) => j === i).length;
+  const rational = pts.filter(Pt => !Pt || (Pt[0].every((c, t) => t === 0 || c === 0) && Pt[1].every((c, t) => t === 0 || c === 0))).length;
+  const N1 = countPoints(a, b, p), ap = p + 1 - N1;
+  const Vk = lucasVbig(BigInt(ap), BigInt(p), k), countOK = BigInt(n) === BigInt(p) ** BigInt(k) + 1n - Vk;
+  let powOK = homOK, chOK = homOK;
+  if (homOK) {
+    for (const e of [[1, 0], [0, 1]]) {
+      let v = e; for (let t = 0; t < k; t++) v = lin(v); if (!same(v, e)) powOK = false;           // π^k = 1 on E(𝔽_{pᵏ})
+      const f1 = lin(e), f2 = lin(f1);                                                          // π² − aₚπ + p = 0
+      if (md(f2[0] - ap * f1[0] + p * e[0], n2) !== 0 || md(f2[1] - ap * f1[1] + p * e[1], n1) !== 0) chOK = false;
+    }
+  }
+  const cycOK = cyc.every(L => k % L === 0) && cyc.reduce((s, L) => s + L, 0) === n;
+  const fixOK = fixed === rational && fixed === N1;
+  const h = new Map(); cyc.forEach(L => h.set(L, (h.get(L) || 0) + 1));
+  return {p, k, q, n, n1, n2, pts, C, img, fP, fQ, N1, ap, Vk, cyc: [...h.entries()].sort((x, y) => x[0] - y[0]), fixed, rational,
+    structOK, homOK, powOK, chOK, cycOK, fixOK, countOK, ok: structOK && homOK && powOK && chOK && cycOK && fixOK && countOK};
+}
+
+/* ---------- step 3: the modular polynomials Φ₂ and Φ₃, Kronecker's congruence, checked with BigInt ---------- */
+// ModularCurve.phiTwo and ModularCurve.phiThree (FLT tree, Def_ModularCurve_ClassicalModularPolynomials), as terms
+// [degree in X, degree in Y, coefficient].
+const PHI2 = [[3, 0, 1n], [0, 3, 1n], [2, 2, -1n], [2, 1, 1488n], [1, 2, 1488n], [2, 0, -162000n], [0, 2, -162000n],
+  [1, 1, 40773375n], [1, 0, 8748000000n], [0, 1, 8748000000n], [0, 0, -157464000000000n]];
+const PHI3 = [[0, 4, 1n], [4, 0, 1n], [3, 3, -1n], [2, 3, 2232n], [3, 2, 2232n], [1, 3, -1069956n], [3, 1, -1069956n],
+  [0, 3, 36864000n], [3, 0, 36864000n], [2, 2, 2587918086n], [1, 2, 8900222976000n], [2, 1, 8900222976000n],
+  [0, 2, 452984832000000n], [2, 0, 452984832000000n], [1, 1, -770845966336000000n],
+  [0, 1, 1855425871872000000000n], [1, 0, 1855425871872000000000n]];
+const psMul = (A, B, N) => { const C = new Array(N).fill(0n); for (let i = 0; i < N; i++) if (A[i]) for (let j = 0; i + j < N; j++) if (B[j]) C[i + j] += A[i] * B[j]; return C; };
+const psPow = (S, e, N) => { let R = new Array(N).fill(0n); R[0] = 1n; for (let i = 0; i < e; i++) R = psMul(R, S, N); return R; };
+// J = q·j(q) = E₄³/∏(1 − qⁿ)²⁴, E₄ = 1 + 240 Σ σ₃(n)qⁿ, to N terms
+function jSeries(N) {
+  const E4 = new Array(N).fill(0n); E4[0] = 1n;
+  for (let n = 1; n < N; n++) { let s = 0n; for (let d = 1; d <= n; d++) if (n % d === 0) s += BigInt(d) ** 3n; E4[n] = 240n * s; }
+  const D = new Array(N).fill(0n); D[0] = 1n;
+  for (let n = 1; n < N; n++) for (let r = 0; r < 24; r++) for (let i = N - 1; i >= n; i--) D[i] -= D[i - n];
+  const num = psMul(psMul(E4, E4, N), E4, N), J = new Array(N).fill(0n);
+  for (let i = 0; i < N; i++) { let s = num[i]; for (let j = 1; j <= i; j++) s -= D[j] * J[i - j]; J[i] = s; }
+  return J;
+}
+// q^M Φ_ℓ(j(q), j(q^ℓ)) as a power series, M = max(a + ℓb): every coefficient below N must vanish
+function modularSeriesZero(terms, l, N) {
+  const J = jSeries(N), Jl = new Array(N).fill(0n); for (let i = 0; i * l < N; i++) Jl[i * l] = J[i];
+  const M = Math.max(...terms.map(([a, b]) => a + l * b)), tot = new Array(N).fill(0n);
+  for (const [a, b, c] of terms) { const T = psMul(psPow(J, a, N), psPow(Jl, b, N), N), sh = M - a - l * b; for (let i = 0; i + sh < N; i++) tot[i + sh] += c * T[i]; }
+  return {ok: tot.every(x => x === 0n), upTo: N - 1 - M, J};
+}
+// bivariate polynomials as Maps 'i,j' → BigInt
+const bvOf = terms => { const m = new Map(); for (const [a, b, c] of terms) m.set(a + ',' + b, (m.get(a + ',' + b) || 0n) + c); return m; };
+const bvMul = (A, B) => { const m = new Map(); for (const [ka, ca] of A) for (const [kb, cb] of B) { const [i, j] = ka.split(',').map(Number), [s, t] = kb.split(',').map(Number), k = (i + s) + ',' + (j + t); m.set(k, (m.get(k) || 0n) + ca * cb); } return m; };
+// Kronecker: Φ_ℓ ≡ (X^ℓ − Y)(X − Y^ℓ) mod ℓ, coefficient by coefficient
+function kroneckerModL(terms, l) {
+  const L = BigInt(l), phi = bvOf(terms), want = bvMul(bvOf([[l, 0, 1n], [0, 1, -1n]]), bvOf([[1, 0, 1n], [0, l, -1n]]));
+  const keys = new Set([...phi.keys(), ...want.keys()]);
+  let ok = true; for (const k of keys) if ((((phi.get(k) || 0n) - (want.get(k) || 0n)) % L + L) % L !== 0n) ok = false;
+  const reduced = [...phi.entries()].filter(([, c]) => ((c % L) + L) % L !== 0n).map(([k, c]) => [...k.split(',').map(Number), ((c % L) + L) % L]);
+  return {ok, reduced, want: [...want.entries()].map(([k, c]) => [...k.split(',').map(Number), c])};
+}
+const uvEq = (A, B) => A.length === B.length && A.every((x, i) => x === B[i]);
+const uvMul = (A, B) => { const C = new Array(A.length + B.length - 1).fill(0n); A.forEach((a, i) => B.forEach((b, j) => { C[i + j] += a * b; })); return C; };
+function phi2Special() {
+  const sym = PHI2.every(([a, b, c]) => PHI2.some(([s, t, d]) => s === b && t === a && d === c));
+  const diag = new Array(5).fill(0n); for (const [a, b, c] of PHI2) diag[a + b] += c;                       // Φ₂(X, X)
+  const wantDiag = [[-8000n, 1n], [-1728n, 1n], [3375n, 1n], [3375n, 1n], [-1n]].reduce(uvMul, [1n]);     // −(X − 8000)(X − 1728)(X + 3375)²
+  const at1728 = new Array(4).fill(0n); for (const [a, b, c] of PHI2) at1728[b] += c * 1728n ** BigInt(a);    // Φ₂(1728, Y)
+  const want1728 = [[-1728n, 1n], [-287496n, 1n], [-287496n, 1n]].reduce(uvMul, [1n]);
+  const at0 = new Array(4).fill(0n); for (const [a, b, c] of PHI2) if (a === 0) at0[b] += c;                 // Φ₂(0, Y) = (Y − 54000)³
+  const want0 = [[-54000n, 1n], [-54000n, 1n], [-54000n, 1n]].reduce(uvMul, [1n]);
+  return {sym, diag: uvEq(diag, wantDiag), at1728: uvEq(at1728, want1728), at0: uvEq(at0, want0)};
+}
+// Φ₂ mod 2 over 𝔽₁₆: its zero set must be the Frobenius graph y = x² and the Verschiebung graph x = y², meeting at 𝔽₄
+function kroneckerGrid() {
+  const F = fieldOf(2, 4), q = 16, one = fe(F, 1), els = Array.from({length: q}, (_, i) => felt(F, i));
+  let g = null; for (let i = 2; i < q && !g; i++) { let y = els[i], o = 1; while (!feq(y, one)) { y = fmul(F, y, els[i]); o++; } if (o === 15) g = els[i]; }
+  const pos = new Map([[0, 0]]), axis = [0]; { let y = one; for (let e = 0; e < 15; e++) { pos.set(fidx(F, y), e + 1); axis.push(fidx(F, y)); y = fmul(F, y, g); } }
+  const red = PHI2.map(([a, b, c]) => [a, b, Number(((c % 2n) + 2n) % 2n)]).filter(t => t[2]);
+  const ev = (x, y) => red.reduce((s, [a, b]) => fadd(F, s, fmul(F, fpw(F, x, a), fpw(F, y, b))), fe(F, 0));
+  const zero = [], fr = [], ver = [], cross = [];
+  for (const x of els) for (const y of els) {
+    const isFr = feq(y, fmul(F, x, x)), isVer = feq(x, fmul(F, y, y)), e = [pos.get(fidx(F, x)), pos.get(fidx(F, y))];
+    if (fzero(ev(x, y))) zero.push(e);
+    if (isFr) fr.push(e); if (isVer) ver.push(e); if (isFr && isVer) cross.push(e);
+  }
+  const union = new Set([...fr, ...ver].map(e => e.join(','))), zs = new Set(zero.map(e => e.join(',')));
+  const f4 = els.filter(x => feq(fpw(F, x, 4), x)).length;
+  const ok = zs.size === union.size && [...zs].every(z => union.has(z)) && zero.length === 28 && cross.length === 4 && f4 === 4;
+  return {F, g, axis, pos, fr, ver, cross, zero, ok};
+}
+
+/* ---------- step 4: the supersingular 2-isogeny graph over 𝔽_{p²} ---------- */
+// 𝔽_{p²} = 𝔽ₚ(√r), r the least non-residue; the element u + v√r is the integer u + pv.
+function fp2(p) {
+  let r = 2; while (legendre(r, p) !== -1) r++;
+  const q = p * p;
+  const add = (x, y) => md(x % p + y % p, p) + p * md(Math.floor(x / p) + Math.floor(y / p), p);
+  const sub = (x, y) => md(x % p - y % p, p) + p * md(Math.floor(x / p) - Math.floor(y / p), p);
+  const mul = (x, y) => { const a = x % p, b = (x - a) / p, c = y % p, d = (y - c) / p; return md(a * c + r * b * d, p) + p * md(a * d + b * c, p); };
+  const pow = (x, e) => { let R = 1, B = x; while (e > 0) { if (e & 1) R = mul(R, B); B = mul(B, B); e = Math.floor(e / 2); } return R; };
+  const inv = x => pow(x, q - 2), conj = x => x % p + p * md(-Math.floor(x / p), p);
+  return {p, r, q, add, sub, mul, pow, inv, conj};
+}
+const MONSTER_PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71];   // RH.Thesis.PackingMass.monsterPrimes
+const MONSTER_ORDER = 808017424794512875886459904961710757005754368000000000n;     // RH.OggShtuka.monsterOrder
+function primeSupport(N) { const out = []; for (let d = 2n; d * d <= N; d++) if (N % d === 0n) { out.push(Number(d)); while (N % d === 0n) N /= d; } if (N > 1n) out.push(Number(N)); return out; }
+// Deuring's polynomial H(t) = Σ C(m, i)² tⁱ, m = (p − 1)/2 (RH.FreyStitch.hasse_legendre): its roots over 𝔽_{p²} are the
+// supersingular Legendre parameters, and j(t) = 256(t² − t + 1)³/(t²(t − 1)²) their j-invariants
+function ssByDeuring(K) {
+  const {p, q, add, sub, mul, inv} = K, m = (p - 1) / 2;
+  const C = [1]; for (let i = 1; i <= m; i++) C.push(md(C[i - 1] * (m - i + 1) * invmod(i, p), p));
+  const H = C.map(c => md(c * c, p)), roots = [];
+  for (let t = 0; t < q; t++) { let s = 0; for (let i = m; i >= 0; i--) s = add(mul(s, t), H[i]); if (s === 0) roots.push(t); }
+  const jOf = t => { const t2 = mul(t, t), u = add(sub(t2, t), 1), den = mul(t2, mul(sub(t, 1), sub(t, 1))); return mul(mul(256 % p, mul(u, mul(u, u))), inv(den)); };
+  return {m, roots, ss: [...new Set(roots.map(jOf))].sort((x, y) => x - y)};
+}
+function ssGraph(p) {
+  const K = fp2(p), {q, add, sub, mul, pow, inv, conj} = K, D = ssByDeuring(K), ss = D.ss, V = ss.length;
+  // brute force: j is supersingular exactly when #E(𝔽_{p²}) ≡ 1 (mod p), for E: y² = x³ + Ax + B with that j
+  const chi = new Int8Array(q).fill(-1); chi[0] = 0; for (let y = 1; y < q; y++) chi[mul(y, y)] = 1;
+  const j1728 = 1728 % p, brute = []; let jOK = true;
+  for (let j = 0; j < q; j++) {
+    let A, B;
+    if (j === 0) { A = 0; B = 1; } else if (j === j1728) { A = 1; B = 0; }
+    else { const k = mul(j, inv(sub(j1728, j))); A = mul(3, k); B = mul(2, k); }
+    const A3 = mul(4, mul(A, mul(A, A))), Dl = add(A3, mul(27 % p, mul(B, B)));
+    if (Dl === 0 || mul(mul(j1728, A3), inv(Dl)) !== j) jOK = false;
+    const A0 = A % p, A1 = (A - A0) / p, B0 = B % p, B1 = (B - B0) / p, r = K.r;
+    let N = 1;
+    for (let x = 0; x < q; x++) {   // f(x) = x(x² + A) + B, in components
+      const a = x % p, b = (x - a) / p, t0 = (a * a + r * b * b + A0) % p, t1 = (2 * a * b + A1) % p;
+      N += 1 + chi[(a * t0 + r * b * t1 + B0) % p + p * ((a * t1 + b * t0 + B1) % p)];
+    }
+    if ((N - 1) % p === 0) brute.push(j);
+  }
+  const deuringFloor = Math.floor(p / 12) + {1: 0, 5: 1, 7: 1, 11: 2}[p % 12];
+  const eichler12 = (p - 1) + 3 * (1 - legendre(p - 4, p)) + 4 * (1 - legendre(p - 3, p));   // 12 × [(p − 1)/12 + ¼(1 − (−4/p)) + ⅓(1 − (−3/p))]
+  const mass24 = ss.reduce((s, j) => s + (j === 0 ? 4 : j === j1728 ? 6 : 12), 0);              // 24 Σ 1/|Aut E|
+  const countOK = V === deuringFloor && 12 * V === eichler12 && mass24 === p - 1 && D.roots.length === D.m && uvEq(brute, ss) && jOK;
+  // the 2-isogenies: the roots of Φ₂(j, Y) in 𝔽_{p²}, with multiplicity (char p > 3: by the derivatives)
+  const phi = PHI2.map(([a, b, c]) => [a, b, Number(((c % BigInt(p)) + BigInt(p)) % BigInt(p))]);
+  const ix = new Map(ss.map((j, i) => [j, i])), Bm = Array.from({length: V}, () => new Array(V).fill(0));
+  let regular = true, closed = true;
+  for (let i = 0; i < V; i++) {
+    const cY = [0, 0, 0, 0]; for (const [a, b, c] of phi) cY[b] = add(cY[b], mul(c, pow(ss[i], a)));
+    let tot = 0;
+    for (let Y = 0; Y < q; Y++) {
+      if (add(mul(add(mul(add(mul(cY[3], Y), cY[2]), Y), cY[1]), Y), cY[0]) !== 0) continue;
+      const d1 = add(mul(add(mul(mul(3, cY[3]), Y), mul(2, cY[2])), Y), cY[1]), d2 = add(mul(6, mul(cY[3], Y)), mul(2, cY[2]));
+      const mult = d1 !== 0 ? 1 : (d2 !== 0 ? 2 : 3); tot += mult;
+      if (!ix.has(Y)) closed = false; else Bm[i][ix.get(Y)] += mult;
+    }
+    if (tot !== 3) regular = false;
+  }
+  // Frobenius j ↦ jᵖ: the conjugation √r ↦ −√r, a permutation of the vertices and an automorphism of the graph
+  const perm = ss.map(j => ix.get(pow(j, p)));
+  const conjOK = ss.every(j => pow(j, p) === conj(j));
+  const permOK = perm.every(x => x !== undefined) && new Set(perm).size === V;
+  const autOK = permOK && Bm.every((row, i) => row.every((x, j) => Bm[perm[i]][perm[j]] === x));
+  const fixedIx = ss.map((_, i) => i).filter(i => perm[i] === i), inFp = ss.filter(j => j < p);
+  const fixOK = fixedIx.length === inFp.length && fixedIx.every(i => ss[i] < p);
+  const allFixed = fixedIx.length === V, monster = MONSTER_PRIMES.includes(p);
+  // the odd vector of the flip off the Monster primes: e(j) − e(jᵖ), sent to its negative (RH.OggShtuka.ogg_not_monster)
+  let odd = null; if (!allFixed) { const i = ss.findIndex((_, t) => perm[t] !== t); odd = ss.map((_, t) => (t === i ? 1 : t === perm[i] ? -1 : 0)); }
+  const oddOK = allFixed || odd.every((v, t) => odd[perm[t]] === -v);
+  // T₂'s spectrum: the characteristic polynomial (Faddeev and LeVerrier), its real roots
+  const cp = charPoly(Bm), ev = realRoots(cp, -3.6, 3.6);
+  const top = ev.length ? Math.max(...ev) : NaN, rest = ev.slice().sort((x, y) => x - y); rest.splice(rest.findIndex(x => Math.abs(x - 3) < 1e-9), 1);
+  const specOK = ev.length === V && Math.abs(top - 3) < 1e-9 && Bm.every(r => r.reduce((s, x) => s + x, 0) === 3) && rest.every(x => Math.abs(x) <= 2 * Math.SQRT2 + 1e-9);
+  // the pairs' minimal polynomials x² − sx + n over 𝔽ₚ, for the labels
+  const minpoly = ss.map((j, i) => (perm[i] === i ? null : [mul(1, add(j, conj(j))) % p, mul(j, conj(j)) % p]));
+  return {p, K, D, ss, V, Bm, brute, deuringFloor, eichler12, mass24, countOK, regular, closed, perm, conjOK, permOK, autOK,
+    fixedIx, inFp, fixOK, allFixed, monster, oggOK: allFixed === monster, odd, oddOK, cp, ev, rest, specOK, minpoly, j1728};
+}
+function charPoly(M) {   // det(xI − M) = Σ c[i] xⁱ, exactly, for a small integer matrix
+  const n = M.length, c = new Array(n + 1).fill(0); c[n] = 1;
+  const mm = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+  let Mk = null;
+  for (let k = 1; k <= n; k++) {
+    Mk = k === 1 ? M.map(r => r.slice()) : mm(M, Mk.map((r, i) => r.map((v, j) => v + (i === j ? c[n - k + 1] : 0))));
+    c[n - k] = -Mk.reduce((s, r, i) => s + r[i], 0) / k;
+  }
+  return c;
+}
+function realRoots(c, lo, hi) {
+  const f = x => c.reduce((s, v, i) => s + v * x ** i, 0), out = [], h = 1e-3;
+  let x0 = lo, f0 = f(x0);
+  for (let x1 = lo + h; x1 <= hi + 1e-12; x1 += h) {
+    const f1 = f(x1);
+    if (f0 === 0) out.push(x0);
+    else if (f0 * f1 < 0) { let a = x0, b = x1, fa = f0; for (let t = 0; t < 60; t++) { const m = (a + b) / 2, fm = f(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } } out.push((a + b) / 2); }
+    x0 = x1; f0 = f1;
+  }
+  return out;
+}
+// Eichler–Shimura's curves at the two levels whose T₂ has rational eigenvalues (Cremona's labels; LMFDB 11.a2, 37.a1, 37.b2)
+const ES_CURVES = {11: [['X₀(11) = 11a1', [0, -1, 1, -10, -20]]], 37: [['37a1', [0, 0, 1, -1, 0]], ['37b1', [0, 1, 1, -23, -50]]]};
+function traceAt2([a1, a2, a3, a4, a6]) { let N = 1; for (let x = 0; x < 2; x++) for (let y = 0; y < 2; y++) if (md(y * y + a1 * x * y + a3 * y - (x ** 3 + a2 * x * x + a4 * x + a6), 2) === 0) N++; return 3 - N; }
+// the j-invariant of the Frey fibre y² = x(x − a)(x + b) mod p (p ∤ abc): Legendre's λ = −b/a
+function freyJ(a, b, p) {
+  const lam = md(-md(b, p) * invmod(md(a, p), p), p), u = md(lam * lam - lam + 1, p);
+  return md(mulmod(mulmod(256 % p, powmod(u, 3, p), p), invmod(mulmod(mulmod(lam, lam, p), mulmod(md(lam - 1, p), md(lam - 1, p), p), p), p), p), p);
+}
+function deuringMod(a, b, p) {   // RH.FreyStitch.deuring ((p − 1)/2) a b mod p
+  const m = (p - 1) / 2, A = md(-a, p), B = md(b, p); let C = 1, s = 0;
+  for (let i = 0; i <= m; i++) { if (i > 0) C = md(C * (m - i + 1) * invmod(i, p), p); s = md(s + mulmod(mulmod(C * C % p, powmod(A, m - i, p), p), powmod(B, i, p), p), p); }
+  return s;
+}
+const SS_SETS = new Map();
+function ssSetOf(p) { if (!SS_SETS.has(p)) SS_SETS.set(p, ssByDeuring(fp2(p)).ss); return SS_SETS.get(p); }
+
+/* ---------- all the tour's checks that do not depend on the triple, once, on load ---------- */
+const TOURCHK = (() => {
+  const t0 = performance.now(), R = {};
+  R.trees = {}; for (const p of [2, 3, 5]) R.trees[p] = btTree(p, 4);
+  R.treeOK = [2, 3, 5].every(p => R.trees[p].ok);
+  R.e8det = detBareiss(E8_GRAM);
+  R.e8 = {}; for (const p of [2, 3, 5]) R.e8[p] = e8IsotropicLines(p);
+  R.e8OK = R.e8det === 1n && [2, 3, 5].every(p => BigInt(R.e8[p]) === photonCount(8, p));
+  R.m2 = modularSeriesZero(PHI2, 2, 40); R.m3 = modularSeriesZero(PHI3, 3, 40);
+  R.jOK = R.m2.J[1] === 744n && R.m2.J[2] === 196884n && R.m2.J[3] === 21493760n;
+  R.k2 = kroneckerModL(PHI2, 2); R.k3 = kroneckerModL(PHI3, 3);
+  R.sp = phi2Special();
+  R.sym3 = PHI3.every(([a, b, c]) => PHI3.some(([s, t, d]) => s === b && t === a && d === c));
+  R.grid = kroneckerGrid();
+  R.kronOK = R.k2.ok && R.k3.ok;
+  R.phiOK = R.m2.ok && R.m3.ok && R.jOK && R.sp.sym && R.sp.diag && R.sp.at1728 && R.sp.at0 && R.sym3 && R.grid.ok;
+  R.ss = {}; for (const p of [11, 13, 23, 37]) R.ss[p] = ssGraph(p);
+  const S = Object.values(R.ss);
+  R.ssCountOK = S.every(s => s.countOK);
+  R.regOK = S.every(s => s.regular && s.closed);
+  R.frobOK = S.every(s => s.conjOK && s.permOK && s.autOK && s.fixOK);
+  R.monsterSupport = primeSupport(MONSTER_ORDER);
+  R.monsterOK = uvEq(R.monsterSupport, MONSTER_PRIMES);
+  R.ogg = []; for (const p of PRIMES.filter(p => p >= 5 && p <= 71)) { const s = ssSetOf(p); R.ogg.push([p, s.every(j => j < p), MONSTER_PRIMES.includes(p)]); }
+  R.oggOK = R.monsterOK && S.every(s => s.oggOK && s.oddOK) && R.ogg.every(([, all, m]) => all === m);
+  R.es = {}; for (const p of [11, 37]) R.es[p] = ES_CURVES[p].map(([n, c]) => [n, traceAt2(c)]);
+  R.specOK = S.every(s => s.specOK) && [11, 37].every(p => uvEq(R.es[p].map(x => x[1]).sort((x, y) => x - y), R.ss[p].rest.map(x => Math.round(x)))
+    && R.ss[p].rest.every(x => Math.abs(x - Math.round(x)) < 1e-9));
+  R.ms = performance.now() - t0;
+  return R;
+})();
+
+/* ---------- the tour's state ---------- */
+const TOUR = {on: false, step: 1, n: 5, group: null, t0: performance.now(), hold: null, p1: 2, k2: 2, p2: null, p4: 11, anim: null, cam: null,
+  ptsCache: new Map()};
+const tourT = () => TOUR.hold ?? (performance.now() - TOUR.t0) / 1000;
+function tl(html, cls, parent, pos, center, near) {
+  const o = label('', cls, parent, pos, {group: 'tour', center}); o.element.innerHTML = html; if (near) o.userData.near = near; return o;
+}
+function glowPoints(pos, col, color, size, opacity) {
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  if (col) g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  return new THREE.Points(g, new THREE.PointsMaterial({size, map: GLOW, color: col ? 0xffffff : color, vertexColors: !!col, transparent: true,
+    opacity, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true}));
+}
+function segLines(pairs, color, opacity) {   // one LineSegments from a list of [A, B] point pairs
+  const a = new Float32Array(pairs.length * 6); pairs.forEach(([A, B], i) => { a.set([A.x, A.y, A.z, B.x, B.y, B.z], i * 6); });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3));
+  return new THREE.LineSegments(g, new THREE.LineBasicMaterial({color: new THREE.Color(color), transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false}));
+}
+function fibreAt(p) {
+  const f = APP.fibres.get(p);
+  return f ? {pos: f.group.position.clone(), top: f.R + f.r0, f} : {pos: spinePoint(xOfPrime(p)), top: ringR(p) + tubeR(p), f: null};
+}
+const signedN = n => (n > 0 ? n : MINUS + Math.abs(n));
+const evTxt = x => { const r = Math.round(x); return Math.abs(x - r) < 1e-9 ? num(r) : num(+x.toFixed(3)); };
+
+/* ---------- step 1: a lattice and its p + 1 neighbours ---------- */
+function buildTour1(G) {
+  const p = TOUR.p1, T = TOURCHK.trees[p], F = fibreAt(p);
+  const centre = F.pos.clone().add(new THREE.Vector3(3.2, F.top + 2.6, 3.0));
+  const tgt = centre.clone().add(new THREE.Vector3(0.1, -1.75, 0)), pos = tgt.clone().add(new THREE.Vector3(0.9, 1.6, 14.2));
+  const g = new THREE.Group(); g.position.copy(centre); g.lookAt(pos); G.add(g);
+  const RAD = [0, 0.78, 1.55, 2.3], COL = [0xfff3d6, 0xf2c46c, 0x86e1f2, 0xc8baff];
+  const L = T.levels;
+  L[0][0].ang = 0;
+  L[1].forEach((v, k) => { v.ang = Math.PI / 2 + (2 * Math.PI * k) / (p + 1); });
+  for (let r = 2; r <= 3; r++) { const w = (2 * Math.PI) / ((p + 1) * p ** (r - 1)); for (const u of L[r - 1]) u.kids.forEach((v, i) => { v.ang = u.ang + (i - (p - 1) / 2) * w; }); }
+  const xy = v => new THREE.Vector3(RAD[v.r] * Math.cos(v.ang), RAD[v.r] * Math.sin(v.ang), 0);
+  const edges = [], nodes = [];
+  for (let r = 0; r <= 3; r++) {
+    const P = new Float32Array(L[r].length * 3); L[r].forEach((v, i) => P.set(xy(v).toArray(), i * 3));
+    const pts = glowPoints(P, null, COL[r], [0.66, 0.42, 0.32, p === 5 ? 0.2 : 0.26][r], 1); g.add(pts); nodes.push(pts);
+    if (r > 0) { const e = segLines(L[r].map(v => [xy(v.parent), xy(v)]), COL[r], 0.7); g.add(e); edges.push(e); }
+    if (r > 0) tl(`|S${sub(r)}| = ${T.sizes[r]}`, 'fgk', g, new THREE.Vector3(RAD[r] * Math.cos(-0.5), RAD[r] * Math.sin(-0.5), 0), [-0.15, -0.2]);
+    if (r > 0) { const c = []; for (let s = 0; s <= 120; s++) c.push(new THREE.Vector3(RAD[r] * Math.cos(2 * Math.PI * s / 120), RAD[r] * Math.sin(2 * Math.PI * s / 120), -0.01)); g.add(dashedLine(c, COL[r], 0.13, 0.05, 0.07)); }
+  }
+  // one leg: the step L ⊃ M to the first neighbour, a tube
+  const M0 = L[1][0], leg = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(xy(L[0][0]), xy(M0)), 4, 0.028, 8, false), basic(0xff7fb0, 0.85));
+  g.add(leg);
+  // the stem from the fibre to the root, and the thread to E₈
+  G.add(solidLine([F.pos.clone().add(new THREE.Vector3(0, F.top + 0.1, 0)), centre], 0xbfe6ff, 0.35));
+  G.add(dashedLine([centre, E8POS.clone()], 0xf6d48a, 0.5, 0.12, 0.1));
+  // pulse sparks: Tₚ sends L to its p + 1 neighbours
+  const sparks = L[1].map(() => { const s = glowSprite(0xfff3d6, 0.34, 0); g.add(s); return s; });
+  const flash = glowPoints(new Float32Array(L[1].flatMap(v => xy(v).toArray())), null, 0xffffff, 0.7, 0); g.add(flash);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(RAD[3] + 0.2, 64), new THREE.MeshBasicMaterial({transparent: true, opacity: 0, depthWrite: false}));
+  g.add(disc); addPick(disc, {kind: 'tourobj', step: 1});
+  // labels
+  const e8 = TOURCHK.e8[p], pc24 = photonCount(24, p);
+  tl(`L = ℤ${sub(p)}²`, 'fgt', g, new THREE.Vector3(0, 0.12, 0), [0.5, 1.25]);
+  tl(`<b>Hecke at p = ${p}</b><br>(T${sub(p)}f)(L) = Σ f(M), over the ${p + 1} lattices<br>M ⊂ L of index ${p}: one for each line<br>of L/${p}L ≅ 𝔽${sub(p)}², so p + 1 = ${p + 1} of them<br>` +
+    `<span class="c">a vertex: a lattice in ℚ${sub(p)}², up to scaling</span><br>` +
+    `<span class="k">spheres, counted here: ${T.sizes.slice(1).join(', ')}, …</span><br><span class="k">= (p + 1)pʳ⁻¹, every vertex p + 1</span>`, 'fgd', g, new THREE.Vector3(-RAD[3] - 0.3, 0.2, 0), [1, 0.5]);
+  const mid = xy(M0).multiplyScalar(0.5);
+  tl(`one leg: L ⊃ M, [L : M] = ${p}`, 'fgo', g, mid.clone().add(new THREE.Vector3(0.12, 0, 0)), [0, 0.5]);
+  tl(`<b>the same move on the genus, Kneser's ${p}-neighbours</b>: E₈ has ${e8} = photonCount 8 ${p}, the isotropic lines of E₈/${p}E₈ (counted here)<br>` +
+    `rank 24: every Niemeier class has ${pc24} = photonCount 24 ${p}${p === 2 ? ' (rowSum_two, on the cited table)' : ' (Kneser\'s count, the input NiemeierOdd)'}; the dashed line runs to E₈`, 'fgd', g, new THREE.Vector3(0, RAD[3] + 0.28, 0), [0.5, 1]);
+  TOUR.anim = t => {
+    for (let r = 0; r <= 3; r++) {
+      const a = Math.max(0, Math.min(1, (t - 0.55 * r) / 0.6));
+      nodes[r].material.opacity = a; if (r > 0) edges[r - 1].material.opacity = 0.5 * a;
+    }
+    leg.material.opacity = 0.85 * Math.max(0, Math.min(1, (t - 0.6) / 0.6));
+    const c = (t - 2.2) % 3.0, u = ease(Math.max(0, Math.min(1, c / 0.9)));
+    sparks.forEach((s, k) => { s.position.copy(xy(L[1][k])).multiplyScalar(u); s.material.opacity = t > 2.2 && c < 1.05 ? 0.95 : 0; s.visible = s.material.opacity > 0; });
+    flash.material.opacity = t > 2.2 && c > 0.9 && c < 1.7 ? 0.9 * Math.sin(Math.PI * (c - 0.9) / 0.8) : 0;
+  };
+  APP.focus = p; APP.focusDim = 0.16;
+  return {pos, tgt};
+}
+
+/* ---------- step 2: Frobenius on the points of E(𝔽_{pᵏ}) ---------- */
+function tourGoodPrime() {
+  const tri = APP.triple, good = p => APP.fibres.has(p) && tri.infoAt(p).kind === 'good';
+  return basePrimes().find(p => p >= 7 && p <= 19 && good(p)) || basePrimes().find(p => p >= 5 && p <= 31 && good(p)) || null;
+}
+function tourPoints(tri, p, k) {
+  const id = `${tri.a},${tri.b},${p},${k}`;
+  if (!TOUR.ptsCache.has(id)) TOUR.ptsCache.set(id, frobPoints(tri.a, tri.b, p, k));
+  return TOUR.ptsCache.get(id);
+}
+const tourLevels = p => [1, 2, 3].filter(k => p ** k <= 1400);
+function buildTour2(G) {
+  const tri = APP.triple, p = TOUR.p2 = tourGoodPrime();
+  if (!p) { tl('No good prime between 5 and 31 on the base for this triple.', 'fgo', G, new THREE.Vector3(0, 3, 0), [0.5, 0.5]); return {pos: HOME.pos.clone(), tgt: HOME.tgt.clone()}; }
+  const ks = tourLevels(p); if (!ks.includes(TOUR.k2)) TOUR.k2 = ks.includes(2) ? 2 : ks[ks.length - 1];
+  const k = TOUR.k2, D = tourPoints(tri, p, k), f = APP.fibres.get(p), q = D.q, info = tri.infoAt(p);
+  const g = new THREE.Group(); g.position.copy(f.group.position); g.quaternion.copy(f.group.quaternion); G.add(g);
+  const H = f.R + f.r0 + 1.95;
+  g.add(dashedLine([new THREE.Vector3(0, f.R + f.r0 + 0.14, 0), new THREE.Vector3(0, H - 1.05, 0)], 0x9fd8ff, 0.45, 0.07, 0.06));
+  const top = new THREE.Group(); top.position.set(0, H, 0); top.rotation.y = GAL_TURN; g.add(top);
+  const tor = new THREE.Group(); tor.rotation.x = -0.55; top.add(tor);
+  const RT2 = 1.28, rt2 = 0.5;
+  const mesh = new THREE.Mesh(new THREE.TorusGeometry(RT2, rt2, 40, 160), glassMaterial(0x0b4f6c, 0x5fd6ee, 0.26, 0.8)); tor.add(mesh);
+  addPick(mesh, {kind: 'tourobj', step: 2});
+  const s = Math.max(1, Math.round(Math.sqrt(D.n2 / D.n1)));
+  const uv = c => [c[0] / D.n2, md(c[1] / D.n1 + (s * c[0]) / D.n2, 1)];
+  const tp = (u, v, lift, out) => { const ph = 2 * Math.PI * u + Math.PI / 2, ps = 2 * Math.PI * v, rr = rt2 + lift, R0 = RT2 + rr * Math.cos(ps);
+    return out.set(R0 * Math.cos(ph), R0 * Math.sin(ph), rr * Math.sin(ps)); };
+  const v3 = new THREE.Vector3();
+  for (let i = 0; i < 12; i++) {   // faint guides
+    const a = [], b = []; for (let t = 0; t <= 64; t++) { a.push(tp(i / 12, t / 64, 0.004, v3).clone()); b.push(tp(t / 64, i / 12, 0.004, v3).clone()); }
+    tor.add(solidLine(a, 0x7fd4ee, 0.08)); tor.add(solidLine(b, 0x7fd4ee, 0.08));
+  }
+  // orbits of Frobenius, and each point's cycle length
+  const n = D.n, lenOf = new Int32Array(n);
+  for (let i = 0; i < n; i++) { let j = D.img[i], L = 1; while (j !== i && L <= k) { j = D.img[j]; L++; } lenOf[i] = L; }
+  const fixedIx = [], movIx = []; for (let i = 0; i < n; i++) (D.img[i] === i ? fixedIx : movIx).push(i);
+  const FP = new Float32Array(fixedIx.length * 3); fixedIx.forEach((i, t) => FP.set(tp(...uv(D.C[i]), 0.05, v3).toArray(), t * 3));
+  tor.add(glowPoints(FP, null, 0xf2c46c, 0.3, 1));
+  const MP = new Float32Array(movIx.length * 3), MC = new Float32Array(movIx.length * 3);
+  const cc = {2: new THREE.Color(0x86e1f2), 3: new THREE.Color(0xff9fc3)}, other = new THREE.Color(0xc8baff);
+  movIx.forEach((i, t) => (cc[lenOf[i]] || other).toArray(MC, t * 3));
+  const mov = glowPoints(MP, MC, 0xffffff, n > 600 ? 0.11 : 0.17, 0.95); tor.add(mov);
+  // the pair on the fibre's circle, and its k-th power
+  const th = info.theta, R = f.R;
+  if (k > 1) for (const sg of [1, -1]) { const sp = glowSprite(0xffe2a0, 0.5, 0.95); sp.position.set(R * Math.cos(sg * k * th), R * Math.sin(sg * k * th), 0); g.add(sp); }
+  const ax = info.ap === 0 ? '' : info.ap > 0 ? ` ${MINUS} ${info.ap === 1 ? '' : info.ap}x` : ` + ${info.ap === -1 ? '' : -info.ap}x`;
+  tl(`α, ᾱ: x²${ax} + ${p} = 0, |α| = √${p}`, 'fgk', g,
+    new THREE.Vector3(R * Math.cos(th), R * Math.sin(th), 0).multiplyScalar(1.08), [0, 1.3]);
+  if (k > 1) tl(`α${sup(k)} + ᾱ${sup(k)} = ${D.Vk}`, 'fgk', g, new THREE.Vector3(R * Math.cos(k * th), R * Math.sin(k * th), 0).multiplyScalar(1.08), [0.5, 1.5]);
+  // labels
+  const Fq = `𝔽${sub(q)}`, Fp = `𝔽${sub(p)}`;
+  const grp = D.n1 > 1 ? `ℤ/${D.n2} × ℤ/${D.n1}` : `ℤ/${D.n2}`;
+  const map = D.n1 > 1 ? `π(P) = ${D.fP[0]}P + ${D.fP[1]}Q, π(Q) = ${D.fQ[0]}P + ${D.fQ[1]}Q` : `π(P) = ${D.fP[0]}·P`;
+  const orb = D.cyc.map(([L, c]) => (L === 1 ? `${c} fixed` : `${c} of length ${L}`)).join(', ');
+  tl(`E(${Fq}): ${n} points`, 'fgt', top, new THREE.Vector3(0, RT2 + rt2 + 0.4, 0), [0.5, 1]);
+  tl(`<b>Frobenius (x, y) ↦ (xᵖ, yᵖ)</b>, p = ${p}, over ${Fq}, ${q} = ${p}${sup(k)}<br>` +
+    `E(${Fq}) ≅ ${grp}; π is a group map:<br>${map}<br>` +
+    `<span class="i">gold: the ${D.fixed} dots it fixes = E(${Fp}), the ${Fp}-points</span><br>` +
+    `<span class="k">orbits: ${orb}</span><br>` +
+    `π² ${MINUS} aₚπ + p = 0 on every point, aₚ = ${num(D.ap)}<br>` +
+    `#E(${Fq}) = ${p}${sup(k)} + 1 ${MINUS} (α${sup(k)} + ᾱ${sup(k)}) = ${p ** k + 1} ${MINUS} (${num(Number(D.Vk))}) = ${n}`,
+    'fgd', top, new THREE.Vector3(RT2 + rt2 + 0.55, 0.1, 0), [0, 0.5]);
+  // Frobenius moves the dots, one step every 2.7 s
+  const orbit = movIx.map(i => { const o = [i]; for (let t = 1; t < lenOf[i]; t++) o.push(D.img[o[t - 1]]); return o; });
+  const pos2 = mov.geometry.attributes.position;
+  TOUR.anim = t => {
+    const ph = t / 2.7, nn = Math.floor(ph), u = ease(Math.min(1, (ph - nn) / 0.5));
+    orbit.forEach((o, m) => {
+      const a = o[nn % o.length], b = o[(nn + 1) % o.length], A = uv(D.C[a]), B = uv(D.C[b]);
+      const du = sdist(A[0], B[0], 1), dv = sdist(A[1], B[1], 1);
+      tp(A[0] + u * du, A[1] + u * dv, 0.05 + 0.3 * Math.sin(Math.PI * u), v3); pos2.setXYZ(m, v3.x, v3.y, v3.z);
+    });
+    pos2.needsUpdate = true;
+  };
+  // the camera: as the Galois layer's close-up, with this layer's height
+  const qq = f.group.quaternion, Re = new THREE.Vector3(1, 0, 0).applyQuaternion(qq), Im = new THREE.Vector3(0, 1, 0).applyQuaternion(qq), Z = new THREE.Vector3(0, 0, 1).applyQuaternion(qq);
+  const tgt = f.group.position.clone().addScaledVector(Im, 0.45), d = 16.5 + 0.6 * f.R;
+  const side = Z.clone().multiplyScalar(-Math.sin(GAL_TURN)).addScaledVector(Re, Math.cos(GAL_TURN));
+  const dir = Z.clone().multiplyScalar(Math.cos(GAL_TURN)).addScaledVector(Re, Math.sin(GAL_TURN)).addScaledVector(Im, 0.3).normalize();
+  tgt.addScaledVector(side, 1.35);
+  APP.focus = p; APP.focusDim = 0.08;
+  return {pos: tgt.clone().addScaledVector(dir, d), tgt};
+}
+
+/* ---------- step 3: Kronecker's congruence, in an inset ---------- */
+const KPOS = new THREE.Vector3(26.0, 3.6, 3.0);
+const sgl = j => Math.sign(j) * Math.log10(1 + Math.abs(j)), sglInv = s => Math.sign(s) * (10 ** Math.abs(s) - 1);
+const PHI2C = (() => { const c = [[], [], [], []]; for (const [a, b, v] of PHI2) c[b][a] = Number(v); return c.map(r => Array.from({length: 4}, (_, i) => r[i] || 0)); })();
+function phi2Y(X) { return PHI2C.map(r => ((r[3] * X + r[2]) * X + r[1]) * X + r[0]); }   // Φ₂(X, Y) = Σ_b cY[b] Yᵇ
+function phi2RealRoots(X, lo = -8.6, hi = 8.6, h = 0.05) {
+  const c = phi2Y(X), f = s => { const Y = sglInv(s); return ((c[3] * Y + c[2]) * Y + c[1]) * Y + c[0]; }, out = [];
+  let s0 = lo, f0 = f(s0);
+  for (let s1 = lo + h; s1 <= hi + 1e-9; s1 += h) {
+    const f1 = f(s1);
+    if (f0 === 0) out.push(s0);
+    else if (f0 * f1 < 0) { let a = s0, b = s1, fa = f0; for (let t = 0; t < 40; t++) { const m = (a + b) / 2, fm = f(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } } out.push((a + b) / 2); }
+    s0 = s1; f0 = f1;
+  }
+  return out;
+}
+let KRCURVE = null;
+function kronCurve() {
+  if (KRCURVE) return KRCURVE;
+  const out = [];
+  for (let su = -8.4; su <= 8.4; su += 0.008) for (const sv of phi2RealRoots(sglInv(su))) out.push([su, sv], [sv, su]);   // Φ₂ is symmetric
+  return (KRCURVE = out);
+}
+function buildTour3(G) {
+  const R = TOURCHK, K = R.grid;
+  const tgt = KPOS.clone().add(new THREE.Vector3(0.2, -2.3, 0)), pos = tgt.clone().add(new THREE.Vector3(-1.2, 1.0, 19.2));
+  const g = new THREE.Group(); g.position.copy(KPOS); g.lookAt(KPOS.clone().add(pos).sub(tgt)); G.add(g);
+  const X0 = -5.55, X1 = 5.55, Y0 = -3.75, Y1 = 3.95;
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(X1 - X0, Y1 - Y0), new THREE.MeshBasicMaterial({color: 0x070b18, transparent: true, opacity: 0.7, depthWrite: false}));
+  back.position.set((X0 + X1) / 2, (Y0 + Y1) / 2, -0.05); g.add(back); addPick(back, {kind: 'tourobj', step: 3});
+  g.add(solidLine([[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1], [X0, Y0]].map(([x, y]) => new THREE.Vector3(x, y, 0)), 0x9fb4e8, 0.35));
+  // left: the real points of Φ₂ = 0, axes sign(j) log₁₀(1 + |j|)
+  const LC = new THREE.Vector3(-2.75, -0.2, 0), HS = 2.25, SC = HS / 8.6;
+  const toL = (su, sv) => new THREE.Vector3(LC.x + su * SC, LC.y + sv * SC, 0);
+  g.add(solidLine([toL(-8.6, -8.6), toL(8.6, -8.6), toL(8.6, 8.6), toL(-8.6, 8.6), toL(-8.6, -8.6)], 0x9fb4e8, 0.25));
+  g.add(solidLine([toL(-8.6, 0), toL(8.6, 0)], 0x9fb4e8, 0.18)); g.add(solidLine([toL(0, -8.6), toL(0, 8.6)], 0x9fb4e8, 0.18));
+  g.add(dashedLine([toL(-8.6, -8.6), toL(8.6, 8.6)], 0x9fb4e8, 0.25, 0.06, 0.06));
+  const pts = kronCurve(), CP = new Float32Array(pts.length * 3);
+  pts.forEach(([a, b], i) => CP.set(toL(a, b).toArray(), i * 3));
+  g.add(glowPoints(CP, null, 0xf2c46c, 0.05, 0.75));
+  // the diagonal: Φ₂(X, X) = −(X − 8000)(X − 1728)(X + 3375)², endomorphisms of degree 2
+  for (const [j, t, c, dx] of [[1728, '1728: ℤ[i]', [1, 0.5], -0.1], [8000, '8000: ℤ[√−2]', [0, 0.5], 0.1], [-3375, '−3375: ℤ[(1 + √−7)/2]', [0, 0.5], 0.1]]) {
+    const s = glowSprite(0xffffff, 0.26, 1); s.position.copy(toL(sgl(j), sgl(j))); g.add(s);
+    tl(t, 'small', g, toL(sgl(j), sgl(j)).add(new THREE.Vector3(dx, -0.04, 0)), c);
+  }
+  const m1 = glowSprite(0xff9fc3, 0.3, 1); m1.position.copy(toL(sgl(1728), sgl(287496))); g.add(m1);
+  tl('T₂(1728) = (1728) + 2·(287496)', 'small', g, toL(sgl(1728), sgl(287496)).add(new THREE.Vector3(-0.08, 0.02, 0)), [1, 0.5]);
+  tl('Y ≈ X²: q ↦ q²', 'fgk', g, toL(3.4, 7.6), [1.05, 0.5]);
+  tl('X ≈ Y²: q ↦ q<sup>1/2</sup>, twice (±)', 'fgk', g, toL(7.4, -4.6), [0.9, -0.6]);
+  tl('over ℂ: the real points of Φ₂(X, Y) = 0<br><span class="c">axes sign(j)·log₁₀(1 + |j|), X across, Y up</span>', 'fgd', g, toL(0, 8.7), [0.5, 1]);
+  // the sweep: a vertical line X = a and its real roots
+  const sweep = solidLine([toL(0, -8.6), toL(0, 8.6)], 0xff9fc3, 0.55); g.add(sweep);
+  const marks = [0, 1, 2].map(() => { const s = glowSprite(0xffffff, 0.32, 0); g.add(s); return s; });
+  const sweepLbl = tl('', 'pair', g, toL(0, -8.6), [0.5, -0.4]);
+  // right: mod 2, over 𝔽₁₆
+  const RC = new THREE.Vector3(2.85, -0.2, 0), half = 2.2, cell = (2 * half) / 16;
+  const toR = (ex, ey) => new THREE.Vector3(RC.x - half + cell * (ex + 0.5), RC.y - half + cell * (ey + 0.5), 0);
+  const GP = new Float32Array(256 * 3); for (let a = 0; a < 16; a++) for (let b = 0; b < 16; b++) GP.set(toR(a, b).toArray(), (a * 16 + b) * 3);
+  g.add(glowPoints(GP, null, 0x9fb4e8, 0.06, 0.45));
+  g.add(solidLine([toR(-0.5, -0.5), toR(15.5, -0.5), toR(15.5, 15.5), toR(-0.5, 15.5), toR(-0.5, -0.5)], 0x9fb4e8, 0.25));
+  const frS = [], verS = [];
+  for (const [x, y] of K.fr) { const s = glowSprite(0xf2c46c, 0.24, 1); s.position.copy(toR(x, y)); g.add(s); frS.push(s); }
+  for (const [x, y] of K.ver) { const s = glowSprite(0xb9a6ff, 0.24, 1); s.position.copy(toR(x, y)).add(new THREE.Vector3(0, 0, 0.01)); g.add(s); verS.push(s); }
+  for (const [x, y] of K.cross) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.01, 6, 40), basic(0xffffff, 0.9)); r.position.copy(toR(x, y)); g.add(r); }
+  // the two lines of slope 2 and ½ in the log order (x = gⁱ ↦ g²ⁱ), drawn where they do not wrap
+  for (let i = 0; i < 14; i++) if (2 * i + 2 < 15) {
+    g.add(solidLine([toR(1 + i, 1 + 2 * i), toR(2 + i, 3 + 2 * i)], 0xf2c46c, 0.3));
+    g.add(solidLine([toR(1 + 2 * i, 1 + i), toR(3 + 2 * i, 2 + i)], 0xb9a6ff, 0.3));
+  }
+  const col = new THREE.Mesh(new THREE.PlaneGeometry(cell * 0.9, 2 * half), basic(0xff9fc3, 0.1)); g.add(col);
+  const colLbl = tl('', 'pair', g, toR(0, -0.5), [0.5, -0.4]);
+  tl('mod 2, over 𝔽₁₆: Φ₂ ≡ (X² − Y)(X − Y²)<br><span class="i">gold: Y = X², Frobenius</span>; <span class="c">violet: X = Y², Verschiebung</span><br>' +
+    'rings: the 4 crossings, x ∈ 𝔽₄ = 𝔽<sub>2²</sub>; axes 0, 1, g, …, g¹⁴ (g generates 𝔽₁₆ˣ)', 'fgd', g, toR(7.5, 15.6), [0.5, 1]);
+  tl('Kronecker at p = 2: T₂ ≡ Fr + Ver', 'cdt', g, new THREE.Vector3(0, Y1 - 0.12, 0), [0.5, 0]);
+  const ok = R.m2.ok && R.k2.ok && K.ok;
+  tl(`Φ₂ = X³ + Y³ ${MINUS} X²Y² + 1488(X²Y + XY²) ${MINUS} 162000(X² + Y²) + 40773375XY + 8748000000(X + Y) ${MINUS} 157464000000000<br>` +
+    `<span class="${ok ? 'g' : 'o'}">checked on load: Φ₂(j(q), j(q²)) = 0 through q${sup(R.m2.upTo)}; Φ₂ ≡ (X² ${MINUS} Y)(X ${MINUS} Y²) mod 2 with BigInt; ` +
+    `its zeros over 𝔽₁₆ are exactly the two graphs (${K.zero.length} of 256)</span>`, 'fgd', g, new THREE.Vector3(0, Y0 + 0.1, 0), [0.5, 1]);
+  TOUR.anim = t => {
+    const s0 = 7.6 * Math.sin(0.32 * t - 0.6);
+    sweep.position.set(s0 * SC, 0, 0);
+    const all = phi2RealRoots(sglInv(s0), -17.5, 17.5), rts = all.filter(v => Math.abs(v) <= 8.6);
+    marks.forEach((m, i) => { const ok2 = i < rts.length; m.visible = ok2; m.material.opacity = ok2 ? 1 : 0; if (ok2) m.position.copy(toL(s0, rts[i])); });
+    sweepLbl.position.copy(toL(s0, -8.6));
+    const a = Math.round(sglInv(s0)), at = (a < 0 ? MINUS : '') + Math.abs(a).toLocaleString('en-CA');
+    sweepLbl.element.textContent = `X = ${at}: ${all.length} real root${all.length === 1 ? '' : 's'}${rts.length < all.length ? `, ${rts.length} in view` : ''}`;
+    const e = Math.floor(t / 1.3) % 16;
+    col.position.copy(toR(e, 7.5));
+    const fr = K.fr.find(([x]) => x === e), ve = K.ver.find(([x]) => x === e);
+    colLbl.position.copy(toR(e, -0.5));
+    colLbl.element.innerHTML = `x = ${e === 0 ? '0' : e === 1 ? '1' : 'g' + sup(e - 1)}: Y = x² once, Y = x<sup>1/2</sup> twice`;
+    frS.forEach((s, i) => s.scale.setScalar(K.fr[i][0] === e ? 0.42 : 0.24)); verS.forEach((s, i) => s.scale.setScalar(K.ver[i][0] === e ? 0.42 : 0.24));
+    void fr; void ve;
+  };
+  APP.focus = null;
+  return {pos, tgt};
+}
+
+/* ---------- step 4: the supersingular graph ---------- */
+function buildTour4(G) {
+  const p = TOUR.p4, S = TOURCHK.ss[p], F = fibreAt(p), V = S.V, tri = APP.triple;
+  const centre = F.pos.clone().add(new THREE.Vector3(0.0, F.top + 2.15, 0.6));
+  const tgt = centre.clone().add(new THREE.Vector3(1.75, -1.55, 0)), pos = tgt.clone().add(new THREE.Vector3(0.9, 1.25, 10.4));
+  const g = new THREE.Group(); g.position.copy(centre); g.lookAt(pos); G.add(g);
+  const flip = new THREE.Group(); g.add(flip);
+  G.add(solidLine([F.pos.clone().add(new THREE.Vector3(0, F.top + 0.1, 0)), centre.clone().add(new THREE.Vector3(0, -1.2, 0))], 0xbfe6ff, 0.3));
+  // layout: the j in 𝔽ₚ on the mirror axis (ordered so that no edge passes over a vertex), each pair (j, jᵖ) mirrored
+  const P = new Array(V), pairs = []; let axis = S.ss.map((_, i) => i).filter(i => S.perm[i] === i);
+  S.ss.forEach((_, i) => { if (S.perm[i] > i) pairs.push([i, S.perm[i]]); });
+  if (axis.length === 3) {
+    const cost = o => { let c = 0; for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) c += (S.Bm[o[x]][o[y]] + S.Bm[o[y]][o[x]]) * Math.max(0, Math.abs(x - y) - 1); return c; };
+    axis = [[0, 1, 2], [0, 2, 1], [1, 0, 2]].map(o => o.map(t => axis[t])).sort((u, v) => cost(u) - cost(v))[0];
+  }
+  const ya = axis.length === 1 ? [pairs.length ? 0.95 : 0] : axis.length === 2 ? [0.85, -0.85] : [1.3, 0, -1.3];
+  axis.forEach((i, t) => { P[i] = new THREE.Vector3(0, ya[t], 0); });
+  pairs.forEach(([i, j], t) => { const y = -0.75 - 0.9 * t; P[i] = new THREE.Vector3(1.3, y, 0); P[j] = new THREE.Vector3(-1.3, y, 0); });
+  // edges: from each vertex its 3, counted with multiplicity (B[i][j] arcs from i to j). Every bulge is chosen so that the
+  // mirror x ↦ −x carries the drawing onto itself whenever Frobenius is an automorphism of the graph.
+  const arcs = [], onAxis = i => Math.abs(P[i].x) < 1e-6;
+  const dirSgn = (i, j) => (P[i].y > P[j].y + 1e-6 ? 1 : P[i].y < P[j].y - 1e-6 ? -1 : (P[i].x > P[j].x ? 1 : -1));
+  for (let i = 0; i < V; i++) for (let j = 0; j < V; j++) {
+    const m = S.Bm[i][j];
+    for (let s = 0; s < m; s++) {
+      let curve;
+      if (i === j) {   // loops, in the plane: above or below a vertex on the axis, outward from one off it
+        const dir = onAxis(i) ? new THREE.Vector3(0, P[i].y >= 0 || (axis.length > 1 && P[i].y > -1e-6 && axis.indexOf(i) === 0) ? 1 : -1, 0) : new THREE.Vector3(Math.sign(P[i].x), 0, 0);
+        const mid3 = onAxis(i) && axis.length === 3 && axis.indexOf(i) === 1;   // the middle vertex: its loops ring it
+        const side = new THREE.Vector3(-dir.y, dir.x, 0);
+        const r = (mid3 ? 0.2 : 0.22) + 0.11 * s, c = mid3 ? P[i].clone() : P[i].clone().addScaledVector(dir, r), pts = [];
+        for (let t = 0; t <= 48; t++) { const a = (2 * Math.PI * t) / 48; pts.push(c.clone().addScaledVector(dir, -r * Math.cos(a)).addScaledVector(side, r * Math.sin(a))); }
+        curve = new THREE.CatmullRomCurve3(pts);
+      } else {
+        const mid = P[i].clone().add(P[j]).multiplyScalar(0.5), d = dirSgn(i, j);
+        if (onAxis(i) && onAxis(j)) {   // symmetric pairs of bulges ±b; an odd one out bows toward the viewer
+          const k = Math.floor(s / 2), b = (d > 0 ? 0.42 : 0.26) + 0.34 * k;
+          if (m % 2 === 1 && s === m - 1) mid.z += d * 0.45; else mid.x += (s % 2 ? -1 : 1) * b;
+        } else if (Math.abs(mid.x) < 1e-6) {   // a pair (j, jᵖ): above or below the chord
+          mid.y += d * (0.3 + 0.26 * s);
+        } else {   // across: outward or inward of the chord, by direction
+          const dv = P[j].clone().sub(P[i]), n = new THREE.Vector3(-dv.y, dv.x, 0).normalize();
+          if (n.x * Math.sign(mid.x) < 0) n.negate();
+          mid.addScaledVector(n, d * (0.22 + 0.2 * s));
+        }
+        curve = new THREE.QuadraticBezierCurve3(P[i], mid, P[j]);
+      }
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.016, 6, false), basic(0x5fd6ee, 0.55)); flip.add(tube);
+      const sp = glowSprite(0xbff6ff, 0.22, 0.9); flip.add(sp); arcs.push({curve, sp, off: (0.37 * arcs.length) % 1});
+    }
+  }
+  // vertices
+  const lbls = [];
+  S.ss.forEach((j, i) => {
+    const fixed = S.perm[i] === i, s = glowSprite(fixed ? 0xf2c46c : 0xb9a6ff, 0.62, 1); s.position.copy(P[i]); flip.add(s);
+    const c = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 10), basic(0xffffff, 1)); c.scale.setScalar(1 / 0.62); s.add(c);
+    addPick(s, {kind: 'tourobj', step: 4});
+    let t;
+    if (fixed) t = j === 0 ? 'j = 0' : j === S.j1728 ? `j = 1728 ≡ ${j}` : `j = ${j}`;
+    else { const [tr, nm] = S.minpoly[i], st = tr > p / 2 ? tr - p : tr, sn = nm > p / 2 ? nm - p : nm;
+      t = `a root of x² ${st >= 0 ? MINUS + ' ' + st : '+ ' + (-st)}x ${sn >= 0 ? '+ ' + sn : MINUS + ' ' + (-sn)}`; }
+    lbls.push(fixed ? tl(t, 'fgk', flip, P[i].clone().add(new THREE.Vector3(0.32, 0.05, 0)), [0, 0.5]) : tl(t, 'pairn', flip, P[i].clone().add(new THREE.Vector3(0, -0.3, 0)), [0.5, 0]));
+  });
+  // the mirror: Frobenius j ↦ jᵖ
+  const ys = P.map(v => v.y), mh = Math.max(...ys) - Math.min(...ys) + 1.3;
+  const mirror = new THREE.Mesh(new THREE.PlaneGeometry(0.02, mh), basic(0xffe2a0, 0.35)); mirror.position.set(0, (Math.max(...ys) + Math.min(...ys)) / 2, 0); g.add(mirror);
+  // the Frey fibre at p
+  let freyTxt;
+  const fi = tri.infoAt(p);
+  if (fi.kind === 'good') {
+    const jF = freyJ(tri.a, tri.b, p), ix = S.ss.indexOf(jF), ss = ix >= 0;
+    if (ss) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.014, 6, 60), basic(0xff7fb0, 0.9)); r.position.copy(P[ix]); flip.add(r); }
+    else { const s = glowSprite(0xff7fb0, 0.4, 0.9); s.position.set(0, -2.2, 0); g.add(s); tl(`the Frey fibre: j = ${jF}, ordinary`, 'fgo', g, new THREE.Vector3(0.25, -2.2, 0), [0, 0.5]); }
+    freyTxt = ss ? `<span class="o">the Frey fibre at ${p} lands on j = ${jF}:<br>supersingular, aₚ = ${num(fi.ap)}</span>` :
+      `<span class="o">the Frey fibre at ${p}: j = ${jF}, ordinary,<br>aₚ = ${num(fi.ap)} ≢ 0 mod ${p}: off the graph</span>`;
+  } else freyTxt = `<span class="o">the Frey fibre at ${p} is a node<br>(${p} divides abc): no j here</span>`;
+  // T₂'s spectrum, and Eichler and Shimura's curves at 11 and 37
+  const spec = [3, ...S.rest].map(evTxt).join(', ');
+  const es = TOURCHK.es[p] ? TOURCHK.es[p].map(([nm, a]) => `${num(a)} = 3 ${MINUS} #E(𝔽₂) for ${nm}`).join('<br>') : '';
+  const gam = {11: 'γ = j in Lam1 (exists_gamma_Lam1)', 13: 'γ in Pizer\'s order (gamma_thirteen)', 23: 'γ = j in Lam1 (exists_gamma_Lam1)', 37: 'no γ in the tree at 37'}[p];
+  const cnt = `${V} = ⌊${p}/12⌋ + ${S.deuringFloor - Math.floor(p / 12)}`;
+  tl(`<b>Supersingular j at p = ${p}</b>: ${cnt}<br>` +
+    `<span class="c">from the roots of Deuring's Σ C(${S.D.m}, i)² tⁱ:<br>${S.D.roots.length} values of t in 𝔽<sub>${p}²</sub>, ${V} of j</span><br>` +
+    `edges: the roots of Φ₂(j, Y), 3 at every vertex<br>` +
+    `T₂ = this adjacency; eigenvalues <b>${spec}</b><br><span class="c">all but the 3 in [${MINUS}2√2, 2√2]</span><br>` +
+    (es ? `<span class="g">${es}<br>(Eichler and Shimura, cited)</span><br>` : '') +
+    `<b>Frobenius j ↦ j<sup>${p}</sup></b>: ${S.allFixed ? `fixes all ${V}, every j in 𝔽${sub(p)}` : `fixes ${S.fixedIx.length}, swaps ${V - S.fixedIx.length}`}<br>` +
+    `${p} ${S.monster ? 'divides |M| (Ogg)' : 'does not divide |M|'}` +
+    (S.allFixed ? '<br>' : `: the odd vector e(j) ${MINUS} e(jᵖ),<br><span class="o">T${sub(p)}v = ${MINUS}v</span><br>`) +
+    `<span class="c">Čerednik–Drinfeld: Frobenius here is the<br>shift by γ, nrd γ = ${p}; ${gam}</span><br>${freyTxt}`,
+    'fgd', g, new THREE.Vector3(2.15, 0.15, 0), [0, 0.5]);
+  tl(`the 2-isogeny graph mod ${p}`, 'fgt', g, new THREE.Vector3(0, 2.0, 0), [0.5, 1]);
+  // a thread to the Čerednik–Drinfeld inset at ∞ (its γ)
+  const gw = cdGroup.localToWorld(new THREE.Vector3(-0.3, 2.15, 0)), a0 = centre.clone().add(new THREE.Vector3(-0.4, 1.4, 0));
+  const ctrl = a0.clone().add(gw).multiplyScalar(0.5).add(new THREE.Vector3(0, 7, 0));
+  G.add(dashedLine(new THREE.QuadraticBezierCurve3(a0, ctrl, gw).getPoints(80), 0xffd890, 0.35, 0.25, 0.2));
+  tl('to γ in the Čerednik–Drinfeld inset at ∞', 'small', G, a0.clone().add(new THREE.Vector3(-0.15, 0.2, 0)), [1, 0.5]);
+  TOUR.anim = t => {
+    const c = t % 9, s = c < 3.5 ? 0 : c < 5 ? ease((c - 3.5) / 1.5) : c < 7.5 ? 1 : 1 - ease((c - 7.5) / 1.5);
+    flip.scale.x = Math.cos(Math.PI * s) || 1e-4;
+    mirror.material.opacity = 0.2 + 0.4 * Math.sin(Math.PI * s);
+    for (const a of arcs) { const u = (0.32 * t + a.off) % 1; a.sp.position.copy(a.curve.getPoint(u)); a.sp.material.opacity = 0.9 * Math.sin(Math.PI * u); }
+  };
+  APP.focus = p; APP.focusDim = 0.16;
+  return {pos, tgt};
+}
+
+/* ---------- step 5: the Frobenius = Hecke thread ---------- */
+function buildTour5(G) {
+  const tri = APP.triple, R = TOURCHK;
+  const tgt = new THREE.Vector3(1.0, 3.0, -0.6), pos = new THREE.Vector3(-2.4, 8.6, 40.5);
+  const fibres = [...APP.fibres.values()];
+  const gold = fibres.map(f => { const s = glowSprite(0xffd890, 0.42, 0.9); G.add(s); return {s, f, off: Math.random()}; });
+  const viol = fibres.map(f => { const s = glowSprite(0xb9a6ff, 0.36, 0.8); G.add(s); return {s, f, off: Math.random()}; });
+  const rows = [3, 5].map(p => `p = ${p}: T${sub(p)} counts ${R.e8[p]} = 1 + ${p} + … + ${p}⁶ + ${p}³ = ${photonCount(8, p)} = tr Frob${sub(p)} on R₈`).join('<br>');
+  tl(`<b>rank 8: Hecke = Frobenius, proved</b><br>${rows}<br><span class="c">R₈ = ⊕ εʲ (j ≤ 6) ⊕ ε³, at every p ≠ 2 (ℓ = 2)</span>`,
+    'fgd', G, E8POS.clone().add(new THREE.Vector3(-0.7, -0.35, 0)), [1, 0.5]);
+  const second = Math.max(...NV_T2.slice(1));
+  tl(`<b>rank 24 at 2</b>: the photon ${NV_T2[0]} = photonCount 24 2 has<br>its R₂₄ (proved); the 23 others, ${second} down to ${num(NV_T2[NV_T2.length - 1])},<br>` +
+    `<span class="o">need 23 Galois representations: open</span>`, 'fgd', G, new THREE.Vector3(SPEC.x - 0.8, SPEC.y0 + 2.4, SPEC.z), [1, 0.5]);
+  const odd = tri.legs.filter(p => p !== 2 && APP.fibres.has(p));
+  if (odd.length) {
+    const f = APP.fibres.get(odd[odd.length - 1]);
+    tl(`<b>at the primes of abc</b> the pair leaves the circle<br>for the axis, (ε, εp): the local factor 1 ${MINUS} εT`, 'fgd', G,
+      f.group.position.clone().add(new THREE.Vector3(0.9, f.R + 2.2, 0)), [0, 1]);
+  }
+  tl(`<b>at ∞ the degrees balance</b>: ${MINUS}log|Δ| = ${MINUS}Σ vₚ(Δ) log p<br><span class="o">∞ as a leg of the Frey modification: open</span>`, 'fgd', G,
+    spinePoint(X_INF).add(new THREE.Vector3(0.6, 0.5, 0)), [0, 1]);
+  TOUR.anim = t => {
+    for (const o of gold) { const u = (0.18 * t + o.off) % 1; o.s.position.lerpVectors(E8POS, o.f.group.position, u); o.s.material.opacity = 0.9 * Math.sin(Math.PI * u); }
+    for (const o of viol) { const u = (0.18 * t + o.off) % 1; o.s.position.lerpVectors(CC, o.f.group.position, 0.5 * u); o.s.material.opacity = 0.75 * (1 - u); }
+  };
+  APP.focus = null;
+  return {pos, tgt};
+}
+
+/* ---------- the steps' words ---------- */
+const TOUR_STEPS = [
+  {title: 'A lattice and its p + 1 neighbours: where Hecke comes from',
+    text: () => `Over the prime p = ${TOUR.p1}, a vertex is a lattice in ℚ${sub(TOUR.p1)}², up to scaling. Its neighbours are its sublattices of index p, one for each line of L/pL ≅ 𝔽${sub(TOUR.p1)}²: ${TOUR.p1 + 1} of them, and the graph they make is a tree. The Hecke operator T${sub(TOUR.p1)} is the sum over those neighbours. On a genus the same move is Kneser's p-neighbour: E₈ has ${TOURCHK.e8[TOUR.p1]} at ${TOUR.p1}. A leg of the shtuka is one such step.`,
+    chips: () => [['computed', `tree built here: ${TOUR.p1 + 1} neighbours each, no cycles`], ['proved', 'spheres (p + 1)pʳ⁻¹: TreeTrapping.sphere'],
+      ['proved', 'a leg is one Kneser step: kneser_shtuka'], ['proved', '8390655 per class at 2: rowSum_two'], ['computed', `E₈/${TOUR.p1}E₈: ${TOURCHK.e8[TOUR.p1]} isotropic lines`],
+      ['cited', 'the Bruhat–Tits tree and Tₚ on it: standard, not in the tree']]},
+  {title: 'Frobenius on points: where Frobenius comes from',
+    text: () => { const p = TOUR.p2, k = TOUR.k2; return p ? `On the good fibre at p = ${p}, the curve's points over 𝔽${sub(p ** k)} sit on the torus as a finite group. Frobenius raises each coordinate to the ${p}th power. It moves the dots by a group map, and the dots it fixes are exactly the 𝔽${sub(p)}-points. Its eigenvalues are the pair α, ᾱ on the spin circle below, and so #E(𝔽${sub(p ** k)}) = ${p}${sup(k)} + 1 ${MINUS} (α${sup(k)} + ᾱ${sup(k)}).` : 'This triple leaves no good prime between 5 and 31 on the base.'; },
+    chips: () => [['proved', 'the spin circle |α| = √p: freyAB_spin_circle'], ['proved', '#E(𝔽<sub>q</sub>) = q + 1 − (αᵏ + ᾱᵏ), q = pᵏ: freyAB_card_tower'],
+      ['computed', 'every point, Frobenius a group map, its fixed points the 𝔽ₚ-points, π² − aₚπ + p = 0']]},
+  {title: 'Hecke = Frobenius at p: Kronecker\'s congruence',
+    text: () => `T₂ on the j-line sends j = a to the 3 roots of Φ₂(a, Y), so the curve Φ₂(X, Y) = 0 is the Hecke correspondence. Over ℂ its branches run like Y ≈ X² and X ≈ Y². Mod 2 they become exactly that: Φ₂ ≡ (X² ${MINUS} Y)(X ${MINUS} Y²), the graph of Frobenius and its transpose, the Verschiebung. The two roots ±X<sup>1/2</sup> merge into one double root, since ${MINUS}1 = 1 mod 2. So T₂ ≡ Fr + Ver.`,
+    chips: () => [['input', 'Kronecker\'s congruence: a hypothesis in the tree (KroneckerCongruence)'], ['proved', 'given it, T<sub>ℓ</sub> ≡ Fr + Ver on points: roots_kroneckerFibre_residue, placeCongruence_one'],
+      ['proved', 'Φ₂ is phiTwo: phi_eq_phiTwo (FLT tree)'], ['computed', 'Φ₂ mod 2, Φ₃ mod 3 with BigInt; Φ₂, Φ₃ from j\'s q-series']]},
+  {title: 'The supersingular graph: Hecke and Frobenius on the same points',
+    text: () => { const p = TOUR.p4, S = TOURCHK.ss[p]; return `Mod p the two branches cross exactly over 𝔽<sub>p²</sub>, and every supersingular j lies in 𝔽<sub>p²</sub>: at p = ${p} there ${S.V === 1 ? 'is' : 'are'} ${S.V}, the values of j at the roots of Deuring's polynomial. Join each to the roots of Φ₂(j, Y): every vertex gets 3 edges, and T₂ is this graph's adjacency. Frobenius j ↦ jᵖ is a symmetry of the same graph, fixing exactly the j in 𝔽${sub(p)}. ${S.monster ? `${p} divides the Monster's order, and Frobenius fixes every vertex (Ogg).` : `${p} does not divide the Monster's order, and Frobenius swaps two vertices.`}`; },
+    chips: () => [['proved', 'Hasse invariant = Deuring\'s polynomial: hasse_legendre, freyAB_trace_dvd_iff'],
+      ['input', 'Ogg is a node; at a Monster prime Tₚ = 1: ogg_monster'], ['input', 'Frobenius = the shift by γ: cd_frobenius_global_of_cerednikDrinfeld'],
+      ['proved', 'γ balanced with ∞ as a leg: cd_global_balanced; γ at 2: gamma_two'], ['computed', 'counts, 3 edges each, the flip, the spectra'],
+      ['cited', 'the eigenvalue = a Frobenius trace at 11 and 37: Eichler–Shimura']]},
+  {title: 'Putting it together: the Frobenius = Hecke thread',
+    text: () => `Each thread joins the genus to a place p. Along it the Hecke eigenvalue at p must equal the trace of Frobenius at p on a Galois representation. For E₈ it does at every p ≠ 2: Kneser's ${TOURCHK.e8[3]} at 3 is 1 + 3 + … + 3⁶ + 3³. For the photon it holds at every rank; for the other 23 eigenvalues at rank 24 it is open. At the primes of abc Frobenius collapses onto the axis, (ε, εp); at ∞ the degrees balance.`,
+    chips: () => [['proved', 'rank 8: globalHolonomy_rank8'], ['proved', 'the photon at every rank: hasGaloisRep_photon, photon_woven'],
+      ['open', 'the matter at rank 24: globalHolonomy_iff'], ['proved', 'the product formula: log_eq_sum_localDeg'], ['cited', 'the second eigenvalue εp at a node: Tate']]}];
+const TOUR_OPTS = [
+  () => `<span>prime</span>${[2, 3, 5].map(p => `<button data-tp="${p}" class="${p === TOUR.p1 ? 'on' : ''}">${p}</button>`).join('')}`,
+  () => TOUR.p2 ? `<span>level k</span>${tourLevels(TOUR.p2).map(k => `<button data-tk="${k}" class="${k === TOUR.k2 ? 'on' : ''}">${k}</button>`).join('')}<span>over 𝔽<sub>${TOUR.p2}ᵏ</sub></span>` : '',
+  () => '',
+  () => `<span>prime</span>${[11, 13, 23, 37].map(p => `<button data-ts="${p}" class="${p === TOUR.p4 ? 'on' : ''}">${p}</button>`).join('')}<span>11, 13, 23 divide |M|; 37 does not</span>`,
+  () => ''];
+const CHIPNAME = {computed: 'computed here', input: 'input', proved: 'proved', cited: 'cited', open: 'open'};
+
+/* ---------- entering, leaving, moving ---------- */
+function tourBuild(fly = true) {
+  if (TOUR.group) { removePicksUnder(TOUR.group); disposeTree(TOUR.group); TOUR.group = null; }
+  TOUR.anim = null;
+  const G = new THREE.Group(); scene.add(G); TOUR.group = G;
+  const cam = [buildTour1, buildTour2, buildTour3, buildTour4, buildTour5][TOUR.step - 1](G);
+  TOUR.cam = cam; TOUR.t0 = performance.now();
+  const st = TOUR_STEPS[TOUR.step - 1];
+  document.getElementById('tourStep').textContent = `How it works · step ${TOUR.step} of ${TOUR.n}`;
+  document.getElementById('tourTitle').textContent = st.title;
+  document.getElementById('tourText').innerHTML = st.text();
+  document.getElementById('tourOpts').innerHTML = TOUR_OPTS[TOUR.step - 1]();
+  document.getElementById('tourChips').innerHTML = st.chips().map(([k, t]) => `<span class="ci"><span class="chip ${k}">${CHIPNAME[k]}</span>${t}</span>`).join('');
+  document.getElementById('tourDots').innerHTML = TOUR_STEPS.map((_, i) => `<span data-s="${i + 1}" class="${i + 1 === TOUR.step ? 'on' : ''}" title="${TOUR_STEPS[i].title}"></span>`).join('');
+  document.getElementById('tourBack').disabled = TOUR.step === 1;
+  document.getElementById('tourNext').textContent = TOUR.step === TOUR.n ? 'Finish' : 'Next';
+  CAP.pinned = {kind: 'tour', step: TOUR.step}; showCaption(CAP.pinned);
+  filterStatus();
+  if (fly && cam) Object.assign(FLY, {active: true, t0: performance.now(), dur: 1700, p0: camera.position.clone(), q0: controls.target.clone(), p1: cam.pos, q1: cam.tgt});
+  placeTourPanel();
+}
+function tourGo(step) {
+  if (!TOUR.on) { TOUR.on = true; document.body.classList.add('touring'); setRotate(false); }
+  TOUR.step = Math.max(1, Math.min(TOUR.n, step));
+  tourBuild(true);
+}
+function tourExit() {
+  if (TOUR.group) { removePicksUnder(TOUR.group); disposeTree(TOUR.group); TOUR.group = null; }
+  TOUR.on = false; TOUR.anim = null; document.body.classList.remove('touring'); filterStatus(); placeTourPanel();
+  CAP.pinned = null; flyTo('overview'); showCaption({kind: 'overview'});
+}
+function filterStatus() {
+  document.querySelectorAll('#status .ck').forEach(e => e.classList.toggle('off', TOUR.on && e.dataset.st !== '0' && +e.dataset.st !== TOUR.step));
+}
+function placeTourPanel() {
+  const el = document.getElementById('tour'), st = document.getElementById('status');
+  if (el) el.style.bottom = (st.offsetHeight + 18) + 'px';
+}
+function updateTour() { if (TOUR.on && TOUR.anim) TOUR.anim(tourT()); }
+
+/* ---------- the side panel's caption for each step ---------- */
+function tourCaption(step) {
+  const R = TOURCHK;
+  switch (step) {
+  case 1: { const p = TOUR.p1, T = R.trees[p];
+    return {t: `Step 1: the tree at ${p}, and Hecke`, h: kind('proved') +
+      `<p>The vertices are the lattices of ℚ${sub(p)}² up to scaling. This page builds them as Hermite forms (a, b; 0, d) of sublattices of ℤ² of ${p}-power index, takes each one's ${p + 1} sublattices of index ${p} (one per line of L/${p}L), and finds, out to distance 4: every vertex has ${p + 1} distinct neighbours, one back and ${p} new, never a cycle, and the spheres have ${T.sizes.join(', ')} vertices, which is <code>RH.TreeTrapping.sphere</code>: 1, then (p + 1)pʳ⁻¹. The tree's adjacency is Tₚ: (Tₚf)(L) is the sum of f over the ${p + 1} neighbours.</p>` +
+      `<p>On a genus of lattices the same move is Kneser's: a ${p}-neighbour of L comes from an isotropic line of L/${p}L. Counted here, E₈/${p}E₈ has ${R.e8[p]} isotropic lines, and photonCount 8 ${p} = ${photonCount(8, p)}. At 2 every Niemeier class has 8390655 = photonCount 24 2 neighbours, proved row by row. One Kneser step, L ⊃ M ⊂ L′ with [L : M] = [L′ : M] = p, is a leg of the shtuka, balanced.</p>` +
+      `<p class="note">Cited, not in the tree: that these lattices form the Bruhat–Tits tree, and that Tₚ on modular forms is this sum. The tree's band [${MINUS}2√p, 2√p] is Kesten's, cited in TreeTrapping.</p>` +
+      lean('RH.TreeTrapping.sphere', 'RH.AbsoluteShtuka.KneserData.kneser_shtuka', 'RH.AbsoluteShtuka.legCount_shtuka', 'RH.ShtukaThree.rowSum_two', 'RH.ShtukaFamily.photonCount', 'RH.GluedGenus.e8Neighbours', 'RH.ShtukaFamily.isotropic_count')}; }
+  case 2: { const p = TOUR.p2, k = TOUR.k2; if (!p) return {t: 'Step 2', h: '<p>No good prime between 5 and 31 for this triple.</p>'};
+    const D = tourPoints(APP.triple, p, k);
+    return {t: `Step 2: Frobenius on E(𝔽${sub(D.q)})`, h: kind('proved') +
+      `<p>Every point of y² = x(x ${MINUS} ${APP.triple.a})(x + ${APP.triple.b}) over 𝔽${sub(D.q)} is found here: ${D.n} of them, the point at infinity included. The page finds the group, E ≅ ${D.n1 > 1 ? `ℤ/${D.n2} × ℤ/${D.n1}` : `ℤ/${D.n2}`}, with generators, and places each point on the torus at its coordinates in that group, so that adding points is adding on the torus and Frobenius moves the dots by a linear map.</p>` +
+      `<p>Frobenius raises x and y to the ${p}th power. Tested on every point: it is a group map, applied ${k} time${k > 1 ? 's' : ''} it is the identity, it satisfies π² ${MINUS} aₚπ + p = 0 with aₚ = ${num(D.ap)}, and it fixes exactly the ${D.fixed} points with coordinates in 𝔽${sub(p)}, which is #E(𝔽${sub(p)}) = ${D.N1}.</p>` +
+      `<p>That polynomial's roots are the spin-circle pair, α + ᾱ = aₚ, αᾱ = p, |α| = √p. The count of points is the number of fixed points of Frobeniusᵏ: #E(𝔽${sub(D.q)}) = ${p}${sup(k)} + 1 ${MINUS} (α${sup(k)} + ᾱ${sup(k)}) = ${D.n}.</p>` +
+      lean('RH.FreyStitch.freyAB_spin_circle', 'RH.FreyStitch.freyAB_card_tower', 'RH.FreyStitch.natCard_fixed_frobeniusPoint', 'RH.FreyStitch.freyAB_trace_det_torsion')}; }
+  case 3: return {t: 'Step 3: Kronecker\'s congruence, T₂ ≡ Fr + Ver', h: kind('input') +
+    `<p>T<sub>ℓ</sub> on the j-line sends j = a to the ℓ + 1 roots of Φ<sub>ℓ</sub>(a, Y), with multiplicity (proved from FLT's T<sub>ℓ</sub>, given its integrality and norm inputs). Kronecker's congruence Φ<sub>ℓ</sub> ≡ (X<sup>ℓ</sup> ${MINUS} Y)(X ${MINUS} Y<sup>ℓ</sup>) mod ℓ then sends those roots to ā<sup>ℓ</sup> once and to ā<sup>1/ℓ</sup> ℓ times: Frobenius pushforward plus Frobenius pullback. In the tree the congruence is a hypothesis.</p>` +
+    `<p>Checked in this page with BigInt: Φ₂ ≡ (X² ${MINUS} Y)(X ${MINUS} Y²) mod 2 and Φ₃ ≡ (X³ ${MINUS} Y)(X ${MINUS} Y³) mod 3, coefficient by coefficient. The coefficients themselves: Φ₂(j(q), j(q²)) = 0 through q${sup(R.m2.upTo)} and Φ₃(j(q), j(q³)) = 0 through q${sup(R.m3.upTo)}, from j = E₄³/Δ = q⁻¹ + 744 + 196884q + …; Φ₂(X, X) = ${MINUS}(X ${MINUS} 8000)(X ${MINUS} 1728)(X + 3375)², Φ₂(1728, Y) = (Y ${MINUS} 1728)(Y ${MINUS} 287496)², Φ₂(0, Y) = (Y ${MINUS} 54000)³. Over 𝔽₁₆ the zeros of Φ₂ mod 2 are exactly the two graphs, ${R.grid.zero.length} points, crossing at the 4 points of 𝔽₄.</p>` +
+    `<p>The same split on the spin circle: λ = α + p/α exactly when α is a root of X² ${MINUS} λX + p; the Verschiebung is p/Fr.</p>` +
+    lean('ModularCurve.KroneckerCongruence (hypothesis)', 'ModularCurve.ModularPolynomialData.phi_eq_phiTwo', 'RH.MixedEichlerShimura.map_residue_kroneckerFibre', 'RH.MixedEichlerShimura.roots_kroneckerFibre_residue', 'RH.MixedEichlerShimura.heckeDivBar_placeOfJ', 'RH.MixedEichlerShimura.placeCongruence_one', 'RH.FreyCollapse.frobenius_add_verschiebung')};
+  case 4: { const p = TOUR.p4, S = R.ss[p];
+    return {t: `Step 4: the supersingular graph at ${p}`, h: kind('computed') +
+      `<p>Supersingular j at ${p}: the page finds the roots of Deuring's polynomial Σ C(${S.D.m}, i)² tⁱ in 𝔽<sub>${p}²</sub> (${S.D.roots.length}, all distinct) and their j = 256(t² ${MINUS} t + 1)³/(t²(t ${MINUS} 1)²): ${S.V} values. Independently, it counts the points of a curve for each of the ${p * p} j in 𝔽<sub>${p}²</sub> and keeps those with #E ≡ 1 mod ${p}: the same ${S.V}. Deuring's ⌊p/12⌋ + {0, 1, 1, 2} gives ${S.deuringFloor}, Eichler's (p ${MINUS} 1)/12 + ¼(1 ${MINUS} (${MINUS}4/p)) + ⅓(1 ${MINUS} (${MINUS}3/p)) gives ${S.eichler12 / 12}, and the mass Σ 1/|Aut E| = (p ${MINUS} 1)/24.</p>` +
+      `<p>Edges: the roots of Φ₂(j, Y) in 𝔽<sub>${p}²</sub> with multiplicity. Each vertex has exactly 3, all supersingular. T₂ is this adjacency, (${S.Bm.map(r => r.join(' ')).join('; ')}); its eigenvalues ${[3, ...S.rest].map(evTxt).join(', ')}: 3 on the constant vector, the rest in [${MINUS}2√2, 2√2], the band of the tree of step 1 (the graph is Ramanujan: Pizer, cited; checked here). ${R.es[p] ? `At ${p} they are Frobenius traces at 2: ${R.es[p].map(([n, a]) => `${num(a)} for ${n}`).join(', ')}, counted here (Eichler–Shimura and Deuring's correspondence, cited).` : ''}</p>` +
+      `<p>Frobenius j ↦ jᵖ is conjugation in 𝔽<sub>${p}²</sub>; it permutes the vertices, preserves every edge count, and fixes exactly the j in 𝔽${sub(p)}. ${S.allFixed ? `Here that is all ${S.V}: ${p} is a Monster prime, and the shtuka's T${sub(p)} on these places is 1 (ogg_monster, from the node Ogg).` : `Here 2 are swapped: ${p} is not a Monster prime, and the flip has an odd vector (ogg_not_monster).`} Checked for every prime 5 ≤ p ≤ 71: all supersingular j lie in 𝔽ₚ exactly when p divides |M|.</p>` +
+      `<p>Čerednik and Drinfeld: on these places Frobenius is the shift by π, and one global γ with nrd γ = p does both jobs, Frobenius and the lattice shift R ↦ γR, which balances with ∞ as a leg at c = 1/p (the inset at ∞, q′ = 2 there).</p>` +
+      lean('RH.FreyStitch.hasse_legendre', 'RH.FreyStitch.hasse_freyAB', 'RH.FreyStitch.freyAB_trace_dvd_iff', 'RH.OggShtuka.Ogg (node)', 'RH.OggShtuka.ogg_monster', 'RH.OggShtuka.ogg_not_monster', 'RH.OggShtuka.Tp_eq_one_iff', 'RH.OggShtuka.primeFactors_monsterOrder',
+        'RH.CdBalance.cd_frobenius_global_of_cerednikDrinfeld', 'RH.CdBalance.cd_global_balanced', 'RH.CdBalance.gamma_two', 'RH.CdBalance.exists_gamma_Lam1', 'RH.CdBalance.gamma_thirteen')}; }
+  case 5: return {t: 'Step 5: Frobenius = Hecke, the threads', h: kind('open') +
+    `<p>A thread joins the genus to the place p. The Frobenius equation asks that each Hecke eigenvalue at p be the trace of Frobenius at p on a Galois representation of the rank's dimension: for a genus this is GlobalHolonomy.</p>` +
+    `<p>Rank 8, proved: E₈'s eigenvalue at p is its number of Kneser neighbours, ${R.e8[3]} at 3 and ${R.e8[5]} at 5 (counted here as isotropic lines), and R₈ = ⊕ εʲ (j ≤ 6) ⊕ ε³ has trace 1 + p + … + p⁶ + p³ at every p ≠ 2. The photon at every rank, proved: R_n = ⊕ εʲ ⊕ ε<sup>n/2 ${MINUS} 1</sup>. The matter, from rank 16 up, open: at rank 24 GlobalHolonomy is exactly 24 Galois representations, one per eigensystem.</p>` +
+    `<p>At a prime of abc the fibre is a node, and the pair sits on the axis at (ε, εp) (εp cited, from Tate). At ∞ the local degrees balance the legs: the product formula.</p>` +
+    lean('RH.GluedGenus.globalHolonomy_rank8', 'RH.ShtukaFamily.hasGaloisRep_photon', 'RH.ShtukaFamily.photon_woven', 'RH.ShtukaThree.globalHolonomy_iff', 'RH.AbsoluteShtuka.frobeniusEquation_ofGenus', 'RH.FreyCollapse.frey_switch', 'RH.AbsoluteShtuka.log_eq_sum_localDeg')};
+  }
+  return null;
+}
+
+/* ---------- the tour's checks that depend on the triple: the points of step 2, the Frey fibre on the graph ---------- */
+function tourChecks(tri) {
+  return cachedG(`tour${tri.a},${tri.b},${APP.nPrimes}`, () => {
+    const good = q => APP.fibres.has(q) && tri.infoAt(q).kind === 'good';
+    const p = basePrimes().find(q => q >= 7 && q <= 19 && good(q)) || basePrimes().find(q => q >= 5 && q <= 31 && good(q)) || null;
+    let ptsOK = !!p; const D = [];
+    if (p) for (const k of [1, 2]) { const d = tourPoints(tri, p, k); D.push(d); if (!d.ok) ptsOK = false; }
+    let nGood = 0, nJ = 0, freyOK = true; const ssList = [];
+    for (const q of basePrimes()) {
+      if (q < 5 || !good(q)) continue; nGood++;
+      const byAp = tri.infoAt(q).ap % q === 0, byD = deuringMod(tri.a, tri.b, q) === 0;
+      if (byAp !== byD) freyOK = false;
+      if (q <= 97) { nJ++; if (ssSetOf(q).includes(freyJ(tri.a, tri.b, q)) !== byAp) freyOK = false; }
+      if (byAp) ssList.push(q);
+    }
+    return {p, D, ptsOK, nGood, nJ, freyOK, ssList};
+  });
 }
 
 /* ======================================================================================
@@ -1831,7 +2795,7 @@ function tipText(d) {
   bind('tLabels', 'labels');
   const sl = document.getElementById('nprimes'), sv = document.getElementById('nprimesv');
   const showN = () => { sv.textContent = `${APP.nPrimes} (to ${PRIMES[APP.nPrimes - 1]})`; };
-  sl.addEventListener('input', () => { APP.nPrimes = +sl.value; showN(); rebuildBase(false); runChecks(); buildGal(); });
+  sl.addEventListener('input', () => { APP.nPrimes = +sl.value; showN(); rebuildBase(false); runChecks(); buildGal(); if (TOUR.on) tourBuild(false); });
   document.getElementById('tGal').addEventListener('change', e => { GAL.on = e.target.checked; cdGroup.visible = GAL.on; buildGal(); });
   document.querySelectorAll('#ells button').forEach(b => b.addEventListener('click', () => { GAL.ell = +b.dataset.l; GAL.t0 = performance.now(); buildGal(); if (CAP.pinned) showCaption(CAP.pinned); }));
   document.querySelectorAll('#levels button').forEach(b => b.addEventListener('click', () => { GAL.k = +b.dataset.k; GAL.t0 = performance.now(); buildGal(); if (CAP.pinned) showCaption(CAP.pinned); }));
@@ -1842,6 +2806,25 @@ function tipText(d) {
   const toggleBare = () => { document.body.classList.toggle('bare'); hideBtn.textContent = document.body.classList.contains('bare') ? 'Show panels' : 'Hide panels'; };
   hideBtn.addEventListener('click', toggleBare);
   window.addEventListener('keydown', e => { if ((e.key === 'h' || e.key === 'H') && !(e.target instanceof HTMLInputElement)) toggleBare(); });
+  // the tour
+  document.getElementById('tourGo').addEventListener('click', () => tourGo(1));
+  document.getElementById('tourX').addEventListener('click', tourExit);
+  document.getElementById('tourBack').addEventListener('click', () => tourGo(TOUR.step - 1));
+  document.getElementById('tourNext').addEventListener('click', () => (TOUR.step === TOUR.n ? tourExit() : tourGo(TOUR.step + 1)));
+  document.getElementById('tourDots').addEventListener('click', e => { const s = +e.target.dataset.s; if (s) tourGo(s); });
+  document.getElementById('tourOpts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.tp) TOUR.p1 = +b.dataset.tp; else if (b.dataset.tk) TOUR.k2 = +b.dataset.tk; else if (b.dataset.ts) TOUR.p4 = +b.dataset.ts; else return;
+    tourBuild(true);
+  });
+  window.addEventListener('keydown', e => {
+    if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 't' || e.key === 'T') { if (TOUR.on) tourExit(); else tourGo(1); return; }
+    if (!TOUR.on) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); if (TOUR.step === TOUR.n) tourExit(); else tourGo(TOUR.step + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); tourGo(TOUR.step - 1); }
+    else if (e.key === 'Escape') tourExit();
+  });
 }
 function setRotate(on) {
   controls.autoRotate = on;
@@ -1900,10 +2883,10 @@ renderer.domElement.addEventListener('pointerdown', e => { downAt = [e.clientX, 
 renderer.domElement.addEventListener('pointerup', e => {
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;
   const hit = pick();
-  CAP.pinned = hit ? hit : null;
+  CAP.pinned = hit ? hit : (TOUR.on ? {kind: 'tour', step: TOUR.step} : null);
   if (hit && (hit.kind === 'fibre' || hit.kind === 'pair') && hit.f.p !== 2 && hit.f.p !== GAL.p) { GAL.p = hit.f.p; GAL.t0 = performance.now(); buildGal(); }
   showCaption(CAP.pinned || {kind: 'overview'});
-  if (!hit || (hit.f && hit.f.p !== APP.focus)) APP.focus = null;
+  if (!TOUR.on && (!hit || (hit.f && hit.f.p !== APP.focus))) APP.focus = null;
 });
 renderer.domElement.addEventListener('dblclick', () => {
   const hit = pick(); if (hit && (hit.kind === 'fibre' || hit.kind === 'pair')) {
@@ -1969,6 +2952,7 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight); composer.setSize(window.innerWidth, window.innerHeight);
   bloom.setSize(window.innerWidth, window.innerHeight); labelRenderer.setSize(window.innerWidth, window.innerHeight);
+  placeTourPanel();
 });
 
 // spine sparks: light travelling from infinity along the primes
@@ -1987,6 +2971,8 @@ function frame() {
   controls.update();
   for (const f of APP.fibres.values()) f.step(now, time);
   updateGal(now); if (cdGroup.visible) updateCd(now);
+  if (GAL.group) GAL.group.visible = !TOUR.on;
+  updateTour();
   updateJitterbug(time);
   infGroup.userData.halos[0].rotation.z = time * 0.4; infGroup.userData.halos[1].rotation.x = time * 0.3;
   const leech = nodeMeshes[23]; leech.userData.ring.rotation.set(time * 0.5, time * 0.35, 0);
@@ -2011,6 +2997,7 @@ function frame() {
     if (o.userData.group === 'gal') vis = vis && GAL.on && (!APP.focus || APP.focus === GAL.p);
     if (o.userData.group === 'cd') vis = vis && GAL.on && !APP.focus;
     if (vis && o.userData.near) vis = camera.position.distanceTo(o.getWorldPosition(_wp)) < o.userData.near;
+    if (o === hfLabel && TOUR.on) vis = false;
     o.visible = vis;
   }
   if (mouseMoved || (++frameNo % 8 === 0)) { mouseMoved = false; hover(); }
@@ -2031,7 +3018,7 @@ for (const f of APP.fibres.values()) {
 TWEEN.t0 = performance.now() + 700;
 showCaption({kind: 'overview'});
 document.getElementById('loading').remove();
-// optional: #triple=a,b&view=pinch|const|horn|overview|frob|mu|cd&p=11&ell=5&k=1&still
+// optional: #triple=a,b&view=pinch|const|horn|overview|frob|mu|cd&p=11&ell=5&k=1&still, or &tour=1..5&tp=2&tk=2&tss=11&thold=6
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   const tr = (h.get('triple') || '').split(',').map(Number);
@@ -2045,10 +3032,16 @@ function readHash() {
   if (h.has('ell') || h.has('k') || h.has('p')) buildGal();
   if (h.has('still')) setRotate(false);
   if (h.get('view')) { flyTo(h.get('view')); FLY.dur = 10; }
+  // the tour: #tour=1..5, with tp (step 1's prime), tk (step 2's level), tss (step 4's prime), thold (hold its clock, seconds)
+  if ([2, 3, 5].includes(+h.get('tp'))) TOUR.p1 = +h.get('tp');
+  if ([1, 2, 3].includes(+h.get('tk'))) TOUR.k2 = +h.get('tk');
+  if ([11, 13, 23, 37].includes(+h.get('tss'))) TOUR.p4 = +h.get('tss');
+  if (h.has('thold')) TOUR.hold = Math.max(0, +h.get('thold'));
+  if (+h.get('tour') >= 1 && +h.get('tour') <= 5) { tourGo(+h.get('tour')); FLY.dur = 10; }
 }
 readHash();
 window.addEventListener('hashchange', readHash);
-window.__shtuka = {APP, CHECK, flyTo, setTriple, camera, controls, VIS, scene, pickables, caption, GAL, LIP, galChecks, buildGal, cdGroup, CD, HOME};
+window.__shtuka = {APP, CHECK, flyTo, setTriple, camera, controls, VIS, scene, pickables, caption, GAL, LIP, galChecks, buildGal, cdGroup, CD, HOME, TOUR, TOURCHK, tourGo, tourExit};
 frame();
 </script>
 </body>
