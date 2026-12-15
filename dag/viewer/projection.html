@@ -66,15 +66,54 @@ button.on{background:rgba(242,196,108,.16);border-color:rgba(242,196,108,.7);col
 #cap .map b{font:600 10px/1 var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:4px}
 #cap p{margin:0 0 8px;color:#d8dcea}
 #cap .lean{margin-top:4px;padding:7px 9px;border-radius:8px;background:rgba(6,9,20,.6);border:1px solid var(--line)}
-#cap .lean div{margin:2px 0;color:#cfd4e6;font-size:12px}
-#cap .lean .k{display:inline-block;width:62px;font-size:10px;letter-spacing:.4px;text-transform:uppercase}
-#cap .lean .k.p{color:var(--ok)} #cap .lean .k.i{color:var(--leech-hi)} #cap .lean .k.o{color:var(--gap-hi)} #cap .lean .k.c{color:var(--matter-hi)}
+#cap .lean div{margin:3px 0 5px;color:#cfd4e6;font-size:12px}
+#cap .lean .w{display:block;margin:1px 0 0 2px;color:#b9c0d6}
+/* status chips, as on integers.html: proved in the tree / verified outside / input or cited / open / checked on this page */
+.k{display:inline-block;padding:0 6px;margin-right:5px;border-radius:99px;font:600 9.5px/16px var(--sans);letter-spacing:.4px;text-transform:uppercase;border:1px solid;white-space:nowrap;vertical-align:1px}
+.k.p{color:var(--ok);border-color:rgba(143,227,168,.45)}
+.k.v{color:var(--matter-hi);border-color:rgba(134,225,242,.45)}
+.k.i{color:var(--leech-hi);border-color:rgba(200,186,255,.45)}
+.k.o{color:var(--gap-hi);border-color:rgba(255,159,195,.45)}
+.k.c{color:#d9dce8;border-color:rgba(217,220,232,.35);border-style:dashed}
 #cap .note{color:var(--muted);font-size:12px}
+#cap a.loop{display:block;margin:0 0 9px;padding:6px 9px;border-radius:8px;border:1px solid rgba(169,192,255,.35);background:rgba(40,52,92,.35);font-size:12.5px}
+#cap .radii{font:11px/1.5 var(--mono);color:#c9d3f0;margin:-2px 0 8px;padding:5px 8px;border-radius:7px;background:rgba(6,9,20,.5);border:1px solid var(--line)}
+#cap .radii b{font-weight:600;color:var(--photon-hi)}
 .legend{margin:0 0 10px;padding:2px 2px 0;display:grid;grid-template-columns:auto 1fr;gap:5px 9px;align-items:center;font-size:12px;color:#cfd4e6}
 .dot{width:11px;height:11px;border-radius:50%;margin-left:4px;box-shadow:0 0 8px currentColor}
 .sw{width:22px;height:0;border-top:2px solid;margin-left:-1px}
-#timeline{left:334px;right:376px;bottom:58px;padding:10px 16px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+#deck{left:334px;right:376px;bottom:calc(var(--sb, 40px) + 18px);padding:10px 16px 10px}
+#timeline{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin-top:7px;padding-top:8px;border-top:1px solid var(--line)}
 #play{width:38px;height:38px;border-radius:50%;padding:0;font-size:15px;display:flex;align-items:center;justify-content:center}
+/* Frobenius at p: the prime row and the card */
+#frobRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#frobRow .lab{font:600 10.5px/1 var(--sans);letter-spacing:1.3px;text-transform:uppercase;color:var(--photon-hi);white-space:nowrap}
+#pplay{width:23px;height:23px;border-radius:50%;padding:0;font-size:9.5px;flex:none;display:flex;align-items:center;justify-content:center}
+#primes{display:flex;gap:2px;flex:1 1 300px;flex-wrap:wrap}
+#primes button{width:20px;padding:2px 0;font:600 10.5px/1.25 var(--sans);text-align:center;border-radius:6px;color:#c7cde0;background:rgba(30,38,70,.5)}
+#primes button.ram{color:var(--gap-hi);border-style:dashed}
+#primes button.on{background:var(--photon-hi);border-color:var(--photon-hi);color:#151005}
+#frobCard .swaprow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:11px;color:var(--muted)}
+#swapBtn{font-size:11px;padding:3px 8px;flex:none}
+#swapBtn.on{background:rgba(242,196,108,.16);border-color:rgba(242,196,108,.7);color:var(--photon-hi)}
+/* the card: bottom of the left column, beside the slider */
+#frobCard{flex:none;padding:9px 13px 10px;border-color:rgba(242,196,108,.32)}
+#frobHead{font:600 10.5px/1.5 var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--faint)}
+#frobHead b{font:600 17px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--photon-hi);margin:0 4px 0 3px}
+.verdict{display:inline-block;padding:0 8px;border-radius:99px;font:600 10.5px/17px var(--sans);letter-spacing:.2px;text-transform:none;border:1px solid;white-space:nowrap}
+.verdict.split{color:var(--ok);border-color:rgba(143,227,168,.5)} .verdict.inert{color:var(--photon-hi);border-color:rgba(242,196,108,.55)}
+.verdict.ram{color:var(--gap-hi);border-color:rgba(255,159,195,.55)} .verdict.fix{color:#c9d3f0;border-color:rgba(169,192,255,.4)}
+#frobGlyph{margin:6px 0 2px;display:flex;justify-content:center}
+#frobGlyph svg{display:block;max-width:100%;height:auto}
+#frobText{margin-top:4px;font-size:12px;line-height:1.45;color:#dde1ee}
+#frobKinds{margin-top:5px;font-size:11px;color:#b9c0d6;line-height:1.8}
+#frobKinds code{font-size:10.5px}
+/* the full account, at the top of the caption */
+#cap .frobbox{margin:0 0 10px;padding:8px 10px;border-radius:9px;background:rgba(242,196,108,.05);border:1px solid rgba(242,196,108,.3)}
+#cap .frobbox .t{font:600 10px/1.6 var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--photon-hi)}
+#cap .frobbox p{margin:5px 0 6px;font-size:12.3px}
+#cap .frobbox .kinds div{margin:3px 0;font-size:11.5px;color:#c4cadc}
+#cap .frobbox .sm{color:var(--muted)}
 .track{position:relative;padding-top:2px}
 #s{width:100%;accent-color:#f2c46c;margin:0;height:22px}
 .ticks{position:relative;height:30px;margin:0 30px 0 9px}
@@ -98,7 +137,9 @@ button.on{background:rgba(242,196,108,.16);border-color:rgba(242,196,108,.7);col
 #tip .t2{color:var(--muted);font-size:11.5px}
 #tip .mono{font-family:var(--mono);font-size:10.5px;color:#c9d3f0}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font:14px var(--serif);letter-spacing:.5px;pointer-events:none}
-body.bare #controls,body.bare #side,body.bare #status,body.bare #timeline{display:none}
+body.bare #controls,body.bare #side,body.bare #status,body.bare #deck{display:none}
+#left{bottom:calc(var(--sb, 40px) + 22px)}
+#side{max-height:calc(100vh - var(--sb, 40px) - 50px)}
 body.bare #title{opacity:.55}
 body.shot #tip{display:none!important}
 .lbl{position:absolute;font:11px/1.15 var(--sans);color:rgba(214,220,238,.85);text-shadow:0 0 6px #000,0 0 2px #000;white-space:nowrap;pointer-events:none;user-select:none;transform:translate(10px,-50%);transition:opacity .25s}
@@ -128,7 +169,7 @@ body.shot #tip{display:none!important}
   <a class="home" href="index.html">&larr; the viewer</a>
   <h1>From 24 dimensions down to 2</h1>
   <div class="sub">One continuous projection of the Leech lattice's 196560 minimal vectors: a brick of the MOG, the golden fold to H4, the icosahedral shells, the 30-fold Coxeter plane.</div>
-  <span class="badge">a visualisation of proved structure, not a proof</span>
+  <span class="badge">a visualization of proved structure, not a proof</span>
 </div>
 
 <div id="controls" class="panel">
@@ -139,7 +180,6 @@ body.shot #tip{display:none!important}
     <label><input type="checkbox" id="tEdges" checked> Edges and rings</label>
     <label><input type="checkbox" id="tOther" checked> Other shells, dimmed</label>
     <label><input type="checkbox" id="tLabels" checked> Labels</label>
-    <label title="At the ℝ⁴ stage: σ, √5 ↦ −√5, carries the φ-picture to the ψ-picture"><input type="checkbox" id="tSwap"> Galois swap, at the ℝ⁴ stage</label>
   </div>
   <h2>View</h2>
   <div class="btns">
@@ -150,17 +190,31 @@ body.shot #tip{display:none!important}
   <h2>What survives</h2>
   <table id="survive"></table>
 </div>
+<div id="frobCard" class="panel">
+  <div id="frobHead"></div>
+  <div id="frobGlyph"></div>
+  <div id="frobText"></div>
+  <div id="frobKinds"></div>
+  <div class="swaprow"><span>The swap on its own, at ℝ⁴:</span><button id="swapBtn" title="σ: √5 ↦ −√5 at the ℝ⁴ stage, on its own, whatever the prime">Galois swap σ</button></div>
+</div>
 </div>
 
 <div id="side" class="panel"><div id="cap"></div></div>
 
-<div id="timeline" class="panel">
-  <button id="play" title="Play (space)">&#9654;</button>
-  <div class="track">
-    <input type="range" id="s" min="0" max="4" step="0.001" value="0" aria-label="Projection stage">
-    <div class="ticks" id="ticks"></div>
+<div id="deck" class="panel">
+  <div id="frobRow">
+    <span class="lab">Frobenius at p</span>
+    <button id="pplay" title="Step through the primes (P)">&#9654;</button>
+    <div id="primes" role="group" aria-label="Frobenius at p: the prime"></div>
   </div>
-  <div id="stagename"></div>
+  <div id="timeline">
+    <button id="play" title="Play (space)">&#9654;</button>
+    <div class="track">
+      <input type="range" id="s" min="0" max="4" step="0.001" value="0" aria-label="Projection stage">
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <div id="stagename"></div>
+  </div>
 </div>
 
 <div id="status" class="panel"><span class="h">Self-check</span><span>running</span></div>
@@ -307,6 +361,19 @@ const foldMat = t => { const a = t - 1, a2 = a * a; return [
 // RH.Jitterbug.P, Vendor/Whole/Dec14/Jitterbug/Jitterbug.lean l.87: the twelve points (0, ±1, ±t) and cyclic shifts.
 const jitterP = t => [[0, 1, t], [0, 1, -t], [0, -1, t], [0, -1, -t], [t, 0, 1], [-t, 0, 1], [t, 0, -1], [-t, 0, -1],
   [1, t, 0], [1, -t, 0], [-1, t, 0], [-1, -t, 0]];
+// RH.Connect.E8Arithmetic.coxE8, Definitions/Def_RH_Lattice_E8Arithmetic.lean l.34: the E8 Coxeter element, simple-root basis.
+const COX_E8 = [[0, 1, 0, 0, 0, 0, 0, -1], [0, 0, 1, 0, 0, 0, 0, -1], [1, 1, 0, 0, 0, 0, 0, -1], [0, 1, 1, 0, 0, 0, 0, -1],
+  [0, 0, 0, 1, 0, 0, 0, -1], [0, 0, 0, 0, 1, 0, 0, -1], [0, 0, 0, 0, 0, 1, 0, -1], [0, 0, 0, 0, 0, 0, 1, -1]];
+// RH.Connect.E8Arithmetic.goldE8, same file l.48: C⁶ + C⁻⁶.
+const GOLD_E8 = [[0, 0, 0, 0, 1, -1, 0, 0], [0, -1, 0, 1, 0, 0, 0, -1], [0, 0, 0, 0, 1, 0, -1, 0], [0, 0, 0, 0, 1, 0, 0, -1],
+  [0, -1, 0, 1, 0, 0, 0, 0], [-1, -1, 0, 1, 1, -1, 0, 0], [0, -1, -1, 1, 1, 0, -1, 0], [0, -1, 0, 0, 1, 0, 0, -1]];
+// RH.Connect.E8Arithmetic.e8Exponents (l.91) and h4Exponents (l.102), same file.
+const E8_EXPONENTS = [1, 7, 11, 13, 17, 19, 23, 29], H4_EXPONENTS = [1, 11, 19, 29];
+// RH.ShtukaThree.leech_row and a1_to_leech, Vendor/Whole/Dec14/ShtukaThree/ShtukaThree.lean l.149 and l.152: the Leech row of
+// the 2-neighbour table nbr24Two (Chenevier–Lannes' data). RH.Rank24Ladder.coZero (l.767) and a1Class (l.776): |Co₀| and
+// the glue order |M₂₄| of N(A₁²⁴), whose Weyl group is 2²⁴.
+const LEECH_ROW = { toLeech: 98280, toA1: 8292375, a1ToLeech: 4096 };
+const CO_ZERO = 8315553613086720000n, M24 = 244823040n;
 
 /* ======================================================================================
    ARITHMETIC
@@ -656,6 +723,155 @@ const SURV = [
   survive(s => s.y), survive(s => s.h4), survive(s => s.h4.slice(1), sites, 'm3'), survive(s => s.c2)];
 const SURV_ROOTS = [240, survive(s => s.y, OWN).n, survive(s => s.h4, OWN).n, survive(s => s.h4.slice(1), OWN).n, survive(s => s.c2, OWN).n];
 
+/* ---------- 7. Galois on the Coxeter plane: Gal(ℚ(ζ₃₀)/ℚ) ≅ (ℤ/30)ˣ, and Frobenius at p ---------- */
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+const UNITS30 = Array.from({length: 30}, (_, m) => m).filter(m => gcd(m, 30) === 1);
+const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97];
+const ZERO8 = () => Array.from({length: 8}, () => new Array(8).fill(0));
+const madd = (...Ms) => Ms[0].map((r, i) => r.map((_, j) => Ms.reduce((s, M) => s + M[i][j], 0)));
+const msc = (A, k) => A.map(r => r.map(v => v * k));
+// Φ₃₀(X) = X⁸ + X⁷ − X⁵ − X⁴ − X³ + X + 1 (RH.Connect.E8Arithmetic.cyclotomic_thirty), coefficients of X⁰ … X⁸
+const PHI30 = [1, 1, 0, -1, -1, -1, 0, 1, 1];
+const phi30At = P => madd(...PHI30.map((c, k) => msc(P[k], c)));
+// (a) the tree's integer Coxeter element, exactly
+const CXP = [eye(8)]; for (let k = 1; k <= 30; k++) CXP.push(mm(CXP[k - 1], COX_E8));
+const treeOrder30 = maxErr(CXP[30], eye(8)) === 0 && [1, 2, 3, 5, 6, 10, 15].every(k => maxErr(CXP[k], eye(8)) > 0);
+const treePhi30 = maxErr(phi30At(CXP), ZERO8()) === 0;
+const treeGold = maxErr(madd(CXP[6], CXP[24]), GOLD_E8) === 0 && maxErr(madd(mm(GOLD_E8, GOLD_E8), GOLD_E8, msc(eye(8), -1)), ZERO8()) === 0;
+// (b) this page's Coxeter element c = CM (q ↦ a q b on the brick): c³⁰ = 1, Φ₃₀(c) = 0, tr cᵏ = the Ramanujan sum c₃₀(k)
+const CMP = [eye(8)]; for (let k = 1; k <= 30; k++) CMP.push(mm(CMP[k - 1], CM));
+const cmPhi30 = maxErr(phi30At(CMP), ZERO8());
+const ramanujan = k => UNITS30.reduce((s, m) => s + Math.cos(2 * Math.PI * m * k / 30), 0);
+const cmTraceErr = Math.max(...Array.from({length: 30}, (_, k) => Math.abs(CMP[k + 1].reduce((s, r, i) => s + r[i], 0) - ramanujan(k + 1))));
+// the exponents, read off the eigenvalues: cos(2πm/30) is an eigenvalue of (c + cᵀ)/2, twice, exactly when ζ^m and ζ^−m are eigenvalues of c
+function eigSym(S) {
+  const n = S.length, A = S.map(r => r.slice()), V = eye(n);
+  for (let sweep = 0; sweep < 100; sweep++) {
+    let off = 0; for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += A[p][q] * A[p][q];
+    if (off < 1e-28) break;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+      if (Math.abs(A[p][q]) < 1e-20) continue;
+      const th = (A[q][q] - A[p][p]) / (2 * A[p][q]);
+      const t = (th >= 0 ? 1 : -1) / (Math.abs(th) + Math.sqrt(th * th + 1));
+      const c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      for (let k = 0; k < n; k++) { const x = A[k][p], y = A[k][q]; A[k][p] = c * x - s * y; A[k][q] = s * x + c * y; }
+      for (let k = 0; k < n; k++) { const x = A[p][k], y = A[q][k]; A[p][k] = c * x - s * y; A[q][k] = s * x + c * y; }
+      for (let k = 0; k < n; k++) { const x = V[k][p], y = V[k][q]; V[k][p] = c * x - s * y; V[k][q] = s * x + c * y; }
+    }
+  }
+  return { vals: A.map((r, i) => r[i]), vecs: Array.from({length: n}, (_, i) => V.map(r => r[i])) };
+}
+const EIG = eigSym(CM.map((r, i) => r.map((v, j) => (v + CM[j][i]) / 2)));
+const EXPO = Array.from({length: 29}, (_, k) => k + 1).filter(m => EIG.vals.filter(v => Math.abs(v - Math.cos(2 * Math.PI * m / 30)) < 1e-9).length === 2);
+const expoOK = EXPO.join(',') === UNITS30.join(',') && UNITS30.join(',') === E8_EXPONENTS.join(',');
+chk(treeOrder30 && treePhi30 && treeGold && cmOrder === 30 && cmPhi30 < 1e-9 && cmTraceErr < 1e-9 && expoOK,
+  'c³⁰ = 1, exponents = (ℤ/30)ˣ',
+  `The tree's integer Coxeter element coxE8 (Def_RH_Lattice_E8Arithmetic.lean l.34): coxE8³⁰ = 1 and coxE8ᵏ ≠ 1 for k = 1, 2, 3, 5, 6, 10, 15, and Φ₃₀(coxE8) = 0, all exact on the integers (coxE8_pow_thirty, coxE8_charpoly); C⁶ + C²⁴ is the tree's goldE8 and satisfies g² + g − 1 = 0 exactly (goldE8_golden_conceptual). This page's own c, q ↦ a q b: order ${cmOrder}, Φ₃₀(c) = 0 (error ${cmPhi30.toExponential(1)}), and tr cᵏ equals the Ramanujan sum c₃₀(k) for k = 1 to 30 (error ${cmTraceErr.toExponential(1)}), so its eigenvalues are the ζ₃₀^m with m a unit mod 30, each once. Read off the eigenvalues of (c + cᵀ)/2: the exponents are {${EXPO.join(', ')}}, which is (ℤ/30)ˣ and E8's list (Bourbaki; e8Exponents_eq_units).`);
+
+// (c) the four eigenplanes Vₘ (m = 1, 7, 11, 13; V_{30−m} is Vₘ with its orientation reversed)
+const PLANE_M = [1, 7, 11, 13];
+const PLANES = {};
+PLANE_M.forEach(m => { const c = Math.cos(2 * Math.PI * m / 30); PLANES[m] = orthRows(EIG.vecs.filter((v, i) => Math.abs(EIG.vals[i] - c) < 1e-9)); });
+const REF = OWN.findIndex(s => s.x[0] === 4 && s.x[1] === 4); // the followed root (4, 4, 0, …, 0)/√8, the reference point
+// an oriented basis of the plane of exponent m: e₁ along the shadow of y₀, and c turns e₁ towards e₂ by 2πm/30
+function orientedBasis(m, y0) {
+  const ms = m < 15 ? m : 30 - m, B = PLANES[ms];
+  let e1 = B.reduce((w, b) => vadd(w, scl(b, dot(b, y0))), new Array(8).fill(0)); e1 = scl(e1, 1 / nrm(e1));
+  const th = 2 * Math.PI * m / 30;
+  return [e1, scl(vsub(mv(CM, e1), scl(e1, Math.cos(th))), 1 / Math.sin(th))];
+}
+let basisErr = 0;
+UNITS30.forEach(m => { const [e1, e2] = orientedBasis(m, OWN[REF].y), th = 2 * Math.PI * m / 30;
+  basisErr = Math.max(basisErr, Math.abs(nrm(e2) - 1), Math.abs(dot(e1, e2)), nrm(vsub(mv(CM, e2), vadd(scl(e1, -Math.sin(th)), scl(e2, Math.cos(th)))))); });
+// rings in each plane, ring k named by the root's ring in the Coxeter plane (s.ring, innermost first)
+const RING_IN = {};
+PLANE_M.forEach(m => { const B = PLANES[m];
+  const stat = set => { const rs = set.map(s => Math.hypot(...B.map(b => dot(b, s.y)))); const u = [];
+    rs.slice().sort((a, b) => a - b).forEach(r => { if (!u.length || r - u[u.length - 1] > 1e-7) u.push(r); });
+    const byRing = Array.from({length: 8}, (_, k) => rs[set.findIndex(s => s.ring === k)]);
+    return { counts: u.map(r => rs.filter(x => Math.abs(x - r) < 1e-6).length), radii: u, byRing }; };
+  RING_IN[m] = { own: stat(OWN), shadow: stat(SHADOW) }; });
+const ringsAll = PLANE_M.every(m => ['own', 'shadow'].every(k => RING_IN[m][k].counts.length === 8 && RING_IN[m][k].counts.every(c => c === 30)));
+// a root's four squared radii add to its squared length; and plane m's squared radius is σₘ of the Coxeter plane's:
+// |proj_m y|² = (2/30) Σ_j ⟨y, cʲ y⟩ cos(2πmj/30), with rational ⟨y, cʲ y⟩ (in ½ℤ for the length-1 roots)
+let sumSqErr = 0, galRadErr = 0, galRadRat = 0;
+SHADOW.forEach(s => {
+  let tot = 0; PLANE_M.forEach(m => { tot += PLANES[m].reduce((a, b) => a + dot(b, s.y) ** 2, 0); }); sumSqErr = Math.max(sumSqErr, Math.abs(tot - 1));
+  const n = Array.from({length: 30}, (_, j) => dot(s.y, mv(CMP[j], s.y))); const nq = n.map(v => Math.round(2 * v) / 2);
+  galRadRat = Math.max(galRadRat, ...n.map((v, j) => Math.abs(v - nq[j])));
+  PLANE_M.forEach(m => { const geo = PLANES[m].reduce((a, b) => a + dot(b, s.y) ** 2, 0);
+    const gal = (2 / 30) * nq.reduce((a, v, j) => a + v * Math.cos(2 * Math.PI * m * j / 30), 0); galRadErr = Math.max(galRadErr, Math.abs(geo - gal)); });
+});
+// the planes and the golden fold: V₁ ⊕ V₁₁ is the φ-picture (F1's ℝ⁴), V₇ ⊕ V₁₃ the ψ-picture (F2's), and c⁶ + c⁻⁶ is 1/φ on the first, −φ on the second
+const inRows = (F, v) => Math.sqrt(F.reduce((a, r) => a + dot(r, v) ** 2, 0));
+const planeSide = m => { const B = PLANES[m < 15 ? m : 30 - m]; return Math.min(...B.map(b => inRows(F1, b))) > 1 - 1e-9 ? 'phi' : Math.min(...B.map(b => inRows(F2, b))) > 1 - 1e-9 ? 'psi' : '?'; };
+const GCM = madd(CMP[6], CMP[24]);
+const goldPicErr = Math.max(...F1.map(f => nrm(vsub(mv(GCM, f), scl(f, 1 / PHI)))), ...F2.map(f => nrm(vadd(mv(GCM, f), scl(f, PHI)))));
+const sideOK = planeSide(1) === 'phi' && planeSide(11) === 'phi' && planeSide(7) === 'psi' && planeSide(13) === 'psi';
+const radiiTxt = m => RING_IN[m].shadow.byRing.map(r => r.toFixed(4)).join(', ');
+const sameRadii = PLANE_M.every(m => RING_IN[m].shadow.radii.every((r, i) => Math.abs(r - RING_IN[1].shadow.radii[i]) < 1e-9));
+chk(ringsAll && basisErr < 1e-9 && sumSqErr < 1e-9 && galRadErr < 1e-9 && galRadRat < 1e-9 && sideOK && goldPicErr < 1e-9 && sameRadii,
+  '4 planes × 8 rings of 30',
+  `For each exponent pair m, 30 − m, c turns a real plane Vₘ by 2πm/30: four planes, m = 1, 7, 11, 13, from the eigenvectors of (c + cᵀ)/2. Projected onto each, the 240 roots of length 1 and the 240 of length 2 fall on 8 rings of 30, every time, at 8 different radii. The eight radii are the same on every plane, dealt out to the rings in a different order. For the length-1 roots, ring by ring (rings in their order on V₁): V₁ ${radiiTxt(1)}; V₇ ${radiiTxt(7)}; V₁₁ ${radiiTxt(11)}; V₁₃ ${radiiTxt(13)}. A root's four squared radii add to 1 (error ${sumSqErr.toExponential(1)}), and the squared radius on Vₘ is σₘ of the one on V₁: (2/30) Σⱼ ⟨y, cʲy⟩ cos(2πmj/30), with every ⟨y, cʲy⟩ in ½ℤ (error ${galRadErr.toExponential(1)}). V₁ ⊕ V₁₁ is the golden fold's φ-picture and V₇ ⊕ V₁₃ its ψ-picture, and c⁶ + c⁻⁶ acts on them as 1/φ and −φ, the two roots of g² + g − 1 (error ${goldPicErr.toExponential(1)}).`);
+
+// (d) Frobenius at p ∤ 30 is ζ ↦ ζ^p. Measured from the reference root y₀, each root's point on Vₘ is the number
+// H(y)(ζ^m) / H(y₀)(ζ^m) of ℚ(ζ₃₀), with H(y)(X) = Σⱼ ⟨y₀, cʲ y⟩ X^−j an integer polynomial: σ_p applied to the Coxeter plane's
+const Y0 = OWN[REF].y;
+const HCOEF = OWN.map(s => Array.from({length: 30}, (_, j) => dot(Y0, mv(CMP[j], s.y))));
+const hInt = Math.max(...HCOEF.flat().map(v => Math.abs(v - Math.round(v))));
+const HC = HCOEF.map(r => r.map(Math.round));
+const evalH = (row, k) => { let re = 0, im = 0; row.forEach((v, j) => { const a = -2 * Math.PI * k * j / 30; re += v * Math.cos(a); im += v * Math.sin(a); }); return [re, im]; };
+const cdiv = ([a, b], [c, d]) => { const q = c * c + d * d; return [(a * c + b * d) / q, (b * c - a * d) / q]; };
+const FROB_PRIMES = PRIMES.filter(p => 30 % p !== 0);
+let frobErr = 0, frobPerm = true;
+FROB_PRIMES.forEach(p => {
+  const m = p % 30; if (!UNITS30.includes(m)) frobPerm = false;
+  if (new Set(UNITS30.map(a => (a * p) % 30)).size !== 8 || !UNITS30.every(a => UNITS30.includes((a * p) % 30))) frobPerm = false;
+  const [e1, e2] = orientedBasis(m, Y0), z0 = [dot(Y0, e1), dot(Y0, e2)], h0 = evalH(HC[REF], p);
+  OWN.forEach((s, i) => { const geo = cdiv([dot(s.y, e1), dot(s.y, e2)], z0), gal = cdiv(evalH(HC[i], p), h0);
+    frobErr = Math.max(frobErr, Math.hypot(geo[0] - gal[0], geo[1] - gal[1])); });
+});
+chk(frobPerm && hInt < 1e-9 && frobErr < 1e-9,
+  'Frobenius on the planes, p < 100',
+  `For each of the ${FROB_PRIMES.length} primes p < 100 with p ∤ 30, p mod 30 is an exponent (prime_mod_thirty_mem) and m ↦ pm mod 30 permutes the eight exponents. Take the followed root y₀ as reference. On every plane, each of the 240 roots y sits at the number H(y)(ζᵐ)/H(y₀)(ζᵐ) times y₀'s point, where H(y)(X) = Σⱼ ⟨y₀, cʲy⟩ X⁻ʲ has integer coefficients (off by ${hInt.toExponential(1)}). So the picture on the plane of m = p mod 30, oriented so that c turns by 2πm/30, is σₚ, ζ ↦ ζᵖ, applied point by point to the Coxeter plane's: checked for all 240 roots at all ${FROB_PRIMES.length} primes, error ${frobErr.toExponential(1)}. The ring edges, which join y to c·y, become the star polygons {30/m}.`);
+
+/* ---------- 8. Frobenius restricted to ℚ(√5) ⊂ ℚ(ζ₅) ⊂ ℚ(ζ₃₀): split, inert, ramified ---------- */
+const powmod = (b, e, m) => { let r = 1; b %= m; while (e > 0) { if (e & 1) r = (r * b) % m; b = (b * b) % m; e = Math.floor(e / 2); } return r; };
+// (5/p): Euler's criterion for odd p ≠ 5; at p = 2 the Kronecker symbol, −1 since 5 ≡ 5 (mod 8); 0 at p = 5
+const legendre5 = p => (p === 5 ? 0 : p === 2 ? -1 : powmod(5, (p - 1) / 2, p) === 1 ? 1 : -1);
+const phiRoots = p => Array.from({length: p}, (_, x) => x).filter(x => (((x * x - x - 1) % p) + p) % p === 0);
+const goldenType = p => (p % 5 === 0 ? 0 : p % 5 === 1 || p % 5 === 4 ? 1 : -1); // the rule: +1 split, −1 inert, 0 ramified
+let legOK = true, restrictOK = true, sqrt5Err = 0;
+PRIMES.forEach(p => {
+  const L = legendre5(p), nr = phiRoots(p).length;
+  if (L !== goldenType(p) || nr !== (L === 1 ? 2 : L === -1 ? 0 : 1)) legOK = false;
+  if (30 % p !== 0) { // σₚ(√5), with √5 = 1 + 2(ζ⁶ + ζ²⁴) in ℚ(ζ₃₀)
+    const s5 = 1 + 2 * (2 * Math.cos(2 * Math.PI * 6 * p / 30)); sqrt5Err = Math.max(sqrt5Err, Math.abs(s5 - L * Math.sqrt(5)));
+    if ((H4_EXPONENTS.includes(p % 30)) !== (L === 1) || planeSide(p % 30) !== (L === 1 ? 'phi' : 'psi')) restrictOK = false; }
+});
+const five = phiRoots(5); // x² − x − 1 ≡ (x − 3)² (mod 5): x² − 6x + 9
+const fiveDouble = five.length === 1 && five[0] === 3 && [1, -6, 9].every((c, i) => ((c - [1, -1, -1][i]) % 5) === 0);
+chk(legOK && restrictOK && sqrt5Err < 1e-12 && fiveDouble,
+  '(5/p) swap rule',
+  `For all 25 primes p < 100: (5/p) by Euler's criterion (the Kronecker symbol at 2) is +1 exactly when p ≡ ±1 (mod 5), −1 when p ≡ ±2, and 0 at 5; and x² − x − 1, whose roots are φ and ψ, has 2 roots mod p, none, or the one double root 3 at p = 5: x² − x − 1 ≡ (x − 3)² (mod 5). For the ${FROB_PRIMES.length} primes p ∤ 30, σₚ(√5) = 1 + 2(ζ⁶ᵖ + ζ²⁴ᵖ) equals (5/p)·√5 (error ${sqrt5Err.toExponential(1)}): Frobenius on ℚ(ζ₃₀), cut down to ℚ(√5), is the identity at split p and the swap at inert p. The same primes are those with p mod 30 in H4's exponents {1, 11, 19, 29} (h4_class_iff_five_dvd), and Frobenius at p carries the Coxeter plane into the φ-picture at split p and into the ψ-picture at inert p.`);
+
+/* ---------- 9. Frobenius = Hecke at 2 for Leech: the 2-neighbour row ---------- */
+const photonCount = (n, p) => { let s = 0n; for (let j = 0n; j < BigInt(n - 1); j++) s += BigInt(p) ** j; return s + BigInt(p) ** BigInt(n / 2 - 1); }; // RH.ShtukaFamily.photonCount
+const e8Neighbours = p => photonCount(8, p); // RH.GluedGenus.e8Neighbours: 1 + p + ⋯ + p⁶ + p³
+// Θ_Λ = E₁₂ − (65520/691)Δ: r(n) = (65520/691)(σ₁₁(n) − τ(n)), with τ from Δ = q ∏ (1 − qⁿ)²⁴ expanded here
+const TAU = (() => { const c = [1, 0, 0, 0, 0, 0]; for (let n = 1; n <= 5; n++) for (let k = 0; k < 24; k++) for (let i = 5; i >= n; i--) c[i] -= c[i - n]; return [0, ...c.slice(0, 5)]; })();
+const sigma11 = n => { let s = 0n; for (let d = 1; d <= n; d++) if (n % d === 0) s += BigInt(d) ** 11n; return s; };
+const thetaLeech = n => (65520n * (sigma11(n) - BigInt(TAU[n]))) / 691n;
+const thetaExact = [1, 2, 3, 4].every(n => (65520n * (sigma11(n) - BigInt(TAU[n]))) % 691n === 0n);
+const PC24_2 = photonCount(24, 2);
+const leechRowOK = thetaExact && thetaLeech(1) === 0n && thetaLeech(2) === BigInt(NV) && BigInt(LEECH_ROW.toLeech) === BigInt(NV) / 2n &&
+  BigInt(LEECH_ROW.toA1) === thetaLeech(4) / 48n && thetaLeech(4) % 48n === 0n && BigInt(LEECH_ROW.toLeech + LEECH_ROW.toA1) === PC24_2 &&
+  PC24_2 === 8390655n && PC24_2 === (2n ** 11n + 1n) * (2n ** 12n - 1n) &&
+  BigInt(LEECH_ROW.toA1) * (2n ** 24n * M24) === BigInt(LEECH_ROW.a1ToLeech) * CO_ZERO;
+chk(leechRowOK,
+  'Leech 2-row = 8390655',
+  `The tree's Leech row (leech_row): 98280 2-neighbours isometric to Λ and 8292375 to N(A₁²⁴). Here: 98280 = 196560/2, half this page's count of minimal vectors; Θ_Λ = E₁₂ − (65520/691)Δ, with τ(1), …, τ(4) = ${TAU.slice(1, 5).join(', ')} expanded here from q ∏ (1 − qⁿ)²⁴, gives r(1) = 0, r(2) = ${thetaLeech(2)}, r(4) = ${thetaLeech(4)}, and 8292375 = r(4)/48 (leech_row_shells); 98280 + 8292375 = ${PC24_2} = photonCount 24 2, the tree's polynomial at 2 (rowSum_two), = (2¹¹ + 1)(2¹² − 1); and 4096·|Co₀| = 8292375·2²⁴·|M₂₄| exactly (leech_a1_reciprocity).`);
+
 /* ======================================================================================
    THE FIVE STAGE FRAMES IN ℝ²⁴ AND THE GEODESICS BETWEEN THEM
    ====================================================================================== */
@@ -769,12 +985,15 @@ const pointsGeo = new THREE.BufferGeometry();
 const U = {
   uF: { value: new Float32Array(72) }, uPal: { value: palArray }, uS: { value: 0 }, uU: { value: 0 }, uK: { value: 0 },
   uPer: { value: 1 }, uW24: { value: 0.04 }, uSize24: { value: 0.045 }, uSizeSite: { value: 0.085 }, uBoostOwn: { value: 2.6 },
-  uBoostOrigin: { value: 1.0 }, uPR: { value: 1 }, uGain: { value: 1.0 }, uSiteGain: { value: 0.2 } };
+  uBoostOrigin: { value: 1.0 }, uPR: { value: 1 }, uGain: { value: 1.0 }, uSiteGain: { value: 0.2 }, uMerge: { value: 0 } };
+// the p = 5 picture: the outer cell scaled by φ^(−t/2), the inner by φ^(t/2), so at t = 1 both sit on one sphere
+const cellOfCls4 = c => (c === 1 || c === 3 ? 1 : c === 2 || c === 4 ? -1 : 0);
+const mergeK = (cell, t) => Math.pow(PHI, -0.5 * t * cell);
 const pointsMat = new THREE.ShaderMaterial({
   uniforms: U, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
   vertexShader: `
     uniform vec4 uF[18]; uniform vec3 uPal[60];
-    uniform float uS, uU, uPer, uW24, uSize24, uSizeSite, uBoostOwn, uBoostOrigin, uPR, uGain, uSiteGain; uniform int uK;
+    uniform float uS, uU, uPer, uW24, uSize24, uSizeSite, uBoostOwn, uBoostOrigin, uPR, uGain, uSiteGain, uMerge; uniform int uK;
     attribute vec4 a0; attribute vec4 a1; attribute vec4 a2; attribute vec4 a3; attribute vec4 a4; attribute vec4 a5;
     attribute vec4 cls; attribute float c2; attribute float mult; attribute vec3 sf;
     varying vec3 vCol;
@@ -785,6 +1004,8 @@ const pointsMat = new THREE.ShaderMaterial({
       p.x = dot(a0, uF[0]) + dot(a1, uF[1]) + dot(a2, uF[2]) + dot(a3, uF[3]) + dot(a4, uF[4]) + dot(a5, uF[5]);
       p.y = dot(a0, uF[6]) + dot(a1, uF[7]) + dot(a2, uF[8]) + dot(a3, uF[9]) + dot(a4, uF[10]) + dot(a5, uF[11]);
       p.z = dot(a0, uF[12]) + dot(a1, uF[13]) + dot(a2, uF[14]) + dot(a3, uF[15]) + dot(a4, uF[16]) + dot(a5, uF[17]);
+      if (uMerge > 0.0) { float cz = cls.z; float cell = (abs(cz - 1.0) < 0.5 || abs(cz - 3.0) < 0.5) ? 1.0 : ((abs(cz - 2.0) < 0.5 || abs(cz - 4.0) < 0.5) ? -1.0 : 0.0);
+        p *= pow(1.6180339887498949, -0.5 * uMerge * cell); }
       vec4 mvp = modelViewMatrix * vec4(p, 1.0);
       gl_Position = projectionMatrix * mvp;
       float boost = cls.y > 2.5 ? uBoostOwn : (cls.y < 0.5 ? uBoostOrigin : 1.0);
@@ -814,16 +1035,19 @@ const pointsObj = new THREE.Points(pointsGeo, pointsMat); pointsObj.frustumCulle
 const lineMats = [];
 function lineSet(pairs, colourOf) {
   const g = new THREE.BufferGeometry(); const n = pairs.length * 2;
-  const xb = new Int8Array(n * 8), col = new Float32Array(n * 3);
-  pairs.forEach(([a, b], i) => { xb.set(a.x, 16 * i); xb.set(b.x, 16 * i + 8); const c = colourOf(a, b); col.set(c, 6 * i); col.set(c, 6 * i + 3); });
+  const xb = new Int8Array(n * 8), col = new Float32Array(n * 3), cell = new Float32Array(n);
+  pairs.forEach(([a, b], i) => { xb.set(a.x, 16 * i); xb.set(b.x, 16 * i + 8); const c = colourOf(a, b); col.set(c, 6 * i); col.set(c, 6 * i + 3);
+    cell[2 * i] = cellOfCls4(a.cls4); cell[2 * i + 1] = cellOfCls4(b.cls4); });
   const ib = new THREE.InterleavedBuffer(xb, 8);
   g.setAttribute('b0', new THREE.InterleavedBufferAttribute(ib, 4, 0, false));
   g.setAttribute('b1', new THREE.InterleavedBufferAttribute(ib, 4, 4, false));
   g.setAttribute('lc', new THREE.BufferAttribute(col, 3));
+  g.setAttribute('cell', new THREE.BufferAttribute(cell, 1));
   g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 10); g.setDrawRange(0, n);
-  const m = new THREE.ShaderMaterial({ uniforms: { uF8: { value: new Float32Array(24) }, uAlpha: { value: 0 } }, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
-    vertexShader: `uniform vec4 uF8[6]; uniform float uAlpha; attribute vec4 b0; attribute vec4 b1; attribute vec3 lc; varying vec3 vC;
+  const m = new THREE.ShaderMaterial({ uniforms: { uF8: { value: new Float32Array(24) }, uAlpha: { value: 0 }, uMerge: U.uMerge }, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+    vertexShader: `uniform vec4 uF8[6]; uniform float uAlpha, uMerge; attribute vec4 b0; attribute vec4 b1; attribute vec3 lc; attribute float cell; varying vec3 vC;
       void main(){ vec3 p = vec3(dot(b0,uF8[0])+dot(b1,uF8[1]), dot(b0,uF8[2])+dot(b1,uF8[3]), dot(b0,uF8[4])+dot(b1,uF8[5]));
+        p *= pow(1.6180339887498949, -0.5 * uMerge * cell);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); vC = lc * uAlpha; }`,
     fragmentShader: `varying vec3 vC; void main(){ gl_FragColor = vec4(vC, 1.0); }` });
   const o = new THREE.LineSegments(g, m); o.frustumCulled = false; world.add(o); lineMats.push(m); return { o, m, n: pairs.length };
@@ -865,46 +1089,68 @@ const L = (k, name, what) => ({ k, name, what });
 const STAGES = [
   { dim: '24', short: 'ℝ²⁴', tick: 'Leech', title: 'ℝ²⁴: the 196560 minimal vectors of Leech',
     map: 'x ↦ x, all 24 coordinates; drawn through a fixed generic frame ℝ²⁴ → ℝ³',
+    link: '<a class="loop" href="integers.html">&uarr; Up from ℤ: how the integers reach 24</a>',
     body: ['Every minimal vector of the Leech lattice, generated here from the tree’s Golay code in MOG coordinates and scaled by 1/√8: 1104 of shape (±4², 0²²); 97152 of shape (±2⁸, 0¹⁶), on one of the 759 octads with an even number of minus signs; and 98304 of shape (∓3, ±1²³), where a coordinate and a Golay word fix the signs. Every one has norm 4.',
-      'A generic shadow of ℝ²⁴ keeps none of the structure: a glowing ball. Each of the next four maps keeps one piece of it.'],
+      'A generic shadow of ℝ²⁴ keeps none of the structure: a glowing ball. Each of the next four maps keeps one piece of it.',
+      'Galois has nothing to move here: every coordinate is rational. Frobenius at p acts on Leech through Hecke instead, by its p-neighbours; at p = 2 the card below the picture draws the row.'],
     lean: [L('p', 'RH.LeechLattice.leechMin_ncard', '196560 vectors with x·x = 32 in √8Λ'), L('p', 'RH.LeechLattice.leechMin_cases', 'the three shapes, from the Golay link'),
-      L('p', 'RH.LeechLattice.theta_coeff_two', '196560 is the q² coefficient of the tree’s Θ_Λ'), L('p', 'RH.LeechLattice.golayLeech_eq', 'the MOG code is golayGen with its columns moved by σ')],
+      L('p', 'RH.LeechLattice.theta_coeff_two', '196560 is the q² coefficient of the tree’s Θ_Λ'), L('p', 'RH.LeechLattice.golayLeech_eq', 'the MOG code is golayGen with its columns moved by σ'),
+      L('p', 'RH.ShtukaThree.leech_row', 'Λ’s 2-neighbours: 98280 Λ, 8292375 N(A₁²⁴), a kernel check on Chenevier–Lannes’ table'),
+      L('p', 'RH.LeechLattice.leech_a1_neighbours', 'Λ and N(A₁²⁴) are 2-neighbours, built from the Golay code'),
+      L('o', 'RH.ShtukaThree.globalHolonomy_iff', 'Frobenius = Hecke at rank 24 holds exactly when each of the 24 eigen-systems has a Galois representation: open')],
     legend: () => [['dot', PAL_BASE[0][0], '(±4², 0²²), 1104'], ['dot', PAL_BASE[0][1], '(±2⁸, 0¹⁶) on an octad, 97152'], ['dot', PAL_BASE[0][2], '(∓3, ±1²³), 98304']] },
   { dim: '8', short: 'ℝ⁸', tick: 'one brick', title: '24 → 8: one of three E8 blocks',
     map: 'x ↦ (x₀, x₁, …, x₇), the coordinates of the MOG brick {0, …, 7}',
     body: ['The MOG splits the 24 coordinates into three bricks, and each brick is an octad. The Leech vectors that live on one brick are exactly √2·E8: 240 on each brick, with the E8 Cartan matrix (checked below).',
       'Keeping one brick collapses 196560 vectors onto 2641 points. The centre takes 4320 of them; each of the 240 E8 roots of length 1 takes 512; each of the 2160 points of the next shell takes 32; the brick’s own √2·E8 roots, of length 2, take one each. Hover a point for its count.',
       'This is how Leech is three E8s glued: Λ = {(a + x, b + x, a + b + x) : a, b ∈ A, x ∈ B}, with A and B two copies of √2·E8 inside E8 that meet in 2E8, the same glue that makes Golay from three Hamming codes.',
-      '<span class="note">Not yet tied: the tree builds that glued lattice in its own E8 frame (RH.Turyn) and reads the Golay code off the MOG lattice drawn here (RH.LeechLattice). The isometry between the two frames, <code>turyn_leech_isometric</code>, is named in the Turyn notes as future work.</span>'],
+      '<span class="note">Not yet tied: the tree builds that glued lattice in its own E8 frame (RH.Turyn) and reads the Golay code off the MOG lattice drawn here (RH.LeechLattice). The isometry between the two frames, <code>turyn_leech_isometric</code>, is named in the Turyn notes as future work.</span>',
+      'The brick is still rational, so Galois fixes every point. Frobenius at p acts by Hecke: E8 has 1 + p + ⋯ + p⁶ + p³ p-neighbours, all E8 again, and at rank 8 the record proves Frobenius = Hecke.'],
     lean: [L('p', 'RH.Turyn.leech_from_three_E8', 'the glued lattice is even, unimodular, rank 24, rootless'), L('p', 'RH.LeechLattice.golayLeech_eq', 'the MOG lattice’s code is the tree’s Golay code'),
-      L('i', 'Conway', 'a rootless even unimodular rank-24 lattice is Leech: cited'), L('o', 'turyn_leech_isometric', 'the Turyn frame to the MOG frame: not built')],
+      L('i', 'Conway', 'a rootless even unimodular rank-24 lattice is Leech: cited'), L('o', 'turyn_leech_isometric', 'the Turyn frame to the MOG frame: not built'),
+      L('p', 'RH.GluedGenus.globalHolonomy_rank8', 'GlobalHolonomy for the rank-8 genus: Frobenius = Hecke at rank 8')],
     legend: () => [['dot', PAL_BASE[1][0], 'the centre, ×4320'], ['dot', PAL_BASE[1][1], 'E8 roots, length 1, ×512'], ['dot', PAL_BASE[1][2], 'next shell, length √2, ×32'], ['dot', PAL_BASE[1][3], 'the brick’s own √2·E8, length 2, ×1']] },
   { dim: '4', short: 'ℝ⁴', tick: 'golden fold', title: '8 → 4: E8 to H4, the golden fold',
     map: 'y ↦ M<sub>φ</sub> y / √(5 − √5): rows 0 to 3 of Moxness’s folding matrix at φ, read as a quaternion (re, i, j, k)',
     body: ['Read E8 as the icosians: quaternions over ℤ[φ] spanned by the 120 unit icosians, with the golden-twisted norm. The tree’s certificate finds a basis in which that norm is the E8 Cartan matrix.',
       'Each icosian has two real pictures, one for √5 ↦ +√5 and one for √5 ↦ −√5, so ℝ⁸ = ℝ⁴ ⊕ ℝ⁴. The fold keeps the first. The 240 roots go one to one onto two 600-cells: the 120 unit icosians (checked here against the certificate’s list) and the same 120 shrunk by 1/φ.',
-      'The radii are in ratio φ. Here the golden ratio enters, as the unit of ℤ[φ] that carries the inner 600-cell onto the outer one.'],
+      'The radii are in ratio φ. Here the golden ratio enters, as the unit of ℤ[φ] that carries the inner 600-cell onto the outer one.',
+      'The two real pictures are where Galois lives at this stage. Frobenius at p, cut down to ℚ(√5), keeps √5 when p ≡ ±1 (mod 5) and swaps the pictures when p ≡ ±2; 5 itself ramifies. Pick a prime on the row by the slider to play it, or press Galois swap σ in the Frobenius card for the swap on its own.'],
     lean: [L('p', 'RH.Cert.IcosianE8.icosian_isometric_E8', 'Uᵀ G U is the E8 Cartan matrix'), L('p', 'RH.Connect.H4Fold.fold_image', 'roots ↦ 2·units ∪ 2φ⁻¹·units'),
       L('p', 'RH.Connect.H4Fold.fold_injOn', 'one to one on the 240 roots'), L('p', 'RH.Connect.H4Fold.norm_eq_twisted_trace', 'the E8 norm is the twisted trace of the two pictures'),
-      L('p', 'RH.Connect.H4Fold.second_shell', 'the 2160 fold as 120·(1, 5, 6, 5, 1)')],
+      L('p', 'RH.Connect.H4Fold.second_shell', 'the 2160 fold as 120·(1, 5, 6, 5, 1)'),
+      L('p', 'RH.Connect.E8Arithmetic.goldE8_golden_conceptual', 'g = C⁶ + C⁻⁶ satisfies g² + g − 1 = 0: ℤ[φ] acts through the Coxeter element'),
+      L('p', 'RH.Connect.E8Arithmetic.h4_class_iff_five_dvd', 'for p > 5, p mod 30 is an H4 exponent exactly when 5 ∣ p² − 1'),
+      L('i', 'quadratic reciprocity', '(5/p) = (p/5), so p splits in ℚ(√5) exactly when p ≡ ±1 (mod 5): standard, checked here for p < 100')],
     legend: () => [['dot', PAL_BASE[2][1], 'outer 600-cell: the unit icosians'], ['dot', PAL_BASE[2][2], 'inner 600-cell: 1/φ times them'], ['sw', GOLD, '600-cell edges, 12 at every vertex'], ['dot', PAL_BASE[2][5].map(v => v * 3), 'centre and next shell, dimmed']] },
   { dim: '3', short: 'ℝ³', tick: 'shells', title: '4 → 3: icosahedral shells',
     map: 'q ↦ (q<sub>i</sub>, q<sub>j</sub>, q<sub>k</sub>): look down the vertex 1 of each 600-cell and drop that direction',
     body: ['Sliced across the vertex 1, a 600-cell has layers of 1, 12, 20, 12, 30, 12, 20, 12, 1 vertices: a point, an icosahedron, a dodecahedron, a larger icosahedron, an icosidodecahedron, then the same again in reverse. Seen from the vertex, each layer lands on its mirror image, so the 240 roots show as 137 points.',
       'The highlighted 12-point layers are the jitterbug’s golden icosahedron: the layer by the pole is exactly P(φ)/φ, the twelve points (0, ±1, ±t) and their cyclic shifts at the twist t = φ, which is P(1/φ) with two axes swapped. Neighbours on it meet at cos θ = 1/√5 = tanh(log φ).'],
-    lean: [L('p', 'RH.Connect.H4Fold.units_re_count', '2 Re q on the 120 units: 1, 12, 20, 12, 30, 12, 20, 12, 1'), L('p', 'RH.Jitterbug.isDesign_five_iff', 'P(t) is a 5-design exactly at t = φ⁻¹, φ'),
+    lean: [L('p', 'RH.Connect.H4Fold.units_re_count', '2 Re q on the 120 units: 1, 12, 20, 12, 30, 12, 20, 12, 1'), L('p', 'RH.Jitterbug.isDesign_five_iff', 'P(t) is a 5-design exactly at t = φ⁻¹, φ: the two golden twists, one number in the two real pictures'),
       L('p', 'RH.Jitterbug.golden_wick', 'neighbours at cos θ₅ = 1/√5 = tanh(log φ)'), L('p', 'RH.Jitterbug.equiangular_iff', 'six equiangular lines only at the golden twists')],
     legend: () => [['dot', PAL_BASE[3][1], 'the poles, 1'], ['dot', PAL_BASE[3][2], 'icosahedra, 12 (two sizes)'], ['dot', PAL_BASE[3][3], 'dodecahedra, 20'], ['dot', PAL_BASE[3][5], 'icosidodecahedra, 30'], ['sw', [1.0, 0.72, 0.32], 'icosahedron edges']] },
   { dim: '2', short: 'ℝ²', tick: 'Coxeter plane', title: '→ 2: the 30-fold Coxeter plane',
     map: 'q ↦ (⟨q, u₁⟩, ⟨q, u₂⟩), the plane a Coxeter element turns by 2π/30',
     body: ['A Coxeter element of E8 has order 30, and so does one of H4; here it is one element, q ↦ a q b, with a and b unit icosians of orders 5 and 6. The plane it turns by 12° lies inside the golden fold’s ℝ⁴, so E8’s Coxeter plane is H4’s. The 240 roots fall on 8 rings of 30.',
       'This is the frame of the rings on the shtuka page. The plane u₁, u₂ comes from that page’s own recipe, run in its coordinates (Construction A of the Hamming code), and is carried here by an isometry that matches the two Coxeter elements. The points agree, ring for ring.',
-      '<span class="note">Stage 3 and this stage are two separate shadows of the 4D picture: the Coxeter plane is not inside the vertex-first slice, so between them the view turns as it flattens.</span>'],
+      '<span class="note">Stage 3 and this stage are two separate shadows of the 4D picture: the Coxeter plane is not inside the vertex-first slice, so between them the view turns as it flattens.</span>',
+      'This is where the Galois group of ℚ(ζ₃₀) acts. The eigenvalues of c are ζ₃₀ᵐ for the eight exponents m = 1, 7, 11, 13, 17, 19, 23, 29, exactly the units mod 30. Each pair m, 30 − m gives a real plane on which c turns by 2πm/30: four planes, m = 1, 7, 11, 13, the first being this one. On each, the roots again fall on 8 rings of 30, at other radii. Frobenius at p sends ζ to ζᵖ, so it carries this plane to the plane of m = p mod 30, every point to its Galois conjugate.',
+      () => `<div class="radii">ring radii, roots of length 1, rings in this plane’s order:<br>${PLANE_M.map(m => `V<sub>${m}</sub> ${RING_IN[m].shadow.byRing.map(r => r.toFixed(3)).join(' ')}`).join('<br>')}</div>`,
+      '<span class="note">Units mod n meet the tree once more: (ℤ/5040)ˣ has exponent 12 (exponent_units5040, proved), which twist_rigid uses to rule out a twist by a character mod 5040 under a mass congruence. The node Twist5040 itself is open.</span>'],
     lean: [L('p', 'RH.Rank24Ladder.RootComp.coxeter', 'E8 has Coxeter number 30 (a value in the tree’s table)'), L('p', 'RH.Rank24Ladder.niemeier_roots', 'the E8³ row: 720 roots = 24 · 30'),
-      L('c', 'computed here', 'the order-30 element, its plane and the 8 rings, as on the shtuka page')],
+      L('p', 'RH.Connect.E8Arithmetic.coxE8_charpoly', 'the tree’s Coxeter element has characteristic polynomial Φ₃₀'),
+      L('p', 'RH.Connect.E8Arithmetic.coxE8_eigenvalue_iff', 'ζ₃₀ᵐ is an eigenvalue exactly when m is prime to 30'),
+      L('p', 'RH.Connect.E8Arithmetic.e8Exponents_eq_units', 'the E8 exponents are the units mod 30'),
+      L('p', 'RH.Connect.E8Arithmetic.prime_mod_thirty_mem', 'every prime p > 5 has p mod 30 among the exponents'),
+      L('p', 'RH.Connect.E8Arithmetic.seven_mul_h4', '×7 carries H4’s exponents {1, 11, 19, 29} onto the other four'),
+      L('i', 'Gal(ℚ(ζₙ)/ℚ) ≅ (ℤ/n)ˣ', 'with Frobenius at p ∤ n going to p mod n: standard, cited'),
+      L('o', 'RH.ShtukaFamily.Twist5040', 'the 5040 twist node: open'),
+      L('c', 'checked on this page', 'the order-30 element, the four planes, 8 rings of 30 on each, and the Galois rule for every prime p < 100, p ∤ 30')],
     legend: () => [['dot', PAL_BASE[4][0], 'innermost ring'], ['dot', PAL_BASE[4][7], 'outermost ring'], ['sw', PAL_BASE[4][4], 'each ring, a 30-gon'], ['sw', [0.8, 0.75, 0.7], 'E8 root edges (6720), faint']] }
 ];
-const KIND = { p: 'proved', i: 'cited', o: 'open', c: 'computed' };
+const KIND = { p: 'proved in the tree', v: 'verified outside', i: 'input or cited', o: 'open', c: 'checked on this page' };
+const chipK = k => `<span class="k ${k}">${KIND[k]}</span>`;
 // the Galois swap at the ℝ⁴ stage: shown in place of the body while the swap is on
 const SWAP_BODY = () => [
   `Each icosian has two real pictures, one for √5 ↦ +√5 and one for √5 ↦ −√5, and the Galois automorphism σ of ℚ(√5), φ ↦ ψ = −1/φ, exchanges them. Drawn: the turn of ℝ⁸ = ℝ⁴ ⊕ ℝ⁴ that carries the first picture onto the second at constant E8 norm, followed by the reflection j ↔ k.`,
@@ -914,7 +1160,7 @@ const SWAP_BODY = () => [
 const SWAP_LEAN = [L('p', 'RH.Connect.H4Fold.fold_real_conj', 'the ψ-picture is the fold at ψ, the Galois conjugate of the fold'),
   L('p', 'RH.Connect.H4Fold.norm_eq_twisted_trace', 'the E8 norm is the twisted trace of the two pictures'),
   L('p', 'RH.Cert.IcosianE8.icosian_isometric_E8', 'the certificate whose units are checked'),
-  L('c', 'computed here', 'the turn, its signed permutation, σ on the 120 units, edges to chords')];
+  L('c', 'checked on this page', 'the turn, its signed permutation, σ on the 120 units, edges to chords')];
 
 /* ======================================================================================
    UI
@@ -923,9 +1169,44 @@ const $ = id => document.getElementById(id);
 const sl = $('s');
 const QS = new URLSearchParams(location.search);
 const state = { s: Math.max(0, Math.min(4, +(QS.get('s') || 0))), target: null, playing: false, hold: 0, rotating: true, per: true, edges: true, other: true, labels: true, follow: true, userCam: false,
-  swap: false, swapT: 0, swapHold: null };
-// ?swap=1 turns the swap on (and goes to the ℝ⁴ stage); ?swaphold=0.5 holds it at that fraction of the turn, for still renders
+  swap: false, swapManT: 0, swapT: 0, swapHold: null,
+  p: PRIMES.includes(+QS.get('p')) ? +QS.get('p') : 7, pPlaying: false, pHold: 0, frobHold: QS.has('frobhold') ? Math.max(0, Math.min(1, +QS.get('frobhold'))) : null };
+// ?swap=1 turns the manual swap on (and goes to the ℝ⁴ stage); ?swaphold=0.5 holds it at that fraction of the turn, for still renders
 if (QS.get('swap') === '1' || QS.has('swaphold')) { state.swap = true; state.s = 2; if (QS.has('swaphold')) state.swapHold = Math.max(0, Math.min(1, +QS.get('swaphold'))); }
+// ?p=7 picks the prime; ?frobhold=0.5 holds Frobenius's action at the current stage at that fraction, for still renders
+
+/* Frobenius at p, stage by stage: what it does, and the action the picture plays (swap, merge, morph) */
+const act = { key: '', kind: 'none', m: 1, t: 0, wait: 0 };
+const ACT_DUR = { swap: 2.6, merge: 2.2, morph: 3.4, stay: 0.01, none: 0.01 }, ACT_WAIT = 0.7;
+function wantedAct(s) {
+  const i = Math.round(s), p = state.p;
+  if (Math.abs(s - i) > 0.02) return { key: 'between', kind: 'none', m: 1 };
+  if (i === 2) { const g = goldenType(p); return { key: `2:${p}`, kind: g === 0 ? 'merge' : g < 0 ? 'swap' : 'stay', m: 1 }; }
+  if (i === 4) { if (30 % p === 0) return { key: `4:${p}`, kind: 'none', m: 1 }; const m = p % 30; return { key: `4:${p}`, kind: m === 1 ? 'stay' : 'morph', m }; }
+  return { key: `${i}:${p}`, kind: 'none', m: 1 };
+}
+// the morph on the Coxeter plane: a turn of ℝ⁸ taking (P1, P2) to (q1, q2), a basis of the plane of m* = min(m, 30 − m) in which the
+// followed root keeps its direction; for m > 15 the disc also turns over about that root's axis (complex conjugation)
+const morphCache = new Map();
+function morphData(m, site) {
+  const key = m + ':' + site; if (morphCache.has(key)) return morphCache.get(key);
+  const y0 = OWN[site].y, ms = m < 15 ? m : 30 - m;
+  const alpha = Math.atan2(dot(y0, P2), dot(y0, P1));
+  const [e1, e2] = orientedBasis(ms, y0);
+  const q1 = vsub(scl(e1, Math.cos(alpha)), scl(e2, Math.sin(alpha))), q2 = vadd(scl(e1, Math.sin(alpha)), scl(e2, Math.cos(alpha)));
+  const d = { ms, alpha, q1, q2, flip: m > 15 }; morphCache.set(key, d); return d;
+}
+function morphMat(d, u) { // 8 × 8: P_i ↦ cos(uπ/2) P_i + sin(uπ/2) q_i, q_i ↦ −sin P_i + cos q_i, the rest fixed
+  const c = Math.cos(u * Math.PI / 2), s = Math.sin(u * Math.PI / 2), R = eye(8);
+  if (d.ms === 1) return R;
+  for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++)
+    R[a][b] += (c - 1) * (P1[a] * P1[b] + P2[a] * P2[b] + d.q1[a] * d.q1[b] + d.q2[a] * d.q2[b]) + s * (d.q1[a] * P1[b] + d.q2[a] * P2[b] - P1[a] * d.q1[b] - P2[a] * d.q2[b]);
+  return R;
+}
+function flipMat(alpha, ang) { // a turn of the display by ang about the in-plane axis (cos α, sin α, 0)
+  const x = Math.cos(alpha), y = Math.sin(alpha), c = Math.cos(ang), s = Math.sin(ang), C = 1 - c;
+  return [[c + x * x * C, x * y * C, y * s], [x * y * C, c + y * y * C, -x * s], [-y * s, x * s, c]];
+}
 // ticks
 STAGES.forEach((st, i) => { const t = document.createElement('div'); t.className = 'tick'; t.style.left = (i * 25) + '%'; t.innerHTML = `<b>${st.dim}</b><span>${st.tick}</span>`;
   t.addEventListener('click', () => { state.playing = false; setPlayIcon(); state.target = i; }); $('ticks').appendChild(t); });
@@ -945,8 +1226,211 @@ $('tEdges').addEventListener('change', e => { state.edges = e.target.checked; })
 $('tOther').addEventListener('change', e => { state.other = e.target.checked; fillPal(state.other); });
 $('tLabels').addEventListener('change', e => { state.labels = e.target.checked; });
 $('tFollow').addEventListener('change', e => { state.follow = e.target.checked; trailLen = 0; });
-$('tSwap').checked = state.swap;
-$('tSwap').addEventListener('change', e => { state.swap = e.target.checked; state.swapHold = null; if (state.swap && Math.abs(state.s - 2) > 0.02) { state.playing = false; setPlayIcon(); state.target = 2; } });
+function setSwapBtn() { $('swapBtn').classList.toggle('on', state.swap); }
+setSwapBtn();
+$('swapBtn').addEventListener('click', () => { state.swap = !state.swap; state.swapHold = null; setSwapBtn();
+  if (state.swap && Math.abs(state.s - 2) > 0.02) { state.playing = false; setPlayIcon(); state.target = 2; } });
+
+/* ---------- Frobenius at p: the prime row, the card and its glyph ---------- */
+const SUBD = '₀₁₂₃₄₅₆₇₈₉', subn = n => String(n).split('').map(d => SUBD[+d]).join('');
+const fmtBig = b => { const t = b.toString(); return t.length <= 12 ? t : `${t[0]}.${t.slice(1, 3)} × 10${sup(t.length - 1)}`; };
+const mod5txt = p => ({ 1: '1', 4: '−1', 2: '2', 3: '−2' })[p % 5];
+PRIMES.forEach(p => { const b = document.createElement('button'); b.textContent = p; b.dataset.p = p; b.title = `Frobenius at ${p}`;
+  b.addEventListener('click', () => { state.pPlaying = false; setPPlayIcon(); setPrime(p); }); $('primes').appendChild(b); });
+function setPPlayIcon() { $('pplay').innerHTML = state.pPlaying ? '&#10073;&#10073;' : '&#9654;'; $('pplay').title = state.pPlaying ? 'Stop stepping through the primes (P)' : 'Step through the primes (P)'; }
+$('pplay').addEventListener('click', () => { state.pPlaying = !state.pPlaying; setPPlayIcon(); if (state.pPlaying) state.pHold = 0.4; });
+function primeInterval(p) { const k = wantedAct(Math.round(state.s)).kind; return ['swap', 'merge', 'morph'].includes(k) ? 0.45 + ACT_WAIT + ACT_DUR[k] + 1.6 : 2.6; }
+function setPrime(p) { state.p = p; state.pHold = primeInterval(p); lastFrobKey = ''; }
+
+// the glyphs: small SVG diagrams, one per stage
+const G = { gold: '#f2c46c', cyan: '#86e1f2', pink: '#ff9fc3', ink: '#ebe7dc', muted: '#9aa1b7', faint: '#5f6784', violet: '#c8baff', ok: '#8fe3a8' };
+const svgWrap = (w, h, body) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="Avenir Next, Avenir, Segoe UI, system-ui, sans-serif">
+  <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="context-stroke"/></marker></defs>${body}</svg>`;
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 10}" fill="${o.c || G.muted}" text-anchor="${o.a || 'start'}" ${o.w ? `font-weight="${o.w}"` : ''} ${o.it ? 'font-style="italic"' : ''}>${s}</text>`;
+function glyphCycle(p) { // (ℤ/30)ˣ ≅ ℤ/2 × ℤ/4: ×7 turns each square, ×29 = ×(−1) joins m and 30 − m
+  const ram = 30 % p === 0, m = p % 30, cx = 58, cy = 59, pos = {};
+  [[1, 7, 19, 13], [29, 23, 11, 17]].forEach((ring, r) => ring.forEach((v, k) => { const R = r ? 24 : 47, a = k * Math.PI / 2; pos[v] = [cx + R * Math.sin(a), cy - R * Math.cos(a)]; }));
+  const col = v => (H4_EXPONENTS.includes(v) ? G.gold : G.cyan);
+  let b = '';
+  [[1, 7, 19, 13], [29, 23, 11, 17]].forEach(ring => ring.forEach((v, k) => { const w = ring[(k + 1) % 4], [x1, y1] = pos[v], [x2, y2] = pos[w], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+    b += `<line x1="${(x1 + 11 * ux).toFixed(1)}" y1="${(y1 + 11 * uy).toFixed(1)}" x2="${(x2 - 12 * ux).toFixed(1)}" y2="${(y2 - 12 * uy).toFixed(1)}" stroke="${G.faint}" stroke-width="1.1" marker-end="url(#ah)"/>`; }));
+  [[1, 29], [7, 23], [19, 11], [13, 17]].forEach(([a, c]) => { const [x1, y1] = pos[a], [x2, y2] = pos[c], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+    b += `<line x1="${(x1 + 10 * ux).toFixed(1)}" y1="${(y1 + 10 * uy).toFixed(1)}" x2="${(x2 - 10 * ux).toFixed(1)}" y2="${(y2 - 10 * uy).toFixed(1)}" stroke="${G.faint}" stroke-width="1" stroke-dasharray="2 2"/>`; });
+  if (!ram && m !== 1) { const [x1, y1] = pos[1], [x2, y2] = pos[m], mx = (x1 + x2) / 2 + (cy - (y1 + y2) / 2) * 0.35 + 6, my = (y1 + y2) / 2 + ((x1 + x2) / 2 - cx) * 0.35 - 4;
+    b += `<path d="M${x1},${y1} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2},${y2}" fill="none" stroke="${G.pink}" stroke-width="1.6" stroke-dasharray="4 2" marker-end="url(#ah)" opacity=".95"/>`; }
+  UNITS30.forEach(v => { const [x, y] = pos[v], hot = !ram && v === m;
+    b += `<circle cx="${x}" cy="${y}" r="${hot ? 10.5 : 9}" fill="${hot ? col(v) : '#0b1022'}" stroke="${ram ? G.faint : col(v)}" stroke-width="${hot ? 2 : 1.2}" ${ram ? 'opacity=".5"' : ''}/>`;
+    b += txt(x, y + 3.5, v, { fs: 10, a: 'middle', c: hot ? '#151005' : ram ? G.faint : G.ink, w: 600 }); });
+  const X = 118;
+  b += txt(X, 14, '(ℤ/30)ˣ ≅ ℤ/2 × ℤ/4', { c: G.ink, fs: 10.5, w: 600 });
+  b += `<line x1="${X}" y1="27" x2="${X + 16}" y2="27" stroke="${G.faint}" stroke-width="1.1" marker-end="url(#ah)"/>` + txt(X + 21, 30, '× 7, order 4');
+  b += `<line x1="${X}" y1="41" x2="${X + 16}" y2="41" stroke="${G.faint}" stroke-dasharray="2 2"/>` + txt(X + 21, 44, '× 29 = × (−1)');
+  b += `<circle cx="${X + 5}" cy="55" r="4.5" fill="none" stroke="${G.gold}"/>` + txt(X + 15, 58, 'm ≡ ±1 (5): fixes √5');
+  b += `<circle cx="${X + 5}" cy="69" r="4.5" fill="none" stroke="${G.cyan}"/>` + txt(X + 15, 72, 'm ≡ ±2 (5): swaps');
+  b += ram ? txt(X, 92, `${p} ∣ 30: ramified,`, { c: G.pink, w: 600 }) + txt(X, 105, 'no Frobenius here', { c: G.pink })
+    : m === 1 ? txt(X, 92, `Frob${subn(p)} = 1: ${p} ≡ 1 (30)`, { c: G.ok, w: 600 })
+    : txt(X, 92, `Frob${subn(p)} = σ${subn(m)}: ζ ↦ ζ${sup(m)}`, { c: G.pink, w: 600 }) + txt(X, 105, `1 → ${m}: the plane of ${m < 15 ? m : 30 - m}`) + (m > 15 ? txt(X, 117, 'turned over') : '');
+  return svgWrap(228, 122, b);
+}
+function glyphGolden(p) { // the two real places of ℚ(√5) and what Frobenius at p does to them
+  const g = goldenType(p), rts = phiRoots(p);
+  let b = '';
+  const node = (x, y, s, c) => `<circle cx="${x}" cy="${y}" r="13" fill="#0b1022" stroke="${c}" stroke-width="1.5"/>` + txt(x, y + 5, s, { fs: 14, a: 'middle', c: G.ink, it: true });
+  if (g === 1) { b += node(45, 46, 'φ', G.gold) + node(125, 46, 'ψ', G.cyan);
+    b += `<path d="M37,34 C27,8 63,8 53,34" fill="none" stroke="${G.ok}" stroke-width="1.4" marker-end="url(#ah)"/><path d="M117,34 C107,8 143,8 133,34" fill="none" stroke="${G.ok}" stroke-width="1.4" marker-end="url(#ah)"/>`;
+    b += txt(85, 50, 'fixed', { a: 'middle', c: G.ok, w: 600 }); }
+  else if (g === -1) { b += node(45, 46, 'φ', G.gold) + node(125, 46, 'ψ', G.cyan);
+    b += `<path d="M58,38 Q85,18 112,38" fill="none" stroke="${G.gold}" stroke-width="1.5" marker-end="url(#ah)"/><path d="M112,55 Q85,75 58,55" fill="none" stroke="${G.cyan}" stroke-width="1.5" marker-end="url(#ah)"/>`;
+    b += txt(85, 22, 'σ', { a: 'middle', c: G.gold, fs: 13, it: true }) + txt(85, 80, 'σ', { a: 'middle', c: G.cyan, fs: 13, it: true }); }
+  else { b += `<circle cx="85" cy="46" r="15" fill="#0b1022" stroke="${G.pink}" stroke-width="1.8"/>` + txt(85, 51, '3', { fs: 14, a: 'middle', c: G.ink, w: 600 });
+    b += `<path d="M30,46 L64,46" stroke="${G.gold}" stroke-width="1.4" marker-end="url(#ah)"/><path d="M140,46 L106,46" stroke="${G.cyan}" stroke-width="1.4" marker-end="url(#ah)"/>`;
+    b += txt(20, 50, 'φ', { fs: 14, a: 'middle', c: G.gold, it: true }) + txt(150, 50, 'ψ', { fs: 14, a: 'middle', c: G.cyan, it: true }); }
+  b += txt(85, 98, g === 1 ? `x² − x − 1 ≡ (x − ${rts[0]})(x − ${rts[1]})` : g === -1 ? 'x² − x − 1: no root' : 'x² − x − 1 ≡ (x − 3)²', { a: 'middle', c: G.ink, fs: 10.5 });
+  b += txt(85, 111, `mod ${p}: ${g === 1 ? 'split' : g === -1 ? 'inert' : 'ramified, φ ≡ ψ'}`, { a: 'middle', c: g === 1 ? G.ok : g === -1 ? G.gold : G.pink, fs: 10.5, w: 600 });
+  return svgWrap(176, 118, b);
+}
+function glyphLayers(p) { // the heights down the vertex 1, and what σ does to them
+  const g = goldenType(p), H = [[1, '1', 1], [PHI / 2, 'φ/2', 12], [0.5, '1/2', 20], [1 / (2 * PHI), '1/(2φ)', 12], [0, '0', 30]];
+  const Y = h => 104 - 88 * h; let b = `<line x1="70" y1="${Y(1)}" x2="70" y2="${Y(0)}" stroke="${G.faint}"/>`;
+  H.forEach(([h, lab, n], i) => { const hot = g !== 1 && (i === 1 || i === 3);
+    b += `<line x1="64" y1="${Y(h)}" x2="76" y2="${Y(h)}" stroke="${hot ? G.gold : G.muted}" stroke-width="${hot ? 2 : 1}"/>` + txt(58, Y(h) + 3.5, lab, { a: 'end', c: hot ? G.gold : G.muted }) + txt(84, Y(h) + 3.5, n, { c: G.ink, w: 600 }); });
+  if (g === -1) b += `<path d="M100,${Y(PHI / 2)} C124,${Y(PHI / 2)} 124,${Y(1 / (2 * PHI))} 102,${Y(1 / (2 * PHI))}" fill="none" stroke="${G.gold}" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/>` + txt(126, (Y(PHI / 2) + Y(1 / (2 * PHI))) / 2 + 4, 'σ', { c: G.gold, fs: 13, it: true });
+  if (g === 0) b += `<path d="M100,${Y(PHI / 2)} L112,${Y(PHI / 2)} L112,${Y(1 / (2 * PHI))} L100,${Y(1 / (2 * PHI))}" fill="none" stroke="${G.pink}" stroke-width="1.4"/>` + txt(116, (Y(PHI / 2) + Y(1 / (2 * PHI))) / 2 + 4, '≡ 4 mod √5', { c: G.pink });
+  if (g === 1) b += txt(102, Y(0.55), 'all fixed', { c: G.ok, w: 600 });
+  return svgWrap(176, 116, b);
+}
+function glyphE8(p) {
+  const N = e8Neighbours(p);
+  let b = `<circle cx="52" cy="66" r="19" fill="#0b1022" stroke="${G.gold}" stroke-width="1.5"/>` + txt(52, 71, 'E8', { a: 'middle', c: G.ink, fs: 13, w: 600 });
+  b += `<path d="M40,52 C18,10 86,10 64,52" fill="none" stroke="${G.gold}" stroke-width="1.4" marker-end="url(#ah)"/>`;
+  b += txt(92, 30, `× ${fmtBig(N)}`, { c: G.gold, fs: 12, w: 600 }) + txt(92, 46, `neighbours at ${p},`) + txt(92, 60, 'every one E8 again') + txt(92, 82, `1 + p + ⋯ + p⁶ + p³`, { c: G.ink }) + txt(92, 96, 'at p = ' + p);
+  return svgWrap(210, 112, b);
+}
+function glyphHecke(p) {
+  let b = '';
+  if (p === 2) {
+    b += `<circle cx="40" cy="64" r="17" fill="#0b1022" stroke="${G.violet}" stroke-width="1.6"/>` + txt(40, 70, 'Λ', { a: 'middle', c: G.ink, fs: 15, it: true });
+    b += `<rect x="150" y="50" width="70" height="28" rx="8" fill="#0b1022" stroke="${G.cyan}" stroke-width="1.4"/>` + txt(185, 69, 'N(A₁²⁴)', { a: 'middle', c: G.ink, fs: 11.5, w: 600 });
+    b += `<path d="M29,51 C10,14 70,14 51,51" fill="none" stroke="${G.violet}" stroke-width="1.4" marker-end="url(#ah)"/>` + txt(40, 18, '98280', { a: 'middle', c: G.violet, fs: 11, w: 600 });
+    b += `<path d="M58,58 Q102,40 148,58" fill="none" stroke="${G.cyan}" stroke-width="1.5" marker-end="url(#ah)"/>` + txt(102, 41, '8292375', { a: 'middle', c: G.cyan, fs: 11, w: 600 });
+    b += `<path d="M148,72 Q102,88 58,72" fill="none" stroke="${G.faint}" stroke-width="1.1" marker-end="url(#ah)"/>` + txt(102, 94, '4096 back', { a: 'middle', c: G.muted, fs: 9.5 });
+    b += txt(122, 112, '98280 + 8292375 = 8390655 = photonCount 24 2', { a: 'middle', c: G.ink, fs: 10 });
+    return svgWrap(244, 118, b);
+  }
+  const N = photonCount(24, p);
+  b += `<circle cx="40" cy="58" r="17" fill="#0b1022" stroke="${G.violet}" stroke-width="1.6"/>` + txt(40, 64, 'Λ', { a: 'middle', c: G.ink, fs: 15, it: true });
+  b += `<rect x="140" y="40" width="84" height="36" rx="8" fill="#0b1022" stroke="${G.pink}" stroke-width="1.3" stroke-dasharray="4 3"/>` + txt(182, 56, 'the 24 classes', { a: 'middle', c: G.ink, fs: 10.5 }) + txt(182, 69, 'split: an input', { a: 'middle', c: G.pink, fs: 9.5 });
+  b += `<path d="M58,58 L138,58" stroke="${G.violet}" stroke-width="1.5" marker-end="url(#ah)"/>` + txt(98, 50, fmtBig(N), { a: 'middle', c: G.violet, fs: 10.5, w: 600 });
+  b += txt(122, 104, `photonCount 24 ${p}: all ${p}-neighbours together`, { a: 'middle', c: G.ink, fs: 10 });
+  return svgWrap(244, 118, b);
+}
+const kline = (k, html) => `${chipK(k)}${html}`;
+// for each stage and prime: the verdict, a short account for the card (with up to three status chips), and the full account for the caption
+function frobCard(i, p) {
+  const g = goldenType(p), m = p % 30, ram30 = 30 % p === 0, ms = m < 15 ? m : 30 - m;
+  const V = (cls, t) => `<span class="verdict ${cls}">${t}</span>`;
+  if (i === 0) {
+    if (p === 2) return { v: V('fix', 'Frobenius = Hecke at 2'), glyph: glyphHecke(2),
+      short: `Frobenius at 2 meets Leech through Hecke at 2, its 2-neighbours: 98280 copies of Λ and 8292375 of N(A₁²⁴), 8390655 in all. Frobenius = Hecke is proved at rank 8 and for the photon. For the rank-24 matter it is open.`,
+      ks: [kline('p', '<code>leech_row</code>'), kline('v', 'the table'), kline('o', 'rank-24 matter')],
+      text: `Frobenius at 2 meets Leech through Hecke at 2: Kneser’s 2-neighbours of Λ. There are 8390655 of them, the tree’s photonCount 24 2: 98280 are Λ again and 8292375 are N(A₁²⁴), and N(A₁²⁴) has 4096 that are Λ. The record’s Frobenius = Hecke (GlobalHolonomy) is proved at rank 8 and for the photon. For the matter at rank 24 it is open.`,
+      kinds: [kline('p', '<code>leech_row</code>, <code>rowSum_two</code>, <code>leech_row_shells</code>: kernel checks on the table, with 98280 = r(2)/2 and 8292375 = r(4)/48 from the tree’s Θ_Λ'),
+        kline('i', 'the table itself: Chenevier–Lannes’ 2-neighbour counts'),
+        kline('v', 'the tree’s table is theirs entry for entry, and 10000 random 2-neighbours of Λ gave 9880 N(A₁²⁴) and 120 Λ, against 9882.9 and 117.1 expected (receipt 2026-12-14_shtuka_three)'),
+        kline('p', '<code>RH.GluedGenus.globalHolonomy_rank8</code> (rank 8), <code>RH.ShtukaFamily.hasGaloisRep_photon</code> (the photon, at p ≠ 2)'),
+        kline('o', 'Frobenius = Hecke for the rank-24 matter: <code>globalHolonomy_iff</code> says it holds exactly when the 24 eigen-systems have Galois representations'),
+        kline('c', 'the row sum, 196560/2, r(4)/48 from Θ_Λ = E₁₂ − (65520/691)Δ, and reciprocity, in the status line')] };
+    const N = fmtBig(photonCount(24, p));
+    return { v: V('fix', `Hecke at ${p}`), glyph: glyphHecke(p),
+      short: `Frobenius at ${p} meets Leech through Hecke at ${p}: Λ has ${N} neighbours at ${p}. How they fall among the 24 classes is an input at odd p. Frobenius = Hecke for the rank-24 matter is open. Pick 2 for the row the tree measures.`,
+      ks: [kline('p', '<code>photonCount_isotropic</code>'), kline('i', '<code>NiemeierOdd</code>'), kline('o', 'rank-24 matter')],
+      text: `Frobenius at ${p} meets Leech through Hecke at ${p}. Λ has photonCount 24 ${p} = ${N} neighbours at ${p}, one for each isotropic line of Λ/${p}Λ. How they fall among the 24 classes is not built in the tree at odd p: it is the hypothesis NiemeierOdd. Frobenius = Hecke for the rank-24 matter is open.`,
+      kinds: [kline('p', '<code>photonCount_isotropic</code>: photonCount counts the isotropic lines'), kline('i', 'Kneser: those lines are the neighbours. <code>NiemeierOdd</code>, the split at odd p'),
+        p <= 31 ? kline('v', `Chenevier–Lannes’ table at ${p} satisfies NiemeierOdd (receipt 2026-12-14_shtuka_three)`) : kline('i', `no table at ${p} has been checked (the receipt covers 3 ≤ p ≤ 31)`),
+        kline('o', 'Frobenius = Hecke for the rank-24 matter (<code>globalHolonomy_iff</code>)')] };
+  }
+  if (i === 1) { const N = fmtBig(e8Neighbours(p));
+    return { v: V('fix', 'fixes every point'), glyph: glyphE8(p),
+      short: `Every coordinate of the brick is rational, so Frobenius at ${p} fixes every point. It acts through Hecke: E8 has ${N} neighbours at ${p}, all E8 again. At rank 8, Frobenius = Hecke is proved.`,
+      ks: [kline('p', '<code>globalHolonomy_rank8</code>'), kline('c', 'the count')],
+      text: `The brick is defined over ℚ: every coordinate is rational, so Galois has nothing to move and Frobenius at ${p} fixes every point. It acts through Hecke at ${p}: E8 has 1 + p + ⋯ + p⁶ + p³ = ${N} neighbours at ${p}, every one isometric to E8. At rank 8 the record proves Frobenius = Hecke: these counts are the Frobenius traces of a Galois representation.`,
+      kinds: [kline('p', '<code>RH.GluedGenus.globalHolonomy_rank8</code>'), kline('p', '<code>RH.GluedGenus.e8Neighbours</code>, the tree’s count, and every neighbour of E8 is E8 in the genus <code>rank8</code>'), kline('c', `the count at ${p}, from the tree’s polynomial`)] }; }
+  if (i === 2) {
+    const tail = ram30 ? (g ? ` ${p} ramifies in ℚ(ζ₃₀) but not in ℚ(√5), so on ℚ(√5) Frobenius at ${p} is defined.` : '')
+      : ` On ℚ(ζ₃₀) it is ζ ↦ ζ${sup(m)}, and ${m} ${g === 1 ? 'is' : 'is not'} one of H4’s exponents 1, 11, 19, 29.`;
+    if (g === 1) return { v: V('split', `split: Frob${subn(p)} fixes √5`), glyph: glyphGolden(p),
+      short: `${p} ≡ ${mod5txt(p)} (mod 5): ${p} splits in ℚ(√5) and Frobenius fixes √5. Each real picture is kept: the two 600-cells stay.`,
+      ks: [kline('c', '(5/p)'), kline('p', '<code>h4_class_iff_five_dvd</code>')],
+      text: `${p} ≡ ${mod5txt(p)} (mod 5), so (5/${p}) = +1: x² − x − 1 has two roots mod ${p} and ${p} splits in ℚ(√5). Frobenius at ${p} fixes √5, so it keeps each real picture: the two 600-cells stay where they are.${tail}`,
+      kinds: [kline('c', '(5/p) and the roots of x² − x − 1 mod p, for every p < 100'), kline('p', '<code>h4_class_iff_five_dvd</code>: p mod 30 is an H4 exponent exactly when 5 ∣ p² − 1'), kline('i', 'quadratic reciprocity, (5/p) = (p/5)')] };
+    if (g === -1) return { v: V('inert', `inert: Frob${subn(p)} = σ`), glyph: glyphGolden(p),
+      short: `${p} ≡ ${mod5txt(p)} (mod 5): ${p} is inert in ℚ(√5) and Frobenius is the swap σ, √5 ↦ −√5. Drawn: the outer and inner 600-cells trade places.${ram30 ? ` (${p} ramifies in ℚ(ζ₃₀), not here.)` : ''}`,
+      ks: [kline('c', '(5/p), the swap'), kline('p', '<code>fold_real_conj</code>')],
+      text: `${p} ≡ ${mod5txt(p)} (mod 5), so (5/${p}) = −1: x² − x − 1 has no root mod ${p}, and ${p} stays prime in ℤ[φ]. Frobenius at ${p} is the swap σ: √5 ↦ −√5, φ ↦ ψ. Drawn: the swap, in which the outer 600-cell (the unit icosians) and the inner one trade places.${tail}`,
+      kinds: [kline('c', '(5/p), and the swap’s map of roots to roots'), kline('p', '<code>RH.Connect.H4Fold.fold_real_conj</code>: the ψ-picture is the fold at ψ'), kline('i', 'quadratic reciprocity')] };
+    return { v: V('ram', '5 ramifies: φ ≡ ψ'), glyph: glyphGolden(5),
+      short: `5 ramifies in ℚ(√5): φ ≡ ψ ≡ 3 mod √5, so the swap and the identity agree there and there is no single Frobenius. Drawn as a picture of that congruence, not a map: the two cells pulled onto one sphere.`,
+      ks: [kline('c', '(x − 3)² mod 5'), kline('i', 'ramification')],
+      text: `5 is the one prime that ramifies in ℚ(√5): x² − x − 1 ≡ (x − 3)² (mod 5), so φ ≡ ψ ≡ 3 mod √5. The two real pictures agree modulo the prime above 5, so the swap and the identity agree there, and there is no single Frobenius. <span class="sm">Drawn, as a picture of that congruence and not a map of the lattice: the two 600-cells, which the swap exchanges, pulled onto one sphere, where their 240 vertices meet in 120 pairs.</span>`,
+      kinds: [kline('c', 'x² − x − 1 ≡ (x − 3)² (mod 5), here'), kline('i', 'ramification and inertia at 5: standard')] };
+  }
+  if (i === 3) {
+    if (g === 1) return { v: V('split', 'split: every height fixed'), glyph: glyphLayers(p),
+      short: `Frobenius at ${p} fixes √5, so every height down the vertex 1 stays: 1, φ/2, 1/2, 1/(2φ), 0.`,
+      ks: [kline('p', '<code>units_re_count</code>')],
+      text: `Frobenius at ${p} fixes √5, so it fixes every height down the vertex 1: 1, φ/2, 1/2, 1/(2φ) and 0, and every layer stays.`,
+      kinds: [kline('p', '<code>RH.Connect.H4Fold.units_re_count</code>: the layers 1, 12, 20, 12, 30, 12, 20, 12, 1'), kline('c', 'the layer counts, in the status line')] };
+    if (g === -1) return { v: V('inert', 'inert: σ swaps two layers'), glyph: glyphLayers(p),
+      short: `σ sends φ/2 to −1/(2φ): the two icosahedral layers, 12 points each, trade heights, and the rest stay. The jitterbug’s twists φ and 1/φ are one number in the two real pictures.`,
+      ks: [kline('p', '<code>isDesign_five_iff</code>'), kline('p', '<code>units_re_count</code>')],
+      text: `Frobenius at ${p} is σ on ℚ(√5), and σ(φ/2) = ψ/2 = −1/(2φ): the icosahedron by the pole and the larger icosahedron trade heights, 12 points for 12, while the poles, the dodecahedra (1/2) and the equator (0) stay. The jitterbug’s two golden twists are one number in the two real pictures: σ(φ) = −1/φ, and P(t) and P(−t) are the same twelve points.`,
+      kinds: [kline('p', '<code>RH.Jitterbug.isDesign_five_iff</code>: the 5-design twists are φ and 1/φ'), kline('p', '<code>RH.Connect.H4Fold.units_re_count</code>'), kline('c', 'the layer counts, in the status line')] };
+    return { v: V('ram', '5 ramifies'), glyph: glyphLayers(5),
+      short: `Mod √5 the two icosahedral heights agree: φ/2 ≡ −1/(2φ) ≡ 4. At 5 the layers that σ exchanges cannot be told apart.`,
+      ks: [kline('c', 'the residues')],
+      text: `Mod √5 the two icosahedral heights agree: φ/2 ≡ 4 and −1/(2φ) ≡ 4 (mod √5), as φ ≡ ψ ≡ 3. At 5 the two layers that σ exchanges cannot be told apart.`,
+      kinds: [kline('c', 'the residues mod √5, here')] };
+  }
+  // the Coxeter plane
+  if (ram30) return { v: V('ram', `${p} ∣ 30: ramified`), glyph: glyphCycle(p),
+    short: `${p} divides 30, so ${p} ramifies in ℚ(ζ₃₀): there is no Frobenius at ${p} here, and nothing moves.${p === 5 ? '' : ` On ℚ(√5) it is defined: see the ℝ⁴ stage.`}`,
+    ks: [kline('i', 'ramified primes of ℚ(ζ₃₀)')],
+    text: `${p} divides 30, so ${p} ramifies in ℚ(ζ₃₀): there is no Frobenius at ${p} in Gal(ℚ(ζ₃₀)/ℚ), and the picture does not move.${p === 5 ? ' 5 ramifies in ℚ(√5) as well: see the ℝ⁴ stage.' : ` Inside ℚ(√5), where ${p} does not ramify, it is defined: see the ℝ⁴ stage.`}`,
+    kinds: [kline('i', 'the primes that ramify in ℚ(ζ₃₀) are those dividing 30: standard'), kline('p', '<code>e8Exponents_eq_units</code>')] };
+  if (m === 1) return { v: V('split', `Frob${subn(p)} = 1`), glyph: glyphCycle(p),
+    short: `${p} ≡ 1 (mod 30): ${p} splits completely in ℚ(ζ₃₀) and Frobenius is the identity, ζ ↦ ζ${sup(p)} = ζ. Nothing moves.`,
+    ks: [kline('i', 'Gal(ℚ(ζ₃₀)/ℚ)'), kline('c', 'the Galois rule')],
+    text: `${p} ≡ 1 (mod 30), so ${p} splits completely in ℚ(ζ₃₀) and Frobenius at ${p} is the identity: ζ ↦ ζ${sup(p)} = ζ. Every point stays.`,
+    kinds: [kline('i', 'Gal(ℚ(ζ₃₀)/ℚ) ≅ (ℤ/30)ˣ, with Frobenius at p going to p mod 30'), kline('c', 'the Galois rule at every p < 100, p ∤ 30')] };
+  if (ms === 1) return { v: V('split', `Frob${subn(p)} = σ${subn(m)}: complex conjugation`), glyph: glyphCycle(p),
+    short: `Frobenius at ${p} sends ζ₃₀ to ζ₃₀${sup(m)} = 1/ζ₃₀: complex conjugation. The plane is this one, turned over about the followed root, and each point lands on its mirror image. The rings keep their radii.`,
+    ks: [kline('i', 'Gal(ℚ(ζ₃₀)/ℚ)'), kline('c', 'the Galois rule')],
+    text: `Frobenius at ${p} sends ζ₃₀ to ζ₃₀${sup(p)}${p !== m ? ` = ζ₃₀${sup(m)}` : ''} = 1/ζ₃₀, which is complex conjugation on ℚ(ζ₃₀). The plane of 29 is this plane with its orientation reversed, so the disc turns over about the followed root, and measured from that root each point lands on its complex conjugate, its mirror image. The rings keep their radii and the 30-gons stay 30-gons. 29 ≡ −1 (mod 5): Frobenius fixes √5, and the plane stays in the φ-picture.`,
+    kinds: [kline('i', 'Gal(ℚ(ζ₃₀)/ℚ) ≅ (ℤ/30)ˣ, with Frobenius at p going to p mod 30: standard'), kline('c', `the Galois rule for all 240 roots at all ${FROB_PRIMES.length} primes p < 100, p ∤ 30`)] };
+  return { v: V(g === 1 ? 'split' : 'inert', `Frob${subn(p)} = σ${subn(m)}: ζ ↦ ζ${sup(m)}`), glyph: glyphCycle(p),
+    short: `Frobenius at ${p} sends ζ₃₀ to ζ₃₀${sup(m)} and carries this plane to the one where c turns by 2π·${m}/30. Drawn: each root goes to its Galois conjugate. The rings trade radii and each 30-gon becomes the star {30/${ms}}.${m > 15 ? ' The disc also turns over.' : ''}`,
+    ks: [kline('i', 'Gal(ℚ(ζ₃₀)/ℚ)'), kline('p', '<code>coxE8_eigenvalue_iff</code>'), kline('c', 'the Galois rule')],
+    text: `Frobenius at ${p} sends ζ₃₀ to ζ₃₀${sup(p)}${p !== m ? ` = ζ₃₀${sup(m)}` : ''}. It carries this plane, where c turns by 2π/30, to the plane where c turns by 2π·${m}/30. Drawn: every root goes to its Galois conjugate. Measured from the followed root, each point is a number in ℚ(ζ₃₀), and σ${subn(m)} is applied to it. The rings keep 30 points each and trade radii: the same eight radii, dealt out again. The ring edges, which join each root y to c·y, become the star {30/${ms}}.${m > 15 ? ` As ${m} > 15, this is the plane of ${30 - m} with its orientation reversed, so the disc also turns over.` : ''} ${g === 1 ? `${m} ≡ ±1 (mod 5), so the new plane is still in the golden fold’s φ-picture: Frobenius fixes √5.` : `${m} ≡ ±2 (mod 5), so the new plane is in the ψ-picture: on ℚ(√5) this is the swap of the ℝ⁴ stage.`}`,
+    kinds: [kline('i', 'Gal(ℚ(ζ₃₀)/ℚ) ≅ (ℤ/30)ˣ, with Frobenius at p going to p mod 30: standard'), kline('p', '<code>coxE8_eigenvalue_iff</code>: ζ₃₀ᵐ is an eigenvalue exactly when m is prime to 30; <code>prime_mod_thirty_mem</code>'),
+      kline('c', `the Galois rule for all 240 roots at all ${FROB_PRIMES.length} primes p < 100, p ∤ 30`)] };
+}
+let lastFrobKey = '';
+function renderFrob(s) {
+  const i = Math.round(s), key = i + ':' + state.p; if (key === lastFrobKey) return; lastFrobKey = key;
+  const c = frobCard(i, state.p);
+  $('frobHead').innerHTML = `Frobenius at <b>p = ${state.p}</b> ${c.v}`;
+  $('frobGlyph').innerHTML = c.glyph;
+  $('frobText').innerHTML = c.short;
+  $('frobKinds').innerHTML = c.ks.join(' ');
+  document.querySelectorAll('#primes button').forEach(b => { const q = +b.dataset.p;
+    b.classList.toggle('on', q === state.p); b.classList.toggle('ram', i === 4 ? 30 % q === 0 : (i === 2 || i === 3) ? q === 5 : false); });
+  lastCapKey = '';
+}
+// the full account, for the top of the caption
+function frobBox(i) {
+  const c = frobCard(i, state.p);
+  return `<div class="frobbox"><div class="t">Frobenius at p = ${state.p}, here</div>${c.v}<p>${c.text}</p><div class="kinds">${c.kinds.map(k => `<div>${k}</div>`).join('')}</div></div>`;
+}
 $('another').addEventListener('click', () => { followSite = (followSite + 37 + Math.floor(Math.random() * 150)) % OWN.length; trailLen = 0; state.follow = true; $('tFollow').checked = true; });
 function setRotate(on) { state.rotating = on; $('rot').classList.toggle('on', on); }
 $('rot').addEventListener('click', () => setRotate(!state.rotating));
@@ -959,6 +1443,7 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'ArrowRight') { e.preventDefault(); state.playing = false; setPlayIcon(); state.target = Math.min(4, Math.floor(state.s + 1e-6) + 1); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); state.playing = false; setPlayIcon(); state.target = Math.max(0, Math.ceil(state.s - 1e-6) - 1); }
   else if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('bare');
+  else if (e.key === 'p' || e.key === 'P') $('pplay').click();
 });
 // status line
 {
@@ -967,6 +1452,9 @@ window.addEventListener('keydown', e => {
   const all = CHECKS.every(c => c.ok); const sp = document.createElement('span'); sp.style.marginLeft = 'auto'; sp.style.color = all ? 'var(--ok)' : 'var(--bad)';
   sp.textContent = all ? `all ${CHECKS.length} checks pass` : `${CHECKS.filter(c => !c.ok).length} of ${CHECKS.length} checks fail`; el.appendChild(sp);
 }
+// the panels sit above the status line, however many lines it wraps to
+const setSB = () => document.documentElement.style.setProperty('--sb', $('status').offsetHeight + 'px');
+setSB();
 // tooltips for [data-tip]
 const tip = $('tip');
 function showTip(html, x, y) { tip.innerHTML = html; tip.style.display = 'block'; const w = tip.offsetWidth, h = tip.offsetHeight;
@@ -979,10 +1467,10 @@ let lastCapKey = '';
 function caption(s) {
   const i = Math.round(s), st = STAGES[i];
   const sw = i === 2 && state.swapT > 0.5;
-  const key = i + ':' + state.per + ':' + sw; if (key === lastCapKey) return; lastCapKey = key;
+  const key = i + ':' + state.per + ':' + sw + ':' + state.p; if (key === lastCapKey) return; lastCapKey = key;
   $('cap').innerHTML = `<div class="step">Stage ${i + 1} of 5 · ${st.short}${sw ? ' · Galois swap' : ''}</div><h3>${sw ? 'The Galois swap: √5 ↦ −√5' : st.title}</h3>
-    <div class="map"><b>The map</b>${sw ? 'q ↦ the same icosian read at ψ = −1/φ instead of φ, then j ↔ k: a turn of ℝ⁸ = ℝ⁴ ⊕ ℝ⁴ through 90°' : st.map}</div><div class="legend" id="legend"></div>${(sw ? SWAP_BODY() : st.body).map(p => `<p>${p}</p>`).join('')}
-    <div class="lean"><div style="color:var(--faint);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:3px">In the tree</div>${(sw ? SWAP_LEAN : st.lean).map(l => `<div><span class="k ${l.k}">${KIND[l.k]}</span><code>${l.name}</code><br><span style="margin-left:62px;display:inline-block">${l.what}</span></div>`).join('')}</div>`;
+    ${st.link || ''}${frobBox(i)}<div class="map"><b>The map</b>${sw ? 'q ↦ the same icosian read at ψ = −1/φ instead of φ, then j ↔ k: a turn of ℝ⁸ = ℝ⁴ ⊕ ℝ⁴ through 90°' : st.map}</div><div class="legend" id="legend"></div>${(sw ? SWAP_BODY() : st.body).map(p => (typeof p === 'function' ? p() : `<p>${p}</p>`)).join('')}
+    <div class="lean"><div style="color:var(--faint);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:3px">In the tree</div>${(sw ? SWAP_LEAN : st.lean).map(l => `<div>${chipK(l.k)}<code>${l.name}</code><span class="w">${l.what}</span></div>`).join('')}</div>`;
   const leg = state.per ? (sw ? [['dot', PAL_BASE[2][1], 'the unit icosians, conjugated: now the inner sphere'], ['dot', PAL_BASE[2][2], '1/φ times them, conjugated: now the outer'],
     ['sw', GOLD, 'their old edges: chords φ times the radius'], ['dot', PAL_BASE[2][5].map(v => v * 3), 'centre and next shell, dimmed']] : st.legend()) : STAGES[0].legend().concat([['dot', [0.7, 0.7, 0.7], 'colours mix where shapes share a point']]);
   $('legend').innerHTML = leg.map(([t, c, txt]) => t === 'dot' ? `<span class="dot" style="color:${css(c)};background:${css(c)}"></span><span>${txt}</span>` : `<span class="sw" style="border-color:${css(c)}"></span><span>${txt}</span>`).join('');
@@ -1031,7 +1519,7 @@ function pick(F) {
     const P = cache.pos;
     for (let n = 0; n < NV; n++) { const p = toScreen(P[3 * n], P[3 * n + 1], P[3 * n + 2]); if (!p) continue; const dx = p[0] - mouse.x, dy = p[1] - mouse.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = { n }; } }
   } else {
-    sites.forEach((s, i) => { const p3 = F.map(r => dot(r.slice(0, 8), s.y)); const p = toScreen(...p3); if (!p) return; const dx = p[0] - mouse.x, dy = p[1] - mouse.y, d = dx * dx + dy * dy - 0.002 * s.m;
+    sites.forEach((s, i) => { const k = siteK(s), p3 = F.map(r => dot(r.slice(0, 8), s.y) * k); const p = toScreen(...p3); if (!p) return; const dx = p[0] - mouse.x, dy = p[1] - mouse.y, d = dx * dx + dy * dy - 0.002 * s.m;
       if (d < bd) { bd = d; best = { site: i }; } });
   }
   return best;
@@ -1070,7 +1558,24 @@ const faceOn = new THREE.Vector3(0, 0, 1);
 const tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), qy = new THREE.Quaternion(), qz = new THREE.Quaternion();
 const AX_Y = new THREE.Vector3(0, 1, 0), AX_Z = new THREE.Vector3(0, 0, 1);
 const STEP_SECONDS = 3.4, HOLD_SECONDS = 3.2;
-function resize() { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h); composer.setSize(w, h); bloom.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); U.uPR.value = renderer.getPixelRatio() * h / 900; }
+// while playing, a stage where Frobenius moves the picture is held long enough to see it
+const holdAt = s => { const kd = wantedAct(Math.round(s)).kind; return HOLD_SECONDS + (['swap', 'merge', 'morph'].includes(kd) ? ACT_WAIT + ACT_DUR[kd] + 0.4 : 0); };
+const siteK = site => (state.mergeT > 0 ? mergeK(cellOfCls4(site.cls4), state.mergeT) : 1);
+function bigWhatText(s) {
+  const i = Math.round(s), p = state.p;
+  if (Math.abs(s - i) < 0.02) {
+    if (i === 4 && act.kind === 'morph' && act.t > 0.01) { const m = act.m;
+      return act.t > 0.99 ? `σ${subn(m)} of the Coxeter plane: the plane of ζ${sup(m)}${m > 15 ? ', turned over' : ''}` : `Frobenius at ${p}: ζ ↦ ζ${sup(m)}, each point to its Galois conjugate`; }
+    if (i === 4 && 30 % p === 0) return `the 30-fold Coxeter plane: ${p} divides 30, no Frobenius at ${p}`;
+    if (i === 4 && p % 30 === 1) return `the 30-fold Coxeter plane: Frobenius at ${p} is the identity`;
+    if (i === 2 && state.mergeT > 0.01) return '5 ramifies: φ ≡ ψ mod √5, the two cells meet';
+    if (i === 2 && act.kind === 'swap' && act.t > 0.01 && !state.swap) return `Frobenius at ${p} on ℚ(√5): the swap √5 ↦ −√5`;
+    if (i === 2 && state.swapT > 0.5) return 'the golden fold, Galois-swapped: √5 ↦ −√5';
+    if (i === 2 && act.kind === 'stay') return `the golden fold: Frobenius at ${p} fixes √5, both cells stay`;
+  }
+  return ['196560 minimal vectors', 'one of three E8 blocks', 'the golden fold to H4', 'icosahedral shells', 'the 30-fold Coxeter plane'][i];
+}
+function resize() { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h); composer.setSize(w, h); bloom.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); U.uPR.value = renderer.getPixelRatio() * h / 900; setSB(); }
 window.addEventListener('resize', resize); resize();
 const bell = (s, a, b, fade = 0.5) => Math.max(0, Math.min(1, (s - (a - fade)) / fade, ((b + fade) - s) / fade));
 
@@ -1079,23 +1584,44 @@ function frame() {
   // the slider
   if (state.playing) {
     if (state.hold > 0) { state.hold -= dt; if (state.hold <= 0) state.target = Math.min(4, Math.round(state.s) + 1); }
-    else if (state.target === null) state.hold = HOLD_SECONDS;
+    else if (state.target === null) state.hold = holdAt(state.s);
   }
   if (state.target !== null) { const d = state.target - state.s; const step = dt / STEP_SECONDS;
-    if (Math.abs(d) <= step) { state.s = state.target; state.target = null; if (state.playing) { if (state.s >= 4) { state.playing = false; setPlayIcon(); } else state.hold = HOLD_SECONDS; } }
+    if (Math.abs(d) <= step) { state.s = state.target; state.target = null; if (state.playing) { if (state.s >= 4) { state.playing = false; setPlayIcon(); } else state.hold = holdAt(state.s); } }
     else state.s += Math.sign(d) * step; }
   if (+sl.value !== state.s) sl.value = state.s;
   const s = state.s;
+  // stepping through the primes
+  if (state.pPlaying) { state.pHold -= dt; if (state.pHold <= 0) setPrime(PRIMES[(PRIMES.indexOf(state.p) + 1) % PRIMES.length]); }
+  renderFrob(s);
   let { F, k, u } = frameOf(s);
-  // the Galois swap: only at the ℝ⁴ stage; leaving it turns the swap off
-  if (state.swap && Math.abs(s - 2) > 0.35 && state.target !== 2) { state.swap = false; state.swapHold = null; $('tSwap').checked = false; }
+  // Frobenius's action here: unwind the last one when the stage or the prime changes, wait a moment, then play
+  const w = wantedAct(s);
+  if (state.frobHold !== null) { if (act.key !== w.key) { act.key = w.key; act.kind = w.kind; act.m = w.m; } act.wait = 0; act.t = ['swap', 'merge', 'morph'].includes(act.kind) ? state.frobHold : 0; }
+  else if (w.key !== act.key) { if (act.t > 0 && ['swap', 'merge', 'morph'].includes(act.kind)) act.t = Math.max(0, act.t - dt / 0.45); else { act.t = 0; act.key = w.key; act.kind = w.kind; act.m = w.m; act.wait = ACT_WAIT; } }
+  else if (act.wait > 0) act.wait -= dt;
+  else act.t = Math.min(1, act.t + dt / ACT_DUR[act.kind]);
+  // the manual Galois swap: only at the ℝ⁴ stage; leaving it turns it off
+  if (state.swap && Math.abs(s - 2) > 0.35 && state.target !== 2) { state.swap = false; state.swapHold = null; setSwapBtn(); }
   const swapWant = state.swapHold !== null ? state.swapHold : (state.swap && Math.abs(s - 2) < 0.02 ? 1 : 0);
-  if (state.swapHold !== null) state.swapT = swapWant;
-  else if (state.swapT !== swapWant) state.swapT = swapWant > state.swapT ? Math.min(swapWant, state.swapT + dt / 2.6) : Math.max(swapWant, state.swapT - dt / 2.6);
+  if (state.swapHold !== null) state.swapManT = swapWant;
+  else if (state.swapManT !== swapWant) state.swapManT = swapWant > state.swapManT ? Math.min(swapWant, state.swapManT + dt / 2.6) : Math.max(swapWant, state.swapManT - dt / 2.6);
+  state.swapT = Math.max(state.swapManT, act.kind === 'swap' ? act.t : 0);
   if (state.swapT > 1e-5) {
     const Qt = swapQ((Math.PI / 2) * ease(state.swapT));
     F = F.map(r => { const n = r.slice(); for (let c = 0; c < 8; c++) { let v = 0; for (let m = 0; m < 8; m++) v += r[m] * Qt[m][c]; n[c] = v; } return n; });
   }
+  // p = 5 at the ℝ⁴ stage: the two cells pulled onto one sphere
+  state.mergeT = act.kind === 'merge' && !state.swap ? ease(act.t) : 0;
+  U.uMerge.value = state.mergeT;
+  // Frobenius at p ∤ 30 on the Coxeter plane: the turn to the plane of m = p mod 30, and for m > 15 the disc turned over
+  const morphU = act.kind === 'morph' ? ease(act.t) : 0;
+  if (morphU > 1e-6) {
+    const md = morphData(act.m, followSite), Rm = morphMat(md, morphU);
+    F = F.map(r => { const n = r.slice(); for (let a = 0; a < 8; a++) { let v = 0; for (let b = 0; b < 8; b++) v += Rm[a][b] * r[b]; n[a] = v; } return n; });
+    if (md.flip) { const M = flipMat(md.alpha, Math.PI * morphU); F = M.map(row => F[0].map((_, c) => row[0] * F[0][c] + row[1] * F[1][c] + row[2] * F[2][c])); }
+  }
+  state.morphU = morphU;
   const f = k === 3 ? u : 0; // flatness, 1 at the Coxeter plane
   // uniforms
   const uf = U.uF.value; for (let r = 0; r < 3; r++) for (let c = 0; c < 24; c++) uf[r * 24 + c] = F[r][c] / S8;
@@ -1123,7 +1649,7 @@ function frame() {
   world.updateMatrixWorld();
   // the followed root
   const fv = vec(followVec());
-  const pF = F.map(r => dot(r, fv) / S8);
+  const pF = F.map(r => dot(r, fv) / S8 * siteK(OWN[followSite]));
   marker.position.set(pF[0], pF[1], pF[2]); marker.visible = state.follow;
   if (state.follow && Math.abs(s - lastS) > 1e-6) { if (trailLen === TRAIL_N) { trailPos.copyWithin(0, 3); trailLen--; } trailPos.set(pF, 3 * trailLen); trailLen++; trailGeo.attributes.position.needsUpdate = true; trailGeo.setDrawRange(0, trailLen); }
   trail.visible = state.follow && trailLen > 1;
@@ -1133,8 +1659,9 @@ function frame() {
     if (tmpV.z > 1 || op <= 0.01) { el.style.opacity = 0; return; } const X = (tmpV.x * 0.5 + 0.5) * W; el.classList.toggle('flip', X > W - 560); el.style.left = X + 'px'; el.style.top = ((1 - (tmpV.y * 0.5 + 0.5)) * H) + 'px'; el.style.opacity = op; };
   LABELS.forEach(l => { const st = l.siteOf(); if (!l.site) l.site = st; const op = state.labels && state.per ? bell(s, l.win[0] + 0.25, l.win[1] - 0.25, 0.25) : 0;
     const h = l.swapHtml && state.swapT > 0.5 ? l.swapHtml : l.html; if (l.el.innerHTML !== h) l.el.innerHTML = h;
-    place(l.el, F.map(r => dot(r.slice(0, 8), l.site.y)), op * (l.swapHtml ? Math.abs(1 - 2 * state.swapT) : 1)); });
-  if (state.follow && state.labels) { followLabel.textContent = 'one E8 root'; place(followLabel, pF, 1); } else followLabel.style.opacity = 0;
+    place(l.el, F.map(r => dot(r.slice(0, 8), l.site.y) * siteK(l.site)), op * (l.swapHtml ? Math.abs(1 - 2 * state.swapT) * (1 - state.mergeT) : 1) * (1 - morphU)); });
+  if (state.follow && state.labels) { followLabel.textContent = morphU > 0.02 ? 'one E8 root, the reference point' : 'one E8 root'; place(followLabel, pF, 1); } else followLabel.style.opacity = 0;
+  $('bigWhat').textContent = bigWhatText(s);
   // hover
   if (mouse.inside && !mouse.down && !state.domTip && (mouse.moved || Math.abs(s - lastS) > 1e-9)) {
     mouse.moved = false; const b = pick(F);
@@ -1147,7 +1674,8 @@ function frame() {
   requestAnimationFrame(frame);
 }
 $('loading').remove();
-window.__projection = { CHECKS, SURV, SURV_ROOTS, sites, STAGES, state, frameOf, geoErr, J, E8P, QSW, QSW_TXT, SIGMA_ALONE, swapQ };
+window.__projection = { CHECKS, SURV, SURV_ROOTS, sites, STAGES, state, frameOf, geoErr, J, E8P, QSW, QSW_TXT, SIGMA_ALONE, swapQ,
+  act, RING_IN, PLANES, EXPO, legendre5, goldenType, morphData, orientedBasis, CM, P1, P2 };
 requestAnimationFrame(frame);
 </script>
 </body>
