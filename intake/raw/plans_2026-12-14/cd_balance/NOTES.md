@@ -1,10 +1,10 @@
 # cd_balance: Čerednik–Drinfeld at the lattice level, with ∞ as a leg
 
 Tom, 2026-12-14: "what passes at cerdnik frinkeilf or are you forgetting something", then "Yes, build it"; then "identify the
-global π with cd_frobenius's adelic one and get it in".
+global π with cd_frobenius's adelic one and get it in"; then "prove the γ exists for the class number one primes".
 
 The Lean is in the tree at `Vendor/Whole/Dec14/CdBalance/`, namespace `RH.CdBalance`: `CdBalance.lean` (14 theorems,
-6 definitions) and `CdGlobal.lean` (15 theorems, 1 definition), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
+6 definitions), `CdGlobal.lean` (15 theorems, 1 definition) and `CdGamma.lean` (15 theorems), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
 (`Definitions/Def_QuaternionAlgebra_ReducedNorm.lean`), and changes neither.
 
 ## What the record had
@@ -75,7 +75,41 @@ So one `γ` does both jobs. Frobenius on the moduli is the shift `c ↦ c·γ`. 
 the adelic `π`, balances with the half twist at `∞`.
 
 **Still assumed, not proved:**
-- That such a `γ` exists. The prime above `q'` is principal only when its class is trivial; the record proves no
-  class-number statement here.
+- That such a `γ` exists in general. It is proved for the record's two maximal-order families below (`CdGamma.lean`).
 - `nrd γ = q'`. It is a hypothesis of `cd_global_balanced`; it is not derived here from the identification.
 - A `ℚ`-basis spanning `R`. `IsOrder` gives `FG` and spanning but no explicit basis.
+
+## The global `γ` exists (`CdGamma.lean`; Tom: "prove the γ exists for the class number one primes")
+
+**What the record had.**
+- Two explicit maximal orders, each proved maximal:
+  - `Lam1 m = ℤ⟨1, i, (1+j)/2, (i+k)/2⟩` in `(−1, −p)`, `p = 4m + 3` (`RH.MaximalLam1.isMaximalOrder_Lam1_vendored`);
+  - `Lam0 m = ℤ⟨1, (1+i)/2, (j+k)/2, (i+k)/3⟩` in `(−3, −p)`, `p = 3m + 2` odd (`RH.MaximalLam0.isMaximalOrder_Lam0`).
+- Their membership lemmas.
+- `jAUnit_hecke_vendored` and `jBUnit_hecke_vendored`: the diagonal image of `j` is in the prime Hecke set.
+
+**Proved here, with no hypothesis on the algebra:**
+
+| theorem | statement |
+|---|---|
+| `nrd_Lam1_coords`, `jB_mul_witness`, `eq_zero_of_nrd_eq_zero_BB` | the reduced norm on `Lam1` coordinates, `a² + ac + b² + bd + (m+1)(c² + d²)`; the explicit preimage under `j`; definiteness |
+| **`jB_smul_Lam1`**, `exists_gamma_Lam1` | **`j·Lam1 m = {h ∈ Lam1 m \| h = 0 ∨ p ∣ nrd h}` for every prime `p = 4m + 3`**, `nrd j = p` |
+| `nrd_Lam0_coords`, `jA_mul_witness`, `eq_zero_of_nrd_eq_zero_BA` | the same for `Lam0`: `a² + ab + b² + bd + p(c² + cd) + (m+1)d²` |
+| **`jA_smul_Lam0`**, `exists_gamma_Lam0` | **`j·Lam0 m = {h ∈ Lam0 m \| h = 0 ∨ p ∣ nrd h}` for every odd prime `p = 3m + 2`** |
+| **`gamma_three`, `gamma_five`, `gamma_seven`** | **at `q' = 3, 5, 7`: the maximal orders `Lam1 0`, `Lam0 1`, `Lam1 1`, each with a global `γ` of reduced norm `q'` generating its prime above `q'`** |
+| `cd_shift_jB`, `cd_shift_jA` | with the algebra definite and ramified exactly at `p` (hypothesis): `diag j` is in the prime Hecke set, and the class-set shift by the FLT tree's adelic `π` is the shift by `j` |
+
+**How the proof goes.**
+- For `Lam1`: `4 nrd h = (2a + c)² + (2b + d)² + p(c² + d²)`. Since `−1` is not a square mod `p ≡ 3 (mod 4)`, `p ∣ nrd h`
+  forces `p ∣ 2a + c` and `p ∣ 2b + d`. The preimage `(2(m+1)s − a) f₀ + (b − 2(m+1)t) f₁ − s f₂ + t f₃` then has integer
+  coordinates.
+- For `Lam0`: `36 nrd h = (6a + 3b)² + 3(3b + 2d)² + p(…)`. Since `−3` is not a square mod `p ≡ 2 (mod 3)`, `p ∣ 2a + b`
+  and `p ∣ 3a + 3b + d`.
+
+**Not reached:**
+- `2` and `13`, the other class-number-one primes, are in neither family: `13 ≡ 1 (mod 12)`, and `Lam0 0` at `p = 2` is
+  excluded by the record's maximality proof (`p ≠ 2`).
+- Each would need an explicit maximal order with a maximality proof: the Hurwitz order in `(−1, −1)` for `2`, and an order
+  in a definite algebra ramified at `13`. Neither is in the record.
+- `IsDefiniteRamifiedExactlyAt` is still a hypothesis wherever the FLT tree's `π` is used (`cd_shift_jB`, `cd_shift_jA`).
+  The existence theorems do not need it.
