@@ -107,10 +107,17 @@ select{font:12px var(--mono);color:var(--ink);background:rgba(10,14,28,.85);bord
 #meetgrid .c.cur{outline:1.5px solid #fff1cf;outline-offset:0}
 #meetgrid .nh{font:10px/1 var(--mono);color:var(--faint);text-align:center;cursor:pointer}
 #meetgrid .nh.cur{color:var(--o);font-weight:700}
+#ladder{left:334px;right:388px;bottom:166px;padding:7px 12px 4px;display:none}
+#ladder .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1px;font-size:11px;color:var(--muted)}
+#ladder .hd b{font:600 10px/1 var(--sans);letter-spacing:1.3px;text-transform:uppercase;color:var(--faint)}
+#ladderSvg{display:block;width:100%;height:auto}
+#ladderSvg text{font-family:var(--sans)}
+#ladderSvg [data-tip]{cursor:help}
 #big{position:fixed;left:50%;top:16px;transform:translateX(-50%);text-align:center;pointer-events:none;user-select:none;white-space:nowrap}
 #big .num{font:300 50px/1 var(--serif);color:rgba(243,236,217,.9);letter-spacing:-.5px;text-shadow:0 0 24px rgba(242,196,108,.25)}
 #big .num i{font-style:normal;color:rgba(200,206,226,.35);transition:color .4s}
 #big .num i.on{color:rgba(255,236,200,.95)}
+#big .num i.del{color:rgba(255,150,190,.8);text-decoration:line-through;text-decoration-thickness:2px}
 #big .num small{font-size:24px;color:rgba(200,206,226,.45);margin:0 8px;vertical-align:middle}
 #big .what{font:13px var(--serif);color:rgba(200,206,226,.75);margin-top:5px;letter-spacing:.3px}
 #status{left:16px;right:16px;bottom:10px;padding:6px 12px;font-size:11.5px;color:#cfd4e6;display:flex;flex-wrap:wrap;gap:3px 13px;align-items:center}
@@ -124,7 +131,7 @@ select{font:12px var(--mono);color:var(--ink);background:rgba(10,14,28,.85);bord
 #tip .t2{color:var(--muted);font-size:11.5px}
 #tip .mono{font-family:var(--mono);font-size:10.5px;color:#c9d3f0}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font:14px var(--serif);letter-spacing:.5px;pointer-events:none}
-body.bare #controls,body.bare #side,body.bare #status,body.bare #timeline,body.bare #meet,body.bare #tabs{display:none}
+body.bare #controls,body.bare #side,body.bare #status,body.bare #timeline,body.bare #meet,body.bare #tabs,body.bare #ladder{display:none!important}
 body.bare #title{opacity:.55}
 body.shot #tip{display:none!important}
 .lbl{position:absolute;font:11px/1.15 var(--sans);color:rgba(214,220,238,.85);text-shadow:0 0 6px #000,0 0 2px #000;white-space:nowrap;pointer-events:none;user-select:none;transform:translate(10px,-50%);transition:opacity .25s}
@@ -156,7 +163,7 @@ body.shot #tip{display:none!important}
 <div id="title" class="panel">
   <a class="home" href="index.html">&larr; the viewer</a>
   <h1>Meeting the integers where they come from</h1>
-  <div class="sub">The integer rings of the four normed division algebras: &#8484;, &#8484;[i], the Hurwitz quaternions and the octavians. How each doubles into the next, what each doubling costs, and how every whole number is met again from above as a norm.</div>
+  <div class="sub">The integer rings of the four normed division algebras: &#8484;, &#8484;[i], the Hurwitz quaternions and the octavians. How each doubles into the next, what each doubling costs, and how every whole number is met again from above as a norm. Past the octavians the tower climbs the shtuka&rsquo;s rungs, 8 &rarr; 16 &rarr; 24, up to Leech.</div>
   <span class="badge">our reading of a phrase of Levent Alp&ouml;ge&rsquo;s, not his words</span>
 </div>
 <div id="tabs" class="panel"></div>
@@ -177,6 +184,11 @@ body.shot #tip{display:none!important}
 <div id="meet" class="panel">
   <div class="hd"><b>Which n each ring meets, n = 1 to 30</b><span id="meetnote">click a cell to pick n; the number is the count of elements of norm n</span></div>
   <div id="meetgrid"></div>
+</div>
+
+<div id="ladder" class="panel">
+  <div class="hd"><b>The root-count ladder</b><span>the units, then the roots (vectors of norm 2), at each rung, on a log scale; hover a dot &middot; <a href="#" id="ladderBig">larger</a></span></div>
+  <svg id="ladderSvg" viewBox="0 0 720 118"></svg>
 </div>
 
 <div id="status" class="panel"><span class="h">Self-check</span><span>running</span></div>
@@ -330,6 +342,33 @@ const CERT_D = [
   [1, 0, 0, -1, 0, -2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1]];
 // compute/receipts/2026-12-13_glued_genus_g2_hecke/RESULTS.md: "degree at p (Macdonald)", read from the receipt
 const RECEIPT_G2 = {2: 126, 3: 1092, 5: 19530, 7: 137256, 11: 1948716, 13: 5229042};
+// RH.GluedGenus.nbr16Two, Definitions/Def_U64_GluedGenus.lean l.347: the 2-neighbour counts in rank 16, rows and columns (E8 ⊕ E8, D16⁺)
+const NBR16_TWO = [[14670, 18225], [12870, 20025]];
+// RH.GluedGenus.rank16, same file l.363: aut := ![2 * 696729600 ^ 2, 2 ^ 15 * Nat.factorial 16]
+const AUT16 = [2n * 696729600n ** 2n, 2n ** 15n * Array.from({length: 16}, (_, k) => BigInt(k + 1)).reduce((p, k) => p * k, 1n)];
+// RH.OpenAIERH.Tensor.rootB, Vendor/Whole/Dec12/OpenaiErh/ConstructionE8.lean l.54: eight vectors of cA, Construction A of RM(1, 3),
+// with Gram 2 · E₈ (gram_rootB); phi c = c ᵥ* rootB (l.76). Its e8Inv (l.65) is this page's CARTAN_INV.
+const ROOTB = [[-1, 0, 0, -1, 0, -1, 1, 0], [0, 2, 0, 0, 0, 0, 0, 0], [2, 0, 0, 0, 0, 0, 0, 0], [-1, -1, -1, 1, 0, 0, 0, 0],
+  [0, 0, 2, 0, 0, 0, 0, 0], [0, 0, -1, -1, -1, 1, 0, 0], [0, 0, 0, 0, 2, 0, 0, 0], [0, 0, 0, 0, -1, -1, -1, 1]];
+// RH.Turyn.had l.710, KA l.721, KB l.732, Vendor/Whole/Dec14/Turyn/Turyn.lean: the Hadamard doubling, and the doubling A = had(E8)
+// and the twisted doubling B = w(A) in the coordinates of rootB (latA l.797, latB l.800)
+const HAD = [[1, 1, 0, 0, 0, 0, 0, 0], [1, -1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 1, 0, 0, 0, 0], [0, 0, 1, -1, 0, 0, 0, 0],
+  [0, 0, 0, 0, 1, 1, 0, 0], [0, 0, 0, 0, 1, -1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1], [0, 0, 0, 0, 0, 0, 1, -1]];
+const KA = [[2, 3, 4, 7, 5, 4, 2, 1], [0, -1, 1, 0, 0, 0, 0, 0], [0, 1, 1, 0, 0, 0, 0, 0], [0, -1, -2, -2, -1, 0, 0, 0],
+  [0, 1, 1, 2, 2, 0, 0, 0], [0, -1, -1, -2, -3, -2, -1, 0], [0, 1, 1, 2, 2, 2, 2, 0], [-2, -3, -4, -6, -5, -4, -4, -2]];
+const KB = [[2, 4, 4, 6, 5, 3, 2, 1], [1, 1, 1, 2, 0, 0, 0, 0], [1, -1, 1, 0, 0, 0, 0, 0], [-2, -1, -2, -2, -1, -1, 0, 0],
+  [1, 1, 1, 2, 2, 2, 0, 0], [-1, -1, -1, -3, -3, -2, -1, 0], [1, 1, 1, 2, 2, 2, 2, 0], [-2, -3, -4, -6, -5, -5, -4, -2]];
+// RH.Rank24Ladder.niemeier, Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean l.780: the 24 classes of rank 24 in the tree's order,
+// root systems and glue orders |G₁||G₂| (Conway–Sloane Table 16.1, cited there); coZero l.767 for Leech, a1Class l.776
+const rep = (k, c) => new Array(k).fill(c);
+const NIEMEIER = [[['D24'], 1n], [['D16', 'E8'], 1n], [['E8', 'E8', 'E8'], 6n], [['A24'], 2n], [['D12', 'D12'], 2n], [['A17', 'E7'], 2n],
+  [['D10', 'E7', 'E7'], 2n], [['A15', 'D9'], 2n], [['D8', 'D8', 'D8'], 6n], [['A12', 'A12'], 4n], [['A11', 'D7', 'E6'], 2n],
+  [['E6', 'E6', 'E6', 'E6'], 48n], [['A9', 'A9', 'D6'], 4n], [['D6', 'D6', 'D6', 'D6'], 24n], [['A8', 'A8', 'A8'], 12n],
+  [['A7', 'A7', 'D5', 'D5'], 8n], [['A6', 'A6', 'A6', 'A6'], 24n], [['A5', 'A5', 'A5', 'A5', 'D4'], 48n],
+  [rep(6, 'D4'), 2160n], [rep(6, 'A4'), 240n], [rep(8, 'A3'), 2688n], [rep(12, 'A2'), 190080n], [rep(24, 'A1'), 244823040n], [[], 8315553613086720000n]];
+// RH.ShtukaThree.nbr24TwoL, Vendor/Whole/Dec14/ShtukaThree/ShtukaThree.lean l.76 (row 2, E8³) and l.97 (row 23, Leech): 2-neighbour counts
+// at p = 2 in the order of niemeier, Chenevier–Lannes' table (cited data there)
+const NBR24_ROW = { 2: { 1: 54675, 2: 43605, 6: 5832000, 8: 2460375 }, 23: { 22: 8292375, 23: 98280 } };
 
 
 /* ======================================================================================
@@ -692,6 +731,143 @@ chk(hinIsHur && subalg && hEll && ijk,
   'ℍ inside 𝕆',
   `With i = e₁, j = e₆ and k = e₁e₆ = ${kSign < 0 ? MINUS : ''}e${sub(kIdx)} (the tree's product), the 24 units on {1, e₁, e₆, e₇} are exactly ±1, ±i, ±j, ±k, ½(±1 ± i ± j ± k), the Hurwitz units of hq (${hinIsHur ? 'equal as sets' : 'NOT equal'}). span{1, e₁, e₆, e₇} is closed under the product (${subalg ? 'a subalgebra' : 'NOT closed'}), and multiplying it by ℓ = e₂ gives span{e₂, e₃, e₄, e₅} (${hEll ? 'yes' : 'NO'}), so 𝕆 = ℍ ⊕ ℍℓ in these coordinates. ij = ${MINUS}ji (${ijk ? 'yes' : 'NO'}).`);
 
+/* ======================================================================================
+   THE SHTUKA'S RUNGS: 8 → 16 → 24
+   ====================================================================================== */
+// exact rationals [p, q], BigInt
+const gcdB = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+const Qr = (p, q = 1n) => { p = BigInt(p); q = BigInt(q); if (q < 0n) { p = -p; q = -q; } const g = gcdB(p, q) || 1n; return [p / g, q / g]; };
+const qadd = (x, y) => Qr(x[0] * y[1] + y[0] * x[1], x[1] * y[1]), qmulR = (x, y) => Qr(x[0] * y[0], x[1] * y[1]), qabs = x => [x[0] < 0n ? -x[0] : x[0], x[1]];
+const qeq = (x, y) => x[0] === y[0] && x[1] === y[1];
+const qstr = x => (x[1] === 1n ? String(x[0]) : `${x[0]}/${x[1]}`);
+// RH.ShtukaFamily.photonCount, Vendor/Whole/Dec13/ShtukaRungs/ShtukaFamily.lean l.155: 1 + p + ⋯ + p^(n−2) + p^(n/2−1)
+const photonCount = (n, p) => { let s = 0n; for (let j = 0; j < n - 1; j++) s += BigInt(p) ** BigInt(j); return s + BigInt(p) ** BigInt(Math.floor(n / 2) - 1); };
+// RH.GluedGenus.siegelMass, Definitions/Def_U64_GluedGenus.lean l.186: |B_(n/2)|/n · ∏_(j=1)^(n/2−1) |B_2j|/(4j)
+const BERN24 = bernoulli(24);
+const siegelMass = n => { let m = qmulR(qabs(BERN24[n / 2]), Qr(1, n)); for (let j = 1; j <= n / 2 - 1; j++) m = qmulR(m, qmulR(qabs(BERN24[2 * j]), Qr(1, 4 * j))); return m; };
+// q-expansions to q³⁰, exact: E₄, E₄³, Δ = q ∏ (1 − qⁿ)²⁴, and Leech's E₄³ − 720Δ
+const sigB = (k, n) => divisors(n).reduce((s, d) => s + BigInt(d) ** BigInt(k), 0n);
+const conv = (a, b) => a.map((_, n) => { let s = 0n; for (let k = 0; k <= n; k++) s += a[k] * b[n - k]; return s; });
+const E4Q = Array.from({length: NMAX + 1}, (_, n) => (n ? 240n * sigB(3, n) : 1n));
+const E4CUBE = conv(conv(E4Q, E4Q), E4Q);
+const TAUQ = (() => { const P = new Array(NMAX + 1).fill(0n); P[0] = 1n; for (let m = 1; m <= NMAX; m++) for (let e = 0; e < 24; e++) for (let n = NMAX; n >= m; n--) P[n] -= P[n - m]; return P.map((_, n) => (n ? P[n - 1] : 0n)); })();
+const THETA_LEECH = E4CUBE.map((c, n) => c - 720n * TAUQ[n]);
+const F_16 = n => (n ? 480 * divisors(n).reduce((s, d) => s + d ** 7, 0) : 1);
+
+/* ---------- rank 16: E8 ⊕ E8 and D16⁺ ---------- */
+// E8 ⊕ E8 = the octavians twice: its norm-n counts are E8's convolved with themselves
+const R16_E8E8 = rOCT.map((_, n) => { let s = 0; for (let k = 0; k <= n; k++) s += rOCT[k] * rOCT[n - k]; return s; });
+// D16⁺ = D16 ∪ (D16 + (½)¹⁶), doubled as in RH.E8Anisotropy.InD16PlusDbl (E8Anisotropy.lean l.375): Y ∈ ℤ¹⁶, all coordinates of one
+// parity, Σ Y ≡ 0 (mod 4); norm 2n is Σ Y² = 8n. Every such Y is counted, coordinate by coordinate.
+const rD16 = (() => { const L = 8 * NMAX, out = new Array(NMAX + 1).fill(0);
+  for (const par of [0, 1]) { let cnt = Array.from({length: L + 1}, () => new Float64Array(4)); cnt[0][0] = 1;
+    for (let i = 0; i < 16; i++) { const nx = Array.from({length: L + 1}, () => new Float64Array(4));
+      for (let s = 0; s <= L; s++) for (let r = 0; r < 4; r++) { const c = cnt[s][r]; if (!c) continue;
+        for (let Y = -15; Y <= 15; Y++) { if ((Y & 1) !== par) continue; const t = s + Y * Y; if (t <= L) nx[t][(((r + Y) % 4) + 4) % 4] += c; } }
+      cnt = nx; }
+    for (let n = 0; n <= NMAX; n++) out[n] += cnt[8 * n][0]; }
+  return out; })();
+// the two root systems, explicitly: E8 ⊕ E8 from Omega (doubled, y·y = 4), D16⁺'s ±eᵢ ± eⱼ (doubled, Y·Y = 8)
+const Z8 = new Array(8).fill(0);
+const E8E8_ROOTS = [...OMEGA.map(u => [...u, ...Z8]), ...OMEGA.map(u => [...Z8, ...u])];
+const D16_ROOTS = []; for (let i = 0; i < 16; i++) for (let j = i + 1; j < 16; j++) for (const a of [2, -2]) for (const b of [2, -2]) { const y = new Array(16).fill(0); y[i] = a; y[j] = b; D16_ROOTS.push(y); }
+const inD16P = y => y.every(v => ((v - y[0]) & 1) === 0) && ((y.reduce((s, v) => s + v, 0) % 4) + 4) % 4 === 0;
+const GLUE16 = new Array(16).fill(1); // (½)¹⁶, doubled
+const glueOK = inD16P(GLUE16) && dot(GLUE16, GLUE16) / 4 === 4 && D16_ROOTS.every(y => Number.isInteger(dot(GLUE16, y) / 4));
+const ipE = (a, b) => dot(a, b) / 2, ipD = (a, b) => dot(a, b) / 4; // the lattice forms on the doubled coordinates
+const ipDist = (R, ip) => { const d = r => { const c = [0, 0, 0, 0, 0]; for (const x of R) c[2 - ip(r, x)]++; return c.join(', '); }; const d0 = d(R[0]); return R.every(r => d(r) === d0) ? d0 : 'not the same for every root'; };
+function rootComponents(R, ip) { const n = R.length, comp = new Int32Array(n).fill(-1); let c = 0;
+  for (let i = 0; i < n; i++) if (comp[i] < 0) { const stk = [i]; comp[i] = c; while (stk.length) { const a = stk.pop(); for (let b = 0; b < n; b++) if (comp[b] < 0 && ip(R[a], R[b]) !== 0) { comp[b] = c; stk.push(b); } } c++; }
+  return c; }
+const compE8E8 = rootComponents(E8E8_ROOTS, ipE), compD16 = rootComponents(D16_ROOTS, ipD);
+const distE8E8 = ipDist(E8E8_ROOTS, ipE), distD16 = ipDist(D16_ROOTS, ipD);
+// a Coxeter element of D16 (Bourbaki, cited): e₁ → e₂ → ⋯ → e₁₅ → −e₁, and e₁₆ → −e₁₆; its eigenvalue e^(2πi m/30) plane sends eⱼ to ζ^(mj)
+const coxD16 = y => { const z = new Array(16); for (let j = 0; j < 14; j++) z[j + 1] = y[j]; z[0] = -y[14]; z[15] = -y[15]; return z; };
+const D16_IDX = new Map(D16_ROOTS.map((y, i) => [key(y), i]));
+const D16_ORBIT = new Int32Array(480).fill(-1); let d16Orbits = 0, d16OrbitSizes = [], d16Order = 0;
+for (let i = 0; i < 480; i++) if (D16_ORBIT[i] < 0) { let y = D16_ROOTS[i], k = 0; do { D16_ORBIT[D16_IDX.get(key(y))] = d16Orbits; y = coxD16(y); k++; } while (key(y) !== key(D16_ROOTS[i]) && k < 100); d16OrbitSizes.push(k); d16Orbits++; }
+{ let y = D16_ROOTS.map(r => r.slice()); for (let k = 1; k <= 30; k++) { y = y.map(coxD16); if (!d16Order && y.every((r, i) => key(r) === key(D16_ROOTS[i]))) d16Order = k; } }
+const r16Bad = []; for (let n = 1; n <= NMAX; n++) { if (R16_E8E8[n] !== F_16(n)) r16Bad.push(`E8 ⊕ E8 at ${n}`); if (rD16[n] !== F_16(n)) r16Bad.push(`D16⁺ at ${n}`); }
+chk(E8E8_ROOTS.length === 480 && R16_E8E8[1] === 480 && D16_ROOTS.length === 480 && D16_ROOTS.every(inD16P) && rD16[1] === 480 && glueOK && !r16Bad.length,
+  'rank 16: 480 and 480',
+  `E8 ⊕ E8: the 240 units of Omega in each block, ${E8E8_ROOTS.length} roots; E8's brute-force counts convolved with themselves give ${R16_E8E8[1]} vectors of norm 2 (e8e8RootsDbl_card). D16⁺, doubled as in InD16PlusDbl: the ${D16_ROOTS.length} vectors ±eᵢ ± eⱼ all lie in it, and counting every vector of D16⁺ of norm 2 coordinate by coordinate finds ${rD16[1]}, so these are all its roots (d16PlusRootsDbl_card). The glue vector (½)¹⁶ lies in D16⁺, has norm ${dot(GLUE16, GLUE16) / 4}, and pairs integrally with every root. For every n from 1 to 30 both counts equal 480 σ₇(n), the theta coefficient of rank16 (rPair_eq for E8 ⊕ E8): ${r16Bad.length ? 'mismatches: ' + r16Bad.join('; ') : 'no mismatch'}.`);
+chk(compE8E8 === 2 && compD16 === 1 && distE8E8 === distD16 && d16Orbits === 16 && d16OrbitSizes.every(k => k === 30) && d16Order === 30,
+  'Milnor’s pair: not isometric',
+  `Locally the two root systems agree: every root of either meets the 480 at 2, 1, 0, −1, −2 exactly ${distE8E8} (E8 ⊕ E8) and ${distD16} (D16⁺) times. Globally they differ: joining two roots when they are not orthogonal, E8 ⊕ E8's roots fall into ${compE8E8} pieces and D16⁺'s into ${compD16}. An isometry carries roots to roots and keeps orthogonality, so E8 ⊕ E8 and D16⁺ are not isometric, though they have the same theta series. The Coxeter element of D16 drawn here has order ${d16Order} and splits the 480 roots into ${d16Orbits} orbits of ${[...new Set(d16OrbitSizes)].join(', ')}, as E8 ⊕ E8's has 2 × 8. No theorem of the tree says the two are not isometric (Milnor 1964 and Witt 1941, cited); milnor_pair_degree_four compares them in one frame only.`);
+const pc16 = photonCount(16, 2), pc24 = photonCount(24, 2);
+const row16 = NBR16_TWO.map(r => BigInt(r[0] + r[1]));
+const bal16 = BigInt(NBR16_TWO[0][1]) * AUT16[1] === BigInt(NBR16_TWO[1][0]) * AUT16[0];
+const T16 = NBR16_TWO.map(r => r[0] * 405 + r[1] * -286);
+const mu16two = Number(TAUQ[2]) * (1 + 2 + 4 + 8) + [4, 5, 6, 7, 8, 9, 10].reduce((s, j) => s + 2 ** j, 0) + 2 ** 7; // RH.Rank16Holonomy.mu16 at p = 2
+const mass16 = qadd(Qr(1n, AUT16[0]), Qr(1n, AUT16[1]));
+chk(pc16 === 32895n && row16.every(r => r === pc16) && bal16 && T16[0] === 1800 * 405 && T16[1] === -1800 * 286 && mu16two === 1800 && Number(pc16) - 1800 === 691 * (NBR16_TWO[0][1] / 405) &&
+  qeq(mass16, siegelMass(16)) && qeq(mass16, Qr(691n, 277667181515243520000n)),
+  'nbr16Two rows = 32895',
+  `photonCount(16, 2) = 1 + 2 + ⋯ + 2¹⁴ + 2⁷ = ${pc16}, and the rows of nbr16Two sum to ${row16.join(' and ')} (Kneser's count: N16_two, shtukaTwo). Reciprocity with the |Aut| weights of rank16: 18225 · 2¹⁵·16! = 12870 · 2·696729600² ${bal16 ? 'holds' : 'FAILS'} (balancedAt_rank16_two). nbr16Two (405, −286) = (${T16.map(num).join(', ')}) = 1800 (405, −286) (hecke_rank16_two_cusp), and 1800 = 15 τ(2) + 2⁴ + ⋯ + 2¹⁰ + 2⁷ with τ(2) = ${TAUQ[2]} from Δ (mu16): ${mu16two}. The gap 32895 − 1800 = ${Number(pc16) - 1800} = 691 · ${NBR16_TWO[0][1] / 405} (cuspEigen_rank16). 1/|Aut E8 ⊕ E8| + 1/|Aut D16⁺| = ${qstr(mass16)} = siegelMass 16 from the Bernoulli numbers (mass_rank16).`);
+
+/* ---------- rank 24: Turyn's three E8s, with and without the twist ---------- */
+// cA, the tree's E8 (Construction A of RM(1, 3)), every vector with y·y ≤ 16, by shell
+const RM3 = affWords(3);
+const CA_SHELL = {}; { const y = new Int8Array(8); const LIM = 16;
+  const rec = (i, s, w) => { if (i === 8) { if (RM3.has(w)) (CA_SHELL[s] ||= []).push(Int8Array.from(y)); return; } const m = Math.floor(Math.sqrt(LIM - s)); for (let v = -m; v <= m; v++) { y[i] = v; rec(i + 1, s + v * v, w | ((v & 1) << i)); } y[i] = 0; };
+  rec(0, 0, 0); }
+// RH.Turyn.sRefl l.777: sᵢ = 1 − (column i of E₈ in column i); KB_eq l.787: KB = KA s₀ s₁ s₃ s₅
+const sRefl = i => eye(8).map((r, j) => r.map((v, k) => v - (k === i ? CARTAN[j][i] : 0)));
+const W_TWIST = mm(mm(mm(sRefl(0), sRefl(1)), sRefl(3)), sRefl(5)), W_INV = mm(mm(mm(sRefl(5), sRefl(3)), sRefl(1)), sRefl(0));
+const ADJ_B = mm(W_INV, KA); // 2 KB⁻¹
+const turynMats = matEq(mm(ROOTB, tr(ROOTB)), CARTAN.map(r => r.map(v => 2 * v))) && matEq(mm(mm(tr(ROOTB), CARTAN_INV), ROOTB), eye(8).map(r => r.map(v => 2 * v))) &&
+  matEq(mm(ROOTB, tr(HAD)), mm(KA, ROOTB)) && matEq(mm(mm(KA, CARTAN), tr(KA)), CARTAN.map(r => r.map(v => 2 * v))) && matEq(mm(mm(KB, CARTAN), tr(KB)), CARTAN.map(r => r.map(v => 2 * v))) &&
+  matEq(mm(KA, KA), eye(8).map(r => r.map(v => 2 * v))) && matEq(KB, mm(KA, W_TWIST)) && matEq(mm(KB, ADJ_B), eye(8).map(r => r.map(v => 2 * v)));
+// y = c rootB with c = y rootBᵀ e8Inv / 2; y ∈ A = had(E8) iff c KA ≡ 0 (mod 2) (KA² = 2), y ∈ B iff c (2 KB⁻¹) ≡ 0 (mod 2)
+const RBI = mm(tr(ROOTB), CARTAN_INV);
+const turynLabel = y => { const c = new Array(8); for (let j = 0; j < 8; j++) { let s = 0; for (let i = 0; i < 8; i++) s += y[i] * RBI[i][j]; c[j] = s / 2; }
+  let a = 0, b = 0; for (let j = 0; j < 8; j++) { let s = 0, t = 0; for (let i = 0; i < 8; i++) { s += c[i] * KA[i][j]; t += c[i] * ADJ_B[i][j]; } if (s & 1) a |= 1 << j; if (t & 1) b |= 1 << j; } return (a << 8) | b; };
+const CA_BUCKET = {}; for (const k of Object.keys(CA_SHELL)) { const m = new Map(); for (const v of CA_SHELL[k]) { const l = turynLabel(v); if (!m.has(l)) m.set(l, []); m.get(l).push(v); } CA_BUCKET[k] = m; }
+const A_MIN = CA_SHELL[8].filter(v => !(turynLabel(v) >> 8)), B_MIN = CA_SHELL[8].filter(v => !(turynLabel(v) & 255));
+const labelPairs = new Set(); for (let m = 0; m < 256; m++) { const c = Array.from({length: 8}, (_, i) => (m >> i) & 1); let a = 0, b = 0;
+  for (let j = 0; j < 8; j++) { let s = 0, t = 0; for (let i = 0; i < 8; i++) { s += c[i] * KA[i][j]; t += c[i] * ADJ_B[i][j]; } if (s & 1) a |= 1 << j; if (t & 1) b |= 1 << j; } labelPairs.add((a << 8) | b); }
+// Λ = {(a + x, b + x, a + b + x) : a, b ∈ A, x ∈ B} (leechT): (u₁, u₂, u₃) ∈ Λ iff u₃ − u₂ ∈ A, u₃ − u₁ ∈ A, u₁ + u₂ − u₃ ∈ B, so the three
+// blocks share one class mod A and their classes mod B add to 0. Without the twist (x ∈ A too) every block lies in A: Λ₀ = A³.
+// Counted by classes, for every split of the norm 4n = y₁·y₁ + y₂·y₂ + y₃·y₃ (the form is ¼ u·u).
+const splits = T => { const o = []; for (let a = 0; a <= T; a += 4) for (let b = 0; a + b <= T; b += 4) o.push([a, b, T - a - b]); return o; };
+function turynCount(T, twist) { let n = 0; const byPat = {};
+  for (const [n1, n2, n3] of splits(T)) { const B1 = CA_BUCKET[n1], B2 = CA_BUCKET[n2], B3 = CA_BUCKET[n3]; if (!B1 || !B2 || !B3) continue; let m = 0;
+    if (!twist) { const inA = B => [...B].filter(([l]) => !(l >> 8)).reduce((s, [, L]) => s + L.length, 0); m = inA(B1) * inA(B2) * inA(B3); }
+    else for (const [k1, L1] of B1) for (const [k2, L2] of B2) { if ((k1 >> 8) !== (k2 >> 8)) continue; const L3 = B3.get((k1 & 0xff00) | ((k1 ^ k2) & 255)); if (L3) m += L1.length * L2.length * L3.length; }
+    n += m; const pk = [n1, n2, n3].map(v => v / 4).sort((a, b) => b - a).join(''); byPat[pk] = (byPat[pk] || 0) + m; }
+  return { n, byPat }; }
+const TW = { roots: turynCount(8, true), min: turynCount(16, true), roots0: turynCount(8, false), min0: turynCount(16, false) };
+// each root of E8³ = A³ is (a, 0, 0), (0, a, 0) or (0, 0, a) with a one of A's 240 minimal vectors; in Λ it needs a ∈ B as well
+const survivors = 3 * A_MIN.filter(a => !(turynLabel(a) & 255)).length;
+chk(turynMats && Object.keys(CA_SHELL).map(k => CA_SHELL[k].length).join() === '1,240,2160,6720,17520' && A_MIN.length === 240 && B_MIN.length === 240 && labelPairs.size === 256 &&
+  TW.roots0.n === 720 && TW.roots.n === 0 && survivors === 0 && TW.min.n === 196560 && TW.min0.n === 179280,
+  'Turyn: 720 roots → 0',
+  `The tree's matrices recomputed: rootB rootBᵀ = 2E₈, rootBᵀ e8Inv rootB = 2, rootB hadᵀ = KA rootB (had_mat), KA E₈ KAᵀ = KB E₈ KBᵀ = 2E₈ (KA_sim, KB_sim), KA² = 2 (KA_sq), KB = KA s₀s₁s₃s₅ (KB_eq): ${turynMats ? 'all hold' : 'NOT all hold'}. The tree's E8 (cA) has ${Object.keys(CA_SHELL).map(k => CA_SHELL[k].length).join(', ')} vectors with y·y = 0, 4, 8, 12, 16. A = had(E8) and B = w(A) each have ${A_MIN.length} and ${B_MIN.length} vectors with y·y = 8, and the 256 classes of E8/2E8 have ${labelPairs.size} distinct pairs of classes mod A and mod B, so A ∩ B = 2E8 (latA_inf_latB). Without the twist, Λ₀ = A³ = E8³ has ${TW.roots0.n} roots and ${fmt(TW.min0.n)} vectors of norm 4; with it, Λ has ${TW.roots.n} roots and ${fmt(TW.min.n)} vectors of norm 4. Of E8³'s 720 roots, ${survivors} lie in Λ: none of A's 240 minimal vectors is in B. That Λ has no roots at all is the theorem leech_from_three_E8 (leechT_no_roots); here it is a count.`);
+// the theta series
+const e12Form = THETA_LEECH.every((c, n) => 691n * c === (n ? 65520n * (sigB(11, n) - TAUQ[n]) : 691n));
+const R24_E8CUBE = (() => { const r = rOCT.map(v => BigInt(Math.round(v))); return conv(conv(r, r), r); })();
+const e8cubeBad = R24_E8CUBE.filter((v, n) => v !== E4CUBE[n]).length;
+const leechMeets = THETA_LEECH.slice(2).every(c => c > 0n);
+chk(E4CUBE[1] === 720n && E4CUBE[2] === 179280n && THETA_LEECH[0] === 1n && THETA_LEECH[1] === 0n && THETA_LEECH[2] === 196560n && THETA_LEECH[3] === 16773120n && e12Form && !e8cubeBad && leechMeets &&
+  BigInt(TW.roots0.n) === E4CUBE[1] && BigInt(TW.min0.n) === E4CUBE[2] && BigInt(TW.min.n) === THETA_LEECH[2] && TAUQ[1] === 1n && TAUQ[2] === -24n,
+  'E₄³ − 720Δ: 0 and 196560',
+  `E₄³ = 1 + ${E4CUBE[1]}q + ${fmt(E4CUBE[2])}q² + ⋯ (E₄ = 1 + 240 Σ σ₃(n) qⁿ cubed), and E8's brute-force counts cubed by convolution agree with it to q³⁰ (${e8cubeBad ? e8cubeBad + ' mismatches' : 'no mismatch'}): the 720 is E8³'s roots. Δ = q ∏ (1 − qⁿ)²⁴ = q ${MINUS} 24q² + 252q³ ⋯; E₄³ − 720Δ = 1 + ${THETA_LEECH[1]}q + ${fmt(THETA_LEECH[2])}q² + ${fmt(THETA_LEECH[3])}q³ + ⋯ (latExt_one). It equals E₁₂ − (65520/691)Δ to q³⁰ (${e12Form ? 'checked' : 'NOT equal'}); at q² that is 65520 (σ₁₁(2) − τ(2))/691 = 65520 · 2073/691 = 196560. Every coefficient from q² to q³⁰ is positive (${leechMeets ? 'yes' : 'NO'}). Turyn's lattices, counted above: ${TW.roots0.n} and ${fmt(TW.min0.n)} without the twist, ${TW.roots.n} and ${fmt(TW.min.n)} with it, the coefficients of E₄³ and of E₄³ − 720Δ.`);
+// the 24 classes of rank 24
+const rcFact = n => { let r = 1n; for (let k = 2n; k <= BigInt(n); k++) r *= k; return r; };
+const rootComp = c => { const t = c[0], n = +c.slice(1); if (t === 'A') return { rank: n, weyl: rcFact(n + 1), h: n + 1, roots: n * (n + 1) };
+  if (t === 'D') return { rank: n, weyl: 2n ** BigInt(n - 1) * rcFact(n), h: 2 * n - 2, roots: 2 * n * (n - 1) };
+  return { 6: { rank: 6, weyl: 51840n, h: 12, roots: 72 }, 7: { rank: 7, weyl: 2903040n, h: 18, roots: 126 }, 8: { rank: 8, weyl: 696729600n, h: 30, roots: 240 } }[n]; };
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', sup = n => String(n).split('').map(d => SUP[+d]).join('');
+const NIEM = NIEMEIER.map(([comps, glue]) => { const R = comps.map(rootComp); const parts = []; comps.forEach(c => { const l = parts[parts.length - 1]; if (l && l[0] === c) l[1]++; else parts.push([c, 1]); });
+  return { comps, glue, R, rank: R.reduce((s, r) => s + r.rank, 0), roots: R.reduce((s, r) => s + r.roots, 0), h: R.length ? R[0].h : 0, sameH: R.every(r => r.h === (R[0] || {}).h),
+    aut: R.reduce((p, r) => p * r.weyl, 1n) * glue, name: comps.length ? parts.map(([c, k]) => c + (k > 1 ? sup(k) : '')).join('') : 'Leech' }; });
+const mass24 = NIEM.reduce((m, L) => qadd(m, Qr(1n, L.aut)), Qr(0n));
+const rowSum24 = Object.values(NBR24_ROW).map(r => Object.values(r).reduce((s, v) => s + BigInt(v), 0n));
+chk(NIEM.length === 24 && NIEM.every(L => !L.comps.length || (L.rank === 24 && L.sameH)) && NIEM.every(L => L.roots === 24 * L.h) && NIEM[2].roots === 720 && NIEM[23].roots === 0 &&
+  qeq(mass24, siegelMass(24)) && qeq(mass24, Qr(1027637932586061520960267n, 129477933340026851560636148613120000000n)) && pc24 === 8390655n && rowSum24.every(r => r === pc24),
+  '24 classes, 24h roots',
+  `The tree's niemeier table: ${NIEM.length} classes; every root system has rank 24 and one Coxeter number h in all its components, and every class has 24h roots (niemeier_roots): ${NIEM.map(L => L.roots).join(', ')}. E8³ has ${NIEM[2].roots} = 24 · 30 and Leech ${NIEM[23].roots}. With |Aut L| = |W(R)| · |G₁||G₂|, Σ 1/|Aut L| = siegelMass 24 = ${qstr(siegelMass(24))} from the Bernoulli numbers (mass_eq_sum_inv_aut). photonCount(24, 2) = ${pc24}, and the 2-neighbour rows of E8³ and Leech in nbr24TwoL sum to ${rowSum24.join(' and ')} (rowSum_two).`);
+
 const ALL_OK = CHECKS.every(c => c.ok);
 
 /* ======================================================================================
@@ -733,6 +909,32 @@ const CELL600 = []; { const eo = C1 / PHI, ei = C1 / PHI / PHI;
   for (let i = 0; i < 240; i++) for (let j = i + 1; j < 240; j++) if (FOLD_OUT[i] === FOLD_OUT[j]) { const d = Math.hypot(...[0, 1, 2, 3].map(t => FOLD[i][t] - FOLD[j][t])); if (Math.abs(d - (FOLD_OUT[i] ? eo : ei)) < 1e-9) CELL600.push([i, j]); } }
 // the cube of the code: the eight axes ±e_i at the points of F₂³; edges where the points differ in one bit
 const CUBE_EDGES = []; if (PI) for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) if (popc(PI[i] ^ PI[j]) === 1) CUBE_EDGES.push([i, j]);
+// D16⁺'s roots in the Coxeter plane of D16 (m = 1), depth from m = 11, a fourth row from m = 7: eⱼ ↦ √(2/15) ζ^(mj), ζ = e^(iπ/15), e₁₆ ↦ 0
+const D16_PROJ = D16_ROOTS.map(y => { const pl = m => { let a = 0, b = 0; for (let j = 0; j < 15; j++) { a += y[j] / 2 * Math.cos(Math.PI * m * j / 15); b += y[j] / 2 * Math.sin(Math.PI * m * j / 15); } return [a * Math.sqrt(2 / 15), b * Math.sqrt(2 / 15)]; };
+  const [x, yy] = pl(1), [z] = pl(11), [w] = pl(7); return [x, yy, z, w, 0, 0, 0, 0]; });
+const D16_R = D16_PROJ.map(p => Math.hypot(p[0], p[1]));
+const D16_RINGS = [...new Set(D16_R.map(r => r.toFixed(6)))].map(Number).sort((a, b) => a - b);
+const D16_RING = D16_R.map(r => D16_RINGS.findIndex(q => Math.abs(q - r) < 1e-5));
+const D16_SEGS = []; for (let o = 0; o < 16; o++) { const ids = [...Array(480).keys()].filter(i => D16_ORBIT[i] === o).sort((a, b) => Math.atan2(D16_PROJ[a][1], D16_PROJ[a][0]) - Math.atan2(D16_PROJ[b][1], D16_PROJ[b][0]));
+  ids.forEach((id, k) => D16_SEGS.push([id, ids[(k + 1) % ids.length], D16_RING[id]])); }
+const E8_RMAX = Math.max(...RING_R), D16_RMAX = Math.max(...D16_R);
+const d16Col = r => mix3([0.30, 0.78, 1.0], [0.82, 0.62, 1.0], r / Math.max(1, D16_RINGS.length - 1));
+const D16_NAME = y => y.map((v, i) => [v, i]).filter(([v]) => v).map(([v, i], k) => (k ? (v < 0 ? ' ' + MINUS + ' ' : ' + ') : (v < 0 ? MINUS : '')) + 'e' + sub(i + 1)).join('');
+// the Leech lattice of Turyn's glue, every vector of norm 4, built from the classes counted above (on first use)
+let LEECH = null;
+function buildLeech() { if (LEECH) return LEECH; const N = TW.min.n, V = new Int8Array(N * 24), PAT = new Uint8Array(N); let t = 0;
+  for (const [n1, n2, n3] of splits(16)) { const B1 = CA_BUCKET[n1], B2 = CA_BUCKET[n2], B3 = CA_BUCKET[n3], pat = [n1, n2, n3].filter(v => v).length - 1;
+    for (const [k1, L1] of B1) for (const [k2, L2] of B2) { if ((k1 >> 8) !== (k2 >> 8)) continue; const L3 = B3.get((k1 & 0xff00) | ((k1 ^ k2) & 255)); if (!L3) continue;
+      for (const a of L1) for (const b of L2) for (const c of L3) { V.set(a, 24 * t); V.set(b, 24 * t + 8); V.set(c, 24 * t + 16); PAT[t] = pat; t++; } } }
+  LEECH = { V, PAT, n: t, count: [0, 1, 2].map(p => PAT.reduce((s, q) => s + (q === p), 0)) }; return LEECH; }
+// its picture: each block read in the Coxeter planes of the tree's E8 (through PI, cA → Omega), block k turned by 120° k
+const caFun = v => { const o = new Array(8).fill(0); for (let i = 0; i < 8; i++) o[PI ? PI[i] : i] = v[i] / 2; return o; };
+const LEECH_F = [CU1, CU2, CD1, CD2, CW1, eigPlane(7, SEED)[1]].map(caFun);
+const W3 = [0, 1, 2].map(k => [Math.cos(2 * Math.PI * k / 3), Math.sin(2 * Math.PI * k / 3)]);
+function leechPoint(V, t, out) { out.fill(0);
+  for (let k = 0; k < 3; k++) { const o = 24 * t + 8 * k; const f = LEECH_F.map(F => { let s = 0; for (let i = 0; i < 8; i++) s += V[o + i] * F[i]; return s; }); const [c, s] = W3[k];
+    for (let p = 0; p < 3; p++) { out[2 * p] += c * f[2 * p] - s * f[2 * p + 1]; out[2 * p + 1] += s * f[2 * p] + c * f[2 * p + 1]; } }
+  for (let i = 0; i < 6; i++) out[i] /= 2; return out; }
 
 /* ======================================================================================
    SCENE
@@ -858,18 +1060,19 @@ function placeLabelAt(L, v3, op) { if (!op || op < 0.01 || !state.labels) { L.el
 const hideLabels = list => list.forEach(L => { L.el.style.opacity = 0; });
 
 const QS = new URLSearchParams(location.search);
-const state = { panel: Math.max(1, Math.min(4, +(QS.get('p') || 1))), labels: true, rotating: QS.get('rot') !== '0', edges: true, domTip: false };
+const state = { panel: Math.max(1, Math.min(4, +(QS.get('p') || 1))), labels: true, rotating: QS.get('rot') !== '0', edges: true, domTip: false, ladder: QS.get('ladder') !== '0', ladderBig: QS.get('ladder') === 'big' };
 if (QS.has('shot')) document.body.classList.add('shot');
 
 /* ======================================================================================
-   PANEL 1: THE DOUBLING TOWER
+   PANEL 1: THE DOUBLING TOWER, AND ON UP THE SHTUKA'S RUNGS 8 → 16 → 24
    ====================================================================================== */
 const P1 = (() => {
   const group = new THREE.Group(); scene.add(group);
-  const cloud = makeCloud(240, { size: 0.1 }); group.add(cloud.o);
+  const core = new THREE.Group(); group.add(core); // the tower's own picture; from rank 16 on, the first octavian block
+  const cloud = makeCloud(240, { size: 0.1 }); core.add(cloud.o);
   const NE = E8EDGES.length + 1 + 4;
-  const lines = makeLines(NE); group.add(lines.o);
-  const ringL = makeLines(RING_SEGS.length); group.add(ringL.o);
+  const lines = makeLines(NE); core.add(lines.o);
+  const ringL = makeLines(RING_SEGS.length); core.add(ringL.o);
   RING_SEGS.forEach(([i, j, r], n) => ringL.setSeg(n, OM[i], OM[j], scl(ringCol(r), 0.55))); ringL.dirty();
   const segs = []; // {i, j, kind}
   const iPos1 = OIDX.get(key([2, 0, 0, 0, 0, 0, 0, 0])), iNeg1 = OIDX.get(key([-2, 0, 0, 0, 0, 0, 0, 0]));
@@ -879,19 +1082,53 @@ const P1 = (() => {
   for (const [i, j] of E8EDGES) segs.push({ i, j, kind: Math.max(LEVEL[i], LEVEL[j]) <= 2 ? 2 : 3 });
   lines.count(segs.length);
   // faint integers: ℤ on the real line, ℤ[i] as a grid
-  const dust = makeCloud(60, { size: 0.075 }); group.add(dust.o);
+  const dust = makeCloud(60, { size: 0.075 }); core.add(dust.o);
   const DUST = []; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) DUST.push([a, b]);
   DUST.forEach(([a, b], i) => dust.setPoint(i, [a, b, 0, 0, 0, 0, 0, 0], [0, 0, 0], 1)); dust.count(DUST.length); dust.dirty();
+  // rank 16 and 24: two more octavian blocks, D16⁺, the 2-neighbour arcs, Leech
+  const mkBlock = () => { const g = new THREE.Group(); group.add(g); const c = makeCloud(240, { size: 0.1 }), r = makeLines(RING_SEGS.length), e = makeLines(E8EDGES.length);
+    g.add(e.o, r.o, c.o); RING_SEGS.forEach(([i, j, k], n) => r.setSeg(n, OM[i], OM[j], scl(ringCol(k), 0.55))); r.dirty();
+    E8EDGES.forEach(([i, j], n) => e.setSeg(n, OM[i], OM[j], scl(COL.o, 0.0165))); e.dirty();
+    OM.forEach((x, i) => c.setPoint(i, x, [0, 0, 0], 1)); c.dirty(); return { g, c, r, e }; };
+  const BLK = [{ g: core, c: cloud, r: ringL, e: null }, mkBlock(), mkBlock()];
+  const ID4 = [E(0), E(1), E(2), E(3)];
+  const d16 = (() => { const g = new THREE.Group(); group.add(g); const c = makeCloud(480, { size: 0.1 }), r = makeLines(D16_SEGS.length); g.add(r.o, c.o);
+    const P = D16_PROJ.map(p => scl(p, 1 / D16_RMAX));
+    P.forEach((x, i) => c.setPoint(i, x, [0, 0, 0], 1)); c.dirty();
+    D16_SEGS.forEach(([i, j, k], n) => r.setSeg(n, P[i], P[j], scl(d16Col(k), 0.5))); r.dirty();
+    return { g, c, r, P }; })();
+  // the 2-neighbour step at p = 2: two arcs, E8 ⊕ E8 → D16⁺ above and D16⁺ → E8 ⊕ E8 below, with pulses running along them
+  const ARC_N = 40, PULSES = 9;
+  const ARCS = [[[-1.2, 1.55], [-0.55, 2.05], [0.05, 1.45]], [[0.1, -0.18], [-0.62, -0.74], [-1.32, -0.3]]];
+  const bez = ([a, b, c], t) => [0, 1].map(k => (1 - t) * (1 - t) * a[k] + 2 * (1 - t) * t * b[k] + t * t * c[k]);
+  const arcs = makeLines(2 * ARC_N); group.add(arcs.o);
+  ARCS.forEach((A, q) => { for (let n = 0; n < ARC_N; n++) { const p = bez(A, n / ARC_N), p2 = bez(A, (n + 1) / ARC_N); arcs.setSeg(q * ARC_N + n, [...p, 0, 0, 0, 0, 0, 0], [...p2, 0, 0, 0, 0, 0, 0], scl(q ? d16Col(3) : COL.o, 0.75)); } }); arcs.dirty();
+  const pulses = makeCloud(2 * PULSES, { size: 0.13 }); group.add(pulses.o);
+  // Leech, built on first need
+  const leech = { g: new THREE.Group(), c: null, X: null }; group.add(leech.g);
+  const LEECH_COL = [scl(COL.o, 1.0), scl(COL.h, 0.07), scl(COL.zi, 0.016)];
+  function buildLeechCloud() { if (leech.c) return; const L = buildLeech(), c = makeCloud(L.n, { size: 0.03 }), out = new Float64Array(6); let mx = 0;
+    const X = new Float32Array(L.n * 6); for (let t = 0; t < L.n; t++) { leechPoint(L.V, t, out); X.set(out, 6 * t); mx = Math.max(mx, Math.hypot(out[0], out[1])); }
+    for (let t = 0; t < L.n; t++) { const x = X.subarray(6 * t, 6 * t + 6), p = L.PAT[t]; c.setPoint(t, [x[0] / mx, x[1] / mx, x[2] / mx, x[3] / mx, x[4] / mx, x[5] / mx, 0, 0], LEECH_COL[p], [1.7, 1.1, 0.9][p]); }
+    c.dirty(); leech.g.add(c.o); leech.c = c; leech.X = X; }
   const objs = [cloud, lines, dust, ringL];
-  const st = { s: Math.max(0, Math.min(3, +(QS.get('s') ?? 0))), target: null, playing: !QS.has('s'), hold: 1.2, theta: 0 };
+  const st = { s: Math.max(0, Math.min(6, +(QS.get('s') ?? 0))), target: null, playing: !QS.has('s'), hold: 1.2, theta: 0 };
   const L = {
     one: addLabel('z big', '1'), mone: addLabel('z', MINUS + '1'), i: addLabel('zi big', 'i = e' + sub(1)),
     j: addLabel('h', 'j = e' + sub(6)), k: addLabel('h', `k = e${sub(1)}e${sub(6)} = ${kSign < 0 ? MINUS : ''}e${sub(kIdx)}`),
     w: addLabel('h', 'ω = ½(1 + i + j + k)'), off: addLabel('o', octName([1, 1, 1, 0, 1, 0, 0, 0]) + ', off the quaternions'),
-    rings: addLabel('o big', '8 rings of 30'), zl: addLabel('z', 'the integers ℤ'), gl: addLabel('zi', 'the Gaussian integers ℤ[i]') };
+    rings: addLabel('o big', '8 rings of 30'), zl: addLabel('z', 'the integers ℤ'), gl: addLabel('zi', 'the Gaussian integers ℤ[i]'),
+    e8e8: addLabel('o big under', 'E8 ⊕ E8 = 𝕆²: 240 + 240 roots'), d16: addLabel('zi big under', 'D16⁺: 480 roots ±eᵢ ± eⱼ'),
+    th16: addLabel('z under', 'both: θ = 1 + 480 Σ σ₇(n) qⁿ, Milnor’s pair'),
+    nb1: addLabel('o under', `E8 ⊕ E8 → D16⁺: ${fmt(NBR16_TWO[0][1])} of ${fmt(Number(pc16))} 2-neighbours`), nb2: addLabel('zi under', `D16⁺ → E8 ⊕ E8: ${fmt(NBR16_TWO[1][0])} of ${fmt(Number(pc16))}`),
+    e83: addLabel('o big', 'E8³ = 𝕆³: 3 × 240 = 720 roots'),
+    bx: ['a + x', 'b + x', 'a + b + x'].map(t => addLabel('o big under', t)),
+    dead: addLabel('pink big under', 'E8³ with the twist: all 720 roots deleted'),
+    lch: addLabel('h big under', 'Leech: 0 roots, 196560 vectors of norm 4'), lch2: addLabel('z under', 'Turyn’s glue with x ∈ B = w(A), w = s₅s₃s₁s₀') };
   const ANCH = { one: iPos1, mone: iNeg1, i: OIDX.get(key([0, 2, 0, 0, 0, 0, 0, 0])), j: OIDX.get(key([0, 0, 0, 0, 0, 0, 2, 0])),
     k: OIDX.get(key(scl(E(kIdx), 2 * kSign))), w: OIDX.get(key([1, 1, 0, 0, 0, 0, 1, kSign > 0 ? 1 : -1].map((v, i) => (i === kIdx ? kSign : v)))),
     off: OIDX.get(key([1, 1, 1, 0, 1, 0, 0, 0])) };
+  const PROJ_LINK = '<a href="projection.html?s=0">From here, down to 2</a>';
   const STAGES = [
     { tick: 'ℤ', n: 2, title: 'ℤ: two units', short: 'ℤ',
       map: 'N(a) = a². The units are the a with N(a) = 1: a = ±1.',
@@ -917,28 +1154,85 @@ const P1 = (() => {
         item('p', 'RH.CodeDescent.lam_two_shell', 'the norm-2 vectors of Λ₂ are (±1, ±1, 0, 0)'),
         item('c', null, 'Λ₂’s 24 = (1 + i) · Hurwitz units; the 24 on {1, e₁, e₆, e₇} = the Hurwitz units of hq'),
         item('o', null, 'Λ₂ ≅ the Hurwitz order as a ring: no theorem in the tree')] },
-    { tick: 'octavians', n: 240, title: 'The octavians: 240 roots of E8', short: 'octavians',
+    { tick: 'E8 · rank 8', n: 240, title: 'The octavians: 240 roots of E8, the first rung', short: 'octavians, rank 8',
       map: '𝕆 = ℍ ⊕ ℍℓ, ℓ = e₂. Each unit splits as a + bℓ with a in the quaternions; the 216 new ones rise from a.',
       body: ['Double once more. Coxeter’s integral octonions, the octavians, have 240 units: the roots of E8. They are drawn in the Coxeter plane of E8, where a Coxeter element turns by 12°, with a second eigenplane for depth: 8 rings of 30.',
-        `Three holes: Λ₃, Construction A of the Hamming code, is the tree’s E8, and its 240 minimal vectors are the tree’s Omega once coordinates ${PI_SWAPS.join(', ') || '(none)'} are exchanged (found here). Four holes and beyond, the minimal vectors are only ±2eᵢ: the doubling of units stops at three holes, as the doubling of algebras stops at 𝕆.`],
+        `Three holes: Λ₃, Construction A of the Hamming code, is the tree’s E8, and its 240 minimal vectors are the tree’s Omega once coordinates ${PI_SWAPS.join(', ') || '(none)'} are exchanged (found here). Four holes and beyond, the minimal vectors are only ±2eᵢ: the doubling of units stops at three holes, as the doubling of algebras stops at 𝕆.`,
+        'The doubling stops; the rungs do not. E8 is the first rung of the shtuka, the family of genera of even unimodular lattices of rank 8k: at rank 8 the genus has one class, E8 (RH.GluedGenus.rank8), and its global holonomy is proved (globalHolonomy_rank8). The tower goes on by adding 8 dimensions at a time: 16, then 24.'],
       lean: [item('p', 'RH.Connect.Octavians.Omega_length', 'Omega has 240 entries; Omega_nodup, Omega_norm: distinct, all of norm 1'),
         item('p', 'RH.Connect.Octavians.simple_gram', 'eight units with Gram matrix 2 · cartanE8, the E8 Cartan matrix'),
         item('p', 'RH.CodeDescent.lam_three', 'Λ₃ is the tree’s E8 (cA, constructionA_e8)'),
         item('p', 'RH.Connect.Octavians.coxAct_orbits', 'every orbit of the Coxeter element has exactly 30 units'),
         item('p', 'RH.CodeDescent.latDet_eq_one_iff', 'det Λₘ = 1 exactly at m = 3; lam_roots: only ±2eᵢ from m = 4'),
+        item('i', 'RH.GluedGenus.rank8', 'the genus of rank 8 as data: one class E8, |Aut| = 696729600, e8Neighbours p neighbours at each p'),
+        item('p', 'RH.GluedGenus.globalHolonomy_rank8', 'every eigen-system of its gluing is the Frobenius trace system of a continuous 8-dimensional ℓ-adic representation of Gal(ℚ̄/ℚ)'),
+        item('p', 'RH.ShtukaFamily.shtuka_one', 'the shtuka’s member k = 1 is rank8; its holonomy holds; every eigen-system is the photon'),
         item('c', null, `Omega = the 240 minimal vectors of Λ₃ after exchanging ${PI_SWAPS.join(', ')}`),
-        item('o', null, 'Λ₃ ≅ the octavians as a ring: no theorem in the tree; CodeDescent calls the name a reading')] }];
-  // the hole canvas and the tower table
+        item('o', null, 'Λ₃ ≅ the octavians as a ring: no theorem in the tree; CodeDescent calls the name a reading')] },
+    { tick: 'rank 16', n: 480, title: 'Rank 16: two classes, one theta series', short: 'rank 16',
+      map: 'Add 8 dimensions: E8 ⊕ E8 = 𝕆², the octavians twice. The genus of rank 16 has one more class, D16⁺, with the same theta series.',
+      body: ['E8 ⊕ E8 is the octavians twice over, 𝕆², with 240 + 240 = 480 roots: its two blocks, left, each in its Coxeter plane. The genus of even unimodular lattices of rank 16 has exactly one other class, D16⁺: the vectors of ℤ¹⁶ with even coordinate sum, together with their translates by the glue vector (½)¹⁶, of norm 4. Its 480 roots are the ±eᵢ ± eⱼ, right, in the Coxeter plane of D16: e₁, …, e₁₅ point at multiples of 12° and e₁₆ falls on the centre. Both Coxeter elements have order 30, and both root systems split into 16 orbits of 30.',
+        'Both lattices have 480 σ₇(n) vectors of norm 2n for every n: the same theta series, 1 + 480 Σ σ₇(n) qⁿ. This is Milnor’s pair (1964): the flat tori ℝ¹⁶/(E8 ⊕ E8) and ℝ¹⁶/D16⁺ sound the same, with the same Laplace spectrum, and are not isometric. Seen from any one root the two look alike (1, 56, 366, 56, 1 roots at inner product 2, 1, 0, −1, −2); globally they differ: E8 ⊕ E8’s roots split into two blocks orthogonal to each other, and D16⁺’s do not split.',
+        `The two classes are glued at p = 2 by Kneser’s 2-neighbours (the arcs). Of the ${fmt(Number(pc16))} 2-neighbours of E8 ⊕ E8, ${fmt(NBR16_TWO[0][0])} are E8 ⊕ E8 again and ${fmt(NBR16_TWO[0][1])} are D16⁺; of D16⁺’s, ${fmt(NBR16_TWO[1][0])} are E8 ⊕ E8 and ${fmt(NBR16_TWO[1][1])} are D16⁺. Each row sums to the photon count 1 + 2 + ⋯ + 2¹⁴ + 2⁷ = 32895. The other eigenvalue, on (405, −286), is 1800 = 15 τ(2) + 2⁴ + ⋯ + 2¹⁰ + 2⁷: Ramanujan’s τ(2) = −24 enters at rank 16, and the gap 32895 − 1800 = 45 · 691 carries his 691.`],
+      lean: [item('p', 'RH.CodeLadder.rung16', 'E8 ⊕ E8 from Hamming ⊕ Hamming: even, determinant 1'),
+        item('p', 'RH.CodeLadder.d16_even_unimodular', 'the code d₁₆⁺ is doubly even and self-dual; that its Construction A is D16⁺ is cited'),
+        item('p', 'RH.CodeLadder.gleason_16', 'Hamming ⊕ Hamming and d₁₆⁺ have the same weight enumerator, W₈²'),
+        item('p', 'RH.E8Anisotropy.d16PlusRootsDbl_card', 'D16⁺ has 480 roots; e8e8RootsDbl_card: so has E8 ⊕ E8'),
+        item('p', 'RH.CascadeBridge.D16Rung.rPair_eq', 'E8 ⊕ E8 has 480 σ₇(n) vectors of norm 2n; thetaPairMF_eq: its theta series is E₈'),
+        item('i', 'RH.GluedGenus.rank16', 'the genus as data: classes E8 ⊕ E8 and D16⁺, |Aut| = 2 · 696729600² and 2¹⁵ · 16!, theta 480 σ₇(n) for both by definition'),
+        item('i', 'RH.GluedGenus.nbr16Two', 'the 2-neighbour table [[14670, 18225], [12870, 20025]], measured'),
+        item('p', 'RH.GluedGenus.balancedAt_rank16_two', 'reciprocity at 2 with the |Aut| weights; mass_rank16: the two masses add up to Siegel’s'),
+        item('p', 'RH.GluedGenus.hecke_rank16_two_cusp', '(405, −286) is an eigenvector of the gluing at 2, eigenvalue 1800'),
+        item('p', 'RH.Rank16Holonomy.globalHolonomy_rank16_of_nodes', 'GlobalHolonomy of rank 16, given two inputs: Chenevier–Lannes’ spectrum at the odd primes (CLSpectrum) and Deligne’s representation of Δ (DeligneDelta)'),
+        item('p', 'RH.E8Anisotropy.milnor_pair_degree_four', 'same root count, degree-4 defects 16 and 40 along e₁; one frame only, not a non-isometry theorem'),
+        item('i', null, 'Milnor (1964), Witt (1941): E8 ⊕ E8 and D16⁺ are not isometric, and are the only two classes of rank 16'),
+        item('o', null, 'that the two are not isometric: no theorem in the tree (searched)'),
+        item('c', null, 'both theta series to q³⁰, the 480 + 480 roots, the split into 2 blocks against 1, the 16 orbits of 30, the 2-neighbour rows and eigenvalues')] },
+    { tick: 'E8³ · rank 24', n: 720, title: 'Rank 24 without the twist: E8³, 720 roots', short: 'E8³',
+      map: 'Add 8 more: E8³ = 𝕆³, three octavian blocks. Turyn’s glue (a + x, b + x, a + b + x) with a, b and x all in one copy A of √2 E8 does nothing: the blocks are free.',
+      body: ['E8³ = 𝕆³, three octavian blocks, has 3 × 240 = 720 roots, and its theta series is E₄³ = 1 + 720q + 179280q² + ⋯: the q coefficient counts the roots. Written E₄³ − 0 · Δ: at weight 12 = 24/2 there are two directions, E₄³ and Δ, and E8³ uses only the first.',
+        'The tree builds rank 24 from three E8s with Turyn’s map, the one that builds the Golay code from three Hamming codes: Λ = {(a + x, b + x, a + b + x) : a, b ∈ A, x ∈ B} with the form ¼ u · u′, where A = had(E8) is the Hadamard doubling of the tree’s E8, a copy of √2 E8 inside it. If x runs over A as well, the glue does nothing: the lattice is A³ ≅ E8³. The page counts its 720 roots and its 179280 vectors of norm 4 block by block.',
+        `The genus of rank 24 has 24 classes: 23 Niemeier lattices, each with 24h roots for the Coxeter number h of its root system, and Leech, with none (the ladder below). E8³ is one of the two with 720 = 24 · 30; the other is the class with root system D16E8. Its 2-neighbours at p = 2 go to D16E8, E8³, D10E7² and D8³: ${[1, 2, 6, 8].map(j => fmt(NBR24_ROW[2][j])).join(', ')}, together ${fmt(Number(pc24))} = photonCount(24, 2).`],
+      lean: [item('p', 'RH.CodeLadder.hamPow_even_unimodular', 'k Hamming blocks give E8^k, even and unimodular, for every k'),
+        item('p', 'RH.Turyn.golay_from_tensor', 'the same glue on codes: with the twist it gives Golay; without it Hamming³, with 42 words of weight 4 (turyn0_wcount_four)'),
+        item('p', 'RH.Rank24Ladder.niemeier_roots', 'every class of the table has 24h roots'),
+        item('p', 'RH.Rank24Ladder.mass_eq_sum_inv_aut', 'the cited |Aut| orders of the 24 classes add up to Siegel’s mass'),
+        item('i', 'RH.Rank24Ladder.niemeier', 'the 24 classes, root systems and glue orders (Conway–Sloane Table 16.1)'),
+        item('i', 'RH.ShtukaThree.nbr24TwoL', 'the 2-neighbour table of rank 24 (Chenevier–Lannes); rowSum_two: every row sums to photonCount(24, 2)'),
+        item('o', null, 'GlobalHolonomy of rank 24: not proved; globalHolonomy_iff reduces it to 24 Galois representations'),
+        item('c', null, 'E8³ = A³: 720 roots and 179280 vectors of norm 4, counted; E₄³ to q³⁰ by convolving E8’s counts')] },
+    { tick: 'Leech · rank 24', n: '0', title: 'Rank 24 with the twist: Leech, no roots', short: 'Leech',
+      map: 'Let x run over B = w(A) instead: A moved by four simple reflections, w = s₅s₃s₁s₀. A ∩ B = 2E8, and every root of E8³ is gone.',
+      body: ['The twist: x runs over B = w(A), a second copy of √2 E8 that meets A only in 2E8. A root (a, 0, 0) of E8³ would need a to lie in B as well, and none of A’s 240 minimal vectors does: all 720 roots are deleted (left, in pink). What is left is even, unimodular, of rank 24 and has no roots (leech_from_three_E8): by Conway’s theorem, the Leech lattice.',
+        `Its theta series is E₄³ − 720Δ = 1 + 0q + 196560q² + 16773120q³ + ⋯: one Δ, at weight 12 = 24/2, removes the 720 roots of E₄³. Golay’s Construction A sits between, E₄³ − 672Δ, with 720 − 672 = 48 roots ±2eᵢ (golay_vs_leech). The page builds all ${fmt(TW.min.n)} vectors of norm 4 from the three blocks and draws them (right), turning block k by 120° k: ${fmt(TW.min.byPat['400'])} lie in one block (twice the roots of E8), ${fmt(TW.min.byPat['220'])} in two, ${fmt(TW.min.byPat['211'])} in all three.`,
+        `The ladder ends here: 2, 4, 24, 240, 480, 720, and then 0. Leech’s 2-neighbours at p = 2 are ${fmt(NBR24_ROW[23][23])} copies of Leech and ${fmt(NBR24_ROW[23][22])} of N(A₁²⁴), together ${fmt(Number(pc24))}. ${PROJ_LINK}: the projection page starts with these 196560 vectors in ℝ²⁴ and brings them down to the Coxeter plane, the other half of this loop.`],
+      lean: [item('p', 'RH.Turyn.leech_from_three_E8', 'A = had(E8), B = w(A), A ∩ B = 2E8; Λ is even, unimodular, of rank 24, with u · u ≥ 16 for u ≠ 0: no roots'),
+        item('p', 'RH.Turyn.KB_eq', 'the twisted doubling is the doubling followed by s₀s₁s₃s₅; latA_inf_latB: A ∩ B = 2E8'),
+        item('p', 'RH.DeltaStep.latExt_one', 'the extremal form of weight 12 is E₄³ − 720Δ = 1 + 0q + 196560q² + ⋯'),
+        item('p', 'RH.DeltaStep.golay_vs_leech', '720 − 672 = 48: Golay’s image E₄³ − 672Δ has 48 roots, Leech none'),
+        item('p', 'RH.LeechLattice.leechMin_ncard', 'the Golay-built Leech lattice has 196560 minimal vectors; leech_no_roots: no roots'),
+        item('p', 'RH.ShtukaThree.leech_row', 'Leech’s row of the cited table: 98280 to Leech, 8292375 to N(A₁²⁴)'),
+        item('i', null, 'Conway (1969): an even unimodular lattice of rank 24 without roots is the Leech lattice; Sage finds the isometry (receipt 2026-12-14_turyn)'),
+        item('o', 'turyn_leech_isometric', 'an isometry from Turyn’s Λ to the Golay-built Leech lattice: named in the Turyn notes, not built'),
+        item('c', null, 'Λ’s 0 roots and 196560 vectors of norm 4, counted; none of E8³’s 720 roots in Λ; E₄³ − 720Δ = E₁₂ − (65520/691)Δ to q³⁰')] }];
+  // the step canvas, the hole and rung tables
   let holesCtx = null;
   function controlsHTML() {
-    return `<h2>The holes: one more per doubling</h2><canvas id="holes" width="544" height="200"></canvas>
-      <table class="tbl" id="towerT"><tr><th>m</th><th>Λₘ</th><th style="text-align:right">min.</th><th style="text-align:right">det</th><th>read as</th></tr>
+    return `<h2 id="stepH">The holes: one more per doubling</h2><canvas id="holes" width="544" height="200"></canvas>
+      <div id="holeSec"><table class="tbl" id="towerT"><tr><th>m</th><th>Λₘ</th><th style="text-align:right">min.</th><th style="text-align:right">det</th><th>read as</th></tr>
       ${[['0', 'ℤ', 2, '1/2', 'ℤ'], ['1', 'ℤ²', 4, '1/4', 'ℤ[i] (proved)'], ['2', 'D₄', 24, '1/4', 'Hurwitz'], ['3', 'E8', 240, '1', 'octavians'], ['4', 'Λ₄', 32, '64', 'stops: ±2eᵢ only']]
         .map((r, i) => `<tr data-i="${i}"><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table>
-      <div class="note" style="color:var(--muted);font-size:11px;margin-top:4px">Λₘ: Construction A of RM(1, m), ½ x·y (<code>lam</code>); min.: <code>units_tower</code>, <code>lam_roots</code>; det: <code>latDet_values</code>.</div>
-      <h2>Show</h2><div class="toggles"><label><input type="checkbox" id="tEdges" checked> Edges</label><label><input type="checkbox" id="tLabels" checked> Labels</label></div>
+      <div class="note" style="color:var(--muted);font-size:11px;margin-top:4px">Λₘ: Construction A of RM(1, m), ½ x·y (<code>lam</code>); min.: <code>units_tower</code>, <code>lam_roots</code>; det: <code>latDet_values</code>.</div></div>
+      <h2>The shtuka’s rungs: rank 8k</h2>
+      <table class="tbl" id="rungT"><tr><th>rank</th><th>classes</th><th style="text-align:right">roots</th><th>holonomy</th></tr>
+      <tr data-r="3"><td>8</td><td>E8</td><td class="n">240</td><td>proved</td></tr>
+      <tr data-r="4"><td>16</td><td>E8 ⊕ E8, D16⁺</td><td class="n">480, 480</td><td>from 2 inputs</td></tr>
+      <tr data-r="5 6"><td>24</td><td>24: E8³, …, Leech</td><td class="n">720, …, 0</td><td>open</td></tr></table>
+      <div class="note" style="color:var(--muted);font-size:11px;margin-top:4px">holonomy: <code>globalHolonomy_rank8</code>; <code>globalHolonomy_rank16_of_nodes</code>, given Chenevier–Lannes and Deligne; at 24, <code>globalHolonomy_iff</code> reduces it to 24 Galois representations. ${PROJ_LINK} &rarr;</div>
+      <h2>Show</h2><div class="toggles"><label><input type="checkbox" id="tEdges" checked> Edges</label><label><input type="checkbox" id="tLabels" checked> Labels</label><label style="grid-column:1 / 3"><input type="checkbox" id="tLadder" ${state.ladder ? 'checked' : ''}> Root-count ladder, from rank 16</label></div>
       <h2>View</h2><div class="btns"><button id="rot" class="${state.rotating ? 'on' : ''}">Turning</button><button id="reset">Reset view</button><button id="hide">Hide panels</button></div>`;
   }
+  function wire() { $('tLadder').addEventListener('change', e => { state.ladder = e.target.checked; }); }
   function drawHoles(s) {
     const cv = $('holes'); if (!cv) return; holesCtx = holesCtx || cv.getContext('2d'); const g = holesCtx; const W = cv.width, H = cv.height;
     g.clearRect(0, 0, W, H);
@@ -958,65 +1252,196 @@ const P1 = (() => {
     g.fillStyle = 'rgba(242,196,108,0.9)'; g.fillRect(222, 178, 14, 14); g.fillStyle = '#9aa1b7'; g.fillText('+1', 242, 191);
     g.fillStyle = 'rgba(120,104,230,0.9)'; g.fillRect(292, 178, 14, 14); g.fillStyle = '#9aa1b7'; g.fillText('−1', 312, 191);
   }
+  // past the octavians the canvas shows the step itself: the 2-neighbour graph at 16, Turyn's glue at 24
+  function drawRung(s) {
+    const cv = $('holes'); if (!cv) return; holesCtx = holesCtx || cv.getContext('2d'); const g = holesCtx; const W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H); g.textAlign = 'center';
+    const serif = px => `600 ${px}px "Iowan Old Style", Georgia, serif`, sans = px => `${px}px "Avenir Next", Avenir, sans-serif`;
+    const arrow = (x, y, ang, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 13 * Math.cos(ang - 0.4), y - 13 * Math.sin(ang - 0.4)); g.lineTo(x - 13 * Math.cos(ang + 0.4), y - 13 * Math.sin(ang + 0.4)); g.fill(); };
+    if (s < 4.5) {
+      const A = [126, 98], B = [418, 98], R = 42, cA = 'rgba(242,196,108,0.95)', cB = 'rgba(120,205,255,0.95)';
+      const node = ([x, y], c, t) => { g.strokeStyle = c; g.lineWidth = 2.5; g.fillStyle = 'rgba(10,14,28,0.9)'; g.beginPath(); g.arc(x, y, R, 0, 2 * Math.PI); g.fill(); g.stroke(); g.fillStyle = '#f3ecd9'; g.font = serif(21); g.fillText(t, x, y + 7); };
+      g.lineWidth = 2.5; g.strokeStyle = cA; g.beginPath(); g.moveTo(A[0] + 32, A[1] - 28); g.quadraticCurveTo(272, 4, B[0] - 32, B[1] - 28); g.stroke(); arrow(B[0] - 32, B[1] - 28, 0.62, cA);
+      g.strokeStyle = cB; g.beginPath(); g.moveTo(B[0] - 32, B[1] + 28); g.quadraticCurveTo(272, 192, A[0] + 32, A[1] + 28); g.stroke(); arrow(A[0] + 32, A[1] + 28, Math.PI + 0.62, cB);
+      for (const [[x, y], c, v] of [[A, cA, NBR16_TWO[0][0]], [B, cB, NBR16_TWO[1][1]]]) { const lx = x + (x < 272 ? -R - 24 : R + 24); g.strokeStyle = c; g.beginPath(); g.arc(lx, y, 25, 0, 2 * Math.PI); g.stroke(); g.fillStyle = '#ebe7dc'; g.font = serif(21); g.fillText(fmt(v), lx + (x < 272 ? 14 : -14), y + 56); }
+      node(A, cA, 'E8 ⊕ E8'); node(B, cB, 'D16⁺');
+      g.fillStyle = '#ebe7dc'; g.font = serif(24); g.fillText(fmt(NBR16_TWO[0][1]), 272, 42); g.fillText(fmt(NBR16_TWO[1][0]), 272, 172);
+      g.fillStyle = '#9aa1b7'; g.font = sans(19); g.fillText('each row: 32,895 = photonCount(16, 2)', 272, 197);
+    } else {
+      const tw = ease((s - 5) / 0.75), cA = 'rgba(242,196,108,0.95)', cB = 'rgba(200,186,255,0.95)', cP = 'rgba(255,140,185,0.95)';
+      ['a + x', 'b + x', 'a + b + x'].forEach((t, k) => { const x = 8 + k * 178, w = 170; g.strokeStyle = 'rgba(242,196,108,0.7)'; g.lineWidth = 2; g.strokeRect(x, 4, w, 44); g.fillStyle = '#f3ecd9'; g.font = serif(25); g.fillText(t, x + w / 2, 35); });
+      g.textAlign = 'left';
+      g.globalAlpha = 1 - 0.55 * tw; g.fillStyle = '#cfd4e6'; g.font = sans(21); g.fillText('x ∈ A:', 8, 84); g.fillStyle = cA; g.font = serif(23); g.fillText('E8³, 720 roots', 160, 84);
+      g.globalAlpha = 0.5 + 0.5 * tw; g.fillStyle = '#cfd4e6'; g.font = sans(21); g.fillText('x ∈ B = w(A):', 8, 116); g.fillStyle = cB; g.font = serif(23); g.fillText('Leech, 0 roots', 160, 116);
+      g.globalAlpha = 1; g.fillStyle = '#9aa1b7'; g.font = sans(19); g.fillText('a, b ∈ A = had(E8); w = s₅s₃s₁s₀; A ∩ B = 2E8', 8, 152);
+      g.fillStyle = cP; g.globalAlpha = 0.3 + 0.7 * tw; g.font = sans(20); g.fillText(`the twist deletes the ${TW.roots0.n} roots: ${survivors} survive`, 8, 188); g.globalAlpha = 1;
+    }
+    g.textAlign = 'left';
+  }
   function caption() {
     const i = Math.round(st.s), S = STAGES[i];
-    return `<div class="step">Panel 1 · stage ${i + 1} of 4 · ${S.short}</div><h3>${S.title}</h3>
-      <div class="map"><b>The doubling</b>${S.map}</div>
-      <div class="legend">${LV_COL.slice(0, i + 1).map((c, l) => `<span class="dot" style="color:${css(c)};background:${css(c)}"></span><span>${['the units of ℤ', 'new in ℤ[i]', 'new in the Hurwitz order', 'new in the octavians'][l]}: ${[2, 2, 20, 216][l]}</span>`).join('')}</div>
+    const legend = i <= 3 ? LV_COL.slice(0, i + 1).map((c, l) => `<span class="dot" style="color:${css(c)};background:${css(c)}"></span><span>${['the units of ℤ', 'new in ℤ[i]', 'new in the Hurwitz order', 'new in the octavians'][l]}: ${[2, 2, 20, 216][l]}</span>`).join('')
+      : [[ringCol(6), i === 4 ? 'E8 ⊕ E8: two octavian blocks, 240 roots each' : i === 5 ? 'E8³: three octavian blocks, 720 roots' : 'E8³’s 720 roots, deleted by the twist'],
+        ...(i === 4 ? [[d16Col(8), 'D16⁺: 480 roots ±eᵢ ± eⱼ, coloured by ring']] : []),
+        ...(i === 6 ? [[COL.o, `Leech, in one block: ${fmt(TW.min.byPat['400'])}`], [COL.h, `in two blocks: ${fmt(TW.min.byPat['220'])}`], [COL.zi, `in all three: ${fmt(TW.min.byPat['211'])}`]] : [])]
+        .map(([c, t], l) => { const cc = i === 6 && l === 0 ? COL.pink : c; return `<span class="dot" style="color:${css(cc)};background:${css(cc)}"></span><span>${t}</span>`; }).join('');
+    return `<div class="step">Panel 1 · stage ${i + 1} of ${STAGES.length} · ${S.short}</div><h3>${S.title}</h3>
+      <div class="map"><b>${i <= 3 ? 'The doubling' : 'The step'}</b>${S.map}</div>
+      <div class="legend">${legend}</div>
       ${S.body.map(p => `<p>${p}</p>`).join('')}${leanBox(S.lean)}`;
   }
+  // where the blocks, D16⁺ and Leech sit at s = 3, 4, 5, 6: [x, y, scale]
+  const TRI = (cx, cy, r) => [0, 1, 2].map(k => [cx + r * Math.cos(Math.PI / 2 + 2 * Math.PI * k / 3), cy + r * Math.sin(Math.PI / 2 + 2 * Math.PI * k / 3)]);
+  const T5 = TRI(-0.25, 0.75, 0.95), T6 = TRI(-1.65, 0.75, 0.68);
+  const KEY = [[[0, 0, 1], [-1.95, 1.5, 0.4], [...T5[0], 0.38], [...T6[0], 0.27]],
+    [[-1.95, -0.05, 0.4], [-1.95, -0.05, 0.4], [...T5[1], 0.38], [...T6[1], 0.27]],
+    [[...T5[2], 0.38], [...T5[2], 0.38], [...T5[2], 0.38], [...T6[2], 0.27]]];
+  const keyAt = (K, s) => { if (s <= 3) return K[0]; if (s >= 6) return K[3]; const a = Math.floor(s) - 3, u = ease(s - Math.floor(s)); return K[a].map((v, j) => v + (K[a + 1][j] - v) * u); };
+  const LEECH_AT = [1.0, 0.72], LEECH_R = 1.3, D16_AT = [1.05, 0.72], D16_SC = 1.3;
+  const wob = (g, t, ph, a) => { g.rotation.y = a * 0.28 * Math.sin(t * 0.13 + ph); g.rotation.x = a * 0.12 * Math.sin(t * 0.09 + ph); };
+  const pinkFade = (base, p) => (p <= 0 ? base : p < 0.4 ? mix3(base, scl(COL.pink, 1.3), p / 0.4) : mix3(scl(COL.pink, 1.3), scl(COL.pink, 0.2), (p - 0.4) / 0.6));
+  const vis = { blk: [1, 0, 0], d16: 0, leech: 0, arcs: 0 };
   function update(dt, time) {
-    const s = st.s;
+    const s = st.s, s3 = Math.min(s, 3), up = ease(s - 3); // up: 0 at the octavians, 1 from rank 16 on
     if (state.rotating) st.theta += dt * 0.32;
-    const fl = Math.min(3, Math.floor(s + 1e-9)), g = s >= 3 ? 1 : ease(s - fl);
-    const vis = new Array(240), X = new Array(240);
+    const fl = Math.min(3, Math.floor(s3 + 1e-9)), g = s3 >= 3 ? 1 : ease(s3 - fl);
+    const tw = Math.max(0, Math.min(1, (s - 5) / 0.75)); // the twist, s from 5 to 6
+    const visU = new Array(240), X = new Array(240);
     for (let i = 0; i < 240; i++) {
       const L_ = LEVEL[i], x = OM[i]; let a = 0, pos = x;
       if (L_ <= fl) a = 1; else if (L_ === fl + 1) { const [A, B] = cdSplit(x, L_ - 1); pos = vadd(A, scl(B, g)); a = g; } else { a = 0; pos = new Array(8).fill(0); }
-      vis[i] = a; X[i] = pos;
-      const c = LV_COL[L_], boost = L_ === 3 ? 0.55 + 0.45 * (1 - ease(s - 2.6)) : 1;
-      cloud.setPoint(i, pos, scl(c, a * boost * (L_ <= 1 ? 1.6 : 1.1)), L_ <= 1 ? 1.6 : (L_ === 2 ? 1.25 : 1.0)); }
+      visU[i] = a; X[i] = pos;
+      const c = LV_COL[L_], boost = L_ === 3 ? 0.55 + 0.45 * (1 - ease(s3 - 2.6)) : 1;
+      let col = scl(c, a * boost * (L_ <= 1 ? 1.6 : 1.1)), sz = L_ <= 1 ? 1.6 : (L_ === 2 ? 1.25 : 1.0);
+      if (up > 0) { col = mix3(col, scl(ringCol(RING_OF[i]), 0.75), up); sz += (1 - sz) * up; }
+      if (tw > 0) { const p = Math.max(0, Math.min(1, (tw - (7 - RING_OF[i]) / 8 * 0.55) / 0.45)); col = pinkFade(col, p); sz *= 1 - 0.35 * p; }
+      cloud.setPoint(i, pos, col, sz); }
     cloud.dirty();
-    const wZ = bell(s, 0, 0.6, 0.6), wZI = bell(s, 1, 1.4, 0.6), w24 = bell(s, 2, 2.35, 0.65), wE8 = ease((s - 2.4) / 0.6);
-    segs.forEach((sg, n) => { const a = Math.min(vis[sg.i], vis[sg.j]); const w = state.edges ? [wZ, wZI, 0.65 * w24 + 0.08 * wE8, 0.03 * wE8][sg.kind] : 0;
+    const wZ = bell(s3, 0, 0.6, 0.6), wZI = bell(s3, 1, 1.4, 0.6), w24 = bell(s3, 2, 2.35, 0.65), wE8 = ease((s3 - 2.4) / 0.6);
+    segs.forEach((sg, n) => { const a = Math.min(visU[sg.i], visU[sg.j]); const w = state.edges ? [wZ, wZI, 0.65 * w24 + 0.08 * wE8, 0.03 * wE8][sg.kind] : 0;
       const c = sg.kind === 0 ? COL.z : sg.kind === 1 ? COL.zi : sg.kind === 2 ? mix3(COL.h, COL.o, wE8 * 0.6) : COL.o;
-      lines.setSeg(n, X[sg.i], X[sg.j], scl(c, a * w * (sg.kind <= 1 ? 0.75 : 0.55))); });
+      lines.setSeg(n, X[sg.i], X[sg.j], scl(c, a * w * (sg.kind <= 1 ? 0.75 : 0.55) * (1 - tw))); });
     lines.dirty();
-    const dz = bell(s, 0, 1.2, 0.7);
-    DUST.forEach(([a, b], i) => { const onLineZ = b === 0; const w = onLineZ ? bell(s, 0, 1.4, 0.7) : bell(s, 1, 1.4, 0.6); dust.col.set(scl(onLineZ ? COL.z : COL.zi, 0.6 * w), 3 * i); });
+    DUST.forEach(([a, b], i) => { const onLineZ = b === 0; const w = onLineZ ? bell(s3, 0, 1.4, 0.7) : bell(s3, 1, 1.4, 0.6); dust.col.set(scl(onLineZ ? COL.z : COL.zi, 0.6 * w), 3 * i); });
     dust.dirty();
     // frames
-    const w4 = ease(s - 1), w8 = ease(s - 2);
+    const w4 = ease(s3 - 1), w8 = ease(s3 - 2);
     const R = mm(rot4(st.theta * 0.9 * w4, st.theta * 0.9 * PHI * w4, 0), rot4(0.55 * w4, 0.38 * w4, 0));
     const FH = frame4(R, B4);
     const F = w8 > 0 ? gs(FH.map((r, i) => vadd(scl(r, 1 - w8), scl(F_COX_P1[i], w8)))) : FH;
     const scale = 1.2 + 0.42 * w4 + 0.25 * w8;
-    apply([cloud, lines, dust, ringL], F, scale, 0.42 * bell(s, 2, 2, 0.75), 1 - 0.7 * w8);
-    ringL.U.uAlpha.value = state.edges ? ease((s - 2.7) / 0.3) : 0;
-    // world motion
-    const wob = ease(s - 1.6);
-    group.rotation.y = wob * (0.35 - 0.17 * w8) * Math.sin(time * 0.13); group.rotation.x = wob * (0.16 - 0.08 * w8) * Math.sin(time * 0.09);
+    apply([cloud, lines, dust, ringL], F, scale, 0.42 * bell(s3, 2, 2, 0.75), 1 - 0.7 * w8);
+    ringL.U.uAlpha.value = state.edges ? ease((s3 - 2.7) / 0.3) * (1 - 0.85 * tw) : 0;
+    // world motion: the whole tower wobbles up to the octavians; from rank 16 on each piece wobbles on its own
+    const wb = ease(s3 - 1.6) * (1 - up);
+    group.rotation.y = wb * (0.35 - 0.17 * w8) * Math.sin(time * 0.13); group.rotation.x = wb * (0.16 - 0.08 * w8) * Math.sin(time * 0.09);
+    // the blocks
+    vis.blk = [1, ease(s - 3), ease(s - 4)];
+    for (let b = 0; b < 3; b++) { const [x, y, sc] = keyAt(KEY[b], s), B = BLK[b]; B.g.position.set(x, y, 0); B.g.scale.setScalar(sc);
+      if (b) { wob(B.g, time, 1.7 * b, 0.7); B.g.visible = vis.blk[b] > 0.001; } else wob(B.g, time, 0, 0.7 * up); }
+    for (let b = 1; b < 3; b++) { const B = BLK[b]; if (!B.g.visible) continue; const a = vis.blk[b];
+      for (let i = 0; i < 240; i++) { let col = scl(ringCol(RING_OF[i]), 0.75 * a); if (tw > 0) { const p = Math.max(0, Math.min(1, (tw - (7 - RING_OF[i]) / 8 * 0.55) / 0.45)); col = pinkFade(col, p); }
+        B.c.col.set(col, 3 * i); B.c.sz[i] = tw > 0 ? 1 - 0.35 * Math.max(0, Math.min(1, (tw - (7 - RING_OF[i]) / 8 * 0.55) / 0.45)) : 1; }
+      B.c.dirty(); apply([B.c, B.r, B.e], F_COX_P1, scale, 0, 0.3); B.r.U.uAlpha.value = state.edges ? a * (1 - 0.85 * tw) : 0; B.e.U.uAlpha.value = state.edges ? a * (1 - tw) : 0; }
+    // D16⁺
+    vis.d16 = bell(s, 4, 4, 0.7); d16.g.visible = vis.d16 > 0.001;
+    if (d16.g.visible) { d16.g.position.set(D16_AT[0] + 0.6 * (1 - vis.d16) * Math.sign(s - 4 || 1), D16_AT[1], 0); wob(d16.g, time, 0.9, 0.6);
+      for (let i = 0; i < 480; i++) d16.c.col.set(scl(d16Col(D16_RING[i]), 0.8 * vis.d16), 3 * i); d16.c.dirty();
+      const th = st.theta * 0.35, Fd = [E(0), E(1), vadd(scl(E(2), Math.cos(th)), scl(E(3), Math.sin(th))), vsub(scl(E(3), Math.cos(th)), scl(E(2), Math.sin(th)))];
+      apply([d16.c, d16.r], Fd, D16_SC, 0, 0.1); d16.r.U.uAlpha.value = state.edges ? vis.d16 : 0; }
+    // the 2-neighbour arcs and their pulses
+    vis.arcs = bell(s, 4, 4, 0.45); arcs.o.visible = pulses.o.visible = vis.arcs > 0.001;
+    if (arcs.o.visible) { apply([arcs, pulses], ID4, 1, 0, 1); arcs.U.uAlpha.value = 0.55 * vis.arcs;
+      ARCS.forEach((A, q) => { for (let k = 0; k < PULSES; k++) { const t = ((time * 0.16 + k / PULSES) % 1); pulses.setPoint(q * PULSES + k, [...bez(A, t), 0, 0, 0, 0, 0, 0], scl(q ? d16Col(3) : COL.o, 1.3 * vis.arcs * Math.sin(Math.PI * t)), 1); } });
+      pulses.dirty(); }
+    // Leech
+    vis.leech = ease((s - 5.2) / 0.8); if ((s > 4.6 || time > 2.5) && !leech.c) buildLeechCloud();
+    leech.g.visible = !!leech.c && vis.leech > 0.001;
+    if (leech.g.visible) { leech.g.position.set(LEECH_AT[0] + 0.5 * (1 - vis.leech), LEECH_AT[1], 0); wob(leech.g, time, 2.3, 0.5);
+      const th = st.theta * 0.3, Fl = [E(0), E(1), vadd(scl(E(2), Math.cos(th)), scl(E(3), Math.sin(th))), E(4)];
+      apply([leech.c], Fl, LEECH_R, 0, 0.25); leech.c.U.uGain.value = vis.leech; }
     group.updateMatrixWorld();
     // labels
     placeLabel(L.one, cloud, X[ANCH.one], bell(s, 0, 1.3, 0.4)); placeLabel(L.mone, cloud, X[ANCH.mone], bell(s, 0, 1.3, 0.4));
-    placeLabel(L.i, cloud, X[ANCH.i], vis[ANCH.i] * bell(s, 1, 2.15, 0.35)); placeLabel(L.j, cloud, X[ANCH.j], vis[ANCH.j] * bell(s, 2, 2.15, 0.25));
-    placeLabel(L.k, cloud, X[ANCH.k], vis[ANCH.k] * bell(s, 2, 2.15, 0.25)); placeLabel(L.w, cloud, X[ANCH.w], vis[ANCH.w] * bell(s, 2, 2.15, 0.25));
-    placeLabel(L.off, cloud, X[ANCH.off], vis[ANCH.off] * bell(s, 2.55, 2.7, 0.25));
-    const outer = OUTER_LEFT;
-    placeLabel(L.rings, cloud, X[outer], bell(s, 3, 3, 0.4));
+    placeLabel(L.i, cloud, X[ANCH.i], visU[ANCH.i] * bell(s, 1, 2.15, 0.35)); placeLabel(L.j, cloud, X[ANCH.j], visU[ANCH.j] * bell(s, 2, 2.15, 0.25));
+    placeLabel(L.k, cloud, X[ANCH.k], visU[ANCH.k] * bell(s, 2, 2.15, 0.25)); placeLabel(L.w, cloud, X[ANCH.w], visU[ANCH.w] * bell(s, 2, 2.15, 0.25));
+    placeLabel(L.off, cloud, X[ANCH.off], visU[ANCH.off] * bell(s, 2.55, 2.7, 0.25));
+    placeLabel(L.rings, cloud, X[OUTER_LEFT], bell(s, 3, 3, 0.4));
     placeLabel(L.zl, dust, [2, 0, 0, 0, 0, 0, 0, 0], bell(s, 0, 0.6, 0.4) * 0.9); placeLabel(L.gl, dust, [2, -2, 0, 0, 0, 0, 0, 0], bell(s, 1, 1.3, 0.4) * 0.9);
-    drawHoles(s);
-    document.querySelectorAll('#towerT tr[data-i]').forEach(t => t.classList.toggle('cur', +t.dataset.i === Math.round(s)));
+    const W = (x, y) => group.localToWorld(new THREE.Vector3(x, y, 0));
+    const k4 = bell(s, 4, 4, 0.3), k5 = bell(s, 5, 5, 0.3), k6 = ease((s - 5.65) / 0.35);
+    placeLabelAt(L.e8e8, W(KEY[0][1][0], KEY[0][1][1] + KEY[0][1][2] * 1.87 * E8_RMAX + 0.2), k4); placeLabelAt(L.d16, W(D16_AT[0], D16_AT[1] + D16_SC + 0.2), k4);
+    placeLabelAt(L.th16, W(1.25, D16_AT[1] - D16_SC - 0.05), k4);
+    placeLabelAt(L.nb1, W(...bez(ARCS[0], 0.5).map((v, j) => v + (j ? 0.22 : 0))), k4); placeLabelAt(L.nb2, W(...bez(ARCS[1], 0.5).map((v, j) => v - (j ? 0.05 : 0))), k4);
+    placeLabelAt(L.e83, W(T5[0][0] + 0.72, T5[0][1] + 0.1), k5);
+    L.bx.forEach((l, b) => { const [x, y, sc] = keyAt(KEY[b], s); placeLabelAt(l, W(x, y - sc * 1.87 * E8_RMAX - 0.03), k5 * 0.95); });
+    placeLabelAt(L.dead, W(T6[0][0], T6[0][1] + KEY[0][3][2] * 1.87 * E8_RMAX + 0.2), k6); placeLabelAt(L.lch, W(LEECH_AT[0], LEECH_AT[1] + LEECH_R * 1.04 + 0.05), k6);
+    placeLabelAt(L.lch2, W(LEECH_AT[0], LEECH_AT[1] - LEECH_R * 1.0 - 0.04), k6);
+    if (s < 3.5) drawHoles(s3); else drawRung(s);
+    const sh = $('stepH'); if (sh) { const t = s < 3.5 ? 'The holes: one more per doubling' : s < 4.5 ? 'The 2-neighbours at p = 2' : 'Turyn’s glue: three E8s'; if (sh.textContent !== t) sh.textContent = t; }
+    const si = Math.round(s), hs = $('holeSec'); if (hs) hs.style.display = s < 3.5 ? '' : 'none';
+    document.querySelectorAll('#towerT tr[data-i]').forEach(t => t.classList.toggle('cur', si <= 3 && +t.dataset.i === si));
+    document.querySelectorAll('#rungT tr[data-r]').forEach(t => t.classList.toggle('cur', t.dataset.r.split(' ').includes(String(si))));
+    const ld = $('ladder'); const show = state.ladder && (s >= 3.5 || QS.get('ladder') === '1' || state.ladderBig);
+    if (show) { ld.style.bottom = (58 + $('timeline').offsetHeight + 8) + 'px'; drawLadder(si); } ld.style.display = show ? 'block' : 'none';
   }
-  function pick(mx, my) { let best = null, bd = 13 * 13; const s = st.s, fl = Math.floor(s + 1e-9);
-    for (let i = 0; i < 240; i++) { if (LEVEL[i] > fl + (s - fl > 0.5 ? 1 : 0)) continue; const p = screenOf(cloud, cloud.pts[i]); if (!p) continue; const d = (p[0] - mx) ** 2 + (p[1] - my) ** 2; if (d < bd) { bd = d; best = i; } }
-    if (best === null) return null; const u = OMEGA[best], L_ = LEVEL[best];
-    const qn = L_ <= 2 ? quatName([u[0] / 2, u[1] / 2, u[6] / 2, kSign * u[kIdx] / 2]) : null;
-    return `<b>${octName(u)}</b>${qn ? ` <span class="t2">= ${qn} in ℍ</span>` : ''}<br>${['a unit of ℤ', 'a unit of ℤ[i]', 'a Hurwitz unit, on the line {1, e₁, e₆, e₇}', 'an octavian unit off that line'][L_]}<br><span class="mono">doubled (${u.map(num).join(', ')})</span><br><span class="t2">${L_ === 3 ? `Coxeter ring ${RING_OF[best] + 1} of 8. ` : ''}Every unit has norm 1 (Omega_norm).</span>`; }
-  return { group, objs, st, STAGES, caption, controlsHTML, update, pick, labels: Object.values(L), ticks: STAGES.map(S => [S.n, S.tick]), max: 3,
-    big: () => { const i = Math.round(st.s); return { num: [2, 4, 24, 240].map((n, j) => `<i class="${j <= i ? 'on' : ''}">${n}</i>`).join('<small>→</small>'), what: 'the units of ℤ, ℤ[i], the Hurwitz quaternions, the octavians' }; },
-    stageName: s => (Math.abs(s - Math.round(s)) < 1e-6 ? STAGES[Math.round(s)].title : `doubling ${STAGES[Math.floor(s)].short} → ${STAGES[Math.floor(s) + 1].short}: each new unit rises from its old part`) };
+  function pick(mx, my) { let best = null, bd = 13 * 13; const s = st.s;
+    const test = (obj, x, info) => { const p = screenOf(obj, x); if (!p) return; const d = (p[0] - mx) ** 2 + (p[1] - my) ** 2; if (d < bd) { bd = d; best = info; } };
+    if (s < 3.5) { const fl = Math.floor(s + 1e-9);
+      for (let i = 0; i < 240; i++) { if (LEVEL[i] > fl + (s - fl > 0.5 ? 1 : 0)) continue; test(cloud, cloud.pts[i], { b: 0, i }); }
+      if (!best) return null; const u = OMEGA[best.i], L_ = LEVEL[best.i];
+      const qn = L_ <= 2 ? quatName([u[0] / 2, u[1] / 2, u[6] / 2, kSign * u[kIdx] / 2]) : null;
+      return `<b>${octName(u)}</b>${qn ? ` <span class="t2">= ${qn} in ℍ</span>` : ''}<br>${['a unit of ℤ', 'a unit of ℤ[i]', 'a Hurwitz unit, on the line {1, e₁, e₆, e₇}', 'an octavian unit off that line'][L_]}<br><span class="mono">doubled (${u.map(num).join(', ')})</span><br><span class="t2">${L_ === 3 ? `Coxeter ring ${RING_OF[best.i] + 1} of 8. ` : ''}Every unit has norm 1 (Omega_norm).</span>`; }
+    for (let b = 0; b < 3; b++) if (vis.blk[b] > 0.3) for (let i = 0; i < 240; i++) test(BLK[b].c, b ? OM[i] : cloud.pts[i], { b, i });
+    if (vis.d16 > 0.3) for (let i = 0; i < 480; i++) test(d16.c, d16.P[i], { d: true, i });
+    if (!best) return null;
+    if (best.d) { const y = D16_ROOTS[best.i]; return `<b>${D16_NAME(y)}</b><br>a root of D16⁺, of norm 2<br><span class="t2">orbit ${D16_ORBIT[best.i] + 1} of 16 under the Coxeter element of D16</span>`; }
+    const u = OMEGA[best.i], whole = s < 4.5 ? 'E8 ⊕ E8' : 'E8³', place = ['(a, 0, 0)', '(0, a, 0)', '(0, 0, a)'][best.b];
+    return `<b>${octName(u)}</b><br>a root of block ${best.b + 1} of ${whole}, Coxeter ring ${RING_OF[best.i] + 1} of 8${s > 5.3 ? `<br><span class="t2">deleted by the twist: as ${place} of Λ it would need a ∈ A ∩ B = 2E8</span>` : ''}`; }
+  return { group, objs, st, STAGES, caption, controlsHTML, wire, update, pick, labels: Object.values(L).flat(), ticks: STAGES.map(S => [S.n, S.tick]), max: 6,
+    big: () => { const i = Math.round(st.s); const N = ['2', '4', '24', '240', '480', '720'];
+      const h = N.map((n, j) => `<i class="${j <= i ? (j === 5 && i === 6 ? 'on del' : 'on') : ''}">${n}</i>`).join('<small>→</small>') + `<small>or</small><i class="${i === 6 ? 'on' : ''}">0</i>`;
+      return { num: h, what: i <= 3 ? 'the units of ℤ, ℤ[i], the Hurwitz quaternions, the octavians; then the roots at rank 16 and 24' : 'the roots of each rung: ℤ, ℤ[i], Hurwitz, E8; E8 ⊕ E8 and D16⁺; E8³, or Leech with the twist' }; },
+    stageName: s => { if (Math.abs(s - Math.round(s)) < 1e-6) return STAGES[Math.round(s)].title; const f = Math.floor(s);
+      if (f < 3) return `doubling ${STAGES[f].short} → ${STAGES[f + 1].short}: each new unit rises from its old part`;
+      return ['rank 8 → 16: the octavians twice, E8 ⊕ E8, and the genus’s second class, D16⁺', 'rank 16 → 24: a third octavian block, E8³', 'the twist: x runs over B = w(A), and the 720 roots of E8³ are deleted'][f - 3]; } };
 })();
+
+/* ======================================================================================
+   THE ROOT-COUNT LADDER (panel 1, from rank 16)
+   ====================================================================================== */
+let ladderKey = '';
+function drawLadder(stage) {
+  const big = state.ladderBig, lk = `${stage}|${big}`; if (ladderKey === lk) return; ladderKey = lk;
+  const svg = $('ladderSvg'), VH = big ? 336 : 118, f = big ? 1.3 : 1; svg.setAttribute('viewBox', `0 0 720 ${VH}`);
+  const TOP = big ? 22 : 10, H0 = big ? 222 : 92, ZERO = big ? 244 : 106, LMAX = Math.log10(1500);
+  const y = v => (v > 0 ? H0 - (H0 - TOP) * Math.log10(v) / LMAX : ZERO);
+  const cols = [['ℤ', 52, 2, 0], ['ℤ[i]', 108, 4, 1], ['Hurwitz', 168, 24, 2], ['E8', 230, 240, 3]];
+  const on = j => (j <= stage ? 1 : 0.35), serif = 'font-family="Iowan Old Style, Georgia, serif"';
+  const x24 = k => 446 + k * 11.2;
+  let h = '';
+  for (const v of [1, 10, 100, 1000]) h += `<line x1="30" x2="712" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="rgba(120,140,200,.13)"/><text x="27" y="${(y(v) + 3).toFixed(1)}" text-anchor="end" font-size="${8.5 * f}" fill="#5f6784">${v}</text>`;
+  h += `<line x1="30" x2="712" y1="${ZERO}" y2="${ZERO}" stroke="rgba(255,159,195,.18)" stroke-dasharray="3 3"/><text x="27" y="${ZERO + 3}" text-anchor="end" font-size="${8.5 * f}" fill="#ff9fc3">0</text>`;
+  // the 24 classes of rank 24
+  h += `<rect x="438" y="4" width="274" height="${VH - 8}" rx="6" fill="rgba(80,90,130,.07)"/>`;
+  NIEM.forEach((Lc, k) => { const hl = k === 2 || k === 23, c = k === 23 ? '#c8baff' : hl ? '#f2c46c' : '#9aa1b7';
+    h += `<g data-tip="<b>${Lc.name}</b>, rank 24: ${Lc.roots} roots = 24 · ${Lc.h}${Lc.comps.length ? ` (h = ${Lc.h}, the Coxeter number of ${Lc.comps[0]})` : ', no roots'}<br><span class='t2'>|Aut| = ${Lc.aut.toLocaleString('en-CA')}</span>"><circle cx="${x24(k)}" cy="${y(Lc.roots)}" r="${(hl ? 4.6 : 3) * (big ? 1.15 : 1)}" fill="${c}" opacity="${hl ? on(k === 23 ? 6 : 5) : 0.55 * on(5)}"/><circle cx="${x24(k)}" cy="${y(Lc.roots)}" r="7" fill="transparent"/>` +
+      (big ? `<text transform="translate(${x24(k) - 3},${ZERO + 9}) rotate(90)" font-size="9" fill="${c}" opacity="${hl ? 1 : 0.8}">${Lc.name}</text>` : '') + '</g>'; });
+  h += big ? `<text x="${x24(11.5)}" y="16" text-anchor="middle" font-size="11" fill="#9aa1b7">rank 24: the 24 classes, 24 h roots each (niemeier_roots)</text>`
+    : `<text x="${x24(11.5)}" y="${ZERO + 11}" text-anchor="middle" font-size="9" fill="#9aa1b7">rank 24: the 24 classes, 24 h roots each</text>`;
+  // the path
+  const P = [...cols.map(([, x, v]) => [x, y(v)]), [300, y(480)], [x24(2), y(720)]];
+  h += `<polyline points="${P.slice(0, Math.min(P.length, stage + 1)).map(p => p.join(',')).join(' ')}" fill="none" stroke="rgba(242,196,108,.75)" stroke-width="${1.6 * f}"/>`;
+  if (stage < 5) h += `<polyline points="${P.slice(stage).map(p => p.join(',')).join(' ')}" fill="none" stroke="rgba(242,196,108,.25)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+  h += `<path d="M300,${y(480)} Q ${x24(14)},${y(480) + 8 * f} ${x24(23)},${ZERO}" fill="none" stroke="rgba(255,159,195,${stage >= 6 ? 0.85 : 0.3})" stroke-width="${1.5 * f}" stroke-dasharray="${stage >= 6 ? '0' : '3 3'}"/>`;
+  h += `<text x="${x24(17)}" y="${y(30)}" font-size="${9.5 * f}" fill="#ff9fc3" opacity="${stage >= 6 ? 1 : 0.5}" text-anchor="middle">the twist: 720 → 0</text>`;
+  cols.forEach(([t, x, v, j]) => { h += `<g data-tip="<b>${t}</b>: ${v} units, the minimal vectors of Λ${sub(j)}"><circle cx="${x}" cy="${y(v)}" r="${5 * (big ? 1.2 : 1)}" fill="${css(LV_COL[j])}" opacity="${on(j)}"/><text x="${x}" y="${y(v) - 9 * f}" text-anchor="middle" font-size="${11 * f}" fill="#ebe7dc" opacity="${on(j)}" ${serif}>${v}</text><text x="${x}" y="${ZERO + 12 * f}" text-anchor="middle" font-size="${9.5 * f}" fill="#9aa1b7">${t}</text></g>`; });
+  h += `<g data-tip="<b>rank 16</b>: E8 ⊕ E8 and D16⁺, 480 roots each (e8e8RootsDbl_card, d16PlusRootsDbl_card)"><circle cx="293" cy="${y(480)}" r="${5 * (big ? 1.2 : 1)}" fill="${css(COL.o)}" opacity="${on(4)}"/><circle cx="307" cy="${y(480)}" r="${5 * (big ? 1.2 : 1)}" fill="${css(d16Col(6))}" opacity="${on(4)}"/><text x="300" y="${y(480) - 9 * f}" text-anchor="middle" font-size="${11 * f}" fill="#ebe7dc" opacity="${on(4)}" ${serif}>480</text><text x="300" y="${ZERO + 12 * f}" text-anchor="middle" font-size="${9.5 * f}" fill="#9aa1b7">rank 16: E8², D16⁺</text></g>`;
+  h += `<text x="${x24(2) + 7}" y="${y(720) - 6 * f}" font-size="${11 * f}" fill="#f2c46c" opacity="${on(5)}" ${serif}>720 E8³</text>`;
+  h += `<text x="${x24(23) - 8}" y="${ZERO - 6}" text-anchor="end" font-size="${11 * f}" fill="#c8baff" opacity="${on(6)}" ${serif}>0 Leech</text>`;
+  h += `<a href="projection.html?s=0"><text x="${x24(23) - 8}" y="${ZERO - 8 - 13 * f}" text-anchor="end" font-size="${9.5 * f}" fill="#a9c0ff" opacity="${on(6)}">from here, down to 2 →</text></a>`;
+  svg.innerHTML = h;
+}
 
 /* ======================================================================================
    PANEL 2: WHAT EACH DOUBLING COSTS
@@ -1115,6 +1540,15 @@ const P2 = (() => {
     big: () => ({ num: R && !R.assoc ? '(ab)c <small>≠</small> a(bc)' : '(ab)c <small>=</small> a(bc)', what: R ? `a = ${octName(R.a)}, b = ${octName(R.b)}, c = ${octName(R.c)}` : '' }) };
 })();
 
+// the shtuka's rungs in panel 3: the formula, and what the page counted
+const RUNG_ROWS = [
+  { name: 'E8 ⊕ E8, D16⁺', fs: '480 σ₇(n)', f: n => F_16(n), lean: 'rPair_eq; rank16.theta',
+    brute: n => `${fmt(R16_E8E8[n])} in E8 ⊕ E8 by convolving E8’s brute-force counts, ${fmt(rD16[n])} in D16⁺ by counting every vector` },
+  { name: 'E8³', fs: 'E₄³', f: n => E4CUBE[n], lean: 'hamPow_even_unimodular; E₄ = Θ_E8',
+    brute: n => `${fmt(R24_E8CUBE[n])} by convolving E8’s brute-force counts three times${n === 1 ? `, and ${TW.roots0.n} roots of Turyn’s A³` : n === 2 ? `, and ${fmt(TW.min0.n)} in Turyn’s A³` : ''}` },
+  { name: 'Leech', fs: 'E₄³ − 720Δ', f: n => THETA_LEECH[n], lean: 'latExt_one; theta_coeff_two',
+    brute: n => (n === 1 ? `Turyn’s Λ has ${TW.roots.n} roots, counted` : n === 2 ? `Turyn’s Λ has ${fmt(TW.min.n)} vectors of norm 4, counted` : 'not counted on the page beyond n = 2') }];
+
 /* ======================================================================================
    PANEL 3: EVERY n IS A NORM
    ====================================================================================== */
@@ -1162,7 +1596,9 @@ const P3 = (() => {
   }
   const fstr = { z: 'n a square', zi: '4 Σ χ₋₄(d)', lip: '8 Σ d, 4 ∤ d', h: '24 Σ d, d odd', o: '240 σ₃(n)' };
   const leanOf = { z: '', zi: 'two_squares_count', lip: 'jacobi_four_squares', h: 'card_S_eq', o: 'rE8_eq' };
-  function tableRows() { const n = st.n; return COUNT_ROWS.map(r => `<tr class="cur" data-tip="<b>${r.name}</b>, norm ${n}: ${fmt(r.f(n))} by the formula, ${fmt(r.brute[n])} by brute force${leanOf[r.id] ? `<br><span class='mono'>${leanOf[r.id]}</span>` : ''}"><td style="font-family:var(--serif)">${r.name}</td><td>${fstr[r.id]}</td><td class="n">${fmt(r.f(n))}</td></tr>`).join(''); }
+  function tableRows() { const n = st.n; return COUNT_ROWS.map(r => `<tr class="cur" data-tip="<b>${r.name}</b>, norm ${n}: ${fmt(r.f(n))} by the formula, ${fmt(r.brute[n])} by brute force${leanOf[r.id] ? `<br><span class='mono'>${leanOf[r.id]}</span>` : ''}"><td style="font-family:var(--serif)">${r.name}</td><td>${fstr[r.id]}</td><td class="n">${fmt(r.f(n))}</td></tr>`).join('') +
+    `<tr><th colspan="3" style="padding-top:7px">the shtuka’s rungs, rank 16 and 24</th></tr>` +
+    RUNG_ROWS.map(r => `<tr class="cur" data-tip="<b>${r.name}</b>, norm ${n}: ${fmt(r.f(n))} by the formula; ${r.brute(n)}<br><span class='mono'>${r.lean}</span>"><td style="font-family:var(--serif)">${r.name}</td><td>${r.fs}</td><td class="n">${fmt(r.f(n))}</td></tr>`).join(''); }
   function controlsHTML() {
     return `<h2>Pick n</h2><div style="display:flex;align-items:center;gap:8px"><button id="nm">−</button><input type="range" id="nr" min="1" max="${NMAX}" step="1" value="${st.n}" style="flex:1;accent-color:#f2c46c"><button id="np">+</button><b id="nval" style="font:600 20px var(--serif);min-width:26px;text-align:right">${st.n}</b></div>
       <div class="btns" style="margin-top:6px"><button id="nplay">Play 1 to 30</button></div>
@@ -1175,7 +1611,8 @@ const P3 = (() => {
     $('nplay').addEventListener('click', () => { st.playing = !st.playing; if (st.playing && st.n >= NMAX) setN(1); st.acc = 0; }); }
   function buildMeet() {
     const el = $('meetgrid'); if (!el) return; const n0 = st.n;
-    const rows = [['ℤ', rZ, COL.z], ['ℤ[i]', rZI, COL.zi], ['Hurwitz', rH, COL.h], ['octavians', rOCT, COL.o]];
+    const rows = [['ℤ', rZ, COL.z], ['ℤ[i]', rZI, COL.zi], ['Hurwitz', rH, COL.h], ['octavians', rOCT, COL.o],
+      ['rank 16', rOCT.map((_, k) => F_16(k)), d16Col(6)], ['E8³', E4CUBE.map(Number), [1.0, 0.8, 0.45]], ['Leech', THETA_LEECH.map(Number), [0.72, 0.6, 1.0]]];
     let h = '<div></div>' + Array.from({length: NMAX}, (_, i) => `<div class="nh${i + 1 === n0 ? ' cur' : ''}" data-n="${i + 1}">${i + 1}</div>`).join('');
     for (const [nm, r, c] of rows) { const mx = Math.log(Math.max(...r.slice(1)) + 1);
       h += `<div class="rl">${nm}</div>` + Array.from({length: NMAX}, (_, i) => { const n = i + 1, v = r[n]; const t = v ? 0.35 + 0.65 * Math.log(v + 1) / mx : 0;
@@ -1189,6 +1626,7 @@ const P3 = (() => {
       <div class="map"><b>N(x) = x x̄</b>Each ring lands back on the whole numbers through its norm. Pick n; each ring shows its elements of norm n, drawn on a sphere of radius √n scaled to one size.</div>
       <p>ℤ meets n only when n is a square. ℤ[i] meets n exactly when every prime 3 mod 4 divides n an even number of times: 1, 2, 4, 5, 8, 9, 10, 13, … From the Hurwitz quaternions up every n ≥ 1 is met: Lagrange’s four squares. For n = ${n}: ${COUNT_ROWS.map(r => `${r.name} ${fmt(r.f(n))}`).join(', ')}.</p>
       <p>The octavian counts are the coefficients of E₄ = 1 + 240 Σ σ₃(n) qⁿ, the theta series of E8. An octavian of norm n is a vector of E8 with vᵀE₈v = 2n, because the simple roots form a basis with Gram matrix 2 · cartanE8 (simple_gram, simple_mem, coords_roundtrip); the page also counts the octavians directly.</p>
+      <p>Up the shtuka’s rungs the counts become the coefficients of Eisenstein series and cusp forms. At rank 16 both classes, E8 ⊕ E8 and D16⁺, have 480 σ₇(n) vectors of norm 2n: one row for the two (for n = ${n}: ${fmt(F_16(n))}). At rank 24, E8³ has the coefficients of E₄³ = 1 + 720q + ⋯ (${fmt(E4CUBE[n])}) and Leech those of E₄³ − 720Δ = E₁₂ − (65520/691)Δ (${fmt(THETA_LEECH[n])}). Leech is the first lattice of the tower that misses n = 1: it has no roots. At n = 2 its count is 65520 (σ₁₁(2) − τ(2))/691 = 65520 · 2073/691 = 196560, and from n = 2 to 30 it meets every n.</p>
       <p class="note">Our reading of “meeting the integers where they come from”: each ring of the tower comes back to ℤ through its norm, and the higher rings meet all of it, each n with a count that is a divisor sum. The phrase is Levent Alpöge’s; the reading is ours.</p>
       ${leanBox([item('p', 'RH.DLadder.Low.two_squares_count', '#{(a, b) : a² + b² = n} = 4 Σ χ₋₄(d) over d | n'),
         item('p', 'RH.DLadder.Four.jacobi_four_squares', '#{v ∈ ℤ⁴ : |v|² = n} = 8 Σ d over d | n with 4 ∤ d'),
@@ -1201,6 +1639,11 @@ const P3 = (() => {
         item('p', 'RH.DLadder.ZE8_eq_zeta', 'Z_E8(s) = 240 · 2⁻ˢ ζ(s) ζ(s − 3)'),
         item('i', 'RH.GluedGenus.rank8', 'the genus data sets theta n = 240 σ₃(n) by definition'),
         item('c', null, 'every count above for n ≤ 30, by brute force'),
+        item('p', 'RH.CascadeBridge.D16Rung.rPair_eq', '#{v ∈ E8 ⊕ E8 : norm 2n} = 480 σ₇(n) for n ≥ 1'),
+        item('i', 'RH.GluedGenus.rank16', 'the genus data sets theta n = 480 σ₇(n) for both classes by definition'),
+        item('p', 'RH.DeltaStep.latExt_one', 'the weight-12 extremal form E₄³ − 720Δ = 1 + 0q + 196560q² + ⋯'),
+        item('p', 'RH.LeechLattice.theta_coeff_two', 'Leech’s 196560 vectors of norm 4 are the q² coefficient of Θ_Λ = E₁₂ − (65520/691)Δ'),
+        item('c', null, 'rank 16: E8 ⊕ E8 by convolving E8’s counts, D16⁺ by counting every vector, n ≤ 30; E8³ by convolving three times; Leech from Turyn’s lattice at n ≤ 2'),
         item('r', null, '“meeting the integers from above”')])}`; }
   function update(dt, time) {
     if (st.built !== st.n) build();
@@ -1365,7 +1808,7 @@ function setPanel(p) {
   PANELS.forEach((Q, i) => { Q.group.visible = i === p - 1; if (i !== p - 1) hideLabels(Q.labels); });
   $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.p === p));
   $('controls').innerHTML = bb(P.controlsHTML()); lastCap = ''; refreshCaption();
-  const hasTL = !!P.ticks; $('timeline').style.display = hasTL ? '' : 'none'; $('meet').style.display = p === 3 ? 'block' : 'none';
+  const hasTL = !!P.ticks; $('timeline').style.display = hasTL ? '' : 'none'; $('meet').style.display = p === 3 ? 'block' : 'none'; $('ladder').style.display = 'none'; ladderKey = '';
   if (hasTL) { sl.max = P.max; sl.value = P.st.s; $('ticks').innerHTML = ''; P.ticks.forEach(([n, t], i) => { const el = document.createElement('div'); el.className = 'tick'; el.style.left = (100 * i / P.max) + '%'; el.innerHTML = bb(`<b>${n || i + 1}</b><span>${t}</span>`); el.addEventListener('click', () => { P.st.playing = false; setPlayIcon(); P.st.target = i; }); $('ticks').appendChild(el); }); setPlayIcon(); }
   const te = $('tEdges'); if (te) { te.checked = state.edges; te.addEventListener('change', e => { state.edges = e.target.checked; }); }
   const tl = $('tLabels'); if (tl) { tl.checked = state.labels; tl.addEventListener('change', e => { state.labels = e.target.checked; }); }
@@ -1390,6 +1833,8 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft' && state.panel === 3) { P3.st.playing = false; $('nm').click(); }
   else if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('bare');
 });
+$('ladderBig').addEventListener('click', e => { e.preventDefault(); state.ladderBig = !state.ladderBig; $('ladderBig').textContent = state.ladderBig ? 'smaller' : 'larger'; ladderKey = ''; });
+if (state.ladderBig) $('ladderBig').textContent = 'smaller';
 // status line
 { const el = $('status'); el.innerHTML = '<span class="h">Self-check</span>';
   CHECKS.forEach(c => { const sp = document.createElement('span'); sp.innerHTML = bb(`<span class="${c.ok ? 'ok' : 'fail'}">${c.ok ? '✓' : '✗'}</span> ${c.label}`); sp.dataset.tip = `<b>${c.label}</b><br><span class="t2">${c.detail}</span>`; el.appendChild(sp); });
@@ -1441,7 +1886,7 @@ function frame() {
 }
 setPanel(state.panel);
 $('loading').remove();
-window.__integers = { CHECKS, ALL_OK, PI, LEVEL_COUNT, RINGS, ringCounts, rOCT, rH, state, PANELS, setPanel, F_COX, TICO, ZD };
+window.__integers = { CHECKS, ALL_OK, PI, LEVEL_COUNT, RINGS, ringCounts, rOCT, rH, state, PANELS, setPanel, F_COX, TICO, ZD, TW, NIEM, E4CUBE, THETA_LEECH, TAUQ, rD16, R16_E8E8, D16_RINGS, buildLeech };
 requestAnimationFrame(frame);
 
 </script>
