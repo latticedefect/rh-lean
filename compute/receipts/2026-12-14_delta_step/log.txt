@@ -1,0 +1,95 @@
+== (a) codes: W8^{3(m-j)} D^j in degree 24m ==
+PASS m=1 unitriangular, A0 = 1, A1..A4 = 0, only A_(4i)
+PASS m=1 c0 = 1, c1 = -42m   c = [1, -42]
+PASS m=1 A_(4m+4) = A_8 > 0 (Mallows-Sloane, cited)   759
+PASS m=1 sum A = 2^(12m)
+PASS m=2 unitriangular, A0 = 1, A1..A8 = 0, only A_(4i)
+PASS m=2 c0 = 1, c1 = -42m   c = [1, -84, 246]
+PASS m=2 A_(4m+4) = A_12 > 0 (Mallows-Sloane, cited)   17296
+PASS m=2 sum A = 2^(12m)
+PASS m=3 unitriangular, A0 = 1, A1..A12 = 0, only A_(4i)
+PASS m=3 c0 = 1, c1 = -42m   c = [1, -126, 3015, -4398]
+PASS m=3 A_(4m+4) = A_16 > 0 (Mallows-Sloane, cited)   249849
+PASS m=3 sum A = 2^(12m)
+PASS m=4 unitriangular, A0 = 1, A1..A16 = 0, only A_(4i)
+PASS m=4 c0 = 1, c1 = -42m   c = [1, -168, 7548, -75920, 28086]
+PASS m=4 A_(4m+4) = A_20 > 0 (Mallows-Sloane, cited)   3217056
+PASS m=4 sum A = 2^(12m)
+PASS m=5 unitriangular, A0 = 1, A1..A20 = 0, only A_(4i)
+PASS m=5 c0 = 1, c1 = -42m   c = [1, -210, 13845, -305950, 1571490, -492372]
+PASS m=5 A_(4m+4) = A_24 > 0 (Mallows-Sloane, cited)   39703755
+PASS m=5 sum A = 2^(12m)
+PASS m=6 unitriangular, A0 = 1, A1..A24 = 0, only A_(4i)
+PASS m=6 c0 = 1, c1 = -42m   c = [1, -252, 21906, -768576, 9698823, -28753884, 3043218]
+PASS m=6 A_(4m+4) = A_28 > 0 (Mallows-Sloane, cited)   481008528
+PASS m=6 sum A = 2^(12m)
+PASS m=7 unitriangular, A0 = 1, A1..A28 = 0, only A_(4i)
+PASS m=7 c0 = 1, c1 = -42m   c = [1, -294, 31731, -1537886, 32840241, -259474110, 483020776, -56227920]
+PASS m=7 A_(4m+4) = A_32 > 0 (Mallows-Sloane, cited)   5776211364
+PASS m=7 sum A = 2^(12m)
+PASS m=8 unitriangular, A0 = 1, A1..A32 = 0, only A_(4i)
+PASS m=8 c0 = 1, c1 = -42m   c = [1, -336, 43320, -2687968, 82537596, -1161959328, 6130158768, -7624303680, 320120502]
+PASS m=8 A_(4m+4) = A_36 > 0 (Mallows-Sloane, cited)   69065734464
+PASS m=8 sum A = 2^(12m)
+PASS m=1 Lean extC_one = Sage c   [1, -42]
+PASS m=1 Lean L24 = Sage A_(4i)   [1, 0, 759, 2576, 759, 0, 1]
+PASS m=2 Lean extC_two = Sage c   [1, -84, 246]
+PASS m=2 Lean L48 = Sage A_(4i)   [1, 0, 0, 17296, 535095, 3995376, 7681680, 3995376, 535095, 17296, 0, 0, 1]
+PASS m=3 Lean extC_three = Sage c   [1, -126, 3015, -4398]
+PASS m=3 Lean L72 = Sage A_(4i)   [1, 0, 0, 0, 249849, 18106704, 462962955, 4397342400, 16602715899, 25756721120, 16602715899, 4397342400, 462962955, 18106704, 249849, 0, 0, 0, 1]
+== (b) Golay, QR(23)^, QR(47)^ against the extremal enumerators ==
+PASS Lean golayGen weight distribution = extremal m=1   {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+PASS Lean golayGen minimum distance = 4m + 4 = 8   d = 8, 0.0 s
+PASS QR(23)^ weight distribution = extremal m=1   {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+PASS QR(23)^ minimum distance = 4m + 4 = 8   d = 8, 0.0 s
+PASS QR(47)^ weight distribution = extremal m=2   {0: 1, 12: 17296, 16: 535095, 20: 3995376, 24: 7681680, 28: 3995376, 32: 535095, 36: 17296, 48: 1}
+PASS QR(47)^ minimum distance = 4m + 4 = 12   d = 12, 0.1 s
+PASS control: Hamming^6 (W8^6) is not extremal at 48   A4 = 84
+== (c) lattices: E4^{3(m-j)} Delta^j in weight 12m ==
+PASS m=1 unitriangular, extremal = Victor Miller f_0 of weight 12 to q^30   c = [1, -720]
+     m=1: q^0..q^6 = [1, 0, 196560, 16773120, 398034000, 4629381120, 34417656000]
+PASS m=2 unitriangular, extremal = Victor Miller f_0 of weight 24 to q^30   c = [1, -1440, 125280]
+     m=2: q^0..q^6 = [1, 0, 0, 52416000, 39007332000, 6609020221440, 437824977408000]
+PASS m=3 unitriangular, extremal = Victor Miller f_0 of weight 36 to q^30   c = [1, -2160, 965520, -27302400]
+     m=3: q^0..q^6 = [1, 0, 0, 0, 6218175600, 15281788354560, 9026867482214400]
+PASS m=4 unitriangular, extremal = Victor Miller f_0 of weight 48 to q^30   c = [1, -2880, 2324160, -465638400, 5611550400]
+     m=4: q^0..q^6 = [1, 0, 0, 0, 0, 565866362880, 2972108280960000]
+PASS dim M_12(SL2Z) = 2
+PASS dim M_24(SL2Z) = 3
+PASS dim M_36(SL2Z) = 4
+PASS dim M_48(SL2Z) = 5
+PASS dim M_60(SL2Z) = 6
+PASS dim M_72(SL2Z) = 7
+PASS dim M_84(SL2Z) = 8
+PASS dim M_96(SL2Z) = 9
+PASS dim M_108(SL2Z) = 10
+PASS dim M_120(SL2Z) = 11
+PASS weight 12: extremal = E12 - (65520/691) Delta to q^30
+PASS m=1 Lean latExt_one c = Sage c   [1, -720]
+PASS m=1 Lean LT24 = Sage q^0..q^11
+PASS m=2 Lean latExt_two c = Sage c   [1, -1440, 125280]
+PASS m=2 Lean LT48 = Sage q^0..q^11
+PASS m=3 Lean latExt_three c = Sage c   [1, -2160, 965520, -27302400]
+PASS m=3 Lean LT72 = Sage q^0..q^11
+PASS kissing numbers: q^2 = 196560 (24), q^3 = 52416000 (48), q^4 = 6218175600 (72)   196560, 52416000, 6218175600; 48-dim q^4 = 39007332000
+== (d) the theta map x = theta_3(2 tau), y = theta_2(2 tau), in s = q^(1/4) ==
+PASS W8(theta3, theta2) = E4, only powers of q, to q^30
+PASS D(theta3, theta2) = 16 Delta, only powers of q, to q^30
+PASS m=1 image of the extremal enumerator = sum 16^j c_j E4^(3(m-j)) Delta^j to q^30   q^0..q^5 = [1, 48, 195408, 16785216, 397963344, 4629612960]
+PASS m=1 image q^1 = 48m = 48, extremal lattice q^1 = 0
+PASS Golay image - Leech = 48 Delta to q^30
+PASS m=2 image of the extremal enumerator = sum 16^j c_j E4^(3(m-j)) Delta^j to q^30   q^0..q^5 = [1, 96, 4512, 70982784, 40171897248, 6613239347520]
+PASS m=2 image q^1 = 48m = 96, extremal lattice q^1 = 0
+PASS m=2 Lean LI48 = image q^0..q^11
+PASS m=3 image of the extremal enumerator = sum 16^j c_j E4^(3(m-j)) Delta^j to q^30   q^0..q^5 = [1, 144, 10224, 477120, 16390564848, 20820602658528]
+PASS m=3 image q^1 = 48m = 144, extremal lattice q^1 = 0
+PASS m=3 Lean LI72 = image q^0..q^11
+PASS 48: image q^2 = 4 C(48,2), q^3 = 2^12 A12 + 8 C(48,3)   4512, 70982784
+PASS 72: image q^4 = 2^16 A16 + 16 C(72,4) + 2*72   16390564848
+== (e) Construction A with x.y/2: vectors of norm 2 and 4 (PARI qfminim) ==
+PASS Lean golayGen Construction A: norm 2, norm 4 = (48, 195408)   (48, 195408), 8.4 s
+PASS QR(47)^ Construction A: norm 2, norm 4 = (96, 4512)   (96, 4512), 3.7 s
+
+stops: none
+soft failures: none
+wall time 12.7 s

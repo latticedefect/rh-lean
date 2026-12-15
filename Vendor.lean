@@ -3333,6 +3333,7 @@ import Vendor.Whole.Dec14.AlpogeVerified.AlpogeVerified
 import Vendor.Whole.Dec14.CMCorners.CMCorners
 import Vendor.Whole.Dec14.CodeDescent.CodeDescent
 import Vendor.Whole.Dec14.CodeLadder.CodeLadder
+import Vendor.Whole.Dec14.DeltaStep.DeltaStep
 import Vendor.Whole.Dec14.DoubleCopy.DoubleCopy
 import Vendor.Whole.Dec14.E8Anisotropy.E8Anisotropy
 import Vendor.Whole.Dec14.ERHBridge.ERHBridge
@@ -3363,6 +3364,7 @@ import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 import Vendor.Whole.Dec14.MixedEichlerShimura.LevelOneCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
 import Vendor.Whole.Dec14.MixedEichlerShimura.PicCongruence
+import Vendor.Whole.Dec14.MixedEichlerShimura.PlaceCongruenceOne
 import Vendor.Whole.Dec14.MixedEichlerShimura.PlaceReduction
 import Vendor.Whole.Dec14.OggShtuka.OggAtkinLehner
 import Vendor.Whole.Dec14.OggShtuka.OggDeuring

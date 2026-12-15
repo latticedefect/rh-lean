@@ -677,11 +677,13 @@ theorem heckeDivBar_finite_support (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : 
 
 open Classical in
 /-- **FLT's `T_ℓ` of the place `j = a` is the sum of the places `j = b` over the roots of `Φ_ℓ(a, Y)`, with
-multiplicity.** On the proof path it is the characteristic-`0` side of `PlaceCongruence 1` at the place `j = a`. -/
-theorem heckeDivBar_placeOfJ (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : HeckeBetaBarIntegral L 1 ℓ)
+multiplicity**, given the divisor `D` of `j − a`. On the proof path it is the characteristic-`0` side of
+`PlaceCongruence 1` at the place `j = a`, with no principal-divisor hypothesis on the `j`-line. -/
+theorem heckeDivBar_placeOfJ_of_div (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : HeckeBetaBarIntegral L 1 ℓ)
     [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (1 * ℓ)))]
-    [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull 1))]
-    (hfin : FiniteAlong L (heckeAlphaBar L 1 ℓ)) (hN : NormFormulaAlong L (heckeAlphaBar L 1 ℓ) hfin) (a : L) :
+    (hfin : FiniteAlong L (heckeAlphaBar L 1 ℓ)) (hN : NormFormulaAlong L (heckeAlphaBar L 1 ℓ) hfin) (a : L)
+    (D : Divisor L (laurentBaseChange L (modularFunctionFieldFull 1)))
+    (hD : ∀ v, D v = v.ord (jBar L - algebraMap L (laurentBaseChange L (modularFunctionFieldFull 1)) a)) :
     heckeDivBar hα hβ (Finsupp.single (placeOfJ L a) 1) =
       ((phiFibre L data a).roots.map fun b => Finsupp.single (placeOfJ L b) (1 : ℤ)).sum := by
   have hfX : jBar L - algebraMap L (laurentBaseChange L (modularFunctionFieldFull 1)) a = aeval (jBar L) (X - C a) := by
@@ -689,7 +691,6 @@ theorem heckeDivBar_placeOfJ (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : HeckeB
   have hf : jBar L - algebraMap L (laurentBaseChange L (modularFunctionFieldFull 1)) a ≠ 0 := by
     rw [hfX]
     exact aeval_jBar_ne_zero L (X_sub_C_ne_zero a)
-  obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := L) _ hf
   obtain ⟨P, hPdef⟩ : ∃ P : Divisor L (laurentBaseChange L (modularFunctionFieldFull 1)),
       P = Finsupp.single (placeOfJ L a) 1 - D := ⟨_, rfl⟩
   have hsplit : Finsupp.single (placeOfJ L a) 1 = D + P := by rw [hPdef, add_sub_cancel]
@@ -719,6 +720,24 @@ theorem heckeDivBar_placeOfJ (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : HeckeB
       ord_neg_one_pow_mul _ _ (aeval_jBar_ne_zero L hphi), ord_placeOfJ_aeval L _ hphi, sum_placeOfJ_apply,
       count_roots, phiAt_eq_phiFibre]
   · rw [heckeDivBar_finite_support L hα hβ _ (jBar_mem_placeOfJ L a) v hpole, sum_placeOfJ_apply_pole L _ v hpole]
+
+open Classical in
+/-- **FLT's `T_ℓ` of the place `j = a` is the sum of the places `j = b` over the roots of `Φ_ℓ(a, Y)`, with
+multiplicity.** On the proof path it is the characteristic-`0` side of `PlaceCongruence 1` at the place `j = a`. -/
+theorem heckeDivBar_placeOfJ (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : HeckeBetaBarIntegral L 1 ℓ)
+    [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (1 * ℓ)))]
+    [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull 1))]
+    (hfin : FiniteAlong L (heckeAlphaBar L 1 ℓ)) (hN : NormFormulaAlong L (heckeAlphaBar L 1 ℓ) hfin) (a : L) :
+    heckeDivBar hα hβ (Finsupp.single (placeOfJ L a) 1) =
+      ((phiFibre L data a).roots.map fun b => Finsupp.single (placeOfJ L b) (1 : ℤ)).sum := by
+  have hf : jBar L - algebraMap L (laurentBaseChange L (modularFunctionFieldFull 1)) a ≠ 0 := by
+    have hfX : jBar L - algebraMap L (laurentBaseChange L (modularFunctionFieldFull 1)) a =
+        aeval (jBar L) (X - C a) := by
+      rw [map_sub, aeval_X, aeval_C]
+    rw [hfX]
+    exact aeval_jBar_ne_zero L (X_sub_C_ne_zero a)
+  obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := L) _ hf
+  exact heckeDivBar_placeOfJ_of_div L data hα hβ hfin hN a D hD
 
 end LevelOne
 

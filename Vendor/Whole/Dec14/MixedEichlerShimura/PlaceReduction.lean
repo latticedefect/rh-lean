@@ -51,19 +51,30 @@ section Reduction
 
 variable {L : Type*} [Field L] [Algebra ℚ L] (A : ValuationSubring L)
 
-/-- **FLT's place reduction sends the place `j = a` to the place `j = ā`.** For a place reduction `r` from the
-characteristic-`0` model of `X₀(1)` over `L` to the `j`-line over the residue field of `A`, and `a ∈ A`,
-`r (j = a) = (j = ā)`. On the proof path it identifies FLT's reduction of places with the specialization of `j`-values
-(`specializeModuli`), piece (c) of `PlaceCongruence` at level `1`. -/
-theorem reduction_placeOfJ [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull 1))]
+/-- `j − a ≠ 0` on the characteristic-`0` `j`-line: `j` is transcendental. -/
+theorem jBar_sub_ne_zero (a : L) :
+    jBar L - algebraMap L (laurentBaseChange L (modularFunctionFieldFull 1)) a ≠ 0 := by
+  intro h1
+  have h2 : jqModC L = algebraMap L (LaurentSeries L) a := by
+    have := congrArg Subtype.val (sub_eq_zero.1 h1)
+    simpa [coeffEmb, ← jqModC_rat, coeffMap_jqModC] using this
+  exact absurd (h2 ▸ isAlgebraic_algebraMap a) (transcendental_jqModC L)
+
+/-- **FLT's divisor clause on `j − a`.** For a place reduction `r` from the characteristic-`0` model of `X₀(1)` to the
+`j`-line mod `ℓ`, `a ∈ A` and `D` the divisor of `j − a`, `r_* D` is the divisor of `j̄ − ā`. On the proof path it is
+the one fact about `r` from which the reduction of the places `j = a` and of the cusp follows. -/
+theorem mapDomain_div_jBar_sub
     (r : Place L (laurentBaseChange L (modularFunctionFieldFull 1)) →
       Place (ResidueField A) (modularFunctionFieldC (ResidueField A) 1))
     (hr : IsLaurentPlaceReduction A (residue A) (modularFunctionFieldFull 1)
-      (modularFunctionFieldC (ResidueField A) 1) r) (a : A) :
-    r (placeOfJ L (a : L)) = charLGeomPlaceOfPoint (ResidueField A) (residue A a) := by
+      (modularFunctionFieldC (ResidueField A) 1) r) (a : A)
+    (D : Divisor L (laurentBaseChange L (modularFunctionFieldFull 1)))
+    (hD : ∀ P, D P = P.ord (jBar L - algebraMap L _ (a : L)))
+    (Q : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) 1)) :
+    Finsupp.mapDomain r D Q =
+      Q.ord (jElt (ResidueField A) - algebraMap (ResidueField A) _ (residue A a)) := by
   classical
   set κ := ResidueField A
-  set Q := charLGeomPlaceOfPoint κ (residue A a) with hQ
   set y : LaurentSeries A := jqModC A - HahnSeries.single 0 a with hydef
   have hyL : coeffMap A.subtype y = ((jBar L - algebraMap L _ (a : L) :
       laurentBaseChange L (modularFunctionFieldFull 1)) : LaurentSeries L) := by
@@ -92,19 +103,27 @@ theorem reduction_placeOfJ [HasPrincipalDivisors L (laurentBaseChange L (modular
       jBar L - algebraMap L _ (a : L) := Subtype.ext hyL
   have hgeq : (⟨coeffMap (residue A) y, hyk⟩ : modularFunctionFieldC κ 1) =
       jElt κ - algebraMap κ _ (residue A a) := Subtype.ext hyk'
-  have hf0 : (⟨coeffMap A.subtype y, hy⟩ : laurentBaseChange L (modularFunctionFieldFull 1)) ≠ 0 := by
-    intro h
-    apply hyk0
-    have h1 : jBar L - algebraMap L _ (a : L) = 0 := hfeq ▸ h
-    have h2 : jqModC L = algebraMap L (LaurentSeries L) (a : L) := by
-      have := congrArg Subtype.val (sub_eq_zero.1 h1)
-      simpa [coeffEmb, ← jqModC_rat, coeffMap_jqModC] using this
-    exact absurd (h2 ▸ isAlgebraic_algebraMap (a : L)) (transcendental_jqModC L)
-  obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := L) _ hf0
-  have hclause := hr.2 y hy hyk hyk0 D hD Q
-  have hpos : 0 < Q.ord ⟨coeffMap (residue A) y, hyk⟩ := by
-    rw [hgeq]
-    exact ord_pos_of_mem_of_inv_not_mem Q
+  have hD' : ∀ P, D P = P.ord (⟨coeffMap A.subtype y, hy⟩ : laurentBaseChange L (modularFunctionFieldFull 1)) :=
+    fun P => by rw [hfeq]; exact hD P
+  rw [← hgeq]
+  exact hr.2 y hy hyk hyk0 D hD' Q
+
+/-- **FLT's place reduction sends the place `j = a` to the place `j = ā`**, given the divisor `D` of `j − a`. On the
+proof path it is `reduction_placeOfJ` without a principal-divisor hypothesis on the `j`-line. -/
+theorem reduction_placeOfJ_of_div
+    (r : Place L (laurentBaseChange L (modularFunctionFieldFull 1)) →
+      Place (ResidueField A) (modularFunctionFieldC (ResidueField A) 1))
+    (hr : IsLaurentPlaceReduction A (residue A) (modularFunctionFieldFull 1)
+      (modularFunctionFieldC (ResidueField A) 1) r) (a : A)
+    (D : Divisor L (laurentBaseChange L (modularFunctionFieldFull 1)))
+    (hD : ∀ P, D P = P.ord (jBar L - algebraMap L _ (a : L))) :
+    r (placeOfJ L (a : L)) = charLGeomPlaceOfPoint (ResidueField A) (residue A a) := by
+  classical
+  set κ := ResidueField A
+  set Q := charLGeomPlaceOfPoint κ (residue A a) with hQ
+  have hclause := mapDomain_div_jBar_sub A r hr a D hD Q
+  have hpos : 0 < Q.ord (jElt κ - algebraMap κ _ (residue A a)) :=
+    ord_pos_of_mem_of_inv_not_mem Q
       (sub_mem (jElt_mem_charLGeomPlaceOfPoint κ _) (Q.algebraMap_mem' _)) (inv_jElt_sub_not_mem κ _)
   rw [← hclause] at hpos
   obtain ⟨P, hrP, hDP⟩ : ∃ P, r P = Q ∧ 0 < D P := by
@@ -120,13 +139,26 @@ theorem reduction_placeOfJ [HasPrincipalDivisors L (laurentBaseChange L (modular
       · exact hno P h
       · exact le_rfl
     omega
-  rw [hD, hfeq] at hDP
+  rw [hD] at hDP
   obtain ⟨hmem, hinv⟩ := mem_and_inv_not_mem_of_ord_pos P hDP
   have hP : P = placeOfJ L (a : L) := by
     apply eq_placeOfJ L P (a : L) _ hinv
     have := add_mem hmem (P.algebraMap_mem' (a : L))
     simpa using this
   rw [← hP, hrP]
+
+/-- **FLT's place reduction sends the place `j = a` to the place `j = ā`.** For a place reduction `r` from the
+characteristic-`0` model of `X₀(1)` over `L` to the `j`-line over the residue field of `A`, and `a ∈ A`,
+`r (j = a) = (j = ā)`. On the proof path it identifies FLT's reduction of places with the specialization of `j`-values
+(`specializeModuli`), piece (c) of `PlaceCongruence` at level `1`. -/
+theorem reduction_placeOfJ [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull 1))]
+    (r : Place L (laurentBaseChange L (modularFunctionFieldFull 1)) →
+      Place (ResidueField A) (modularFunctionFieldC (ResidueField A) 1))
+    (hr : IsLaurentPlaceReduction A (residue A) (modularFunctionFieldFull 1)
+      (modularFunctionFieldC (ResidueField A) 1) r) (a : A) :
+    r (placeOfJ L (a : L)) = charLGeomPlaceOfPoint (ResidueField A) (residue A a) := by
+  obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := L) _ (jBar_sub_ne_zero (a : L))
+  exact reduction_placeOfJ_of_div A r hr a D hD
 
 end Reduction
 
