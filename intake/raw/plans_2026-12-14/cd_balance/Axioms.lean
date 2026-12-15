@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec14.CdBalance.CdBalance
 import Vendor.Whole.Dec14.CdBalance.CdGlobal
+import Vendor.Whole.Dec14.CdBalance.CdGamma
 
 #print axioms RH.CdBalance.toMatrix_mulRight
 #print axioms RH.CdBalance.det_mulRight
@@ -30,3 +31,18 @@ import Vendor.Whole.Dec14.CdBalance.CdGlobal
 #print axioms RH.CdBalance.cd_frobenius_global_of_cerednikDrinfeld
 #print axioms RH.CdBalance.smul_toAddSubgroup
 #print axioms RH.CdBalance.cd_global_balanced
+#print axioms RH.CdBalance.nrd_Lam1_coords
+#print axioms RH.CdBalance.jB_mul_witness
+#print axioms RH.CdBalance.eq_zero_of_nrd_eq_zero_BB
+#print axioms RH.CdBalance.jB_smul_Lam1
+#print axioms RH.CdBalance.exists_gamma_Lam1
+#print axioms RH.CdBalance.nrd_Lam0_coords
+#print axioms RH.CdBalance.jA_mul_witness
+#print axioms RH.CdBalance.eq_zero_of_nrd_eq_zero_BA
+#print axioms RH.CdBalance.jA_smul_Lam0
+#print axioms RH.CdBalance.exists_gamma_Lam0
+#print axioms RH.CdBalance.gamma_three
+#print axioms RH.CdBalance.gamma_seven
+#print axioms RH.CdBalance.gamma_five
+#print axioms RH.CdBalance.cd_shift_jB
+#print axioms RH.CdBalance.cd_shift_jA
