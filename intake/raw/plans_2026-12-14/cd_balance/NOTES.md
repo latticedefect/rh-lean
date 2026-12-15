@@ -4,11 +4,12 @@ Tom, 2026-12-14: "what passes at cerdnik frinkeilf or are you forgetting somethi
 global π with cd_frobenius's adelic one and get it in"; then "prove the γ exists for the class number one primes"; then
 "we should have this" (for `2` and `13`); then "Yes, build 13"; then "are you building it up from glusing and doing the it with math or just guessing",
 "yes derive it from covolumes"; then "Yes, build it" (the absolute shtuka with ∞ as a leg); then "Yes, extend it" (to lattices that do not contain
-one another, so that E8 is an instance).
+one another, so that E8 is an instance); then "Yes, start it" (class number one and the `ℓ + 1` count, after
+`plans_2026-12-15/gluing_audit/`).
 
 The Lean is in the tree at `Vendor/Whole/Dec14/CdBalance/`, namespace `RH.CdBalance`: `CdBalance.lean` (14 theorems,
 6 definitions), `CdGlobal.lean` (15 theorems, 1 definition), `CdGamma.lean` (15 theorems), `CdGammaTwo.lean` (24 theorems, 4
-definitions) `CdGammaThirteen.lean` (19 theorems, 9 definitions) `CdCovolume.lean` (20 theorems, 6 definitions) and `CdShtuka.lean` (47 theorems, 18 definitions and structures), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
+definitions) `CdGammaThirteen.lean` (19 theorems, 9 definitions) `CdCovolume.lean` (20 theorems, 6 definitions) `CdShtuka.lean` (47 theorems, 18 definitions and structures) and `CdClassOne.lean` (15 theorems, 2 definitions), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
 (`Definitions/Def_QuaternionAlgebra_ReducedNorm.lean`), and changes neither.
 
 ## What the record had
@@ -265,3 +266,59 @@ the shift passes.
   - The `FrobeniusEquation` form would need Eichler–Shimura or Jacquet–Langlands for these orders.
 - With class number one, the neighbour counts (`ℓ + 1` ideals of norm `ℓ`) are not proved.
 - The lattices tied to `GluedGenus`: E8's class map is the constant one, as in `e8Shtuka`.
+
+## Class number one (`CdClassOne.lean`; Tom: "Yes, start it")
+
+**Why.** The gluing audit (`plans_2026-12-15/gluing_audit/NOTES.md`, items 2–4) found what stands between the
+Čerednik–Drinfeld modification and a full `AbsShtukaInf` at `2, 3, 5, 7, 13`:
+- class number one in the FLT tree's sense: `ClassSet (finiteIdeleStabilizer O)` has one element;
+- the Brandt count `ℓ + 1`.
+
+**Looked up first.**
+- The record: no class-number or Euclidean statement for these orders. lattice_collab has the Hurwitz order's
+  `exists_hurwitz_near` (distance `≤ 1/2`) and `hurwitz_right_ideal_principal`, in its own notion of ideal. A thesis
+  note (`thesis_lean_framework/Framework/Brandt/Order167FromHurwitz.lean`) records that norm-Euclid fails at `167`.
+- Alpöge (Tom: "doesn't leveant and open AI have this already"): our grh-compact port (`Ports/GrhCompact`, 796 files)
+  and a code search of `lsernau/grh-lean` have no quaternion orders and no Brandt. The only class-number result is
+  `classNumber_le`, a bound for number fields.
+- OpenAI: our ERH port (`Ports/OpenaiErh`, 1346 files) has no quaternion orders. `openai/math` has
+  `lean/OAI/NumberTheory/Quaternion/Arithmetic/`, 230 files on adelic groups, strong approximation, compactness,
+  covolumes and Minkowski frames. Its file names and a code search show no class number, maximal order, Euclidean
+  division or Brandt count. Their contents were not read.
+
+**Quick test** (Python, numeric): the covering radius of each order under `nrd`, i.e. the largest distance from a point
+of `ℍ ⊗ ℝ` to the order.
+
+| prime | order | covering radius |
+|---|---|---|
+| 2 | Hurwitz | `0.5` |
+| 3 | `Lam1 0` | `0.667` |
+| 5 | `Lam0 1` | `0.800` |
+| 7 | `Lam1 1` | `≈ 1.109` |
+| 13 | `O13` | `≈ 2.19` |
+
+So `2, 3, 5` are norm-Euclidean (`< 1`), and `7, 13` are not. This agrees with the literature (Fitzgerald: the
+norm-Euclidean maximal orders over `ℚ` have discriminant `2, 3, 5`).
+
+**Proved** (standard axioms; the FLT theorems used are closed in the tree):
+
+| theorem | statement |
+|---|---|
+| `IsNormEuclidean`, `nrd_pos_of_ne_zero`, `nrd_smul_rat`, `mul_star_eq_nrd`, `star_mul_eq_nrd`, `unitOfNe` | the Euclidean condition (`∀ x, ∃ q ∈ O, nrd (x − q) < 1`); definiteness; a nonzero element is a unit with inverse `x̄ / nrd x` |
+| `exists_natCast_smul_mem_of_mem_ofFiniteIdele`, `exists_natCast_mem_ofFiniteIdele` | the lattice `L` of an idele has `N·L ⊆ O` for some `N ≠ 0`, so its norms are discrete. It also contains some `N ≠ 0`, so `L ≠ 0` (FLT's `exists_ne_zero_natCast_smul_mem_finiteAdeleBox`, `mul_mem_finiteAdeleBox`) |
+| **`principal_of_isNormEuclidean`** | norm-Euclidean `O` of a definite algebra ⇒ `ofFiniteIdele O g = γ • O` for a unit `γ`: an element of least norm in `L \ 0` generates `L` |
+| **`classSet_eq_of_isNormEuclidean`**, **`subsingleton_classSet_of_isNormEuclidean`** | ⇒ every idele is in the class of `1`, so `ClassSet (finiteIdeleStabilizer O)` has one element (`ofFiniteIdele_diagonal_mul`, `ofFiniteIdele_one`, `ofFiniteIdele_eq_ofFiniteIdele_iff`) |
+| `isNormEuclidean_hurwitzOrder`, **`classNumberOne_two`** | the Hurwitz order: distance `≤ 1/2` from `exists_hurwitz_near`; class number one |
+| `isNormEuclidean_Lam1_zero`, **`classNumberOne_three`** | `Lam1 0`: round `j, k` to `½ℤ` (with `f₂`, `f₃`), then `1, i` to `ℤ`, giving distance `≤ 7/8`; class number one |
+
+**Next: redirected** (Tom, during this step: "why are you using old math brandt counts", "we have better math",
+"we've already shonw it at all levels and generalized it you're missing the math that connects this").
+- The per-prime route is on hold: `5` by hexagonal rounding, `7` and `13` by Dedekind–Hasse, and a Brandt `ℓ + 1` count.
+- The record already has the all-levels form on the supersingular side:
+  - `ssGenus`: the supersingular places as a `GluedGenus`, where gluing at `p` is Frobenius by definition, with no
+    Brandt and no (G);
+  - `ramanujan_every_level` and `ssHeckeMatrixC_balance` (`Vendor/Nov19/FLTRamanujanLevels.lean`);
+  - `ssHeckeMatrixC_col_sum`: column sums `ℓ + 1`.
+- What is missing is the connection from the Čerednik–Drinfeld lattices (`γ`, the real lattices of `CdShtuka`) to that
+  genus at every level.
+- `CdClassOne` stays as a proved join of the quaternion class set with Euclidean division at `2` and `3`.
