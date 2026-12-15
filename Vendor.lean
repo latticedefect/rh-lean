@@ -3357,6 +3357,7 @@ import Vendor.Whole.Dec14.HorizonFreeEnergy.HorizonFreeEnergy
 import Vendor.Whole.Dec14.HorizonHecke.HorizonHecke
 import Vendor.Whole.Dec14.Jitterbug.Jitterbug
 import Vendor.Whole.Dec14.KerrCFT.KerrCFT
+import Vendor.Whole.Dec14.LeechLattice.LeechLattice
 import Vendor.Whole.Dec14.LucasDiophantine.LucasDiophantine
 import Vendor.Whole.Dec14.MassCongruence.MassCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.CharZeroModel

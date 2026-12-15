@@ -1,0 +1,24 @@
+M: 24 x 24, det M = 68719476736 = 2^36: True
+Gram G = M Mᵀ / 8 integral: True; det G = 1
+G even (all diagonal entries even): True
+G symmetric positive definite: True
+nonzero vectors of norm <= 2: 0
+nonzero vectors of norm <= 4: 196560 ; columns listed (one per pair ±v): 98280
+minimum norm: 4.00000000000000
+Sage-built Leech (Sage's GolayCode, Conway's construction): det 1 even True nonzero vectors of norm <= 4: 196560
+qfisom(G_sage, G) found an isometry: True (3.2 s)
+Leech code: [n, k, d] = [24, 12, 8]
+Leech code weight distribution: [(0, 1), (8, 759), (12, 2576), (16, 759), (24, 1)]
+tree golayGen code: [n, k, d] = [24, 12, 8]
+permutation equivalent: True
+sigma (golayLeech i j = golayGen i (sigma j)): [0, 1, 2, 3, 4, 7, 12, 10, 5, 23, 17, 14, 8, 15, 16, 19, 11, 6, 9, 22, 13, 18, 20, 21]
+row space of golayGen ∘ sigma = Leech code: True
+N = 8 M⁻¹ integral: True ; M N = 8 I: True ; N M = 8 I: True
+N = P A + 4K: True ; P = N B + 4K': True
+random control of `2y ∈ √8Λ ⟺ y mod 2 ∈ C' ∧ 4 | Σy`: 22000 of 22000 agree
+shape {1: 23, 3: 1} : 98304
+shape {0: 16, 2: 8} : 97152
+shape {0: 22, 4: 2} : 1104
+Lean literals written to compute/receipts/2026-12-14_leech_lattice/lean_literals.txt
+max |entry|: N 13 A 3 K 9 B 3 K' 13 Ginv 72
+wall time 37.1 s
