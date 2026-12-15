@@ -1,0 +1,66 @@
+-- MOVED from intake/raw/plans_2026-11-21/theta_lifts/ThetaEveryLevel.lean@b75b7a677 (whole file, raw).
+import Vendor.Whole.Nov21.ThetaLifts.ThetaLifts
+import Vendor.Nov19.FLTRamanujanLevels import Theorems.Thm_RH_FLTRamanujan_Levels_aeval_ofReal_eq_zero import Theorems.Thm_RH_FLTRamanujan_Levels_ssHeckeMatrixC_apply import Theorems.Thm_RH_FLTRamanujan_Levels_ramanujan_of_normPoly import Theorems.Thm_RH_FLTRamanujan_Levels_lam_sq_le_of_ramanujan import Theorems.Thm_RH_FLTRamanujan_Levels_coe_aeval_lattice import Theorems.Thm_RH_FLTRamanujan_Levels_ramanujan_every_level import Theorems.Thm_RH_FLTRamanujan_Levels_ssHeckeMatrixC_balance import Theorems.Thm_RH_FLTRamanujan_Levels_rh_of_flt_sites import Theorems.Thm_RH_FLTRamanujan_Levels_ssHeckeMatrixC_nonneg import Theorems.Thm_RH_FLTRamanujan_Levels_rh_of_flt_sites_vitali import Theorems.Thm_RH_FLTRamanujan_Levels_flt_site_sq_le_four import Definitions.Def_U64_AlgebraicCurve_Divisor_correspondence_single import Definitions.Def_U64_ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof import Definitions.Def_U64_ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces import Definitions.Def_U64_Def_ModularCurve_PlaceWidthChar import Theorems.Thm_ModularCurve_jWidthChar_of_ne import Theorems.Thm_ModularCurve_jWidthChar_map import Theorems.Thm_ModularCurve_placeWidthChar_eq_div import Theorems.Thm_ModularCurve_jWidthChar_three_of_ne_zero import Theorems.Thm_ModularCurve_placeWidthChar_of_five_le import Theorems.Thm_ModularCurve_jWidthChar_two_of_ne_zero import Theorems.Thm_ModularCurve_jWidthChar_pos import Theorems.Thm_ModularCurve_jWidthChar_three_of_eq_zero import Theorems.Thm_ModularCurve_jWidthChar_of_five_le import Theorems.Thm_ModularCurve_jWidthChar_two_of_eq_zero import Theorems.Thm_ModularCurve_placeWidthChar_of_placeRamificationJ_eq_zero import Theorems.Thm_ModularCurve_jWidthChar_dvd_twelve import Theorems.Thm_ModularCurve_placeWidthChar_of_ne import Theorems.Thm_ModularCurve_jWidthChar_zero_char import Theorems.Thm_ModularCurve_jWidthChar_eq_or import Definitions.Def_U64_ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime import Definitions.Def_U64_ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime import Theorems.Thm_RHIntake_BrandtRamanujan_brandt_ramanujan_of_flt import Theorems.Thm_RHIntake_BrandtRamanujan_eigen_reindex import Theorems.Thm_RHIntake_BrandtRamanujan_weil_jZero_of_flt import Definitions.Def_U64_ModularCurve_heckeBetaCIntegral_unconditional import Definitions.Def_U64_ModularCurve_heckeAlphaCIntegral_unconditional import Definitions.Def_U64_ModularCurve_kroneckerCongruence import Definitions.Def_U64_ModularCurve_ssPlaces_finite import Definitions.Def_U64_ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat import Definitions.Def_U64_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed import Definitions.Def_U64_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure import Definitions.Def_U64_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull import Definitions.Def_U64_ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd import Definitions.Def_U64_ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero import Definitions.Def_U64_ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt import Definitions.Def_U64_ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt import Definitions.Def_U64_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar import Definitions.Def_U64_ModularCurve_frobeniusQuadratic_JZero import Definitions.Def_U64_ModularCurve_heckeOperatorsCommuteBar import Definitions.Def_U64_ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC import Definitions.Def_U64_CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring import Definitions.Def_U64_WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder import Definitions.Def_U64_RamanujanOfToric import Theorems.Thm_RHIntake_BrandtRamanujan_aeval_eq_zero_of_eigen import Theorems.Thm_RHIntake_BrandtRamanujan_aeval_normPoly import Theorems.Thm_RHIntake_BrandtRamanujan_norm_le_of_aeval_normPoly_eq_zero import Theorems.Thm_RHIntake_BrandtRamanujan_aeval_mul_sub_eq_zero import Theorems.Thm_RHIntake_BrandtRamanujan_norm_eq_sqrt_of_mul import Theorems.Thm_RHIntake_BrandtRamanujan_eq_conj_iff_norm_eq_sqrt import Theorems.Thm_RHIntake_BrandtRamanujan_eval₂_normPoly import Theorems.Thm_RHIntake_BrandtRamanujan_pow_eq_ac import Theorems.Thm_RHIntake_BrandtRamanujan_aeval_apply_eq_sum import Theorems.Thm_RHIntake_BrandtRamanujan_ramanujan_of_toric import Theorems.Thm_RHIntake_BrandtRamanujan_aeval_intertwine import Theorems.Thm_RHIntake_BrandtRamanujan_dvd_of_forall_hom import Theorems.Thm_RHIntake_BrandtRamanujan_aeval_normPoly_of_commute import Theorems.Thm_RHIntake_BrandtRamanujan_eq_zero_of_forall_pow_dvd import Theorems.Thm_RHIntake_BrandtRamanujan_aeval_normPoly_eq_zero_of_torsion import Theorems.Thm_RHIntake_BrandtRamanujan_aeval_eq_of_eqOn_torsion import Theorems.Thm_RHIntake_BrandtRamanujan_aeval_eq_normA_normC import Theorems.Thm_RHIntake_BrandtRamanujan_aeval_eq_zero_on_lattice import Theorems.Thm_RHIntake_BrandtRamanujan_inv_eq_conj_iff_norm_eq_one import Definitions.Def_U64_RamanujanFromWeil import Theorems.Thm_RH_FLTRamanujan_commute_of_es import Theorems.Thm_RH_FLTRamanujan_ramanujan_of_eichlerShimura_weil import Theorems.Thm_RH_FLTRamanujan_realPoly_root import Theorems.Thm_RH_FLTRamanujan_aeval_map_int import Theorems.Thm_RH_FLTRamanujan_real_kill_of_int_kill import Theorems.Thm_RH_FLTRamanujan_repr_pow_apply import Theorems.Thm_RH_FLTRamanujan_ramanujan_of_weil import Theorems.Thm_RH_FLTRamanujan_commute_aeval import Theorems.Thm_RH_FLTRamanujan_familyOf_ramanujan import Theorems.Thm_RH_FLTRamanujan_aeval_toEuclideanLin_apply import Theorems.Thm_RH_FLTRamanujan_realPoly_aeval_eq_zero import Theorems.Thm_RH_FLTRamanujan_familyOf_kill import Theorems.Thm_RH_FLTRamanujan_ramanujan_of_aeval import Theorems.Thm_RH_FLTRamanujan_conj_pow_eq import Theorems.Thm_RH_FLTRamanujan_exists_hom_ne_zero import Theorems.Thm_RH_FLTRamanujan_norm_sq_le_of_aeval_eq_zero import Theorems.Thm_RH_FLTRamanujan_conj_aeval_eq import Theorems.Thm_RH_FLTRamanujan_pow_toEuclideanLin_apply import Theorems.Thm_RH_FLTRamanujan_repr_aeval_apply import Definitions.Def_U64_LatticeClasses import Theorems.Thm_YangMills_Walk_sqLoss_step_le import Theorems.Thm_YangMills_sum_sq_diag import Theorems.Thm_YangMills_level167_three_sqLoss import Theorems.Thm_YangMills_level167_two_sqLoss import Theorems.Thm_YangMills_cert167N3_pos import Theorems.Thm_YangMills_HalfStepFamily_ramanujan_of_certificate import Theorems.Thm_YangMills_Walk_loss_add_const import Theorems.Thm_YangMills_Walk_wsum_add_const import Theorems.Thm_YangMills_HalfStepFamily_r_sq import Theorems.Thm_YangMills_Walk_dissipation_ge import Theorems.Thm_YangMills_level11_three_sqLoss import Theorems.Thm_YangMills_HalfStepFamily_kappa_le_one import Theorems.Thm_YangMills_Walk_ip_sq_le import Theorems.Thm_YangMills_Walk_gap_form_of_sq import Theorems.Thm_YangMills_level167_two_dissipation import Theorems.Thm_YangMills_level11_three_ramanujan import Theorems.Thm_YangMills_HalfStepFamily_kappa_nonneg import Theorems.Thm_YangMills_cert167a3_nonneg import Theorems.Thm_YangMills_sum_sq_linear import Theorems.Thm_YangMills_Walk_sqLoss_iterate_le import Theorems.Thm_YangMills_level167_three_ramanujan import Theorems.Thm_YangMills_HalfStepFamily_contracts import Theorems.Thm_YangMills_cert167a_nonneg import Theorems.Thm_YangMills_Walk_ip_self_nonneg import Theorems.Thm_YangMills_cert167N_pos import Theorems.Thm_YangMills_level167_two_ramanujan import Theorems.Thm_YangMills_Walk_ip_step_left import Theorems.Thm_YangMills_HalfStepFamily_sqLoss_step_le import Theorems.Thm_YangMills_HalfStepFamily_poincare import Theorems.Thm_YangMills_HalfStepFamily_sqLoss_iterate_le import Theorems.Thm_YangMills_HalfStepFamily_dissipation_ge import Theorems.Thm_YangMills_cert167_three_entry import Theorems.Thm_YangMills_HalfStepFamily_one_sub_r import Theorems.Thm_YangMills_sq_linear import Theorems.Thm_YangMills_level11_two_ramanujan import Theorems.Thm_YangMills_level167_three_dissipation import Theorems.Thm_YangMills_oneClass_ramanujan import Theorems.Thm_YangMills_level11_two_sqLoss import Theorems.Thm_YangMills_HalfStepFamily_r_nonneg import Theorems.Thm_YangMills_qf_comb import Theorems.Thm_YangMills_Walk_poincare import Theorems.Thm_YangMills_Walk_ip_add_const import Theorems.Thm_YangMills_cert167_entry import Theorems.Thm_YangMills_Walk_wsum_step import Theorems.Thm_YangMills_Walk_sqLoss_add_const import Theorems.Thm_YangMills_Walk_total_pos import Theorems.Thm_YangMills_Walk_step_add_const import Definitions.Def_U64_WalkEntropy import Theorems.Thm_YangMills_Walk_hasDerivAt_R import Theorems.Thm_YangMills_Walk_dissipation_nonneg import Theorems.Thm_YangMills_Walk_sum_c_col import Theorems.Thm_YangMills_Walk_sum_c_row import Theorems.Thm_YangMills_Walk_c_nonneg import Theorems.Thm_YangMills_Walk_log_sub_log_sq_le import Theorems.Thm_YangMills_Walk_loss_nonneg import Theorems.Thm_YangMills_Walk_loss_log_le_dissipation import Theorems.Thm_YangMills_Walk_sum_rate_eq_dissipation import Theorems.Thm_YangMills_Walk_c_symm import Theorems.Thm_YangMills_Walk_R_step_le import Theorems.Thm_YangMills_Walk_loss_eq
+
+/-!
+# ThetaEveryLevel: the theta lift's coefficient bound at every level
+
+The door that applies `RH.ThetaLifts.ramanujan_iff_theta` to the record's every-level bound. For every odd prime level `p`
+and every Hecke prime `ℓ ≠ p`, the supersingular places mod `p` carry a `YangMills.HalfStepFamily` at `ℓ` (counts FLT's
+supersingular Hecke matrix transposed, masses `1/w`). Its theta lift satisfies `θ_ℓ(Bu, u) ≤ 4ℓ θ₁(u, u)` on mass-zero `u`.
+The twenty FLT statements of `RH.FLTRamanujan.Levels.ramanujan_every_level` are the hypotheses. On the proof path: the levels'
+side of the theta lift at every level, the input the pencil doors (`fltPencil_nonneg`, `rh_of_flt_deficit_limit`) take.
+-/
+
+set_option autoImplicit false
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 1600000
+
+noncomputable section
+
+namespace RH.ThetaLifts
+
+open ModularCurve CerednikDrinfeld Polynomial RHIntake.FLTInputs
+open scoped Matrix
+
+/-- **The theta lift's coefficient bound at every level**, from the FLT statements. -/
+theorem theta_bound_every_level
+    (hToric : ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC)
+    (hComm : ModularCurve_heckeOperatorsCommuteBar)
+    (hES : ModularCurve_frobeniusQuadratic_JZero)
+    (hSMul : ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar)
+    (hWeil : ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.{0})
+    (hRedSmul : ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt)
+    (hRedInj : ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero)
+    (hRedIn : ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd)
+    (hField : ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull)
+    (hFrob : ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure)
+    (hAlgCl : ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.{0})
+    (hKr : ModularCurve_kroneckerCongruence)
+    (hα : ModularCurve_heckeAlphaCIntegral_unconditional.{0})
+    (hβ : ModularCurve_heckeBetaCIntegral_unconditional.{0})
+    (hCorr : AlgebraicCurve_Divisor_correspondence_single.{0, 0, 0})
+    (hWcomm : ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime.{0})
+    (hWexch : ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime.{0})
+    (hWpos : ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces.{0})
+    (hPD : ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof.{0})
+    (p : ℕ) (hp : p.Prime) (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
+    [DecidableEq (IsLocalRing.ResidueField A)]
+    [Fintype ↥(ssPlaces p 1 (IsLocalRing.ResidueField A))]
+    [DecidableEq ↥(ssPlaces p 1 (IsLocalRing.ResidueField A))]
+    (ℓ : Nat.Primes) (hℓp : (ℓ : ℕ) ≠ p) [NeZero (ℓ : ℕ)]
+    (hαc : (heckeAlphaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral)
+    (hβc : (heckeBetaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral) :
+    ∃ F : YangMills.HalfStepFamily ↥(ssPlaces p 1 (IsLocalRing.ResidueField A)),
+      F.q = ℓ ∧ (∀ i j, (F.count i j : ℤ) = ssHeckeMatrixC p (IsLocalRing.ResidueField A) 1 ℓ hαc hβc j i) ∧
+      (∀ i, F.mass i = 1 / (placeWidthChar p 1 i.1 : ℝ)) ∧
+      ∀ u, (∑ i, F.mass i * u i = 0) → thetaCoeff F (hecke F u) u ≤ 4 * (F.q : ℝ) * normCoeff F u u := by
+  obtain ⟨F, hq, hc, hm, hR⟩ := RH.FLTRamanujan.Levels.ramanujan_every_level hToric hComm hES hSMul hWeil hRedSmul hRedInj
+    hRedIn hField hFrob hAlgCl hKr hα hβ hCorr hWcomm hWexch hWpos hPD p hp A hA ℓ hℓp hαc hβc
+  exact ⟨F, hq, hc, hm, (ramanujan_iff_theta F).1 hR⟩
+
+end RH.ThetaLifts
+
+end
+
+#print axioms RH.ThetaLifts.theta_bound_every_level

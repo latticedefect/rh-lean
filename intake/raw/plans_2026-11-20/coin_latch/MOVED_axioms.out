@@ -1,0 +1,6 @@
+'RH.CoinLatch.coin_pays_iff_ramanujanAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinLatch.ramanujanAt_of_flips_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinLatch.zetaDeficit_nonneg_of_coin_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinLatch.coin_pays_of_deficit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinPays.coin_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinPays.ramanujanAt' depends on axioms: [propext, Classical.choice, Quot.sound]
