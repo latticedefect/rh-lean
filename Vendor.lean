@@ -3379,6 +3379,7 @@ import Vendor.Whole.Dec14.FreyStitch.SpinCircle
 import Vendor.Whole.Dec14.FreyStitch.TateModule
 import Vendor.Whole.Dec14.FrobeniusCouplings.FrobeniusCouplings
 import Vendor.Whole.Dec14.GapSurvival.GapSurvival
+import Vendor.Whole.Dec14.GaussianShtuka.GaussianShtuka
 import Vendor.Whole.Dec14.HeckeAngleLaw.HeckeAngleLaw
 import Vendor.Whole.Dec14.HeckeGauge.HeckeGauge
 import Vendor.Whole.Dec14.HeckeLeeYang.HeckeLeeYang
