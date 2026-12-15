@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The shtuka in 3D: a best guess</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#05070f; --panel:rgba(11,15,30,.78); --ink:#ebe7dc; --muted:#9aa1b7; --faint:#5f6784; --line:rgba(120,140,200,.18);
+  --accent:#a9c0ff;
+  --photon:#c8902a; --photon-hi:#f2c46c;
+  --matter:#20a4c4; --matter-hi:#86e1f2;
+  --gap:#e0508a; --gap-hi:#ff9fc3;
+  --leech:#8f76f0; --leech-hi:#c8baff;
+  --ok:#8fe3a8; --bad:#ff7a7a;
+  --serif:"Iowan Old Style","Charter","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:13px/1.5 var(--sans);font-variant-numeric:lining-nums tabular-nums}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:11px;color:#c9d3f0;overflow-wrap:anywhere}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block}
+#labels{position:fixed;inset:0;pointer-events:none}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+#title{left:16px;top:14px;width:268px;padding:11px 13px 10px}
+#title h1{margin:0;font:600 18px/1.2 var(--serif);letter-spacing:.2px}
+#title .sub{margin-top:5px;color:var(--muted);font-size:12px}
+#title .badge{display:inline-block;margin-top:7px;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,159,195,.45);
+  color:var(--gap-hi);font-size:11px;letter-spacing:.3px}
+#title .home{display:block;margin-bottom:6px;font-size:11.5px;color:var(--muted)}
+#controls{left:16px;top:152px;width:268px;padding:9px 13px 11px;max-height:calc(100vh - 222px);overflow:auto}
+#controls h2,#side h2{margin:10px 0 6px;font:600 10.5px/1 var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--faint)}
+#controls h2:first-child{margin-top:2px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:12px var(--sans);color:var(--ink);background:rgba(40,52,92,.55);border:1px solid rgba(140,160,220,.22);
+  border-radius:8px;padding:5px 9px;cursor:pointer}
+button:hover{border-color:rgba(169,192,255,.6)}
+button.on{background:rgba(242,196,108,.16);border-color:rgba(242,196,108,.7);color:var(--photon-hi)}
+.custom{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--muted)}
+.custom input{width:72px;font:12px var(--mono);color:var(--ink);background:rgba(10,14,28,.8);border:1px solid rgba(140,160,220,.25);
+  border-radius:6px;padding:4px 6px}
+#custommsg{min-height:16px;margin-top:4px;font-size:11.5px;color:var(--gap-hi)}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;color:#d6d9e6}
+.toggles input{accent-color:#f2c46c}
+.slider{display:flex;align-items:center;gap:8px;color:#d6d9e6}
+.slider input{flex:1;accent-color:#86e1f2}
+#curve{margin-top:8px;padding:7px 9px;border-radius:8px;background:rgba(6,9,20,.55);border:1px solid var(--line);font-size:11.5px;color:#cfd4e6}
+#curve b{color:var(--ink);font-weight:600}
+#side{right:16px;top:14px;width:296px;max-height:calc(100vh - 84px);overflow:auto;padding:11px 14px 11px;font-size:12.5px}
+#cap h3{margin:0 0 4px;font:600 16px/1.25 var(--serif)}
+#cap .kind{display:inline-block;margin-bottom:6px;padding:1px 7px;border-radius:99px;font-size:10.5px;letter-spacing:.4px;border:1px solid}
+#cap .kind.proved{color:var(--ok);border-color:rgba(143,227,168,.45)}
+#cap .kind.open{color:var(--gap-hi);border-color:rgba(255,159,195,.45)}
+#cap .kind.cited{color:var(--leech-hi);border-color:rgba(200,186,255,.45)}
+#cap .kind.guess{color:var(--photon-hi);border-color:rgba(242,196,108,.45)}
+#cap p{margin:0 0 7px;color:#d8dcea}
+#cap .lean{margin-top:4px;padding:6px 8px;border-radius:8px;background:rgba(6,9,20,.6);border:1px solid var(--line)}
+#cap .lean div{margin:1px 0}
+#cap .note{color:var(--muted);font-size:12px}
+#cap .pin{float:right;font-size:10.5px;color:var(--faint)}
+.legend{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:5px 9px;align-items:center;font-size:12px;color:#cfd4e6}
+.sw{width:30px;height:0;border-top:2px solid}
+.sw.solid{border-color:#e9f3ff}
+.sw.dash{border-top:2px dashed rgba(233,243,255,.55)}
+.dot{width:11px;height:11px;border-radius:50%;margin-left:9px;box-shadow:0 0 8px currentColor}
+#status{left:16px;right:16px;bottom:10px;padding:7px 12px;font-size:11.5px;color:#cfd4e6;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+#status .ok{color:var(--ok);font-weight:600}
+#status .fail{color:var(--bad);font-weight:700}
+#status .h{color:var(--faint);letter-spacing:1.2px;text-transform:uppercase;font-size:10px}
+#tip{position:fixed;z-index:30;pointer-events:none;max-width:300px;padding:7px 10px;border-radius:9px;background:rgba(8,11,24,.92);
+  border:1px solid rgba(169,192,255,.3);font-size:12px;color:#e6e9f4;display:none;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#tip b{font-weight:600}
+#tip .t2{color:var(--muted);font-size:11.5px}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font:14px var(--serif);letter-spacing:.5px;pointer-events:none}
+body.bare #controls,body.bare #side,body.bare #status{display:none}
+body.bare #title{opacity:.55}
+.lbl{font:11px/1.1 var(--sans);color:rgba(214,220,238,.78);text-shadow:0 0 6px #000,0 0 2px #000;white-space:nowrap;pointer-events:none;user-select:none}
+.lbl.prime{font-size:10.5px;color:rgba(190,215,235,.7)}
+.lbl.leg{color:#ffb3d1;font-weight:600;font-size:12px}
+.lbl.leg2{color:rgba(255,179,209,.6);font-weight:600;font-size:11.5px}
+.lbl.big{font:600 13px/1.2 var(--serif);color:#f3ecd9}
+.lbl.inf{font:600 20px/1 var(--serif);color:#ffe2a0}
+.lbl.node{font-size:10.5px;color:rgba(170,230,245,.8)}
+.lbl.leech{font:600 12px/1.1 var(--serif);color:#d8ccff}
+.lbl.gap{font:600 11.5px/1.2 var(--sans);color:#ffb3d1}
+.lbl.gold{color:#f6d48a}
+.lbl.small{font-size:10px;color:rgba(200,206,226,.62)}
+.lbl.pair{font:10.5px var(--mono);color:#ffe7b0}
+.lbl.pairn{font:10.5px var(--mono);color:#ddd2ff}
+.lbl.open{color:rgba(255,179,209,.72);font-size:10.5px}
+.lbl.wrap{white-space:normal;width:200px;text-align:right;line-height:1.3}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+<div id="loading">Loading three.js</div>
+
+<div id="title" class="panel">
+  <a class="home" href="index.html">&larr; the viewer</a>
+  <h1>The shtuka over &#8474;, in 3D</h1>
+  <div class="sub">The record's candidate absolute shtuka, drawn from what the rh-lean tree proves on 14 December 2026.</div>
+  <span class="badge">best guess, not a theorem</span> <button id="hide" title="Hide or show the panels (H)" style="float:right;margin-top:5px;padding:2px 8px;font-size:11px">Hide panels</button>
+</div>
+
+<div id="controls" class="panel">
+  <h2>abc triple, a + b = c</h2>
+  <div class="btns" id="presets"></div>
+  <div class="custom">a <input id="ca" type="number" min="1" step="1" value="2"> b <input id="cb" type="number" min="1" step="1" value="25"> <button id="cgo">Use</button></div>
+  <div id="custommsg"></div>
+  <div id="curve"></div>
+  <h2>Show</h2>
+  <div class="toggles">
+    <label><input type="checkbox" id="tConst" checked> Constellation</label>
+    <label><input type="checkbox" id="tLegs" checked> Legs</label>
+    <label><input type="checkbox" id="tPairs" checked> Frobenius pairs</label>
+    <label><input type="checkbox" id="tBars" checked> Degree bars</label>
+    <label><input type="checkbox" id="tOrn" checked> Ornaments</label>
+    <label><input type="checkbox" id="tLabels" checked> Labels</label>
+  </div>
+  <h2>Primes on the base</h2>
+  <div class="slider"><input type="range" id="nprimes" min="8" max="40" value="25"><span id="nprimesv"></span></div>
+  <h2>View</h2>
+  <div class="btns" id="views">
+    <button data-v="overview">Overview</button>
+    <button data-v="pinch">Pinched fibre</button>
+    <button data-v="const">Constellation</button>
+    <button data-v="horn">Down the horn</button>
+    <button id="rot" class="on">Rotating</button>
+  </div>
+</div>
+
+<div id="side" class="panel">
+  <div id="cap"></div>
+  <div class="legend">
+    <span class="sw solid"></span><span>solid, bright: proved in the tree</span>
+    <span class="sw dash"></span><span>dashed or faint: an input, a citation, or open</span>
+    <span class="dot" style="color:#5fd6ee;background:#5fd6ee"></span><span>good prime: smooth torus, Frobenius pair on the circle |&alpha;| = &radic;p</span>
+    <span class="dot" style="color:#ff7fb0;background:#ff7fb0"></span><span>leg (prime of abc): the torus pinches to a node</span>
+    <span class="dot" style="color:#f2c46c;background:#f2c46c"></span><span>split node, &epsilon; = +1; the photon; proved threads</span>
+    <span class="dot" style="color:#b9a6ff;background:#b9a6ff"></span><span>non-split node, &epsilon; = &minus;1; the Leech lattice</span>
+    <span class="dot" style="color:#ff5c9a;background:#ff5c9a"></span><span>the mass gap at 2</span>
+  </div>
+</div>
+
+<div id="status" class="panel"><span class="h">Self-check</span><span>running</span></div>
+<div id="tip"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+/* ======================================================================================
+   DATA FROM THE TREE (each block names its file)
+   ====================================================================================== */
+
+// RH.ShtukaThree.nbr24TwoL, Vendor/Whole/Dec14/ShtukaThree/ShtukaThree.lean l.73.
+// Row i, column j: Kneser 2-neighbours of class i isometric to class j (Chenevier and Lannes, cited data).
+const NBR24 = [
+  [21253, 1470942, 0, 4194304, 2704156, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [135, 48960, 12870, 0, 491400, 1966080, 1921920, 2211840, 1737450, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 54675, 43605, 0, 0, 0, 5832000, 0, 2460375, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [25, 0, 0, 65780, 0, 1081575, 0, 2042975, 0, 5200300, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [1, 1980, 0, 0, 68558, 0, 243936, 901120, 980100, 2097152, 3244032, 0, 0, 853776, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 153, 0, 1296, 0, 77022, 43758, 192780, 0, 616896, 2951676, 0, 2756754, 0, 1750320, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 126, 90, 0, 3969, 36864, 128808, 51840, 357210, 0, 2774016, 395136, 2322432, 1666980, 0, 653184, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 18, 0, 256, 1820, 20160, 6435, 80628, 115830, 465920, 1035216, 0, 3395392, 0, 1647360, 1621620, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 3, 1, 0, 420, 0, 9408, 24576, 112959, 0, 688128, 0, 1376256, 658560, 1048576, 4128768, 0, 0, 343000, 0, 0, 0, 0, 0],
+  [0, 0, 0, 26, 169, 2574, 0, 18590, 0, 167388, 267696, 0, 1492777, 0, 1840410, 1656369, 2944656, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 27, 1272, 1419, 4266, 13365, 27648, 280296, 19404, 795960, 174636, 506880, 3576474, 1824768, 1164240, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 4374, 0, 0, 0, 419904, 86616, 0, 531441, 0, 5668704, 0, 1679616, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 90, 90, 1060, 2025, 11680, 60300, 0, 328990, 44100, 446400, 1655640, 2188800, 3016440, 0, 635040, 0, 0, 0, 0],
+  [0, 0, 0, 0, 3, 0, 360, 0, 5400, 0, 73728, 10368, 245760, 197620, 0, 2557440, 1048576, 3686400, 405000, 0, 160000, 0, 0, 0],
+  [0, 0, 0, 0, 0, 27, 0, 243, 729, 6804, 18144, 0, 210924, 0, 281556, 918540, 2286144, 2667168, 0, 2000376, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 1, 20, 240, 512, 10704, 784, 65408, 18130, 76800, 891828, 974848, 3104640, 122500, 2634240, 490000, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 294, 1764, 0, 27930, 2401, 61740, 314874, 884296, 2355381, 0, 3241350, 1500625, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 180, 12, 6156, 1350, 11520, 160380, 376704, 1665828, 50625, 3110400, 2767500, 240000, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 45, 0, 0, 0, 0, 6480, 0, 276480, 0, 2211840, 172098, 2359296, 3317760, 0, 46656, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 375, 0, 2500, 39375, 150000, 900000, 15625, 2532780, 3750000, 1000000, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 3024, 28672, 330624, 9072, 1548288, 4043560, 2322432, 104976, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40095, 0, 577368, 3247695, 3994056, 531441, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1771, 0, 1457280, 5275648, 1651860, 4096],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8292375, 98280]];
+
+// RH.Rank24Ladder.niemeier, Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean (root components, glue orders
+// of Conway and Sloane Table 16.1, as cited there). Same order as the table.
+const rep = (c, n) => Array.from({length: n}, () => c);
+const NIEMEIER = [
+  [[['D',24]], 1n], [[['D',16],['E',8]], 1n], [[['E',8],['E',8],['E',8]], 6n], [[['A',24]], 2n],
+  [[['D',12],['D',12]], 2n], [[['A',17],['E',7]], 2n], [[['D',10],['E',7],['E',7]], 2n], [[['A',15],['D',9]], 2n],
+  [[['D',8],['D',8],['D',8]], 6n], [[['A',12],['A',12]], 4n], [[['A',11],['D',7],['E',6]], 2n],
+  [[['E',6],['E',6],['E',6],['E',6]], 48n], [[['A',9],['A',9],['D',6]], 4n], [[['D',6],['D',6],['D',6],['D',6]], 24n],
+  [[['A',8],['A',8],['A',8]], 12n], [[['A',7],['A',7],['D',5],['D',5]], 8n], [[['A',6],['A',6],['A',6],['A',6]], 24n],
+  [[['A',5],['A',5],['A',5],['A',5],['D',4]], 48n], [rep(['D',4],6), 2160n], [rep(['A',4],6), 240n],
+  [rep(['A',3],8), 2688n], [rep(['A',2],12), 190080n], [rep(['A',1],24), 244823040n], [[], 8315553613086720000n]];
+
+// RH.ShtukaMassLaw.nebeVenkovT2, Vendor/Whole/Dec14/ShtukaMassLaw/ShtukaMassLaw.lean l.575 (cited list, proved in
+// RH.ShtukaThree.charpoly_two to be the whole spectrum of the table).
+const NV_T2 = [8390655, 4192830, 2098332, 1049832, 533160, 519120, 268560, 244800, 145152, 126000, 99792, 91152, 89640,
+  69552, 51552, 45792, 35640, 21600, 17280, 5040, -7920, -16128, -48528, -98280];
+
+// RH.GluedGenus.nbr16Two, Definitions/Def_U64_GluedGenus.lean l.347: rows and columns (E8 + E8, D16+).
+const NBR16 = [[14670, 18225], [12870, 20025]];
+
+// Presets: the first four triples of the frey_collapse receipt (intake/raw/plans_2026-12-14/frey_collapse/NOTES.md).
+const PRESETS = [
+  {a: 1, b: 8,    label: '1 + 8 = 9'},
+  {a: 5, b: 27,   label: '5 + 27 = 32'},
+  {a: 3, b: 125,  label: '3 + 125 = 128'},
+  {a: 1, b: 4374, label: '1 + 2·3⁷ = 5⁴·7'}];
+
+// RH.DeltaStep.extremal_kissing (DeltaStep NOTES, section 7 and 8).
+const KISSING = [[1, '196560'], [2, '52416000'], [3, '6218175600']];
+
+/* ======================================================================================
+   ARITHMETIC (computed in the page)
+   ====================================================================================== */
+
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sub = n => String(n).split('').map(d => SUB[+d] ?? d).join('');
+const sup = n => String(n).split('').map(d => SUP[+d] ?? d).join('');
+const MINUS = '−';
+const sgn = n => (n < 0 ? MINUS + Math.abs(n) : (n > 0 ? '+' + n : '0'));
+const num = n => (n < 0 ? MINUS + Math.abs(n) : String(n));
+
+function photonCount(n, p) { // RH.ShtukaFamily.photonCount: sum_{j < n-1} p^j + p^(n/2 - 1)
+  let s = 0n; const P = BigInt(p);
+  for (let j = 0; j < n - 1; j++) s += P ** BigInt(j);
+  return s + P ** BigInt(Math.floor(n / 2) - 1);
+}
+function fact(n) { let f = 1n; for (let i = 2n; i <= BigInt(n); i++) f *= i; return f; }
+function weyl([t, n]) { // RH.Rank24Ladder.RootComp.weyl
+  if (t === 'A') return fact(n + 1);
+  if (t === 'D') return 2n ** BigInt(n - 1) * fact(n);
+  return {6: 51840n, 7: 2903040n, 8: 696729600n}[n];
+}
+function rootsOf([t, n]) { // RH.Rank24Ladder.RootComp.roots
+  if (t === 'A') return n * (n + 1);
+  if (t === 'D') return 2 * n * (n - 1);
+  return {6: 72, 7: 126, 8: 240}[n];
+}
+function nameOf(comps) {
+  if (!comps.length) return 'Λ';
+  let out = '', i = 0;
+  while (i < comps.length) {
+    let j = i; while (j < comps.length && comps[j][0] === comps[i][0] && comps[j][1] === comps[i][1]) j++;
+    out += comps[i][0] + sub(comps[i][1]) + (j - i > 1 ? sup(j - i) : '');
+    i = j;
+  }
+  return out;
+}
+const CLASSES = NIEMEIER.map(([comps, glue], i) => ({
+  i, comps, glue,
+  name: nameOf(comps),
+  roots: comps.reduce((s, c) => s + rootsOf(c), 0),
+  aut: comps.reduce((s, c) => s * weyl(c), 1n) * glue,
+}));
+
+function gcd(a, b) { while (b) [a, b] = [b, a % b]; return a; }
+function factor(n) { const f = new Map(); let d = 2;
+  while (d * d <= n) { while (n % d === 0) { f.set(d, (f.get(d) || 0) + 1); n /= d; } d += d === 2 ? 1 : 2; }
+  if (n > 1) f.set(n, (f.get(n) || 0) + 1); return f; }
+function primesUpTo(n) { const s = new Uint8Array(n + 1), out = [];
+  for (let i = 2; i <= n; i++) { if (!s[i]) { out.push(i); for (let j = i * i; j <= n; j += i) s[j] = 1; } } return out; }
+const PRIMES = primesUpTo(2000);
+const mulmod = (a, b, m) => (m < 94906265 ? (a * b) % m : Number((BigInt(a) * BigInt(b)) % BigInt(m)));
+function powmod(b, e, m) { let r = 1; b %= m; while (e > 0) { if (e & 1) r = mulmod(r, b, m); b = mulmod(b, b, m); e = Math.floor(e / 2); } return r; }
+function legendre(n, p) { n %= p; if (n < 0) n += p; if (n === 0) return 0; return powmod(n, (p - 1) / 2, p) === 1 ? 1 : -1; }
+// #W(F_p) of y^2 = x(x - a)(x + b), projective, the point at infinity included, singular points included.
+function countPoints(a, b, p) {
+  const am = ((a % p) + p) % p, bm = ((b % p) + p) % p;
+  const sq = new Uint8Array(p); for (let y = 0; y < p; y++) sq[mulmod(y, y, p)] = 1;
+  let n = 1;
+  for (let x = 0; x < p; x++) {
+    const f = mulmod(mulmod(x, (x - am + p) % p, p), (x + bm) % p, p);
+    n += f === 0 ? 1 : (sq[f] ? 2 : 0);
+  }
+  return n;
+}
+
+function analyse(a, b) {
+  const c = a + b;
+  const fa = factor(a), fb = factor(b), fc = factor(c);
+  const v = new Map();
+  for (const f of [fa, fb, fc]) for (const [p, e] of f) v.set(p, (v.get(p) || 0) + e);
+  const legs = [...v.keys()].sort((x, y) => x - y);
+  const vDelta = p => 2 * (v.get(p) || 0) + (p === 2 ? 4 : 0);   // Delta = 16 (abc)^2
+  const logDelta = Math.log(16) + 2 * (Math.log(a) + Math.log(b) + Math.log(c));
+  const A = BigInt(a), B = BigInt(b), C = BigInt(c);
+  const Delta = 16n * (A * B * C) ** 2n;
+  const info = new Map();
+  const infoAt = p => {
+    if (info.has(p)) return info.get(p);
+    let r;
+    if (p === 2) r = {kind: 'two', p, v: vDelta(2)};
+    else if (v.has(p)) {
+      const which = a % p === 0 ? 'a' : (b % p === 0 ? 'b' : 'c');
+      const cNode = which === 'a' ? b : (which === 'b' ? -a : a);     // RH.FreyCollapse.freyC, casewise
+      const eps = legendre(cNode, p);
+      const W = p <= 20000 ? countPoints(a, b, p) : null;
+      r = {kind: 'bad', p, which, cNode, cmod: ((cNode % p) + p) % p, eps, W, apNode: W === null ? null : p + 1 - W, v: vDelta(p)};
+    } else {
+      const N = countPoints(a, b, p);
+      const ap = p + 1 - N;
+      const cosT = ap / (2 * Math.sqrt(p));
+      r = {kind: 'good', p, N, ap, cosT, theta: Math.acos(Math.max(-1, Math.min(1, cosT)))};
+    }
+    info.set(p, r); return r;
+  };
+  return {a, b, c, legs, v, vDelta, logDelta, Delta, infoAt};
+}
+
+/* ======================================================================================
+   SCENE
+   ====================================================================================== */
+
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({antialias: true, powerPreference: 'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+stage.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer({element: document.getElementById('labels')});
+labelRenderer.setSize(window.innerWidth, window.innerHeight);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x04060d);
+scene.fog = new THREE.FogExp2(0x04060d, 0.0085);
+
+const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.05, 600);
+const HOME = {pos: new THREE.Vector3(-4.6, 12.4, 44.0), tgt: new THREE.Vector3(0.2, 4.0, -0.6)};
+camera.position.copy(HOME.pos);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(HOME.tgt);
+controls.enableDamping = true; controls.dampingFactor = 0.06;
+controls.autoRotate = true; controls.autoRotateSpeed = 0.45;
+controls.minDistance = 2; controls.maxDistance = 90;
+controls.addEventListener('start', () => setRotate(false));
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.62, 0.5, 0.3);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+scene.add(new THREE.AmbientLight(0x6070a0, 0.35));
+const key = new THREE.DirectionalLight(0xffe6c0, 1.2); key.position.set(-8, 14, 12); scene.add(key);
+const rim = new THREE.DirectionalLight(0x7fb8ff, 0.8); rim.position.set(12, 6, -14); scene.add(rim);
+
+/* ---------- textures and small helpers ---------- */
+function glowTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.18, 'rgba(255,255,255,.75)');
+  r.addColorStop(0.42, 'rgba(255,255,255,.18)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const GLOW = glowTexture();
+function glowSprite(color, scale, opacity = 1) {
+  const m = new THREE.SpriteMaterial({map: GLOW, color: new THREE.Color(color), transparent: true, opacity,
+    blending: THREE.AdditiveBlending, depthWrite: false});
+  const s = new THREE.Sprite(m); s.scale.setScalar(scale); return s;
+}
+function basic(color, opacity = 1, additive = true) {
+  return new THREE.MeshBasicMaterial({color: new THREE.Color(color), transparent: true, opacity,
+    blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: false});
+}
+const labels = [];
+function label(text, cls, parent, pos, opts = {}) {
+  const el = document.createElement('div'); el.className = 'lbl ' + cls; el.textContent = text;
+  const o = new CSS2DObject(el); o.position.copy(pos); parent.add(o);
+  o.userData.group = opts.group || 'misc';
+  if (opts.center) o.center.set(opts.center[0], opts.center[1]);
+  labels.push(o); return o;
+}
+function disposeTree(obj) {
+  obj.traverse(o => {
+    if (o.isCSS2DObject) { if (o.element.parentNode) o.element.parentNode.removeChild(o.element); const k = labels.indexOf(o); if (k >= 0) labels.splice(k, 1); }
+    if (o.geometry) o.geometry.dispose();
+    if (o.material) { if (o.material.dispose) o.material.dispose(); }
+  });
+  if (obj.parent) obj.parent.remove(obj);
+}
+function dashedLine(points, color, opacity, dash = 0.25, gap = 0.18) {
+  const g = new THREE.BufferGeometry().setFromPoints(points);
+  const m = new THREE.LineDashedMaterial({color: new THREE.Color(color), transparent: true, opacity, dashSize: dash, gapSize: gap,
+    blending: THREE.AdditiveBlending, depthWrite: false});
+  const l = new THREE.Line(g, m); l.computeLineDistances(); return l;
+}
+function solidLine(points, color, opacity) {
+  const g = new THREE.BufferGeometry().setFromPoints(points);
+  return new THREE.Line(g, new THREE.LineBasicMaterial({color: new THREE.Color(color), transparent: true, opacity,
+    blending: THREE.AdditiveBlending, depthWrite: false}));
+}
+
+/* ---------- glass shader for the fibres ---------- */
+const GLASS_V = `
+varying vec3 vN; varying vec3 vV;
+void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz);
+  gl_Position = projectionMatrix * mv; }`;
+const GLASS_F = `
+uniform vec3 uColor; uniform vec3 uRim; uniform float uOpacity; uniform float uGlow;
+varying vec3 vN; varying vec3 vV;
+void main(){
+  vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
+  float f = pow(1.0 - abs(dot(n, vV)), 2.4);
+  vec3 L = normalize(vec3(0.35, 0.85, 0.45));
+  float d = max(dot(n, L), 0.0);
+  float s = pow(max(dot(reflect(-L, n), vV), 0.0), 48.0);
+  vec3 col = uColor * (0.10 + 0.55 * d) + uRim * f * uGlow + vec3(1.0, 0.97, 0.92) * s * 0.9;
+  gl_FragColor = vec4(col, clamp(uOpacity * (0.22 + 0.78 * f) + s * 0.6, 0.0, 1.0));
+}`;
+function glassMaterial(color, rimColor, opacity = 0.5, glow = 1.0) {
+  return new THREE.ShaderMaterial({
+    uniforms: {uColor: {value: new THREE.Color(color)}, uRim: {value: new THREE.Color(rimColor)},
+      uOpacity: {value: opacity}, uGlow: {value: glow}},
+    vertexShader: GLASS_V, fragmentShader: GLASS_F, transparent: true, depthWrite: false, side: THREE.DoubleSide});
+}
+
+/* ---------- atmosphere ---------- */
+{
+  const n = 3200, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const u = Math.random() * 2 - 1, t = Math.random() * Math.PI * 2, r = 110 + Math.random() * 160;
+    const s = Math.sqrt(1 - u * u);
+    pos.set([r * s * Math.cos(t), r * u * 0.8 + 10, r * s * Math.sin(t)], i * 3);
+    const w = 0.55 + Math.random() * 0.45, tint = Math.random();
+    col.set([w * (0.75 + 0.25 * tint), w * 0.82, w], i * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const stars = new THREE.Points(g, new THREE.PointsMaterial({size: 0.55, vertexColors: true, transparent: true, opacity: 0.6,
+    depthWrite: false, fog: false}));
+  scene.add(stars);
+  for (const [x, y, z, s, c, o] of [[-40, 30, -90, 120, 0x3a2a7a, 0.30], [50, 10, -110, 140, 0x0f4a63, 0.28], [0, -30, -70, 90, 0x5a1d40, 0.16]]) {
+    const neb = glowSprite(c, s, o); neb.position.set(x, y, z); neb.material.fog = false; scene.add(neb);
+  }
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g2 = c.getContext('2d');
+  const r = g2.createRadialGradient(128, 128, 0, 128, 128, 128);
+  r.addColorStop(0, 'rgba(60,90,170,.55)'); r.addColorStop(0.5, 'rgba(30,40,100,.18)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+  g2.fillStyle = r; g2.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(90, 60), new THREE.MeshBasicMaterial({map: tex, transparent: true,
+    opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending}));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(2, -9.5, -2); scene.add(floor);
+}
+
+/* ======================================================================================
+   THE BASE: the places of Q
+   ====================================================================================== */
+
+const X_INF = -11.3;
+const xOfPrime = p => -8.0 + 4.6 * Math.log(p);
+const spinePoint = x => new THREE.Vector3(x, 0, -0.0105 * (x - 1.5) * (x - 1.5));
+const spineTangent = x => new THREE.Vector3(1, 0, -0.021 * (x - 1.5)).normalize();
+const S = 0.42;                                         // drawing scale: the circle |alpha| = sqrt(p) has radius S sqrt(p)
+const ringR = p => (p <= 400 ? S * Math.sqrt(p) : S * 20 * (1 + 0.25 * Math.log(p / 400)));
+const tubeR = p => { const R = ringR(p); return 0.06 + 0.12 * Math.min(R, 1.2) + 0.02 * Math.max(0, R - 1.2); };
+const PAIR_MAX = 5.4;                                   // beyond this the outer point eps p is drawn off scale
+
+const TEAL = new THREE.Color(0x0e6a8a), TEAL_RIM = new THREE.Color(0x35bfe0);
+const ROSE = new THREE.Color(0xa02a62), ROSE_RIM = new THREE.Color(0xff6fa8);
+const GREY = new THREE.Color(0x5a4a66), GREY_RIM = new THREE.Color(0xc39ab5);
+const WHITE = new THREE.Color(1, 1, 1);
+const C_GOOD = new THREE.Color(0xe8fbff), C_SPLIT = new THREE.Color(0xf2c46c), C_NON = new THREE.Color(0xb9a6ff);
+const LEG_COLS = ['#f2c46c', '#ff8fc0', '#86e1f2', '#c8baff', '#a6f0a0', '#ffb07a', '#f3a0ff', '#9fd0ff'];
+
+const baseGroup = new THREE.Group(); scene.add(baseGroup);
+const barsGroup = new THREE.Group(); scene.add(barsGroup);
+const threadsGroup = new THREE.Group();
+const pickables = [];
+function addPick(obj, data) { obj.userData.pick = data; pickables.push(obj); }
+function removePicksUnder(root) { root.traverse(o => { const k = pickables.indexOf(o); if (k >= 0) pickables.splice(k, 1); }); }
+
+function makeTorusGeom(nU, nV) {
+  const g = new THREE.BufferGeometry();
+  const count = (nU + 1) * (nV + 1);
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
+  const idx = [];
+  for (let i = 0; i < nU; i++) for (let j = 0; j < nV; j++) {
+    const a = i * (nV + 1) + j, b = (i + 1) * (nV + 1) + j, c = b + 1, d = a + 1;
+    idx.push(a, b, d, b, c, d);
+  }
+  g.setIndex(idx); return g;
+}
+// The pinched torus: the tube radius falls to 0 at the node angle phiN as pinch goes to 1.
+function shapeTorus(g, nU, nV, R, r0, pinch, phiN) {
+  const P = g.attributes.position.array, N = g.attributes.normal.array;
+  let k = 0;
+  for (let i = 0; i <= nU; i++) {
+    const phi = (2 * Math.PI * i) / nU;
+    const w = Math.pow(Math.abs(Math.sin((phi - phiN) / 2)), 0.75);
+    const r = r0 * (1 - pinch * (1 - w));
+    const cp = Math.cos(phi), sp = Math.sin(phi);
+    for (let j = 0; j <= nV; j++) {
+      const psi = (2 * Math.PI * j) / nV, cq = Math.cos(psi), sq = Math.sin(psi);
+      const nx = cq * cp, ny = cq * sp, nz = sq;
+      P[k] = R * cp + r * nx; P[k + 1] = R * sp + r * ny; P[k + 2] = r * nz;
+      N[k] = nx; N[k + 1] = ny; N[k + 2] = nz; k += 3;
+    }
+  }
+  g.attributes.position.needsUpdate = true; g.attributes.normal.needsUpdate = true;
+  g.computeBoundingSphere();
+}
+
+const ease = u => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+let DT = 1 / 60;
+const TWEEN = {t0: 0, dur: 1900};
+
+class Fibre {
+  constructor(p, x) {
+    this.p = p; this.x = x; this.R = ringR(p); this.r0 = tubeR(p);
+    const g = this.group = new THREE.Group();
+    const T = spineTangent(x), Im = new THREE.Vector3(0, 1, 0), Re = new THREE.Vector3().crossVectors(T, Im).normalize();
+    g.position.copy(spinePoint(x));
+    // right-handed frame: local x = Re, local y = Im, local z = -T (Re x Im = -T)
+    g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(Re, Im, T.clone().negate()));
+    this.nU = 168; this.nV = 22;
+    this.geom = makeTorusGeom(this.nU, this.nV);
+    this.mat = glassMaterial(TEAL, TEAL_RIM);
+    this.mesh = new THREE.Mesh(this.geom, this.mat); g.add(this.mesh);
+    addPick(this.mesh, {kind: 'fibre', f: this});
+    // the circle |alpha| = sqrt p
+    this.core = new THREE.Mesh(new THREE.TorusGeometry(this.R, 0.010 + 0.0025 * this.R, 6, 180), basic(0xbff6ff, 0.8));
+    g.add(this.core);
+    // bead on the spine
+    this.bead = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), basic(0xcfe8ff, 0.9)); g.add(this.bead);
+    // the Frobenius pair
+    this.sa = glowSprite(0xffffff, 0.55); this.sb = glowSprite(0xffffff, 0.55);
+    this.ca = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), basic(0xffffff, 1));
+    this.cb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), basic(0xffffff, 1));
+    this.sa.add(this.ca); this.sb.add(this.cb);
+    this.ca.scale.setScalar(1 / 0.55); this.cb.scale.setScalar(1 / 0.55);
+    g.add(this.sa, this.sb);
+    addPick(this.sa, {kind: 'pair', f: this}); addPick(this.sb, {kind: 'pair', f: this});
+    // the real axis (shown at a node)
+    this.axis = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 1, 6), basic(0xffe2a0, 0.0));
+    this.axis.rotation.z = Math.PI / 2; g.add(this.axis);
+    // the node (the pinch point)
+    this.nodeDot = glowSprite(0xffd0e4, 0.42, 0); g.add(this.nodeDot); addPick(this.nodeDot, {kind: 'fibre', f: this});
+    // leg halo
+    this.halo = new THREE.Mesh(new THREE.TorusGeometry(this.R + this.r0 + 0.17, 0.011, 6, 180), basic(0xff7fb0, 0));
+    g.add(this.halo);
+    // the inversion u -> 1/u: P, -P, their chord, and a faint mirror
+    this.ip = glowSprite(0xfff3d6, 0.38, 0); this.iq = glowSprite(0xfff3d6, 0.38, 0); g.add(this.ip, this.iq);
+    this.nodeLbl = label('node', 'pair', g, new THREE.Vector3(), {group: 'focus', center: [0.5, -0.6]});
+    this.pLbl = label('P', 'small', g, new THREE.Vector3(), {group: 'focus', center: [-0.4, 0.5]});
+    this.qLbl = label('−P', 'small', g, new THREE.Vector3(), {group: 'focus', center: [-0.3, 0.5]});
+    for (const l of [this.nodeLbl, this.pLbl, this.qLbl]) l.userData.fibreP = p;
+    addPick(this.ip, {kind: 'inversion', f: this}); addPick(this.iq, {kind: 'inversion', f: this});
+    this.chord = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 1, 5), basic(0xfff3d6, 0)); g.add(this.chord);
+    this.mirror = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({map: GLOW, color: 0xbfd8ff, transparent: true,
+      opacity: 0, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending}));
+    this.mirror.rotation.x = -Math.PI / 2; this.mirror.scale.set(2.8 * this.R + 1.0, 0.9 + this.R * 0.5, 1); g.add(this.mirror);
+    // labels
+    this.lbl = label(String(p), 'prime', g, new THREE.Vector3(0, -this.R - this.r0 - 0.32, 0), {group: 'base'});
+    this.pairLbl = label('', 'pair', g, new THREE.Vector3(0, 0.0, 0), {group: 'pairs', center: [0.5, 1.6]});
+    this.pairLbl.userData.fibreP = p;
+    this.state = {pinch: 0, phiN: 0, angA: Math.PI / 2, angB: -Math.PI / 2, radA: this.R, radB: this.R, pairOp: 0,
+      leg: 0, two: 0, colA: C_GOOD.clone(), colB: C_GOOD.clone()};
+    this.from = null; this.to = null; this.shaped = null;
+    baseGroup.add(g);
+    this.apply(this.state, 0);
+  }
+  target(info) {
+    const R = this.R;
+    if (info.kind === 'good') return {pinch: 0, phiN: this.state.phiN, angA: info.theta, angB: -info.theta, radA: R, radB: R,
+      pairOp: 1, leg: 0, two: 0, colA: C_GOOD, colB: C_GOOD};
+    if (info.kind === 'two') return {pinch: 1, phiN: 0, angA: this.state.angA, angB: this.state.angB, radA: R, radB: R,
+      pairOp: 0, leg: 1, two: 1, colA: this.state.colA, colB: this.state.colB};
+    const phiN = info.eps > 0 ? 0 : Math.PI, col = info.eps > 0 ? C_SPLIT : C_NON;
+    return {pinch: 1, phiN, angA: phiN, angB: -phiN, radA: S * 1, radB: Math.min(S * this.p, PAIR_MAX), pairOp: 1, leg: 1, two: 0,
+      colA: col, colB: col};
+  }
+  setInfo(info, animate) {
+    this.info = info;
+    const to = this.target(info);
+    if (!animate) { this.state = {...to, colA: to.colA.clone(), colB: to.colB.clone()}; this.from = this.to = null; }
+    else { this.from = {...this.state, colA: this.state.colA.clone(), colB: this.state.colB.clone()}; this.to = to; }
+    const isLeg = info.kind !== 'good';
+    this.lbl.element.className = 'lbl ' + (info.kind === 'bad' ? 'leg' : info.kind === 'two' ? 'leg2' : 'prime');
+    this.lbl.userData.quiet = info.kind === 'good' && this.p > 31 && this.p !== PRIMES[APP.nPrimes - 1];
+    if (info.kind === 'bad') {
+      const off = info.p * S > PAIR_MAX ? ' (off scale)' : '';
+      this.pairLbl.element.textContent = `(${sgn(info.eps)}, ${sgn(info.eps * info.p)})${off}`;
+      this.pairLbl.element.className = 'lbl ' + (info.eps > 0 ? 'pair' : 'pairn');
+    } else this.pairLbl.element.textContent = '';
+    this.pairLbl.userData.active = info.kind === 'bad';
+    this.isLeg = isLeg;
+  }
+  step(now, time) {
+    if (this.to) {
+      const u = Math.max(0, Math.min(1, (now - TWEEN.t0) / TWEEN.dur)), e = ease(u), a = this.from, b = this.to, s = this.state;
+      const lerp = (x, y) => x + (y - x) * e;
+      if (a.pinch > 0.5 && b.pinch > 0.5 && a.phiN !== b.phiN) {   // a node that moves: open, then close at the new place
+        s.pinch = 1 - 0.85 * Math.sin(Math.PI * e); s.phiN = e < 0.5 ? a.phiN : b.phiN;
+      } else { s.pinch = lerp(a.pinch, b.pinch); s.phiN = b.pinch > 0.5 ? b.phiN : a.phiN; }
+      s.angA = lerp(a.angA, b.angA); s.angB = lerp(a.angB, b.angB);
+      s.radA = lerp(a.radA, b.radA); s.radB = lerp(a.radB, b.radB);
+      s.pairOp = lerp(a.pairOp, b.pairOp); s.leg = lerp(a.leg, b.leg); s.two = lerp(a.two, b.two);
+      s.colA.copy(a.colA).lerp(b.colA, e); s.colB.copy(a.colB).lerp(b.colB, e);
+      if (u >= 1) this.to = null;
+    }
+    this.apply(this.state, time);
+  }
+  apply(s, time) {
+    const key = s.pinch.toFixed(4) + '/' + s.phiN.toFixed(3);
+    if (key !== this.shaped) { shapeTorus(this.geom, this.nU, this.nV, this.R, this.r0, s.pinch, s.phiN); this.shaped = key; }
+    const U = this.mat.uniforms, t2 = s.two;
+    const tf = APP.focus && APP.focus !== this.p ? 0.16 : 1;
+    this._dim = (this._dim ?? 1) + (tf - (this._dim ?? 1)) * (1 - Math.exp(-DT * 5)); const dim = this._dim;
+    U.uColor.value.copy(TEAL).lerp(ROSE, s.pinch).lerp(GREY, t2); U.uRim.value.copy(TEAL_RIM).lerp(ROSE_RIM, s.pinch).lerp(GREY_RIM, t2);
+    const big = Math.min(1, 1.6 / this.R);
+    U.uOpacity.value = dim * ((0.38 + 0.2 * big) * (1 - 0.55 * t2) + 0.12 * s.pinch); U.uGlow.value = dim * ((0.55 + 0.5 * big) * (1 - 0.5 * t2) + (VIS.legs ? 0.55 * s.leg * (1 - t2) : 0));
+    this.core.material.opacity = dim * (0.6 - 0.42 * s.pinch) * (1 - 0.6 * t2);
+    const pv = (VIS.pairs ? s.pairOp : 0) * dim;
+    this.sa.position.set(s.radA * Math.cos(s.angA), s.radA * Math.sin(s.angA), 0);
+    this.sb.position.set(s.radB * Math.cos(s.angB), s.radB * Math.sin(s.angB), 0);
+    this.sa.material.color.copy(s.colA); this.sb.material.color.copy(s.colB);
+    this.ca.material.color.copy(s.colA).lerp(WHITE, 0.5); this.cb.material.color.copy(s.colB).lerp(WHITE, 0.5);
+    const pulse = 0.85 + 0.15 * Math.sin(time * 2.2 + this.p);
+    const cited = 1 - 0.5 * s.pinch * (1 - t2);   // at a node the outer point eps p is cited, not proved: drawn fainter
+    this.sa.material.opacity = pv * pulse; this.sb.material.opacity = pv * pulse * cited;
+    this.ca.material.opacity = pv; this.cb.material.opacity = pv * cited;
+    this.sa.visible = this.sb.visible = pv > 0.01;
+    // axis
+    const axOp = pv * s.pinch * (1 - t2);
+    const dir = Math.cos(s.phiN) >= 0 ? 1 : -1, len = Math.max(s.radB, s.radA) + 0.35;
+    this.axis.scale.y = len; this.axis.position.set(dir * len / 2, 0, 0); this.axis.material.opacity = 0.55 * axOp;
+    this.axis.visible = axOp > 0.01;
+    this.pairLbl.position.set(dir * (s.radB + 0.15), 0.12, 0);
+    // node
+    this.nodeDot.position.set(this.R * Math.cos(s.phiN), this.R * Math.sin(s.phiN), 0);
+    this.nodeDot.material.opacity = dim * Math.max(0, s.pinch - 0.6) / 0.4 * (0.95 - 0.5 * t2) * (0.85 + 0.15 * Math.sin(time * 3 + this.p));
+    this.nodeDot.visible = this.nodeDot.material.opacity > 0.02;
+    // halo
+    this.halo.material.opacity = VIS.legs ? dim * s.leg * (0.35 + 0.25 * Math.sin(time * 1.6 + this.p)) * (1 - 0.5 * t2) : 0;
+    this.halo.visible = this.halo.material.opacity > 0.01;
+    // inversion: P at angle (phiN + pi + psi), -P at (phiN + pi - psi); u -> 1/u is the mirror in the Re axis
+    const inv = VIS.pairs && this.info && this.info.kind === 'bad' && !this.to ? 1 : 0;
+    this._invOp = (this._invOp || 0) + (inv - (this._invOp || 0)) * (1 - Math.exp(-DT * 3));
+    const io = this._invOp * dim;
+    const psi = 0.45 + 1.05 * (1 - Math.cos(time * 0.8 + this.p));
+    const base0 = s.phiN + Math.PI;
+    const P = [this.R * Math.cos(base0 + psi), this.R * Math.sin(base0 + psi)];
+    const Q = [this.R * Math.cos(base0 - psi), this.R * Math.sin(base0 - psi)];
+    this.ip.position.set(P[0], P[1], 0); this.iq.position.set(Q[0], Q[1], 0);
+    this.ip.material.opacity = this.iq.material.opacity = 0.9 * io;
+    this.ip.visible = this.iq.visible = io > 0.02;
+    const h = Math.abs(P[1] - Q[1]);
+    this.chord.scale.y = Math.max(h, 0.001); this.chord.position.set(P[0], 0, 0);
+    this.chord.material.opacity = 0.35 * io; this.chord.visible = io > 0.02;
+    this.mirror.material.opacity = io * (0.10 + 0.05 * Math.sin(time * 0.8 + this.p));
+    this.nodeLbl.position.copy(this.nodeDot.position); this.pLbl.position.copy(this.ip.position); this.qLbl.position.copy(this.iq.position);
+    this.nodeLbl.userData.active = this.nodeDot.visible && this.info && this.info.kind === 'bad'; this.pLbl.userData.active = this.qLbl.userData.active = io > 0.3;
+    this.mirror.visible = io > 0.02;
+  }
+  dispose() { removePicksUnder(this.group); disposeTree(this.group); }
+}
+
+/* ---------- infinity: the archimedean place ---------- */
+const infGroup = new THREE.Group(); scene.add(infGroup);
+infGroup.position.copy(spinePoint(X_INF));
+{
+  const orb = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 20), basic(0xfff0c8, 1, false));
+  infGroup.add(orb); addPick(orb, {kind: 'inf'});
+  const g1 = glowSprite(0xf2c46c, 3.4, 0.9); infGroup.add(g1); addPick(g1, {kind: 'inf'});
+  const g2 = glowSprite(0xffe7b0, 1.3, 1); infGroup.add(g2);
+  const h1 = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.012, 6, 160), basic(0xf2c46c, 0.75));
+  const h2 = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.008, 6, 160), basic(0xffd890, 0.45));
+  h1.rotation.x = Math.PI / 2.4; h2.rotation.y = Math.PI / 2.8; infGroup.add(h1, h2);
+  infGroup.userData.halos = [h1, h2];
+  label('∞', 'inf', infGroup, new THREE.Vector3(0, -1.05, 0.0), {group: 'base'});
+}
+
+/* ---------- jitterbug ornament at infinity ---------- */
+const PHI = (1 + Math.sqrt(5)) / 2;
+const jit = new THREE.Group(); jit.position.set(X_INF, 2.75, spinePoint(X_INF).z); scene.add(jit);
+const jitScale = 0.55;
+const jitGeom = new THREE.BufferGeometry(); jitGeom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(8 * 9), 3));
+const jitFaces = new THREE.Mesh(jitGeom, new THREE.MeshBasicMaterial({color: 0xf2c46c, transparent: true, opacity: 0.22,
+  side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending}));
+const jitEdgeGeom = new THREE.BufferGeometry(); jitEdgeGeom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(8 * 6 * 3), 3));
+const jitEdges = new THREE.LineSegments(jitEdgeGeom, new THREE.LineBasicMaterial({color: 0xffe2a0, transparent: true, opacity: 0.9,
+  blending: THREE.AdditiveBlending, depthWrite: false}));
+jit.add(jitFaces, jitEdges); jit.scale.setScalar(jitScale);
+const jitDots = []; for (let i = 0; i < 12; i++) { const d = glowSprite(0xffe2a0, 0.42, 0.9); jit.add(d); jitDots.push(d); }
+addPick(jitFaces, {kind: 'jitterbug'});
+const jitLbl = label('', 'small', jit, new THREE.Vector3(0, -2.5, 0), {group: 'orn'});
+const SIGNS = []; for (const a of [1, -1]) for (const b of [1, -1]) for (const c of [1, -1]) SIGNS.push([a, b, c]);
+let jitT = 1;
+function updateJitterbug(time) {
+  // t oscillates between 1 (cuboctahedron) and 1/phi (icosahedron); RH.Jitterbug.P(t)
+  const t = 1 / PHI + (1 - 1 / PHI) * (0.5 + 0.5 * Math.cos(time * 0.62));
+  jitT = t;
+  const F = jitGeom.attributes.position.array, E = jitEdgeGeom.attributes.position.array;
+  SIGNS.forEach((e, k) => {
+    const v = [[0, e[1], e[2] * t], [e[0] * t, 0, e[2]], [e[0], e[1] * t, 0]];
+    for (let i = 0; i < 3; i++) F.set(v[i], k * 9 + i * 3);
+    const segs = [v[0], v[1], v[1], v[2], v[2], v[0]];
+    segs.forEach((q, i) => E.set(q, k * 18 + i * 3));
+  });
+  jitGeom.attributes.position.needsUpdate = true; jitEdgeGeom.attributes.position.needsUpdate = true;
+  jitGeom.computeBoundingSphere();
+  const verts = [];
+  for (const s1 of [1, -1]) for (const s2 of [1, -1]) verts.push([s1, s2 * t, 0], [0, s1, s2 * t], [s2 * t, 0, s1]);
+  verts.forEach((v, i) => jitDots[i].position.set(v[0], v[1], v[2]));
+  const ico = Math.exp(-Math.pow((t - 1 / PHI) / 0.025, 2));
+  jitFaces.material.opacity = 0.16 + 0.3 * ico;
+  jitDots.forEach(d => { d.material.opacity = 0.7 + 0.3 * ico; d.scale.setScalar(0.4 + 0.25 * ico); });
+  jit.rotation.y = time * 0.25; jit.rotation.x = 0.35 + 0.1 * Math.sin(time * 0.3);
+  jitLbl.element.textContent = ico > 0.5 ? 'icosahedron, t = 1/φ: a 5-design' : (t > 0.985 ? 'cuboctahedron, t = 1' : `jitterbug, t = ${t.toFixed(3)}`);
+}
+
+/* ---------- the Delta-step ladder ---------- */
+const deltaGroup = new THREE.Group(); scene.add(deltaGroup);
+{
+  const x = -12.9, z = spinePoint(X_INF).z - 0.5, y0 = 6.4, dy = 2.0;
+  deltaGroup.add(solidLine([new THREE.Vector3(x, y0 - 0.5, z), new THREE.Vector3(x, y0 + 2 * dy + 0.4, z)], 0xc8baff, 0.55));
+  deltaGroup.add(dashedLine([new THREE.Vector3(x, y0 + 2 * dy + 0.4, z), new THREE.Vector3(x, y0 + 3.3 * dy, z)], 0xc8baff, 0.35));
+  for (const [m, k] of KISSING) {
+    const y = y0 + (m - 1) * dy + 0.0;
+    const tick = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 8), basic(m === 1 ? 0xd8ccff : 0xa090e0, 0.9));
+    tick.rotation.z = Math.PI / 2; tick.position.set(x, y, z); deltaGroup.add(tick);
+    const gl = glowSprite(0xb9a6ff, 0.9, 0.8); gl.position.set(x, y, z); deltaGroup.add(gl);
+    addPick(tick, {kind: 'delta', m}); addPick(gl, {kind: 'delta', m});
+    label(`${24 * m}: kissing ${k}`, m === 1 ? 'leech' : 'small', deltaGroup, new THREE.Vector3(x + 0.6, y, z), {group: 'orn', center: [0, 0.5]});
+  }
+  label('Δ-step: one more Δ every 24', 'small', deltaGroup, new THREE.Vector3(x - 0.1, y0 + 3.45 * dy, z), {group: 'orn', center: [0, 0.5]});
+}
+
+/* ======================================================================================
+   THE HECKE SIDE: the genus constellation
+   ====================================================================================== */
+const constGroup = new THREE.Group(); scene.add(constGroup); constGroup.add(threadsGroup);
+
+// BFS from D24 over two-way edges (as RH.ShtukaThree.connected_two does)
+const depth = new Array(24).fill(-1); depth[0] = 0;
+{ const q = [0]; while (q.length) { const i = q.shift(); for (let j = 0; j < 24; j++) if (depth[j] < 0 && NBR24[i][j] > 0 && NBR24[j][i] > 0) { depth[j] = depth[i] + 1; q.push(j); } } }
+const maxDepth = Math.max(...depth);
+const CC = new THREE.Vector3(0.6, 11.2, -1.2), SP = 2.85;
+const nodePos = [];
+{
+  const layers = []; for (let d = 0; d <= maxDepth; d++) layers.push([]);
+  depth.forEach((d, i) => layers[d].push(i));
+  layers.forEach((L, d) => {
+    const n = L.length, r = n > 1 ? Math.min(3.0, 0.6 + 0.32 * (n - 1)) : 0;
+    L.forEach((i, k) => {
+      const a = (2 * Math.PI * k) / n + d * 0.55;
+      nodePos[i] = new THREE.Vector3(CC.x + (d - maxDepth / 2) * SP, CC.y + r * Math.sin(a), CC.z + r * Math.cos(a));
+    });
+  });
+}
+const nodeMeshes = [], edgeMeshes = [];
+{
+  // edges, thickness ~ log of the geometric mean of the two counts
+  const pairs = [];
+  for (let i = 0; i < 24; i++) for (let j = i + 1; j < 24; j++) if (NBR24[i][j] > 0 || NBR24[j][i] > 0) pairs.push([i, j, Math.log10(Math.sqrt(Math.max(1, NBR24[i][j]) * Math.max(1, NBR24[j][i])))]);
+  const lo = Math.min(...pairs.map(p => p[2])), hi = Math.max(...pairs.map(p => p[2]));
+  for (const [i, j, w] of pairs) {
+    const A = nodePos[i], B = nodePos[j], mid = A.clone().add(B).multiplyScalar(0.5);
+    const out = mid.clone().sub(new THREE.Vector3(mid.x, CC.y, CC.z)); out.x = 0;
+    if (out.lengthSq() < 1e-6) out.set(0, 1, 0);
+    out.normalize().multiplyScalar(0.18 * A.distanceTo(B));
+    const curve = new THREE.QuadraticBezierCurve3(A, mid.add(out), B);
+    const u = (w - lo) / (hi - lo);
+    const rad = 0.006 + 0.05 * u * u;
+    const both = NBR24[i][j] > 0 && NBR24[j][i] > 0;
+    const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, rad, 6, false),
+      basic(j === 23 || i === 23 ? 0xb9a6ff : 0x5fd6ee, 0.22 + 0.4 * u));
+    m.userData.baseOp = 0.22 + 0.4 * u; m.userData.ends = [i, j]; m.userData.both = both;
+    constGroup.add(m); edgeMeshes.push(m); addPick(m, {kind: 'edge', i, j});
+  }
+  // nodes
+  CLASSES.forEach((cl, i) => {
+    const leech = i === 23;
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(leech ? 0.3 : 0.14, 24, 16), basic(leech ? 0xf1ecff : 0xbfeefa, 1, false));
+    mesh.position.copy(nodePos[i]); constGroup.add(mesh); nodeMeshes.push(mesh); addPick(mesh, {kind: 'node', i});
+    const g = glowSprite(leech ? 0x9b84ff : (i === 0 ? 0x7fe6ff : 0x3fb8d8), leech ? 3.2 : 0.8, leech ? 1 : 0.6);
+    g.position.copy(nodePos[i]); constGroup.add(g); addPick(g, {kind: 'node', i}); mesh.userData.glow = g;
+    if (leech) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.012, 6, 120), basic(0xc8baff, 0.8));
+      ring.position.copy(nodePos[i]); constGroup.add(ring); mesh.userData.ring = ring;
+      label('Λ, the Leech lattice', 'leech', constGroup, nodePos[i].clone().add(new THREE.Vector3(0.0, 0.95, 0)), {group: 'const'});
+    } else {
+      label(cl.name, 'node', constGroup, nodePos[i].clone().add(new THREE.Vector3(0, 0.36, 0)), {group: 'constnames'});
+    }
+  });
+  label('rank 24: the 24 Niemeier classes, 2-neighbour counts', 'big', constGroup,
+    new THREE.Vector3(CC.x, CC.y + 3.9, CC.z), {group: 'const'});
+}
+
+// the rank-8 and rank-16 rungs
+const E8POS = new THREE.Vector3(-4.6, 5.3, 0.6);
+const R16POS = [new THREE.Vector3(-5.35, 7.35, 0.6), new THREE.Vector3(-3.85, 7.35, 0.6)];
+{
+  const e8 = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16), basic(0xfff0c8, 1, false));
+  e8.position.copy(E8POS); constGroup.add(e8); addPick(e8, {kind: 'rank8'});
+  const g = glowSprite(0xf2c46c, 1.8, 1); g.position.copy(E8POS); constGroup.add(g); addPick(g, {kind: 'rank8'});
+  label('rank 8: E₈', 'gold', constGroup, E8POS.clone().add(new THREE.Vector3(0.45, 0, 0)), {group: 'const', center: [0, 0.5]});
+  R16POS.forEach((P, k) => {
+    const n = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 14), basic(0xd9f7ff, 1, false));
+    n.position.copy(P); constGroup.add(n); addPick(n, {kind: 'rank16', k});
+    const gg = glowSprite(0x3fb8d8, 1.0, 0.85); gg.position.copy(P); constGroup.add(gg); addPick(gg, {kind: 'rank16', k});
+  });
+  const c16 = new THREE.QuadraticBezierCurve3(R16POS[0], R16POS[0].clone().add(R16POS[1]).multiplyScalar(0.5).add(new THREE.Vector3(0, 0.35, 0)), R16POS[1]);
+  const e16 = new THREE.Mesh(new THREE.TubeGeometry(c16, 20, 0.03, 6, false), basic(0x5fd6ee, 0.6));
+  constGroup.add(e16); addPick(e16, {kind: 'rank16', k: -1});
+  label('rank 16: E₈⊕E₈, D₁₆⁺', 'small', constGroup, R16POS[1].clone().add(new THREE.Vector3(0.4, 0, 0)), {group: 'const', center: [0, 0.5]});
+  // the dimension ladder 8 -> 16 -> 24
+  const mid16 = R16POS[0].clone().add(R16POS[1]).multiplyScalar(0.5);
+  constGroup.add(dashedLine([E8POS, mid16, nodePos[0]], 0xf6d48a, 0.35, 0.12, 0.12));
+}
+
+// the Hecke spectrum at 2 and the mass gap band
+const specGroup = new THREE.Group(); constGroup.add(specGroup);
+const SPEC = {x: 11.2, y0: 6.6, h: 8.4, z: -1.4};
+const yOfLam = l => SPEC.y0 + SPEC.h * (l - NV_T2[NV_T2.length - 1]) / (NV_T2[0] - NV_T2[NV_T2.length - 1]);
+{
+  specGroup.add(solidLine([new THREE.Vector3(SPEC.x, SPEC.y0 - 0.3, SPEC.z), new THREE.Vector3(SPEC.x, SPEC.y0 + SPEC.h + 0.3, SPEC.z)], 0x9fb4e8, 0.45));
+  const second = Math.max(...NV_T2.slice(1));
+  const yb0 = yOfLam(second), yb1 = yOfLam(NV_T2[0]);
+  const band = new THREE.Mesh(new THREE.BoxGeometry(1.25, yb1 - yb0, 0.06), basic(0xff3d86, 0.16));
+  band.position.set(SPEC.x, (yb0 + yb1) / 2, SPEC.z); specGroup.add(band); addPick(band, {kind: 'gap'});
+  specGroup.userData.band = band;
+  const bandGlow = glowSprite(0xff4d8f, 1, 0.35); bandGlow.scale.set(3.2, (yb1 - yb0) * 1.5, 1);
+  bandGlow.position.copy(band.position); specGroup.add(bandGlow); specGroup.userData.bandGlow = bandGlow;
+  for (const y of [yb0, yb1]) {
+    const edge = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.018, 0.02), basic(0xff9fc3, 0.85)); edge.position.set(SPEC.x, y, SPEC.z);
+    specGroup.add(edge);
+  }
+  NV_T2.forEach((l, k) => {
+    const y = yOfLam(l), photon = k === 0;
+    const w = photon ? 1.5 : 0.75;
+    const t = new THREE.Mesh(new THREE.BoxGeometry(w, photon ? 0.05 : 0.022, 0.022), basic(photon ? 0xf2c46c : 0x86e1f2, photon ? 1 : 0.8));
+    t.position.set(SPEC.x, y, SPEC.z); specGroup.add(t); addPick(t, {kind: 'gap'});
+  });
+  const pg = glowSprite(0xf2c46c, 1.6, 0.9); pg.position.set(SPEC.x, yb1, SPEC.z); specGroup.add(pg);
+  label(`photon ${NV_T2[0]}`, 'gold', specGroup, new THREE.Vector3(SPEC.x - 0.9, yb1, SPEC.z), {group: 'const', center: [1, 0.5]});
+  label(`next ${second}`, 'small', specGroup, new THREE.Vector3(SPEC.x - 0.9, yb0, SPEC.z), {group: 'const', center: [1, 0.5]});
+  label(`mass gap at 2: ${NV_T2[0] - second}`, 'gap', specGroup, new THREE.Vector3(SPEC.x - 0.9, (yb0 + yb1) / 2, SPEC.z), {group: 'const', center: [1, 0.5]});
+  label('Hecke at 2, rank 24: 24 eigenvalues', 'small', specGroup, new THREE.Vector3(SPEC.x, SPEC.y0 - 0.75, SPEC.z), {group: 'const'});
+}
+const hfLabel = label('Frobenius = Hecke: proved at rank 8 and for the photon; matter from rank 16 up is open', 'open wrap', constGroup,
+  E8POS.clone().add(new THREE.Vector3(-0.45, 0.1, 0)), {group: 'const', center: [1, 0.5]});
+
+/* ======================================================================================
+   STATE, BUILDING, CHECKS
+   ====================================================================================== */
+const VIS = {constellation: true, legs: true, pairs: true, bars: true, orn: true, labels: true};
+const APP = {triple: null, nPrimes: 25, fibres: new Map(), spine: null, extraMarks: null, focus: null};
+
+function basePrimes() { return PRIMES.slice(0, APP.nPrimes); }
+
+function rebuildBase(animate) {
+  const tri = APP.triple;
+  const ps = basePrimes(), last = ps[ps.length - 1];
+  const extra = tri.legs.filter(p => p > last);
+  const list = ps.map(p => [p, xOfPrime(p)]);
+  extra.forEach((p, k) => list.push([p, xOfPrime(last) + 1.9 * (k + 1)]));
+  const old = APP.fibres; APP.fibres = new Map();
+  for (const [p, x] of list) {
+    const f = new Fibre(p, x);
+    const prev = old.get(p);
+    if (prev) f.state = {...prev.state, colA: prev.state.colA.clone(), colB: prev.state.colB.clone()};
+    f.setInfo(tri.infoAt(p), animate && !!prev);
+    APP.fibres.set(p, f);
+  }
+  for (const f of old.values()) f.dispose();
+  // spine
+  if (APP.spine) { removePicksUnder(APP.spine); disposeTree(APP.spine); }
+  const xEnd = list[list.length - 1][1] + 1.4;
+  const pts = []; for (let x = X_INF - 1.2; x <= xEnd; x += 0.25) pts.push(spinePoint(x));
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const sp = new THREE.Group();
+  sp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.024, 8, false), basic(0xcfe8ff, 0.62)));
+  sp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 400, 0.1, 8, false), basic(0x5f8fe0, 0.06)));
+  if (extra.length) {
+    const xb = xOfPrime(last) + 0.95;
+    label('⋯', 'small', sp, spinePoint(xb).add(new THREE.Vector3(0, 0.35, 0)), {group: 'base'});
+  }
+  sp.userData.curve = curve; sp.userData.xr = [X_INF - 1.2, xEnd];
+  scene.add(sp); APP.spine = sp;
+  addPick(sp.children[1], {kind: 'spine'});
+  rebuildThreads();
+  rebuildBars();
+}
+
+function rebuildThreads() {
+  for (const c of [...threadsGroup.children]) disposeTree(c);
+  const top = CC.clone();
+  for (const f of APP.fibres.values()) {
+    const P = f.group.position.clone();
+    threadsGroup.add(solidLine([E8POS, P], 0xf2c46c, 0.075));
+    threadsGroup.add(dashedLine([top, P], 0x9f8cff, 0.11, 0.22, 0.24));
+  }
+}
+
+function rebuildBars() {
+  for (const c of [...barsGroup.children]) { removePicksUnder(c); disposeTree(c); }
+  const tri = APP.triple, H = 7.2, k = H / tri.logDelta;
+  const legCol = new Map(tri.legs.map((p, i) => [p, LEG_COLS[i % LEG_COLS.length]]));
+  // a bar at each leg: v_p(Delta) segments of length k log p, going up
+  for (const p of tri.legs) {
+    const f = APP.fibres.get(p); if (!f) continue;
+    const g = new THREE.Group(); g.position.copy(f.group.position); g.quaternion.copy(f.group.quaternion); g.userData.p = p;
+    const v = tri.vDelta(p), seg = k * Math.log(p), col = new THREE.Color(legCol.get(p));
+    const nSeg = v <= 60 ? v : 1, segLen = v <= 60 ? seg : seg * v;
+    for (let s = 0; s < nSeg; s++) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, segLen * 0.94, 14),
+        basic(col.clone().multiplyScalar(s % 2 ? 0.62 : 0.95), 0.62));
+      m.position.y = segLen * (s + 0.5); g.add(m); addPick(m, {kind: 'bar', p});
+    }
+    const gl = glowSprite(col, 0.75, 0.8); gl.position.y = v * seg; g.add(gl);
+    label(`${v} log ${p}`, 'small', g, new THREE.Vector3(0, v * seg + 0.3, 0), {group: 'bars'});
+    barsGroup.add(g);
+  }
+  // infinity: -log|Delta|, the same pieces stacked downward (dashed: infinity as a leg is not built)
+  const g = new THREE.Group(); g.position.copy(spinePoint(X_INF));
+  let y = 0;
+  for (const p of tri.legs) {
+    const v = tri.vDelta(p), seg = k * Math.log(p), col = new THREE.Color(legCol.get(p));
+    const nSeg = v <= 60 ? v : 1, segLen = v <= 60 ? seg : seg * v;
+    for (let s = 0; s < nSeg; s++) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, segLen * 0.9, 14), basic(col.clone().multiplyScalar(s % 2 ? 0.55 : 0.8), 0.32));
+      m.position.y = -(y + segLen * (s + 0.5)); g.add(m); addPick(m, {kind: 'infbar'});
+    }
+    y += nSeg * segLen;
+  }
+  for (const dx of [-0.2, 0.2]) g.add(dashedLine([new THREE.Vector3(dx, -0.4, 0), new THREE.Vector3(dx, -y, 0)], 0xffd890, 0.55, 0.18, 0.14));
+  const foot = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.014, 6, 100), basic(0xffd890, 0.6)); foot.rotation.x = Math.PI / 2; foot.position.y = -y; g.add(foot);
+  label(`−log|Δ| = −${tri.logDelta.toFixed(4)}`, 'gold', g, new THREE.Vector3(0.45, -y, 0), {group: 'bars', center: [0, 0.5]});
+  label('Σ over all places = 0', 'small', g, new THREE.Vector3(0.45, -y - 0.45, 0), {group: 'bars', center: [0, 0.5]});
+  label('∞ as a leg: proposed, not built', 'open', g, new THREE.Vector3(0.45, -y - 0.85, 0), {group: 'bars', center: [0, 0.5]});
+  barsGroup.add(g);
+}
+
+function setTriple(a, b, animate = true) {
+  APP.triple = analyse(a, b);
+  const tri = APP.triple;
+  const ps = basePrimes(); const last = ps[ps.length - 1];
+  const needRebuild = !APP.fibres.size || tri.legs.some(p => p > last && !APP.fibres.has(p)) ||
+    [...APP.fibres.keys()].some(p => p > last && !tri.legs.includes(p));
+  if (needRebuild) rebuildBase(animate);
+  else { for (const f of APP.fibres.values()) f.setInfo(tri.infoAt(f.p), animate); rebuildBars(); }
+  TWEEN.t0 = performance.now();
+  document.querySelectorAll('#presets button').forEach(btn => btn.classList.toggle('on', +btn.dataset.a === a && +btn.dataset.b === b));
+  const legsTxt = tri.legs.map(p => { const i = tri.infoAt(p); return p === 2 ? '2' : `${p} (ε = ${sgn(i.eps)})`; }).join(', ');
+  document.getElementById('curve').innerHTML =
+    `<b>y² = x(x ${MINUS} ${a})(x + ${b})</b>, c = ${tri.c}<br>Δ = 16(abc)² = ${tri.Delta.toString()}<br>legs: ${legsTxt}`;
+  runChecks();
+  if (CAP.pinned) showCaption(CAP.pinned);
+}
+
+/* ---------- self-check ---------- */
+const CHECK = {};
+function runChecks() {
+  const tri = APP.triple, out = [];
+  // 1. Hasse at every good prime on the base
+  let good = 0, hasseOK = true, strict = true, worst = 0;
+  for (const f of APP.fibres.values()) { const i = tri.infoAt(f.p); if (i.kind !== 'good') continue; good++;
+    if (i.ap * i.ap > 4 * i.p) hasseOK = false; if (i.ap * i.ap >= 4 * i.p) strict = false; worst = Math.max(worst, i.ap * i.ap / (4 * i.p)); }
+  out.push([hasseOK, `aₚ² ≤ 4p at all ${good} good primes${strict ? ' (strictly)' : ''}, max aₚ²/4p = ${worst.toFixed(3)}`]);
+  // 2. eps in {+1, -1} at every odd prime of abc, and a_p = eps by point count
+  const odd = tri.legs.filter(p => p !== 2);
+  const epsOK = odd.every(p => { const i = tri.infoAt(p); return i.eps === 1 || i.eps === -1; });
+  const cnt = odd.filter(p => tri.infoAt(p).apNode !== null);
+  const apOK = cnt.every(p => tri.infoAt(p).apNode === tri.infoAt(p).eps);
+  out.push([epsOK && apOK, `ε ∈ {±1} at the ${odd.length} odd primes of abc; aₚ = ε by point count at ${cnt.length}`]);
+  out.push([tri.legs.includes(2), '2 divides abc']);
+  // 3. the local degrees add up to log|Delta|
+  const local = tri.legs.reduce((s, p) => s + tri.vDelta(p) * Math.log(p), 0);
+  const d = Math.abs(local - tri.logDelta);
+  out.push([d < 1e-9 * Math.max(1, tri.logDelta), `Σ vₚ(Δ) log p = ${local.toFixed(6)} = log|Δ| = ${tri.logDelta.toFixed(6)}`]);
+  // 4. the rank-24 table: rows, reciprocity, trace, gap
+  const pc24 = photonCount(24, 2);
+  const rows = NBR24.filter(r => BigInt(r.reduce((s, x) => s + x, 0)) === pc24).length;
+  out.push([rows === 24, `rank-24 rows sum to ${pc24}: ${rows}/24`]);
+  let rec = 0; for (let i = 0; i < 24; i++) for (let j = 0; j < 24; j++) if (BigInt(NBR24[i][j]) * CLASSES[j].aut === BigInt(NBR24[j][i]) * CLASSES[i].aut) rec++;
+  out.push([rec === 576, `N·|Aut| reciprocity ${rec}/576`]);
+  const tr = NBR24.reduce((s, r, i) => s + r[i], 0), nvs = NV_T2.reduce((s, x) => s + x, 0);
+  out.push([tr === nvs && tr === 17924625, `trace ${tr} = Σλ`]);
+  const gap = NV_T2[0] - Math.max(...NV_T2.slice(1));
+  out.push([gap === 4197825 && BigInt(NV_T2[0]) === pc24, `gap ${gap} = 3⁵·5²·691: ${gap === 243 * 25 * 691 ? 'yes' : 'no'}`]);
+  out.push([depth[23] === 5 && depth.every(x => x >= 0), `connected, Λ at depth ${depth[23]} from D₂₄`]);
+  const r16 = NBR16.every(r => BigInt(r[0] + r[1]) === photonCount(16, 2)), r8 = photonCount(8, 2) === 135n;
+  out.push([r16 && r8, `rank 16 rows = ${photonCount(16, 2)}, rank 8 = ${photonCount(8, 2)}`]);
+  CHECK.all = out.every(o => o[0]); CHECK.items = out;
+  const el = document.getElementById('status');
+  el.innerHTML = `<span class="h">Self-check</span>` + out.map(([ok, t]) => `<span><span class="${ok ? 'ok' : 'fail'}">${ok ? 'ok' : 'FAIL'}</span> ${t}</span>`).join('');
+}
+
+/* ======================================================================================
+   CAPTIONS
+   ====================================================================================== */
+const CAP = {pinned: null, hover: null};
+const lean = (...names) => `<div class="lean">${names.map(n => `<div><code>${n}</code></div>`).join('')}</div>`;
+const kind = k => ({proved: '<span class="kind proved">proved in the tree</span>', open: '<span class="kind open">open, or an input</span>',
+  cited: '<span class="kind cited">cited data, checked in the kernel</span>', guess: '<span class="kind guess">best guess, a reading</span>'}[k]);
+
+function caption(d) {
+  const tri = APP.triple, {a, b, c} = tri;
+  switch (d.kind) {
+  case 'overview': return {t: 'A best guess, not a theorem', h: kind('guess') +
+    `<p>The record's <b>candidate</b> absolute shtuka over ℚ (<code>RH.AbsoluteShtuka.absolute_shtuka</code>), assembled from pieces the rh-lean tree proves today. It is not a published definition and not a known one.</p>` +
+    `<p>Below, the places of ℚ: ∞, then the primes spaced by log p. Over each prime, the Frey curve of the chosen triple reduced mod p: a smooth torus at a good prime, a torus pinched to a node at a prime of abc. Above, the Hecke side: the rank-24 genus and its 2-neighbour counts, with the rungs at rank 8 and 16.</p>` +
+    `<p class="note">Hover for a caption and the Lean behind each piece; click to pin it. Drag to look around; H hides the panels.</p>` +
+    `<p class="note">The record's own test: as defined, the candidate fails for the Frey modification and for Čerednik and Drinfeld's shift, unless ∞ is a leg. That fix is not built.</p>`};
+  case 'spine': return {t: 'The places of ℚ', h: kind('proved') +
+    `<p>∞ (the real place) and the primes, spaced by log p. What ties them is the product formula: for a nonzero integer N, log N = Σ vₚ(N) log p over its primes.</p>` + lean('RH.AbsoluteShtuka.log_eq_sum_localDeg')};
+  case 'fibre': case 'pair': return fibreCaption(d.f);
+  case 'inversion': {
+    const i = d.f.info;
+    return {t: `The inversion twist at p = ${d.f.p}`, h: kind('proved') +
+    `<p>On the node the smooth points form a group: 𝔽ₚˣ when split, through u = (t ${MINUS} s)/(t + s), and the norm-one torus μ${sub(d.f.p + 1)} when not. In both, ${MINUS}P is u ↦ u⁻¹. The two sparks are P and ${MINUS}P, mirror images in the axis; they have the same x (x = 4c/(u + u⁻¹ ${MINUS} 2)), so the chord between them is straight up and down.</p>` +
+    `<p>Here ε = ${sgn(i.eps)}, so this node is ${i.eps > 0 ? 'split' : 'non-split'}.</p>` +
+    `<p class="note">The same move appears as the Tate curve's ${MINUS}P, as Ver = p/Fr in Hecke, and as Golay's twist x ↦ x⁻¹ on 𝔽₈. Each is proved where it lives; that they are one move is the record's reading, not a theorem.</p>` +
+    lean('RH.FreyCollapse.uOf_neg', 'RH.FreyCollapse.x_eq_of_uOf', 'RH.FreyCollapse.toUnits', 'RH.FreyCollapse.torus_equiv', 'RH.FreyCollapse.tate_inversion', 'RH.FreyCollapse.frobenius_add_verschiebung', 'RH.Turyn.inv8_mul (cited, not imported)')};
+  }
+  case 'bar': {
+    const p = d.p, v = tri.vDelta(p);
+    return {t: `Local degree at the leg p = ${p}`, h: kind('proved') +
+      `<p>Δ = 16(abc)² = ${tri.Delta}. Here v${sub(p)}(Δ) = ${v}, so the local term is vₚ(Δ) log p = ${v} × ${Math.log(p).toFixed(4)} = ${(v * Math.log(p)).toFixed(4)}. The bar is ${v} stacked pieces, each log ${p} long.</p>` +
+      `<p>The legs are exactly the primes of abc, and the local terms add up to log|Δ| = ${tri.logDelta.toFixed(4)}. On its own the Frey modification is never balanced; in place of the balance it meets Szpiro's inequality at the legs.</p>` +
+      lean('RH.AbsoluteShtuka.freyMod_legs', 'RH.AbsoluteShtuka.freyMod_product_formula', 'RH.AbsoluteShtuka.freyMod_not_balanced', 'RH.AbsoluteShtuka.frey_szpiro_legs')};
+  }
+  case 'inf': case 'infbar': return {t: '∞, the archimedean place', h: kind('open') +
+    `<p>The real place, drawn as a light rather than a fibre: the metric lives here. The dashed column is ${MINUS}log|Δ| = ${MINUS}${tri.logDelta.toFixed(4)}, stacked from the same pieces as the leg bars, so the total over all places is 0. That sum is the product formula, which is proved.</p>` +
+    `<p>What is <b>not</b> built: ∞ as a leg of the shtuka. The record's absolute-shtuka build found that the Frey modification, and Čerednik and Drinfeld's shift, can only balance if the metric at ∞ changes too. It names that as the likely fix and leaves it undone, so the column is dashed.</p>` +
+    lean('RH.AbsoluteShtuka.log_eq_sum_localDeg', 'RH.AbsoluteShtuka.log_covolume_sub', 'RH.AbsoluteShtuka.freyMod_degChange', 'RH.AbsoluteShtuka.freyMod_not_balanced')};
+  case 'node': return nodeCaption(d.i);
+  case 'edge': {
+    const {i, j} = d, A = CLASSES[i], B = CLASSES[j];
+    const ok = BigInt(NBR24[i][j]) * B.aut === BigInt(NBR24[j][i]) * A.aut;
+    return {t: `${A.name} and ${B.name}`, h: kind('cited') +
+      `<p>2-neighbours: ${A.name} has ${NBR24[i][j]} isometric to ${B.name}; ${B.name} has ${NBR24[j][i]} isometric to ${A.name}. Reciprocity N(L, M)·|Aut M| = N(M, L)·|Aut L|: ${ok ? 'holds' : 'FAILS'} (checked in this page). Thickness grows with the log of the geometric mean of the two counts.</p>` +
+      `<p class="note">The counts are Chenevier and Lannes' published table (after Borcherds at p = 2), cited; the kernel checks are consistency checks, not a derivation from the lattices.</p>` +
+      lean('RH.ShtukaThree.nbr24Two', 'RH.ShtukaThree.balanced_two')};
+  }
+  case 'gap': {
+    const second = Math.max(...NV_T2.slice(1));
+    return {t: 'Hecke at 2, rank 24: the mass gap', h: kind('proved') +
+      `<p>The 24 eigenvalues of the 2-neighbour operator, Nebe and Venkov's list, proved to be the whole spectrum of the cited table. The top one, ${NV_T2[0]}, is the photon: the constant vector, ${NV_T2[0]} = photonCount 24 2. Every other eigenvalue is at most ${second}, so the gap is ${NV_T2[0] - second} = 3⁵·5²·691, attained by the root-count vector. The pink band is that gap.</p>` +
+      `<p>Lowest eigenvalue: ${num(NV_T2[NV_T2.length - 1])}. The trace of the table equals the sum of the 24 eigenvalues, 17924625 (checked in this page).</p>` +
+      lean('RH.ShtukaThree.charpoly_two', 'RH.ShtukaThree.massGap_two', 'RH.ShtukaThree.massGap_two_attained', 'RH.ShtukaThree.trace_two')};
+  }
+  case 'rank8': return {t: 'Rank 8: E₈', h: kind('proved') +
+    `<p>One class. At 2 it has ${photonCount(8, 2)} Kneser neighbours (e8Neighbours 2 = photonCount 8 2); the genus has one class, so each is E₈ again (cited). Rank 8 has no excited state: only the photon.</p>` +
+    `<p>Frobenius = Hecke is proved here, and E₈ gives a full AbsShtuka at every prime with no hypothesis. The solid gold threads start here.</p>` +
+    lean('RH.GluedGenus.globalHolonomy_rank8', 'RH.AbsoluteShtuka.e8Shtuka', 'RH.ShtukaFamily.rank8_only_photon')};
+  case 'rank16': return {t: 'Rank 16: E₈ ⊕ E₈ and D₁₆⁺', h: kind('open') +
+    `<p>Two classes. Table at 2: ${NBR16[0].join(', ')} from E₈ ⊕ E₈; ${NBR16[1].join(', ')} from D₁₆⁺. Each row sums to ${photonCount(16, 2)} = photonCount 16 2.</p>` +
+    `<p>Frobenius = Hecke here holds given Deligne's Galois representation of Δ, which enters as an input; the odd primes enter as the Chenevier and Lannes spectrum.</p>` +
+    lean('RH.GluedGenus.nbr16Two', 'RH.ShtukaFamily.shtuka_two')};
+  case 'threads': return {t: 'Frobenius = Hecke', h: kind('open') +
+    `<p>The Frobenius equation: every Hecke eigensystem of the genus is the Frobenius traces of a Galois representation. For a genus it is exactly GlobalHolonomy. The Hecke operator at p meets Frobenius at the place p, so the threads land on the places, not on the Frey curve.</p>` +
+    `<p>Proved at rank 8, and for the photon at every rank: the solid gold threads. For the matter, from rank 16 up, it is open: at rank 24 it is the same as 24 Galois representations, one per eigen-system. Those are the dashed threads.</p>` +
+    lean('RH.AbsoluteShtuka.frobeniusEquation_ofGenus', 'RH.GluedGenus.globalHolonomy_rank8', 'RH.ShtukaFamily.hasGaloisRep_photon', 'RH.ShtukaFamily.photon_woven', 'RH.ShtukaThree.globalHolonomy_iff')};
+  case 'jitterbug': return {t: 'Ornament at ∞: the jitterbug', h: kind('proved') +
+    `<p>P(t), the cyclic shifts of (±1, ±t, 0): eight rigid triangles that twist as t moves. At t = 1 the cuboctahedron; at t = 1/φ = ${(1 / PHI).toFixed(6)} the icosahedron, where P(t) becomes a 5-design, and on [0, 1] only there. The twist at that point is a boost of rapidity log φ. Now t = ${jitT.toFixed(4)}.</p>` +
+    `<p class="note">An ornament, read side by side with the rest; no map into the shtuka is claimed.</p>` +
+    lean('RH.Jitterbug.isDesign_five_iff', 'RH.Jitterbug.unfold_unique', 'RH.Jitterbug.golden_wick', 'RH.Jitterbug.fuller_jitterbug')};
+  case 'delta': return {t: 'The Δ-step: one more Δ every 24', h: kind('proved') +
+    `<p>For every m, exactly one modular form of weight 12m is 1 + O(q^(m+1)), and exactly one doubly-even enumerator of length 24m has no words of weight 4 to 4m. Each step adds one generator and removes one more shell.</p>` +
+    `<p>Kissing numbers of the extremal forms: ${KISSING.map(([m, k]) => `${24 * m}: ${k}`).join('; ')}. At 24 the form is the Leech lattice's theta series (proved); at 48 and 72 that an actual lattice has it is cited.</p>` +
+    lean('RH.DeltaStep.delta_step', 'RH.DeltaStep.extremal_kissing', 'RH.DeltaStep.latExt_one_eq_leech')};
+  }
+  return null;
+}
+function fibreCaption(f) {
+  const tri = APP.triple, i = tri.infoAt(f.p), {a, b} = tri, p = f.p;
+  if (i.kind === 'good') return {t: `Good prime p = ${p}`, h: kind('proved') +
+    `<p>y² = x(x ${MINUS} ${a})(x + ${b}) is smooth mod ${p}, drawn as a torus whose circle has radius √p. Over 𝔽${sub(p)} it has ${i.N} points, the point at infinity included, so aₚ = p + 1 ${MINUS} #E = ${num(i.ap)}.</p>` +
+    `<p>The Frobenius pair α, ᾱ sits on |α| = √${p} at angle ±θ, with cos θ = aₚ/(2√p) = ${num(+i.cosT.toFixed(4))}, θ = ${(i.theta * 180 / Math.PI).toFixed(1)}°. α + ᾱ = aₚ, αᾱ = p. Hasse: aₚ² = ${i.ap * i.ap} < 4p = ${4 * p}.</p>` +
+    lean('RH.FreyStitch.freyAB_spin_circle', 'RH.FreyStitch.freyAB_matter', 'RH.FreyCollapse.frey_switch')};
+  if (i.kind === 'two') return {t: 'p = 2: a leg the record leaves alone', h: kind('open') +
+    `<p>2 divides abc for every triple a + b = c, so 2 is always a leg, and v₂(Δ) log 2 = ${tri.vDelta(2)} × ${Math.log(2).toFixed(4)} counts in the degree.</p>` +
+    `<p>The record does not treat the reduction at 2 (the model is not minimal there in general), so no ε and no Frobenius pair are drawn, and the fibre is faint.</p>` +
+    lean('RH.AbsoluteShtuka.two_dvd_abc', 'RH.AbsoluteShtuka.freyMod_legs')};
+  const val = {a: tri.a, b: tri.b, c: tri.c}[i.which];
+  const off = p * S > PAIR_MAX ? ` The outer point is drawn off scale.` : '';
+  return {t: `Prime of abc, p = ${p}: the collapse`, h: kind('proved') +
+    `<p>${p} divides ${i.which} = ${val}. Mod ${p} the curve has a node: Δ ≡ 0 but c₄ ≢ 0. The node's constant is c ≡ ${i.cmod}, and ε = (c/${p}) = ${sgn(i.eps)}: ${i.eps > 0 ? 'split, the smooth points form 𝔽ₚˣ' : `non-split, the smooth points form the norm-one torus μ${sub(p + 1)}`}.</p>` +
+    `<p>Smooth points: p ${MINUS} ε = ${p - i.eps}. Counting the node, aₚ = ε = ${sgn(i.eps)}${i.apNode !== null ? ` (this page's point count gives ${sgn(i.apNode)})` : ''}. The Frobenius pair leaves the circle and slides onto the real axis at (ε, εp) = (${sgn(i.eps)}, ${sgn(i.eps * p)}); the local factor is 1 ${MINUS} εT. Drawn to the same scale as the circle; the outer point is fainter because εp is cited.${off}</p>` +
+    `<p class="note">Cited, not proved: the second eigenvalue εp (Tate's uniformisation). The FLT tree's apOfModel reads 1 + ε = ${1 + i.eps} here, because Mathlib's Point leaves out the node.</p>` +
+    lean('RH.FreyCollapse.frey_switch', 'RH.FreyCollapse.ap_with_node_eq', 'RH.FreyCollapse.frey_padic', 'RH.FreyCollapse.apOfModel_frey_bad')};
+}
+function nodeCaption(i) {
+  const cl = CLASSES[i], row = NBR24[i], tot = row.reduce((s, x) => s + x, 0);
+  const nb = row.map((x, j) => [x, j]).filter(([x, j]) => x > 0 && j !== i).sort((u, v) => v[0] - u[0]);
+  const top = nb.slice(0, 3).map(([x, j]) => `${x} to ${CLASSES[j].name}`).join(', ');
+  let extra = '';
+  if (i === 23) extra = `<p>No roots; Aut is Conway's group Co₀. Its row: ${row[23]} to itself and ${row[22]} to A₁²⁴, the shells rΛ(2)/2 and rΛ(4)/48 of its theta series. The reverse count, A₁²⁴ to Λ, is ${NBR24[22][23]}, the one reciprocity forces.</p>`;
+  return {t: i === 23 ? 'Λ, the Leech lattice' : `${cl.name}, class ${i + 1} of 24`, h: kind('cited') +
+    `<p>Roots: ${cl.roots}. |Aut| = ${cl.aut}. Kneser 2-neighbours: ${row[i]} to itself; most to others: ${top}. In all ${tot} = photonCount 24 2. Depth ${depth[i]} from D₂₄ in the 2-neighbour graph.</p>` + extra +
+    `<p class="note">The table is cited data; every row sum, all 576 reciprocity identities and the whole spectrum are checked in the kernel.</p>` +
+    lean('RH.ShtukaThree.rowSum_two', 'RH.ShtukaThree.balanced_two', 'RH.ShtukaThree.connected_two', ...(i === 23 ? ['RH.ShtukaThree.leech_row', 'RH.ShtukaThree.leech_row_shells'] : []))};
+}
+function showCaption(d) {
+  const c = caption(d) || caption({kind: 'overview'});
+  const pin = CAP.pinned ? '<span class="pin">pinned, click empty space to clear</span>' : '';
+  document.getElementById('cap').innerHTML = `${pin}<h3>${c.t}</h3>${c.h}`;
+}
+function tipText(d) {
+  const tri = APP.triple;
+  switch (d.kind) {
+  case 'fibre': case 'pair': { const i = tri.infoAt(d.f.p);
+    if (i.kind === 'good') return `<b>p = ${i.p}</b>, good<br><span class="t2">aₚ = ${num(i.ap)}, θ = ±${(i.theta * 180 / Math.PI).toFixed(1)}°</span>`;
+    if (i.kind === 'two') return `<b>p = 2</b>, leg<br><span class="t2">not treated in the record</span>`;
+    return `<b>p = ${i.p}</b>, prime of abc: node<br><span class="t2">ε = ${sgn(i.eps)} (${i.eps > 0 ? 'split' : 'non-split'}), aₚ = ε</span>`; }
+  case 'inversion': return `<b>u ↦ u⁻¹</b><br><span class="t2">P and ${MINUS}P on the node at p = ${d.f.p}</span>`;
+  case 'bar': return `<b>leg ${d.p}</b><br><span class="t2">vₚ(Δ) log p = ${(tri.vDelta(d.p) * Math.log(d.p)).toFixed(4)}</span>`;
+  case 'inf': case 'infbar': return `<b>∞</b><br><span class="t2">${MINUS}log|Δ| = ${MINUS}${tri.logDelta.toFixed(4)}</span>`;
+  case 'node': return `<b>${CLASSES[d.i].name}</b><br><span class="t2">${NBR24[d.i][d.i]} to itself, depth ${depth[d.i]}</span>`;
+  case 'edge': return `<b>${CLASSES[d.i].name} ↔ ${CLASSES[d.j].name}</b><br><span class="t2">${NBR24[d.i][d.j]} and ${NBR24[d.j][d.i]}</span>`;
+  case 'gap': return `<b>mass gap at 2</b><br><span class="t2">${NV_T2[0] - Math.max(...NV_T2.slice(1))}</span>`;
+  case 'rank8': return `<b>E₈</b><br><span class="t2">${photonCount(8, 2)} neighbours at 2</span>`;
+  case 'rank16': return `<b>rank 16</b><br><span class="t2">rows sum to ${photonCount(16, 2)}</span>`;
+  case 'jitterbug': return `<b>jitterbug</b><br><span class="t2">t = ${jitT.toFixed(4)}</span>`;
+  case 'delta': return `<b>${24 * d.m}</b><br><span class="t2">kissing ${KISSING[d.m - 1][1]}</span>`;
+  case 'spine': return `<b>the places of ℚ</b>`;
+  case 'threads': return `<b>Frobenius = Hecke</b>`;
+  }
+  return '';
+}
+
+/* ======================================================================================
+   UI
+   ====================================================================================== */
+{
+  const box = document.getElementById('presets');
+  for (const pr of PRESETS) {
+    const b = document.createElement('button'); b.textContent = pr.label; b.dataset.a = pr.a; b.dataset.b = pr.b;
+    b.addEventListener('click', () => { document.getElementById('custommsg').textContent = ''; setTriple(pr.a, pr.b, true); });
+    box.appendChild(b);
+  }
+  document.getElementById('cgo').addEventListener('click', () => {
+    const a = Math.round(+document.getElementById('ca').value), b = Math.round(+document.getElementById('cb').value);
+    const msg = document.getElementById('custommsg');
+    if (!(a >= 1 && b >= 1)) { msg.textContent = 'a and b must be positive whole numbers.'; return; }
+    if (a + b > 20000000) { msg.textContent = 'Keep a + b at most 20000000.'; return; }
+    if (gcd(a, b) !== 1) { msg.textContent = `a and b must be coprime (gcd ${gcd(a, b)}).`; return; }
+    msg.textContent = ''; setTriple(a, b, true);
+  });
+  const bind = (id, k, fn) => document.getElementById(id).addEventListener('change', e => { VIS[k] = e.target.checked; fn && fn(); });
+  bind('tConst', 'constellation', () => { constGroup.visible = VIS.constellation; });
+  bind('tLegs', 'legs');
+  bind('tPairs', 'pairs');
+  bind('tBars', 'bars', () => { barsGroup.visible = VIS.bars; });
+  bind('tOrn', 'orn', () => { jit.visible = deltaGroup.visible = VIS.orn; });
+  bind('tLabels', 'labels');
+  const sl = document.getElementById('nprimes'), sv = document.getElementById('nprimesv');
+  const showN = () => { sv.textContent = `${APP.nPrimes} (to ${PRIMES[APP.nPrimes - 1]})`; };
+  sl.addEventListener('input', () => { APP.nPrimes = +sl.value; showN(); rebuildBase(false); runChecks(); });
+  APP.nPrimes = +sl.value; showN();
+  document.querySelectorAll('#views button[data-v]').forEach(b => b.addEventListener('click', () => flyTo(b.dataset.v)));
+  document.getElementById('rot').addEventListener('click', () => setRotate(!controls.autoRotate));
+  const hideBtn = document.getElementById('hide');
+  const toggleBare = () => { document.body.classList.toggle('bare'); hideBtn.textContent = document.body.classList.contains('bare') ? 'Show panels' : 'Hide panels'; };
+  hideBtn.addEventListener('click', toggleBare);
+  window.addEventListener('keydown', e => { if ((e.key === 'h' || e.key === 'H') && !(e.target instanceof HTMLInputElement)) toggleBare(); });
+}
+function setRotate(on) {
+  controls.autoRotate = on;
+  const b = document.getElementById('rot'); b.classList.toggle('on', on); b.textContent = on ? 'Rotating' : 'Rotate';
+}
+const FLY = {active: false};
+// a camera on the face of a fibre, on the side of its node, from the side of infinity
+function closeUp(f) {
+  const P = f.group.position.clone(), q = f.group.quaternion;
+  const Re = new THREE.Vector3(1, 0, 0).applyQuaternion(q), Im = new THREE.Vector3(0, 1, 0).applyQuaternion(q), T = new THREE.Vector3(0, 0, -1).applyQuaternion(q);
+  const e = f.info && f.info.kind === 'bad' ? f.info.eps : 1;
+  const reach = Math.max(f.R, Math.min(S * f.p, PAIR_MAX));
+  const d = 2.4 + 1.85 * reach;
+  const tgt = P.clone().addScaledVector(Re, e * 0.4 * reach).addScaledVector(Im, 0.22 * f.R);
+  return {pos: tgt.clone().addScaledVector(T, -0.86 * d).addScaledVector(Re, e * 0.3 * d).addScaledVector(Im, 0.42 * d), tgt};
+}
+function flyTo(v) {
+  setRotate(false);
+  APP.focus = null;
+  let pos, tgt;
+  if (v === 'overview') { pos = HOME.pos.clone(); tgt = HOME.tgt.clone(); }
+  else if (v === 'const') { pos = new THREE.Vector3(0.6, 19.4, 27.6); tgt = new THREE.Vector3(2.5, 10.6, -1.2); }
+  else if (v === 'horn') { pos = new THREE.Vector3(-17.5, 4.2, 7.5); tgt = new THREE.Vector3(6, 1.2, -1.5); }
+  else if (v === 'pinch') {
+    const odd = APP.triple.legs.filter(p => p !== 2 && APP.fibres.has(p));
+    const p = odd.length ? odd[odd.length - 1] : 2, f = APP.fibres.get(p);
+    ({pos, tgt} = closeUp(f)); APP.focus = f.p;
+    CAP.pinned = {kind: 'fibre', f}; showCaption(CAP.pinned);
+  }
+  Object.assign(FLY, {active: true, t0: performance.now(), dur: 1500, p0: camera.position.clone(), q0: controls.target.clone(), p1: pos, q1: tgt});
+}
+
+/* ---------- picking ---------- */
+const ray = new THREE.Raycaster(); const mouse = new THREE.Vector2(); let mouseIn = false, mx = 0, my = 0, downAt = null;
+const tip = document.getElementById('tip');
+let mouseMoved = false, frameNo = 0;
+renderer.domElement.addEventListener('pointermove', e => { mouseIn = true; mouseMoved = true; mx = e.clientX; my = e.clientY;
+  mouse.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1); });
+renderer.domElement.addEventListener('pointerleave', () => { mouseIn = false; });
+renderer.domElement.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;
+  const hit = pick();
+  CAP.pinned = hit ? hit : null; showCaption(CAP.pinned || {kind: 'overview'});
+  if (!hit || (hit.f && hit.f.p !== APP.focus)) APP.focus = null;
+});
+renderer.domElement.addEventListener('dblclick', () => {
+  const hit = pick(); if (hit && (hit.kind === 'fibre' || hit.kind === 'pair')) {
+    const c = closeUp(hit.f);
+    setRotate(false); APP.focus = hit.f.p;
+    Object.assign(FLY, {active: true, t0: performance.now(), dur: 1300, p0: camera.position.clone(), q0: controls.target.clone(),
+      p1: c.pos, q1: c.tgt});
+  }
+});
+function isShown(o) { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; }
+function pick() {
+  if (!mouseIn) return null;
+  ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObjects(pickables.filter(isShown), false);
+  for (const h of hits) {
+    const d = h.object.userData.pick;
+    if (!d) continue;
+    if (h.object.isSprite && h.object.material.opacity < 0.05) continue;
+    return d;
+  }
+  // threads: test the distance to each thread in screen space
+  if (VIS.constellation) {
+    const m = new THREE.Vector2(mx, my);
+    for (const l of threadsGroup.children) {
+      const pa = l.geometry.attributes.position;
+      const A = new THREE.Vector3().fromBufferAttribute(pa, 0).project(camera), B = new THREE.Vector3().fromBufferAttribute(pa, 1).project(camera);
+      const toS = v => new THREE.Vector2((v.x + 1) / 2 * window.innerWidth, (1 - v.y) / 2 * window.innerHeight);
+      const a = toS(A), b = toS(B), ab = b.clone().sub(a), t = Math.max(0, Math.min(1, m.clone().sub(a).dot(ab) / ab.lengthSq()));
+      if (a.clone().add(ab.multiplyScalar(t)).distanceTo(m) < 3.5 && t > 0.05 && t < 0.95) return {kind: 'threads'};
+    }
+  }
+  return null;
+}
+let lastHoverKey = '';
+function hover() {
+  const d = pick();
+  const key = d ? JSON.stringify({k: d.kind, p: d.f ? d.f.p : d.p, i: d.i, j: d.j, m: d.m}) : '';
+  if (d) {
+    tip.innerHTML = tipText(d); tip.style.display = 'block';
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(window.innerWidth - w - 10, mx + 16) + 'px'; tip.style.top = Math.max(8, my - h - 12) + 'px';
+    renderer.domElement.style.cursor = 'pointer';
+  } else { tip.style.display = 'none'; renderer.domElement.style.cursor = 'grab'; }
+  if (key !== lastHoverKey) {
+    lastHoverKey = key; CAP.hover = d;
+    showCaption(d || CAP.pinned || {kind: 'overview'});
+    // highlight a node's edges
+    const ni = d && d.kind === 'node' ? d.i : (d && d.kind === 'edge' ? -2 : -1);
+    edgeMeshes.forEach(m => {
+      const [i, j] = m.userData.ends;
+      let op = m.userData.baseOp;
+      if (ni >= 0) op = (i === ni || j === ni) ? Math.min(1, op * 2.4 + 0.2) : op * 0.25;
+      if (d && d.kind === 'edge') op = (i === d.i && j === d.j) ? 1 : op * 0.4;
+      m.material.opacity = op;
+    });
+  }
+}
+
+/* ======================================================================================
+   LOOP
+   ====================================================================================== */
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight); composer.setSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(window.innerWidth, window.innerHeight); labelRenderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// spine sparks: light travelling from infinity along the primes
+const sparks = []; for (let i = 0; i < 26; i++) { const s = glowSprite(0xbfe2ff, 0.32, 0.7); scene.add(s); sparks.push({s, u: i / 26}); }
+
+const clock = new THREE.Clock();
+const _wp = new THREE.Vector3();
+function frame() {
+  const now = performance.now(), time = clock.getElapsedTime();
+  DT = Math.min(0.25, time - (frame.last ?? time)); frame.last = time;
+  if (FLY.active) {
+    const u = Math.min(1, (now - FLY.t0) / FLY.dur), e = ease(u);
+    camera.position.lerpVectors(FLY.p0, FLY.p1, e); controls.target.lerpVectors(FLY.q0, FLY.q1, e);
+    if (u >= 1) FLY.active = false;
+  }
+  controls.update();
+  for (const f of APP.fibres.values()) f.step(now, time);
+  updateJitterbug(time);
+  infGroup.userData.halos[0].rotation.z = time * 0.4; infGroup.userData.halos[1].rotation.x = time * 0.3;
+  const leech = nodeMeshes[23]; leech.userData.ring.rotation.set(time * 0.5, time * 0.35, 0);
+  leech.userData.glow.scale.setScalar(3.0 + 0.35 * Math.sin(time * 1.3));
+  specGroup.userData.band.material.opacity = 0.13 + 0.06 * Math.sin(time * 1.1);
+  specGroup.userData.bandGlow.material.opacity = 0.28 + 0.12 * Math.sin(time * 1.1);
+  if (APP.spine) {
+    const [x0, x1] = APP.spine.userData.xr;
+    for (const sp of sparks) { sp.u = (sp.u + 0.0009) % 1; const x = x0 + (x1 - x0) * sp.u; sp.s.position.copy(spinePoint(x));
+      sp.s.material.opacity = 0.5 * Math.sin(Math.PI * sp.u); }
+  }
+  for (const g of barsGroup.children) if (g.userData.p) g.visible = !APP.focus || g.userData.p === APP.focus;
+  threadsGroup.visible = !APP.focus;
+  if (APP.spine) { const k = APP.focus ? 0.45 : 1; APP.spine.children[0].material.opacity = 0.62 * k; APP.spine.children[1].material.opacity = 0.06 * k; }
+  // labels: CSS2D ignores parent visibility, so do it here
+  for (const o of labels) {
+    let vis = VIS.labels && isShown(o.parent);
+    if (o.userData.group === 'pairs') vis = vis && VIS.pairs && o.userData.active && (!APP.focus || o.userData.fibreP === APP.focus);
+    if (o.userData.group === 'bars') vis = vis && VIS.bars;
+    if (o.userData.group === 'focus') vis = vis && APP.focus === o.userData.fibreP && o.userData.active && VIS.pairs;
+    if (o.userData.quiet) vis = vis && (camera.position.distanceTo(o.getWorldPosition(_wp)) < 16);
+    o.visible = vis;
+  }
+  if (mouseMoved || (++frameNo % 8 === 0)) { mouseMoved = false; hover(); }
+  composer.render();
+  labelRenderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+setTriple(PRESETS[3].a, PRESETS[3].b, false);
+// start from smooth tori and let the primes of abc collapse
+for (const f of APP.fibres.values()) {
+  const i = f.info;
+  f.state = {pinch: 0, phiN: i.kind === 'bad' && i.eps < 0 ? Math.PI : 0, angA: i.kind === 'good' ? i.theta : Math.PI / 2,
+    angB: i.kind === 'good' ? -i.theta : -Math.PI / 2, radA: f.R, radB: f.R, pairOp: i.kind === 'two' ? 0 : 1, leg: 0, two: 0,
+    colA: C_GOOD.clone(), colB: C_GOOD.clone()};
+  f.setInfo(i, true);
+}
+TWEEN.t0 = performance.now() + 700;
+showCaption({kind: 'overview'});
+document.getElementById('loading').remove();
+// optional: #triple=a,b&view=pinch|const|horn|overview&still
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  const tr = (h.get('triple') || '').split(',').map(Number);
+  if (tr.length === 2 && tr.every(n => n >= 1) && gcd(tr[0], tr[1]) === 1 && tr[0] + tr[1] <= 20000000) setTriple(tr[0], tr[1], true);
+  if (h.has('still')) setRotate(false);
+  if (h.get('view')) { flyTo(h.get('view')); FLY.dur = 10; }
+}
+readHash();
+window.addEventListener('hashchange', readHash);
+window.__shtuka = {APP, CHECK, flyTo, setTriple, camera, controls, VIS, scene, pickables, caption};
+frame();
+</script>
+</body>
+</html>
