@@ -7,9 +7,11 @@ The Lean is in the tree at `Vendor/Whole/Dec14/FreyStitch/`, namespace `RH.FreyS
 - `FreyStitch.lean`: 20 theorems;
 - `Deuring.lean`: 13 theorems;
 - `Conductor.lean`: 34 theorems;
-- `FreyModularity.lean`: 11 theorems.
+- `FreyModularity.lean`: 11 theorems;
+- `LevelTwo.lean`: 6 theorems;
+- `TateModule.lean`: 11 theorems.
 
-All 78 are on the standard axioms (`Axioms.lean`, `axioms.out`). They are built on:
+All 95 are on the standard axioms (`Axioms.lean`, `axioms.out`). They are built on:
 - the FLT tree's `FreyPackage.freyCurve`, `WeierstrassCurve.legendreCurve` and `WeierstrassCurve.hasseInvariant`
   (`Vendor/FLT/Definitions/`);
 - `RH.AbcRow` (OpenAI's abc, `../abc_row/`).
@@ -189,6 +191,45 @@ Frey curve's eigensystem to the supersingular module is not proved. What is prov
 - the Serre level, and the valuations that let Ribet remove every odd prime;
 - Deuring's criterion at the supersingular places.
 
+## `S₂(Γ₀(2)) = 0` and the Tate module (`LevelTwo.lean`, `TateModule.lean`; Tom: "build the tate module and S2(Γ0(2)) = 0 too")
+
+**`S₂(Γ₀(2)) = 0`, proved (`cuspForm_Gamma0_two_eq_zero`).**
+- `cuspNorm`: the norm of a cusp form, as a level-one cusp form. This is Mathlib's `ModularForm.norm` with the cusp
+  condition added: every translate of a cusp form vanishes at the cusps, after Mathlib's `CuspForm.trace`.
+- `card_quot_Gamma0_two_le`: `Γ₀(2)` has at most three cosets in `SL₂(ℤ)`. For `γ = [[a, b], [c, d]]` one of `c`, `a`,
+  `c − a` is even, and then `γ = g δ` with `g ∈ {1, S, TS}` and `δ ∈ Γ₀(2)` given explicitly.
+- So the norm has weight at most `6 < 12` and vanishes, by Mathlib's `CuspForm.rank_eq_zero_of_weight_lt_twelve`. Then
+  `f = 0` by `ModularForm.norm_eq_zero_iff`.
+- `noLevelTwo`: the stated input `NoLevelTwo` is now proved.
+- **`no_freyPackage_of_modularity`: semistable modularity and Mazur–Ribet alone leave no Frey package.**
+
+**The Tate module, built (`TateModule.lean`).** `tateModule W ℓ` is the sequences `(Pₙ)` with `ℓⁿPₙ = 0` and
+`ℓPₙ₊₁ = Pₙ`, i.e. `lim E[ℓⁿ]`.
+
+| theorem | statement |
+|---|---|
+| `instDistribMulActionTate`, `tate_smul_apply` | `Gal(K/F)` acts on `T_ℓ` pointwise, through the FLT tree's action on points |
+| `tateProj`, `tateProj_smul` | the level maps `T_ℓ → E[ℓⁿ]`, Galois-equivariant |
+| `tateProj_eq_zero_iff` | **`ker(T_ℓ → E[ℓⁿ]) = ℓⁿ T_ℓ`** |
+| `tate_eq_zero_of_nsmul_eq_zero` | `T_ℓ` has no `ℓ`-torsion |
+| `card_tateLevel` | `#E[ℓⁿ](K) = ℓ^{2n}`, `K` algebraically closed, `ℓ ≠ 0` (the FLT tree's `card_torsion_of_isAlgClosed`) |
+| `tateMul_surjective` | `[ℓ] : E[ℓⁿ⁺¹] → E[ℓⁿ]` is onto (kernel `E[ℓ]` of order `ℓ²`, by counting) |
+| **`tateProj_surjective`** | **every point of `E[ℓⁿ]` lifts to `T_ℓ`**, so `T_ℓ/ℓⁿT_ℓ ≅ E[ℓⁿ]`, of order `ℓ^{2n}` |
+| `frey_tate` | for the FLT tree's Frey curve over `ℚ̄` and every `ℓ ≠ 0` |
+
+**Still missing for `HasGaloisRep 2` (`FreyHasGaloisRep`):**
+
+- **`T_ℓ ≅ ℤ_ℓ²` as a `ℤ_ℓ`-module.** The levels are each `(ℤ/ℓⁿ)²` (order `ℓ^{2n}`, killed by `ℓⁿ`, `E[ℓ]` of order
+  `ℓ²`). What is missing is the `ℤ_ℓ`-action, through `PadicInt.toZModPow`, and a compatible choice of bases up the
+  levels.
+- **Continuity.** Each `E[ℓⁿ]` is fixed by the open subgroup of the finite extension its coordinates generate (the FLT
+  tree's `GaloisFactorsThroughFiniteLevel` is that statement level by level). This gives the continuity
+  `HasGaloisRep` asks for.
+- **Unramified at good `p ∤ ℓ`** (Néron–Ogg–Shafarevich).
+- **The trace of Frobenius.** `tr ρ(Frob_p) = a_p = p + 1 − #E(𝔽_p)` needs the reduction map injective on
+  prime-to-`p` torsion, the Frobenius endomorphism `φ` on `E/𝔽_p`, `#E(𝔽_p) = deg(1 − φ)`, and the Weil pairing for
+  `det = p`. This is the one deep piece. `natCard_points` (Deuring.lean) is the point-count side of it.
+
 ## Only stated (hypotheses in the record)
 
 - Alpöge's `SzpiroConjecture.OverRationals`. `szpiro_frey_of_overRationals` applies it to the Frey curve; nothing proves
@@ -208,5 +249,6 @@ Frey curve's eigensystem to the supersingular module is not proved. What is prov
   above is over finite `K`; over `𝔽̄_p` it needs the converse.
 - **Szpiro with the true conductor for general Frey curves.** `E_{A,B}` for coprime `A + B = C` without the FLT
   normalisation (`a ≡ 3 mod 4`, `2 ∣ b`) has a different conductor exponent at 2. `FreySzpiro` keeps `rad(ABC)` there.
-- **GlobalHolonomy, modularity, Ribet.** See the section above: `FreyHasGaloisRep`, `SemistableModularity`,
-  `MazurRibet` and `NoLevelTwo` are stated; the chain from them to "no Frey package" is proved.
+- **GlobalHolonomy, modularity, Ribet.** `NoLevelTwo` is proved (`LevelTwo.lean`). `FreyHasGaloisRep`,
+  `SemistableModularity` and `MazurRibet` are stated, and the chain from the last two to "no Frey package" is proved.
+  The Tate module is built up to the four items above.

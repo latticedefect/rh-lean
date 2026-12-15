@@ -2,6 +2,8 @@ import Vendor.Whole.Dec14.FreyStitch.FreyStitch
 import Vendor.Whole.Dec14.FreyStitch.Deuring
 import Vendor.Whole.Dec14.FreyStitch.Conductor
 import Vendor.Whole.Dec14.FreyStitch.FreyModularity
+import Vendor.Whole.Dec14.FreyStitch.LevelTwo
+import Vendor.Whole.Dec14.FreyStitch.TateModule
 
 #print axioms RH.FreyStitch.freyAB_Δ
 #print axioms RH.FreyStitch.freyAB_c₄
@@ -81,3 +83,18 @@ import Vendor.Whole.Dec14.FreyStitch.FreyModularity
 #print axioms RH.FreyStitch.isSemistableModel_frey
 #print axioms RH.FreyStitch.fullRationalTwoTorsion_frey
 #print axioms RH.FreyStitch.no_freyPackage
+#print axioms RH.FreyStitch.mem_Gamma0_two_iff
+#print axioms RH.FreyStitch.quot_eq_of_eq_mul
+#print axioms RH.FreyStitch.card_quot_Gamma0_two_le
+#print axioms RH.FreyStitch.cuspForm_Gamma0_two_eq_zero
+#print axioms RH.FreyStitch.noLevelTwo
+#print axioms RH.FreyStitch.no_freyPackage_of_modularity
+#print axioms RH.FreyStitch.mem_tateModule
+#print axioms RH.FreyStitch.smul_nsmul_point
+#print axioms RH.FreyStitch.tateProj_smul
+#print axioms RH.FreyStitch.tate_eq_zero_of_nsmul_eq_zero
+#print axioms RH.FreyStitch.tateProj_eq_zero_iff
+#print axioms RH.FreyStitch.card_tateLevel
+#print axioms RH.FreyStitch.tateMul_surjective
+#print axioms RH.FreyStitch.tateProj_surjective
+#print axioms RH.FreyStitch.frey_tate
