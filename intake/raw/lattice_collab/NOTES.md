@@ -325,3 +325,11 @@ splits, the swing `k x − arctan x`, phasor covariance identities, a rounding l
 only; not RH steps". `research/current/STATE.json` and `NEXT_TASK.md` unchanged; his open inputs unchanged. Against the DAG:
 nothing closes or discharges an open statement or door hypothesis. Against the outside proof's digest:
 `paper/digest_vs_path_2026-11-22.md` §7.
+
+- 2026-12-14 · `src/formal/modern/HurwitzOrder.lean`, `HurwitzDivision.lean`, `HurwitzPrincipal.lean` moved into the tree
+  at `Vendor/Whole/Nov08/LatticeCollab/` (`git mv`; imports mapped; at our pin `open scoped Quaternion`, twelve
+  projection lemmas and twelve `simp` calls, each marked `-- PORT:`; no statement changed), for the Hurwitz order's `γ`
+  at `2` (`RH.CdBalance.gamma_two`, `../plans_2026-12-14/cd_balance/NOTES.md`; Tom: "we should have this"). The intake
+  files that import them by bare name (`modern/NormLift.lean`, `HurwitzResidue.lean`, `LabelIdeals.lean`,
+  `audits/V172/Inventory.lean`) stay here.
+

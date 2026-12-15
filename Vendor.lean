@@ -3350,6 +3350,7 @@ import Vendor.Whole.Dec14.AlpogeVerified.AlpogeVerified
 import Vendor.Whole.Dec14.CMCorners.CMCorners
 import Vendor.Whole.Dec14.CdBalance.CdBalance
 import Vendor.Whole.Dec14.CdBalance.CdGamma
+import Vendor.Whole.Dec14.CdBalance.CdGammaTwo
 import Vendor.Whole.Dec14.CdBalance.CdGlobal
 import Vendor.Whole.Dec14.CodeDescent.CodeDescent
 import Vendor.Whole.Dec14.CodeLadder.CodeLadder
@@ -3477,6 +3478,9 @@ import Vendor.Whole.Nov08.Doubling
 import Vendor.Whole.Nov08.FlipTemperature
 import Vendor.Whole.Nov08.GoldenResidue
 import Vendor.Whole.Nov08.KnotsPrimes
+import Vendor.Whole.Nov08.LatticeCollab.HurwitzDivision
+import Vendor.Whole.Nov08.LatticeCollab.HurwitzOrder
+import Vendor.Whole.Nov08.LatticeCollab.HurwitzPrincipal
 import Vendor.Whole.Nov08.LevelThree.Arch
 import Vendor.Whole.Nov08.LevelThree.Complement
 import Vendor.Whole.Nov08.LevelThree.Cross

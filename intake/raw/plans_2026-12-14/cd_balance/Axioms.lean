@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec14.CdBalance.CdBalance
 import Vendor.Whole.Dec14.CdBalance.CdGlobal
 import Vendor.Whole.Dec14.CdBalance.CdGamma
+import Vendor.Whole.Dec14.CdBalance.CdGammaTwo
 
 #print axioms RH.CdBalance.toMatrix_mulRight
 #print axioms RH.CdBalance.det_mulRight
@@ -46,3 +47,20 @@ import Vendor.Whole.Dec14.CdBalance.CdGamma
 #print axioms RH.CdBalance.gamma_five
 #print axioms RH.CdBalance.cd_shift_jB
 #print axioms RH.CdBalance.cd_shift_jA
+#print axioms RH.CdBalance.nrd_toH
+#print axioms RH.CdBalance.hurwitzEmbed_smul
+#print axioms RH.CdBalance.hurwitzEmbed_sub
+#print axioms RH.CdBalance.hurwitzEmbed_zero
+#print axioms RH.CdBalance.toH_hurwitzEmbed_sum
+#print axioms RH.CdBalance.hurwitzOrder_eq_span
+#print axioms RH.CdBalance.basisOneIJK_mem_hurwitzOrder
+#print axioms RH.CdBalance.isOrder_hurwitzOrder
+#print axioms RH.CdBalance.sq_sub_gen
+#print axioms RH.CdBalance.trd_nrd_int_gen
+#print axioms RH.CdBalance.same_parity_of_four_dvd
+#print axioms RH.CdBalance.isMaximalOrder_hurwitzOrder
+#print axioms RH.CdBalance.two_dvd_normForm_iff
+#print axioms RH.CdBalance.normForm_hurwitzMul
+#print axioms RH.CdBalance.isHurwitzRightIdeal_prime_two
+#print axioms RH.CdBalance.gamma_two
+#print axioms DesertOctavian.V172.hurwitz_right_ideal_principal
