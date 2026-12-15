@@ -182,3 +182,6 @@ import Vendor.Whole.Dec14.CdBalance.CdSSGenus
 #print axioms RH.CdBalance.cd_ss_shtuka
 #print axioms RH.CdBalance.cd_ss_shtuka_ramanujan
 #print axioms RH.CdBalance.cdSSShtuka
+#print axioms RH.CdBalance.conjByFiniteIdele_one
+#print axioms RH.CdBalance.one_mem_finiteAdeleBox
+#print axioms RH.CdBalance.cd_ss_shtuka_ramanujan_maximal
