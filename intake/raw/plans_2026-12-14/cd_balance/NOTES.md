@@ -3,11 +3,12 @@
 Tom, 2026-12-14: "what passes at cerdnik frinkeilf or are you forgetting something", then "Yes, build it"; then "identify the
 global π with cd_frobenius's adelic one and get it in"; then "prove the γ exists for the class number one primes"; then
 "we should have this" (for `2` and `13`); then "Yes, build 13"; then "are you building it up from glusing and doing the it with math or just guessing",
-"yes derive it from covolumes"; then "Yes, build it" (the absolute shtuka with ∞ as a leg).
+"yes derive it from covolumes"; then "Yes, build it" (the absolute shtuka with ∞ as a leg); then "Yes, extend it" (to lattices that do not contain
+one another, so that E8 is an instance).
 
 The Lean is in the tree at `Vendor/Whole/Dec14/CdBalance/`, namespace `RH.CdBalance`: `CdBalance.lean` (14 theorems,
 6 definitions), `CdGlobal.lean` (15 theorems, 1 definition), `CdGamma.lean` (15 theorems), `CdGammaTwo.lean` (24 theorems, 4
-definitions) `CdGammaThirteen.lean` (19 theorems, 9 definitions) `CdCovolume.lean` (20 theorems, 6 definitions) and `CdShtuka.lean` (24 theorems, 11 definitions and structures), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
+definitions) `CdGammaThirteen.lean` (19 theorems, 9 definitions) `CdCovolume.lean` (20 theorems, 6 definitions) and `CdShtuka.lean` (47 theorems, 18 definitions and structures), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
 (`Definitions/Def_QuaternionAlgebra_ReducedNorm.lean`), and changes neither.
 
 ## What the record had
@@ -214,47 +215,53 @@ was algebra on that formula. This section derives the term.
 - The case where neither lattice contains the other (`L ⊓ L'` as a `ZLattice`).
 - Gluing: the lattices are still not tied to `GluedGenus`, which holds counts, not lattices.
 
-## The absolute shtuka with `∞` as a leg (`CdShtuka.lean`; Tom: "Yes, build it")
+## The absolute shtuka with `∞` as a leg (`CdShtuka.lean`; Tom: "Yes, build it", "Yes, extend it")
 
 **Why.** `RH.AbsoluteShtuka.AbsShtuka` asks for balance at the finite primes, and the Čerednik–Drinfeld shift misses that
-by `2 log q`. With `∞` as a leg, balance is now read off the covolume (previous section). That is a derived notion, not
-one chosen so that the shift passes.
+by `2 log q`. With `∞` as a leg, balance is now read off the covolume. That is a derived notion, not one chosen so that
+the shift passes.
 
 **Definitions.**
-- `InfModification ι`: a `LegModification` of `ℝ^ι` whose lattices are spans of real bases `v` (for `L`) and `w` (for
-  `L'`), with `L' ≤ L`, and a scale `c > 0` of the form at `∞` on `L'`.
-- `InfModification.BalancedInf`: `covol L = covol (√c·L')`.
-- `AbsShtukaInf ι`: an `InfModification` with one leg, `BalancedInf`, and the four fields of `AbsShtuka`: `moduli`,
-  `cls`, `counted`, `frobenius : moduli.FrobeniusEquation`.
-- `AbsShtukaInf.ofInf`: an `AbsShtukaInf` from a balanced one-leg modification plus those four inputs.
+- `scaleLattice L s` is `s·L`, the pullback of `L` by `x ↦ s⁻¹x` (Mathlib's `ZLattice.comap`).
+- `InfModification ι` is a `LegModification` of `ℝ^ι` whose lattices are any two lattices `Lz`, `L'z`: discrete and
+  spanning, Mathlib's `IsZLattice`, carried as instance fields. Neither has to contain the other. It also carries a
+  scale `c > 0` of the form at `∞` on `L'`.
+- `InfModification.BalancedInf` is `covol L = covol (√c·L')`.
+- `AbsShtukaInf ι` is an `InfModification` with one leg, `BalancedInf`, and `AbsShtuka`'s `moduli`, `cls`, `counted` and
+  `frobenius : moduli.FrobeniusEquation`. `AbsShtukaInf.ofInf` builds one from those inputs.
+- `mapLeg` is a `LegModification` read through an injective additive map. `realLat n H` is the image in `ℝⁿ` of a
+  subgroup of `ℚⁿ`.
 
 **Proved** (standard axioms):
 
 | theorem | statement |
 |---|---|
-| **`InfModification.balancedInf_iff`** | `BalancedInf ↔ degChangeInf = 0` (by `degChangeInf_eq_log_covolume`) |
-| `AbsShtukaInf.degChangeInf_eq_zero` | an absolute shtuka with `∞` as a leg has `degChangeInf = 0` |
-| `realEmbHom`, `realEmb_mem_span`, `realBasis_apply`, `range_realBasis` | `realEmb` is additive and maps the `ℤ`-span of `v` into the real lattice of `v` |
-| `coordMatrix_mulLeft`, `det_coordMatrix_mulLeft`, **`covolume_realBasis_mulLeft`** | the left shift `x ↦ γx`: coordinates `C(γv) = C(v)·Mᵀ`, covolume times `nrd(γ)²` (`det_mulLeft`) |
-| `det_coordMatrix_ne_zero_of_isOrder` | the four generators of an order span `ℍ[ℚ, a, b]` over `ℚ`, so their coordinate determinant is nonzero |
-| `cd_le`, **`cd_relIndex`** | `γO ⊆ O` on the real lattices, and the index `[O : γO] = q²` **read off the covolume ratio** |
-| `cdInfMod`, `cdInfMod_down_up`, **`cdInfMod_balancedInf`**, `cdInfMod_not_balanced` | the Čerednik–Drinfeld modification (`L` = real lattice of `O`, `L'` = that of `γO`, `legs = {q}`, scale `q⁻¹`): `down = q²`, `up = 1`, balanced with `∞` as a leg, not at the finite legs |
-| **`exists_cdInfMod`** | for any order `O = span ℤ v` of a definite `ℍ[ℚ, a, b]` and a unit `γ` with `nrd γ = q` prime and `γO = {h ∈ O \| h = 0 ∨ q ∣ nrd h}`, the modification exists with all of the above (`IsCdInf`) |
-| `v13`, `vLam1`, `vLam0`, `vHurwitz`, `span_v13`, `span_vLam1`, `span_vLam0` | the generators of the five orders |
-| **`cd_inf_two`, `cd_inf_three`, `cd_inf_five`, `cd_inf_seven`, `cd_inf_thirteen`** | **at `q' = 2, 3, 5, 7, 13`, from `gamma_two` … `gamma_thirteen`: the Čerednik–Drinfeld modification of the Hurwitz order, `Lam1 0`, `Lam0 1`, `Lam1 1`, `O13` by its `γ`, balanced with `∞` as a leg at scale `1/q'`** |
+| **`covolume_scaleLattice`** | for **any** lattice `L` of `ℝ^ι`, `covol (s·L) = \|s\|ⁿ covol L` (an arbitrary `ℤ`-basis, `ZLattice.covolume_eq_det`, `Basis.ofZLatticeComap`) |
+| `span_inf_eq_top` | if `L` spans and `[L : L ⊓ L']` is finite, then `L ⊓ L'` spans (`AddSubgroup.exists_nsmul_mem_of_relIndex_ne_zero`) |
+| **`InfModification.degChangeInf_eq_covolume`** | for any two lattices, `degChangeInf = log covol L − log covol (√c·L')`, from `covol (L ⊓ L') = [L : L ⊓ L'] covol L = [L' : L ⊓ L'] covol L'` |
+| **`InfModification.balancedInf_iff`**, `AbsShtukaInf.degChangeInf_eq_zero` | `BalancedInf ↔ degChangeInf = 0` |
+| `relIndex_map_inf_left/right`, `mapLeg_down`, `mapLeg_up` | injective maps keep the indices |
+| `castR`, `mem_realLat`, `discreteTopology_of_int`, `span_top_of_smul_single` | real lattices from `ℚⁿ`: discrete when the coordinates lie in `N⁻¹ℤ`, spanning when they contain `c·eᵢ` |
+| `e8_disc`, `e8_span`, `e8_zlat`, `e8_disc'`, `e8_relIndex`, `e8_zlat'` | E8 and its `p`-neighbour are lattices of `ℝ⁸`: E8 has integer coordinates and contains `2eᵢ`; the neighbour has coordinates in `p⁻¹ℤ`, and `E8 ⊓ L'` has index `p` in E8 |
+| `e8InfMod`, `e8InfMod_down_up`, **`e8InfMod_balancedInf`** | E8's Kneser step at `p` read in `ℝ⁸`, scale `1`: `down = up = p`, so the covolume is preserved |
+| **`e8ShtukaInf`**, `e8ShtukaInf_balanced` | **E8 at every prime `p` is an `AbsShtukaInf`, with no hypothesis**: the genus of rank 8 (one class, `e8Neighbours p` neighbours) and `globalHolonomy_rank8`. It is balanced both at the finite leg and with `∞` as a leg |
+| `realEmbHom`, `realEmb_mem_span`, `realBasis_apply`, `range_realBasis`, `coordMatrix_mulLeft`, `det_coordMatrix_mulLeft`, `covolume_realBasis_mulLeft`, `det_coordMatrix_ne_zero_of_isOrder` | the quaternion real lattices under the left shift `x ↦ γx`: covolume times `nrd(γ)²` |
+| `cd_le`, **`cd_relIndex`** | `γO ⊆ O` on the real lattices; `[O : γO] = q²` read off the covolume ratio |
+| `cdInfMod`, `cdInfMod_down_up`, **`cdInfMod_balancedInf`**, `cdInfMod_not_balanced`, **`exists_cdInfMod`** | the Čerednik–Drinfeld modification of any order of a definite algebra by a `γ` generating its prime above `q`: `legs = {q}`, `down = q²`, `up = 1`, scale `q⁻¹`, balanced with `∞` as a leg, not at the finite legs |
+| **`cd_inf_two`, `cd_inf_three`, `cd_inf_five`, `cd_inf_seven`, `cd_inf_thirteen`** | that modification at `2, 3, 5, 7, 13` for the Hurwitz order, `Lam1 0`, `Lam0 1`, `Lam1 1`, `O13` |
 
-**So.** At all five class-number-one primes, the Čerednik–Drinfeld shift is a modification with `∞` as a leg, balanced
-in the covolume sense, with no hypothesis. To be an `AbsShtukaInf` it still needs the moduli, the class map, the count
-and the Frobenius equation (`AbsShtukaInf.ofInf`).
+**So.**
+- `AbsShtukaInf` has instances with no hypothesis: **E8 at every prime** (`e8ShtukaInf`).
+- At all five class-number-one primes, the Čerednik–Drinfeld shift is a modification balanced with `∞` as a leg, with no
+  hypothesis.
+- So the definition has one class of instances where `∞` is not needed (E8: finite and `∞` balance agree at scale `1`)
+  and one where only `∞` balances (CD: `down = q² ≠ 1 = up`).
 
 **Not built.**
-- The moduli and Frobenius equation of the quaternion class set.
-  - The record has the Čerednik–Drinfeld Frobenius only pointwise (`cd_frobenius_of_cerednikDrinfeld`).
-  - That rests on the record's CD data, including `IsDefiniteRamifiedExactlyAt`, which has no proved instance.
-  - The Drinfeld–Lafforgue form (`FrobeniusEquation`: every Hecke eigensystem is a Galois representation) for the class
-    set would need Eichler–Shimura or Jacquet–Langlands for these orders. Neither is in the record.
-- With class number one, the class set has one class, but the neighbour counts (`ℓ + 1` ideals of norm `ℓ`) are not
-  proved here.
-- Lattices that do not contain one another. E8's Kneser neighbours are of that kind, so `e8Shtuka` is not yet an
-  `AbsShtukaInf`.
-- The lattices tied to `GluedGenus`.
+- The moduli and Frobenius equation of the quaternion class set. Without them the Čerednik–Drinfeld modification is not
+  an `AbsShtukaInf` (`AbsShtukaInf.ofInf` takes them as inputs).
+  - The record has the CD Frobenius only pointwise, on CD data that include `IsDefiniteRamifiedExactlyAt`, which has no
+    proved instance.
+  - The `FrobeniusEquation` form would need Eichler–Shimura or Jacquet–Langlands for these orders.
+- With class number one, the neighbour counts (`ℓ + 1` ideals of norm `ℓ`) are not proved.
+- The lattices tied to `GluedGenus`: E8's class map is the constant one, as in `e8Shtuka`.
