@@ -1,0 +1,199 @@
+primes p = 7 mod 8 below 200: [7, 23, 31, 47, 71, 79, 103, 127, 151, 167, 191, 199]
+PASS p=7 (a) |Q|=(p-1)/2, -1 not in Q, 2 in Q
+PASS p=7 (a) |Q n (Q-d)| over d != 0   values [1], (p-3)/4 = 1
+PASS p=7 (b) row weights   [4]
+PASS p=7 (b) G G^T = 0
+PASS p=7 (c) dim = (p+1)/2   dim 4
+PASS p=7 (c) self-dual
+PASS p=7 (c) <Q+k> + <N+k> = F2^p, dims   ranks 4, 4, sum-span 7
+PASS p=7 (d) Construction A: rank, integral, even, det 1   rank 8, det 1
+PASS p=7 (e) weight distribution doubly even, A4 agrees   {0: 1, 4: 14, 8: 1}
+PASS p=7 (e) A2 = 0
+     p=7: A4 = 14, vectors with x.x = 4: 240, d = 4
+PASS p=7 (f) span of shifts vs prod_(i in Q) (x - alpha^i)   equal
+/var/tmp/sage-10.9-current/local/lib/python3.14/site-packages/sage/coding/code_constructions.py:667:
+********************************************************************************
+The function DuadicCodeOddPair has several issues which may cause wrong results
+This issue is being tracked at https://github.com/sagemath/sage/issues/25896.
+********************************************************************************
+PASS p=7 (f) span of shifts vs Sage QuadraticResidueCode   equal
+PASS p=7 (f) extension vs Sage ExtendedQuadraticResidueCode   equal
+PASS p=23 (a) |Q|=(p-1)/2, -1 not in Q, 2 in Q
+PASS p=23 (a) |Q n (Q-d)| over d != 0   values [5], (p-3)/4 = 5
+PASS p=23 (b) row weights   [12]
+PASS p=23 (b) G G^T = 0
+PASS p=23 (c) dim = (p+1)/2   dim 12
+PASS p=23 (c) self-dual
+PASS p=23 (c) <Q+k> + <N+k> = F2^p, dims   ranks 12, 12, sum-span 23
+PASS p=23 (d) Construction A: rank, integral, even, det 1   rank 24, det 1
+PASS p=23 (e) weight distribution doubly even, A4 agrees   {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+PASS p=23 (e) A2 = 0
+PASS p=23 (e) A4 = 0 (Lean minimum weight 8)   A4 = 0
+     p=23: A4 = 0, vectors with x.x = 4: 48, d = 8
+PASS p=23 (f) span of shifts vs prod_(i in Q) (x - alpha^i)   equal
+PASS p=23 (f) span of shifts vs Sage QuadraticResidueCode   equal
+PASS p=23 (f) extension vs Sage ExtendedQuadraticResidueCode   equal
+PASS p=31 (a) |Q|=(p-1)/2, -1 not in Q, 2 in Q
+PASS p=31 (a) |Q n (Q-d)| over d != 0   values [7], (p-3)/4 = 7
+PASS p=31 (b) row weights   [16]
+PASS p=31 (b) G G^T = 0
+PASS p=31 (c) dim = (p+1)/2   dim 16
+PASS p=31 (c) self-dual
+PASS p=31 (c) <Q+k> + <N+k> = F2^p, dims   ranks 16, 16, sum-span 31
+PASS p=31 (d) Construction A: rank, integral, even, det 1   rank 32, det 1
+PASS p=31 (e) weight distribution doubly even, A4 agrees   {0: 1, 8: 620, 12: 13888, 16: 36518, 20: 13888, 24: 620, 32: 1}
+PASS p=31 (e) A2 = 0
+PASS p=31 (e) A4 = 0 (Lean minimum weight 8)   A4 = 0
+     p=31: A4 = 0, vectors with x.x = 4: 64, d = 8
+PASS p=31 (f) span of shifts vs prod_(i in Q) (x - alpha^i)   equal after x -> -x
+PASS p=31 (f) span of shifts vs Sage QuadraticResidueCode   equal after x -> -x
+PASS p=31 (f) extension vs Sage ExtendedQuadraticResidueCode   equal after x -> -x
+PASS p=47 (a) |Q|=(p-1)/2, -1 not in Q, 2 in Q
+PASS p=47 (a) |Q n (Q-d)| over d != 0   values [11], (p-3)/4 = 11
+PASS p=47 (b) row weights   [24]
+PASS p=47 (b) G G^T = 0
+PASS p=47 (c) dim = (p+1)/2   dim 24
+PASS p=47 (c) self-dual
+PASS p=47 (c) <Q+k> + <N+k> = F2^p, dims   ranks 24, 24, sum-span 47
+PASS p=47 (d) Construction A: rank, integral, even, det 1   rank 48, det 1
+PASS p=47 (e) weight distribution doubly even, A4 agrees   {0: 1, 12: 17296, 16: 535095, 20: 3995376, 24: 7681680, 28: 3995376, 32: 535095, 36: 17296, 48: 1}
+PASS p=47 (e) A2 = 0
+     p=47: A4 = 0, vectors with x.x = 4: 96, d = 12
+PASS p=47 (f) span of shifts vs prod_(i in Q) (x - alpha^i)   equal
+NOTE p=47 (f) Sage's codes.QuadraticResidueCode raises TypeError (unsupported operand parent(s) for ^: 'Finite Field in z of size 2^23' and 'Rational Field'); compared by polynomial only
+PASS p=71 (a) |Q|=(p-1)/2, -1 not in Q, 2 in Q
+PASS p=71 (a) |Q n (Q-d)| over d != 0   values [17], (p-3)/4 = 17
+PASS p=71 (b) row weights   [36]
+PASS p=71 (b) G G^T = 0
+PASS p=71 (c) dim = (p+1)/2   dim 36
+PASS p=71 (c) self-dual
+PASS p=71 (c) <Q+k> + <N+k> = F2^p, dims   ranks 36, 36, sum-span 71
+PASS p=71 (d) Construction A: rank, integral, even, det 1   rank 72, det 1
+PASS p=71 (e) A2 = 0
+     p=71: A4 = 0, vectors with x.x = 4: 144, d = not computed
+PASS p=71 (f) span of shifts vs prod_(i in Q) (x - alpha^i)   equal
+NOTE p=71 (f) Sage's codes.QuadraticResidueCode raises TypeError (unsupported operand parent(s) for ^: 'Finite Field in z of size 2^35' and 'Rational Field'); compared by polynomial only
+PASS p=79 (a) |Q|=(p-1)/2, -1 not in Q, 2 in Q
+PASS p=79 (a) |Q n (Q-d)| over d != 0   values [19], (p-3)/4 = 19
+PASS p=79 (b) row weights   [40]
+PASS p=79 (b) G G^T = 0
+PASS p=79 (c) dim = (p+1)/2   dim 40
+PASS p=79 (c) self-dual
+PASS p=79 (c) <Q+k> + <N+k> = F2^p, dims   ranks 40, 40, sum-span 79
+PASS p=79 (d) Construction A: rank, integral, even, det 1   rank 80, det 1
+PASS p=79 (e) A2 = 0
+     p=79: A4 = 0, vectors with x.x = 4: 160, d = not computed
+PASS p=79 (f) span of shifts vs prod_(i in Q) (x - alpha^i)   equal after x -> -x
+NOTE p=79 (f) Sage's codes.QuadraticResidueCode raises TypeError (unsupported operand parent(s) for ^: 'Finite Field in z of size 2^39' and 'Rational Field'); compared by polynomial only
+PASS p=103 (a) |Q|=(p-1)/2, -1 not in Q, 2 in Q
+PASS p=103 (a) |Q n (Q-d)| over d != 0   values [25], (p-3)/4 = 25
+PASS p=103 (b) row weights   [52]
+PASS p=103 (b) G G^T = 0
+PASS p=103 (c) dim = (p+1)/2   dim 52
+PASS p=103 (c) self-dual
+PASS p=103 (c) <Q+k> + <N+k> = F2^p, dims   ranks 52, 52, sum-span 103
+PASS p=103 (d) Construction A: rank, integral, even, det 1   rank 104, det 1
+PASS p=103 (e) A2 = 0
+     p=103: A4 = 0, vectors with x.x = 4: 208, d = not computed
+PASS p=103 (f) span of shifts vs prod_(i in Q) (x - alpha^i)   equal after x -> -x
+NOTE p=103 (f) Sage's codes.QuadraticResidueCode raises TypeError (unsupported operand parent(s) for ^: 'Finite Field in z of size 2^51' and 'Rational Field'); compared by polynomial only
+PASS p=127 (a) |Q|=(p-1)/2, -1 not in Q, 2 in Q
+PASS p=127 (a) |Q n (Q-d)| over d != 0   values [31], (p-3)/4 = 31
+PASS p=127 (b) row weights   [64]
+PASS p=127 (b) G G^T = 0
+PASS p=127 (c) dim = (p+1)/2   dim 64
+PASS p=127 (c) self-dual
+PASS p=127 (c) <Q+k> + <N+k> = F2^p, dims   ranks 64, 64, sum-span 127
+PASS p=127 (d) Construction A: rank, integral, even, det 1   rank 128, det 1
+PASS p=127 (e) A2 = 0
+     p=127: A4 = 0, vectors with x.x = 4: 256, d = not computed
+PASS p=127 (f) span of shifts vs prod_(i in Q) (x - alpha^i)   equal after x -> -x
+PASS p=127 (f) span of shifts vs Sage QuadraticResidueCode   equal after x -> -x
+PASS p=127 (f) extension vs Sage ExtendedQuadraticResidueCode   equal after x -> -x
+PASS p=151 (a) |Q|=(p-1)/2, -1 not in Q, 2 in Q
+PASS p=151 (a) |Q n (Q-d)| over d != 0   values [37], (p-3)/4 = 37
+PASS p=151 (b) row weights   [76]
+PASS p=151 (b) G G^T = 0
+PASS p=151 (c) dim = (p+1)/2   dim 76
+PASS p=151 (c) self-dual
+PASS p=151 (c) <Q+k> + <N+k> = F2^p, dims   ranks 76, 76, sum-span 151
+PASS p=151 (d) Construction A: rank, integral, even, det 1   rank 152, det 1
+PASS p=151 (e) A2 = 0
+     p=151: A4 = 0, vectors with x.x = 4: 304, d = not computed
+PASS p=151 (f) span of shifts vs prod_(i in Q) (x - alpha^i)   equal after x -> -x
+PASS p=151 (f) span of shifts vs Sage QuadraticResidueCode   equal after x -> -x
+PASS p=151 (f) extension vs Sage ExtendedQuadraticResidueCode   equal after x -> -x
+PASS p=167 (a) |Q|=(p-1)/2, -1 not in Q, 2 in Q
+PASS p=167 (a) |Q n (Q-d)| over d != 0   values [41], (p-3)/4 = 41
+PASS p=167 (b) row weights   [84]
+PASS p=167 (b) G G^T = 0
+PASS p=167 (c) dim = (p+1)/2   dim 84
+PASS p=167 (c) self-dual
+PASS p=167 (c) <Q+k> + <N+k> = F2^p, dims   ranks 84, 84, sum-span 167
+PASS p=167 (d) Construction A: rank, integral, even, det 1   rank 168, det 1
+PASS p=167 (e) A2 = 0
+     p=167: A4 = 0, vectors with x.x = 4: 336, d = not computed
+PASS p=167 (f) span of shifts vs prod_(i in Q) (x - alpha^i)   equal after x -> -x
+NOTE p=167 (f) Sage's codes.QuadraticResidueCode raises TypeError (unsupported operand parent(s) for ^: 'Finite Field in z of size 2^83' and 'Rational Field'); compared by polynomial only
+PASS p=191 (a) |Q|=(p-1)/2, -1 not in Q, 2 in Q
+PASS p=191 (a) |Q n (Q-d)| over d != 0   values [47], (p-3)/4 = 47
+PASS p=191 (b) row weights   [96]
+PASS p=191 (b) G G^T = 0
+PASS p=191 (c) dim = (p+1)/2   dim 96
+PASS p=191 (c) self-dual
+PASS p=191 (c) <Q+k> + <N+k> = F2^p, dims   ranks 96, 96, sum-span 191
+PASS p=191 (d) Construction A: rank, integral, even, det 1   rank 192, det 1
+PASS p=191 (e) A2 = 0
+     p=191: A4 = 0, vectors with x.x = 4: 384, d = not computed
+PASS p=191 (f) span of shifts vs prod_(i in Q) (x - alpha^i)   equal after x -> -x
+NOTE p=191 (f) Sage's codes.QuadraticResidueCode raises TypeError (unsupported operand parent(s) for ^: 'Finite Field in z of size 2^95' and 'Rational Field'); compared by polynomial only
+PASS p=199 (a) |Q|=(p-1)/2, -1 not in Q, 2 in Q
+PASS p=199 (a) |Q n (Q-d)| over d != 0   values [49], (p-3)/4 = 49
+PASS p=199 (b) row weights   [100]
+PASS p=199 (b) G G^T = 0
+PASS p=199 (c) dim = (p+1)/2   dim 100
+PASS p=199 (c) self-dual
+PASS p=199 (c) <Q+k> + <N+k> = F2^p, dims   ranks 100, 100, sum-span 199
+PASS p=199 (d) Construction A: rank, integral, even, det 1   rank 200, det 1
+PASS p=199 (e) A2 = 0
+     p=199: A4 = 0, vectors with x.x = 4: 400, d = not computed
+PASS p=199 (f) span of shifts vs prod_(i in Q) (x - alpha^i)   equal
+NOTE p=199 (f) Sage's codes.QuadraticResidueCode raises TypeError (unsupported operand parent(s) for ^: 'Finite Field in z of size 2^99' and 'Rational Field'); compared by polynomial only
+PASS (g) tau7, tau23, rho, sigma are permutations
+PASS (g) tau7 -> hamGen: relabelled code = target code
+PASS (g) tau23 -> golayGen: relabelled code = target code
+PASS (g) sigma o rho = tau23
+PASS (g) tree's qrGenF (Rung32 formula) spans the code of extQRGen 31
+PASS (h) QR(31)^ and RM(2,5): same weight distribution   {0: 1, 8: 620, 12: 13888, 16: 36518, 20: 13888, 24: 620, 32: 1}
+PASS (h) QR(31)^ and RM(2,5) not permutation equivalent   is_permutation_equivalent = False
+PASS (i) control p=2 (p mod 8 = 2) not self-orthogonal   first nonzero entry (0, 1), 2 of 4
+PASS (i) control p=3 (p mod 8 = 3) not self-orthogonal   first nonzero entry (0, 1), 6 of 9
+PASS (i) control p=5 (p mod 8 = 5) not self-orthogonal   first nonzero entry (0, 2), 10 of 25
+PASS (i) control p=11 (p mod 8 = 3) not self-orthogonal   first nonzero entry (0, 1), 110 of 121
+PASS (i) control p=13 (p mod 8 = 5) not self-orthogonal   first nonzero entry (0, 2), 78 of 169
+PASS (i) control p=17 (p mod 8 = 1) not self-orthogonal   first nonzero entry (0, 1), 136 of 289
+PASS (i) control p=19 (p mod 8 = 3) not self-orthogonal   first nonzero entry (0, 1), 342 of 361
+PASS (i) control p=29 (p mod 8 = 5) not self-orthogonal   first nonzero entry (0, 2), 406 of 841
+PASS (i) control p=37 (p mod 8 = 5) not self-orthogonal   first nonzero entry (0, 2), 666 of 1369
+PASS (i) control p=41 (p mod 8 = 1) not self-orthogonal   first nonzero entry (0, 1), 820 of 1681
+PASS (i) control p=43 (p mod 8 = 3) not self-orthogonal   first nonzero entry (0, 1), 1806 of 1849
+PASS (i) control p=53 (p mod 8 = 5) not self-orthogonal   first nonzero entry (0, 2), 1378 of 2809
+PASS (i) control p=59 (p mod 8 = 3) not self-orthogonal   first nonzero entry (0, 1), 3422 of 3481
+
+summary: p | dim | A2 | A4 | x.x=4 vectors | d | weight distribution | QR code | extended | seconds
+7 | 4 | 0 | 14 | 240 | 4 | {0: 1, 4: 14, 8: 1} | equal | equal | 0.56
+23 | 12 | 0 | 0 | 48 | 8 | {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1} | equal | equal | 0.02
+31 | 16 | 0 | 0 | 64 | 8 | {0: 1, 8: 620, 12: 13888, 16: 36518, 20: 13888, 24: 620, 32: 1} | equal after x -> -x | equal after x -> -x | 0.02
+47 | 24 | 0 | 0 | 96 | 12 | {0: 1, 12: 17296, 16: 535095, 20: 3995376, 24: 7681680, 28: 3995376, 32: 535095, 36: 17296, 48: 1} | equal | Sage library error | 0.2
+71 | 36 | 0 | 0 | 144 | None | None | equal | Sage library error | 0.05
+79 | 40 | 0 | 0 | 160 | None | None | equal after x -> -x | Sage library error | 0.06
+103 | 52 | 0 | 0 | 208 | None | None | equal after x -> -x | Sage library error | 0.11
+127 | 64 | 0 | 0 | 256 | None | None | equal after x -> -x | equal after x -> -x | 0.23
+151 | 76 | 0 | 0 | 304 | None | None | equal after x -> -x | equal after x -> -x | 0.55
+167 | 84 | 0 | 0 | 336 | None | None | equal after x -> -x | Sage library error | 0.75
+191 | 96 | 0 | 0 | 384 | None | None | equal after x -> -x | Sage library error | 1.51
+199 | 100 | 0 | 0 | 400 | None | None | equal | Sage library error | 1.84
+
+stops: none
+soft failures: none
+wall time 375.3 s
