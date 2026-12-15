@@ -9,9 +9,10 @@ The Lean is in the tree at `Vendor/Whole/Dec14/FreyStitch/`, namespace `RH.FreyS
 - `Conductor.lean`: 34 theorems;
 - `FreyModularity.lean`: 11 theorems;
 - `LevelTwo.lean`: 6 theorems;
-- `TateModule.lean`: 11 theorems.
+- `TateModule.lean`: 11 theorems;
+- `FrobeniusTrace.lean`: 18 theorems.
 
-All 95 are on the standard axioms (`Axioms.lean`, `axioms.out`). They are built on:
+All 113 are on the standard axioms (`Axioms.lean`, `axioms.out`). They are built on:
 - the FLT tree's `FreyPackage.freyCurve`, `WeierstrassCurve.legendreCurve` and `WeierstrassCurve.hasseInvariant`
   (`Vendor/FLT/Definitions/`);
 - `RH.AbcRow` (OpenAI's abc, `../abc_row/`).
@@ -229,6 +230,43 @@ Frey curve's eigensystem to the supersingular module is not proved. What is prov
 - **The trace of Frobenius.** `tr ρ(Frob_p) = a_p = p + 1 − #E(𝔽_p)` needs the reduction map injective on
   prime-to-`p` torsion, the Frobenius endomorphism `φ` on `E/𝔽_p`, `#E(𝔽_p) = deg(1 − φ)`, and the Weil pairing for
   `det = p`. This is the one deep piece. `natCard_points` (Deuring.lean) is the point-count side of it.
+
+## Toward the trace of Frobenius (`FrobeniusTrace.lean`; Tom: "build the trace of frobenius too", "Build the partial pieces")
+
+The full formula `tr ρ_ℓ(Frob_p) = a_p`, `det = p` is not built. It needs isogeny-degree theory in characteristic `p`:
+- `1 − φ` maps `E(𝔽̄_p)` onto itself with kernel `E(𝔽_p)`;
+- the degree of a separable isogeny equals the size of its kernel;
+- duals add, so `φ + φ̂ = [a]`.
+
+The FLT tree's dual-isogeny layer turns a dual pair into the characteristic polynomial (`DualEndData`,
+`charPoly_of_dualIsogenyExistence`, `exists_isDualPair_of_sepFrobFactor`). Its degree theory is in characteristic 0
+only. Proved here, the two pieces reachable without it:
+
+| theorem | statement |
+|---|---|
+| `galois_trivial_two` | `Gal(ℚ̄/ℚ)` acts trivially on `E_{A,B}[2](ℚ̄) = {0, (0,0), (A,0), (−B,0)}` (FLT count `#E[2] = 4`) |
+| `two_dvd_card_freyAB` | `(0, 0)` has order `2` mod `p`, so `#E_{A,B}(𝔽_p)` is even |
+| **`freyAB_trace_mod_two`** | **the trace formula mod 2:** for every `σ` (a Frobenius at `p` included), the FLT tree's `galoisTrace` on `E[2]` is `a_p`, and its determinant is `p`, mod `2`, at every odd good `p` |
+| `exists_algebraMap_eq_of_pow_eq` | in any field over `𝔽_p`, `x^p = x` ⇒ `x ∈ 𝔽_p` |
+| **`exists_fixed_torsion_iff`** | **the `p`-power Frobenius of `k ⊇ 𝔽_p` fixes a nonzero `ℓ`-torsion point iff `ℓ ∣ #E(𝔽_p)`** |
+| **`det_one_sub_frobenius_eq_zero_iff_charpoly`** | **`det(1 − ρ̄_ℓ(Frob)) = 0` in `𝔽_ℓ` iff `ℓ ∣ 1 − a_p + p`**, the value at `1` of `x² − a_p x + p` |
+| `freyAB_det_one_sub_frobenius` | the same for the Frey curve, with the FLT tree's `apOfModel` |
+
+So the characteristic polynomial of Frobenius on `E[ℓ]` and `x² − a_p x + p` agree, mod `ℓ`, on whether `1` is a root.
+For the Frey curve they agree mod `2` entirely.
+
+**Still missing for the full formula:**
+- `1 − φ` onto, with kernel `E(𝔽_p)`;
+- the separable degree;
+- the additivity of duals.
+
+With them, the FLT tree's `charPoly_of_dualIsogenyExistence` gives `φ² − a_p φ + p = 0`. From that, `tr = a_p` and
+`det = p` on every `E[ℓⁿ]` with `φ` not scalar.
+
+**Missing for the Frey curve over `ℚ`:** identifying `Frob_p ∈ Gal(ℚ̄/ℚ)` on `E[ℓⁿ](ℚ̄)` with Frobenius on the reduction.
+- The FLT tree has reduction onto the `ℓ`-torsion (`exists_reduceHom_eq_of_nsmul_eq_zero_of_natCast_ne_zero`), and both
+  sides have `ℓ^{2n}` points.
+- The decomposition-group equivariance of the reduction map is not assembled.
 
 ## Only stated (hypotheses in the record)
 

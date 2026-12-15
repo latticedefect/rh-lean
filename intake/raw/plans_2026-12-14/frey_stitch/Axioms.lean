@@ -4,6 +4,7 @@ import Vendor.Whole.Dec14.FreyStitch.Conductor
 import Vendor.Whole.Dec14.FreyStitch.FreyModularity
 import Vendor.Whole.Dec14.FreyStitch.LevelTwo
 import Vendor.Whole.Dec14.FreyStitch.TateModule
+import Vendor.Whole.Dec14.FreyStitch.FrobeniusTrace
 
 #print axioms RH.FreyStitch.freyAB_Δ
 #print axioms RH.FreyStitch.freyAB_c₄
@@ -98,3 +99,21 @@ import Vendor.Whole.Dec14.FreyStitch.TateModule
 #print axioms RH.FreyStitch.tateMul_surjective
 #print axioms RH.FreyStitch.tateProj_surjective
 #print axioms RH.FreyStitch.frey_tate
+#print axioms RH.FreyStitch.freyAB_isElliptic_of
+#print axioms RH.FreyStitch.twoTorsion_equation
+#print axioms RH.FreyStitch.two_nsmul_twoTorsionPt
+#print axioms RH.FreyStitch.smul_twoTorsionPt
+#print axioms RH.FreyStitch.mem_two_torsion
+#print axioms RH.FreyStitch.twoTorsionList_injective
+#print axioms RH.FreyStitch.galois_trivial_two
+#print axioms RH.FreyStitch.galoisRep_two_eq_one
+#print axioms RH.FreyStitch.two_dvd_card_freyAB
+#print axioms RH.FreyStitch.freyAB_trace_mod_two
+#print axioms RH.FreyStitch.exists_algebraMap_eq_of_pow_eq
+#print axioms RH.FreyStitch.frobenius_smul_map
+#print axioms RH.FreyStitch.exists_fixed_torsion_iff
+#print axioms RH.FreyStitch.baseChange_zmod_self
+#print axioms RH.FreyStitch.card_baseChange_zmod
+#print axioms RH.FreyStitch.det_one_sub_frobenius_eq_zero_iff
+#print axioms RH.FreyStitch.det_one_sub_frobenius_eq_zero_iff_charpoly
+#print axioms RH.FreyStitch.freyAB_det_one_sub_frobenius
