@@ -64,11 +64,13 @@ The joins between genera:
 1. **The Čerednik–Drinfeld shtuka has no moduli attached.**
    - `cd_inf_two` … `cd_inf_thirteen` are balanced modifications (`CdShtuka.lean`), but not `AbsShtukaInf`s.
    - The moduli they call for is `ofGenus (brandtGenus O)`. Its Frobenius equation is `GlobalHolonomy (brandtGenus O)`.
-2. **Class number one, in FLT's sense, is not proved for any of the five orders** (Hurwitz, `Lam1 0`, `Lam0 1`, `Lam1 1`,
-   `O13`). That would say `ClassSet (finiteIdeleStabilizer O)` has one element.
-   - Nearest piece: lattice_collab's `hurwitz_right_ideal_principal`, that every right ideal of the Hurwitz order is
-     principal. It uses lattice_collab's own notion of right ideal, and nothing joins it to `ClassSet`.
-   - For the other four orders the record has `γ` (`gamma_three` … `gamma_thirteen`), but no class-number statement.
+2. **Class number one, in FLT's sense** (`ClassSet (finiteIdeleStabilizer O)` has one element).
+   - **Proved at `2` and `3`** after this audit: `RH.CdBalance.classNumberOne_two` and `classNumberOne_three`
+     (`CdClassOne.lean`, Euclidean division).
+   - **Open at `5`, `7`, `13`** (`Lam0 1`, `Lam1 1`, `O13`).
+   - Nearest piece found by the audit: lattice_collab's `hurwitz_right_ideal_principal`, that every right ideal of the
+     Hurwitz order is principal. It uses lattice_collab's own notion of right ideal, and nothing joined it to
+     `ClassSet`; `CdClassOne` does that join for `2` through `exists_hurwitz_near`.
 3. **The Brandt count `ℓ + 1`.**
    - With one class, `nbr ℓ` is the number of `U`-cosets met by `primeHeckeSet O ℓ` (`heckeKernel`, `HeckeIncidence`).
    - The record has half of `= ℓ + 1`: (L4), `exists_primeHeckeSet_injective_cosets` (`HeckeCosets`). It gives `ℓ + 1`

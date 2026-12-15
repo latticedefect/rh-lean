@@ -5,6 +5,7 @@ import Vendor.Whole.Dec14.CdBalance.CdGammaTwo
 import Vendor.Whole.Dec14.CdBalance.CdGammaThirteen
 import Vendor.Whole.Dec14.CdBalance.CdCovolume
 import Vendor.Whole.Dec14.CdBalance.CdShtuka
+import Vendor.Whole.Dec14.CdBalance.CdClassOne
 
 #print axioms RH.CdBalance.toMatrix_mulRight
 #print axioms RH.CdBalance.det_mulRight
@@ -154,3 +155,18 @@ import Vendor.Whole.Dec14.CdBalance.CdShtuka
 #print axioms RH.CdBalance.e8InfMod_balancedInf
 #print axioms RH.CdBalance.e8ShtukaInf_balanced
 #print axioms RH.CdBalance.e8ShtukaInf
+#print axioms RH.CdBalance.nrd_eq_def
+#print axioms RH.CdBalance.nrd_pos_of_ne_zero
+#print axioms RH.CdBalance.nrd_smul_rat
+#print axioms RH.CdBalance.algebraMap_eq_mk
+#print axioms RH.CdBalance.mul_star_eq_nrd
+#print axioms RH.CdBalance.star_mul_eq_nrd
+#print axioms RH.CdBalance.exists_natCast_smul_mem_of_mem_ofFiniteIdele
+#print axioms RH.CdBalance.exists_natCast_mem_ofFiniteIdele
+#print axioms RH.CdBalance.principal_of_isNormEuclidean
+#print axioms RH.CdBalance.classSet_eq_of_isNormEuclidean
+#print axioms RH.CdBalance.subsingleton_classSet_of_isNormEuclidean
+#print axioms RH.CdBalance.isNormEuclidean_hurwitzOrder
+#print axioms RH.CdBalance.classNumberOne_two
+#print axioms RH.CdBalance.isNormEuclidean_Lam1_zero
+#print axioms RH.CdBalance.classNumberOne_three
