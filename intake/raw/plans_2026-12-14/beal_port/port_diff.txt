@@ -1,0 +1,407 @@
+=== OAI/NumberTheory/Beal/Weighted.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+56c57
+<   exact finsum_le_finsum hf.finite' hg.finite' fun v ↦
+---
+>   exact finsum_le_finsum' hf.finite' hg.finite' fun v ↦  -- PORT: their `finsum_le_finsum`; ours is `finsum_le_finsum'` (additive `finprod_le_finprod'`)
+=== OAI/NumberTheory/Beal/Asymptotic.lean
+2c2
+< import Mathlib.Topology.Algebra.Group.ContinuousDiv
+---
+> import Mathlib.Topology.Algebra.Group.Basic  -- PORT: their Mathlib.Topology.Algebra.Group.ContinuousDiv (`ContinuousDiv` and its lemmas are in Group.Defs/Basic at our pin)
+=== OAI/NumberTheory/Beal/LocalModel.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Segre/Roof.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Segre/Grid.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Segre/Coefficients.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Segre/Labels.lean
+66c66
+<     simpa using L.ultra.add_eq_right_of_lt (AbsoluteValue.map_neg _) (h.trans_eq (map_one L.av).symm)
+---
+>     simpa using L.ultra.add_eq_right_of_lt (h.trans_eq (map_one L.av).symm)  -- PORT: their `simpa using L.ultra.add_eq_right_of_lt (AbsoluteValue.map_neg _) (h.trans_eq (map_one L.av).symm)`; our `IsNonarchimedean.add_eq_*` takes no `map_neg` argument (the seminorm class gives it)
+=== OAI/NumberTheory/Beal/Segre/Mesh.lean
+6a7
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Bose/ResidueLabels.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+65c66
+<       L.ultra.add_eq_right_of_lt (AbsoluteValue.map_neg _) (by rwa [h.sep hji.symm]), h.sep hji.symm]
+---
+>       L.ultra.add_eq_right_of_lt (by rwa [h.sep hji.symm]), h.sep hji.symm]  -- PORT: their `L.ultra.add_eq_right_of_lt (AbsoluteValue.map_neg _) (by rwa [h.sep hji.symm]), h.sep hji.symm]`; our `IsNonarchimedean.add_eq_*` takes no `map_neg` argument (the seminorm class gives it)
+103c104
+<       eval_C, sub_eq_add_neg, L.ultra.add_eq_right_of_lt (AbsoluteValue.map_neg _)]
+---
+>       eval_C, sub_eq_add_neg, L.ultra.add_eq_right_of_lt]  -- PORT: their `eval_C, sub_eq_add_neg, L.ultra.add_eq_right_of_lt (AbsoluteValue.map_neg _)]`; our `IsNonarchimedean.add_eq_*` takes no `map_neg` argument (the seminorm class gives it)
+256c257
+<   rw [sub_eq_add_neg _ (p.val * L.lift i z), L.ultra.add_eq_left_of_lt (AbsoluteValue.map_neg _) lt, h] at eq
+---
+>   rw [sub_eq_add_neg _ (p.val * L.lift i z), L.ultra.add_eq_left_of_lt lt, h] at eq  -- PORT: their `rw [sub_eq_add_neg _ (p.val * L.lift i z), L.ultra.add_eq_left_of_lt (AbsoluteValue.map_neg _) lt, h] at eq`; our `IsNonarchimedean.add_eq_*` takes no `map_neg` argument (the seminorm class gives it)
+270c271
+<   rw [show a-b = x-y + ((a-x) - (b-y)) by ring, L.ultra.add_eq_left_of_lt (AbsoluteValue.map_neg _) lt, h]
+---
+>   rw [show a-b = x-y + ((a-x) - (b-y)) by ring, L.ultra.add_eq_left_of_lt lt, h]  -- PORT: their `rw [show a-b = x-y + ((a-x) - (b-y)) by ring, L.ultra.add_eq_left_of_lt (AbsoluteValue.map_neg _) lt, h]`; our `IsNonarchimedean.add_eq_*` takes no `map_neg` argument (the seminorm class gives it)
+=== OAI/NumberTheory/Beal/Bose/Shears.lean
+6a7
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Bose/SeedBasic.lean
+6a7
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Bose/SeedTest.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Bose/Measure.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Bose/Branch.lean
+96c96
+<   rw [Nat.cast_add, Nat.cast_one, Nat.cast_mul, L.ultra.add_eq_right_of_lt (AbsoluteValue.map_neg _), map_one]
+---
+>   rw [Nat.cast_add, Nat.cast_one, Nat.cast_mul, L.ultra.add_eq_right_of_lt, map_one]  -- PORT: their `rw [Nat.cast_add, Nat.cast_one, Nat.cast_mul, L.ultra.add_eq_right_of_lt (AbsoluteValue.map_neg _), map_one]`; our `IsNonarchimedean.add_eq_*` takes no `map_neg` argument (the seminorm class gives it)
+=== OAI/NumberTheory/Beal/Pair/FifthDescent.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Tactic/PackedRingCore.lean
+8a9
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+135c136
+<   simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+---
+>   simp only [coeff_add]  -- PORT: their `simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]`; our `coeff` is Mathlib's `MvPolynomial.coeff`, whose `coeff_add` is named
+228c229
+<     simp [linear, Finsupp.single_apply]
+---
+>     simp [linear, Finsupp.single_apply, apply_ite]  -- PORT: their `simp [linear, Finsupp.single_apply]`; our `simp` does not push the cast through the `if` unasked
+=== OAI/NumberTheory/Beal/Cyclic/PrimeSum.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Cyclic/FiberLocal.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Cyclic/BridgeStability.lean
+6a7
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+107c108
+<     have hc (i) : v.abv (a i) ≤ 1 := (v.isNonarchimedean.apply_intCast_le_one (map_zero_le v.abv 1) (map_one v.abv) v.abv.map_neg)
+---
+>     have hc (i) : v.abv (a i) ≤ 1 := (v.isNonarchimedean.apply_intCast_le_one)  -- PORT: their `apply_intCast_le_one (map_zero_le v.abv 1) (map_one v.abv) v.abv.map_neg`; our lemma takes no side conditions (type classes give f 0, f 1)
+=== OAI/NumberTheory/Beal/Rate/Ladder.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Mean/Regular.lean
+2c2
+< import Mathlib.Topology.Algebra.Group.ContinuousDiv
+---
+> import Mathlib.Topology.Algebra.Group.Basic  -- PORT: their Mathlib.Topology.Algebra.Group.ContinuousDiv (`ContinuousDiv` and its lemmas are in Group.Defs/Basic at our pin)
+=== OAI/NumberTheory/Beal/Mean/Basic.lean
+3c3
+< public import Mathlib.Basic.Real.Basic
+---
+> public import Mathlib.Data.Real.Basic  -- PORT: their Mathlib.Basic.Real.Basic
+=== OAI/NumberTheory/Beal/NeutralSubstitution/LocalBoxes.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/NeutralSubstitution/Cooling.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/NeutralSubstitution/RowRealization.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Width/Low.lean
+2a3
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Width/Shape.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Width/Algebra.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/ProbeCalculus/ProbeFocus.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/ProbeCalculus/ProbePack.lean
+2a3
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/ProbeCalculus/SaturationSamples.lean
+3c3
+< public import Mathlib.Basic.Countable.Defs
+---
+> public import Mathlib.Data.Countable.Defs  -- PORT: their Mathlib.Basic.Countable.Defs
+=== OAI/NumberTheory/Beal/ProbeCalculus/ProbeElementary.lean
+2a3
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Calibration/MoveCosts.lean
+81c81
+<     rw [← M.det_of_isLowerTriangular (fun _ _ h => LDL.isLowerTriangular_lowerInv ha h)]
+---
+>     rw [← M.det_of_isLowerTriangular (fun _ _ h => LDL.lowerInv_triangular ha h)]  -- PORT: their `LDL.isLowerTriangular_lowerInv ha h`; ours is `LDL.lowerInv_triangular` (entrywise, `i < j`)
+88c88
+<     rw [diagonal_mul, show M x y = 0 from LDL.isLowerTriangular_lowerInv ha h, mul_zero]
+---
+>     rw [diagonal_mul, show M x y = 0 from LDL.lowerInv_triangular ha h, mul_zero]  -- PORT: their `LDL.isLowerTriangular_lowerInv ha h`; ours is `LDL.lowerInv_triangular` (entrywise, `i < j`)
+=== OAI/NumberTheory/Beal/PowerPrice/Torus.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Cone/Leg.lean
+2a3
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Cone/Batch.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Cone/Concentration.lean
+2a3
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Cone/Wire.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Cone/Geometry.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Cone/Rear.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Spectral/Basic.lean
+146c146
+<   exact mul_le_of_le_one_right (v.abv.nonneg _) (v.isNonarchimedean.apply_intCast_le_one (map_zero_le v.abv 1) (map_one v.abv) v.abv.map_neg)
+---
+>   exact mul_le_of_le_one_right (v.abv.nonneg _) (v.isNonarchimedean.apply_intCast_le_one)  -- PORT: their `apply_intCast_le_one (map_zero_le v.abv 1) (map_one v.abv) v.abv.map_neg`; our lemma takes no side conditions (type classes give f 0, f 1)
+=== OAI/NumberTheory/Beal/JetBounds/Aligned.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/JetBounds/Strip.lean
+11a12
+> import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Gauss/Descent.lean
+8a9
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Gauss/Power.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Gauss/Generic.lean
+125c125
+<   rw [hv.apply_sum_eq_of_lt (term i) v.map_neg (Finset.mem_univ t)
+---
+>   rw [hv.apply_sum_eq_of_lt (fun a => (v.map_neg a).symm) (l := term i) (Finset.mem_univ t)  -- PORT: their `hv.apply_sum_eq_of_lt (term i) v.map_neg (Finset.mem_univ t)`; ours takes `f_neg : ∀ a, f a = f (-a)` first and `l` implicit
+=== OAI/NumberTheory/Beal/Gauss/PriceAt.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Gauss/BatchArch.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Numerics/Raw.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Edwards/Klein.lean
+4c4
+< public import Mathlib.Basic.Real.Basic
+---
+> public import Mathlib.Data.Real.Basic  -- PORT: their Mathlib.Basic.Real.Basic
+=== OAI/NumberTheory/Beal/Degree/Interpolation.lean
+7a8
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+65c66
+<   simpa using hv.add_eq_right_of_lt (AbsoluteValue.map_neg _) (a := x-1) (b := (1 : K)) (by simpa using h)
+---
+>   simpa using hv.add_eq_right_of_lt (x := x-1) (y := (1 : K)) (by simpa using h)  -- PORT: our argument names are `x`, `y` (theirs `a`, `b`); their `simpa using hv.add_eq_right_of_lt (AbsoluteValue.map_neg _) (a := x-1) (b := (1 : K)) (by simpa using h)`; our `IsNonarchimedean.add_eq_*` takes no `map_neg` argument (the seminorm class gives it)
+86c87
+<       rw [sub_eq_add_neg, hv.add_eq_left_of_lt (AbsoluteValue.map_neg _), hx x h]
+---
+>       rw [sub_eq_add_neg, hv.add_eq_left_of_lt, hx x h]  -- PORT: their `rw [sub_eq_add_neg, hv.add_eq_left_of_lt (AbsoluteValue.map_neg _), hx x h]`; our `IsNonarchimedean.add_eq_*` takes no `map_neg` argument (the seminorm class gives it)
+=== OAI/NumberTheory/Beal/Degree/SingularValues.lean
+23a24
+> import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Degree/Span.lean
+6a7
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Degree/Power.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Degree/Action.lean
+107c107
+<   unfold MvPolynomial.coeff
+---
+>   -- PORT: their `unfold MvPolynomial.coeff` (their abbrev to `AddMonoidAlgebra.coeff`); our `coeff_sum_X_pow_of_fintype` is stated in Mathlib's `MvPolynomial.coeff`
+=== OAI/NumberTheory/Beal/Degree/Determinant.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Degree/Multinomial.lean
+22c22
+<   apply (hv.apply_natCast_le_one (map_zero_le v 1) (map_one v)).eq_or_lt.resolve_right
+---
+>   apply (hv.apply_natCast_le_one).eq_or_lt.resolve_right  -- PORT: their `apply_natCast_le_one (map_zero_le v 1) (map_one v)`; our lemma takes no side conditions (type classes give f 0, f 1)
+28c28
+<     exact (mul_le_of_le_one_left (v.nonneg _) (hv.apply_intCast_le_one (map_zero_le v 1) (map_one v) v.map_neg)).trans_lt hb
+---
+>     exact (mul_le_of_le_one_left (v.nonneg _) (hv.apply_intCast_le_one)).trans_lt hb  -- PORT: their `apply_intCast_le_one (map_zero_le v 1) (map_one v) v.map_neg`; our lemma takes no side conditions (type classes give f 0, f 1)
+=== OAI/NumberTheory/Beal/Degree/Tensor.lean
+8a9
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Jets/Lower.lean
+6a7
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Jets/LateGhost.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Jets/PrismSeparation.lean
+5,6c5,6
+< import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
+< import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm
+---
+> import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients  -- PORT: their Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
+> -- PORT: their `import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm`; our pin has the single file above
+=== OAI/NumberTheory/Beal/Jets/PrismTensor.lean
+124c124,125
+<   induction x using TensorProduct.inductionOn with
+---
+>   induction x using TensorProduct.induction_on with  -- PORT: their `TensorProduct.inductionOn` (no zero case) is our `TensorProduct.induction_on`
+>   | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
+=== OAI/NumberTheory/Beal/Jets/FontaineWitt.lean
+9a10
+> import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Jets/FontaineDual.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Profile/Band.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Profile/Shape.lean
+3c3
+< public import Mathlib.Basic.Finite.Prod
+---
+> public import Mathlib.Data.Finite.Prod  -- PORT: their Mathlib.Basic.Finite.Prod
+=== OAI/NumberTheory/Beal/Profile/RasterDensity.lean
+2a3
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Profile/Saturation.lean
+38c38
+<   simpa only [sub_add_cancel, max_eq_right hu.le, hv] using L.ultra.add_eq_max_of_ne L.av.map_neg h.ne
+---
+>   simpa only [sub_add_cancel, max_eq_right hu.le, hv] using L.ultra.add_eq_max_of_ne h.ne  -- PORT: their `simpa only [sub_add_cancel, max_eq_right hu.le, hv] using L.ultra.add_eq_max_of_ne L.av.map_neg h.ne`; our `IsNonarchimedean.add_eq_*` takes no `map_neg` argument (the seminorm class gives it)
+=== OAI/NumberTheory/Beal/Profile/Radial.lean
+2a3
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Sensor/Port.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Sensor/Signals.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Sensor/PageCost.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Sensor/NoiseProfile.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Mordell/Tape.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/Mordell/Key.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+139c140
+<         unfold slope twiceB Cubic.g Cubic.A
+---
+>         unfold Enumeration.slope twiceB Cubic.g Cubic.A  -- PORT: their `unfold slope …`; at our pin Mathlib's `_root_.slope` is also in scope, so the name is qualified
+=== OAI/NumberTheory/Beal/Klein/RealGeometry.lean
+3c3
+< public import Mathlib.Basic.Real.Basic
+---
+> public import Mathlib.Data.Real.Basic  -- PORT: their Mathlib.Basic.Real.Basic
+=== OAI/NumberTheory/Beal/Klein/PhysicalPackPositive.lean
+3c3
+< public import Mathlib.Basic.Real.Basic
+---
+> public import Mathlib.Data.Real.Basic  -- PORT: their Mathlib.Basic.Real.Basic
+=== OAI/NumberTheory/Beal/WindowPrice/Grid.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/WindowPrice/Candidate.lean
+6a7
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/SpectralBound/MarkerError.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/PrimeEstimate/Right.lean
+82,83c82,84
+<     logDeriv_mul (f := fun z => z - 1) s (sub_one_ne hs) (riemannZeta_ne_zero_of_one_lt_re hs) (by fun_prop)
+<       (differentiableAt_riemannZeta (sub_ne_zero.mp (sub_one_ne hs))),
+---
+>     (show logDeriv ((fun z => z - 1) * riemannZeta) s = _ from
+>       logDeriv_mul (f := fun z => z - 1) s (sub_one_ne hs) (riemannZeta_ne_zero_of_one_lt_re hs) (by fun_prop)
+>       (differentiableAt_riemannZeta (sub_ne_zero.mp (sub_one_ne hs)))),  -- PORT: their `logDeriv_mul` is stated for `f * g`, ours for `fun z => f z * g z`; `show` restates it in their form (defeq)
+=== OAI/NumberTheory/Beal/PrimeEstimate/Disk.lean
+137,138c137,138
+<       have heq := logDeriv_mul (f := fun w => w-ρ) c hc₁ hc₂ (by fun_prop)
+<         (hg.differentiableAt (ball_mem_nhds c hR))
+---
+>       have heq : logDeriv ((fun w => w - ρ) * g) c = _ := logDeriv_mul (f := fun w => w-ρ) c hc₁ hc₂ (by fun_prop)
+>         (hg.differentiableAt (ball_mem_nhds c hR))  -- PORT: their `have heq := logDeriv_mul …`; their `logDeriv_mul` is stated for `f * g`, ours for `fun z => f z * g z`; the type restates it in their form (defeq)
+=== OAI/NumberTheory/Beal/SectorTap/Definitions.lean
+6a7
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Beal/SectorTap/SweepBasis.lean
+36,38c36,38
+<     simp only [Basis.repr_reindex, Finsupp.equivMapDomain_apply, Equiv.symm_symm, integralBasis_repr_apply,
+<       eq_intCast, Rat.cast_intCast, Complex.norm_intCast] at h
+<     simp only [b, Basis.equivFun_apply, Basis.repr_reindex, Finsupp.equivMapDomain_apply, Equiv.symm_symm]
+---
+>     simp only [Basis.repr_reindex, Finsupp.mapDomain_equiv_apply, Equiv.symm_symm, integralBasis_repr_apply,
+>       eq_intCast, Rat.cast_intCast, Complex.norm_intCast] at h  -- PORT: their `Finsupp.equivMapDomain_apply`; our `Basis.repr_reindex` gives `mapDomain`, so `Finsupp.mapDomain_equiv_apply` (as Mathlib's own House.lean at our pin)
+>     simp only [b, Basis.equivFun_apply, Basis.repr_reindex, Finsupp.mapDomain_equiv_apply, Equiv.symm_symm]  -- PORT: their `Finsupp.equivMapDomain_apply`, as above
+=== OAI/Combinatorics/WeakComposition.lean
+7a8
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/ABC/Witt/Shape.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Transcendence/AffineSol.lean
+148a149
+>     | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
+162a164
+>     | zero => exact continuous_const  -- PORT: our `TensorProduct.induction_on` has a zero case
+=== OAI/NumberTheory/Transcendence/Curves/Cover/IsChange.lean
+206a207
+>   | zero => simpa using smul 0 0  -- PORT: our `TensorProduct.induction_on` has a zero case; `0 = 0 • f 0`
+=== OAI/NumberTheory/Transcendence/Shared/PolyAction/Basic.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+99c100
+<     simp [coeff_monomial, hi.eq_iff]
+---
+>     simp [coeff_sum, coeff_monomial, hi.eq_iff]  -- PORT: their `simp [coeff_monomial, hi.eq_iff]`; our `coeff` is Mathlib's `MvPolynomial.coeff`, whose `coeff_sum` is named
+102c103
+<     simp [coeff_monomial, hne, hz]
+---
+>     simp [coeff_sum, coeff_monomial, hne, hz]  -- PORT: their `simp [coeff_monomial, hne, hz]`; our `coeff` is Mathlib's `MvPolynomial.coeff`, whose `coeff_sum` is named
+266c267
+<   simp [affine, coeff]
+---
+>   simp [affine, coeff_sum, coeff_C_mul, coeff_X, coeff_C]  -- PORT: their `simp [affine, coeff]` (unfolding their abbrev to `AddMonoidAlgebra.coeff`); our `coeff` is Mathlib's def, so its lemmas are named
+272c273
+<   simp [affine, coeff, coeff_X, coeff_C, ne,
+---
+>   simp [affine, coeff_sum, coeff_C_mul, coeff_X, coeff_C, ne,  -- PORT: their `simp [affine, coeff, coeff_X, coeff_C, ne,`; our `coeff` is Mathlib's def, so its lemmas are named
+292c293
+<     simp [affine, coeff, coeff_X, coeff_C, hz, hs] at h
+---
+>     simp [affine, coeff_sum, coeff_C_mul, coeff_X, coeff_C, hz, hs] at h  -- PORT: their `simp [affine, coeff, coeff_X, coeff_C, hz, hs] at h`; our `coeff` is Mathlib's def, so its lemmas are named
+=== OAI/SetTheory/CountableIncompleteness.lean
+6a7
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/Transcendence/Shared/Smooth.lean
+146c146,147
+<       induction z using TensorProduct.inductionOn with
+---
+>       induction z using TensorProduct.induction_on with  -- PORT: their `TensorProduct.inductionOn` (no zero case) is our `TensorProduct.induction_on`
+>       | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
