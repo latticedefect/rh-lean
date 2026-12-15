@@ -167,6 +167,36 @@ In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/PlaceReduction.lean`: 3 t
 So at level 1 FLT's reduction of places is the specialization of `j`-values. Piece (b) remains: FLT's `T_ℓ`
 (`heckeDivBar`) of the place `j = a` is the sum of the places `j = b` over the roots of `Φ_ℓ`.
 
+## Join 1: the congruence on places to the shtuka (`JZeroJoin.lean`, Tom: "Yes, join 1 first")
+
+In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/JZeroJoin.lean`: 3 theorems and 1 structure, standard axioms. The route
+now runs end to end in Lean:
+
+```
+PlaceCongruence (node, inside SpecialFibreData)
+  → heckeCongruence_pic0                           red (T_ℓ x) = (Fr + Ver)(red x) on J₀(N)
+  → frobeniusQuadratic_JZero_of_specialFibreData   FLT's hES: σ² − T_ℓσ + ℓ = 0 on J₀(N)
+  → ramanujan_ssGenus_of_specialFibreData          the shtuka's Ramanujan bound (RH.GluedGenus.ramanujan_ssGenus)
+```
+
+**`SpecialFibreData N p ℓ A`** is the per-prime bundle. Its fields:
+- the residue field is algebraically closed, and `modularFunctionFieldC` over it is a curve;
+- Kronecker's data;
+- FLT's inputs for `T_ℓ` on `J₀(N)`;
+- a reduction `LaurentReductionInputs` to `modularFunctionFieldC`;
+- **`PlaceCongruence`**;
+- Frobenius to `Fr`;
+- injectivity on `p`-power torsion.
+
+Its `T_ℓ` clause on `Pic⁰` and `Ver ∘ Fr = ℓ` are theorems, not fields. Only `T_ℓ` is used, not the whole Hecke algebra,
+and there is no inertia clause. The earlier door `ramanujan_ssGenus_of_reduction` (through `JZeroReduction`, FLT's packaging
+with a full Hecke family) stays; this one is the sharper.
+
+How the level-1 files relate: `KroneckerRoots → LevelOneCongruence → CharZeroModel → PlaceReduction` prove
+`PlaceCongruence`'s content on the `j`-line (points, FLT's places, the characteristic-`0` model, the reduction of places),
+except piece (b). They are the level-1 template; the shtuka's route uses `SpecialFibreData` at the level `p` of
+`ramanujan_ssGenus`.
+
 ## Open: `JZeroReduction`, and where it can be filled from
 
 - **FLT's q-expansion reduction** (statements in the tree, hypotheses of `ramanujan_ssGenus`):

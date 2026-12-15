@@ -46,3 +46,10 @@
 'RH.MixedEichlerShimura.ord_pos_of_mem_of_inv_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MixedEichlerShimura.mem_and_inv_not_mem_of_ord_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MixedEichlerShimura.reduction_placeOfJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.charP_residueField_of_liesOverPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.frobeniusQuadratic_JZero_of_specialFibreData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.MixedEichlerShimura.ramanujan_ssGenus_of_specialFibreData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
