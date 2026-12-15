@@ -3279,6 +3279,7 @@ import Vendor.Whole.Dec14.AbcFormalConjectures.AbcFormalConjectures
 import Vendor.Whole.Dec14.AbcRow.AbcHeight
 import Vendor.Whole.Dec14.AbcRow.AbcRow
 import Vendor.Whole.Dec14.AbcRow.AbcWire
+import Vendor.Whole.Dec14.AbcSubspace.AbcSubspace
 import Vendor.Whole.Dec14.AlphaDigits.AlphaDigits
 import Vendor.Whole.Dec14.CMCorners.CMCorners
 import Vendor.Whole.Dec14.CodeDescent.CodeDescent
