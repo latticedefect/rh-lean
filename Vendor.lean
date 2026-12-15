@@ -3441,6 +3441,10 @@ import Vendor.Whole.Dec14.TwistLadder.TwistLadder
 import Vendor.Whole.Dec14.VertexWalks.VertexWalks
 import Vendor.Whole.Dec14.ZetaLadder.ZetaLadder
 import Vendor.Whole.Dec15.CdData.CdShift
+import Vendor.Whole.Dec15.CdData.HeBridge
+import Vendor.Whole.Dec15.CdData.HeClass
+import Vendor.Whole.Dec15.CdData.HePlace
+import Vendor.Whole.Dec15.CdData.HeSupersingular
 import Vendor.Whole.Dec15.CdData.LocalAniso
 import Vendor.Whole.Dec15.CdData.LocalDivision
 import Vendor.Whole.Dec15.CdData.LocalForms

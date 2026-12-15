@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec15.CdData.LocalDivision
 import Vendor.Whole.Dec15.CdData.CdShift
+import Vendor.Whole.Dec15.CdData.HeBridge
 
 #print axioms RH.CdData.nrd_eq
 #print axioms RH.CdData.coe_eq_mk
@@ -57,3 +58,19 @@ import Vendor.Whole.Dec15.CdData.CdShift
 #print axioms RH.CdData.cd_shift_three
 #print axioms RH.CdData.cd_shift_five
 #print axioms RH.CdData.cd_shift_seven
+#print axioms RH.CdData.classSet_mk_eq_of_ofFiniteIdele_eq_smul
+#print axioms RH.CdData.intCast_end_apply
+#print axioms RH.CdData.dual_comp_comp
+#print axioms RH.CdData.comp_dual_comp
+#print axioms RH.CdData.eq_of_star_mul_eq
+#print axioms RH.CdData.classSet_eq_of_kernelIdealSet
+#print axioms RH.CdData.eq_zero_of_pow_smul
+#print axioms RH.CdData.noTorsion_of_isogeny
+#print axioms RH.CdData.mem_ssJSet_of_isogeny
+#print axioms RH.CdData.mem_maximalIdeal_of_eq_comap
+#print axioms RH.CdData.mk_ne_zero
+#print axioms RH.CdData.isModuliPlaceOf_moduliPlaceOfPoint_one
+#print axioms RH.CdData.isModuliPlaceOf_moduliPlace_one
+#print axioms RH.CdData.exists_ssPlace_of_moduliPlace_one
+#print axioms RH.CdData.he_of_matching
+#print axioms RH.CdData.cd_ss_shtuka_ramanujan_of_matching
