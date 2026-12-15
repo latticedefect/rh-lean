@@ -27,7 +27,7 @@ statements, and the `IsModuliPlaceOf` theorems beyond their names.
 | `v`, `hRv` | generators of the order | quaternion, proved | `span_v13`, `span_vLam1`, `span_vLam0`, `hurwitzOrder_eq_span` |
 | `Λ₁`, `hΛ₁` | a maximal order | quaternion, proved | `isMaximalOrder_hurwitzOrder`, `isMaximalOrder_Lam1_vendored`, `isMaximalOrder_Lam0`, `isMaximalOrder_O13` |
 | `N = 1`, `m`, `hm₁`, `hmN`, `hm`, `R`, `hR`, `hRN` | the Eichler order of level `N` | level-one bookkeeping | expected immediate with `m = 1`, `R = Λ₁` (`conjByFiniteIdele Λ 1 = Λ`, `1` in the box, `relIndex_self`); **not written** |
-| **`hdef : IsDefiniteRamifiedExactlyAt a b q'`** | `a < 0`, `b < 0`, and at every finite place `v`, `ℍ ⊗ ℚ_v` is a division algebra exactly when `v = q'` | **quaternion, local** | **no instance is proved in the record or the FLT tree**, which only uses it as a hypothesis. None was found in OpenAI's statement list (their files are general over number fields, and their proofs were not read). See below |
+| **`hdef : IsDefiniteRamifiedExactlyAt a b q'`** | `a < 0`, `b < 0`, and at every finite place `v`, `ℍ ⊗ ℚ_v` is a division algebra exactly when `v = q'` | **quaternion, local** | **proved at the five algebras** (`RH.CdData.isDefiniteRamifiedExactlyAt_two` … `_thirteen`, below). Before that no instance was proved in the record or the FLT tree, which only used it as a hypothesis, and none was found in OpenAI's statement list |
 | `X₁`, `hss`, `θ₁`, `hθ₁`, `hθ₁Λ` | a supersingular curve whose endomorphism ring is `Λ₁` (Deuring) | FLT statement | `RHIntake.FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder`, imported as a `Prop`; its input is `hdef` |
 | `e`, `he` | the matching `ClassSet ≃ ssPlaces`, with the moduli-place condition the Čerednik–Drinfeld theorem needs | FLT statement plus a **bridge** | the FLT input `CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` gives `e` at level one, but in **kernel-ideal / `j`-invariant form**, not the moduli-place form `he`. A bridge is needed, through the FLT tree's `IsModuliPlaceOf` theorems (`eq_of_isModuliPlaceOf`, `isModuliPlaceOf_nonempty`, `IsModuliPlaceOf_mem_toValuationSubring_of_isIntegral_jModElt`). It also needs `Fintype (ClassSet …)`, which at class number one follows from `classNumberOne_two`/`_three` (open at `5, 7, 13`) |
 | `data`, `hKr` | the modular polynomial `Φ_{q'}` and Kronecker's congruence | FLT theorems and statements | existence in the tree: `ModularCurve.PhiGen_exists_modularPolynomialData_coeff_eq`, `exists_modularPolynomialData_evalSymm` (`Vendor/FLT/Theorems`). Kronecker: `ModularCurve_kroneckerCongruence`, an FLT statement covering every `data` |
@@ -36,7 +36,7 @@ statements, and the `IsModuliPlaceOf` theorems beyond their names.
 | `A`, `hA`, and the residue-field instances | a valuation ring of `ℚ̄` over `q'`; `κ` algebraically closed of characteristic `q'` | standard plus an FLT statement | `ValuationSubring_isAlgClosed_residueField_of_isAlgClosed` (FLT statement) |
 
 So, apart from the FLT tree's statements (which the record treats as proved in the FLT tree and imports as `Prop`s):
-- **`IsDefiniteRamifiedExactlyAt`** is the only quaternion-side fact nothing proves.
+- **`IsDefiniteRamifiedExactlyAt`** was the only quaternion-side fact nothing proved; it is now proved at the five algebras.
 - **The `he` bridge** is the only missing join between FLT statements.
 - **The level-one bookkeeping** is unwritten.
 
@@ -105,12 +105,77 @@ namespace `RH.CdData`, 14 theorems, standard axioms, `Axioms.lean`, `axioms.out`
 | **`forall_isUnit_tensor_iff`** | every nonzero element of `ℍ[ℚ, a, b] ⊗[ℚ] K` is a unit exactly when `nrd` has no nonzero zero over `K` |
 | **`isDefiniteRamifiedExactlyAt_iff`** | `IsDefiniteRamifiedExactlyAt a b q` holds exactly when `a < 0`, `b < 0`, and at every finite place `v`, `nrd` is anisotropic over `ℚ_v` exactly when `v` is `q` |
 
-**What remains for `hdef` at the five algebras: the local computations.**
-- At `v = q'`: show `nrd` is anisotropic over `ℚ_{q'}`.
-- At every other `v`: show it is isotropic.
-- Mathlib's `Rat.HeightOneSpectrum.adicCompletion.padicEquiv` identifies `v.adicCompletion ℚ` with `ℚ_p`, so this can be
-  done in `ℚ_p` with `PadicInt` and Mathlib's Hensel lemma.
-- The splitting at `v ∤ 2abq'` is one uniform argument: solve mod `v`, then lift.
-- The places `v | 2ab`, `v ≠ q'` are `2` (and `3` for `(−3, −5)`).
+The local computations that remained after step 2 are done in the next section.
 
-**The `he` bridge** (item 3 of the recommended order) is not started.
+## Done (Tom: "Yes, start them"): the local computations, `hdef` at the five algebras
+
+Five modules in `Vendor/Whole/Dec15/CdData/`, namespace `RH.CdData`, 42 theorems, standard axioms (`Axioms.lean`,
+`axioms.out`). Everything is done in `ℚ_p` with `PadicInt`, Mathlib's `hensels_lemma` and
+`Rat.HeightOneSpectrum.adicCompletion.padicEquiv`. Nothing from OpenAI's tree was ported: their local pieces are over
+general local fields, and over `ℚ_p` the Mathlib API was enough.
+
+**`LocalForms`: places are primes, and the tools.**
+
+| theorem | statement |
+|---|---|
+| `Aniso`, `aniso_iff_coords` | `nrd` on `ℍ[K, a, b]` has no nonzero zero; in coordinates, `x₀² − a x₁² − b x₂² + ab x₃² = 0` only at `0` |
+| `aniso_map` | anisotropy is invariant under a field isomorphism |
+| `mem_asIdeal_iff` | a finite place `v` of `ℚ` contains the prime `q` exactly when its prime `primesEquiv v` is `q` |
+| `aniso_adicCompletion_iff` | anisotropy over `v.adicCompletion ℚ` is anisotropy over `ℚ_p`, `p = primesEquiv v` |
+| `exists_sq_eq_of_norm` | Hensel: `r ∈ ℤ_p` with `‖a² − r‖ < ‖2a‖²` for some `a` is a square |
+
+**`LocalAniso`: anisotropic at `q'`.**
+
+| theorem | statement |
+|---|---|
+| `exists_scaled`, `toZMod_eq_zero_iff`, `not_dvd_one_padic` | scale a nonzero vector of `ℚ_p⁴` into `ℤ_p⁴` with a coordinate `1`; reduction mod `p` |
+| `descent_nonresidue` | if `s² + c t² = 0` only at `0` in `𝔽_p`, then `y₀² + c y₁² + p(y₂² + c y₃²) = 0` in `ℤ_p` forces `p ∣ yᵢ` for all `i` |
+| **`aniso_of_nonresidue`** | so `ℍ[ℚ_p, −c, −p]` is anisotropic; used with `c = 1, 3, 1, 2` at `p = 3, 5, 7, 13` |
+| `four_sq_zmod8`, **`aniso_two`** | four squares in `ℤ/8`, one of them `1`, never sum to `0`; so `ℍ[ℚ_2, −1, −1]` is anisotropic |
+
+**`LocalIso`: isotropic away from `q'`.**
+
+| theorem | statement |
+|---|---|
+| `not_aniso_of_sq`, `not_aniso_of_int_sq` | `z² = a x₁² + b x₂² − ab x₃²` with `z ≠ 0` is a nonzero zero `(z, x₁, x₂, x₃)` of `nrd` |
+| `exists_sq_of_odd`, `exists_sq_two` | an integer `r ≡ 1 mod p` (`p` odd), or `r ≡ 1 mod 8` (`p = 2`), is a square in `ℤ_p` |
+| **`not_aniso_odd`** | at odd `p ∤ ab`: `a s² + b t² = 1` has a solution over `𝔽_p` (Mathlib's `FiniteField.exists_root_sum_quadratic`), and Hensel lifts `√(a s² + b t²)` |
+| `not_aniso_two_one_three`, `_two_one_seven`, `_two_two_thirteen`, `_two_three_five` | at `2`: `√−7 = √(−1·2² − 3)`, `√−7`, `√−15 = √(−2 − 13)`, `√−23 = √(−3 − 5 − 15)` in `ℤ_2` (each `≡ 1 mod 8`) |
+| `not_aniso_three_three_five` | at `3` for `(−3, −5)`: `√−5` in `ℤ_3` (`−5 ≡ 1 mod 3`) |
+
+**`RamifiedExactly`: the door and the five.**
+
+| theorem | statement |
+|---|---|
+| **`isDefiniteRamifiedExactlyAt_of_aniso_iff`** | for integers `a, b < 0` and a prime `q`: if `ℍ[ℚ_P, a, b]` is anisotropic exactly when `P = q`, for every prime `P`, then `IsDefiniteRamifiedExactlyAt a b q` |
+| `nonresidue_three`, `_five`, `_seven`, `_thirteen` | `−1`, `−3`, `−1`, `−2` are not squares mod `3`, `5`, `7`, `13` (`decide`) |
+| `aniso_iff_eq_two`, `_three`, `_five`, `_seven`, `_thirteen` | `ℍ[ℚ_P, a, b]` is anisotropic exactly at `P = q'` |
+| **`isDefiniteRamifiedExactlyAt_two`** | `IsDefiniteRamifiedExactlyAt (−1) (−1) 2` |
+| **`isDefiniteRamifiedExactlyAt_three`** | `IsDefiniteRamifiedExactlyAt (−1) (−3) 3` |
+| **`isDefiniteRamifiedExactlyAt_five`** | `IsDefiniteRamifiedExactlyAt (−3) (−5) 5` |
+| **`isDefiniteRamifiedExactlyAt_seven`** | `IsDefiniteRamifiedExactlyAt (−1) (−7) 7` |
+| **`isDefiniteRamifiedExactlyAt_thirteen`** | `IsDefiniteRamifiedExactlyAt (−2) (−13) 13` |
+
+**The doors that take these.** `hdef : IsDefiniteRamifiedExactlyAt a b q'` is a hypothesis of:
+- `RH.CdBalance.cd_ss_shtuka`, `cd_ss_shtuka_ramanujan` and `cd_ss_shtuka_ramanujan_maximal` (`CdSSGenus`);
+- `cd_frobenius_global_of_cerednikDrinfeld` (`CdGlobal`);
+- `cd_shift_jB` and `cd_shift_jA` (`CdGamma`): `(−1, −(4m + 3))` and `(−3, −(3m + 2))`, so `m = 0, 1` and `m = 1` here;
+- `OggFrobCD` and `OggRings`.
+
+At `2, 3, 5, 7, 13` these five discharge it.
+- **`cd_shift_jB` and `cd_shift_jA` have `hdef` as their only hypothesis.** `CdShift.lean` applies them, so the
+  following hold with no hypothesis:
+  - `cd_shift_three` (`Lam1 0`), `cd_shift_five` (`Lam0 1`) and `cd_shift_seven` (`Lam1 1`);
+  - in each, Čerednik–Drinfeld's adelic `π` (the FLT tree's prime Hecke set `= πU`) shifts the class set as the
+    global `j` does.
+- The other doors are not instantiated. Their remaining hypotheses (the `he` bridge and the FLT statements) are still
+  open.
+
+**Not written.**
+- The same three steps give the families `(−1, −p)`, `p ≡ 3 mod 4`, and `(−3, −p)`, `p ≡ 2 mod 3`, which `CMFrobFixed`,
+  `CdGamma` and `Order167` (`(−1, −167)` at `167`) take as hypotheses.
+  - At `p`: `aniso_of_nonresidue` with `c = 1` or `3`. For `c = 3` this needs `−3` not a square mod `p`, which is
+    quadratic reciprocity.
+  - At odd `ℓ ∤ ab`: `not_aniso_odd`.
+  - At `2`, and at `3` for `(−3, −p)`: one `r ≡ 1 mod 8` (or `≡ 1 mod 3`) for each residue of `p`.
+- **The `he` bridge** (item 3 of the recommended order) is not started.

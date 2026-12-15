@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec15.CdData.LocalDivision
+import Vendor.Whole.Dec15.CdData.CdShift
 
 #print axioms RH.CdData.nrd_eq
 #print axioms RH.CdData.coe_eq_mk
@@ -14,3 +15,45 @@ import Vendor.Whole.Dec15.CdData.LocalDivision
 #print axioms RH.CdData.toLocalEquiv_apply
 #print axioms RH.CdData.forall_isUnit_tensor_iff
 #print axioms RH.CdData.isDefiniteRamifiedExactlyAt_iff
+#print axioms RH.CdData.aniso_iff_coords
+#print axioms RH.CdData.aniso_map
+#print axioms RH.CdData.mem_asIdeal_iff
+#print axioms RH.CdData.aniso_adicCompletion_iff
+#print axioms RH.CdData.exists_sq_eq_of_norm
+#print axioms RH.CdData.exists_scaled
+#print axioms RH.CdData.toZMod_eq_zero_iff
+#print axioms RH.CdData.not_dvd_one_padic
+#print axioms RH.CdData.descent_nonresidue
+#print axioms RH.CdData.aniso_of_nonresidue
+#print axioms RH.CdData.four_sq_zmod8
+#print axioms RH.CdData.aniso_two
+#print axioms RH.CdData.not_aniso_of_sq
+#print axioms RH.CdData.not_aniso_of_int_sq
+#print axioms RH.CdData.exists_sq_of_odd
+#print axioms RH.CdData.exists_sq_two
+#print axioms RH.CdData.not_aniso_odd
+#print axioms RH.CdData.not_aniso_two_one_three
+#print axioms RH.CdData.not_aniso_two_one_seven
+#print axioms RH.CdData.not_aniso_two_two_thirteen
+#print axioms RH.CdData.not_aniso_two_three_five
+#print axioms RH.CdData.not_aniso_three_three_five
+#print axioms RH.CdData.isDefiniteRamifiedExactlyAt_of_aniso_iff
+#print axioms RH.CdData.not_dvd_neg_of_ne
+#print axioms RH.CdData.not_dvd_neg_one
+#print axioms RH.CdData.nonresidue_three
+#print axioms RH.CdData.nonresidue_five
+#print axioms RH.CdData.nonresidue_seven
+#print axioms RH.CdData.nonresidue_thirteen
+#print axioms RH.CdData.aniso_iff_eq_two
+#print axioms RH.CdData.aniso_iff_eq_three
+#print axioms RH.CdData.aniso_iff_eq_five
+#print axioms RH.CdData.aniso_iff_eq_seven
+#print axioms RH.CdData.aniso_iff_eq_thirteen
+#print axioms RH.CdData.isDefiniteRamifiedExactlyAt_two
+#print axioms RH.CdData.isDefiniteRamifiedExactlyAt_three
+#print axioms RH.CdData.isDefiniteRamifiedExactlyAt_five
+#print axioms RH.CdData.isDefiniteRamifiedExactlyAt_seven
+#print axioms RH.CdData.isDefiniteRamifiedExactlyAt_thirteen
+#print axioms RH.CdData.cd_shift_three
+#print axioms RH.CdData.cd_shift_five
+#print axioms RH.CdData.cd_shift_seven
