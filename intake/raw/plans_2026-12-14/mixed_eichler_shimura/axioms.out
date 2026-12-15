@@ -34,3 +34,22 @@
  Classical.choice,
  Quot.sound]
 'RH.MixedEichlerShimura.specializeModuli_heckeModuli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.coeffEmb_image_divisorExpansions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.laurentBaseChange_modularFunctionFieldFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.MixedEichlerShimura.laurentBaseChange_modularFunctionFieldFull_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.MixedEichlerShimura.jLineEquiv_jBar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.eq_placeOfJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.ord_pos_of_mem_of_inv_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.mem_and_inv_not_mem_of_ord_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.reduction_placeOfJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.charP_residueField_of_liesOverPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MixedEichlerShimura.frobeniusQuadratic_JZero_of_specialFibreData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.MixedEichlerShimura.ramanujan_ssGenus_of_specialFibreData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

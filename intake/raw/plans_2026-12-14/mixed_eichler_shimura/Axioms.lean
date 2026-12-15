@@ -1,4 +1,7 @@
 import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
+import Vendor.Whole.Dec14.MixedEichlerShimura.JZeroJoin
+import Vendor.Whole.Dec14.MixedEichlerShimura.PlaceReduction
+import Vendor.Whole.Dec14.MixedEichlerShimura.CharZeroModel
 import Vendor.Whole.Dec14.MixedEichlerShimura.LevelOneCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.PicCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
@@ -33,3 +36,14 @@ import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 #print axioms RH.MixedEichlerShimura.verOnPlaces_charLGeomPlaceOfPoint
 #print axioms RH.MixedEichlerShimura.heckeFibreGeomLevel_charLGeomPlaceOfPoint
 #print axioms RH.MixedEichlerShimura.specializeModuli_heckeModuli
+#print axioms RH.MixedEichlerShimura.coeffEmb_image_divisorExpansions
+#print axioms RH.MixedEichlerShimura.laurentBaseChange_modularFunctionFieldFull
+#print axioms RH.MixedEichlerShimura.laurentBaseChange_modularFunctionFieldFull_one
+#print axioms RH.MixedEichlerShimura.jLineEquiv_jBar
+#print axioms RH.MixedEichlerShimura.eq_placeOfJ
+#print axioms RH.MixedEichlerShimura.ord_pos_of_mem_of_inv_not_mem
+#print axioms RH.MixedEichlerShimura.mem_and_inv_not_mem_of_ord_pos
+#print axioms RH.MixedEichlerShimura.reduction_placeOfJ
+#print axioms RH.MixedEichlerShimura.charP_residueField_of_liesOverPrime
+#print axioms RH.MixedEichlerShimura.frobeniusQuadratic_JZero_of_specialFibreData
+#print axioms RH.MixedEichlerShimura.ramanujan_ssGenus_of_specialFibreData

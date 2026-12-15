@@ -3279,6 +3279,7 @@ import Vendor.Whole.Dec14.AbcFormalConjectures.AbcFormalConjectures
 import Vendor.Whole.Dec14.AbcRow.AbcHeight
 import Vendor.Whole.Dec14.AbcRow.AbcRow
 import Vendor.Whole.Dec14.AbcRow.AbcWire
+import Vendor.Whole.Dec14.AbcSubspace.AbcSubspace
 import Vendor.Whole.Dec14.AlphaDigits.AlphaDigits
 import Vendor.Whole.Dec14.CMCorners.CMCorners
 import Vendor.Whole.Dec14.CodeDescent.CodeDescent
@@ -3301,10 +3302,13 @@ import Vendor.Whole.Dec14.HorizonHecke.HorizonHecke
 import Vendor.Whole.Dec14.KerrCFT.KerrCFT
 import Vendor.Whole.Dec14.LucasDiophantine.LucasDiophantine
 import Vendor.Whole.Dec14.MassCongruence.MassCongruence
+import Vendor.Whole.Dec14.MixedEichlerShimura.CharZeroModel
+import Vendor.Whole.Dec14.MixedEichlerShimura.JZeroJoin
 import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 import Vendor.Whole.Dec14.MixedEichlerShimura.LevelOneCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.MixedEichlerShimura
 import Vendor.Whole.Dec14.MixedEichlerShimura.PicCongruence
+import Vendor.Whole.Dec14.MixedEichlerShimura.PlaceReduction
 import Vendor.Whole.Dec14.OggShtuka.OggAtkinLehner
 import Vendor.Whole.Dec14.OggShtuka.OggFrobCD
 import Vendor.Whole.Dec14.OggShtuka.OggFrobInvolution

@@ -124,6 +124,79 @@ Still between this and `PlaceCongruence`:
 - **Level `N`.** Places carry `j_N`; the Kronecker pairing of `j` and `j_N` needs the moduli interpretation (FLT's
   `Gamma0Pair`, `ModuliPoint`).
 
+## Piece 1, first part: FLT's characteristic-`0` model is its model over `ℚ̄` (`CharZeroModel.lean`, Tom: "Yes, piece 1")
+
+In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/CharZeroModel.lean`: 5 theorems and 3 definitions, standard
+axioms.
+- **`laurentBaseChange_modularFunctionFieldFull`**: for every field `L ⊇ ℚ` and every `N`, the base change of
+  `modularFunctionFieldFull N` (the field of `J₀(N)`) to `L` is `modularFunctionFieldFullC L N`, the field the FLT tree
+  builds over any `L`. Proved by `coeffEmb_image_divisorExpansions` (`j(q^d) ↦ j(q^d)`, from FLT's `coeffMap_qExpand`,
+  `coeffMap_jqModC`) and induction on the adjoined field.
+- **`laurentBaseChange_modularFunctionFieldFull_one`**: at level 1 it is the `j`-line `modularFunctionFieldC L 1`.
+- **`jLineEquiv`, `placeOfJ`, `jBar`, `eq_placeOfJ`**: the places of `J₀(1)`'s model are the places `j = a`; such a place
+  is determined by the value of `j` (through `eq_charLGeomPlaceOfPoint`, which holds over any field).
+
+What FLT already had for the rest of piece 1 (proved, in `Vendor/FLT/Theorems`):
+- `finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi`: over any field `K` with `N ≠ 0` in `K`, the degree of
+  `X₀(N)`'s field over `K(j)` is `ψ(N)`.
+- `transcendental_jqModC`.
+- `ModularPolynomialData.fibrePoly_j_eq_prod_veluQuotient_j_of_transcendental`: the roots of `Φ_ℓ(j(E), Y)` are the
+  `j`-invariants of the `ℓ + 1` Vélu quotients (the moduli reading, for level `N`).
+- `CharLSpecialFibreLevelNDictionary`.
+
+Left in piece 1 at level 1:
+- **(b) `T_ℓ` of a place as the roots of `Φ_ℓ`.** `heckeDivBar (P_a) = Σ_b P_b` over the roots of `Φ_ℓ(·, a)`. The route is
+  FLT's norm formula: `T_ℓ(div(j − a)) = div(N(j(q^ℓ) − a))`, with `N(j(q^ℓ) − a) = ±Φ_ℓ(j, a)` from the degree `ℓ + 1` and
+  `Φ_ℓ(j, j(q^ℓ)) = 0`. Also needed: the divisor of a polynomial in `j`, and `T_ℓ(P_∞) = (ℓ + 1) P_∞`.
+- **(c) FLT's place reduction on `placeOfJ`.** `r(placeOfJ a) = P_ā`. The route is the divisor clause of
+  `IsLaurentPlaceReduction` applied to `j − a`, given the divisors `P_a − P_∞` and `P_ā − P_∞` of `j − a` on the two
+  sides.
+
+## Piece (c): FLT's place reduction on the `j`-line (`PlaceReduction.lean`, Tom: "Yes, do (c)")
+
+In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/PlaceReduction.lean`: 3 theorems, standard axioms.
+- **`reduction_placeOfJ`**: let `r` be any place reduction (`IsLaurentPlaceReduction`) from the characteristic-`0` model
+  of `X₀(1)` to the `j`-line over the residue field of `A`, and let `a ∈ A`. Then `r (j = a) = (j = ā)`.
+- **Proof.** The divisor clause applied to the integral function `j − a` says
+  `r_*(div(j − a)) = div(j̄ − ā)`. The right side is positive at `j = ā`, because `j̄ − ā` is integral and not a unit
+  there. So some place `P` that `r` sends to `j = ā` has `ord_P(j − a) > 0`, and `eq_placeOfJ` makes `P` the place
+  `j = a`. No full divisor computation is needed. `ord_pos_of_mem_of_inv_not_mem` and `mem_and_inv_not_mem_of_ord_pos`
+  translate between order and membership.
+- **Input.** `HasPrincipalDivisors` on the characteristic-`0` model, as in FLT's own statements.
+
+So at level 1 FLT's reduction of places is the specialization of `j`-values. Piece (b) remains: FLT's `T_ℓ`
+(`heckeDivBar`) of the place `j = a` is the sum of the places `j = b` over the roots of `Φ_ℓ`.
+
+## Join 1: the congruence on places to the shtuka (`JZeroJoin.lean`, Tom: "Yes, join 1 first")
+
+In the tree at `Vendor/Whole/Dec14/MixedEichlerShimura/JZeroJoin.lean`: 3 theorems and 1 structure, standard axioms. The route
+now runs end to end in Lean:
+
+```
+PlaceCongruence (node, inside SpecialFibreData)
+  → heckeCongruence_pic0                           red (T_ℓ x) = (Fr + Ver)(red x) on J₀(N)
+  → frobeniusQuadratic_JZero_of_specialFibreData   FLT's hES: σ² − T_ℓσ + ℓ = 0 on J₀(N)
+  → ramanujan_ssGenus_of_specialFibreData          the shtuka's Ramanujan bound (RH.GluedGenus.ramanujan_ssGenus)
+```
+
+**`SpecialFibreData N p ℓ A`** is the per-prime bundle. Its fields:
+- the residue field is algebraically closed, and `modularFunctionFieldC` over it is a curve;
+- Kronecker's data;
+- FLT's inputs for `T_ℓ` on `J₀(N)`;
+- a reduction `LaurentReductionInputs` to `modularFunctionFieldC`;
+- **`PlaceCongruence`**;
+- Frobenius to `Fr`;
+- injectivity on `p`-power torsion.
+
+Its `T_ℓ` clause on `Pic⁰` and `Ver ∘ Fr = ℓ` are theorems, not fields. Only `T_ℓ` is used, not the whole Hecke algebra,
+and there is no inertia clause. The earlier door `ramanujan_ssGenus_of_reduction` (through `JZeroReduction`, FLT's packaging
+with a full Hecke family) stays; this one is the sharper.
+
+How the level-1 files relate: `KroneckerRoots → LevelOneCongruence → CharZeroModel → PlaceReduction` prove
+`PlaceCongruence`'s content on the `j`-line (points, FLT's places, the characteristic-`0` model, the reduction of places),
+except piece (b). They are the level-1 template; the shtuka's route uses `SpecialFibreData` at the level `p` of
+`ramanujan_ssGenus`.
+
 ## Open: `JZeroReduction`, and where it can be filled from
 
 - **FLT's q-expansion reduction** (statements in the tree, hypotheses of `ramanujan_ssGenus`):
