@@ -3333,6 +3333,7 @@ import Vendor.Whole.Dec14.AlpogeVerified.AlpogeVerified
 import Vendor.Whole.Dec14.CMCorners.CMCorners
 import Vendor.Whole.Dec14.CodeDescent.CodeDescent
 import Vendor.Whole.Dec14.CodeLadder.CodeLadder
+import Vendor.Whole.Dec14.DeltaStep.DeltaStep
 import Vendor.Whole.Dec14.DoubleCopy.DoubleCopy
 import Vendor.Whole.Dec14.E8Anisotropy.E8Anisotropy
 import Vendor.Whole.Dec14.ERHBridge.ERHBridge
