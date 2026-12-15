@@ -9,19 +9,23 @@ import Vendor.FLT.Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSym
 import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 
 /-!
-# Piece (b), skeleton: FLT's `T_ℓ` of the place `j = a` is the sum over the roots of `Φ_ℓ`
+# FLT's `T_ℓ` of the place `j = a` is the sum of the places `j = b` over the roots of `Φ_ℓ(a, Y)`
 
-Intake skeleton (Tom: "Yes, do (b)"), filled one step at a time and then moved into the tree. On the characteristic-`0` `j`-line `F = laurentBaseChange L (modularFunctionFieldFull 1)`, with
-`F' = …(modularFunctionFieldFull ℓ)`, `α : F → F'` the inclusion and `β : F → F'` the map `q ↦ q^ℓ`, FLT's `T_ℓ` is
-`heckeDivBar = α_* ∘ β^*`.
-1. `β^*(div f) = div(β f)` (FLT's `pullbackAlong_apply`, `Place.ord_restrictAlong`).
-2. `T_ℓ(div f) = div(Norm(β f))` (FLT's norm formula `NormFormulaAlong`, proved by `AlgebraicCurve.normFormulaAlong`).
-3. `Norm(β(j − a)) = ±Φ_ℓ(j, a)`: `Φ_ℓ(j, Y)` is the minimal polynomial of `j(q^ℓ)` over `F`
-   (`ModularPolynomialData.irreducible_map_ratFunc_of_natCast_ne_zero`), of degree `ℓ + 1`.
-4. The places of `F` are the places `j = b` and the poles of `j`; at `j = b` a polynomial in `j` has order its root
+On the characteristic-`0` `j`-line `F = laurentBaseChange L (modularFunctionFieldFull 1)` over an algebraically closed
+`L` of characteristic `0`, with `F' = laurentBaseChange L (modularFunctionFieldFull ℓ)`, `α : F → F'` the inclusion and
+`β : F → F'` the map `q ↦ q^ℓ`, FLT's `T_ℓ` is `heckeDivBar = α_* ∘ β^*`.
+1. `β^*(div f) = div(β f)` and `T_ℓ(div f) = div(Norm(β f))` (FLT's norm formula `NormFormulaAlong`).
+2. `Norm(β(j − a)) = (−1)^(ℓ+1) Φ_ℓ(j, a)`: `F' = F(j(q^ℓ))` and `Φ_ℓ(j, Y)` is the minimal polynomial of `j(q^ℓ)`
+   (FLT's `irreducible_map_ratFunc_of_natCast_ne_zero`, `ModularPolynomialData.eval_eq_zero`).
+3. The places of `F` are the places `j = b` and the poles of `j`; at `j = b` a polynomial in `j` has order its root
    multiplicity at `b`.
-5. `T_ℓ` of a pole of `j` is supported on poles of `j` (`Φ_ℓ` is monic in `Y`).
-6. `T_ℓ(j = a) = Σ_b (j = b)` over the roots of `Φ_ℓ(a, Y)`, with multiplicity (from 2–5 and `EvalSymm`).
+4. `T_ℓ` keeps poles of `j` over poles and places `j = b` over places `j = b'` (`Φ_ℓ` is monic in `Y` and symmetric,
+   FLT's `evalSymm_of_prime`).
+5. `T_ℓ(j = a) = Σ (j = b)` over the roots `b` of `Φ_ℓ(a, Y)`, with multiplicity (`heckeDivBar_placeOfJ`).
+
+On the proof path it is the characteristic-`0` side of `PlaceCongruence 1` at the places `j = a`: reduced with
+`reduction_placeOfJ` and `roots_kroneckerFibre_residue`, the roots become `ā^ℓ` once and `ā^{1/ℓ}` `ℓ` times, which is
+`heckeFibreGeomLevel_charLGeomPlaceOfPoint`.
 -/
 
 set_option synthInstance.maxHeartbeats 400000
@@ -33,13 +37,13 @@ namespace RH.MixedEichlerShimura
 
 open ModularCurve AlgebraicCurve Polynomial IsDedekindDomain
 
-/-! ## Step 1: pulling back a principal divisor -/
+/-! ## Pulling back a principal divisor -/
 
 section Pullback
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [HasPrincipalDivisors K F']
 
-/-- **Step 1.** If `D` is the divisor of `f`, its pullback along `φ` is the divisor of `φ f`. -/
+/-- If `D` is the divisor of `f`, its pullback along `φ` is the divisor of `φ f`. -/
 theorem pullbackAlong_div (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (f : F) (D : Divisor K F)
     (hD : ∀ v, D v = v.ord f) (w : Place K F') :
     Divisor.pullbackAlong φ hφ D w = w.ord (φ f) := by
@@ -47,13 +51,13 @@ theorem pullbackAlong_div (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) 
 
 end Pullback
 
-/-! ## Step 2: `T_ℓ` of a principal divisor -/
+/-! ## `T_ℓ` of a principal divisor -/
 
 section HeckeDiv
 
 variable {L : Type*} [Field L] [Algebra ℚ L] {N ℓ : ℕ} [NeZero N] [NeZero ℓ]
 
-/-- **Step 2.** FLT's `T_ℓ` sends the divisor of `f` to the divisor of the norm of `β f` along `α`. -/
+/-- FLT's `T_ℓ` sends the divisor of `f` to the divisor of the norm of `β f` along `α`. -/
 theorem heckeDivBar_div (hα : HeckeAlphaBarIntegral L N ℓ) (hβ : HeckeBetaBarIntegral L N ℓ)
     [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (N * ℓ)))]
     (hfin : FiniteAlong L (heckeAlphaBar L N ℓ)) (hN : NormFormulaAlong L (heckeAlphaBar L N ℓ) hfin)
@@ -70,7 +74,7 @@ theorem heckeDivBar_div (hα : HeckeAlphaBarIntegral L N ℓ) (hβ : HeckeBetaBa
 
 end HeckeDiv
 
-/-! ## Step 4a on `K(X)`: every place where `X` is integral is a place `X = b` -/
+/-! ## On `K(X)`: every place where `X` is integral is a place `X = b` -/
 
 section RatFuncPlacesClassify
 
@@ -86,7 +90,7 @@ theorem valuation_algebraMap_eq_one (V : ValuationSubring (RatFunc K)) (hK : ∀
       rw [← map_mul, mul_inv_cancel₀ hc, map_one])
   exact (V.valuation_eq_one_iff ⟨_, hK c⟩).1 hu
 
-/-- **Step 4a on `K(X)`.** Over an algebraically closed `K`, a place of `K(X)` whose valuation ring contains `X` is a
+/-- Over an algebraically closed `K`, a place of `K(X)` whose valuation ring contains `X` is a
 place `X = b`. -/
 theorem exists_placeOfPoint_of_X_mem [IsAlgClosed K] (v : Place K (RatFunc K))
     (hX : (RatFunc.X : RatFunc K) ∈ v.toValuationSubring) :
@@ -249,7 +253,7 @@ theorem ord_placeOfPoint_algebraMap (g : K[X]) (hg : g ≠ 0) (b : K) :
 
 end RatFuncPlacesClassify
 
-/-! ## Step 3, general: the norm of `y − c` from the minimal polynomial of a generator -/
+/-! ## The norm of `y − c` from the minimal polynomial of a generator -/
 
 section NormOfGenerator
 
@@ -357,7 +361,7 @@ theorem correspondence_single_apply_eq_zero_of_mem (φ ψ : F →ₐ[K] F') (hφ
 
 end CorrespondenceSupport
 
-/-! ## Steps 3–6 at level `1` -/
+/-! ## The `j`-line at level `1` -/
 
 section LevelOne
 
@@ -493,7 +497,7 @@ theorem eval_phiJ_algebraMap (a : L) :
     rw [eval, ← RingHom.coe_coe (aeval (jBar L)), hom_eval₂, RingHom.comp_id, RingHom.coe_coe, aeval_C]
   rw [phiJ, eval_map, phiAt, hQ, eval₂_map, hψ]
 
-/-- **Step 3.** The norm along `α` of `β(j − a)` is `(−1)^(ℓ+1) Φ_ℓ(j, a)`. -/
+/-- **`Norm(β(j − a)) = (−1)^(ℓ+1) Φ_ℓ(j, a)`.** The norm along `α` of `β(j − a)` is `(−1)^(ℓ+1) Φ_ℓ(j, a)`. -/
 theorem norm_beta_jBar_sub (a : L) :
     (letI := algebraAlong (heckeAlphaBar L 1 ℓ);
       Algebra.norm _ (heckeBetaBar L 1 ℓ (jBar L - algebraMap L _ a))) =
@@ -609,7 +613,7 @@ theorem phi_betaJ_alphaJ :
     (((ModularPolynomialData.evalSymm_of_prime ℓ data) jq (jqN ℓ)).symm.trans data.eval_eq_zero)
     (coe_betaJ L) (coe_alphaJ L)
 
-/-- **Step 4a.** Every place of the characteristic-`0` `j`-line is a place `j = b` or a pole of `j`. -/
+/-- Every place of the characteristic-`0` `j`-line is a place `j = b` or a pole of `j`. -/
 theorem placeOfJ_or_pole (w : Place L (laurentBaseChange L (modularFunctionFieldFull 1))) :
     (∃ b : L, w = placeOfJ L b) ∨ jBar L ∉ w.toValuationSubring := by
   by_cases hj : jBar L ∈ w.toValuationSubring
@@ -631,7 +635,7 @@ theorem placeOfJ_or_pole (w : Place L (laurentBaseChange L (modularFunctionField
   · exact Or.inr hj
 
 omit [IsAlgClosed L] in
-/-- **Step 4b.** At the place `j = b`, a nonzero polynomial in `j` has order its root multiplicity at `b`. -/
+/-- At the place `j = b`, a nonzero polynomial in `j` has order its root multiplicity at `b`. -/
 theorem ord_placeOfJ_aeval (g : L[X]) (hg : g ≠ 0) (b : L) :
     (placeOfJ L b).ord (aeval (jBar L) g) = g.rootMultiplicity b := by
   have hE : (jLineEquiv L).symm (ratFuncEquivCharLOneC L RatFunc.X) = jBar L := by
@@ -649,7 +653,7 @@ theorem ord_placeOfJ_aeval (g : L[X]) (hg : g ≠ 0) (b : L) :
     Place.ord_congrRingEquiv (ratFuncEquivCharLOneC L).toRingEquiv (fun c => (ratFuncEquivCharLOneC L).commutes c) _ x
   rw [h1, step2, step1, ord_placeOfPoint_algebraMap g hg b]
 
-/-- **Step 5.** `T_ℓ` of a multiple of a pole of `j` vanishes at every place where `j` is integral: over such a place
+/-- `T_ℓ` of a multiple of a pole of `j` vanishes at every place where `j` is integral: over such a place
 `j(q^ℓ)` is integral, as a root of `Φ_ℓ(j, Y)`, monic in `Y`. -/
 theorem heckeDivBar_pole_support (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : HeckeBetaBarIntegral L 1 ℓ)
     [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (1 * ℓ)))]
@@ -660,7 +664,7 @@ theorem heckeDivBar_pole_support (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : He
   exact correspondence_single_apply_eq_zero_of_not_mem (heckeBetaBar L 1 ℓ) (heckeAlphaBar L 1 ℓ) hβ hα w v n
     (jBar L) hw hv fun u hu => mem_of_eval₂_eq_zero u.toValuationSubring data.monic hu (phi_alphaJ_betaJ L data)
 
-/-- **Step 5b.** `T_ℓ` of a multiple of a place where `j` is integral vanishes at every pole of `j`: by the symmetry of
+/-- `T_ℓ` of a multiple of a place where `j` is integral vanishes at every pole of `j`: by the symmetry of
 `Φ_ℓ`, `j` is a root of `Φ_ℓ(j(q^ℓ), Y)`, monic in `Y`. -/
 theorem heckeDivBar_finite_support (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : HeckeBetaBarIntegral L 1 ℓ)
     [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (1 * ℓ)))]
@@ -672,8 +676,8 @@ theorem heckeDivBar_finite_support (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : 
     (jBar L) hw hv fun u hu => mem_of_eval₂_eq_zero u.toValuationSubring data.monic hu (phi_betaJ_alphaJ L data)
 
 open Classical in
-/-- **Step 6.** FLT's `T_ℓ` of the place `j = a` is the sum of the places `j = b` over the roots of `Φ_ℓ(a, Y)`, with
-multiplicity. -/
+/-- **FLT's `T_ℓ` of the place `j = a` is the sum of the places `j = b` over the roots of `Φ_ℓ(a, Y)`, with
+multiplicity.** On the proof path it is the characteristic-`0` side of `PlaceCongruence 1` at the place `j = a`. -/
 theorem heckeDivBar_placeOfJ (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : HeckeBetaBarIntegral L 1 ℓ)
     [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (1 * ℓ)))]
     [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull 1))]

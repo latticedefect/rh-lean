@@ -5,6 +5,7 @@ import Vendor.Whole.Dec14.MixedEichlerShimura.CharZeroModel
 import Vendor.Whole.Dec14.MixedEichlerShimura.LevelOneCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.PicCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
+import Vendor.Whole.Dec14.MixedEichlerShimura.HeckeRoots
 
 #print axioms RH.MixedEichlerShimura.sp_smul_of_heckeGen
 #print axioms RH.MixedEichlerShimura.isSpecialization_of_witness
@@ -47,3 +48,47 @@ import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 #print axioms RH.MixedEichlerShimura.charP_residueField_of_liesOverPrime
 #print axioms RH.MixedEichlerShimura.frobeniusQuadratic_JZero_of_specialFibreData
 #print axioms RH.MixedEichlerShimura.ramanujan_ssGenus_of_specialFibreData
+#print axioms RH.MixedEichlerShimura.pullbackAlong_div
+#print axioms RH.MixedEichlerShimura.heckeDivBar_div
+#print axioms RH.MixedEichlerShimura.valuation_algebraMap_eq_one
+#print axioms RH.MixedEichlerShimura.exists_placeOfPoint_of_X_mem
+#print axioms RH.MixedEichlerShimura.inv_X_sub_not_mem_placeOfPoint
+#print axioms RH.MixedEichlerShimura.le_exp_neg_one_of_lt_one
+#print axioms RH.MixedEichlerShimura.valuation_X_sub_placeOfPoint
+#print axioms RH.MixedEichlerShimura.ord_X_sub_placeOfPoint
+#print axioms RH.MixedEichlerShimura.ord_placeOfPoint_algebraMap
+#print axioms RH.MixedEichlerShimura.norm_sub_algebraMap_of_adjoin_eq_top
+#print axioms RH.MixedEichlerShimura.dedekindPsi_of_prime
+#print axioms RH.MixedEichlerShimura.ringHom_ext_intPoly
+#print axioms RH.MixedEichlerShimura.mem_of_eval₂_eq_zero
+#print axioms RH.MixedEichlerShimura.ord_neg_one_pow_mul
+#print axioms RH.MixedEichlerShimura.mem_restrictAlong_iff
+#print axioms RH.MixedEichlerShimura.correspondence_single_apply_eq_zero
+#print axioms RH.MixedEichlerShimura.correspondence_single_apply_eq_zero_of_not_mem
+#print axioms RH.MixedEichlerShimura.correspondence_single_apply_eq_zero_of_mem
+#print axioms RH.MixedEichlerShimura.phiJ_monic
+#print axioms RH.MixedEichlerShimura.natDegree_phiJ
+#print axioms RH.MixedEichlerShimura.jLineRatFunc_X
+#print axioms RH.MixedEichlerShimura.phiJ_irreducible
+#print axioms RH.MixedEichlerShimura.eval₂_betaJ_phiJ
+#print axioms RH.MixedEichlerShimura.adjoin_betaJ_eq_top
+#print axioms RH.MixedEichlerShimura.eval_phiJ_algebraMap
+#print axioms RH.MixedEichlerShimura.norm_beta_jBar_sub
+#print axioms RH.MixedEichlerShimura.phiFibre_monic
+#print axioms RH.MixedEichlerShimura.phiAt_eq_phiFibre
+#print axioms RH.MixedEichlerShimura.aeval_jBar_eq
+#print axioms RH.MixedEichlerShimura.aeval_jBar_ne_zero
+#print axioms RH.MixedEichlerShimura.placeOfJ_injective
+#print axioms RH.MixedEichlerShimura.jBar_mem_placeOfJ
+#print axioms RH.MixedEichlerShimura.sum_placeOfJ_apply
+#print axioms RH.MixedEichlerShimura.sum_placeOfJ_apply_pole
+#print axioms RH.MixedEichlerShimura.eval₂_eq_zero_of_coeffEmb
+#print axioms RH.MixedEichlerShimura.coe_alphaJ
+#print axioms RH.MixedEichlerShimura.coe_betaJ
+#print axioms RH.MixedEichlerShimura.phi_alphaJ_betaJ
+#print axioms RH.MixedEichlerShimura.phi_betaJ_alphaJ
+#print axioms RH.MixedEichlerShimura.placeOfJ_or_pole
+#print axioms RH.MixedEichlerShimura.ord_placeOfJ_aeval
+#print axioms RH.MixedEichlerShimura.heckeDivBar_pole_support
+#print axioms RH.MixedEichlerShimura.heckeDivBar_finite_support
+#print axioms RH.MixedEichlerShimura.heckeDivBar_placeOfJ

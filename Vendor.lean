@@ -3309,6 +3309,7 @@ import Vendor.Whole.Dec14.KerrCFT.KerrCFT
 import Vendor.Whole.Dec14.LucasDiophantine.LucasDiophantine
 import Vendor.Whole.Dec14.MassCongruence.MassCongruence
 import Vendor.Whole.Dec14.MixedEichlerShimura.CharZeroModel
+import Vendor.Whole.Dec14.MixedEichlerShimura.HeckeRoots
 import Vendor.Whole.Dec14.MixedEichlerShimura.JZeroJoin
 import Vendor.Whole.Dec14.MixedEichlerShimura.KroneckerRoots
 import Vendor.Whole.Dec14.MixedEichlerShimura.LevelOneCongruence
