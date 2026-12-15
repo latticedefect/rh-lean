@@ -140,3 +140,10 @@ error rather than failing quietly. Asking it to compare `singleBound 2 3 1 0` wi
 triggers exactly that.
 - `singleBound_eq` therefore goes through the equation lemma `singleBound.eq_1`.
 - Downstream, `B` is opaque. Never `simp` a goal that contains it: `simp` tried to reduce it and hit the recursion limit.
+
+## Since 14 Dec: the hypothesis is verified outside the tree
+
+Sutherland's report lists the Alpöge statement this module takes as hypothesis among the 41 proved in the
+Alpöge–Anonymous–Claude projects (Lean v4.34.1, not in this tree). `RH.AlpogeVerified` bundles the verified statements
+as one hypothesis, `Verified`, and states what they close; the record with hashes is
+`intake/raw/plans_2026-12-14/alpoge_verified/NOTES.md`.

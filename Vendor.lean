@@ -3282,6 +3282,7 @@ import Vendor.Whole.Dec14.AbcRow.AbcWire
 import Vendor.Whole.Dec14.AbcSubspace.AbcSubspace
 import Vendor.Whole.Dec14.AbsoluteShtuka.AbsoluteShtuka
 import Vendor.Whole.Dec14.AlphaDigits.AlphaDigits
+import Vendor.Whole.Dec14.AlpogeVerified.AlpogeVerified
 import Vendor.Whole.Dec14.CMCorners.CMCorners
 import Vendor.Whole.Dec14.CodeDescent.CodeDescent
 import Vendor.Whole.Dec14.CodeLadder.CodeLadder

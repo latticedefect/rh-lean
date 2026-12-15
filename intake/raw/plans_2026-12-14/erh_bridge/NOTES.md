@@ -31,3 +31,10 @@ Andrew Sutherland's verification report (https://math.mit.edu/~drew/alpoge-anon-
 lists Alpöge's ERH statement among the 41 statements proved in the Alpöge–Anonymous–Claude projects (project
 `zeros`). Those projects are on Lean v4.34.1 and Mathlib `d13f23b7`; the tree is on v4.33.1 and `0df444a`, and
 nothing from them is in the tree.
+
+## Since 14 Dec: the hypothesis is verified outside the tree
+
+Sutherland's report lists the Alpöge statement this module takes as hypothesis among the 41 proved in the
+Alpöge–Anonymous–Claude projects (Lean v4.34.1, not in this tree). `RH.AlpogeVerified` bundles the verified statements
+as one hypothesis, `Verified`, and states what they close; the record with hashes is
+`intake/raw/plans_2026-12-14/alpoge_verified/NOTES.md`.
