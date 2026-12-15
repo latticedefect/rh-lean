@@ -3438,7 +3438,12 @@ import Vendor.Whole.Dec14.Turyn.Turyn
 import Vendor.Whole.Dec14.TwistLadder.TwistLadder
 import Vendor.Whole.Dec14.VertexWalks.VertexWalks
 import Vendor.Whole.Dec14.ZetaLadder.ZetaLadder
+import Vendor.Whole.Dec15.CdData.CdShift
+import Vendor.Whole.Dec15.CdData.LocalAniso
 import Vendor.Whole.Dec15.CdData.LocalDivision
+import Vendor.Whole.Dec15.CdData.LocalForms
+import Vendor.Whole.Dec15.CdData.LocalIso
+import Vendor.Whole.Dec15.CdData.RamifiedExactly
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition
