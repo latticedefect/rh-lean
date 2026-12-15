@@ -1,0 +1,31 @@
+=== OAI/NumberTheory/ABC/Effective/Line/Division.lean
+5a6
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/ABC/Effective/Line/GaussDerivation.lean
+6a7
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/ABC/Effective/Line/Tangent.lean
+4a5
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/ABC/Effective/Line/TranslatedGaussNorm.lean
+7a8
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/ABC/Effective/Price/RepeatedTarget.lean
+11a12
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/ABC/Effective/Price/Transfer.lean
+6a7
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+24c25
+<     exact Finset.prod_le_prod (fun ℓ hℓ => (hprimes ℓ hℓ).two_le)
+---
+>     exact Finset.prod_le_prod' (fun ℓ hℓ => (hprimes ℓ hℓ).two_le)  -- PORT: their `Finset.prod_le_prod` (ordered monoid), our primed name
+=== OAI/NumberTheory/ABC/Effective/Rational/Deduction.lean
+12a13
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/NumberTheory/ABC/Effective/Rational/Replacement.lean
+3a4
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours
+=== OAI/RingTheory/LogValuation/Gauss.lean
+7a8
+> public import OAI.PortShim  -- PORT: names of their pin missing at ours

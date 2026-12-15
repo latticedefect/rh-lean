@@ -1,0 +1,32 @@
+import Vendor.Whole.Dec14.AbcEffective.AbcEffective
+
+#print axioms RH.AbcEffective.explicit_abc
+#print axioms RH.AbcEffective.cutoff_mem
+#print axioms RH.AbcEffective.optimum_mem
+#print axioms RH.AbcEffective.optimum_isLeast
+#print axioms RH.AbcEffective.optimum_pos_le_cutoff
+#print axioms RH.AbcEffective.cutoff_pos
+#print axioms RH.AbcEffective.freyDisc_pos
+#print axioms RH.AbcEffective.freyDisc_le_sixth
+#print axioms RH.AbcEffective.freyDisc_le_of_mem
+#print axioms RH.AbcEffective.freyDisc_explicit
+#print axioms RH.AbcEffective.freySzpiro_explicit
+#print axioms RH.AbcEffective.freySzpiro_effective
+#print axioms RH.AbcEffective.frey_legs_of_mem
+#print axioms RH.AbcEffective.frey_szpiro_legs_explicit
+#print axioms RH.AbcEffective.frey_szpiro_legs_explicit'
+#print axioms RH.AbcEffective.frey_szpiro_legs_effective
+#print axioms RH.AbcEffective.frey_szpiro_legs_optimum
+#print axioms RH.AbcEffective.log_lt_legs_of_cutoff_le
+#print axioms RH.AbcEffective.frey_legs_beyond_cutoff
+#print axioms RH.AbcEffective.legWeight_gt
+#print axioms RH.AbcEffective.logarithmicRadical_gt
+#print axioms RH.AbcEffective.optimum_attained
+#print axioms RH.AbcEffective.maximizers_primrec
+#print axioms RH.AbcEffective.frey_constant_primrec
+#print axioms RH.AbcEffective.eta_one
+#print axioms RH.AbcEffective.ceil_third
+#print axioms RH.AbcEffective.cutoff_one_shape
+#print axioms RH.AbcEffective.cutoff_one
+#print axioms RH.AbcEffective.frey_szpiro_legs_one
+#print axioms RH.AbcEffective.effective_szpiro_on_shtuka
