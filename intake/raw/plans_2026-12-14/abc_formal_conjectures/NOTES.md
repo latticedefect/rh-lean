@@ -42,3 +42,10 @@ His explicit constant `tower 3 (12n + 90)` is not proved in the tree. Over ℚ t
 So the bridge's direction is the only one here that uses his statement as a hypothesis. Proving his explicit constant
 would need a bound on the constant in OpenAI's proof (`Rational.reduction finite_obstruction`), and nobody has
 extracted that bound.
+
+## Since 14 Dec: the hypothesis is verified outside the tree
+
+Sutherland's report lists the Alpöge statement this module takes as hypothesis among the 41 proved in the
+Alpöge–Anonymous–Claude projects (Lean v4.34.1, not in this tree). `RH.AlpogeVerified` bundles the verified statements
+as one hypothesis, `Verified`, and states what they close; the record with hashes is
+`intake/raw/plans_2026-12-14/alpoge_verified/NOTES.md`.
