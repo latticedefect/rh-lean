@@ -1,0 +1,58 @@
+== Part 1: the cube's code H, the twist pi = x^-1 on F8, Turyn's code ==
+pi = inversion on F2[al]/(al^3+al+1), on the 8 points by bits: [0, 1, 5, 6, 7, 2, 3, 4]
+ok   pi equals Lean inv8 = ![0,1,5,6,7,2,3,4]
+ok   H ∩ pi(H) = {0, 1}
+ok   H = extended cyclic code of z^3 + z + 1 (position al^i, parity at 0)
+ok   pi(H) = extended cyclic code of z^3 + z^2 + 1 (position al^i, parity at 0)
+ok   APN, 2-flat form
+ok   APN, x -> pi(x+a)+pi(x) at most 2-to-1
+Walsh spectrum of pi, rows u = 1..7:
+  u = 1 [0, -4, 0, 4, 0, 4, 0, 4]
+  u = 2 [0, 0, 0, 0, 4, 4, 4, -4]
+  u = 3 [0, 4, 0, 4, -4, 0, 4, 0]
+  u = 4 [0, 0, 4, -4, 0, 0, 4, 4]
+  u = 5 [0, 4, 4, 0, 0, 4, -4, 0]
+  u = 6 [0, 0, 4, 4, 4, -4, 0, 0]
+  u = 7 [0, 4, -4, 0, 4, 0, 0, 4]
+ok   Walsh values of pi (u != 0) are {0, ±4}
+ok   each row u != 0: Parseval 64, four nonzero values
+ok   |AGL(3,2)| = 1344
+ok   every affine map sends H onto H
+ok   every affine map: each Walsh row u != 0 is a single ±8
+ok   pi is not affine (pi(H) != H)
+ok   each bit functional y -> u.y is y -> Tr(lam_u y)
+ok   W(u, v) = Kloosterman sum K(lam_u lam_v) for u != 0
+E_a: y^2 + xy = x^3 + a over F8: (a, #E_a(F8), K(a)) = [('al', 8, 0), ('al^2', 8, 0), ('al + 1', 12, 4), ('al^2 + al', 8, 0), ('al^2 + al + 1', 12, 4), ('al^2 + 1', 12, 4), ('1', 4, -4)]
+ok   #E_a(F8) = 8 + K(a) for all a != 0 (Lachaud-Wolfmann)
+ok   Hasse |#E_a - 9| <= 2 sqrt 8 for all a != 0
+T weight distribution (weights 0..24): [1, 0, 0, 0, 0, 0, 0, 0, 759, 0, 0, 0, 2576, 0, 0, 0, 759, 0, 0, 0, 0, 0, 0, 0, 1]
+ok   T: dim 12, weights 1 + 759 + 2576 + 759 + 1
+ok   T self-dual
+turynMask = [16711935, 11141290, 13369548, 15728880, 16776960, 11184640, 13421568, 15790080, 16777215, 5658198, 7895160, 10263708]
+turynSigma (Golay letter i = T letter sigma i): [0, 1, 2, 3, 4, 8, 22, 5, 12, 21, 7, 23, 6, 19, 11, 13, 14, 10, 18, 15, 17, 16, 20, 9]
+ok   sigma = Lean turynSigma
+ok   {w o sigma : w in T} = <golayGen>
+ok   T is permutation-equivalent to Sage's GolayCode(GF(2))
+control T0 (no twist) weight distribution: [(0, 1), (4, 42), (8, 591), (12, 2828), (16, 591), (20, 42), (24, 1)]
+ok   control: 42 words of weight 4, = Hamming^3
+
+== Part 2: Leech from three E8s ==
+ok   rootB rootB^T = 2 E8 (Cartan)
+ok   KA, KB similarities of norm 2
+ok   A/2E, B/2E: 4-dim, A ∩ B = 2E
+shortest word in simple reflections moving A off itself: (0, 1, 3, 5)
+ok   shortest twisting word has length 4
+ok   dot products of the Turyn basis divisible by 4
+ok   Gram det = 1, even
+ok   {(a+x, b+x, a+b+x)} already contains (0, 0, 2E): index 1
+vectors of norm <= 2, <= 4, <= 6 (pari counts ±): 0 196560 16969680
+ok   no roots (norm 2), minimum norm 4
+ok   196560 minimal vectors
+ok   16773120 vectors of norm 6
+ok   Sage-Golay Leech: det 1, 196560 minimal vectors
+qfisom time 3.6 s
+ok   isometry X: G = X^T G_Leech X, det X = ±1
+
+checks failed: []
+VERDICT: positive
+wall time 7.3 s
