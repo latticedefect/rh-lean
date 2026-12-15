@@ -10,12 +10,14 @@ The Lean is in the tree at `Vendor/Whole/Dec14/FreyStitch/`, namespace `RH.FreyS
 - `FreyModularity.lean`: 11 theorems;
 - `LevelTwo.lean`: 6 theorems;
 - `TateModule.lean`: 11 theorems;
-- `FrobeniusTrace.lean`: 18 theorems.
+- `FrobeniusTrace.lean`: 18 theorems;
+- `SpinCircle.lean`: 17 theorems.
 
-All 113 are on the standard axioms (`Axioms.lean`, `axioms.out`). They are built on:
+All 130 are on the standard axioms (`Axioms.lean`, `axioms.out`). They are built on:
 - the FLT tree's `FreyPackage.freyCurve`, `WeierstrassCurve.legendreCurve` and `WeierstrassCurve.hasseInvariant`
   (`Vendor/FLT/Definitions/`);
-- `RH.AbcRow` (OpenAI's abc, `../abc_row/`).
+- `RH.AbcRow` (OpenAI's abc, `../abc_row/`);
+- P2M's `WeilConjectures.hasse_elliptic_curve` (`Vendor/P2M`) and `RH.LucasDiophantine`.
 
 ## What the record had, read before writing
 
@@ -268,6 +270,49 @@ With them, the FLT tree's `charPoly_of_dualIsogenyExistence` gives `φ² − a_p
   sides have `ℓ^{2n}` points.
 - The decomposition-group equivariance of the reduction map is not assembled.
 
+## The spin circle (`SpinCircle.lean`; Tom: "go", then "Port it first")
+
+**The port.** P2M's `WeilConjectures.hasse_elliptic_curve` was not in the tree, because unit 31 left its closure out:
+`Def_RiemannRoch_WeierstrassDedekind` and `Def_RiemannRoch_WeierstrassGenus` declare
+`WeierstrassCurve.Affine.{yCoord, algebraMap_polynomial_injective, placeOfPoint, CoordinateRing.isDedekindDomain}` with
+other types than the FLT tree's constants of the same names.
+- `scripts/pipeline/vendor_p2m.py` now takes the closure, with a new rule RENAME: in every file that imports one of the two
+  Definitions, the four identifiers carry the suffix `RR`.
+- It writes 47 new files under `Vendor/P2M`:
+  - 19 Definitions (the riemann-roch-function-fields development);
+  - 14 Theorem/Solution pairs (`FunctionField.riemann_roch`, `WeierstrassCurve.Affine.genus_eq_one`, the four `Bridge`
+    theorems, `hasse_elliptic_curve`).
+- The other 1,589 files it writes are byte-equal to the tree.
+- The scan of the 47 files finds no forbidden construct and no metaprogramming, only `set_option maxHeartbeats` lines.
+
+**The statement.** For an elliptic `W` over a finite field `k` with `q` elements, there are `α, β = ᾱ` with
+`|α| = |β| = √q` and `#W(𝔽_{qᵐ}) = 1 − αᵐ − βᵐ + qᵐ` for every `m ≥ 1`, where `𝔽_{qᵐ}` is Mathlib's
+`FiniteField.Extension k p m`.
+
+**Proved** (`RH.FreyStitch`):
+
+| theorem | statement |
+|---|---|
+| `card_extension_one` | `#W(𝔽_{q¹}) = W.card`: P2M's level `1` is the FLT tree's count |
+| **`spin_circle`** | **`|α| = √q`, `α + ᾱ = a` (the FLT tree's `traceOfFrobenius`), `αᾱ = q`, `#W(𝔽_{qᵐ}) = qᵐ + 1 − (αᵐ + ᾱᵐ)`** |
+| `hasse_bound` | `a² ≤ 4q` |
+| **`card_tower`** | **`#W(𝔽_{qᵐ}) = V_m(q + 1, q) − V_m(a, q)`**: the vacuum pair `(1, q)` minus the Frobenius pair, in the record's Lucas `V` |
+| `card_tower_sq_le` | `(qᵐ + 1 − #W(𝔽_{qᵐ}))² ≤ 4qᵐ` at every level, from `lucas_norm` |
+| `spin_angle` | `a = 2√q cos θ`, `#W(𝔽_{qᵐ}) = qᵐ + 1 − 2√qᵐ cos mθ`, from `lucasV_rotation` |
+| **`card_tower_eq_norm`** | **`#W(𝔽_{qᵐ}) = N(1 − ωᵐ)`** for the Frobenius root `ω` of `X² − aX + q` in `QuadraticAlgebra ℤ (−q) a` |
+| `frobenius_tower_mem_normSolutions` | `(V_m(a, q), (4q − a²) U_m²)` solves `s² + D = 4qᵐ`: the record's `frobenius_mem_normSolutions`, its hypothesis `a² ≤ 4q` supplied |
+| `freyAB_spin_circle`, `freyAB_card_tower`, `freyAB_angle`, `freyAB_card_tower_eq_norm` | the same at the Frey curve mod `p`, with `q = p` and `a = a_p(E_{A,B})`, the FLT tree's `apOfModel` |
+| **`freyAB_matter`** | **`a_p(E_{A,B})² < 4p` strictly** (`4p` is not a square), so `matter_norm` holds: `V_k² + (4p − a_p²) U_k² = 4pᵏ` |
+
+**What it joins.** Three things now hold together, on one curve:
+- P2M's function-field side: genus `1` and the Riemann hypothesis for curves;
+- the FLT tree's `traceOfFrobenius` and `apOfModel`;
+- the record's Lucas side: `lucasV_vacuum`, `lucasV_rotation`, `lucas_norm`, the Frobenius algebra `ℤ[ω]` and Eichler's
+  index.
+
+**Still not built:** the `ℓ`-adic side. The counts at every level are proved, but `tr ρ_ℓ(Frob) = a_p` on `T_ℓ` still
+needs the three isogeny facts above.
+
 ## Only stated (hypotheses in the record)
 
 - Alpöge's `SzpiroConjecture.OverRationals`. `szpiro_frey_of_overRationals` applies it to the Frey curve; nothing proves
@@ -282,7 +327,7 @@ With them, the FLT tree's `charPoly_of_dualIsogenyExistence` gives `φ² − a_p
     theorem give the point;
   - Frobenius eigenvalues, `#W(𝔽_{qⁿ}) = qⁿ + 1 − αⁿ − βⁿ`.
 
-  Neither is in Mathlib or the tree.
+  The second is now in the tree (`spin_circle`, through P2M's `hasse_elliptic_curve`); the converse is not built on it.
 - **`ssJSet` over a finite field is weaker than supersingular.** It asks for no `K`-rational `p`-torsion. The inclusion
   above is over finite `K`; over `𝔽̄_p` it needs the converse.
 - **Szpiro with the true conductor for general Frey curves.** `E_{A,B}` for coprime `A + B = C` without the FLT

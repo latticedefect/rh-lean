@@ -5,6 +5,7 @@ import Vendor.Whole.Dec14.FreyStitch.FreyModularity
 import Vendor.Whole.Dec14.FreyStitch.LevelTwo
 import Vendor.Whole.Dec14.FreyStitch.TateModule
 import Vendor.Whole.Dec14.FreyStitch.FrobeniusTrace
+import Vendor.Whole.Dec14.FreyStitch.SpinCircle
 
 #print axioms RH.FreyStitch.freyAB_Δ
 #print axioms RH.FreyStitch.freyAB_c₄
@@ -117,3 +118,21 @@ import Vendor.Whole.Dec14.FreyStitch.FrobeniusTrace
 #print axioms RH.FreyStitch.det_one_sub_frobenius_eq_zero_iff
 #print axioms RH.FreyStitch.det_one_sub_frobenius_eq_zero_iff_charpoly
 #print axioms RH.FreyStitch.freyAB_det_one_sub_frobenius
+#print axioms WeilConjectures.hasse_elliptic_curve
+#print axioms RH.FreyStitch.baseChange_self_eq
+#print axioms RH.FreyStitch.card_extension_one
+#print axioms RH.FreyStitch.cast_lucasV
+#print axioms RH.FreyStitch.spin_circle
+#print axioms RH.FreyStitch.hasse_bound
+#print axioms RH.FreyStitch.card_tower
+#print axioms RH.FreyStitch.card_tower_sq_le
+#print axioms RH.FreyStitch.spin_angle
+#print axioms RH.FreyStitch.norm_one_sub
+#print axioms RH.FreyStitch.card_tower_eq_norm
+#print axioms RH.FreyStitch.frobenius_tower_mem_normSolutions
+#print axioms RH.FreyStitch.freyAB_traceOfFrobenius
+#print axioms RH.FreyStitch.freyAB_spin_circle
+#print axioms RH.FreyStitch.freyAB_matter
+#print axioms RH.FreyStitch.freyAB_card_tower
+#print axioms RH.FreyStitch.freyAB_angle
+#print axioms RH.FreyStitch.freyAB_card_tower_eq_norm

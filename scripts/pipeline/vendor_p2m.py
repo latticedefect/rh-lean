@@ -68,14 +68,22 @@ ConnesGreen.positiveSupportRadius_positive Zeta23.WeilEF.EF_lit_zeta Zeta23.Weil
 Zeta23.StirlingVert.digamma_stirling ZLattice.tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral
 Real.tsum_comp_add_intCast_eq_tsum_integral_mul_cexp SchwartzMap.latticePoissonSummationFormula Bochner.bochner_theorem
 DeBruijnNewman.debruijn_newman_constant_nonneg DeBruijnNewman.H_entire_negative WeilConjectures.weil_conjectures_curves
-WeilConjectures.rationality riemannZeta_neg_odd_ne_zero'''.split()   # WeilConjectures.hasse_elliptic_curve: see EXCLUDE
-# Left out: the closure of any module that imports one of these platform Definitions. Def_RiemannRoch_WeierstrassDedekind and
+WeilConjectures.rationality riemannZeta_neg_odd_ne_zero WeilConjectures.hasse_elliptic_curve'''.split()
+# rule RENAME (2026-12-14, Tom: "Port it first"; unit 31 had left this closure out). Def_RiemannRoch_WeierstrassDedekind and
 # Def_RiemannRoch_WeierstrassGenus (the riemann-roch-function-fields development) declare WeierstrassCurve.Affine.{yCoord,
 # algebraMap_polynomial_injective, placeOfPoint, CoordinateRing.isDedekindDomain} with types different from the constants of the same
 # names in Vendor/FLT (unit 18's Frobenius-Hecke closure: Def_WeierstrassCurve_FunctionFieldQuadratic, Def_WeierstrassCurve_GenusOnePic0,
-# Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain); the two cannot be imported together (the roots Vendor.lean and
-# Theorems.lean import everything). Only WeilConjectures.hasse_elliptic_curve and its Bridge theorems depend on them.
-EXCLUDE_ROOTS = {('D', 'RiemannRoch_WeierstrassDedekind'), ('D', 'RiemannRoch_WeierstrassGenus')}
+# Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain); the roots Vendor.lean and Theorems.lean import everything, so in every
+# file that imports one of the two (directly or not: WeilConjectures.hasse_elliptic_curve and its Bridge theorems) these four
+# identifiers, as whole identifiers, are respelled with the suffix `RR` (`W.yCoord K` -> `W.yCoordRR K`, `Chart.placeOfPoint` ->
+# `Chart.placeOfPointRR`; `integralClosure.isDedekindDomain`, Mathlib's, is kept). Each such file says so in a first-line comment.
+RENAME_ROOTS = {('D', 'RiemannRoch_WeierstrassDedekind'), ('D', 'RiemannRoch_WeierstrassGenus')}
+RENAMES = [(r"(?<![\w'])yCoord(?![\w'!?])", 'yCoordRR'),
+           (r"(?<![\w'])algebraMap_polynomial_injective(?![\w'!?])", 'algebraMap_polynomial_injectiveRR'),
+           (r"(?<![\w'])placeOfPoint(?![\w'!?])", 'placeOfPointRR'),
+           (r"(?<!integralClosure\.)(?<![\w'])isDedekindDomain(?![\w'!?])", 'isDedekindDomainRR')]
+RENAME_NOTE = ('-- rule RENAME (scripts/pipeline/vendor_p2m.py): yCoord, algebraMap_polynomial_injective, placeOfPoint and '
+               'CoordinateRing.isDedekindDomain of the riemann-roch-function-fields development carry the suffix RR here\n')
 # FLT Definitions frozen in this repository as unit-17 bundles of the same content (see vendor_flt.py DUP)
 OURS = {'Def_FLTPrelim_GaloisRep'}
 MATHLIBISH = ('Mathlib', 'Lean', 'Batteries', 'Aesop', 'Std', 'Init', 'Qq', 'ProofWidgets', 'Plausible', 'ImportGraph', 'LeanSearchClient')
@@ -136,19 +144,17 @@ seeds = [('T', r['lean_name'].replace('.', '_')) for r in rows if r['kind'] == '
 rev = {}
 for n_, ds_ in G.items():
     for d_ in ds_: rev.setdefault(d_, []).append(n_)
-excluded = set(); st = list(EXCLUDE_ROOTS)
+renamed = set(); st = list(RENAME_ROOTS)   # rule RENAME: the two Definitions and every file that imports them
 while st:
     n = st.pop()
-    if n in excluded: continue
-    excluded.add(n); st.extend(rev.get(n, []))
-seeds = [x for x in seeds if x not in excluded]
+    if n in renamed: continue
+    renamed.add(n); st.extend(rev.get(n, []))
 sel = set(); st = list(seeds)
 while st:
     n = st.pop()
     if n in sel: continue
     assert n in G, ('closure reaches a missing module', n)
     assert n not in open_nodes, ('a selected file depends on an Open statement', n)
-    assert n not in excluded, ('a selected file depends on an excluded Definition', n)
     sel.add(n); st.extend(G[n])
 for n in sel:   # no axiom preamble anywhere in the selection (the two Open DeBruijn preambles are excluded with their statements)
     t = rd(os.path.join(SRC, mods[n]))
@@ -334,7 +340,22 @@ def scan_rule(b):
     out.append(t[last:])
     return ''.join(out).encode('utf-8')
 
+def rename_rule(b):   # rule RENAME on code only: comments and string literals are kept as they are
+    t = b.decode('utf-8'); out = []; last = 0; hits = 0
+    for (a, z) in comment_ranges(t) + [(len(t), len(t))]:
+        seg = t[last:a]
+        for pat, new in RENAMES:
+            seg, k = re.subn(pat, new, seg); hits += k
+        out.append(seg); out.append(t[a:z]); last = z
+    return ''.join(out).encode('utf-8'), hits
+
 def generate(n):
+    t = generate0(n)
+    if n not in renamed: return t
+    t, hits = rename_rule(t)
+    return (RENAME_NOTE.encode('utf-8') + t) if hits else t
+
+def generate0(n):
     k, key = n
     t = rd(os.path.join(SRC, mods[n]))
     if k == 'D': return scan_rule(rewrite_imports(t)[0])
