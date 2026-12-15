@@ -139,6 +139,109 @@ theorem inv_X_sub_not_mem_placeOfPoint (a : K) :
     Valuation.mem_valuationSubring_iff, map_inv₀, not_le, one_lt_inv₀ hpos]
   exact hlt
 
+/-- In `ℤᵐ⁰`, a value below `1` is at most `exp (-1)`. -/
+theorem le_exp_neg_one_of_lt_one {a : WithZero (Multiplicative ℤ)} (ha : a < 1) : a ≤ WithZero.exp (-1) := by
+  rcases eq_or_ne a 0 with rfl | h0
+  · exact zero_le
+  · rw [← WithZero.exp_log h0] at ha ⊢
+    rw [← WithZero.exp_zero, WithZero.exp_lt_exp] at ha
+    exact WithZero.exp_le_exp.2 (by omega)
+
+/-- The valuation of `X − b` at the place `X = b` is `exp (-1)`. -/
+theorem valuation_X_sub_placeOfPoint (b : K) :
+    (RationalFunctionField.heightOneSpectrumOfIrreducible K (irreducible_X_sub_C b)).valuation (RatFunc K)
+      (RatFunc.X - algebraMap K (RatFunc K) b) = WithZero.exp (-1) := by
+  have hx : RatFunc.X - algebraMap K (RatFunc K) b = algebraMap K[X] (RatFunc K) (X - C b) := by
+    rw [map_sub, RatFunc.algebraMap_X, RatFunc.algebraMap_C]
+    rfl
+  rw [hx, HeightOneSpectrum.valuation_of_algebraMap]
+  exact HeightOneSpectrum.intValuation_singleton _ (X_sub_C_ne_zero b)
+    (RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal K _)
+
+/-- **`X − b` has order `1` at the place `X = b`**: it is a uniformizer there. -/
+theorem ord_X_sub_placeOfPoint (b : K) :
+    (RationalFunctionField.placeOfPoint K b).ord (RatFunc.X - algebraMap K (RatFunc K) b) = 1 := by
+  set P := RationalFunctionField.placeOfPoint K b with hPdef
+  set w := RationalFunctionField.heightOneSpectrumOfIrreducible K (irreducible_X_sub_C b) with hwdef
+  have hV : ∀ x, x ∈ P.toValuationSubring ↔ w.valuation (RatFunc K) x ≤ 1 := by
+    intro x
+    rw [hPdef, RationalFunctionField.placeOfPoint_eq_ofHeightOneSpectrum, Place.ofHeightOneSpectrum_toValuationSubring,
+      Valuation.mem_valuationSubring_iff]
+  have hval := valuation_X_sub_placeOfPoint (K := K) b
+  have hπmem : RatFunc.X - algebraMap K (RatFunc K) b ∈ P.toValuationSubring := by
+    rw [hV, hval]
+    exact WithZero.exp_le_exp.2 (by norm_num)
+  have hπ0 : RatFunc.X - algebraMap K (RatFunc K) b ≠ 0 := by
+    intro h
+    rw [h, map_zero] at hval
+    exact WithZero.exp_ne_zero hval.symm
+  set π : P.toValuationSubring := ⟨_, hπmem⟩ with hπdef
+  have hunit : ∀ x : P.toValuationSubring, (x : RatFunc K) ≠ 0 → (¬ IsUnit x ↔ (x : RatFunc K)⁻¹ ∉ P.toValuationSubring) := by
+    intro x hx0
+    constructor
+    · intro hnu hinv
+      exact hnu (IsUnit.of_mul_eq_one (a := x) ⟨_, hinv⟩ (Subtype.ext (by simp [hx0])))
+    · rintro hinv ⟨u, rfl⟩
+      apply hinv
+      have h := ((u⁻¹ : (P.toValuationSubring)ˣ) : P.toValuationSubring).2
+      have e : (((u⁻¹ : (P.toValuationSubring)ˣ) : P.toValuationSubring) : RatFunc K) =
+          ((u : P.toValuationSubring) : RatFunc K)⁻¹ :=
+        map_units_inv ((P.toValuationSubring.subtype : P.toValuationSubring →+* RatFunc K) :
+          P.toValuationSubring →* RatFunc K) u
+      rwa [e] at h
+  have hirr : Irreducible π := by
+    rw [IsDiscreteValuationRing.irreducible_iff_uniformizer]
+    apply le_antisymm
+    · intro x hx
+      rcases eq_or_ne (x : RatFunc K) 0 with hx0 | hx0
+      · have : x = 0 := Subtype.ext hx0
+        rw [this]
+        exact zero_mem _
+      have hinv : (x : RatFunc K)⁻¹ ∉ P.toValuationSubring :=
+        (hunit x hx0).1 ((IsLocalRing.mem_maximalIdeal x).1 hx)
+      rw [hV, map_inv₀, not_le, one_lt_inv₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hx0))] at hinv
+      have hle := le_exp_neg_one_of_lt_one hinv
+      have hq : (x : RatFunc K) / (π : RatFunc K) ∈ P.toValuationSubring := by
+        rw [hV, map_div₀, hπdef]
+        show w.valuation (RatFunc K) x / w.valuation (RatFunc K) (RatFunc.X - algebraMap K (RatFunc K) b) ≤ 1
+        rw [hval, div_le_one₀ (WithZero.exp_pos)]
+        exact hle
+      rw [Ideal.mem_span_singleton']
+      refine ⟨⟨_, hq⟩, Subtype.ext ?_⟩
+      show (x : RatFunc K) / (π : RatFunc K) * (π : RatFunc K) = x
+      rw [div_mul_cancel₀ _ hπ0]
+    · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, IsLocalRing.mem_maximalIdeal]
+      refine (hunit π hπ0).2 ?_
+      rw [hV, map_inv₀, show (π : RatFunc K) = RatFunc.X - algebraMap K (RatFunc K) b from rfl, hval, not_le]
+      rw [← WithZero.exp_neg, neg_neg, ← WithZero.exp_zero, WithZero.exp_lt_exp]
+      norm_num
+  exact Place.ord_coe_irreducible P hirr
+
+/-- At the place `X = b`, a nonzero polynomial has order its root multiplicity at `b`. -/
+theorem ord_placeOfPoint_algebraMap (g : K[X]) (hg : g ≠ 0) (b : K) :
+    (RationalFunctionField.placeOfPoint K b).ord (algebraMap K[X] (RatFunc K) g) = g.rootMultiplicity b := by
+  set m := g.rootMultiplicity b
+  set h := g /ₘ (X - C b) ^ m with hhdef
+  have hgh : (X - C b) ^ m * h = g := pow_mul_divByMonic_rootMultiplicity_eq g b
+  have hh : h.eval b ≠ 0 := eval_divByMonic_pow_rootMultiplicity_ne_zero b hg
+  have hh0 : h ≠ 0 := fun h0 => hh (by rw [h0, eval_zero])
+  have hinj := IsFractionRing.injective K[X] (RatFunc K)
+  have hx : algebraMap K[X] (RatFunc K) (X - C b) = RatFunc.X - algebraMap K (RatFunc K) b := by
+    rw [map_sub, RatFunc.algebraMap_X, RatFunc.algebraMap_C]
+    rfl
+  have hπ0 : RatFunc.X - algebraMap K (RatFunc K) b ≠ 0 := by
+    rw [← hx]
+    exact (map_ne_zero_iff _ hinj).2 (X_sub_C_ne_zero b)
+  have hord_h : (RationalFunctionField.placeOfPoint K b).ord (algebraMap K[X] (RatFunc K) h) = 0 := by
+    rw [RationalFunctionField.placeOfPoint_eq_ofHeightOneSpectrum]
+    by_contra hne
+    have hmem := (Place.ord_ofHeightOneSpectrum_ne_zero_iff (K := K) (F := RatFunc K) _ hh0).1 hne
+    rw [RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal, Ideal.mem_span_singleton,
+      dvd_iff_isRoot] at hmem
+    exact hh hmem
+  rw [← hgh, map_mul, map_pow, hx, Place.ord_mul _ (pow_ne_zero _ hπ0) ((map_ne_zero_iff _ hinj).2 hh0), hord_h,
+    add_zero, ← zpow_natCast, Place.ord_zpow, ord_X_sub_placeOfPoint, mul_one]
+
 end RatFuncPlacesClassify
 
 /-! ## Steps 3–6 at level `1` -/
@@ -182,10 +285,24 @@ theorem placeOfJ_or_pole (w : Place L (laurentBaseChange L (modularFunctionField
     rwa [hmem, map_inv₀, map_sub, heX, AlgEquiv.commutes] at hX
   · exact Or.inr hj
 
+omit [IsAlgClosed L] in
 /-- **Step 4b.** At the place `j = b`, a nonzero polynomial in `j` has order its root multiplicity at `b`. -/
 theorem ord_placeOfJ_aeval (g : L[X]) (hg : g ≠ 0) (b : L) :
     (placeOfJ L b).ord (aeval (jBar L) g) = g.rootMultiplicity b := by
-  sorry
+  have hE : (jLineEquiv L).symm (ratFuncEquivCharLOneC L RatFunc.X) = jBar L := by
+    rw [ratFuncEquivCharLOneC_X, ← jLineEquiv_jBar, AlgEquiv.symm_apply_apply]
+  have hX : aeval (RatFunc.X : RatFunc L) g = algebraMap L[X] (RatFunc L) g := by
+    rw [← RatFunc.algebraMap_X, aeval_algebraMap_apply, aeval_X_left_apply]
+  have h1 : aeval (jBar L) g =
+      (jLineEquiv L).symm (ratFuncEquivCharLOneC L (algebraMap L[X] (RatFunc L) g)) := by
+    rw [← hX, ← AlgEquiv.trans_apply, ← aeval_algHom_apply, AlgEquiv.trans_apply, hE]
+  have step2 : ∀ y, (placeOfJ L b).ord ((jLineEquiv L).symm y) = (charLGeomPlaceOfPoint L b).ord y := fun y =>
+    Place.ord_congrRingEquiv (jLineEquiv L).toRingEquiv.symm
+      (Place.symm_algebraMap_comm (jLineEquiv L).toRingEquiv (fun c => (jLineEquiv L).commutes c)) _ y
+  have step1 : ∀ x, (charLGeomPlaceOfPoint L b).ord (ratFuncEquivCharLOneC L x) =
+      (RationalFunctionField.placeOfPoint L b).ord x := fun x =>
+    Place.ord_congrRingEquiv (ratFuncEquivCharLOneC L).toRingEquiv (fun c => (ratFuncEquivCharLOneC L).commutes c) _ x
+  rw [h1, step2, step1, ord_placeOfPoint_algebraMap g hg b]
 
 /-- **Step 5.** `T_ℓ` of a pole of `j` is supported on poles of `j`. -/
 theorem heckeDivBar_pole_support (hα : HeckeAlphaBarIntegral L 1 ℓ) (hβ : HeckeBetaBarIntegral L 1 ℓ)
