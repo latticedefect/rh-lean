@@ -3,11 +3,11 @@
 Tom, 2026-12-14: "what passes at cerdnik frinkeilf or are you forgetting something", then "Yes, build it"; then "identify the
 global π with cd_frobenius's adelic one and get it in"; then "prove the γ exists for the class number one primes"; then
 "we should have this" (for `2` and `13`); then "Yes, build 13"; then "are you building it up from glusing and doing the it with math or just guessing",
-"yes derive it from covolumes".
+"yes derive it from covolumes"; then "Yes, build it" (the absolute shtuka with ∞ as a leg).
 
 The Lean is in the tree at `Vendor/Whole/Dec14/CdBalance/`, namespace `RH.CdBalance`: `CdBalance.lean` (14 theorems,
 6 definitions), `CdGlobal.lean` (15 theorems, 1 definition), `CdGamma.lean` (15 theorems), `CdGammaTwo.lean` (24 theorems, 4
-definitions) `CdGammaThirteen.lean` (19 theorems, 9 definitions) and `CdCovolume.lean` (20 theorems, 6 definitions), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
+definitions) `CdGammaThirteen.lean` (19 theorems, 9 definitions) `CdCovolume.lean` (20 theorems, 6 definitions) and `CdShtuka.lean` (24 theorems, 11 definitions and structures), all on the standard axioms (`Axioms.lean`, `axioms.out`). It imports `RH.AbsoluteShtuka` (its `LegModification`) and the record's `QuaternionAlgebra.nrd`
 (`Definitions/Def_QuaternionAlgebra_ReducedNorm.lean`), and changes neither.
 
 ## What the record had
@@ -213,3 +213,48 @@ was algebra on that formula. This section derives the term.
   and the bridge to the real lattices is the numerical identity `cdMod_degChangeInf_eq_covolume`.
 - The case where neither lattice contains the other (`L ⊓ L'` as a `ZLattice`).
 - Gluing: the lattices are still not tied to `GluedGenus`, which holds counts, not lattices.
+
+## The absolute shtuka with `∞` as a leg (`CdShtuka.lean`; Tom: "Yes, build it")
+
+**Why.** `RH.AbsoluteShtuka.AbsShtuka` asks for balance at the finite primes, and the Čerednik–Drinfeld shift misses that
+by `2 log q`. With `∞` as a leg, balance is now read off the covolume (previous section). That is a derived notion, not
+one chosen so that the shift passes.
+
+**Definitions.**
+- `InfModification ι`: a `LegModification` of `ℝ^ι` whose lattices are spans of real bases `v` (for `L`) and `w` (for
+  `L'`), with `L' ≤ L`, and a scale `c > 0` of the form at `∞` on `L'`.
+- `InfModification.BalancedInf`: `covol L = covol (√c·L')`.
+- `AbsShtukaInf ι`: an `InfModification` with one leg, `BalancedInf`, and the four fields of `AbsShtuka`: `moduli`,
+  `cls`, `counted`, `frobenius : moduli.FrobeniusEquation`.
+- `AbsShtukaInf.ofInf`: an `AbsShtukaInf` from a balanced one-leg modification plus those four inputs.
+
+**Proved** (standard axioms):
+
+| theorem | statement |
+|---|---|
+| **`InfModification.balancedInf_iff`** | `BalancedInf ↔ degChangeInf = 0` (by `degChangeInf_eq_log_covolume`) |
+| `AbsShtukaInf.degChangeInf_eq_zero` | an absolute shtuka with `∞` as a leg has `degChangeInf = 0` |
+| `realEmbHom`, `realEmb_mem_span`, `realBasis_apply`, `range_realBasis` | `realEmb` is additive and maps the `ℤ`-span of `v` into the real lattice of `v` |
+| `coordMatrix_mulLeft`, `det_coordMatrix_mulLeft`, **`covolume_realBasis_mulLeft`** | the left shift `x ↦ γx`: coordinates `C(γv) = C(v)·Mᵀ`, covolume times `nrd(γ)²` (`det_mulLeft`) |
+| `det_coordMatrix_ne_zero_of_isOrder` | the four generators of an order span `ℍ[ℚ, a, b]` over `ℚ`, so their coordinate determinant is nonzero |
+| `cd_le`, **`cd_relIndex`** | `γO ⊆ O` on the real lattices, and the index `[O : γO] = q²` **read off the covolume ratio** |
+| `cdInfMod`, `cdInfMod_down_up`, **`cdInfMod_balancedInf`**, `cdInfMod_not_balanced` | the Čerednik–Drinfeld modification (`L` = real lattice of `O`, `L'` = that of `γO`, `legs = {q}`, scale `q⁻¹`): `down = q²`, `up = 1`, balanced with `∞` as a leg, not at the finite legs |
+| **`exists_cdInfMod`** | for any order `O = span ℤ v` of a definite `ℍ[ℚ, a, b]` and a unit `γ` with `nrd γ = q` prime and `γO = {h ∈ O \| h = 0 ∨ q ∣ nrd h}`, the modification exists with all of the above (`IsCdInf`) |
+| `v13`, `vLam1`, `vLam0`, `vHurwitz`, `span_v13`, `span_vLam1`, `span_vLam0` | the generators of the five orders |
+| **`cd_inf_two`, `cd_inf_three`, `cd_inf_five`, `cd_inf_seven`, `cd_inf_thirteen`** | **at `q' = 2, 3, 5, 7, 13`, from `gamma_two` … `gamma_thirteen`: the Čerednik–Drinfeld modification of the Hurwitz order, `Lam1 0`, `Lam0 1`, `Lam1 1`, `O13` by its `γ`, balanced with `∞` as a leg at scale `1/q'`** |
+
+**So.** At all five class-number-one primes, the Čerednik–Drinfeld shift is a modification with `∞` as a leg, balanced
+in the covolume sense, with no hypothesis. To be an `AbsShtukaInf` it still needs the moduli, the class map, the count
+and the Frobenius equation (`AbsShtukaInf.ofInf`).
+
+**Not built.**
+- The moduli and Frobenius equation of the quaternion class set.
+  - The record has the Čerednik–Drinfeld Frobenius only pointwise (`cd_frobenius_of_cerednikDrinfeld`).
+  - That rests on the record's CD data, including `IsDefiniteRamifiedExactlyAt`, which has no proved instance.
+  - The Drinfeld–Lafforgue form (`FrobeniusEquation`: every Hecke eigensystem is a Galois representation) for the class
+    set would need Eichler–Shimura or Jacquet–Langlands for these orders. Neither is in the record.
+- With class number one, the class set has one class, but the neighbour counts (`ℓ + 1` ideals of norm `ℓ`) are not
+  proved here.
+- Lattices that do not contain one another. E8's Kneser neighbours are of that kind, so `e8Shtuka` is not yet an
+  `AbsShtukaInf`.
+- The lattices tied to `GluedGenus`.

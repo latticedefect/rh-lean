@@ -4,6 +4,7 @@ import Vendor.Whole.Dec14.CdBalance.CdGamma
 import Vendor.Whole.Dec14.CdBalance.CdGammaTwo
 import Vendor.Whole.Dec14.CdBalance.CdGammaThirteen
 import Vendor.Whole.Dec14.CdBalance.CdCovolume
+import Vendor.Whole.Dec14.CdBalance.CdShtuka
 
 #print axioms RH.CdBalance.toMatrix_mulRight
 #print axioms RH.CdBalance.det_mulRight
@@ -105,3 +106,27 @@ import Vendor.Whole.Dec14.CdBalance.CdCovolume
 #print axioms RH.CdBalance.covolume_cd_scaled
 #print axioms RH.CdBalance.cd_covolume_balanced_iff
 #print axioms RH.CdBalance.cdMod_degChangeInf_eq_covolume
+#print axioms RH.CdBalance.InfModification.balancedInf_iff
+#print axioms RH.CdBalance.AbsShtukaInf.degChangeInf_eq_zero
+#print axioms RH.CdBalance.realEmb_mem_span
+#print axioms RH.CdBalance.realBasis_apply
+#print axioms RH.CdBalance.range_realBasis
+#print axioms RH.CdBalance.coordMatrix_mulLeft
+#print axioms RH.CdBalance.det_coordMatrix_mulLeft
+#print axioms RH.CdBalance.det_coordMatrix_mulLeft_ne_zero
+#print axioms RH.CdBalance.det_coordMatrix_ne_zero_of_isOrder
+#print axioms RH.CdBalance.covolume_realBasis_mulLeft
+#print axioms RH.CdBalance.cd_le
+#print axioms RH.CdBalance.cd_relIndex
+#print axioms RH.CdBalance.cdInfMod_down_up
+#print axioms RH.CdBalance.cdInfMod_balancedInf
+#print axioms RH.CdBalance.cdInfMod_not_balanced
+#print axioms RH.CdBalance.exists_cdInfMod
+#print axioms RH.CdBalance.span_v13
+#print axioms RH.CdBalance.cd_inf_thirteen
+#print axioms RH.CdBalance.span_vLam1
+#print axioms RH.CdBalance.span_vLam0
+#print axioms RH.CdBalance.cd_inf_three
+#print axioms RH.CdBalance.cd_inf_seven
+#print axioms RH.CdBalance.cd_inf_five
+#print axioms RH.CdBalance.cd_inf_two
