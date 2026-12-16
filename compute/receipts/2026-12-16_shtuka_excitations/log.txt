@@ -1,0 +1,212 @@
+shtuka_excitations -- pre-registered test (PREREG.md, 2026-12-16)
+python 3.14.3, numpy 2.4.4, mpmath 1.4.1, sympy 1.14.0; Darwin arm64
+seed 20261216, 20000 draws per null, mpmath dps 40
+
+======================================================================================================================
+1. DATA FROM THE TREE (exact), with sources
+======================================================================================================================
+  nebeVenkovT2 (24 eigenvalues of T_2 at rank 24): Vendor/Whole/Dec14/ShtukaMassLaw/ShtukaMassLaw.lean:575
+  nbr24TwoL (2-neighbour table, 24 x 24):         Vendor/Whole/Dec14/ShtukaThree/ShtukaThree.lean:73
+  nvVecL (24 integer eigenvectors):               Vendor/Whole/Dec14/ShtukaThree/ShtukaThree.lean:178
+  tauVals (tau(0..11)):                           Vendor/Whole/Dec14/ShtukaThree/ShtukaThree.lean:624
+  niemeier (24 classes, glue orders):             Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean:780
+  photonCount / photonPoly:                       Vendor/Whole/Dec13/ShtukaRungs/ShtukaFamily.lean:155, Vendor/Whole/Dec13/ShtukaRungs/ShtukaFamily.lean:158
+  bracket, deltaMode, rank16Matter, sym2Mode, ikedaMode: Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean:71, Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean:83, Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean:110, Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean:123, Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean:133
+  tau(2) = -24, tau(3) = 252:                     Vendor/Whole/Nov17/LeechLock.lean:529, Vendor/Whole/Nov17/LeechLock.lean:533
+  a_16(2) = 216, a_18(2) = -528, a_20(2) = 456, a_22(2) = -288: Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean:494, Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean:501, Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean:509, Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean:518
+  rank 16 at 2 (b = 18225, c = 12870, N = 32895, lambda = 1800): Vendor/Whole/Dec13/ExchangeCoupling/ExchangeCoupling.lean:95, Vendor/Whole/Dec13/ExchangeCoupling/ExchangeCoupling.lean:99, Vendor/Whole/Dec13/ExchangeCoupling/ExchangeCoupling.lean:115
+  rank 16 at 3 (N = 7176640, lambda = 100800):    Vendor/Whole/Dec13/ExchangeCoupling/ExchangeCoupling.lean:116, Vendor/Whole/Dec13/ExchangeCoupling/ExchangeCoupling.lean:117
+  gaps at 2 and 3 (31095, 4197825; 7075840, 31381350400): Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean:232, Vendor/Whole/Dec14/Rank24Ladder/Rank24Ladder.lean:249
+  seven NV entries = tree modes:                  Vendor/Whole/Dec14/ShtukaMassLaw/ShtukaMassLaw.lean:590, Vendor/Whole/Dec14/ShtukaThree/ShtukaThree.lean:706
+
+======================================================================================================================
+2. CROSS-CHECKS AGAINST THE TREE'S THEOREMS (the run stops if any fails)
+======================================================================================================================
+  [PASS] photonCount 24 2 = 8390655 = nebeVenkovT2[0]
+  [PASS] 24 classes parsed from RH.Rank24Ladder.niemeier  (24)
+  [PASS] sum 1/|Aut| = Siegel mass 24 (siegelMass_24)  (1027637932586061520960267/129477933340026851560636148613120000000)
+  [PASS] Siegel's formula |B_12|/24 prod |B_2j|/(4j) (sympy Bernoulli) = the same mass
+  [PASS] row sums of nbr24TwoL = 8390655 (rowSum_two)
+  [PASS] reciprocity B_ij |Aut_j| = B_ji |Aut_i| for all 576 pairs (balanced_two)
+  [PASS] B v_k = lambda_k v_k for the 24 eigenvectors nvVecL (nv_eigen)
+  [PASS] the 24 eigenvalues are distinct (nvVal_injective)
+  [PASS] charpoly(B) = prod (X - lambda_k) (charpoly_two; sympy)
+  [PASS] trace B = sum lambda = 17924625 (trace_two)
+  [PASS] det B = prod lambda (det_two; Bareiss)  (141028292858786909307003671128246747871279112495251346582211405339628583110409484020644233233736402993152000000000000000000)
+  [PASS] cusp determinant Tr adj(N - B) = prod of the 23 gaps (cuspDet_two)  (444141034337560257480533626544775812891149589184614156606111725861256188096206462140381346331414097857127713229058010337693159837258818021901092224884033203125)
+  [PASS] mass numerator 131*283*593*617*691^2*3617*43867 divides it (cuspGaps2_prod_dvd)  (quotient 432196029607309975217891192629208476290172744713981053080404114153985342419715079978049706502274362838106154272735144681093597412109375)
+  [PASS] massNum = 131*283*593*617*691^2*3617*43867 (massNum_eq)
+  [PASS] tau(n), n < 12, from q prod (1-q^n)^24 = tauVals  ([0, 1, -24, 252, -1472, 4830, -6048, -16744, 84480, -113643, -115920, 534612])
+  [PASS] a_w(2) from E4, E6, Delta: tau 2 = -24, a16 216, a18 -528, a20 456, a22 -288  ({12: -24, 16: 216, 18: -528, 20: 456, 22: -288})
+  [PASS] tau(3) = 252
+  [PASS] photon, Sym2 Delta+[21], Delta21[2], Delta19[4], Delta17[6], Delta15[8], Delta11[12] = NV entries 0,1,2,4,10,12,23
+  [PASS] rank 16: photon N16(2) = 32895, matter = 32895 - b - c = 1800 = rank16Matter(-24, 2)
+  [PASS] rank 16: eigenvalues of [[N-b, b], [c, N-c]] are {32895, 1800}
+  [PASS] rank 16: reciprocity b/|Aut E| = c/|Aut D| (rank16_reciprocity)
+  [PASS] rank 16: 1/|Aut E| + 1/|Aut D| = 691/277667181515243520000 (mass_rank16)
+  [PASS] rank 16: 691 | b + c = 31095 (exchange_two_691, rank16_mass_law)
+  [PASS] rank 16 at 3: N16(3) = 7176640, rank16Matter(252, 3) = 100800 (N16_three, lam16_three)
+  [PASS] gaps_three: 7075840 = 2^11*5*691, 31381350400 = 2^11*5^2*691*887
+  [PASS] gaps_two: 31095 and 4197825 = 3^5*5^2*691
+  all cross-checks pass
+
+======================================================================================================================
+3. THE SPECTRA USED
+======================================================================================================================
+  photons: N16(2) = 32895, N24(2) = 8390655, N16(3) = 7176640, N24(3) = 47071766560
+   id  p rank  excitation                                       lambda   gap = N - lambda  factorisation of the gap
+    0  2   16  rank16 Delta[4]+[7]+[1]                            1800              31095  3^2 * 5 * 691
+    1  2   24  rank24 NV#1 Sym2 Delta11 + [21]                 4192830            4197825  3^5 * 5^2 * 691
+    2  2   24  rank24 NV#2 Delta21[2] + [1] + [19]             2098332            6292323  3^4 * 131 * 593
+    3  2   24  rank24 NV#3                                     1049832            7340823  3^2 * 7 * 109 * 1069
+    4  2   24  rank24 NV#4 Delta19[4] + [1] + [15]              533160            7857495  3^2 * 5 * 283 * 617
+    5  2   24  rank24 NV#5                                      519120            7871535  3^2 * 5 * 7 * 24989
+    6  2   24  rank24 NV#6                                      268560            8122095  3^2 * 5 * 180491
+    7  2   24  rank24 NV#7                                      244800            8145855  3^2 * 5 * 181019
+    8  2   24  rank24 NV#8                                      145152            8245503  3^3 * 7 * 43627
+    9  2   24  rank24 NV#9                                      126000            8264655  3^2 * 5 * 7 * 26237
+   10  2   24  rank24 NV#10 Delta17[6] + [1] + [11]              99792            8290863  3^3 * 7 * 43867
+   11  2   24  rank24 NV#11                                      91152            8299503  3^4 * 79 * 1297
+   12  2   24  rank24 NV#12 Delta15[8] + [1] + [7]               89640            8301015  3^3 * 5 * 17 * 3617
+   13  2   24  rank24 NV#13                                      69552            8321103  3^3 * 7 * 44027
+   14  2   24  rank24 NV#14                                      51552            8339103  3^2 * 926567
+   15  2   24  rank24 NV#15                                      45792            8344863  3^6 * 11447
+   16  2   24  rank24 NV#16                                      35640            8355015  3^3 * 5 * 199 * 311
+   17  2   24  rank24 NV#17                                      21600            8369055  3^3 * 5 * 47 * 1319
+   18  2   24  rank24 NV#18                                      17280            8373375  3^4 * 5^3 * 827
+   19  2   24  rank24 NV#19                                       5040            8385615  3^2 * 5 * 7^2 * 3803
+   20  2   24  rank24 NV#20                                      -7920            8398575  3^2 * 5^2 * 163 * 229
+   21  2   24  rank24 NV#21                                     -16128            8406783  3^2 * 7^2 * 11 * 1733
+   22  2   24  rank24 NV#22                                     -48528            8439183  3^2 * 23 * 59 * 691
+   23  2   24  rank24 NV#23 Delta11[12]                         -98280            8488935  3^3 * 5 * 7 * 13 * 691
+   24  3   16  rank16 Delta[4]+[7]+[1]                          100800            7075840  2^11 * 5 * 691
+   25  3   24  rank24 Sym2 Delta11 + [21]                  15690416160        31381350400  2^11 * 5^2 * 691 * 887
+   26  3   24  rank24 Delta11[12]                             66961440        47004805120  2^11 * 5 * 7 * 13 * 73 * 691
+
+  Frobenius data: a = 2 p^((w-1)/2) cos(theta); D- = det(1 - Frob) = 1 + p^(w-1) - a; D+ = 1 + p^(w-1) + a
+  form           w  p   a_w(p)         D-         D+          theta       theta/pi  factorisations D-, D+
+  Delta         12  2      -24       2073       2025  1.83917141541 0.585426443911  3*691; 3^4*5^2
+  Delta         12  3      252     176896     177400  1.26676737097 0.403224577676  2^8*691; 2^3*5^2*887
+  E4 Delta      16  2      216      32553      32985 0.931511879636 0.296509440386  3^2*3617; 3^2*5*733
+  E6 Delta      18  2     -528     131601     130545  2.38795412389 0.760109405386  3*43867; 3^3*5*967
+  E4^2 Delta    20  2      456     523833     524745  1.25046243131 0.398034554187  3*283*617; 3^3*5*13^2*23
+  E4 E6 Delta   22  2     -288    2097441    2096865  1.67039781829  0.53170413942  3^3*131*593; 3^2*5*17*2741
+
+  identified modes: gap = [k]_p * D-  (photonPoly_16_sub_rank16Matter, photonPoly_24_sub_deltaMode, _ikedaMode)
+    rank16 Delta[4] @2       [4]_2 =      15  D- =     2073  product =        31095  gap =        31095  ok
+    rank24 Delta11[12] @2    [12]_2 =    4095  D- =     2073  product =      8488935  gap =      8488935  ok
+    Delta15[8] @2            [8]_2 =     255  D- =    32553  product =      8301015  gap =      8301015  ok
+    Delta17[6] @2            [6]_2 =      63  D- =   131601  product =      8290863  gap =      8290863  ok
+    Delta19[4] @2            [4]_2 =      15  D- =   523833  product =      7857495  gap =      7857495  ok
+    Delta21[2] @2            [2]_2 =       3  D- =  2097441  product =      6292323  gap =      6292323  ok
+    rank16 Delta[4] @3       [4]_3 =      40  D- =   176896  product =      7075840  gap =      7075840  ok
+    rank24 Delta11[12] @3    [12]_3 =  265720  D- =   176896  product =  47004805120  gap =  47004805120  ok
+    Sym2 mode: gap = D- * D+ at 2 (2073*2025) and at 3 (176896*177400): ok
+
+======================================================================================================================
+4. THE GRAMMAR (PREREG.md)
+======================================================================================================================
+  R1 id     279 values
+  R1 sqrt   279 values
+  R1 ln     279 values
+  R2 id      72 values
+  R2 sqrt    72 values
+  R2 ln      72 values
+  R3 id      27 values
+  F1 id      16 values
+  F2 id      46 values
+  F2 sqrt    46 values
+  F3 id      21 values
+  total 1209 values x 4 targets = 4836 comparisons
+
+======================================================================================================================
+5. OBSERVED: hits and closest values
+======================================================================================================================
+  hits at 1%: 1   at 0.1%: 0   alpha^-1 at 0.01%: 0
+  per target (1% / 0.1%): mmu/me 0/0, mtau/me 0/0, mtau/mmu 0/0, alpha^-1 1/0
+  per family (1% / 0.1%): R1 0/0, R2 0/0, R3 0/0, F1 1/0, F2 0/0, F3 0/0
+
+  every hit at 1% (sorted by error):
+    alpha^-1  F1 id              138.2  err +0.8494%   D-(Delta,w=12,p=2)/[4]_2  [rank16 Delta[4] @2]  exact 691/5
+
+  closest value per target, overall and per family (signed % error):
+  mmu/me = 206.768283
+    overall  R1 id      202.358031838  -2.1329%   gap[2]/gap[0] @p=2
+    R1       id      202.358031838  -2.1329%   gap[2]/gap[0] @p=2
+    R2       id      227.555555556  +10.0534%   gap[24]@p=3 / gap[0]@p=2
+    R3       id      1.99881009809  -99.0333%   N24(2)/gap[1]
+    F1       id              138.2  -33.1619%   D-(Delta,w=12,p=2)/[4]_2  [rank16 Delta[4] @2]
+    F2       id      252.693198263  +22.2108%   D-(E4^2 Delta,p=2)/D-(Delta,p=2)
+    F3       id      3.37257390085  -98.3689%   pi/theta(E4 Delta,w=16,p=2)
+  mtau/me = 3477.23
+    overall  R2 id      3696.73585674  +6.3127%   gap[25]@p=3 / gap[23]@p=2
+    R1       id             4435.0  +27.5441%   gap[25]/gap[24] @p=3
+    R2       id      3696.73585674  +6.3127%   gap[25]@p=3 / gap[23]@p=2
+    R3       id      1.99881009809  -99.9425%   N24(2)/gap[1]
+    F1       id             4422.4  +27.1817%   D-(Delta,w=12,p=3)/[4]_3  [rank16 Delta[4] @3]
+    F2       id      1035.77333333  -70.2127%   D-(E4 E6 Delta,p=2)/D+(Delta,p=2)
+    F3       id      3.37257390085  -99.9030%   pi/theta(E4 Delta,w=16,p=2)
+  mtau/mmu = 16.817
+    overall  R1 sqrt    16.5227116419  -1.7499%   gap[23]/gap[0] @p=2
+    R1       sqrt    16.5227116419  -1.7499%   gap[23]/gap[0] @p=2
+    R2       sqrt    15.0849446653  -10.2994%   gap[24]@p=3 / gap[0]@p=2
+    R3       id      1.99881009809  -88.1143%   N24(2)/gap[1]
+    F1       id     0.667620051182  -96.0301%   D+(Delta,w=12,p=3)/[12]_3  [rank24 Delta11[12] @3]
+    F2       id      16.2888888889  -3.1403%   D+(E4 Delta,p=2)/D+(Delta,p=2)
+    F3       id      3.37257390085  -79.9454%   pi/theta(E4 Delta,w=16,p=2)
+  alpha^-1 = 137.035999177
+    overall  F1 id              138.2  +0.8494%   D-(Delta,w=12,p=2)/[4]_2  [rank16 Delta[4] @2]
+    R1       id              135.0  -1.4857%   gap[1]/gap[0] @p=2
+    R2       sqrt    105.817857331  -22.7810%   gap[26]@p=3 / gap[1]@p=2
+    R3       id      1.99881009809  -98.5414%   N24(2)/gap[1]
+    F1       id              138.2  +0.8494%   D-(Delta,w=12,p=2)/[4]_2  [rank16 Delta[4] @2]
+    F2       id      64.9881481481  -52.5759%   D-(E6 Delta,p=2)/D+(Delta,p=2)
+    F3       id      3.37257390085  -97.5389%   pi/theta(E4 Delta,w=16,p=2)
+
+  (S1) joint mmu/me and mtau/me within 0.1% in one rule: not met
+       descriptive, the same at 1%: not met
+  (S2) alpha^-1 within 0.01%: not met
+
+  vectorised path reproduces the exact observed values to 3.25e-13 relative
+======================================================================================================================
+6. NULL A (log-uniform spectra, Sato-Tate Frobenius): 20000 draws, 0.2 s
+======================================================================================================================
+  hits at 1%  : expected 2.047  (sd 1.465; 95th pct 5, 99th pct 6); observed 1; P(null >= observed) = 0.8563
+     per family: R1 1.308, R2 0.047, R3 0.000, F1 0.570, F2 0.122, F3 0.001
+     per target: mmu/me 0.340, mtau/me 0.028, mtau/mmu 0.777, alpha^-1 0.901
+  hits at 0.1%: expected 0.198  (sd 0.441; 95th pct 1, 99th pct 2); observed 0; P(null >= observed) = 1.0000
+     per family: R1 0.129, R2 0.004, R3 0.000, F1 0.059, F2 0.007, F3 0.000
+     per target: mmu/me 0.035, mtau/me 0.002, mtau/mmu 0.070, alpha^-1 0.092
+  alpha^-1 at 0.01%: expected 0.0099; observed 0
+  P(S1: joint mmu/me & mtau/me within 0.1% in one rule) = 0.0000
+  P(S2: alpha^-1 within 0.01%) = 0.0098
+  P(criterion S1 or S2) = 0.0098
+
+======================================================================================================================
+6. NULL B (random signs of the true spectrum, permuted brackets in F1): 20000 draws, 0.3 s
+======================================================================================================================
+  hits at 1%  : expected 1.678  (sd 1.377; 95th pct 4, 99th pct 5); observed 1; P(null >= observed) = 0.7849
+     per family: R1 1.013, R2 0.000, R3 0.000, F1 0.666, F2 0.000, F3 0.000
+     per target: mmu/me 0.000, mtau/me 0.000, mtau/mmu 1.013, alpha^-1 0.666
+  hits at 0.1%: expected 0.000  (sd 0.000; 95th pct 0, 99th pct 0); observed 0; P(null >= observed) = 1.0000
+     per family: R1 0.000, R2 0.000, R3 0.000, F1 0.000, F2 0.000, F3 0.000
+     per target: mmu/me 0.000, mtau/me 0.000, mtau/mmu 0.000, alpha^-1 0.000
+  alpha^-1 at 0.01%: expected 0.0000; observed 0
+  P(S1: joint mmu/me & mtau/me within 0.1% in one rule) = 0.0000
+  P(S2: alpha^-1 within 0.01%) = 0.0000
+  P(criterion S1 or S2) = 0.0000
+
+======================================================================================================================
+7. VERDICT (rule of PREREG.md)
+======================================================================================================================
+  criterion met: False; 0.1% hits 0 vs null 99th pct A 2, B 0
+  VERDICT: negative
+
+======================================================================================================================
+POST HOC, not counted: where the values near 137 and 206.8 come from
+======================================================================================================================
+  cross-rank gap ratios at p = 2 lie in [D+(Delta,2)/[4]_2, [12]_2/[4]_2] = [135, 273]: every rank-24 gap at 2 is in [4197825, 8488935] and the rank-16 gap is [4]_2 D-(Delta,2) = 15*2073
+  p = 2: p^11/[4]_p = 136.5333333,  Sym2 gap/rank16 gap = D+/[4]_p = 135.0, D-/[4]_p = 138.2
+  p = 3: p^11/[4]_p = 4428.675,  Sym2 gap/rank16 gap = D+/[4]_p = 4435.0, D-/[4]_p = 4422.4
+
+wall time 0.7 s
