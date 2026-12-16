@@ -3457,6 +3457,7 @@ import Vendor.Whole.Dec15.FamilyNodes.FamilyNodes
 import Vendor.Whole.Dec15.FamilyNodes.QuadDescent
 import Vendor.Whole.Dec15.FamilyNodes.TwistStitch
 import Vendor.Whole.Dec15.GlobalShtuka.GlobalShtuka
+import Vendor.Whole.Dec15.HurwitzShtuka.HurwitzShtuka
 import Vendor.Whole.Dec15.ShellInertia.ShellInertia
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
