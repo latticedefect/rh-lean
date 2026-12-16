@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec15.CdData.LocalDivision
 import Vendor.Whole.Dec15.CdData.CdShift
 import Vendor.Whole.Dec15.CdData.ClassFiniteDoors
+import Vendor.Whole.Dec15.CdData.FamilyDoors
 
 #print axioms RH.CdData.nrd_eq
 #print axioms RH.CdData.coe_eq_mk
@@ -104,3 +105,17 @@ import Vendor.Whole.Dec15.CdData.ClassFiniteDoors
 #print axioms RH.CdData.hecke_eq_heckeAt_brandtGenus_of_geom_of_definite
 #print axioms RH.CdData.cd_ss_shtuka_ramanujan_of_matching_definite
 #print axioms RH.CdData.cd_ss_shtuka_ramanujan_of_deuring_definite
+#print axioms RH.CdData.sq_add_sq_eq_zero_of_mod_four
+#print axioms RH.CdData.sq_add_three_sq_eq_zero_of_mod_three
+#print axioms RH.CdData.aniso_iff_neg_one_family
+#print axioms RH.CdData.aniso_iff_neg_three_family
+#print axioms RH.CdData.isDefiniteRamifiedExactlyAt_neg_one_family
+#print axioms RH.CdData.isDefiniteRamifiedExactlyAt_neg_three_family
+#print axioms RH.CdData.cd_shift_jB_of_prime
+#print axioms RH.CdData.cd_shift_jA_of_prime
+#print axioms RH.CdData.classSetHeckeMatrix_primeHeckeSet_one_one_Lam0_of_prime
+#print axioms RH.CdData.classSetHeckeMatrix_primeHeckeSet_one_one_Lam1_of_prime
+#print axioms RH.CdData.frobOnPlacesGeomLevel_fixed_Lam0_of_prime
+#print axioms RH.CdData.frobOnPlacesGeomLevel_fixed_Lam1_of_prime
+#print axioms RH.CdData.isDefiniteRamifiedExactlyAt_167
+#print axioms RH.CdData.isDefiniteRamifiedExactlyAt_167_neg_three

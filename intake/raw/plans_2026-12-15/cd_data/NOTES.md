@@ -173,7 +173,7 @@ At `2, 3, 5, 7, 13` these five discharge it.
 
 **Not written.**
 - The same three steps give the families `(−1, −p)`, `p ≡ 3 mod 4`, and `(−3, −p)`, `p ≡ 2 mod 3`, which `CMFrobFixed`,
-  `CdGamma` and `Order167` (`(−1, −167)` at `167`) take as hypotheses.
+  `CdGamma` and `Order167` (`(−1, −167)` at `167`) take as hypotheses. Done in the last section.
   - At `p`: `aniso_of_nonresidue` with `c = 1` or `3`. For `c = 3` this needs `−3` not a square mod `p`, which is
     quadratic reciprocity.
   - At odd `ℓ ∤ ab`: `not_aniso_odd`.
@@ -243,7 +243,7 @@ How the last row's facts come out of FLT's `ModuliTestDatum`:
 | **`he_of_matching`** | a matching `Φ : ClassSet ≃ ssPlaces q' 1 κ` in FLT's form satisfies `he`. For `χ : X₁ → W`: `W` is supersingular, its moduli place `V` is `Φ(x')` for some `x'`, the matching gives `χ' : X₁ → W` in the class `x'`, and same target gives same class, so `Φ(x) = V` |
 | **`cd_ss_shtuka_ramanujan_of_matching`** | `cd_ss_shtuka_ramanujan_maximal` with `e`, `he` replaced by `CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` and `Fintype (ClassSet …)` |
 
-**Not written** in this section: the families `(−1, −p)` and `(−3, −p)` of the previous section.
+The families `(−1, −p)` and `(−3, −p)` of the previous section are done in the last section.
 
 ## Done (Tom: "Yes, build it"): the instance at `2, 3, 5, 7, 13`
 
@@ -324,3 +324,38 @@ Where a conclusion mentions the genus (`brandtGenus R`), it is stated with the i
 
 **Not wired:** the `Vendor/Dec12` and `Vendor/Nov…` copies of these doors, and the level-involution and `Bridge167` theorems.
 They take the same instance, and `fintypeClassSet` applies to each whose algebra is definite.
+
+## Done (Tom: "Families first"): `(−1, −p)` and `(−3, −p)`
+
+`Families.lean` (6 theorems) and `FamilyDoors.lean` (8 theorems, 1 def), standard axioms.
+
+**The families.**
+
+| theorem | statement |
+|---|---|
+| `sq_add_sq_eq_zero_of_mod_four` | `−1` is not a square mod `p ≡ 3 (mod 4)` (Mathlib's `ZMod.exists_sq_eq_neg_one_iff`) |
+| `sq_add_three_sq_eq_zero_of_mod_three` | `−3` is not a square mod an odd `p ≡ 2 (mod 3)`: `x² = −3` makes `ω = (x − 1)/2` satisfy `ω² + ω + 1 = 0`, so `ω` has order `3` in `𝔽_p×` and `3 ∣ p − 1` |
+| `aniso_iff_neg_one_family`, `aniso_iff_neg_three_family` | anisotropic over `ℚ_P` exactly at `P = p` |
+| **`isDefiniteRamifiedExactlyAt_neg_one_family`** | `IsDefiniteRamifiedExactlyAt (−1) (−p) p` for every prime `p ≡ 3 (mod 4)` |
+| **`isDefiniteRamifiedExactlyAt_neg_three_family`** | `IsDefiniteRamifiedExactlyAt (−3) (−p) p` for every odd prime `p ≡ 2 (mod 3)` |
+
+How each place is handled:
+- **At `p`:** `aniso_of_nonresidue` with the non-residue.
+- **At odd `ℓ ∤ 3p`:** `not_aniso_odd`.
+- **At `2`:** one solution `≡ 1 (mod 8)` for each residue of `p` mod `8`.
+  - `(−1, −p)`: `(2, 1, 0)` for `p ≡ 3`, and `(0, 1, 0)` for `p ≡ 7`.
+  - `(−3, −p)`: `(1, 2, 0)`, `(2, 1, 0)`, `(0, 0, 1)`, `(0, 1, 0)` for `p ≡ 1, 3, 5, 7`.
+- **At `3` for `(−3, −p)`:** `−p ≡ 1 (mod 3)`.
+
+**The doors** (`hdef` discharged; each needs only `p = 4k + 3` or `p = 3k + 2` prime):
+
+| theorem | door |
+|---|---|
+| `cd_shift_jB_of_prime`, `cd_shift_jA_of_prime` | `cd_shift_jB`, `cd_shift_jA`: Čerednik–Drinfeld's adelic `π` is the global `j` on `Lam1 m`, `Lam0 m` at every such prime |
+| `classSetHeckeMatrix_primeHeckeSet_one_one_Lam0_of_prime`, `_Lam1_of_prime` | `RH.Thesis.Ricci.CMFrob.classSetHeckeMatrix_primeHeckeSet_one_one_Lam0`, `_Lam1`: the level Hecke matrix fixes the class of `1` |
+| `frobOnPlacesGeomLevel_fixed_Lam0_of_prime`, `_Lam1_of_prime` | `RH.Thesis.Ricci.CMFrob.frobOnPlacesGeomLevel_fixed_Lam0`, `_Lam1`: Frobenius fixes the place of the class of `1` |
+| `isDefiniteRamifiedExactlyAt_167`, `_167_neg_three` | `(−1, −167)` and `(−3, −167)` at `167`: the input `Order167` and `Bridge167` name |
+| `bridge167OfNegOne` (def) | a `Bridge167` on an Eichler order of level one of `ℍ[ℚ, −1, −167]`, with its `hdef` field filled. Only the labelling `e` by `Fin 15` and `hT2` (the `2`-Hecke matrix is `brandt167`) remain |
+
+**Not wired:** the `Vendor/Nov01/CMFrobFixed` copies of the CM-Frobenius theorems. They take the same `hdef`, and the
+family theorems discharge it there too.
