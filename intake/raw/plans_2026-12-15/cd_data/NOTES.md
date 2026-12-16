@@ -276,5 +276,33 @@ How the last row's facts come out of FLT's `ModuliTestDatum`:
 - `Fintype (ssPlaces …)` (the FLT input `ModularCurve_ssPlaces_finite`);
 - the modular-polynomial data with Kronecker's congruence, integral legs and positive widths (the FLT statements
   `hKrC`, `hα`, `hβ`, `hWpos` give them for every `data`);
-- at `5`, `7`, `13`: `Fintype (ClassSet …)`. Neither the record nor the FLT tree proves finiteness of a class set beyond
-  class number one at `2` and `3`.
+- at `5`, `7`, `13`: `Fintype (ClassSet …)` was a hypothesis here. It is now proved (next section) and removed.
+
+## Done (Tom: "Yes, prove it"): the class set of a definite order is finite
+
+`Vendor/Whole/Dec15/CdData/ClassFinite.lean`, 15 theorems, standard axioms.
+
+**What it proves.**
+- **`finite_classSet`**: for `ℍ[ℚ, a, b]` with `a, b < 0` and an order `Λ = span ℤ v₀`, the FLT tree's
+  `ClassSet (finiteIdeleStabilizer Λ)` is finite. This holds for every definite order, not only at the five primes.
+- So `cd_ss_shtuka_ramanujan_five`, `_seven` and `_thirteen` no longer take `Fintype (ClassSet …)`.
+- Neither the record nor the FLT tree had this before: every use took the finiteness as an instance hypothesis.
+
+**The argument (Minkowski).**
+
+| theorem | statement |
+|---|---|
+| `realEmb_injective`, `realLattice`, `realLattice_span`, `realEmb_smul` | a `ℤ`-submodule of `B` as a submodule of `ℝ⁴` through `realEmb`, where `nrd` is the Euclidean norm |
+| `discreteTopology_realLattice`, `isZLattice_realLattice` | a class lattice `L`, with `N L ⊆ Λ` and `M Λ ⊆ L` (the FLT tree's box lemmas), is a discrete spanning lattice of `ℝ⁴` |
+| **`exists_short_mem`** | Minkowski's convex body theorem on the cube `[−r, r]⁴`, `r = covol(L)^{1/4}` (volume `2⁴ covol`): `L` has `γ ≠ 0` with `nrd γ ≤ 4√covol(L)` |
+| **`exists_mul_mem_span`** | `γΛ ⊆ L` has index `nrd(γ)²·covol(Λ)/covol(L) ≤ 16·covol(Λ)`, so `K·L ⊆ γΛ` for `K = ⌊16·covol(Λ)⌋!` (`classBound`, depending on `Λ` only) |
+| **`exists_overlattice`** | every class has a lattice `g·L_x = L_{gx}` with `Λ ⊆ g·L_x` and `K·g·L_x ⊆ Λ` (`g = γ⁻¹`) |
+| **`finite_overlattices`** | lattices between `Λ` and `K⁻¹Λ` are finitely many: each is determined by which of the `K⁴` points `Σ (cᵢ/K)v₀ᵢ` it contains |
+| **`finite_classSet`** | a class goes to its bounded overlattice. This is injective because lattices differing by a global unit have the same class (`classSet_mk_eq_of_ofFiniteIdele_eq_smul`) |
+
+**Not wired.** Other doors also take `Fintype (ClassSet …)` as an instance with generators of the order available, and
+`finite_classSet` would discharge it there too:
+- `cd_ss_shtuka_ramanujan_of_matching` and `_of_deuring`;
+- the Brandt-genus doors (`BrandtGenus`, `GluedGenus`).
+
+No door instantiating them is written.
