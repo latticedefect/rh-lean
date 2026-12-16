@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec15.CdData.HeBridge
+import Vendor.Whole.Dec15.CdData.ClassFinite
 import Vendor.Whole.Dec15.CdData.RamifiedExactly
 import Vendor.Whole.Dec14.CdBalance.CdClassOne
 import Definitions.Def_U64_WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder
@@ -15,7 +16,8 @@ import Definitions.Def_U64_WeierstrassCurve_exists_supersingular_rationalEndSubr
 * **the five** (`cd_ss_shtuka_ramanujan_two`, `_three`, `_five`, `_seven`, `_thirteen`): `hdef` from
   `isDefiniteRamifiedExactlyAt_two` … `_thirteen`, the maximal order and `γ` from `gamma_two` … `gamma_thirteen`, its
   generators from `hurwitzOrder_eq_span`, `span_vLam1`, `span_vLam0`, `span_v13`. At `2` and `3` the class set has one
-  element (`classNumberOne_two`, `classNumberOne_three`); at `5`, `7`, `13` its finiteness is a hypothesis.
+  element (`classNumberOne_two`, `classNumberOne_three`); at `5`, `7`, `13` it is finite by Minkowski
+  (`finite_classSet`).
 
 What each takes: the FLT tree's statements (the twenty of `cd_ss_shtuka_ramanujan_maximal`, the level-one matching,
 Deuring's curve), a valuation ring `A` of `ℚ̄` over `q'` with its residue-field instances, finiteness of `ssPlaces`, and
@@ -220,8 +222,8 @@ set_option synthInstance.maxHeartbeats 1600000 in
 set_option maxHeartbeats 4000000 in
 open Classical in
 /-- **At `5`**: the Čerednik–Drinfeld shtuka of `Lam0 1` in `BA 1` with the supersingular genus as moduli exists, and its
-moduli is Ramanujan at every `ℓ ≠ 5`, on the FLT tree's statements and finiteness of the class set. The quaternion data (`hdef`,
-the maximal order, its generators, the global `γ`) are discharged. -/
+moduli is Ramanujan at every `ℓ ≠ 5`, on the FLT tree's statements. The quaternion data (`hdef`,
+the maximal order, its generators, the global `γ`) are discharged, and the class set is finite by Minkowski. -/
 theorem cd_ss_shtuka_ramanujan_five
     (hToric : ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC)
     (hComm : ModularCurve_heckeOperatorsCommuteBar)
@@ -249,7 +251,6 @@ theorem cd_ss_shtuka_ramanujan_five
     [CharP (IsLocalRing.ResidueField A) 5] [Algebra (ZMod 5) (IsLocalRing.ResidueField A)]
     [Algebra.IsAlgebraic (ZMod 5) (IsLocalRing.ResidueField A)]
     [Fintype ↥(ssPlaces 5 1 (IsLocalRing.ResidueField A))]
-    [Fintype (ClassSet (Submodule.finiteIdeleStabilizer (Lam0 1)))]
     (data : ModularPolynomialData 5) (hKr : KroneckerCongruence 5 data)
     (hlegs : ∀ (ℓ : ℕ) [NeZero ℓ], (heckeAlphaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral ∧
       (heckeBetaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral)
@@ -267,6 +268,8 @@ theorem cd_ss_shtuka_ramanujan_five
           F.q = ℓ ∧ (∀ i j, F.count i j =
             (RH.GluedGenus.ssGenus 5 (IsLocalRing.ResidueField A) 1 data hKr hlegs hw).nbr ℓ i j) ∧ F.Ramanujan := by
   obtain ⟨hmax, γ, hγq, hγ⟩ := gamma_five
+  have : Fintype (ClassSet (Submodule.finiteIdeleStabilizer (Lam0 1))) :=
+    @Fintype.ofFinite _ (finite_classSet (by norm_num) (by norm_num) (Lam0 1) hmax.isOrder (vLam0 1) (span_vLam0 1))
   exact ⟨γ, hγq, cd_ss_shtuka_ramanujan_of_deuring hToric hComm hES hSMul hWeil hRedSmul hRedInj hRedIn hField
     hFrob hAlgCl hKrC hα hβ hCorr hWcomm hWexch hWpos hPD 5 A hA _ _ (by convert isDefiniteRamifiedExactlyAt_five using 2; norm_num) (Lam0 1) hmax hMatch hDeur data hKr
     hlegs hw (vLam0 1) (span_vLam0 1) γ (by rw [hγq]; norm_num) hγ⟩
@@ -275,8 +278,8 @@ set_option synthInstance.maxHeartbeats 1600000 in
 set_option maxHeartbeats 4000000 in
 open Classical in
 /-- **At `7`**: the Čerednik–Drinfeld shtuka of `Lam1 1` in `BB 1` with the supersingular genus as moduli exists, and its
-moduli is Ramanujan at every `ℓ ≠ 7`, on the FLT tree's statements and finiteness of the class set. The quaternion data (`hdef`,
-the maximal order, its generators, the global `γ`) are discharged. -/
+moduli is Ramanujan at every `ℓ ≠ 7`, on the FLT tree's statements. The quaternion data (`hdef`,
+the maximal order, its generators, the global `γ`) are discharged, and the class set is finite by Minkowski. -/
 theorem cd_ss_shtuka_ramanujan_seven
     (hToric : ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC)
     (hComm : ModularCurve_heckeOperatorsCommuteBar)
@@ -304,7 +307,6 @@ theorem cd_ss_shtuka_ramanujan_seven
     [CharP (IsLocalRing.ResidueField A) 7] [Algebra (ZMod 7) (IsLocalRing.ResidueField A)]
     [Algebra.IsAlgebraic (ZMod 7) (IsLocalRing.ResidueField A)]
     [Fintype ↥(ssPlaces 7 1 (IsLocalRing.ResidueField A))]
-    [Fintype (ClassSet (Submodule.finiteIdeleStabilizer (Lam1 1)))]
     (data : ModularPolynomialData 7) (hKr : KroneckerCongruence 7 data)
     (hlegs : ∀ (ℓ : ℕ) [NeZero ℓ], (heckeAlphaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral ∧
       (heckeBetaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral)
@@ -322,6 +324,8 @@ theorem cd_ss_shtuka_ramanujan_seven
           F.q = ℓ ∧ (∀ i j, F.count i j =
             (RH.GluedGenus.ssGenus 7 (IsLocalRing.ResidueField A) 1 data hKr hlegs hw).nbr ℓ i j) ∧ F.Ramanujan := by
   obtain ⟨hmax, γ, hγq, hγ⟩ := gamma_seven
+  have : Fintype (ClassSet (Submodule.finiteIdeleStabilizer (Lam1 1))) :=
+    @Fintype.ofFinite _ (finite_classSet (by norm_num) (by norm_num) (Lam1 1) hmax.isOrder (vLam1 1) (span_vLam1 1))
   exact ⟨γ, hγq, cd_ss_shtuka_ramanujan_of_deuring hToric hComm hES hSMul hWeil hRedSmul hRedInj hRedIn hField
     hFrob hAlgCl hKrC hα hβ hCorr hWcomm hWexch hWpos hPD 7 A hA _ _ (by convert isDefiniteRamifiedExactlyAt_seven using 2; norm_num) (Lam1 1) hmax hMatch hDeur data hKr
     hlegs hw (vLam1 1) (span_vLam1 1) γ (by rw [hγq]; norm_num) hγ⟩
@@ -330,8 +334,8 @@ set_option synthInstance.maxHeartbeats 1600000 in
 set_option maxHeartbeats 4000000 in
 open Classical in
 /-- **At `13`**: the Čerednik–Drinfeld shtuka of `O13` in `B13` with the supersingular genus as moduli exists, and its
-moduli is Ramanujan at every `ℓ ≠ 13`, on the FLT tree's statements and finiteness of the class set. The quaternion data (`hdef`,
-the maximal order, its generators, the global `γ`) are discharged. -/
+moduli is Ramanujan at every `ℓ ≠ 13`, on the FLT tree's statements. The quaternion data (`hdef`,
+the maximal order, its generators, the global `γ`) are discharged, and the class set is finite by Minkowski. -/
 theorem cd_ss_shtuka_ramanujan_thirteen
     (hToric : ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC)
     (hComm : ModularCurve_heckeOperatorsCommuteBar)
@@ -359,7 +363,6 @@ theorem cd_ss_shtuka_ramanujan_thirteen
     [CharP (IsLocalRing.ResidueField A) 13] [Algebra (ZMod 13) (IsLocalRing.ResidueField A)]
     [Algebra.IsAlgebraic (ZMod 13) (IsLocalRing.ResidueField A)]
     [Fintype ↥(ssPlaces 13 1 (IsLocalRing.ResidueField A))]
-    [Fintype (ClassSet (Submodule.finiteIdeleStabilizer (O13)))]
     (data : ModularPolynomialData 13) (hKr : KroneckerCongruence 13 data)
     (hlegs : ∀ (ℓ : ℕ) [NeZero ℓ], (heckeAlphaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral ∧
       (heckeBetaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral)
@@ -377,6 +380,8 @@ theorem cd_ss_shtuka_ramanujan_thirteen
           F.q = ℓ ∧ (∀ i j, F.count i j =
             (RH.GluedGenus.ssGenus 13 (IsLocalRing.ResidueField A) 1 data hKr hlegs hw).nbr ℓ i j) ∧ F.Ramanujan := by
   obtain ⟨hmax, γ, hγq, hγ⟩ := gamma_thirteen
+  have : Fintype (ClassSet (Submodule.finiteIdeleStabilizer (O13))) :=
+    @Fintype.ofFinite _ (finite_classSet (by norm_num) (by norm_num) (O13) hmax.isOrder (v13) (span_v13))
   exact ⟨γ, hγq, cd_ss_shtuka_ramanujan_of_deuring hToric hComm hES hSMul hWeil hRedSmul hRedInj hRedIn hField
     hFrob hAlgCl hKrC hα hβ hCorr hWcomm hWexch hWpos hPD 13 A hA _ _ isDefiniteRamifiedExactlyAt_thirteen (O13) hmax hMatch hDeur data hKr
     hlegs hw (v13) (span_v13) γ (by rw [hγq]; norm_num) hγ⟩
