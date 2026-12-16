@@ -2,6 +2,7 @@ import Vendor.Whole.Dec15.CdData.LocalDivision
 import Vendor.Whole.Dec15.CdData.CdShift
 import Vendor.Whole.Dec15.CdData.ClassFiniteDoors
 import Vendor.Whole.Dec15.CdData.FamilyDoors
+import Vendor.Whole.Dec15.CdData.OlderDoors
 
 #print axioms RH.CdData.nrd_eq
 #print axioms RH.CdData.coe_eq_mk
@@ -119,3 +120,19 @@ import Vendor.Whole.Dec15.CdData.FamilyDoors
 #print axioms RH.CdData.frobOnPlacesGeomLevel_fixed_Lam1_of_prime
 #print axioms RH.CdData.isDefiniteRamifiedExactlyAt_167
 #print axioms RH.CdData.isDefiniteRamifiedExactlyAt_167_neg_three
+#print axioms RH.CdData.levelHecke_sq_of_definite
+#print axioms RH.CdData.levelHecke_mulVec_one_of_definite
+#print axioms RH.CdData.levelHecke_sq_complex_of_definite
+#print axioms RH.CdData.levelHecke_mulVec_one_complex_of_definite
+#print axioms RH.CdData.level_eq_frob167_of_definite
+#print axioms RH.CdData.brandt_ramanujan_of_flt_of_definite
+#print axioms RH.CdData.frob_eq_heckeAt_brandtGenus_vendored_of_definite
+#print axioms RH.CdData.hecke_eq_heckeAt_brandtGenus_vendored_of_definite
+#print axioms RH.CdData.hecke_eq_heckeAt_brandtGenus_of_geom_vendored_of_definite
+#print axioms RH.CdData.heckeAt_brandtGenus_vendored_of_definite
+#print axioms RH.CdData.mass_brandtGenus_vendored_of_definite
+#print axioms RH.CdData.heckeIncidence_forget_eichler_of_definite
+#print axioms RH.CdData.classSetHeckeMatrix_primeHeckeSet_one_one_Lam0_vendored_of_prime
+#print axioms RH.CdData.classSetHeckeMatrix_primeHeckeSet_one_one_Lam1_vendored_of_prime
+#print axioms RH.CdData.frobOnPlacesGeomLevel_fixed_Lam0_vendored_of_prime
+#print axioms RH.CdData.frobOnPlacesGeomLevel_fixed_Lam1_vendored_of_prime
