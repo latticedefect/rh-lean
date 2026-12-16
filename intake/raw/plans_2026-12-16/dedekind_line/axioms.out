@@ -1,0 +1,74 @@
+'RH.DedekindLine.re_log_comb_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.norm_factor_comb_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.norm_euler_comb_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.two_le_absNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.dedekindZeta_ne_zero_of_one_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.one_lt_re_one_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.norm_dedekindZeta_product_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.eq_div_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.eq_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.one_ne_zero_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.ne_zero_of_re_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.ne_zero_of_one_le_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.dedekindZeta_eq_zero_of_re_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.continuation_ne_zero_of_one_le_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.exists_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.isDedekindZeta_ne_zero_of_one_le_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.alpoge_erh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.erh_bridge_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.cm_form_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.totallyReal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.cm_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.verified_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Artin.Dedekind.excise_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RH.DedekindLine.ne_zero_of_one_le_re : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] {g : ℂ → ℂ},
+  Differentiable ℂ g →
+    (∀ (s : ℂ), 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) → ∀ {s : ℂ}, 1 ≤ s.re → g s ≠ 0
+RH.DedekindLine.continuation_ne_zero_of_one_le_re : ∀ (K : Type) [inst : Field K] [inst_1 : NumberField K] (Z : ℂ → ℂ),
+  DifferentiableOn ℂ Z {1}ᶜ →
+    (∀ (s : ℂ), 1 < s.re → Z s = NumberField.dedekindZeta K s) → ∀ {s : ℂ}, 1 ≤ s.re → s ≠ 1 → Z s ≠ 0
+RH.DedekindLine.dedekindZeta_eq_zero_of_re_le_one : ∀ (K : Type) [inst : Field K] [inst_1 : NumberField K] {s : ℂ},
+  s.re ≤ 1 → NumberField.dedekindZeta K s = 0
+@RH.DedekindLine.norm_dedekindZeta_product_ge_one : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] {x : ℝ},
+  0 < x →
+    ∀ (y : ℝ),
+      1 ≤
+        ‖NumberField.dedekindZeta K (1 + ↑x) ^ 3 * NumberField.dedekindZeta K (1 + ↑x + Complex.I * ↑y) ^ 4 *
+            NumberField.dedekindZeta K (1 + ↑x + 2 * Complex.I * ↑y)‖
+@RH.DedekindLine.ne_zero_of_re_eq_one : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] {g : ℂ → ℂ},
+  Differentiable ℂ g →
+    (∀ (s : ℂ), 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) → ∀ {t : ℝ}, t ≠ 0 → g (1 + Complex.I * ↑t) ≠ 0
+@RH.DedekindLine.eq_residue : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] {g : ℂ → ℂ},
+  Continuous g →
+    (∀ (s : ℂ), 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) → g 1 = ↑(NumberField.dedekindZeta_residue K)
+RH.DedekindLine.alpoge_erh : Alpoge.ExtendedRiemannHypothesis.Statement
+RH.DedekindLine.verified_of : Alpoge.EffectiveSubspace.Statement →
+  Alpoge.EffectiveRoth.Statement →
+    Alpoge.EffectiveRidout.Statement →
+      Alpoge.AbcInequalityRationals.Statement → Alpoge.SzpiroConjecture.Statement → RH.AlpogeVerified.Verified
+OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine : ∀ (K : Type) [inst : Field K]
+  [inst_1 : NumberField K],
+  ∃ g,
+    Differentiable ℂ g ∧
+      g 1 ≠ 0 ∧
+        (∀ (s : ℂ), 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧
+          ∀ (s : ℂ), 0 < s.re → s.re < 1 → g s = 0 → s.re = 1 / 2
+OAI.NumberTheory.Transcendence.Artin.Dedekind.excise_tendsto : ∀ (K : Type) [inst : Field K] [inst_1 : NumberField K]
+  {s : ℂ},
+  1 < s.re →
+    Filter.Tendsto
+      (fun S =>
+        (∏ v ∈ S, (1 - OAI.NumberTheory.Transcendence.Artin.Dedekind.weight K s v.asIdeal)) *
+          NumberField.dedekindZeta K s)
+      Filter.atTop (nhds 1)
+def Alpoge.ExtendedRiemannHypothesis.Statement : Prop :=
+∀ (F : Type) [inst : Field F] [inst_1 : NumberField F],
+  ∃ Z,
+    Differentiable ℂ Z ∧
+      (∀ (s : ℂ), 1 < s.re → Z s = (s - 1) * NumberField.dedekindZeta F s) ∧
+        ∀ (s : ℂ), 0 < s.re → Z s = 0 → s.re = 1 / 2
