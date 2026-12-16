@@ -322,8 +322,8 @@ with the `Fintype (ClassSet …)` instance removed:
 
 Where a conclusion mentions the genus (`brandtGenus R`), it is stated with the instance `fintypeClassSet`.
 
-**Not wired:** the `Vendor/Dec12` and `Vendor/Nov…` copies of these doors, and the level-involution and `Bridge167` theorems.
-They take the same instance, and `fintypeClassSet` applies to each whose algebra is definite.
+The `Vendor/Dec12` and `Vendor/Nov…` copies of these doors, and the level-involution and `Bridge167` theorems, are wired in
+the last section.
 
 ## Done (Tom: "Families first"): `(−1, −p)` and `(−3, −p)`
 
@@ -357,5 +357,23 @@ How each place is handled:
 | `isDefiniteRamifiedExactlyAt_167`, `_167_neg_three` | `(−1, −167)` and `(−3, −167)` at `167`: the input `Order167` and `Bridge167` name |
 | `bridge167OfNegOne` (def) | a `Bridge167` on an Eichler order of level one of `ℍ[ℚ, −1, −167]`, with its `hdef` field filled. Only the labelling `e` by `Fin 15` and `hT2` (the `2`-Hecke matrix is `brandt167`) remain |
 
-**Not wired:** the `Vendor/Nov01/CMFrobFixed` copies of the CM-Frobenius theorems. They take the same `hdef`, and the
-family theorems discharge it there too.
+The `Vendor/Nov01/CMFrobFixed` copies of the CM-Frobenius theorems are wired in the last section.
+
+## Done (Tom: "Yes, wire them"): the older copies
+
+`Vendor/Whole/Dec15/CdData/OlderDoors.lean`, 16 theorems, standard axioms. Each is the older door named with the
+hypothesis removed. Where the class set's matrices appear in the statement, it is stated with `fintypeClassSet`, and the
+hypotheses that mention them follow the `letI`.
+
+| theorem | door | what discharges it |
+|---|---|---|
+| `levelHecke_sq_of_definite`, `levelHecke_mulVec_one_of_definite`, `_sq_complex_…`, `_mulVec_one_complex_…` | `RH.Thesis.Ricci.LevelInv.levelHecke_*_vendored` (the level Hecke matrix is an involution) | finiteness: `hdef` and the Eichler order `S` |
+| `level_eq_frob167_of_definite` | `Bridge167.level_eq_frob167_vendored` | finiteness: the bridge's own `hdef`, `hS` |
+| `brandt_ramanujan_of_flt_of_definite` | `RHIntake.BrandtRamanujan.brandt_ramanujan_of_flt_vendored` (Brandt–Ramanujan from the FLT tree) | finiteness: `hdef`, `Λ` maximal |
+| `frob_eq_heckeAt_brandtGenus_vendored_of_definite`, `hecke_eq_heckeAt_brandtGenus_vendored_of_definite`, `hecke_eq_heckeAt_brandtGenus_of_geom_vendored_of_definite` | the `Vendor/Dec12` (`ShtukaJoin`, `HeckeJoin`) gluings | finiteness: `hdef`, `R = Λ₁ ⊓ Λ₁^m` |
+| `heckeAt_brandtGenus_vendored_of_definite`, `mass_brandtGenus_vendored_of_definite` | the `Vendor/Dec12/BrandtGenus` genus | finiteness: any order of a definite algebra |
+| `heckeIncidence_forget_eichler_of_definite` | `RH.FLTLaws.heckeIncidence_forget_eichler_vendored` (the Hecke law for forgetting the level) | finiteness: `Λ'` an order (its pieces are hypotheses there), with `a, b < 0` added |
+| `classSetHeckeMatrix_primeHeckeSet_one_one_Lam0_vendored_of_prime`, `_Lam1_…`, `frobOnPlacesGeomLevel_fixed_Lam0_vendored_of_prime`, `_Lam1_…` | the `CMFrobFixed` CM fixed points | `hdef`: the family theorems |
+
+**Not wired:** `RH.FLTLaws.heckeIncidence_forget_vendored`. It is over arbitrary subgroups `U' ≤ U`, with no order, so
+`finite_classSet` does not apply to it.
