@@ -300,9 +300,27 @@ How the last row's facts come out of FLT's `ModuliTestDatum`:
 | **`finite_overlattices`** | lattices between `Λ` and `K⁻¹Λ` are finitely many: each is determined by which of the `K⁴` points `Σ (cᵢ/K)v₀ᵢ` it contains |
 | **`finite_classSet`** | a class goes to its bounded overlattice. This is injective because lattices differing by a global unit have the same class (`classSet_mk_eq_of_ofFiniteIdele_eq_smul`) |
 
-**Not wired.** Other doors also take `Fintype (ClassSet …)` as an instance with generators of the order available, and
-`finite_classSet` would discharge it there too:
-- `cd_ss_shtuka_ramanujan_of_matching` and `_of_deuring`;
-- the Brandt-genus doors (`BrandtGenus`, `GluedGenus`).
+**Wired** in the next section: the other doors that took `Fintype (ClassSet …)`.
 
-No door instantiating them is written.
+## Done (Tom: "Wire it in"): the doors without the finiteness hypothesis
+
+**Generator-free finiteness** (`ClassFinite.lean`):
+- `exists_generators_of_isOrder`: an order is a free `ℤ`-module (finite and torsion-free) whose `ℤ`-basis is a `ℚ`-basis,
+  so it has four generators.
+- `finite_classSet_of_isOrder`: so every order of a definite algebra has a finite class set, with no generators given.
+- `fintypeClassSet`: that class set as a `Fintype`.
+
+**The doors** (`Vendor/Whole/Dec15/CdData/ClassFiniteDoors.lean`, 7 theorems, standard axioms). Each is the door named
+with the `Fintype (ClassSet …)` instance removed:
+
+| theorem | door | why the class set is finite |
+|---|---|---|
+| `heckeAt_brandtGenus_of_definite`, `mass_brandtGenus_of_definite` | `RH.GluedGenus.heckeAt_brandtGenus`, `mass_brandtGenus` | any order `R` of a definite algebra |
+| `frob_eq_heckeAt_brandtGenus_of_definite` | `RH.GluedGenus.frob_eq_heckeAt_brandtGenus` (Frobenius is the gluing at `q'`) | the Eichler order `R = Λ₁ ⊓ Λ₁^m` is an order (`IsOrder.inf`), and `hdef` makes the algebra definite |
+| `hecke_eq_heckeAt_brandtGenus_of_definite`, `_of_geom_of_definite` | `RH.GluedGenus.hecke_eq_heckeAt_brandtGenus` and `_of_geom` (the gluing at `ℓ`) | the same |
+| `cd_ss_shtuka_ramanujan_of_matching_definite`, `_of_deuring_definite` | `cd_ss_shtuka_ramanujan_of_matching`, `_of_deuring` | `Λ₁` maximal, `hdef` |
+
+Where a conclusion mentions the genus (`brandtGenus R`), it is stated with the instance `fintypeClassSet`.
+
+**Not wired:** the `Vendor/Dec12` and `Vendor/Nov…` copies of these doors, and the level-involution and `Bridge167` theorems.
+They take the same instance, and `fintypeClassSet` applies to each whose algebra is definite.

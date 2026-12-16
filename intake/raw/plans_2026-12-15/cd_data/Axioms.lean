@@ -1,6 +1,6 @@
 import Vendor.Whole.Dec15.CdData.LocalDivision
 import Vendor.Whole.Dec15.CdData.CdShift
-import Vendor.Whole.Dec15.CdData.CdInstances
+import Vendor.Whole.Dec15.CdData.ClassFiniteDoors
 
 #print axioms RH.CdData.nrd_eq
 #print axioms RH.CdData.coe_eq_mk
@@ -95,3 +95,12 @@ import Vendor.Whole.Dec15.CdData.CdInstances
 #print axioms RH.CdData.exists_mul_mem_span
 #print axioms RH.CdData.exists_overlattice
 #print axioms RH.CdData.finite_classSet
+#print axioms RH.CdData.exists_generators_of_isOrder
+#print axioms RH.CdData.finite_classSet_of_isOrder
+#print axioms RH.CdData.heckeAt_brandtGenus_of_definite
+#print axioms RH.CdData.mass_brandtGenus_of_definite
+#print axioms RH.CdData.frob_eq_heckeAt_brandtGenus_of_definite
+#print axioms RH.CdData.hecke_eq_heckeAt_brandtGenus_of_definite
+#print axioms RH.CdData.hecke_eq_heckeAt_brandtGenus_of_geom_of_definite
+#print axioms RH.CdData.cd_ss_shtuka_ramanujan_of_matching_definite
+#print axioms RH.CdData.cd_ss_shtuka_ramanujan_of_deuring_definite
