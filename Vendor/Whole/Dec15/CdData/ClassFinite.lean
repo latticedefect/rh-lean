@@ -390,6 +390,51 @@ theorem finite_classSet (ha : a < 0) (hb : b < 0) (Λ : Submodule ℤ ℍ[ℚ, a
       ∀ y ∈ L', (classBound ha hb v₀ hv₀ : ℚ) • y ∈ Λ} := hS.to_subtype
   exact Finite.of_injective F hF
 
+/-- **An order has four generators**: a `ℤ`-basis of `Λ` (free, finite) is a `ℚ`-basis of `ℍ[ℚ, a, b]`. -/
+theorem exists_generators_of_isOrder (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsOrder Λ) :
+    ∃ v : Fin 4 → ℍ[ℚ, a, b], Submodule.span ℤ (Set.range v) = Λ := by
+  classical
+  have : Module.Finite ℤ Λ := Module.Finite.iff_fg.mpr hΛ.fg
+  have : IsAddTorsionFree Λ := ⟨fun n hn x y hxy => by
+    have hn' : (n : ℚ) ≠ 0 := by exact_mod_cast hn
+    have hxy' : n • (x : ℍ[ℚ, a, b]) = n • (y : ℍ[ℚ, a, b]) := by
+      have h := congrArg Subtype.val hxy
+      simpa using h
+    apply Subtype.ext
+    calc (x : ℍ[ℚ, a, b]) = ((n : ℚ)⁻¹ * n) • (x : ℍ[ℚ, a, b]) := by rw [inv_mul_cancel₀ hn', one_smul]
+      _ = (n : ℚ)⁻¹ • (n • (x : ℍ[ℚ, a, b])) := by rw [mul_smul, Nat.cast_smul_eq_nsmul]
+      _ = (n : ℚ)⁻¹ • (n • (y : ℍ[ℚ, a, b])) := by rw [hxy']
+      _ = y := by rw [← Nat.cast_smul_eq_nsmul ℚ, smul_smul, inv_mul_cancel₀ hn', one_smul]⟩
+  let bΛ := Module.Free.chooseBasis ℤ Λ
+  let v' : Module.Free.ChooseBasisIndex ℤ Λ → ℍ[ℚ, a, b] := fun i => (bΛ i : ℍ[ℚ, a, b])
+  have hspanZ : Submodule.span ℤ (Set.range v') = Λ := by
+    have h := congrArg (Submodule.map Λ.subtype) bΛ.span_eq
+    rw [Submodule.map_span, ← Set.range_comp, Submodule.map_top, Submodule.range_subtype] at h
+    exact h
+  have hliZ : LinearIndependent ℤ v' := bΛ.linearIndependent.map' Λ.subtype (Submodule.ker_subtype Λ)
+  have hliQ : LinearIndependent ℚ v' := (LinearIndependent.iff_fractionRing ℤ ℚ).mp hliZ
+  have hspanQ : ⊤ ≤ Submodule.span ℚ (Set.range v') := by
+    rw [← hΛ.spanTop, Submodule.span_le]
+    intro x hx
+    rw [← hspanZ] at hx
+    exact Submodule.span_le_restrictScalars ℤ ℚ _ hx
+  have hcard : Fintype.card (Module.Free.ChooseBasisIndex ℤ Λ) = 4 := by
+    rw [← QuaternionAlgebra.finrank_eq_four (R := ℚ) (c₁ := a) (c₂ := 0) (c₃ := b),
+      Module.finrank_eq_card_basis (Module.Basis.mk hliQ hspanQ)]
+  refine ⟨v' ∘ (Fintype.equivFinOfCardEq hcard).symm, ?_⟩
+  rw [Set.range_comp, Equiv.range_eq_univ, Set.image_univ, hspanZ]
+
+/-- **The class set of every order in a definite quaternion algebra is finite.** -/
+theorem finite_classSet_of_isOrder (ha : a < 0) (hb : b < 0) (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsOrder Λ) :
+    Finite (ClassSet (Submodule.finiteIdeleStabilizer Λ)) := by
+  obtain ⟨v₀, hv₀⟩ := exists_generators_of_isOrder Λ hΛ
+  exact finite_classSet ha hb Λ hΛ v₀ hv₀
+
+/-- The class set of an order in a definite algebra as a `Fintype`. -/
+abbrev fintypeClassSet (ha : a < 0) (hb : b < 0) (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsOrder Λ) :
+    Fintype (ClassSet (Submodule.finiteIdeleStabilizer Λ)) :=
+  @Fintype.ofFinite _ (finite_classSet_of_isOrder ha hb Λ hΛ)
+
 end Classes
 
 end RH.CdData
