@@ -18,9 +18,6 @@ blueprint/src/*.paux
 compute/receipts/**/*.npz
 compute/receipts/**/*.sobj
 
-# The pipeline's working directories (scripts/pipeline/file_unit.py, scripts/dupscan.py): regenerable, never committed
-# (tracked files inside them stay tracked). Kept on disk (Tom 2026-11-08: "yeah keep it").
-/work_*/
 
 # AxiomMath/Stacks copied in bulk 2026-11-08 11:14 by an unknown session, unread, re-fetchable from GitHub; only the
 # MANIFEST-recorded PositiveExponentialSums.lean (tracked) is intake. Kept on disk (Tom 2026-11-08: "yeah keep it").
