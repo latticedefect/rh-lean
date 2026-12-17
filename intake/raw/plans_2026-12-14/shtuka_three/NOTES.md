@@ -110,3 +110,5 @@ it). Receipt: `compute/receipts/2026-12-14_shtuka_three/` (VERDICT: positive).
   stated.
 * **Not done**: the odd-prime tables are not put in the tree (they cannot cover every prime, and `Shtuka` asks for every
   prime); the table at 2 is not recomputed exactly from the lattices (the receipt's sampling is statistical).
+
+From a session scratchpad, 2026-12-17: `gen_lean.py` generated the Lean tables; `neighblist` is the input fetched from Chenevier's page.

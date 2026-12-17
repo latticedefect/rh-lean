@@ -7,7 +7,7 @@ five-dimensional two-spin Myers–Perry hole as a Hecke-type quadratic).
 The Lean is `Vendor/Whole/Dec14/HorizonFreeEnergy/HorizonFreeEnergy.lean` (`RH.HorizonFreeEnergy`). This run checks its
 statements numerically (mpmath at 40 digits) and exactly (Sage over QQ), and checks the thesis's horizon-variable table
 (Chapter 6 §6.1.3, lines 283–289) and the size-15 determinant identity of line 296 on the Brandt matrix `B_2(167)`.
-Earlier runs: the readers' `dig2/blackholes/checks.py` §2, §4 and `checks2.py` (symbolic, Sage), not receipts;
+Earlier runs: the readers' `intake/raw/plans_2026-12-14/thesis_dig/scratch/blackholes/checks.py` §2, §4 and `checks2.py` (symbolic, Sage), not receipts;
 `2026-12-14_hecke_angle_law` (a different question).
 
 ## Proposal (written before the run)

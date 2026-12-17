@@ -35,7 +35,7 @@ the tree:
 | `824713970963/scratchpad/dl-openai-math-d8a83e9/`, `omclone/`; `713670678081/scratchpad/oai_fetch/` | OpenAI's math repository, three copies | about 200k Lean files each |
 | `849481793763/scratchpad/dl-alpoge-src/` | Alpöge's sources, including `project-zeros` and `project-10` | about 100k Lean files |
 | `824713970963/scratchpad/td/flt`, `td/lattice-collab-ym`, `td/ym_gap` | FLT, lattice-collab-ym, ym_gap | about 33k Lean files |
-| `882523829114/scratchpad/oai_*.lean` | excerpts of OpenAI's modularity files (diamond group, Galois conventions, tester algebras, attachment in arbitrary weight) | 2–290 lines each (Dec 13) |
+| `882523829114/scratchpad/oai_*.lean` | whole files of OpenAI's modularity development (diamond group, Galois conventions, tester algebras, attachment in arbitrary weight) | 2–290 lines each (Dec 13) |
 | `793593296101/scratchpad/src_mathlib/`, `lean435_*`, `their_*` | Mathlib and Lean core files at other pins, for the port's renames | — |
 
 The full clones break the rule "fetch only the closure, never clone". Everything under `/private/tmp` is lost on a
@@ -46,3 +46,61 @@ reboot.
 On 2026-12-14 this session said the thesis was not on the machine. It checked only `~/Developer`. A copy was already in
 another session's scratchpad (`824713970963/scratchpad/np/thesis_final/`, copied 12:46 the same day).
 `plans_2026-12-14/proof_stitch/NOTES.md` is corrected in place.
+
+## The review, item by item (2026-12-17)
+
+Tom: "clean you mess up review each thing and see if it needs to be int".
+
+**Method.**
+- Each scratchpad was traced to the session that wrote it, by transcript. The owners were rh-lean sessions of Dec 12–17,
+  and two sessions filed under the `muninn` project.
+- Four read-only reviewers, briefed by `review/BRIEF.md` in the verdict style of the earlier rescues, went through all
+  ten scratchpads one item at a time.
+- They compared each item with the repo by content, using its owner's transcript to learn what it was for.
+
+`review/<scratchpad>.tsv` has the 1,152 rows. The verdicts:
+
+| verdict | rows |
+|---|---|
+| staging | 802 |
+| superseded | 143 |
+| outside-copy | 71 |
+| check | 50 |
+| in-repo | 48 |
+| NEEDED | 38 |
+
+Every NEEDED item was checked before it moved.
+
+**What moved.** `place.py` placed 102 files, beside the work each belongs to; `PLACED.tsv` lists source and target.
+- **Into the tree:** `Vendor.Whole.Dec14.AbcEffective.CutoffSixth` adds `threshold_e`, `eta_sixth`, `ceil_eighth` and
+  `cutoff_sixth`, taken from `CutoffOne.lean`. It is built, on the standard axioms.
+- **Waiting for a yes:** the 11 degree-3 fibre lemmas of `E8Anisotropy.v9` are in `plans_2026-12-14/e8_anisotropy/drafts/`.
+  Their build peaked at 14.3 GB, so they are said before they are built.
+- **Readings:**
+  - the project-zeros map, with its helper's notes and tools, in `plans_2026-12-16/dedekind_line/`;
+  - the Wilson log-concavity quick test, rerun with its output, in `plans_2026-12-16/wilson_bessel/scratch/`. It is a
+    second, numerical route to `WilsonBelowEdgeFromThree`.
+- **Checks that repo notes cite:** the thesis readers' checks in `thesis_dig/scratch/` and the fresh-start readers' checks
+  in `fresh_start_dig/scratch/`.
+- **Generators and tools of tree content:**
+  - unit 64: `scripts/pipeline/gen_unit64.py`, with its closure files;
+  - the older doors: `cd_data/gen_older.py`;
+  - the grh-compact repair tools: `grh_full_port/tools/`, `rho_delta/grh_port/portfix.py`;
+  - `code_ladder`, `turyn`, `leech_lattice`, `shtuka_three`, `exchange_167`, `abc_effective_port`;
+  - the Dec 14 move scripts and the Dec 14 rescue's triage scripts.
+- **Outside sources the record cites:** OpenAI's ERH preprint (Apache-2.0) in
+  `glued_genus/upstream/openai-erh/preprint/`; Dummigan–Fretwell's paper (`literature/papers/2003.08703v1.pdf`).
+- **The page:** `dag/viewer/frey3d.html`.
+
+**Citations.** Every note and receipt that cited a scratchpad file now cites the repo copy, or says where the outside
+source lives.
+
+**Not moved:**
+- The 6,408-file AlpogeZeros port. It is Alpöge's source plus 213 tagged repairs, rebuildable from his source and
+  `az_tools`. It is superseded by `DedekindLine`.
+- The outside clones (OpenAI's math repository, Alpöge's sources, FLT, lattice-collab-ym, `new-physics`).
+- Staging and superseded drafts.
+
+**Corrections:**
+- The `oai_*.lean` files are whole files, not excerpts.
+- `glued_genus/NOTES.md` said nothing was downloaded from OpenAI's repository. Eleven `Modularity` files were.

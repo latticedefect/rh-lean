@@ -10,7 +10,8 @@ last few days", "Yes, save them").
 - "yeah but the angle is the same and you can prove it bringing it down".
 
 On 13 Dec 2026 the phase-independence session copied them into its session scratchpad
-(`/private/tmp/claude-501/s/461165486733/scratchpad/ymgap/`). Nothing of them was in rh-lean. The tree's version of
+(`/private/tmp/claude-501/s/461165486733/scratchpad/ymgap/`, byte-identical to `YMGap/` in this folder). Nothing of them
+was in rh-lean then. The tree's version of
 the golden Wick pair is `Vendor/Whole/Dec13/PhaseIndependence/GoldenWick.lean`.
 
 ## Source

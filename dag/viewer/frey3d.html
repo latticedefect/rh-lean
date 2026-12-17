@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frey curve over Spec ℤ</title>
+<meta name="claude:search" content="Two interactive 3D figures of the Frey curve y² = x(x − A)(x + B) of a coprime triple A + B = C, drawn fibre by fibre over the primes and the archimedean place, with each statement tied to the Lean declaration that proves it, and its Frobenius eigenvalues at every prime below 1000 plotted against LMFDB and the Sato–Tate law. Pick a triple, orbit the models, hover for data. Set like a figure plate in a mathematics paper: white ground, carmine and blue inks. Also called an arithmetic surface picture or a Spec Z drawing, with Szpiro's inequality and abc quality.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ec);--mute:light-dark(#5a6170,#9ba2ae);--rule:light-dark(#dcdfe5,#2a3039);--c1:light-dark(#c1121f,#ff5f69);--c2:light-dark(#1a66b0,#5b9ee6);--tint:light-dark(#f3f5f8,#171b22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.58 Literata,Georgia,"Times New Roman",serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.3vw,50px);line-height:1.05;font-weight:600;margin:0 0 18px;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.4vw,30px);line-height:1.12;font-weight:600;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px}
+.lede{font-size:clamp(17px,1.5vw,19px);max-width:70ch}
+.meta{color:var(--mute);font-size:14px;max-width:80ch}
+code{font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+i{font-style:italic}
+.c1{color:var(--c1)}.c2{color:var(--c2)}.mu{color:var(--mute)}
+header.band{padding-bottom:18px}
+.plate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,350px);gap:clamp(18px,3vw,36px);max-width:1240px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:10px}
+.bar label{font-size:14px;color:var(--mute)}
+select,input,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:0 12px}
+input{width:9.5em}
+button{cursor:pointer}
+button[aria-pressed=true]{border-color:var(--ink);background:var(--tint)}
+:focus-visible{outline:2px solid var(--c2);outline-offset:2px}
+.views{display:flex;flex-wrap:wrap;gap:6px}
+#msg{font-size:14px;color:var(--c1);width:100%;margin:0}
+#msg:empty{display:none}
+.stage{position:relative;height:clamp(400px,64vh,700px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);overflow:hidden;touch-action:none}
+#cv,#cv2{display:block;width:100%;height:100%}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#tags span{position:absolute;left:0;top:0;font-size:13px;color:var(--mute);white-space:nowrap;will-change:transform}
+#tags .pl{font-size:14px;color:var(--ink)}
+#tags .lg{color:var(--c1)}
+#tags .rh{font-style:italic}
+#tags .on{font-weight:600;color:var(--ink)}
+#tags .lg.on{color:var(--c1)}
+#load{position:absolute;left:16px;top:12px;color:var(--mute);font-size:14px;margin:0}
+.cap{font-size:15px;margin-top:12px;max-width:80ch}
+#chk{font-size:14px;color:var(--mute);max-width:90ch}
+#chk b{color:var(--c2);font-weight:600}
+aside{border-left:1px solid var(--rule);padding-left:clamp(16px,2vw,26px)}
+aside h2{font-size:24px;margin-top:6px}
+aside dl{margin:0 0 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+aside dt{font-size:14px;color:var(--mute);margin-top:8px}
+aside dd{margin:0;font-size:16.5px}
+.st{border-top:1px solid var(--rule);padding-top:10px;margin-top:12px;font-size:15px}
+.chip{display:inline-block;font-size:13px;line-height:1.4;padding:1px 9px;border:1px solid currentColor;border-radius:999px;margin:0 6px 4px 0;white-space:nowrap}
+.k-tree{color:var(--c2)}.k-page{color:var(--mute)}.k-port{color:var(--c2)}
+.pick{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.pick label{font-size:14px;color:var(--mute)}
+.tinted{background:var(--tint)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px 28px;margin:6px 0 24px}
+.big{font-size:clamp(36px,4.6vw,54px);line-height:1;font-weight:600}
+.figs p{font-size:15px;margin-top:6px;color:var(--mute)}
+.rows{display:grid;gap:6px;margin:8px 0 18px}
+.row{display:grid;grid-template-columns:4.2em 5.4em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:15px}
+.row .tr{height:14px;background:var(--bg);border:1px solid var(--rule);border-radius:2px;position:relative}
+.row .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--c1)}
+.row .tr i.b2{background:none;border:2px solid var(--c2);top:-1px;bottom:-1px}
+.row .n{text-align:right;font-variant-numeric:tabular-nums}
+.row.tot{border-top:1px solid var(--rule);padding-top:8px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px 40px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td:nth-child(2){width:36%}
+ul{padding-left:1.2em;margin:0;max-width:85ch}
+li{margin-bottom:8px}
+footer{color:var(--mute);font-size:14px}
+footer a,.meta a{color:inherit}
+#probes{position:absolute;left:-9999px;top:0}
+input[type=range]{min-height:44px;padding:0;border:0;background:none;width:min(100%,340px);accent-color:var(--c2)}
+output{font-variant-numeric:tabular-nums;min-width:3ch}
+#tip2{position:absolute;left:0;top:0;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);padding:6px 9px;font-size:13px;line-height:1.45;border-radius:6px;display:none;max-width:250px;z-index:2}
+#tags2{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#tags2 span{position:absolute;left:0;top:0;font-size:13px;color:var(--mute);white-space:nowrap}
+#tags2 .pl{color:var(--ink)}#tags2 .lg{color:var(--c1)}#tags2 .rh{font-style:italic}#tags2 .c2t{color:var(--ink);font-style:italic}
+#stage2{height:clamp(360px,58vh,620px)}
+#st{width:100%;height:210px;display:block}
+#st text{font:12px Literata,Georgia,serif;fill:var(--mute)}
+#st .bar{fill:var(--c2)}#st .cur{fill:none;stroke:var(--ink);stroke-width:2}#st .ax{stroke:var(--rule);stroke-width:1}#st .lab{fill:var(--ink);font-style:italic}
+.scrollbox{max-height:340px;overflow:auto;border:1px solid var(--rule);margin-top:8px}
+.scrollbox table{font-size:14px}.scrollbox td,.scrollbox th{padding:5px 10px;width:auto}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px}
+.k-cite{color:var(--ink)}
+@media(max-width:900px){.plate{grid-template-columns:minmax(0,1fr)}aside{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:12px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:3.4em 4.6em minmax(0,1fr) 4.4em;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>The Frey curve over Spec ℤ, fibre by fibre</h1>
+<p class="lede">For coprime positive integers with <i>A</i> + <i>B</i> = <i>C</i>, the curve <i>E</i>: <i>y</i>² = <i>x</i>(<i>x</i> − <i>A</i>)(<i>x</i> + <i>B</i>) is drawn over every place of ℚ. At a prime <i>p</i> ∤ <i>ABC</i> the fibre is an elliptic curve and the roots of <i>X</i>² − <i>a<sub>p</sub>X</i> + <i>p</i> lie on |α| = √<i>p</i>. At an odd prime <i>p</i> ∣ <i>ABC</i> it is a nodal cubic with <i>a<sub>p</sub></i> = ε = ±1. The discriminant Δ = 16(<i>ABC</i>)² gives a lattice modification Δℤ ⊆ ℤ whose legs are the primes of <i>ABC</i>. It is never balanced, and Szpiro's inequality, proved in the tree from OpenAI's abc, bounds its change of degree by (6 + ε) Σ<sub>legs</sub> log <i>p</i> + log <i>K</i>.</p>
+<p class="meta">Every statement on this page names the Lean declaration that proves it, or says that it is computed here and is not in the tree. Source: <a href="https://github.com/latticedefect/rh-lean">latticedefect/rh-lean</a>, main at 4eb3d91 (15 December 2026), Lean 4 v4.33.1, Mathlib 0df444a. Each cited declaration depends only on the axioms propext, Classical.choice and Quot.sound.</p>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="plate">
+<div>
+<div class="bar">
+<label for="tri">Triple</label>
+<select id="tri"></select>
+<label for="inA"><i>A</i></label><input id="inA" type="number" inputmode="numeric" min="1" step="1">
+<label for="inB"><i>B</i></label><input id="inB" type="number" inputmode="numeric" min="1" step="1">
+<button id="go" type="button">Draw</button>
+<p id="msg" role="status"></p>
+</div>
+<div class="bar views" role="group" aria-label="View">
+<button type="button" data-v="all" aria-pressed="true">Whole surface</button>
+<button type="button" data-v="good" aria-pressed="false">A good fibre</button>
+<button type="button" data-v="leg" aria-pressed="false">A leg</button>
+<button type="button" data-v="inf" aria-pressed="false">The place ∞</button>
+</div>
+<div class="stage" id="stage"><canvas id="cv" aria-label="3D model of the Frey curve over Spec Z"></canvas><div id="tags"></div><p id="load">Loading three.js…</p></div>
+<p class="cap"><b>Figure 1.</b> The Frey curve of <span id="capT">A + B = C</span> over Spec ℤ ∪ {∞}. Bottom row: the places, legs (primes of <i>ABC</i>) in red. Middle row: the fibre <i>E</i> mod <i>p</i>: a torus where the reduction is good (blue); a torus pinched to a node at an odd leg (red, solid if split, ε = +1, meshed if non-split, ε = −1); a sphere with a cusp at 2 for this model (grey). Over ∞, the period lattice Λ of <i>E</i>(ℂ) = ℂ/Λ with one fundamental rectangle shaded. Top row: Frobenius scaled by 1/√<i>p</i>: a conjugate pair on the unit circle at good primes, the single eigenvalue ε/√<i>p</i> inside it at a leg. Drag to orbit, scroll or pinch to zoom, click a column for its data.</p>
+<p id="chk"></p>
+</div>
+<aside id="col" aria-live="polite">
+<div class="pick"><label for="pl">Place</label><select id="pl"></select></div>
+<div id="info"></div>
+</aside>
+</div></section>
+
+<section class="band" id="fro" style="padding-top:8px"><div class="plate">
+<div>
+<h2>Frobenius over the primes, checked against LMFDB</h2>
+<div class="bar"><button id="play" type="button">Play</button><label for="upto">primes up to</label><input id="upto" type="range" min="2" max="997" step="1" value="997"><output id="uptoV" for="upto">997</output></div>
+<div class="stage" id="stage2"><canvas id="cv2" aria-label="3D plot of the Frobenius eigenvalues of the Frey curve over the primes below 1000"></canvas><div id="tags2"></div><div id="tip2" role="tooltip"></div></div>
+<p class="cap"><b>Figure 2.</b> The same curve, every prime below 1000, left to right in order. The disc at each prime is the complex plane of α/√<i>p</i>, real part up, imaginary part toward you. At a good prime the two Frobenius eigenvalues α/√<i>p</i> and ᾱ/√<i>p</i> sit on the unit circle (blue), mirror images in the real plane (shaded); the thin lines join them from one prime to the next, and only the points are data. At a leg the pair collapses to the single eigenvalue ε/√<i>p</i> on the real axis inside the circle (red). Hover a point for its numbers; drag to orbit; Play runs through the primes.</p>
+<details><summary>Table: every prime below 1000</summary><div class="scrollbox"><table><thead><tr><th><i>p</i></th><th><i>a<sub>p</sub></i> counted here</th><th>LMFDB</th><th>θ<sub><i>p</i></sub></th></tr></thead><tbody id="tb2"></tbody></table></div></details>
+</div>
+<aside>
+<h3>The curve in LMFDB</h3>
+<div id="lm"></div>
+<h3 style="margin-top:18px">Sato–Tate: the angles θ<sub><i>p</i></sub></h3>
+<div id="stwrap"><svg id="st" role="img" aria-label="Histogram of the Frobenius angles against the Sato–Tate density"></svg></div>
+<p class="cap" style="margin-top:4px"><span id="stN"></span>, in 12 bins, against the Sato–Tate density (2/π) sin²θ (the line). For curves over ℚ without complex multiplication the angles are equidistributed for it: proved by Clozel, Harris, Shepherd-Barron and Taylor, and in general by Barnet-Lamb, Geraghty, Harris and Taylor. LMFDB gives this curve's Sato–Tate group as SU(2). Not in the tree.</p>
+</aside>
+</div></section>
+
+<section class="band tinted" id="deg"><div class="wrap">
+<h2>The discriminant is an unbalanced modification, and Szpiro bounds the imbalance</h2>
+<p style="max-width:80ch">In the candidate definition (<code>RH.AbsoluteShtuka.LegModification</code>) a modification is a pair of lattices <i>L</i>, <i>L</i>′ with <i>M</i> = <i>L</i> ∩ <i>L</i>′ of finite index in both. Its legs contain the primes of the two indices, its change of degree is log[<i>L</i>′ : <i>M</i>] − log[<i>L</i> : <i>M</i>], and it is balanced when the two indices agree. For the Frey curve, <i>L</i> = Δℤ and <i>L</i>′ = ℤ, so the change of degree is log |Δ| = Σ<sub>legs</sub> <i>v<sub>p</sub></i>(Δ) log <i>p</i>, a sum of local terms (<code>freyMod_degChange</code>, <code>freyMod_product_formula</code>), and it is never zero (<code>freyMod_not_balanced</code>).</p>
+<div class="figs" id="figs"></div>
+<div class="rows" id="rows" aria-label="Local terms of the change of degree"></div>
+<p style="max-width:80ch"><code>RH.AbsoluteShtuka.frey_szpiro_legs</code>: for every ε &gt; 0 there is <i>K</i> &gt; 0 such that for every coprime positive <i>A</i> + <i>B</i> = <i>C</i>, log |Δ| ≤ (6 + ε) Σ<sub>legs</sub> log <i>p</i> + log <i>K</i>. So σ ≤ 6 + ε + log <i>K</i> / Σ<sub>legs</sub> log <i>p</i>, and for each ε only finitely many triples have σ &gt; 6 + 2ε. The input is OpenAI's proof of abc, ported into the tree; it gives no value for <i>K</i>. The leg weight Σ<sub>legs</sub> log <i>p</i> is Alpöge's logarithmic radical of <i>A</i>/<i>C</i> (<code>legWeight_eq_logarithmicRadical</code>).</p>
+</div></section>
+
+<section class="band" id="bal"><div class="wrap">
+<h2>Where the same definition balances</h2>
+<div class="two">
+<div>
+<h3>E8 at a prime <i>p</i>: a one-leg shtuka with no hypotheses</h3>
+<p>Kneser's neighbour step: <i>L</i> = E8, <i>M</i> = {<i>x</i> ∈ <i>L</i> : <i>B</i>(<i>x</i>, <i>v</i>) ∈ <i>p</i>ℤ} and <i>L</i>′ = <i>M</i> + ℤ<i>v</i>/<i>p</i>, with [<i>L</i> : <i>M</i>] = [<i>L</i>′ : <i>M</i>] = <i>p</i>, change of degree 0, and <i>L</i>′ again integral and even (<code>KneserData.kneser_shtuka</code>; the data exist at every <i>p</i>, <code>e8Kneser</code>). The moduli is the rank-8 genus: one class, with 1 + <i>p</i> + ⋯ + <i>p</i>⁶ + <i>p</i>³ one-leg modifications at <i>p</i> (<code>photonCount 8 p</code>). Its Frobenius equation is <code>RH.GluedGenus.globalHolonomy_rank8</code>. Together: <code>RH.AbsoluteShtuka.e8Shtuka</code>, and the summary theorem <code>absolute_shtuka</code>.</p>
+</div>
+<div>
+<h3>Quaternion lattices: the archimedean leg from covolumes</h3>
+<p>For the Čerednik–Drinfeld shift <i>I</i> ↦ <i>I</i>π with nrd π = <i>q</i>, det(<i>x</i> ↦ <i>x</i>π) = nrd(π)² (<code>det_mulRight</code>), so [<i>I</i> : <i>I</i>π] = <i>q</i>² and the finite change of degree is −2 log <i>q</i>; no rescaling by ℚ<sup>×</sup> balances it (<code>cdMod_not_balanced</code>, <code>rescale_cannot_balance</code>). With the form at ∞ scaled by <i>c</i>, the archimedean term is the drop in log covolume (<code>degChangeInf_eq_log_covolume</code>), and covol(√<i>c</i>·<i>I</i>π) = covol(<i>I</i>) exactly when <i>c</i> = 1/<i>q</i> (<code>cd_covolume_balanced_iff</code>). All in <code>RH.CdBalance</code>.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band tinted" id="stat"><div class="wrap">
+<h2>What each part of the figure rests on</h2>
+<p class="meta"><span class="chip k-tree">proved in the tree</span> a Lean theorem in rh-lean on the three standard axioms. <span class="chip k-page">computed here</span> standard mathematics evaluated by this page's script, not a Lean theorem. <span class="chip k-cite">cited, with LMFDB data</span> a published theorem, with values taken from LMFDB.</p>
+<div style="overflow-x:auto"><table class="stack"><thead><tr><th>Statement</th><th>Lean declaration</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+
+<section class="band" id="not"><div class="wrap">
+<h2>What this page does not claim</h2>
+<ul>
+<li><code>AbsShtuka</code> is a candidate definition. No definition of a shtuka over ℚ has been published, so there is nothing to check it against: the tree proves that its instances satisfy it, not that it is the right definition.</li>
+<li>The Frey modification is a <code>LegModification</code> that is never balanced, so it is not an <code>AbsShtuka</code>. No moduli or Frobenius equation is built for it.</li>
+<li>Nothing here uses modularity of <i>E</i> or Ribet's level lowering. In the tree they enter only as hypotheses.</li>
+<li>The constant <i>K</i> in Szpiro's inequality is not effective; OpenAI's proof gives no value.</li>
+<li>The archimedean data of <i>E</i> (periods, τ, <i>j</i>) are computed here in floating point and are not in the tree. The tree's archimedean leg concerns quaternion lattices; it is not yet tied to this curve, nor to the glued genus, which stores neighbour counts and not lattices.</li>
+<li>The reduction mod 2 shown is that of this Weierstrass model, which is not minimal at 2 in general.</li>
+<li>Figure 2 compares with LMFDB only for the eight preset triples, from an extract taken on 15 December 2026. For any other triple the points are this page's own counts.</li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Point counts, Legendre symbols, AGM periods and <i>q</i>-series are computed in your browser when you choose a triple. Axioms per declaration are recorded in <code>intake/raw/plans_2026-12-14/*/axioms.out</code> of the repository.</p>
+</div></footer>
+
+<div id="probes" aria-hidden="true"><i style="color:var(--bg)">.</i><i style="color:var(--ink)">.</i><i style="color:var(--mute)">.</i><i style="color:var(--c1)">.</i><i style="color:var(--c2)">.</i><i style="color:var(--tint)">.</i><i style="color:var(--rule)">.</i></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PRE=[[2,6436341],[1,8],[3,125],[1,48],[1,80],[5,27],[1,4374],[1,2400]];
+const SP=(()=>{const n=40000,s=new Uint8Array(n+1),r=[];for(let i=2;i<=n;i++){if(!s[i]){r.push(i);for(let j=i*i;j<=n;j+=i)s[j]=1}}return r})();
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup=n=>String(n).split('').map(c=>SUP[+c]).join('');
+const mi=n=>n<0?'−'+(-n):String(n);
+const fx=(x,d=3)=>(x<0?'−':'')+Math.abs(x).toFixed(d);
+const sgnE=e=>e>0?'+1':'−1';
+function fac(n){const m=new Map();for(const p of SP){if(p*p>n)break;while(n%p===0){m.set(p,(m.get(p)||0)+1);n/=p}}if(n>1)m.set(n,(m.get(n)||0)+1);return m}
+const fstr=n=>{const f=[...fac(n)];return f.length?f.map(([p,e])=>e>1?p+sup(e):String(p)).join('·'):'1'};
+const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+function mpow(b,e,m){let r=1n,B=BigInt(b)%BigInt(m),E=BigInt(e);const M=BigInt(m);while(E>0n){if(E&1n)r=r*B%M;B=B*B%M;E>>=1n}return r}
+const legendre=(c,p)=>{c=((c%p)+p)%p;return c===0?0:(mpow(c,(p-1)/2,p)===1n?1:-1)};
+function chiSum(A,B,p){const sq=new Int8Array(p).fill(-1);sq[0]=0;for(let y=1;y<p;y++)sq[y*y%p]=1;const a=A%p,b=B%p;let S=0;for(let x=0;x<p;x++){S+=sq[x*((x-a+p)%p)%p*((x+b)%p)%p]}return S}
+const sig3=n=>{let s=0;for(let d=1;d*d<=n;d++)if(n%d===0){s+=d**3;const e=n/d;if(e!==d)s+=e**3}return s};
+const agm=(a,b)=>{for(let i=0;i<80&&Math.abs(a-b)>1e-16*a;i++){const m=(a+b)/2;b=Math.sqrt(a*b);a=m}return a};
+
+function model(A,B){
+  const C=A+B,f=[fac(A),fac(B),fac(C)],v=new Map();
+  for(const g of f)for(const [p,e] of g)v.set(p,(v.get(p)||0)+e);
+  const legs=[...v.keys()].sort((x,y)=>x-y);
+  const vD=p=>2*(v.get(p)||0)+(p===2?4:0);
+  const logD=Math.log(16)+2*(Math.log(A)+Math.log(B)+Math.log(C));
+  const legW=legs.reduce((s,p)=>s+Math.log(p),0);
+  const small=SP.filter(p=>p<=47),big=legs.filter(p=>p>47).slice(0,8);
+  const places=[...small,...big].map(p=>{
+    const o={p,isLeg:v.has(p),v:vD(p),e:v.get(p)||0};
+    if(p===2){o.kind='cusp'}
+    else if(o.isLeg){
+      o.kind='node';o.which=A%p===0?'A':B%p===0?'B':'C';
+      o.c=o.which==='A'?B:o.which==='B'?-A:A;o.eps=legendre(o.c,p);
+      if(p<=20000){o.S=chiSum(A,B,p);o.ns=p+o.S;o.ok=o.ns===p-o.eps}
+    }else{
+      const S=chiSum(A,B,p);o.kind='good';o.a=-S;o.N=p+1-o.a;o.th=Math.acos(o.a/(2*Math.sqrt(p)));
+      o.hasse=o.a*o.a<4*p;o.m4=o.N%4===0;
+    }
+    return o});
+  const g1=agm(Math.sqrt(C),Math.sqrt(A)),g2=agm(Math.sqrt(C),Math.sqrt(B));
+  const t0=g1/g2,t=t0>=1?t0:1/t0,q=Math.exp(-2*Math.PI*t);
+  let E4=1,Dl=q,qn=1;for(let n=1;n<400;n++){qn*=q;if(qn<1e-40)break;E4+=240*sig3(n)*qn;Dl*=Math.pow(1-qn,24)}
+  const jq=E4**3/Dl,s2=A*A+A*B+B*B,jA=256*s2**3/((A*B*C)**2);
+  const legSum=legs.reduce((s,p)=>s+vD(p)*Math.log(p),0);
+  return {A,B,C,v,legs,vD,logD,legW,places,g1,g2,t0,t,q,jq,jA,jrel:Math.abs(jq-jA)/jA,legSum,
+    sigma:logD/legW,qual:Math.log(C)/legW,allLegs:legs};
+}
+
+/* ---------- text ---------- */
+const chip=k=>k==='tree'?'<span class="chip k-tree">proved in the tree</span>':k==='cite'?'<span class="chip k-cite">cited, with LMFDB data</span>':'<span class="chip k-page">computed here</span>';
+const ROWS=[
+ ['<i>E</i>: <i>y</i>² = <i>x</i>(<i>x</i> − <i>A</i>)(<i>x</i> + <i>B</i>) has Δ = 16(<i>ABC</i>)² and <i>c</i>₄ = 16(<i>A</i>² + <i>AB</i> + <i>B</i>²).','RH.FreyStitch.freyAB_Δ, RH.FreyStitch.freyAB_c₄','tree'],
+ ['At <i>p</i> ∤ <i>ABC</i>: there is α with |α| = √<i>p</i>, α + ᾱ = <i>a<sub>p</sub></i>, αᾱ = <i>p</i>, and #<i>E</i>(𝔽<sub><i>p</i><sup>m</sup></sub>) = <i>p<sup>m</sup></i> + 1 − α<sup>m</sup> − ᾱ<sup>m</sup> for all <i>m</i> ≥ 1. Hasse is P2M’s, vendored in the tree.','RH.FreyStitch.freyAB_spin_circle, WeilConjectures.hasse_elliptic_curve','tree'],
+ ['At odd <i>p</i> ∣ <i>ABC</i>: Δ ≡ 0, <i>c</i>₄ a unit (a node), ε = (<i>c</i>/<i>p</i>), <i>p</i> − ε nonsingular points counting <i>O</i>, <i>a<sub>p</sub></i> = ε; if ε = 1 the nonsingular points form 𝔽<sub><i>p</i></sub><sup>×</sup> with −<i>P</i> ↔ <i>u</i><sup>−1</sup>, if ε = −1 the norm-one torus.','RH.FreyCollapse.frey_switch','tree'],
+ ['Conductor exponent 1 at odd <i>p</i> ∣ <i>ABC</i>. For FLT’s normalized Frey package the conductor is rad(<i>abc</i>).','RH.FreyCollapse.frey_conductorExponent_bad, RH.FreyStitch.conductor_freyCurve','tree'],
+ ['Δℤ ⊆ ℤ is a modification with legs the primes of <i>ABC</i>, change of degree log |Δ| = Σ <i>v<sub>p</sub></i>(Δ) log <i>p</i>, never balanced.','RH.AbsoluteShtuka.freyMod_legs, freyMod_degChange, freyMod_product_formula, freyMod_not_balanced','tree'],
+ ['Szpiro in leg form: one <i>K</i> for all triples. From OpenAI’s abc, ported into the tree; <i>K</i> is not effective.','RH.AbsoluteShtuka.frey_szpiro_legs, RH.FreyStitch.freyDiscSzpiro','tree'],
+ ['Σ<sub>legs</sub> log <i>p</i> is Alpöge’s logarithmic radical of <i>A</i>/<i>C</i>.','RH.AbsoluteShtuka.legWeight_eq_logarithmicRadical','tree'],
+ ['The point counts, ε, θ<sub><i>p</i></sub> and local terms on the figure for the chosen triple.','evaluated in the page; the general statements are the rows above','page'],
+ ['The cusp mod 2 for this model (in characteristic 2 the tangent cone <i>y</i>² − <i>c t</i>² = (<i>y</i> + √<i>c t</i>)² is a double line).','not in the tree','page'],
+ ['At ∞: Λ rectangular, τ = <i>i</i> AGM(√<i>C</i>, √<i>A</i>)/AGM(√<i>C</i>, √<i>B</i>), and <i>j</i>(τ) by <i>q</i>-series against <i>c</i>₄³/Δ.','not in the tree','page'],
+ ['E8’s Kneser step is a balanced one-leg modification, and with the rank-8 genus an <code>AbsShtuka</code> with no hypotheses.','RH.AbsoluteShtuka.kneser_shtuka, e8Shtuka, absolute_shtuka','tree'],
+ ['The archimedean leg is the drop in log covolume; the Čerednik–Drinfeld shift is balanced exactly at <i>c</i> = 1/<i>q</i>.','RH.CdBalance.degChangeInf_eq_log_covolume, cd_covolume_balanced_iff','tree'],
+ ['Figure 2: at every good prime <i>p</i> &lt; 1000 the traces of Frobenius counted here equal the Hecke eigenvalues of the matching LMFDB newform (the presets whose form LMFDB has). Equality at all <i>p</i> is the modularity theorem; the tree takes modularity only as a hypothesis.','LMFDB tables ec_curvedata, ec_classdata, mf_newforms (extract of 15 December 2026)','cite'],
+ ['Figure 2: the angles θ<sub><i>p</i></sub> are equidistributed for (2/π) sin²θ dθ (Sato–Tate for curves over ℚ without CM).','not in the tree','cite']];
+$('#tb').innerHTML=ROWS.map(r=>`<tr><td>${r[0]}</td><td><code>${r[1]}</code></td><td>${chip(r[2])}</td></tr>`).join('');
+
+function info(o,m){
+  if(o.inf){
+    const red=m.t0<1;
+    return `<h2>The place ∞</h2>
+<p>The roots −<i>B</i> &lt; 0 &lt; <i>A</i> are real, so Δ &gt; 0, <i>E</i>(ℝ) has two components (an oval over [−<i>B</i>, 0] and a branch over [<i>A</i>, ∞)), and the period lattice Λ of <i>E</i>(ℂ) = ℂ/Λ is rectangular.</p>
+<dl><dt>AGM(√<i>C</i>, √<i>A</i>), AGM(√<i>C</i>, √<i>B</i>)</dt><dd>${m.g1.toPrecision(10)}, ${m.g2.toPrecision(10)}</dd>
+<dt>τ = <i>i</i>·<i>t</i>${red?', after τ ↦ −1/τ':''}</dt><dd><i>t</i> = ${m.t.toPrecision(10)}</dd>
+<dt><i>j</i>(τ) = <i>E</i>₄³/Δ by <i>q</i>-series, <i>q</i> = e<sup>−2π<i>t</i></sup></dt><dd>${m.jq.toPrecision(12)}</dd>
+<dt><i>c</i>₄³/Δ = 2⁸(<i>A</i>² + <i>AB</i> + <i>B</i>²)³/(<i>ABC</i>)²</dt><dd>${m.jA.toPrecision(12)}</dd>
+<dt>relative difference</dt><dd>${m.jrel.toExponential(1)} ${m.jrel<1e-9?'✓':'✗'}</dd></dl>
+<div class="st">${chip('page')} Gauss's AGM for the periods and the <i>q</i>-expansion of <i>j</i>; floating point. The formulas for <i>c</i>₄ and Δ are <code>freyAB_c₄</code>, <code>freyAB_Δ</code> ${chip('tree')}. The tree's archimedean leg (<code>RH.CdBalance.degChangeInf_eq_log_covolume</code>) is for quaternion lattices and is not tied to this curve.</div>`}
+  const p=o.p,lp=Math.log(p);
+  if(o.kind==='good'){
+    const re=o.a/2,im=Math.sqrt(4*p-o.a*o.a)/2;
+    return `<h2><i>p</i> = ${p}: good reduction</h2>
+<p><i>p</i> ∤ <i>ABC</i>, so <i>E</i> mod ${p} is an elliptic curve. Its three points of order 2, (0, 0), (<i>A</i>, 0), (−<i>B</i>, 0), stay distinct.</p>
+<dl><dt>#<i>E</i>(𝔽<sub>${p}</sub>), by counting</dt><dd>${o.N}</dd>
+<dt><i>a<sub>p</sub></i> = <i>p</i> + 1 − #<i>E</i>(𝔽<sub><i>p</i></sub>)</dt><dd>${mi(o.a)}</dd>
+<dt>roots of <i>X</i>² − <i>a<sub>p</sub>X</i> + <i>p</i></dt><dd>α, ᾱ = ${fx(re)} ± ${im.toFixed(3)}<i>i</i>, |α| = √${p} = ${Math.sqrt(p).toFixed(3)}</dd>
+<dt>angle θ<sub><i>p</i></sub>, cos θ<sub><i>p</i></sub> = <i>a<sub>p</sub></i>/2√<i>p</i></dt><dd>${(o.th*180/Math.PI).toFixed(2)}°</dd>
+<dt>checks</dt><dd><i>a<sub>p</sub></i>² &lt; 4<i>p</i> ${o.hasse?'✓':'✗'} · 4 ∣ #<i>E</i>(𝔽<sub><i>p</i></sub>) ${o.m4?'✓':'✗'}</dd></dl>
+<div class="st">${chip('tree')} The pair lies on |α| = √<i>p</i> and counts points over every 𝔽<sub><i>p</i><sup>m</sup></sub>: <code>RH.FreyStitch.freyAB_spin_circle</code>, from Hasse (<code>WeilConjectures.hasse_elliptic_curve</code>). Conductor exponent 0.</div>`}
+  if(o.kind==='node'){
+    const eq=o.which==='A'?'<i>y</i>² ≡ <i>x</i>²(<i>x</i> + <i>B</i>)':o.which==='B'?'<i>y</i>² ≡ <i>x</i>²(<i>x</i> − <i>A</i>)':'<i>y</i>² ≡ <i>x</i>(<i>x</i> − <i>A</i>)²';
+    const nd=o.which==='C'?`(${((m.A%p)+p)%p}, 0)`:'(0, 0)';
+    const cn=o.which==='A'?'<i>B</i>':o.which==='B'?'−<i>A</i>':'<i>A</i>';
+    const split=o.eps>0;
+    return `<h2><i>p</i> = ${p}: a leg, ${split?'split':'non-split'} multiplicative</h2>
+<p><i>p</i><sup>${o.e}</sup> ∥ <i>${o.which}</i>. Mod <i>p</i>: ${eq}, with a node at ${nd}; the tangents there are <i>y</i>² = <i>c</i>·(<i>x</i> − <i>x</i>₀)², <i>c</i> = ${cn}.</p>
+<dl><dt><i>c</i> mod ${p}</dt><dd>${((o.c%p)+p)%p}</dd>
+<dt>ε = (<i>c</i>/<i>p</i>)</dt><dd>${sgnE(o.eps)}: ${split?'the tangents are defined over 𝔽<sub><i>p</i></sub>':'the tangents are conjugate over 𝔽<sub><i>p</i>²</sub>'}</dd>
+<dt>nonsingular points, with <i>O</i></dt><dd>${o.ns!==undefined?`${o.ns} = <i>p</i> − ε ${o.ok?'✓ (counted)':'✗'}`:`<i>p</i> − ε = ${p-o.eps} (count skipped, <i>p</i> &gt; 20000)`}; ${split?'the group 𝔽<sub><i>p</i></sub><sup>×</sup>':'the norm-one torus in 𝔽<sub><i>p</i>²</sub><sup>×</sup>'}</dd>
+<dt><i>a<sub>p</sub></i> and the local factor</dt><dd><i>a<sub>p</sub></i> = ε = ${sgnE(o.eps)}; 1 − ε<i>p</i><sup>−<i>s</i></sup></dd>
+<dt>conductor exponent</dt><dd>1</dd>
+<dt>local term of the change of degree</dt><dd><i>v<sub>p</sub></i>(Δ) log <i>p</i> = ${o.v} × ${lp.toFixed(4)} = ${(o.v*lp).toFixed(3)}</dd></dl>
+<div class="st">${chip('tree')} <code>RH.FreyCollapse.frey_switch</code> (node, ε, the count <i>p</i> − ε, <i>a<sub>p</sub></i> = ε, the group), <code>frey_conductorExponent_bad</code>, <code>RH.AbsoluteShtuka.freyMod_legs</code>.</div>`}
+  return `<h2><i>p</i> = 2: always a leg</h2>
+<p>16 ∣ Δ, so 2 is a leg for every triple: <i>v</i>₂(Δ) = 4 + 2<i>v</i>₂(<i>ABC</i>) = ${o.v}. One of <i>A</i>, <i>B</i>, <i>C</i> is even.</p>
+<dl><dt>reduction of this model</dt><dd>a cusp: in characteristic 2 the tangent cone at the singular point is a double line</dd>
+<dt>local term of the change of degree</dt><dd>${o.v} × ${lp.toFixed(4)} = ${(o.v*lp).toFixed(3)}</dd></dl>
+<div class="st">${chip('page')} The cusp is a statement about this Weierstrass model, which is not minimal at 2 in general. For FLT's normalization (<i>a</i> ≡ 3 mod 4, 32 ∣ <i>b</i>) the curve is semistable and its conductor is rad(<i>abc</i>): <code>RH.FreyStitch.conductor_freyCurve</code> ${chip('tree')}.</div>`;
+}
+
+function degree(m){
+  const lg=m.allLegs,mx=Math.max(...lg.map(p=>m.vD(p)*Math.log(p)),6*m.legW*0);
+  const tot=Math.max(m.logD,6*m.legW);
+  $('#figs').innerHTML=`<div><div class="big c1">${m.logD.toFixed(2)}</div><p>log |Δ| = log 16(<i>ABC</i>)², the change of degree</p></div>
+<div><div class="big c2">${m.legW.toFixed(2)}</div><p>Σ<sub>legs</sub> log <i>p</i> = log rad(<i>ABC</i>), the leg weight</p></div>
+<div><div class="big">${m.sigma.toFixed(3)}</div><p>σ = log |Δ| / Σ<sub>legs</sub> log <i>p</i>${m.sigma>6?', above 6 for this triple':''}</p></div>
+<div><div class="big">${m.qual.toFixed(4)}</div><p>abc quality log <i>C</i> / log rad(<i>ABC</i>)</p></div>`;
+  $('#rows').innerHTML=lg.map(p=>{const t=m.vD(p)*Math.log(p);return `<div class="row"><span><i>p</i> = ${p}</span><span class="mu"><i>v<sub>p</sub></i>(Δ) = ${m.vD(p)}</span><span class="tr"><i style="width:${(t/tot*100).toFixed(2)}%"></i></span><span class="n">${t.toFixed(3)}</span></div>`}).join('')+
+  `<div class="row tot"><span>sum</span><span class="mu">log |Δ|</span><span class="tr"><i style="width:${(m.logD/tot*100).toFixed(2)}%"></i></span><span class="n">${m.logD.toFixed(3)}</span></div>
+<div class="row"><span></span><span class="mu">6 Σ log <i>p</i></span><span class="tr"><i class="b2" style="width:${(6*m.legW/tot*100).toFixed(2)}%"></i></span><span class="n">${(6*m.legW).toFixed(3)}</span></div>`;
+}
+
+function checks(m){
+  const g=m.places.filter(o=>o.kind==='good'),n=m.places.filter(o=>o.kind==='node');
+  const ok1=g.every(o=>o.hasse&&o.m4),cn=n.filter(o=>o.ns!==undefined),ok2=cn.every(o=>o.ok);
+  const ok3=Math.abs(m.legSum-m.logD)<1e-9*m.logD,ok4=m.jrel<1e-9;
+  const mk=b=>b?'<b>✓</b>':'<b class="c1">✗</b>';
+  $('#chk').innerHTML=`Checked in this browser for ${m.A} + ${m.B} = ${m.C}: ${mk(ok1)} <i>a<sub>p</sub></i>² &lt; 4<i>p</i> and 4 ∣ #<i>E</i>(𝔽<sub><i>p</i></sub>) at the ${g.length} good primes drawn; ${mk(ok2)} <i>p</i> − ε nonsingular points at the ${cn.length} odd leg${cn.length===1?'':'s'} counted; ${mk(ok3)} Σ <i>v<sub>p</sub></i>(Δ) log <i>p</i> = log 16(<i>ABC</i>)²; ${mk(ok4)} <i>j</i>(τ) from the periods agrees with <i>c</i>₄³/Δ to ${m.jrel.toExponential(0)}.`;
+}
+
+/* ---------- controls ---------- */
+const tri=$('#tri'),inA=$('#inA'),inB=$('#inB'),pl=$('#pl');
+tri.innerHTML=PRE.map(([a,b],i)=>`<option value="${i}">${a} + ${b} = ${a+b}${i===0?' (Reyssat)':''}</option>`).join('')+'<option value="x">your own</option>';
+let M=null,SEL=null,view='all';
+function run(A,B){
+  M=model(A,B);
+  $('#capT').textContent=`${A} + ${B} = ${A+B} (${fstr(A)} + ${fstr(B)} = ${fstr(A+B)})`;
+  pl.innerHTML=[{inf:true},...M.places].map((o,i)=>`<option value="${i}">${o.inf?'∞':o.p+(o.isLeg?' (leg)':'')}</option>`).join('');
+  degree(M);checks(M);fig2();
+  if(G3)build(M);
+  const odd=M.places.filter(o=>o.kind==='node');
+  select(odd.length?odd[odd.length-1]:M.places[0],false);
+  setView('all');
+}
+function readIn(){
+  const A=Math.round(+inA.value),B=Math.round(+inB.value);
+  if(!(A>=1&&B>=1))return 'A and B must be positive integers.';
+  if(A+B>1e9)return 'Keep A + B at most 10⁹ so the counts stay quick.';
+  if(gcd(A,B)!==1)return 'A and B must be coprime.';
+  run(A,B);return '';
+}
+tri.addEventListener('change',()=>{if(tri.value==='x'){inA.focus();return}const [a,b]=PRE[+tri.value];inA.value=a;inB.value=b;$('#msg').textContent='';run(a,b)});
+$('#go').addEventListener('click',()=>{$('#msg').textContent=readIn();const i=PRE.findIndex(([a,b])=>a===+inA.value&&b===+inB.value);tri.value=i<0?'x':String(i)});
+[inA,inB].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()}));
+pl.addEventListener('change',()=>{const i=+pl.value;select(i===0?INF:M.places[i-1],true)});
+$$('.views button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+
+const INF={inf:true,x:0};
+function select(o,fly){
+  SEL=o;
+  $('#info').innerHTML=info(o,M);
+  pl.value=String(o.inf?0:M.places.indexOf(o)+1);
+  if(G3){slab.position.x=o.inf?0:o.x;slab.visible=true;tags.forEach(t=>t.el.classList.toggle('on',t.o===o||(o.inf&&t.o&&t.o.inf)));if(fly)focusOn(o)}
+}
+function setView(v){
+  view=v;$$('.views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  if(!M)return;
+  if(v==='good'){const o=M.places.find(o=>o.kind==='good'&&o.p>=5)||M.places.find(o=>o.kind==='good');if(o){select(o,false);if(G3)fit(o.x-1.55,o.x+1.55,.5,.2)}}
+  else if(v==='leg'){const n=M.places.filter(o=>o.kind==='node');const o=n.length?n[n.length-1]:M.places[0];select(o,false);if(G3)fit(o.x-1.55,o.x+1.55,-.45,.2)}
+  else if(v==='inf'){select(INF,false);if(G3)fit(-1.55,1.55,.38,.16)}
+  else if(G3)fit(-4.6,M.x1+1.2,-.5,.24,.8);
+}
+function focusOn(o){const x=o.inf?0:o.x;fit(x-1.55,x+1.55,.3,.18);$$('.views button').forEach(b=>b.setAttribute('aria-pressed','false'))}
+
+/* ---------- 3D ---------- */
+let G3=false,R,S,cam,ctl,G,hit=[],tags=[],slab,anim=null;
+const MAT={},GEO={};
+const stage=$('#stage'),cv=$('#cv');
+function col(i,lin){const c=new THREE.Color(getComputedStyle($$('#probes i')[i]).color);return lin?c.convertSRGBToLinear():c}
+function applyCols(){
+  if(!G3)return;
+  R.setClearColor(col(0,false));
+  const ink=col(1,true),mute=col(2,true),c1=col(3,true),c2=col(4,true),tint=col(5,true),rule=col(6,true);
+  MAT.good.color.copy(c2);MAT.leg.color.copy(c1);MAT.legNS.color.copy(c1);MAT.wire.color.copy(c1);
+  MAT.cusp.color.copy(mute);MAT.ink.color.copy(ink);MAT.inkB.color.copy(ink);MAT.c1b.color.copy(c1);MAT.c2b.color.copy(c2);
+  MAT.line.color.copy(mute);MAT.c2l.color.copy(c2);if(R2)R2.setClearColor(col(0,false));MAT.ring.color.copy(mute);MAT.fill.color.copy(ink);MAT.slab.color.copy(tint);MAT.rule.color.copy(rule);
+}
+function surf(fn,nu,nv){const pos=[],idx=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){pos.push(...fn(i/nu,j/nv))}
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;idx.push(a,b,a+1,b,b+1,a+1)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+function init3d(){
+  if(!window.THREE||!THREE.OrbitControls){$('#load').textContent='The 3D figure needs three.js from cdnjs and jsdelivr, which did not load. Everything below the figure is computed without it.';return}
+  R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
+  S=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1,.1,600);
+  ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=!RM;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*.66;ctl.minDistance=1.2;ctl.maxDistance=160;
+  S.add(new THREE.HemisphereLight(0xffffff,0xd5dbe3,.78));
+  const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(4,9,11);S.add(d);
+  const f=new THREE.DirectionalLight(0xffffff,.28);f.position.set(-9,3,5);S.add(f);
+  const st=(o)=>new THREE.MeshStandardMaterial(Object.assign({roughness:.46,metalness:.04},o));
+  Object.assign(MAT,{good:st({}),leg:st({}),legNS:st({transparent:true,opacity:.22,depthWrite:false}),
+    wire:new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.8}),cusp:st({roughness:.6}),ink:st({roughness:.6}),
+    inkB:new THREE.MeshBasicMaterial(),c1b:new THREE.MeshBasicMaterial(),c2b:new THREE.MeshBasicMaterial(),
+    line:new THREE.LineBasicMaterial(),c2l:new THREE.LineBasicMaterial({transparent:true,opacity:.5}),ring:new THREE.MeshBasicMaterial(),rule:new THREE.MeshBasicMaterial(),
+    fill:new THREE.MeshBasicMaterial({transparent:true,opacity:.14,side:THREE.DoubleSide,depthWrite:false}),
+    slab:new THREE.MeshBasicMaterial({depthWrite:false}),hit:new THREE.MeshBasicMaterial({visible:false})});
+  const TAU=Math.PI*2,RR=.48,r0=.155;
+  GEO.tor=new THREE.TorusGeometry(RR,r0,30,84);
+  GEO.pin=surf((a,b)=>{const u=a*TAU,w=b*TAU,r=r0*Math.abs(Math.sin(u/2));return[(RR+r*Math.cos(w))*Math.cos(u),(RR+r*Math.cos(w))*Math.sin(u),r*Math.sin(w)]},120,30);
+  GEO.pinW=surf((a,b)=>{const u=a*TAU,w=b*TAU,r=r0*Math.abs(Math.sin(u/2))*1.02+.002;return[(RR+r*Math.cos(w))*Math.cos(u),(RR+r*Math.cos(w))*Math.sin(u),r*Math.sin(w)]},48,10);
+  const prof=[];for(let i=0;i<=60;i++){const t=i/60*Math.PI;prof.push(new THREE.Vector2(.5*Math.sin(t)*Math.sqrt((1-Math.cos(t))/2)**1.6,-.58*Math.cos(t)))}
+  GEO.tear=new THREE.LatheGeometry(prof,64);
+  GEO.dot=new THREE.SphereGeometry(.06,20,14);GEO.dotL=new THREE.SphereGeometry(.088,20,14);GEO.fd=new THREE.SphereGeometry(.052,18,12);GEO.lp=new THREE.SphereGeometry(.03,12,8);
+  GEO.ring=new THREE.TorusGeometry(.42,.0075,6,120);GEO.axis=new THREE.BoxGeometry(1.0,.006,.006);
+  GEO.hit=new THREE.BoxGeometry(1.32,5.0,1.1);GEO.slab=new THREE.PlaneGeometry(1.36,5.2);
+  Object.values(GEO).forEach(g=>g.userData.keep=true);
+  G3=true;$('#load').remove();applyCols();
+  new ResizeObserver(size).observe(stage);size();
+  wirePick();
+  if(M){build(M);select(SEL||INF,false);setView(view)}
+  init2();
+  requestAnimationFrame(loop);
+}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function line(x,y0,y1){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,y0,0),new THREE.Vector3(x,y1,0)]);G.add(new THREE.Line(g,MAT.line))}
+function lattice(t){
+  const g=new THREE.Group(),H=1.15;let w,h;if(t>=1){h=H;w=H/t}else{w=H;h=H*t}
+  const L=.66;
+  for(let a=-Math.ceil(L/w)-1;a<=Math.ceil(L/w)+1;a++)for(let b=-2;b<=2;b++){const x=-w/2+a*w,y=-h/2+b*h;if(Math.abs(x)<=L+1e-9&&Math.abs(y)<=L+1e-9){const s=new THREE.Mesh(GEO.lp,MAT.inkB);s.position.set(x,y,0);g.add(s)}}
+  const fill=new THREE.Mesh(new THREE.PlaneGeometry(w,h),MAT.fill);g.add(fill);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(w,h)),MAT.line);g.add(e);
+  const fr=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2*L+.08,2*L+.08)),MAT.line);fr.material=MAT.line;g.add(fr);
+  return g;
+}
+function build(m){
+  if(G){S.remove(G);G.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose()})}
+  G=new THREE.Group();S.add(G);hit=[];
+  let x=1.95,gap=null;
+  for(const o of m.places){if(o.p>47&&gap===null){gap=x+.05;x+=.9}o.x=x;x+=1.45}
+  m.gap=gap;m.x1=x-1.45+.9;
+  const seg=(a,b)=>{const l=b-a,c=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,l,8),MAT.ink);c.rotation.z=Math.PI/2;c.position.set(a+l/2,0,0);G.add(c)};
+  if(gap===null)seg(-.95,m.x1+.1);else{seg(-.95,gap+.1);seg(gap+.8,m.x1+.1)}
+  INF.x=0;
+  for(const o of [INF,...m.places]){
+    const X=o.x,lg=!!o.isLeg;
+    const dot=new THREE.Mesh(lg?GEO.dotL:GEO.dot,lg?MAT.c1b:MAT.inkB);dot.position.set(X,0,0);G.add(dot);
+    line(X,.1,o.inf?.72:o.kind==='cusp'?.84:.77);
+    let fib;
+    if(o.inf)fib=lattice(m.t);
+    else if(o.kind==='good')fib=new THREE.Mesh(GEO.tor,MAT.good);
+    else if(o.kind==='node'){fib=new THREE.Group();fib.add(new THREE.Mesh(GEO.pin,o.eps>0?MAT.leg:MAT.legNS));if(o.eps<0)fib.add(new THREE.Mesh(GEO.pinW,MAT.wire));fib.rotation.z=-Math.PI/2}
+    else fib=new THREE.Mesh(GEO.tear,MAT.cusp);
+    fib.position.set(X,1.45,0);G.add(fib);
+    if(!o.inf){
+      const ring=new THREE.Mesh(GEO.ring,MAT.ring);ring.position.set(X,3.4,0);G.add(ring);
+      const ax=new THREE.Mesh(GEO.axis,MAT.ring);ax.position.set(X,3.4,0);G.add(ax);
+      if(o.kind==='good'){for(const s of [1,-1]){const d=new THREE.Mesh(GEO.fd,MAT.c2b);d.position.set(X+.42*Math.cos(o.th),3.4+s*.42*Math.sin(o.th),0);G.add(d)}}
+      else if(o.kind==='node'){const d=new THREE.Mesh(GEO.fd,MAT.c1b);d.position.set(X+.42*o.eps/Math.sqrt(o.p),3.4,0);G.add(d)}
+    }
+    const h=new THREE.Mesh(GEO.hit,MAT.hit);h.position.set(X,1.95,0);h.userData.o=o;G.add(h);hit.push(h);
+  }
+  slab=new THREE.Mesh(GEO.slab,MAT.slab);slab.position.set(0,1.92,-.62);slab.visible=false;G.add(slab);
+  makeTags(m);
+}
+function makeTags(m){
+  const box=$('#tags');box.textContent='';tags=[];
+  const add=(txt,p,cls,o,ax)=>{const s=document.createElement('span');s.className=cls;s.textContent=txt;box.appendChild(s);tags.push({el:s,v:new THREE.Vector3(p[0],p[1],0),o,ax})};
+  add('∞',[0,-.42],'pl',INF);
+  for(const o of m.places){
+    add(String(o.p),[o.x,-.42],'pl'+(o.isLeg?' lg':''),o);
+    add(o.kind==='good'?mi(o.a):o.kind==='node'?sgnE(o.eps):'·',[o.x,4.2],o.isLeg?'lg':'',o);
+  }
+  if(m.gap!==null)add('⋯',[m.gap+.45,0],'pl');
+  const xr=m.x1+.35;add('⋯',[xr,0],'pl');
+  add('Spec ℤ ∪ {∞}',[xr+.35,0],'rh',null,1);add('E mod p',[xr+.35,1.45],'rh',null,1);add('Frobenius/√p',[xr+.35,3.4],'rh',null,1);add('aₚ',[xr+.35,4.2],'rh',null,1);
+}
+let pv;
+function placeTags(){
+  pv=pv||new THREE.Vector3();const w=stage.clientWidth,h=stage.clientHeight;
+  for(const t of tags){pv.copy(t.v).project(cam);if(pv.z>1||pv.z<-1){t.el.style.display='none';continue}
+    t.el.style.display='';const x=(pv.x+1)/2*w,y=(1-pv.y)/2*h;
+    t.el.style.transform=t.ax?`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(0,-50%)`:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`}
+}
+function fit(xa,xb,yaw,pitch,k=1){
+  const cx=(xa+xb)/2,cy=1.9,hw=(xb-xa)/2,hh=2.75,tf=Math.tan(cam.fov*Math.PI/360);
+  const dist=Math.max(hh/tf,hw/(tf*cam.aspect))*1.05*k;
+  go(new THREE.Vector3(cx+Math.sin(yaw)*Math.cos(pitch)*dist,cy+Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist),new THREE.Vector3(cx,cy,0));
+}
+function go(p,t){if(RM||!cam.position.lengthSq()){cam.position.copy(p);ctl.target.copy(t);ctl.update();return}anim={p0:cam.position.clone(),t0:ctl.target.clone(),p1:p,t1:t,s:performance.now()}}
+function loop(now){
+  requestAnimationFrame(loop);
+  if(anim){const k=Math.min(1,(now-anim.s)/900),e=k<.5?4*k*k*k:1-((-2*k+2)**3)/2;cam.position.lerpVectors(anim.p0,anim.p1,e);ctl.target.lerpVectors(anim.t0,anim.t1,e);if(k>=1)anim=null}
+  ctl.update();placeTags();R.render(S,cam);if(R2){ctl2.update();placeTags2();R2.render(S2,cam2)}
+}
+function wirePick(){
+  const ray=new THREE.Raycaster(),pt=new THREE.Vector2();let down=null;
+  const pick=e=>{const r=cv.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pt,cam);const h=ray.intersectObjects(hit,false)[0];return h?h.object.userData.o:null};
+  cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];anim=null});
+  cv.addEventListener('pointerup',e=>{if(!down)return;const d=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(d>6)return;const o=pick(e);if(o){select(o,false);$$('.views button').forEach(b=>b.setAttribute('aria-pressed','false'))}});
+  cv.addEventListener('pointermove',e=>{if(e.buttons)return;cv.style.cursor=pick(e)?'pointer':'grab'});
+}
+const themeChange=()=>requestAnimationFrame(applyCols);
+new MutationObserver(themeChange).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeChange);
+
+/* ---------- Figure 2: Frobenius over the primes, against LMFDB ---------- */
+const LM={"1+8":{"ec":"48.a3","N":48,"mf":"48.2.a.a","hk":[0,1,-2,0,-4,-2,2,4,8,6,-8,6,-6,-4,0,-2,-4,-2,4,-8,10,8,4,-6,2,-18,-16,12,-2,18,8,4,-6,12,14,16,-2,-12,-24,6,-12,6,0,2,-18,-16,20,8,-12,22,10,16,18,-20,2,8,-10,-8,-26,26,28,-18,-12,24,-6,6,-20,18,12,30,2,24,8,-10,-20,0,-2,14,-30,-6,-12,-10,-32,-14,0,-20,-14,-22,-26,-8,36,16,32,12,-12,-24,6,26,-4,-18,-44,-26,-28,10,-36,2,44,-14,-24,-38,40,38,42,44,-16,-14,-12,-8,6,-12,-10,34,-2,-4,4,6,-10,32,-48,14,4,8,-24,38,-22,2,-18,-28,22,26,-4,30,16,28,-50,24,-10,42,12,32,-18,50,4,-8,-4,-16,-16,50,42,6,-12,-54,16,-36,-30,24,-40,-26]},"3+125":{"ec":"240.b3","N":240,"mf":"240.2.a.b","hk":[0,-1,-1,4,0,2,6,4,0,-6,-8,2,-6,4,0,-6,0,-10,4,0,2,-8,-12,18,2,18,4,12,-10,-18,-20,0,6,4,-6,-8,2,4,0,18,-24,14,24,-22,-6,-8,-20,-20,12,-10,-18,-24,2,24,-18,0,-6,16,2,18,28,-6,-20,0,2,18,28,26,-12,-10,6,24,28,26,4,0,-6,-22,-6,26,0,-10,0,26,-8,-12,-6,26,-30,4,36,24,28,-24,4,-24,-6,18,-20,-10,28,18,12,18,-20,2,12,30,24,-22,4,2,30,-44,-32,-30,4,-24,18,-48,14,26,-6,12,-44,-6,38,0,28,-22,52,24,40,2,18,2,42,4,-30,-54,4,18,-20,-12,38,-24,-46,-18,4,-24,2,-54,4,0,-44,48,16,-6,26,18,-36,6,4,-24,-42,24,16,26]},"1+48":{"ec":"336.a2","N":336,"mf":"336.2.a.a","hk":[0,-1,-2,1,-4,-2,-6,-4,0,-2,0,6,2,4,0,6,-12,-2,-4,0,-6,16,12,-14,18,14,-8,-4,-18,-14,0,-4,-6,-12,6,-8,-2,-4,8,-10,4,-26,8,2,22,-24,-4,-16,12,-10,-6,-24,2,20,26,-16,6,-16,22,-22,20,14,-4,24,26,-18,4,-14,28,-2,10,-32,0,-10,-12,0,6,-18,-30,-22,12,38,24,-14,24,-36,-30,10,-10,-16,-36,16,8,-20,-4,-24,-10,18,20,-34,-4,-2,-4,10,4,34,-28,-6,-48,-6,16,-26,-6,20,40,18,-20,40,-18,-12,22,34,-18,12,-20,30,6,48,40,-18,-36,0,32,-10,18,2,14,44,-26,42,-44,38,-24,12,14,8,-10,-14,-44,24,46,-6,28,-8,4,24,-8,26,42,38,-44,26,-40,-12,-30,-24,16,-26]},"1+80":{"ec":"240.d2","N":240,"mf":"240.2.a.d","hk":[0,1,1,0,4,-2,2,-4,0,-2,0,-10,10,-4,-8,-10,4,-2,-12,8,10,0,-12,-6,2,6,16,12,14,2,8,12,-6,4,22,8,14,4,0,-18,-20,-10,-16,2,6,8,-20,-8,20,6,-6,16,-14,-12,18,-16,14,-16,6,-6,12,6,-28,24,26,-2,-12,-14,28,-2,18,24,24,-26,20,24,6,-2,18,26,-4,-26,0,-14,-40,12,2,10,-18,-24,-28,0,-32,-28,-4,32,-34,10,-4,30,20,-18,-12,-6,4,2,12,34,8,26,8,22,-6,4,8,-30,36,-32,46,-20,22,-30,6,-36,44,-2,-26,48,16,14,44,16,-16,-26,-6,2,6,-28,-2,10,-12,54,-32,28,30,-40,6,-22,20,56,30,-46,-44,-48,12,-32,-40,34,-54,-50,36,-22,-32,-60,2,0,-32,54]},"5+27":{"ec":"30.a6","N":30,"mf":"30.2.a.a","hk":[-1,1,-1,-4,0,2,6,-4,0,-6,8,2,-6,-4,0,-6,0,-10,-4,0,2,8,12,18,2,18,-4,-12,-10,-18,20,0,6,-4,-6,8,2,-4,0,18,24,14,-24,-22,-6,8,20,20,-12,-10,-18,24,2,-24,-18,0,-6,-16,2,18,-28,-6,20,0,2,18,-28,26,12,-10,6,-24,-28,26,-4,0,-6,-22,-6,26,0,-10,0,26,8,12,-6,26,-30,-4,-36,-24,-28,24,-4,24,-6,18,20,-10,-28,18,-12,18,20,2,-12,30,-24,-22,-4,2,30,44,32,-30,-4,24,18,48,14,26,-6,-12,44,-6,38,0,-28,-22,-52,-24,-40,2,18,2,42,-4,-30,-54,-4,18,20,12,38,24,-46,-18,-4,24,2,-54,-4,0,44,-48,-16,-6,26,18,36,6,-4,24,-42,-24,-16,26]},"1+4374":{"ec":"3360.h3","N":3360,"mf":"3360.2.a.h","hk":[0,-1,1,1,-4,-6,6,-4,-4,-2,8,6,6,8,0,6,-4,10,8,12,-14,-16,-12,14,18,14,-8,4,-2,2,8,20,-14,-4,22,-16,-14,16,0,-2,-4,-14,12,18,-10,-16,16,-24,-4,2,18,28,18,20,6,4,6,16,-2,18,-4,-2,12,-24,-14,-18,8,-14,4,-14,-18,36,24,14,8,-8,6,-14,-6,26,4,-34,-12,-38,-40,12,18,-6,-2,0,12,-16,-32,12,-16,16,-10,30,36,6,0,14,36,34,0,-30,-28,-34,28,42,-8,6,18,36,-16,-22,-44,16,-18,12,-46,-46,-26,12,36,-2,6,-8,-40,-14,-16,4,16,22,6,26,-18,-28,-50,-54,20,6,16,52,2,0,-6,6,20,36,-2,-18,32,-48,32,36,24,-34,10,-50,-20,-6,8,-60,-22,24,24,-46]},"1+2400":{"ec":"1680.j2","N":1680,"mf":"1680.2.a.j","hk":[0,-1,1,1,4,-2,2,-4,8,-2,0,6,-6,4,0,-10,-12,14,12,8,10,-16,12,10,2,6,8,-12,14,18,16,-20,10,4,-10,8,-18,-20,8,-18,-4,6,16,2,6,24,12,16,-4,-10,-22,0,-14,-12,-14,-8,-18,-16,22,-6,-28,6,-20,8,-6,-2,-12,18,4,14,-14,-24,32,-10,-28,-16,-26,30,-14,-38,-20,-26,0,-14,8,36,2,10,14,0,12,-32,8,36,12,-40,30,-6,20,-34,12,-18,-20,26,-28,34,-12,-30,24,-38,-16,6,-22,4,40,34,28,-24,14,-36,38,-30,-26,-12,-36,30,-26,16,-8,46,28,24,-16,22,10,34,-26,-20,30,-22,-28,22,24,-28,-18,-8,-26,-22,20,-32,14,2,28,-8,-28,-32,8,-14,10,-18,-52,26,8,-28,18,24,32,22]},"2+6436341":{"ec":"240672.g3","N":240672,"mf":null,"ap100":[0,1,2,0,0,-6,6,0,1,-2,4,-6,2,-4,-8,10,4,-14,8,12,-6,0,4,10,-14]}};
+const P1K=SP.filter(p=>p<1000);
+let FD=null,R2=null,S2,cam2,ctl2,G2,dots=[],brA=null,brB=null,tags2=[],N2=997,playT=null;
+const RAD=2.3,XL=21,X2=i=>(i/(P1K.length-1))*XL-XL/2;
+const lmEc=l=>'https://www.lmfdb.org/EllipticCurve/Q/'+l.replace(/^(\d+)\.([a-z]+)(\d+)$/,'$1/$2/$3');
+const lmMf=l=>'https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/'+l.split('.').join('/');
+function frobData(m){
+  const key=`${m.A}+${m.B}`,L=LM[key]||null;
+  const lmv=i=>!L?undefined:L.hk?L.hk[i]:(i<25?L.ap100[i]:undefined);
+  const rows=P1K.map((p,i)=>{
+    const r={p,i,lm:lmv(i)};
+    if(m.v.has(p)){
+      r.bad=true;
+      if(p===2){r.eps=(r.lm===1||r.lm===-1)?r.lm:null}
+      else r.eps=legendre(m.A%p===0?m.B:m.B%p===0?-m.A:m.A,p);
+    }else{r.a=-chiSum(m.A,m.B,p);r.th=Math.acos(r.a/(2*Math.sqrt(p)))}
+    return r});
+  const good=rows.filter(r=>!r.bad),cmp=good.filter(r=>r.lm!==undefined),diff=cmp.filter(r=>r.lm!==r.a);
+  const legs=rows.filter(r=>r.bad&&r.p>2&&r.lm!==undefined),legDiff=legs.filter(r=>r.lm!==r.eps);
+  return {key,L,rows,good,cmp,diff,legs,legDiff};
+}
+function lmText(fd){
+  const L=fd.L;
+  if(!L)return `<p>This triple is not in the page's LMFDB extract, so the points are this page's own counts and there is nothing to compare them with.</p>`;
+  const ok=b=>b?'✓':'<span class="c1">✗</span>';
+  const ec=`<a href="${lmEc(L.ec)}">${L.ec}</a>`;
+  let s=`<p>LMFDB lists this curve as ${ec}, conductor ${L.N}.`;
+  if(L.mf){
+    s+=` Its modular form <a href="${lmMf(L.mf)}">${L.mf}</a> has Hecke eigenvalues <i>a<sub>p</sub></i>. At all ${fd.cmp.length} good primes <i>p</i> &lt; 1000 they equal the traces <i>p</i> + 1 − #<i>E</i>(𝔽<sub><i>p</i></sub>) counted here: ${fd.diff.length} differences ${ok(!fd.diff.length)}.`;
+    if(fd.legs.length)s+=` At the odd legs LMFDB's <i>a<sub>p</sub></i> is the sign ε computed here (${fd.legs.map(r=>`${r.p}: ${sgnE(r.lm)}`).join(', ')}) ${ok(!fd.legDiff.length)}.`;
+    s+='</p>';
+  }else{
+    s+=` Its modular form has level ${L.N}, beyond LMFDB's tables of modular forms, so there is no Hecke column for this triple. LMFDB's <i>a<sub>p</sub></i> for <i>p</i> &lt; 100 agree with the counts here at all ${fd.cmp.length} good primes below 100: ${fd.diff.length} differences ${ok(!fd.diff.length)}.</p>`;
+  }
+  return s+(L.mf?`<div class="st">${chip('cite')} That these agree at every prime is the modularity theorem (Wiles; Taylor and Wiles; Breuil, Conrad, Diamond and Taylor). In the tree, modularity is only a hypothesis.</div>`:`<div class="st">${chip('cite')} By the modularity theorem this curve has a newform of level ${L.N} whose Hecke eigenvalues are these traces; LMFDB does not tabulate it. In the tree, modularity is only a hypothesis.</div>`);
+}
+function table2(fd){
+  $('#tb2').innerHTML=fd.rows.map(r=>`<tr><td>${r.p}</td><td>${r.bad?(r.eps==null?'·':'ε = '+sgnE(r.eps)):mi(r.a)}</td><td>${r.lm===undefined?'':mi(r.lm)}</td><td>${r.bad?'':(r.th*180/Math.PI).toFixed(1)+'°'}</td></tr>`).join('');
+}
+function drawST(){
+  const svg=$('#st');if(!FD)return;
+  const w=Math.max(260,svg.clientWidth||320),h=210,pl=34,pr=10,pt=14,pb=34,B=12;
+  const th=FD.good.filter(r=>r.p<=N2).map(r=>r.th),n=th.length,cnt=Array(B).fill(0);
+  th.forEach(t=>cnt[Math.min(B-1,Math.floor(t/Math.PI*B))]++);
+  const F=t=>(t-Math.sin(2*t)/2)/Math.PI,ex=k=>n*(F((k+1)*Math.PI/B)-F(k*Math.PI/B));
+  const ym=Math.max(1,...cnt,...cnt.map((_,k)=>ex(k)))*1.15,iw=w-pl-pr,ih=h-pt-pb,bw=iw/B;
+  const yy=v=>pt+ih-v/ym*ih,xx=t=>pl+t/Math.PI*iw;
+  let s='';
+  cnt.forEach((c,k)=>{const x=pl+k*bw+1,y=yy(c),hh=pt+ih-y;
+    s+=`<path d="M${x},${pt+ih}V${y+Math.min(3,hh)}q0,-3 3,-3H${x+bw-5}q3,0 3,3V${pt+ih}Z" class="bar"><title>θ from ${(k*180/B).toFixed(0)}° to ${((k+1)*180/B).toFixed(0)}°: ${c} primes; Sato–Tate expects ${ex(k).toFixed(1)}</title></path>`});
+  let d='';for(let i=0;i<=60;i++){const t=i/60*Math.PI;d+=(i?'L':'M')+xx(t).toFixed(1)+','+yy(n*(2/Math.PI)*Math.sin(t)**2*(Math.PI/B)).toFixed(1)}
+  s+=`<path d="${d}" class="cur"/>`;
+  s+=`<line x1="${pl}" x2="${w-pr}" y1="${pt+ih}" y2="${pt+ih}" class="ax"/>`;
+  s+=`<text x="${pl}" y="${h-12}" text-anchor="middle">0</text><text x="${xx(Math.PI/2)}" y="${h-12}" text-anchor="middle">π/2</text><text x="${xx(Math.PI)}" y="${h-12}" text-anchor="middle">π</text><text x="${w-pr}" y="${h-1}" text-anchor="end">θ<tspan baseline-shift="sub" font-size="9">p</tspan></text>`;
+  s+=`<text x="${pl-6}" y="${pt+ih}" text-anchor="end">0</text><text x="${pl-6}" y="${yy(Math.round(ym/1.15))+4}" text-anchor="end">${Math.round(ym/1.15)}</text>`;
+  s+=`<text x="${xx(Math.PI/2)+10}" y="${yy(n*(2/Math.PI)*(Math.PI/B))-8}" class="lab">(2/π) sin²θ</text>`;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=s;
+  $('#stN').textContent=`${n} good primes up to ${N2}`;
+}
+function fig2(){FD=frobData(M);$('#lm').innerHTML=lmText(FD);table2(FD);drawST();if(R2)build2(FD)}
+function init2(){
+  const cv=$('#cv2');
+  R2=new THREE.WebGLRenderer({canvas:cv,antialias:true});R2.setPixelRatio(Math.min(devicePixelRatio,2));R2.outputEncoding=THREE.sRGBEncoding;R2.setClearColor(col(0,false));
+  S2=new THREE.Scene();cam2=new THREE.PerspectiveCamera(30,1,.1,500);
+  ctl2=new THREE.OrbitControls(cam2,cv);ctl2.enableDamping=!RM;ctl2.dampingFactor=.08;ctl2.minDistance=3;ctl2.maxDistance=120;
+  cam2.position.set(-13.5,6.5,18.5);ctl2.target.set(-.2,-.2,0);ctl2.update();
+  const st2=$('#stage2');const sz=()=>{const w=st2.clientWidth,h=st2.clientHeight;R2.setSize(w,h,false);cam2.aspect=w/h;cam2.updateProjectionMatrix()};
+  new ResizeObserver(sz).observe(st2);sz();
+  const ray=new THREE.Raycaster(),pt=new THREE.Vector2(),tip=$('#tip2');
+  cv.addEventListener('pointermove',e=>{if(e.buttons){tip.style.display='none';return}
+    const r=cv.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pt,cam2);
+    const h=ray.intersectObjects(dots.filter(d=>d.visible),false)[0];
+    if(!h){tip.style.display='none';cv.style.cursor='grab';return}
+    const o=h.object.userData.r;cv.style.cursor='default';
+    tip.innerHTML=o.bad?`<b>p = ${o.p}</b>, a leg<br>ε = ${sgnE(o.eps)}, eigenvalue ε/√p = ${fx(o.eps/Math.sqrt(o.p))}${o.lm!==undefined?`<br>LMFDB a<sub>p</sub> = ${mi(o.lm)}`:''}`
+      :`<b>p = ${o.p}</b><br>a<sub>p</sub> = ${mi(o.a)} counted here${o.lm!==undefined?`, LMFDB ${mi(o.lm)} ${o.lm===o.a?'✓':'✗'}`:''}<br>α/√p = e<sup>±iθ</sup>, θ = ${(o.th*180/Math.PI).toFixed(1)}°`;
+    tip.style.display='block';tip.style.left=Math.min(e.clientX-r.left+14,r.width-200)+'px';tip.style.top=(e.clientY-r.top+14)+'px'});
+  cv.addEventListener('pointerleave',()=>{tip.style.display='none'});
+  if(FD)build2(FD);
+}
+function build2(fd){
+  if(G2){S2.remove(G2);G2.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose()})}
+  G2=new THREE.Group();S2.add(G2);dots=[];
+  const ring=new THREE.TorusGeometry(RAD,.007,4,160);
+  [0,24,45,61,78,94,109,124,138,153,167].forEach(i=>{const m=new THREE.Mesh(ring,MAT.ring);m.rotation.y=Math.PI/2;m.position.x=X2(i);G2.add(m)});
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(XL,2*RAD),MAT.fill);G2.add(pl);
+  const seg=(a,b,mat)=>G2.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),mat));
+  seg(new THREE.Vector3(-XL/2,0,0),new THREE.Vector3(XL/2,0,0),MAT.line);
+  seg(new THREE.Vector3(X2(0),-RAD,0),new THREE.Vector3(X2(0),RAD,0),MAT.line);seg(new THREE.Vector3(X2(0),0,-RAD),new THREE.Vector3(X2(0),0,RAD),MAT.line);
+  const dg=new THREE.SphereGeometry(.055,14,10),dl=new THREE.SphereGeometry(.085,16,12);dg.userData.keep=dl.userData.keep=true;
+  const A=[],Bp=[];
+  for(const r of fd.rows){
+    const x=X2(r.i);
+    if(!r.bad){const c=Math.cos(r.th),s=Math.sin(r.th);
+      for(const sg of [1,-1]){const d=new THREE.Mesh(dg,MAT.c2b);d.position.set(x,RAD*c,sg*RAD*s);d.userData.r=r;G2.add(d);dots.push(d)}
+      A.push(x,RAD*c,RAD*s);Bp.push(x,RAD*c,-RAD*s)}
+    else if(r.eps!=null){const d=new THREE.Mesh(dl,MAT.c1b);d.position.set(x,RAD*r.eps/Math.sqrt(r.p),0);d.userData.r=r;G2.add(d);dots.push(d)}
+  }
+  const mk=arr=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const l=new THREE.Line(g,MAT.c2l);G2.add(l);return l};
+  brA=mk(A);brB=mk(Bp);
+  const box=$('#tags2');box.textContent='';tags2=[];
+  const add=(t,p,cls)=>{const e=document.createElement('span');e.className=cls||'';e.textContent=t;box.appendChild(e);tags2.push({el:e,v:new THREE.Vector3(...p)})};
+  [0,24,45,61,94,124,153,167].forEach(i=>add(`p = ${P1K[i]}`,[X2(i),-RAD-.55,0],'pl'));
+  add('1',[X2(0)-.25,RAD+.3,0]);add('−1',[X2(0)-.25,-RAD-.3,0]);add('i',[X2(0)-.2,0,RAD+.35]);add('−i',[X2(0)-.2,0,-RAD-.35]);
+  add('Re',[X2(0)-.9,RAD*.55,0],'rh');add('Im',[X2(0)-.9,0,RAD*.75],'rh');
+  const lg=fd.rows.find(r=>r.bad&&r.eps!=null&&r.p>2);
+  if(lg)add('legs: ε/√p on the real axis',[X2(lg.i),RAD*lg.eps/Math.sqrt(lg.p)+(lg.eps>0?.5:-.5),0],'lg');
+  add('α/√p',[X2(30),RAD*1.25,RAD*.55],'c2t');add('ᾱ/√p',[X2(30),RAD*1.25,-RAD*.95],'c2t');
+  setN(N2);
+}
+function setN(n){
+  N2=n;$('#upto').value=String(n);$('#uptoV').textContent=String(n);
+  dots.forEach(d=>d.visible=d.userData.r.p<=n);
+  if(brA&&FD){const k=FD.good.filter(r=>r.p<=n).length;brA.geometry.setDrawRange(0,k);brB.geometry.setDrawRange(0,k)}
+  drawST();
+}
+function placeTags2(){const w=$('#stage2').clientWidth,h=$('#stage2').clientHeight;pv=pv||new THREE.Vector3();
+  for(const t of tags2){pv.copy(t.v).project(cam2);if(pv.z>1||pv.z<-1){t.el.style.display='none';continue}t.el.style.display='';
+    t.el.style.transform=`translate(${((pv.x+1)/2*w).toFixed(1)}px,${((1-pv.y)/2*h).toFixed(1)}px) translate(-50%,-50%)`}}
+$('#upto').addEventListener('input',e=>{if(playT){cancelAnimationFrame(playT);playT=null;$('#play').textContent='Play'}setN(+e.target.value)});
+$('#play').addEventListener('click',()=>{
+  if(playT){cancelAnimationFrame(playT);playT=null;$('#play').textContent='Play';return}
+  if(RM){setN(997);return}
+  const t0=performance.now();$('#play').textContent='Pause';
+  const step=now=>{const k=Math.min(1,(now-t0)/9000),i=Math.round(k*(P1K.length-1));setN(P1K[i]);if(k<1)playT=requestAnimationFrame(step);else{playT=null;$('#play').textContent='Play'}};
+  playT=requestAnimationFrame(step)});
+new ResizeObserver(()=>drawST()).observe($('#stwrap'));
+
+inA.value=PRE[0][0];inB.value=PRE[0][1];
+run(PRE[0][0],PRE[0][1]);
+init3d();
+}
+</script>
+</body>
+</html>

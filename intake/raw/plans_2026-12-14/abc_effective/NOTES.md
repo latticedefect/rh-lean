@@ -72,9 +72,9 @@ and the cutoff of their search.
 - `optimum δ` is the least multiplier for abc, not for the Frey inequality: `16 C⁶` loses against `16 (ABC)²`, so a
   smaller Szpiro constant than `16 · optimum(δ)⁶` may hold; it is not claimed and not ruled out.
 
-## Computing the constant (session scratchpad, not in the tree)
+## Computing the constant
 
-A scratch file (`CutoffOne.lean` in the session scratchpad, compiled with `lake env lean`, standard axioms) proves
+`CutoffOne.lean` in this folder (output `CutoffOne.out`; until 2026-12-17 only in a session scratchpad) proves
 `cutoff 1 = 3 ^ 2 ^ 2 ^ (3 · 2 ^ 9600000)` and, for the `(6 + ε)` form at `ε = 1`,
 `cutoff (1/6) = 3 ^ 2 ^ 2 ^ (3 · 2 ^ 25600000)`; `#eval` checked the algorithm's first exponent
 `(64000 (q + 2p) + p − 1)/p` = 192000 at `p = q = 1` and 512000 at `p = 1, q = 6`.
@@ -91,3 +91,7 @@ same formula; it is primitive recursive but cannot be run. The least multiplier 
 - No smaller explicit constant: their proof gives only `cutoff δ`. The optimum is defined and computable in principle,
   but its value was not computed and no bound on it below `cutoff δ` is known here.
 - The conductor version of Szpiro (minimal model, `N_E` in place of `rad(ABC)`) is not stated.
+
+In the tree since 2026-12-17: `Vendor.Whole.Dec14.AbcEffective.CutoffSixth` has `threshold_e`, `eta_sixth`, `ceil_eighth`
+and `cutoff_sixth` (`cutoff (1/6) = 3 ^ 2 ^ 2 ^ (3 · 2 ^ 25600000)`), on the standard axioms (`axiomsCutoffSixth.out`;
+`threshold_e` on `propext` alone). `scratch/digits.py` computes the digit counts quoted above.

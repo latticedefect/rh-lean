@@ -14,13 +14,13 @@ Quot.sound]` (eight use fewer), no `sorry`, no `native_decide`. Not yet in `Vend
 
 * Reader H of the thesis dig, `intake/raw/plans_2026-12-14/thesis_dig/LOOKED_AT.md` lines 113–125 (items 1–4 and 7).
 * The reader's Sage scripts (session scratchpad, outside the repository, not copied):
-  `dig2/ladder/niemeier_mass.sage` (mass formula l.5–11, the Niemeier table with `|G|` and `h` l.21–46, `|Co₀|`
+  `../thesis_dig/scratch/ladder/niemeier_mass.sage` (mass formula l.5–11, the Niemeier table with `|G|` and `h` l.21–46, `|Co₀|`
   l.47–48, sum of `1/|Aut|` and the averages l.54–62, the Leech row, reciprocity and `v_L` l.74–87, the gaps and
   Leech counts l.89–106, the 240 bridge and `Θ_BW` l.125–133), `gaps24.sage` (the 24 `T₂` eigenvalues l.3–11, the
   mass primes l.13),
   `extra.sage`, `gaps32.sage`, `anisotropy_ladder.sage` (rank 32 and anisotropy; not used here).
 * Dummigan–Fretwell, arXiv:2003.08703v2, §3 "Even unimodular 24-dimensional quadratic forms over Q", the table of
-  `λᵢ(T₂)` with their Arthur parameters (the downloaded `dl/cl2003.txt`, lines 386–432). The eigenvalues are
+  `λᵢ(T₂)` with their Arthur parameters (the downloaded `../thesis_dig/scratch/ladder/dl/cl2003.txt`, lines 386–432). The eigenvalues are
   Nebe–Venkov's; the parameters Chenevier–Lannes' (*Automorphic forms and even unimodular lattices*, Ergebnisse).
 * The 240 bridge: the thesis, Ch 14 Thm 14.8.1, l.959–974, as named in the brief. The thesis repository
   (`new-physics/thesis_final`) is not on this machine, so its text was not read; the identity is proved from Mathlib.

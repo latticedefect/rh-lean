@@ -377,3 +377,5 @@ hypotheses that mention them follow the `letI`.
 
 **Not wired:** `RH.FLTLaws.heckeIncidence_forget_vendored`. It is over arbitrary subgroups `U' ≤ U`, with no order, so
 `finite_classSet` does not apply to it.
+
+`gen_older.py` (from a session scratchpad, 2026-12-17) generated `Vendor/Whole/Dec15/CdData/OlderDoors.lean`.

@@ -53,9 +53,9 @@ Measured in `2026-12-14_paired_rows`:
 (lsernau/grh-lean @ `72fead1`, `grh-compact/`; Anthropic's rewrite of Alpöge's proof).
 - **Size and checks:** 796 files, about 76,000 lines, standard axioms, Comparator-checked. It is pinned to Lean v4.35.0
   and Mathlib `56a0058`.
-- **Where a copy is:** a full checkout sits in another session's scratchpad
-  (`/private/tmp/claude-501/s/793593296101/scratchpad/src_grh/grh-lean/grh-compact`), not in this repository.
-  `upstream/` here holds 2 of its files, and `Ports/GrhCompact` holds 503 of its 573 `Lib` modules, ported to our pin.
+- **Where a copy is:** the whole proof is ported at `Ports/GrhCompact` (795 modules, PR #34). The upstream is
+  lsernau/grh-lean @ 72fead1; the full checkout that was read sat in a session scratchpad
+  (`/private/tmp/claude-501/s/793593296101/scratchpad/src_grh/`).
 
 **Its main inequality (⋆)** (`src/New/Main.lean`) bounds the weighted count of non-split primes `≡ 1 mod N₀` "by size
 against divisibility" (Bombieri's method), at `x^{−1/2+O(ε)}`. It combines three parts:

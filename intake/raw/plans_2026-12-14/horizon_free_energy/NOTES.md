@@ -27,7 +27,7 @@ Numerical receipt: `compute/receipts/2026-12-14_horizon_free_energy/` (script
 - The thesis's Lean `lean/Framework/Substrate/HagedornGibbsBias.lean`: `hp_mode_factor_in_horizon_variable` (l.334),
   `hp_hopping_is_inverse_temperature`, `hp_flip_cost_in_dimension`, `wilson_temporal_transfer_is_horizon_equation`,
   `wilson_transfer_invariant_form`: polynomial identities at `q = 2`.
-- The two readers' Sage checks, `dig2/blackholes/checks.py` §2 (off-shell free energy), §4 (AdS radii and Frobenius pair,
+- The two readers' Sage checks, `../thesis_dig/scratch/blackholes/checks.py` §2 (off-shell free energy), §4 (AdS radii and Frobenius pair,
   `d − 1 = coth η`) and `checks2.py` (Myers–Perry). They are not receipts; their claims are re-checked in the receipt.
 - Cited, used as definitions: the AdS–Schwarzschild temperature (Hawking–Page 1983, Witten 1998, via `RH.HorizonHecke`);
   the Castro–Maloney–Strominger temperatures (via `RH.KerrCFT`); the five-dimensional Myers–Perry horizon function

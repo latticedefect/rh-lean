@@ -1,7 +1,7 @@
 # ArithmeticBound, subtree B: the high side and how the prime excess enters
 
 Source: openai/math @ 0a7d702b, read-only copy at
-`/private/tmp/claude-501/s/713670678081/scratchpad/oai_fetch/math/lean/OAI/NumberTheory/`. Paths below are relative to
+(a session scratchpad; refetch from openai/math @ 0a7d702b) `/private/tmp/claude-501/s/713670678081/scratchpad/oai_fetch/math/lean/OAI/NumberTheory/`. Paths below are relative to
 `ExtendedRiemannHypothesis/` unless they start with `Transcendence/`. Our join files are in this folder's parent
 (`CountJoin.lean`, `LevelJoin.lean`, `GmJoin.lean`).
 

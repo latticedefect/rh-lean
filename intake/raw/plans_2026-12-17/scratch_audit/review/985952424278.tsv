@@ -1,0 +1,34 @@
+item	kind	what it is	verdict	repo path or target	basis
+backlog.before.tsv	staged shared file	copy of dag/backlog.tsv before unit 65 (977 rows)	staging	dag/backlog.tsv	rows not in the current backlog are earlier states of rows updated since
+backlog.head.tsv	staged shared file	copy of dag/backlog.tsv at HEAD (973 rows)	staging	dag/backlog.tsv	same
+build2.log	build log	lake build (12553 jobs, success) ending in TwoSheets axiom lines	staging	-	no result beyond success
+gen_unit64_copy.py	tool copy	copy of 882523829114/scratchpad/gen_unit64.py made at 18:47Z, redirected to write unit64.spec.restored.json; the state before the descent files were split off to unit 67	superseded	882523829114/scratchpad/gen_unit64.py (NEEDED there)	diff: an earlier state of the same generator (Designs appended, no spans cut, no review key)
+s66_blueprint_src_content.tex	staged shared file	staged blueprint/src/content.tex for unit 66 (15:10)	staging	blueprint/src/content.tex	every line is in the current file
+s66_dag_nodes.yaml	staged shared file	staged dag/nodes.yaml (4.1 MB) for unit 66 (15:10)	staging	dag/nodes.yaml	yes, a staging copy: all of its 5144-5145 ids are in the current registry (5666 ids)
+s66_dag_STATE.md	staged shared file	staged dag/STATE.md for unit 66 (15:10)	staging	dag/STATE.md	the 12-15 differing lines are earlier wordings of section 1 corrected in place
+s66_dag_transfer.yaml	staged shared file	staged dag/transfer.yaml (5.9 MB) for unit 66 (15:10)	staging	dag/transfer.yaml	all of its keys are in the current ledger
+s66_Solutions.lean	staged shared file	staged root file Solutions.lean for unit 66 (15:10)	staging	Solutions.lean	all 5140 imports are in the current root (0 missing)
+s66_Theorems.lean	staged shared file	staged root file Theorems.lean for unit 66 (15:10)	staging	Theorems.lean	all 5145 imports are in the current root (0 missing)
+s66_Vendor.lean	staged shared file	staged root file Vendor.lean for unit 66 (15:10)	staging	Vendor.lean	all 3464 imports are in the current root (0 missing)
+sample.txt	diagnostic	591 MB macOS sample profile of a lean process (pid 29053, 2026-12-13 14:10), taken to see where the tie-out elaboration spent its time	staging	-	a profile with no result to keep; the largest file in the three scratchpads
+stage_blueprint_src_content.tex	staged shared file	staged blueprint/src/content.tex for unit 65 (15:02)	staging	blueprint/src/content.tex	every line is in the current file
+stage_dag_backlog.tsv	staged shared file	staged dag/backlog.tsv for unit 65 (976 rows)	staging	dag/backlog.tsv	rows not in the current backlog are earlier states of rows updated since
+stage_dag_nodes.yaml	staged shared file	staged dag/nodes.yaml (4.1 MB) for unit 65 (15:02)	staging	dag/nodes.yaml	yes, a staging copy: all of its 5144-5145 ids are in the current registry (5666 ids)
+stage_dag_STATE.md	staged shared file	staged dag/STATE.md for unit 65 (15:02)	staging	dag/STATE.md	the 12-15 differing lines are earlier wordings of section 1 corrected in place
+stage_dag_transfer.yaml	staged shared file	staged dag/transfer.yaml (5.9 MB) for unit 65 (15:02)	staging	dag/transfer.yaml	all of its keys are in the current ledger
+stage_Solutions.lean	staged shared file	staged root file Solutions.lean for unit 65 (15:02)	staging	Solutions.lean	all 5139 imports are in the current root (0 missing)
+stage_Theorems.lean	staged shared file	staged root file Theorems.lean for unit 65 (15:02)	staging	Theorems.lean	all 5144 imports are in the current root (0 missing)
+stage_Vendor.lean	staged shared file	staged root file Vendor.lean for unit 65 (15:02)	staging	Vendor.lean	all 3405 imports are in the current root (0 missing)
+STATE.head.md	staged shared file	copy of dag/STATE.md at HEAD (2026-12-13 14:05)	staging	dag/STATE.md	the 16 lines not in the current STATE.md are earlier wordings of section 1 corrected in place (widen_core_ge_three OPEN, GRH root OPEN, tie-out trial counts)
+tie/	work folder	mods.txt (556 Theorems modules with an iff or a door, from dag/routes.jsonl), vacuous.txt (129 VACUOUS doors, from dag/ROUTES.md), build.log (lake build of those modules, success)	staging	intake/raw/plans_2026-12-13/rh_tie_out/ (built_modules.txt, TIE_OUT.md)	lists derived from generated files (all 556 modules exist) and a build log; the tie-out itself is in rh_tie_out/ and units 65-66
+u65.idx	git index	private git index used to commit unit 65/66 apart from the shared index	staging	-	git index file (version 2, ~60k entries)
+u65build.log	build log	LEAN_NUM_THREADS=4 lake build of the unit-65 modules (13113 jobs, 25 min, success)	staging	-	no result beyond success
+u65mods.txt	list	the 279 Theorems.Thm_RH_TieOut_* modules of unit 65	staging	Theorems/Thm_RH_TieOut_*.lean	all 279 exist
+u65paths.txt	list	the 580 paths unit 65 wrote	staging	Solutions/, Theorems/	all 580 exist
+u66a.idx	git index	private git index used to commit unit 65/66 apart from the shared index	staging	-	git index file (version 2, ~60k entries)
+u66b.idx	git index	private git index used to commit unit 65/66 apart from the shared index	staging	-	git index file (version 2, ~60k entries)
+unit64.spec.restored.json	staged spec	unit-64 spec as generated at 18:47Z: 150 files including the 80 grh_port/src files and the descent	superseded	scripts/pipeline/units/unit64.spec.json, unit67.spec.json; Ports/GrhCompact	its 80 grh_port files are now Ports/GrhCompact, the rest are in units 64 and 67
+unit65_freeze.log	pipeline log	file_unit.py log of unit 65 (freeze): helpers, 279 nodes, 279 solutions	staging	Theorems/Thm_RH_TieOut_*.lean, Solutions/	pipeline log; unit committed
+unit65_stage.log	pipeline log	file_unit.py log of unit 65 (stage): helpers, 279 nodes, 279 solutions	staging	Theorems/Thm_RH_TieOut_*.lean, Solutions/	pipeline log; unit committed
+unit65_stage2.log	pipeline log	file_unit.py log of unit 65 (stage2): helpers, 279 nodes, 279 solutions	staging	Theorems/Thm_RH_TieOut_*.lean, Solutions/	pipeline log; unit committed
+unit65_stage3.log	pipeline log	file_unit.py log of unit 65 (stage3): helpers, 279 nodes, 279 solutions	staging	Theorems/Thm_RH_TieOut_*.lean, Solutions/	pipeline log; unit committed

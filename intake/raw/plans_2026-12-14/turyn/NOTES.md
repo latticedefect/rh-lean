@@ -180,3 +180,5 @@ statement, and the Leech lattice of that port is three E8s glued by Turyn.
 - `Vendor/Whole/Dec14/Turyn/Turyn.lean` (new)
 - `intake/raw/plans_2026-12-14/turyn/Axioms.lean`, `axioms.out`, `NOTES.md` (new)
 - `compute/sage/turyn/turyn.py` (new); `compute/receipts/2026-12-14_turyn/RUN.md`, `RESULTS.md`, `log.txt` (new)
+
+From a session scratchpad, 2026-12-17: `certs2.py` and `certs3.py` generated the certificates of this folder.

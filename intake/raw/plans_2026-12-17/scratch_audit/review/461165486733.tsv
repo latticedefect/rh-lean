@@ -1,0 +1,69 @@
+item	kind	what it is	verdict	repo path or target	basis
+.out	compile output	lean --help text from a call with no file name	staging	-	no result
+av.out	compile output	compile of AngleValuation: one linter warning	staging	Vendor/Whole/Dec13/PhaseIndependence/AngleValuation.lean	no result
+build_full.log	build log	compile of the phase_independence closure (PrimeDimensions, GeometricClock, CrossThread, GoldenResidue, GluedGenus, Rank16Defs, ... in scratch) with #print axioms of 93 theorems	staging	Vendor/Whole/Dec13/PhaseIndependence/	exits and axiom lines only; 93 of 93 names in the tree
+build_full2.log	build log	compile of the phase_independence closure (PrimeDimensions, GeometricClock, CrossThread, GoldenResidue, GluedGenus, Rank16Defs, ... in scratch) with #print axioms of 93 theorems	staging	Vendor/Whole/Dec13/PhaseIndependence/	exits and axiom lines only; 93 of 93 names in the tree
+build_full3.log	build log	compile of the phase_independence closure (PrimeDimensions, GeometricClock, CrossThread, GoldenResidue, GluedGenus, Rank16Defs, ... in scratch) with #print axioms of 112 theorems	staging	Vendor/Whole/Dec13/PhaseIndependence/	exits and axiom lines only; 112 of 112 names in the tree
+c_Congruence691.log	compile log	compile of Congruence691 with #print axioms of 5 theorems	staging	Vendor/Dec12/Congruence691.lean	5 of 5 names in the tree
+c_Cyclotomic16.log	compile log	compile of Cyclotomic16, empty	staging	Vendor/Dec13/Cyclotomic16.lean	0 bytes
+c_E8Holonomy.log	compile log	compile of E8Holonomy with #print axioms of 8 theorems	staging	Vendor/Dec12/E8Holonomy.lean	8 of 8 names in the tree
+c_Rank16Count.log	compile log	compile of Rank16Count with #print axioms of 5 theorems	staging	Vendor/Dec12/Rank16Count.lean	5 of 5 names in the tree
+c_Rank16Holonomy.log	compile log	compile of Rank16Holonomy, empty	staging	Vendor/Dec13/Rank16Holonomy.lean	0 bytes
+c_Rank16MassGap.log	compile log	compile of Rank16MassGap, empty	staging	Vendor/Whole/Dec13/Rank16Holonomy/Rank16MassGap.lean	0 bytes
+c_Rank16Reduction.log	compile log	compile of Rank16Reduction, empty	staging	Vendor/Dec13/Rank16Reduction.lean	0 bytes
+commit2/	commit staging	private git index, commit message, staged copies of shared files (STATE.md, Vendor.lean, backlog.tsv, intake_graph.jsonl, intake_modules.tsv where present), new intake-graph rows and mine.py, the script that edits them, for the commit: five phase_independence modules moved raw into Vendor/Whole/Dec13/PhaseIndependence	staging	-	commit 9e3239485 is in git history
+commit3/	commit staging	private git index, commit message, staged copies of shared files (STATE.md, Vendor.lean, backlog.tsv, intake_graph.jsonl, intake_modules.tsv where present), new intake-graph rows and mine.py, the script that edits them, for the commit: ShtukaWire moved raw into the tree	staging	-	commit 047ede45a is in git history
+commit4/	commit staging	private git index, commit message, staged copies of shared files (STATE.md, Vendor.lean, backlog.tsv, intake_graph.jsonl, intake_modules.tsv where present), new intake-graph rows and mine.py, the script that edits them, for the commit: OAIStatements and PhaseIndependence retired from intake (filed by unit 64)	staging	-	commit 8d33ab18f is in git history
+commit5/	commit staging	private git index and commit message, for the commit: the three Lean quick tests leave phase_independence/scratch/	staging	-	commit 41bff9b05 is in git history
+commit6/	commit staging	private git index and commit message, for the commit: dag/viewer regenerated	staging	-	commit 6b58b6b32 is in git history
+cs_build.log	build log	Build completed successfully (4449 jobs)	staging	-	one line
+ct.out	compile output	empty output of a check run (12:22)	staging	-	0 bytes
+dec13/	script drafts	head.py and tail.py (the two halves of scripts/dec13view.py while it was written), graph_mods.txt and graph.log (intake_graph regeneration over 103 modules), prlog.txt (commit 26f248b27)	superseded	scripts/dec13view.py; dag/viewer/dec13.html	every line of head.py is in the script; the 27 lines of tail.py not in it are earlier versions of picture-drawing lines (positions, captions); the rest is logs
+delta_intake.log	compile output	empty output of an intake compile of DeltaAngles	staging	-	0 bytes
+GG.ilean	build artefact	.ilean of GluedGenus compiled into the scratchpad to measure its peak memory (2026-12-13 13:53)	staging	Vendor/Dec12/GluedGenus.lean	compiled artefact; the peak (about 10.3 GB) is recorded in CLAUDE.md
+GG.olean	build artefact	.olean of GluedGenus compiled into the scratchpad to measure its peak memory (2026-12-13 13:53)	staging	Vendor/Dec12/GluedGenus.lean	compiled artefact; the peak (about 10.3 GB) is recorded in CLAUDE.md
+gg.out	compile log	#print axioms of 20 RH.GluedGenus theorems (bernoulli_*_eq, siegelMass_eight/sixteen, mass_rank8, ...)	staging	Vendor/Dec12/GluedGenus.lean	axiom lines only; 20 of 20 names in the tree
+GluedGenus.out	compile log	#print axioms of 20 RH.GluedGenus theorems (bernoulli_*_eq, siegelMass_eight/sixteen, mass_rank8, ...)	staging	Vendor/Dec12/GluedGenus.lean	axiom lines only; 20 of 20 names in the tree
+gr.out	compile log	compile of GoldenResidue with #print axioms of 107 theorems	staging	Vendor/Whole/Nov08/GoldenResidue.lean	axiom lines only; 107 of 107 names in the tree
+hyp_scan.txt	scan output	scan of dag/intake_graph.jsonl hypotheses and conclusions by pattern (linear independence, irrational, transcendence, golden, arccos, angle over pi, log ratios, density, roots of unity, exp i)	superseded	intake/raw/plans_2026-12-13/phase_independence/CONNECTIONS.md (How the search was done)	its hits (never_aligned, log_three_div_log_two_irrational, GoldenResidue, ...) and the patterns are written there; the table is regenerable
+ib2.log	compile output	empty output of an intake build	staging	-	0 bytes
+ib_AngleValuation.log	compile output	intake build of AngleValuation, empty	staging	Vendor/Whole/Dec13/PhaseIndependence/ or Vendor/Whole/Nov21/	0 bytes
+ib_CrossThread.log	compile output	intake build of CrossThread, empty	staging	Vendor/Whole/Dec13/PhaseIndependence/ or Vendor/Whole/Nov21/	0 bytes
+ib_DeltaAngles.log	compile output	intake build of DeltaAngles, empty	staging	Vendor/Whole/Dec13/PhaseIndependence/ or Vendor/Whole/Nov21/	0 bytes
+ib_GeometricClock.log	compile output	intake build of GeometricClock, empty	staging	Vendor/Whole/Dec13/PhaseIndependence/ or Vendor/Whole/Nov21/	0 bytes
+ib_GoldenResidue.log	compile log	compile of GoldenResidue with #print axioms of 107 theorems	staging	Vendor/Whole/Nov08/GoldenResidue.lean	axiom lines only; 107 of 107 names in the tree
+ib_GoldenWick.log	compile output	intake build of GoldenWick, empty	staging	Vendor/Whole/Dec13/PhaseIndependence/ or Vendor/Whole/Nov21/	0 bytes
+ib_PhaseJoins.log	compile output	intake build of PhaseJoins, empty	staging	Vendor/Whole/Dec13/PhaseIndependence/ or Vendor/Whole/Nov21/	0 bytes
+ib_PrimeDimensions.log	compile output	intake build of PrimeDimensions, empty	staging	Vendor/Whole/Dec13/PhaseIndependence/ or Vendor/Whole/Nov21/	0 bytes
+ib_PrimeTouch.log	compile output	intake build of PrimeTouch, empty	staging	Vendor/Whole/Dec13/PhaseIndependence/ or Vendor/Whole/Nov21/	0 bytes
+idx_kerr	git index	private git index for a commit	staging	-	git index file
+ig_before2.jsonl	staged shared file	copy of dag/intake_graph.jsonl before a regeneration	staging	dag/intake_graph.jsonl	snapshot of a generated file
+intake_build.log	build log	per-module status of the phase_independence intake build (built / up to date, times)	staging	-	status lines only
+intake_graph.before.jsonl	staged shared file	copy of dag/intake_graph.jsonl before a regeneration	staging	dag/intake_graph.jsonl	snapshot of a generated file
+lake_quick.log	build log	lake build (8735 jobs, success)	staging	-	no result beyond success
+lb.log	build log	lake build of the moved module CrossThread (Nov21 moves) (success)	staging	Vendor/Whole/Dec13/PhaseIndependence/, Vendor/Whole/Nov21/	build log of a committed move
+lb_AngleValuation.log	build log	lake build of the moved module AngleValuation (success)	staging	Vendor/Whole/Dec13/PhaseIndependence/, Vendor/Whole/Nov21/	build log of a committed move
+lb_DeltaAngles.log	build log	lake build of the moved module DeltaAngles (success)	staging	Vendor/Whole/Dec13/PhaseIndependence/, Vendor/Whole/Nov21/	build log of a committed move
+lb_GoldenWick.log	build log	lake build of the moved module GoldenWick (success)	staging	Vendor/Whole/Dec13/PhaseIndependence/, Vendor/Whole/Nov21/	build log of a committed move
+lb_PhaseJoins.log	build log	lake build of the moved module PhaseJoins (success)	staging	Vendor/Whole/Dec13/PhaseIndependence/, Vendor/Whole/Nov21/	build log of a committed move
+lb_PrimeTouch.log	build log	lake build of the moved module PrimeTouch (success)	staging	Vendor/Whole/Dec13/PhaseIndependence/, Vendor/Whole/Nov21/	build log of a committed move
+lb_ShtukaWire.log	build log	lake build of the moved module ShtukaWire (success)	staging	Vendor/Whole/Dec13/PhaseIndependence/, Vendor/Whole/Nov21/	build log of a committed move
+mine.txt	commit staging	file list of commit bd77c734b (Nov21 moves)	staging	-	commit landed
+move/	move plan	plan.py and plan.json: the move of 11 intake modules (PrimeTouch ... ShtukaWire, KerrOfRH, Rank16MassGap, CompareKerr, ShtukaFamily, ShtukaRungs) into Vendor/Whole with their import rewrites and unit-64 node candidates	staging	Vendor/Whole/Dec13/, Vendor/Whole/Nov20/KerrOfRH/	a one-off plan, executed: all 11 destinations exist
+msg.txt	commit message	message of commit bd77c734b (PrimeDimensions, CrossThread, GeometricClock moved raw into the tree)	staging	-	commit landed
+myindex	git index	private git index written at 14:25 with mine.txt and msg.txt (commit bd77c734b)	staging	-	git index file
+oai/	outside copy	four openai/math lean/ComparatorChallenges files, statements with sorry (ComplexLogarithms, AlgebraicIndependenceEPi, Schanuel, CurvePeriodApproximation; two are Formal Conjectures files, Apache-2.0, modified)	outside-copy	Vendor/Dec13/OAIStatements.lean restates the first three; intake/raw/plans_2026-12-13/phase_independence/NOTES.md lists them with sha256	fetched by gh api 2026-12-13 (d5d1b3b1); not ours: verbatim (sha256 of three match NOTES.md: 833b5198, 55b65695, 8c13d781); CurvePeriodApproximation (62fc4b79) is cited at NOTES.md:312 without a hash; the files themselves are not in the repo
+oai_cl.log	compile output	empty output of compiling the OpenAI port module Comparison/CriticalLine	staging	-	0 bytes
+oai_tree.txt	outside listing	recursive path list of openai/math (55,087 paths)	outside-copy	-	an index of their repository, regenerable with gh
+pr_branch	PR staging	branch name sync/main-20261213-1548	staging	-	PR bookkeeping
+pr_url	PR staging	URL of PR #19	staging	-	PR bookkeeping
+Rank16Defs.out	compile output	output of compiling Rank16Defs, empty	staging	Vendor/Dec13/Rank16Defs.lean	0 bytes
+ShtukaWire_old.lean	Lean draft	earlier ShtukaWire (305 lines, 23 declarations, bare intake imports) with the Delta phase theorems inside it	superseded	Vendor/Whole/Dec13/PhaseIndependence/ShtukaWire.lean and DeltaAngles.lean	its six declarations absent from the tree ShtukaWire (LehmerTau, delta_touch_of_deligne, delta_phases_of_deligne_lehmer, delta_phases_algebraic, not_dvd_tau_sq, tau_sq_le_of_deligne) are in DeltaAngles.lean with the same statements (DeligneBound written out); nothing dropped
+STATE.before.md	staged shared file	copy of dag/STATE.md (2026-12-13 13:48)	staging	dag/STATE.md	its 14 differing lines are earlier wordings corrected in place
+Vendor.before.lean	staged shared file	copy of Vendor.lean (14:23)	staging	Vendor.lean	every import in it is in the current Vendor.lean
+Vendor.lean.before	staged shared file	copy of Vendor.lean (15:37)	staging	Vendor.lean	every import in it is in the current Vendor.lean
+Vendor.lean.before2	staged shared file	copy of Vendor.lean (16:30)	staging	Vendor.lean	every import in it is in the current Vendor.lean
+Vendor.lean.before3	staged shared file	copy of Vendor.lean (16:42)	staging	Vendor.lean	every import in it is in the current Vendor.lean
+Vendor.lean.head	staged shared file	copy of Vendor.lean (15:38)	staging	Vendor.lean	every import in it is in the current Vendor.lean
+Vendor.lean.staged	staged shared file	copy of Vendor.lean (15:38)	staging	Vendor.lean	every import in it is in the current Vendor.lean
+ymgap/	Lean	BisectorWick.lean (15 declarations: qN, mN, tanh_half_gap, wick_complement, case_two/three/five, dvd_four_iff) and GoldenDescent.lean (13: rap_up, golden_descent, tree_transfer_gap, ...)	in-repo	intake/raw/ym_gap_wick_2026-12-14/YMGap/BisectorWick.lean, GoldenDescent.lean	both byte-identical

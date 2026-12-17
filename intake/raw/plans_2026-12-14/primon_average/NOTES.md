@@ -19,9 +19,9 @@ No receipt was written, on Tom's instruction for this module. Everything below m
   `⟨log L_k(s)⟩ = Σ_p ((p − 1)/2) log(1 − p^{−(2s+1)})`, (89)–(91)), §B2 lines 245–286 (HY's (91) read at `p = 2` as
   `⟨log(1 − cr + r²)⟩ = −((p − 1)/2) log(1 − r²/p)`, the framework's mode sum being HY's ensemble direction).
 * The reader's numerical checks, in the session scratch (not in the tree):
-  `dig2/blackholes/checks.py` §3a lines 57–63 (the two closed forms and the jumps of their derivatives at `1/√q`,
+  `../thesis_dig/scratch/blackholes/checks.py` §3a lines 57–63 (the two closed forms and the jumps of their derivatives at `1/√q`,
   symbolic), §3 lines 64–73 (quadrature of `A` against the inside form at `q = 2, 3, 7, 11`, `ρ = 0.2, 0.5, 0.9`);
-  `dig2/blackholes/checks2.py` lines 4–10 (quadrature against the outside form, including `ρ = 1` at `q = 2`). Re-run
+  `../thesis_dig/scratch/blackholes/checks2.py` lines 4–10 (quadrature against the outside form, including `ρ = 1` at `q = 2`). Re-run
   in this session (read only, no receipt): the inside form matches the quadrature to `~1e−17` inside `1/√q` and is above
   it at every point between `1/√q` and `1` (differences `−0.048` to `−6.07`); the outside form matches every quadrature
   point; the symbolic jumps of orders 0, 1, 2, 3 are `0, 0, 0, −8(q + 1)q^{5/2}/(q − 1)²`. The Lean proves the same

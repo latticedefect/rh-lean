@@ -1,0 +1,343 @@
+item	kind	what it is	verdict	repo path or target	basis
+ClashCheck.lean	lean	imports all 1,637 Vendor/FLT and Vendor/P2M modules together (name clash check before adding Vendor/P2M)	check	-	import-only check; clash.out: exit 0
+DoubleCoset_theirs.lean	lean	Mathlib DoubleCoset at grh-compact's pin	outside-copy	-	Mathlib at another pin, read for a rename
+EulerAdditionFormula.orig.lean	lean	pre-repair copy of a grh-compact file (upstream text)	outside-copy	Ports/GrhCompact/Lib/CM/LocalHeight/EulerAdditionFormula.lean	upstream lsernau/grh-lean text before the -- PORT: repair; the tree holds the repaired file, same declarations
+FinitePlaceDensity.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+FlatCharts.orig.lean	lean	pre-repair copy of a grh-compact file (upstream text)	outside-copy	Ports/GrhCompact/New/RealPlace/FlatCharts.lean	upstream lsernau/grh-lean text before the -- PORT: repair; the tree holds the repaired file, same declarations
+INDEX.md	markdown	staged copy of compute/INDEX.md	staging	compute/INDEX.md	blob is in the repo object store (a committed or staged version)
+Lift.both.lean	lean	LiftCharacters.lean with both their and our spelling at a repair site	superseded	Ports/GrhCompact/New/Seesaw/LiftCharacters.lean	repair draft; same 16 declarations, 2 lines differ from the tree file
+LiftCharacters.orig.lean	lean	pre-repair copy of a grh-compact file (upstream text)	outside-copy	Ports/GrhCompact/New/Seesaw/LiftCharacters.lean	upstream lsernau/grh-lean text before the -- PORT: repair; the tree holds the repaired file, same declarations
+Ribet.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+RibetFirstOrder.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+RootLemma.orig.lean	lean	pre-repair copy of a grh-compact file (upstream text)	outside-copy	Ports/GrhCompact/New/TwistedHecke/RootLemma.lean	upstream lsernau/grh-lean text before the -- PORT: repair; the tree holds the repaired file, same declarations
+RootLemma.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+Roots.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+RootsOfUnityPoints.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+Stick.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+ThinClasses.orig.lean	lean	pre-repair copy of a grh-compact file (upstream text)	outside-copy	Ports/GrhCompact/New/Filling/ThinClasses.lean	upstream lsernau/grh-lean text before the -- PORT: repair; the tree holds the repaired file, same declarations
+TrigBasic.their.lean	lean	Mathlib Analysis/SpecialFunctions/Trigonometric/Basic at grh-compact's pin	outside-copy	-	Mathlib at another pin, read for a rename
+VS_theirs.lean	lean	Mathlib ValuationSubring at grh-compact's pin	outside-copy	-	Mathlib at another pin, read for a rename
+Vendor.lean	lean	staged copy of Vendor.lean	staging	Vendor.lean	blob is in the repo object store (a committed or staged version)
+abc.idx	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+abc2.idx	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+abc_Main.lean	lean	OpenAI's OAI/NumberTheory/ABC/Main.lean	in-repo	Ports/OpenaiErh/OAI/NumberTheory/ABC/Main.lean	byte-identical
+abc_build.log	log	summary of a build pass of OpenAI's abc cone (430/508 ... 508/508)	staging	intake/raw/plans_2026-12-14/abc_port/NOTES.md	build summary; the abc cone builds whole (508/508)
+abc_cone_all.txt	text	module list of the abc cone (508)	in-repo	intake/raw/plans_2026-12-14/abc_port/cone_ABC_Main.txt	byte-identical
+abc_cone_new.txt	text	the abc cone modules not already in Ports/OpenaiErh	staging	intake/raw/plans_2026-12-14/abc_port/cone_ABC_Main.txt	regenerable list; all are now in Ports/OpenaiErh
+abc_msg.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+abc_new_files.txt	text	source paths (in oaimath/) of the new abc cone files	staging	Ports/OpenaiErh/	list; copied into the tree
+abc_new_rel.txt	text	the same paths relative to the port root	staging	Ports/OpenaiErh/	list
+abc_run2.log	log	summary of a build pass of OpenAI's abc cone (430/508 ... 508/508)	staging	intake/raw/plans_2026-12-14/abc_port/NOTES.md	build summary; the abc cone builds whole (508/508)
+abc_run3.log	log	summary of a build pass of OpenAI's abc cone (430/508 ... 508/508)	staging	intake/raw/plans_2026-12-14/abc_port/NOTES.md	build summary; the abc cone builds whole (508/508)
+abc_run4.log	log	summary of a build pass of OpenAI's abc cone (430/508 ... 508/508)	staging	intake/raw/plans_2026-12-14/abc_port/NOTES.md	build summary; the abc cone builds whole (508/508)
+abcerr/	folder	13 compile-error outputs of abc cone files during repair	staging	intake/raw/plans_2026-12-14/abc_port/NOTES.md	build logs; the 18 call-site repairs are in the tree, tagged -- PORT:
+addimp.py	python	adds `import <mod> -- PORT: <reason>` after a file's first import (port repairs)	NEEDED	intake/raw/plans_2026-12-14/grh_full_port/ (beside NOTES.md)	our own tool, not in the repo; it wrote -- PORT: import lines now in Ports/GrhCompact. Low value: each line is tagged in the tree
+addshim.py	python	adds `import Lib.PortShimNew -- PORT: <reason>` to a file (port repairs)	NEEDED	intake/raw/plans_2026-12-14/grh_full_port/ (beside NOTES.md)	our own tool, not in the repo; it wrote the shim imports now in Ports/GrhCompact. Low value: each line is tagged in the tree
+ap_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+b2_STATE.md	markdown	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b2_Vendor.lean	lean	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b2_backlog.tsv	tsv	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b2_intake_graph.jsonl	jsonl	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b2_intake_modules.tsv	tsv	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b4_STATE.md	markdown	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b4_Vendor.lean	lean	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b4_backlog.tsv	tsv	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b4_intake_graph.jsonl	jsonl	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b4_intake_modules.tsv	tsv	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b4_vendor_base.lean	lean	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b4_viewer.py	python	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b5_STATE.md	markdown	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b5_Vendor.lean	lean	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b5_backlog.tsv	tsv	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b5_intake_graph.jsonl	jsonl	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b5_intake_modules.tsv	tsv	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b5_vendor_base.lean	lean	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b6_STATE.md	markdown	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b6_Vendor.lean	lean	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b6_backlog.tsv	tsv	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b6_intake_graph.jsonl	jsonl	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b6_intake_modules.tsv	tsv	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b6_vendor_base.lean	lean	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+b_vendor_base.lean	lean	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+base2.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+base4.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+base5.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+base6.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+base_graph.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+base_state.md	markdown	base copy of dag/STATE.md	staging	dag/STATE.md	blob is in the repo object store (a committed or staged version)
+bb0.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+bb1.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+bb2.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+blob_STATE.md	markdown	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+blob_Vendor.lean	lean	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+blob_backlog.tsv	tsv	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+blob_intake_graph.jsonl	jsonl	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+blob_intake_modules.tsv	tsv	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+blob_vendor_body.txt	text	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	intermediate version, never committed; the committed shared file supersedes it
+blob_vendor_head.txt	text	staged copy (or piece) of a shared file for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+blobs/	folder	staged shared files and the script that wrote them (SpinCircle commit)	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	staged versions of shared files; commit on main
+blobs2/	folder	the same for the next commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	staged versions of shared files; commit on main
+br.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+br2.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+branch.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+build.log	log	log of the build_order.sh loop over the new Vendor/P2M modules (OK per module)	staging	Vendor/P2M/	build log, no failure
+build_order.sh	shell	builds the modules of order.txt one at a time	staging	-	build driver
+chk.sh	shell	compiles one GrhCompact file against the tree build	check	-	compile helper
+clash.out	output	timing of the ClashCheck compile (exit 0)	staging	-	timing only
+closure.py	python	import closure of a Prove2me theorem in intake/raw/prove2me_fetch, minus what Vendor/P2M and Vendor/FLT already hold	staging	scripts/pipeline/vendor_p2m.py	helper; its one result (the closure of Pic0.trace_pow_torsion_eq_of_pushforwardAlong, 2,112 files) is recorded in intake/raw/plans_2026-12-14/frey_stitch/NOTES.md
+commit.index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+commit2.index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+commit3.index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+commit4.index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+commit5.index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+commit6.index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+concl.txt	text	conclusion text of the Deuring door, cut from a signature	superseded	Vendor/Whole/Dec14/CdBalance/, Vendor/Whole/Dec15/CdData/	fragment for generating a door statement; the door is in the tree
+deu/	folder	drafts of the Frey integrality lemmas (frey_int, triple)	superseded	Vendor/Whole/Dec14/FreyStitch/Conductor.lean	all declarations in the tree
+deursig.txt	text	signature text of the Deuring door (FLT inputs as hypotheses)	superseded	Vendor/Whole/Dec14/CdBalance/, Vendor/Whole/Dec15/CdData/	fragment; the door is in the tree
+do_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+do_new.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+do_time.txt	text	timing of one lean or lake run	staging	-	timing only
+doors.json	json	the 7 generated *_of_definite door statements (class set finite by finite_classSet_of_isOrder)	superseded	Vendor/Whole/Dec15/CdData/ClassFiniteDoors.lean	all 7 theorems are in the module
+doorsig.txt	text	signature text of the level-one matching door	superseded	Vendor/Whole/Dec14/CdBalance/, Vendor/Whole/Dec15/CdData/	fragment; the door is in the tree
+edit_gl.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+edit_hl.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+edit_sr.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+famparts.txt	text	generated texts of the family doors (*_of_prime: cd_shift_jA/jB, CMFrob doors with hdef from the family theorem)	superseded	Vendor/Whole/Dec15/CdData/FamilyDoors.lean	the theorems are in the module
+fltbinders.txt	text	the FLT-input binder block of the Deuring door	superseded	Vendor/Whole/Dec14/CdBalance/, Vendor/Whole/Dec15/CdData/	fragment; the door is in the tree
+fr/	folder	drafts of FrobeniusTrace (fix, fix_dbg, m2)	superseded	Vendor/Whole/Dec14/FreyStitch/FrobeniusTrace.lean	all declarations in the tree
+g13_blob	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+g13_graph	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+g13_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+g13_msg	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+g13_new.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+g13_pr	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+g13_vendor	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+g2_blob	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+g2_graph	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+g2_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+g2_msg	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+g2_new.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+g2_pr	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+g2_vendor	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gc1_blob	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gc1_graph	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gc1_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+gc1_msg	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gc1_pr	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gc1_vendor	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gcd_blob	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gcd_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+gcd_msg	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gcd_pr	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gcv_blob	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gcv_graph	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gcv_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+gcv_msg	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gcv_pr	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gcv_vendor	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gen_older.py	python	generator of OlderDoors.lean: restates the 16 older Vendor doors without the Fintype (ClassSet) and hdef hypotheses	NEEDED	intake/raw/plans_2026-12-15/cd_data/ (beside NOTES.md)	our own tool, not in the repo; its output is Vendor/Whole/Dec15/CdData/OlderDoors.lean (16 theorems, standard axioms). Low value: the Lean is in the tree; the sibling generators of ClassFiniteDoors and FamilyDoors ran inline and were never saved
+gex_blob	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gex_graph	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gex_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+gex_msg	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gex_pr	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gf_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+gf_new.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+gga_backlog	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gga_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+gga_msg	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gga_pr	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gitignore_new	text	staged .gitignore	staging	.gitignore	byte-identical to .gitignore
+gld_blob	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gld_graph	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gld_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+gld_msg	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gld_pr	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gld_vendor	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gluing_row.txt	text	dag/backlog.tsv row for the gluing audit	staging	dag/backlog.tsv	row is in dag/backlog.tsv; the audit is intake/raw/plans_2026-12-15/gluing_audit/NOTES.md
+grhnew_run1.txt	text	summary of a build pass of grh-compact's New.Main cone (626/794 ... 795/795)	staging	intake/raw/plans_2026-12-14/grh_full_port/NOTES.md	build summary; the folder records the nine runs and the cone is in Ports/GrhCompact (795/795)
+grhnew_run2.txt	text	summary of a build pass of grh-compact's New.Main cone (626/794 ... 795/795)	staging	intake/raw/plans_2026-12-14/grh_full_port/NOTES.md	build summary; the folder records the nine runs and the cone is in Ports/GrhCompact (795/795)
+grhnew_run3.txt	text	summary of a build pass of grh-compact's New.Main cone (626/794 ... 795/795)	staging	intake/raw/plans_2026-12-14/grh_full_port/NOTES.md	build summary; the folder records the nine runs and the cone is in Ports/GrhCompact (795/795)
+grhnew_run4.txt	text	summary of a build pass of grh-compact's New.Main cone (626/794 ... 795/795)	staging	intake/raw/plans_2026-12-14/grh_full_port/NOTES.md	build summary; the folder records the nine runs and the cone is in Ports/GrhCompact (795/795)
+grhnew_run5.txt	text	summary of a build pass of grh-compact's New.Main cone (626/794 ... 795/795)	staging	intake/raw/plans_2026-12-14/grh_full_port/NOTES.md	build summary; the folder records the nine runs and the cone is in Ports/GrhCompact (795/795)
+grhnew_run6.txt	text	summary of a build pass of grh-compact's New.Main cone (626/794 ... 795/795)	staging	intake/raw/plans_2026-12-14/grh_full_port/NOTES.md	build summary; the folder records the nine runs and the cone is in Ports/GrhCompact (795/795)
+grhnew_run7.txt	text	summary of a build pass of grh-compact's New.Main cone (626/794 ... 795/795)	staging	intake/raw/plans_2026-12-14/grh_full_port/NOTES.md	build summary; the folder records the nine runs and the cone is in Ports/GrhCompact (795/795)
+grhnew_run8.txt	text	summary of a build pass of grh-compact's New.Main cone (626/794 ... 795/795)	staging	intake/raw/plans_2026-12-14/grh_full_port/NOTES.md	build summary; the folder records the nine runs and the cone is in Ports/GrhCompact (795/795)
+grhnew_run9.txt	text	summary of a build pass of grh-compact's New.Main cone (626/794 ... 795/795)	staging	intake/raw/plans_2026-12-14/grh_full_port/NOTES.md	build summary; the folder records the nine runs and the cone is in Ports/GrhCompact (795/795)
+groots_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+groots_msg	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+groots_pr	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gsh_blob	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gsh_graph	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gsh_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+gsh_msg	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gsh_pr	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gsh_vendor	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gss_blob	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gss_graph	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+gss_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+gss_msg	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gss_pr	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+gss_vendor	text	staged copy of a shared file (STATE.md blob, intake graph, Vendor.lean or backlog) for one commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+hasse_elliptic.out	output	#print axioms of the 28 WeilPos theorems of weil_positivity/HasseElliptic.lean	check	intake/raw/plans_2026-11-07/weil_positivity/MOVED_axioms.out	axioms output; the folder has its axioms file
+heblock.txt	text	the he hypothesis block (class set to supersingular places) of a door signature	superseded	Vendor/Whole/Dec15/CdData/	fragment; the door is in the tree
+hl_compile.log	log	timing of a compile	staging	-	timing only
+hur_names.txt	text	declaration names of the lattice_collab Hurwitz files	staging	Vendor/Whole/Nov08/LatticeCollab/	list read off tree files
+idx_al	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_comm	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_deuring	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_doors	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_fam	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_fin	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_frob	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_gl	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_hdef	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_he	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_hl	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_inst	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_moon	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_oct	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_ogg	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_older	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_rat	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_seam	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_sr	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_sr2	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+idx_stitch	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+ig_before.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+ig_doors.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+ig_fam.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+ig_fin.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+ig_he.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+ig_inst.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+ig_new.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+ig_oct.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+ig_older.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+in_tree.txt	text	intake Lean files already in the tree (move audit, 2026-12-16)	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	list for the move; the move is recorded
+intake_graph.before.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	intermediate version, never committed; the committed shared file supersedes it
+intake_graph.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+intake_modules.tsv	tsv	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+intake_rows.txt	text	intake_modules.tsv sources (move audit)	staging	scripts/intake_modules.tsv	list
+last_build.out	output	lake build output of the last module of that loop	staging	-	build log
+ld_ax.lean	lean	#print axioms for five CdData/CdBalance theorems	check	-	axioms probe; the five theorems are in intake/raw/plans_2026-12-15/cd_data/axioms.out and plans_2026-12-14/cd_balance/axioms.out
+lift0.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+lift1.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+lift2.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+lift3.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+lift4.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+maxsig.txt	text	lines 381-440 of CdBalance/CdSSGenus.lean (the level-one theorem's signature)	superseded	Vendor/Whole/Dec14/CdBalance/CdSSGenus.lean	excerpt of a tree file
+mine_gl.jsonl	jsonl	this session's 36 intake-graph rows for Vendor.Whole.Dec17.GaussianLadder	staging	dag/intake_graph.jsonl	the 36 rows are in dag/intake_graph.jsonl
+mkblobs.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+moon_time.txt	text	timing of one lean or lake run	staging	-	timing only
+moved_rows.tsv	tsv	where each .lake scratch file went	in-repo	intake/raw/scratch_rescue_2026-12-17/INVENTORY.tsv	every row is in the inventory
+msg.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg2.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg4.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg5.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg6.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg_doors.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg_fam.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg_fin.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg_gl.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg_hdef.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg_he.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg_hl.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg_inst.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg_oct.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg_older.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg_sr.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+msg_sr2.txt	text	commit or PR message	staging	-	commit/PR text; the commits are on main
+mt_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+mt_new.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+mt_time.txt	text	timing of one lean or lake run	staging	-	timing only
+mypaths.txt	text	this session's changed paths for one commit	staging	-	list
+mypaths2.txt	text	this session's changed paths for another commit	staging	-	list
+new.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+new2.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+new3.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+new4.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+new5.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+new6.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+new_gl.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+new_hdef	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+new_he	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+new_hl.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+new_inst	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+new_sr.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+newfiles.txt	text	the new Vendor/P2M files of the Frey-stitch vendoring, by kind	staging	Vendor/P2M/	list; the files are in the tree
+newpaths.txt	text	the same as paths	staging	Vendor/P2M/	list
+not_in_tree.txt	text	the 83 intake Lean files not yet in the tree	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv, BLOCKED.tsv	list; moved or recorded as blocked
+oai_quat_files.txt	text	directory listing (230 names) of openai/math lean/OAI/NumberTheory/Quaternion/Arithmetic, from the GitHub API	outside-copy	-	outside listing; not used by the repo
+oaimath/	folder	clone of openai/math at 0a7d702b (2026-12-12), 212k files	outside-copy	Ports/OpenaiErh/	outside clone; the repo holds the ERH and abc cones it uses
+ogg_time.txt	text	timing of one lean or lake run	staging	-	timing only
+older.json	json	gen_older.py's 16 generated theorem texts	superseded	Vendor/Whole/Dec15/CdData/OlderDoors.lean	all 16 theorems are in the module
+order.txt	text	topological order of 47 new Vendor/P2M modules (topo.py output)	staging	Vendor/P2M/	regenerable list
+out/	folder	compile outputs (.0/.1) of AmplitudeSums, JetDivisibility, VolumeKernel during repair	staging	Ports/GrhCompact/	build logs; the repaired files build
+p2mout/	folder	dry-run output of scripts/pipeline/vendor_p2m.py (1,637 files)	staging	Vendor/P2M/	regenerable by the repo script
+p2mout2/	folder	dry-run output with the trace theorem as a root (3,749 files)	staging	Vendor/P2M/	regenerable by the repo script plus one root
+portfix.py	python	two regex repair rules for the grh-compact port (ddx: PowerSeries.derivative takes R explicitly; pderiv: MvPowerSeries.pderiv), each changed line tagged -- PORT:	NEEDED	intake/raw/plans_2026-12-14/grh_full_port/ (beside NOTES.md)	our own tool, not in the repo; it made the ddx/pderiv repairs across Ports/GrhCompact. Low value: the repairs are in the tree with their reasons
+ports_mine.txt	text	the Ports/OpenaiErh files of the abc port	staging	Ports/OpenaiErh/	list
+ports_untracked.txt	text	the same list (untracked at the time)	staging	Ports/OpenaiErh/	list
+pr_doors.md	markdown	commit or PR message	staging	-	commit/PR text; the commits are on main
+pr_fam.md	markdown	commit or PR message	staging	-	commit/PR text; the commits are on main
+pr_fin.md	markdown	commit or PR message	staging	-	commit/PR text; the commits are on main
+pr_gl.md	markdown	commit or PR message	staging	-	commit/PR text; the commits are on main
+pr_hdef.md	markdown	commit or PR message	staging	-	commit/PR text; the commits are on main
+pr_he.md	markdown	commit or PR message	staging	-	commit/PR text; the commits are on main
+pr_hl.md	markdown	commit or PR message	staging	-	commit/PR text; the commits are on main
+pr_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+pr_inst.md	markdown	commit or PR message	staging	-	commit/PR text; the commits are on main
+pr_new.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+pr_oct.md	markdown	commit or PR message	staging	-	commit/PR text; the commits are on main
+pr_older.md	markdown	commit or PR message	staging	-	commit/PR text; the commits are on main
+pr_sr.md	markdown	commit or PR message	staging	-	commit/PR text; the commits are on main
+pr_sr2.md	markdown	commit or PR message	staging	-	commit/PR text; the commits are on main
+pr_time.txt	text	timing of one lean or lake run	staging	-	timing only
+rings_time.txt	text	timing of one lean or lake run	staging	-	timing only
+rows_sorted.txt	text	the same sorted	staging	scripts/intake_modules.tsv	list
+s2/	folder	drafts of FreyStitch/LevelTwo and TateModule (t1-t3b, tate1)	superseded	Vendor/Whole/Dec14/FreyStitch/LevelTwo.lean, Vendor/Whole/Dec14/FreyStitch/TateModule.lean	all declarations in the tree; t3b's quot_eq_of_mem became LevelTwo.quot_eq_of_eq_mul
+scratch_src.txt	text	the 157 files in the ignored .lake/*_scratch folders	staging	intake/raw/scratch_rescue_2026-12-17/INVENTORY.tsv	list; every file has a row there
+shared_edits.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits10.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits11.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits12.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits13.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits14.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits15.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits2.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits3.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits5.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits6.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits7.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits8.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits9.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits_doors.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits_fam.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits_fin.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits_hdef.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits_he.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits_inst.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits_oct.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shared_edits_older.py	python	script applying this session's lines to a shared file (stdin to stdout) for a private-index commit	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	edits to shared files, committed
+shim_names.txt	text	declaration names in Ports/GrhCompact/Lib/PortShim.lean	staging	Ports/GrhCompact/Lib/PortShim.lean	list read off a tree file
+state_sr2	text	staged dag/STATE.md for the last commit	staging	dag/STATE.md	byte-identical to dag/STATE.md
+tag_time.txt	text	timing of one lean or lake run	staging	-	timing only
+tg_branch.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+tg_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+tg_new.txt	text	commit hash or branch name of a sync	staging	-	git bookkeeping
+theirs/	folder	Mathlib MvPolynomial/Basic at OpenAI's pin	outside-copy	-	Mathlib at another pin, read for a rename
+thin0.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+thin1.out	output	compile output of a grh-compact file during repair (errors, warnings or EXIT 0)	staging	Ports/GrhCompact/	build log of a repair step; the repaired files are in Ports/GrhCompact and build
+tmp_edit	text	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	intermediate version, never committed; the committed shared file supersedes it
+topo.py	python	topological order of Vendor/P2M modules by imports	staging	-	helper; output order.txt
+tp_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+tp_time.txt	text	timing of one lean or lake run	staging	-	timing only
+trace_closure.txt	text	closure.py output for AlgebraicCurve.Pic0.trace_pow_torsion_eq_of_pushforwardAlong	superseded	intake/raw/plans_2026-12-14/frey_stitch/NOTES.md	regenerable list; its size is recorded in the notes
+tw_index	git index	private git index file (GIT_INDEX_FILE) of one commit	staging	-	git index; the session's commits are on origin/main (scratch_audit/AUDIT.md)
+vendor_p2m_copy.py	python	scripts/pipeline/vendor_p2m.py with REPO and DST pointed at scratch (dry run into p2mout/)	staging	scripts/pipeline/vendor_p2m.py	copy of the repo script, two lines changed
+vendor_p2m_trace.py	python	the same dry-run copy with AlgebraicCurve.Pic0.trace_pow_torsion_eq_of_pushforwardAlong added as a root (into p2mout2/)	staging	scripts/pipeline/vendor_p2m.py	copy of the repo script plus one root; the dry run's size (2,112 files, not compiled) is in frey_stitch/NOTES.md
+wire/	folder	staged shared files, edit scripts, commit messages and index files of eight commits (b3-b8)	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	staging folder (scratch_audit/AUDIT.md)
+work_files.txt	text	the work_unit64-68 pipeline files to commit	staging	work_unit64/ ... work_unit68/	list; committed in PR #142
+wt_intake_graph.jsonl	jsonl	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)
+wt_intake_modules.tsv	tsv	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	intermediate version, never committed; the committed shared file supersedes it
+wt_tmp	text	staged copy of dag/intake_graph.jsonl, scripts/intake_modules.tsv or scripts/viewer.py	staging	dag/intake_graph.jsonl, scripts/intake_modules.tsv, scripts/viewer.py	blob is in the repo object store (a committed or staged version)

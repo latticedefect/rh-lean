@@ -37,7 +37,7 @@ session wires it). Receipt: `compute/receipts/2026-12-14_shtuka_mass_law/` (VERD
   `χ` as sums of principal minors), `Polynomial.natDegree_multiset_prod_X_sub_C_eq_card`, `Multiset.prod_map_neg`.
 * Nebe–Venkov's 24 eigenvalues of `T₂` on the Niemeier genus, with Chenevier–Lannes' Arthur parameters, as tabled in
   Dummigan–Fretwell, arXiv:2003.08703v2, §3 (the PDF text the rank-24 reader downloaded, session scratchpad
-  `dig2/ladder/dl/cl2003.txt` lines 408–432, outside the repository; the same table as `gaps24.sage` l.3–11 there, cited
+  `../thesis_dig/scratch/ladder/dl/cl2003.txt` lines 408–432 (the paper: `literature/papers/2003.08703v1.pdf`); the same table as `gaps24.sage` l.3–11 there, cited
   in `intake/raw/plans_2026-12-14/rank24_ladder/NOTES.md`). Entered by hand in `nebeVenkovT2`; seven entries are
   checked against the tree's mode traces.
 * No thesis text and no older thesis Lean were used. Every statement and proof is fresh.

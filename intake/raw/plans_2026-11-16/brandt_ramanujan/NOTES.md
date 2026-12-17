@@ -206,3 +206,6 @@ From the repository root, one Lean process at a time:
 intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs --drop intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/drop.txt`
 regenerates the statement modules. The closure scripts: `scratch/closure.py <cache> <vendored.txt> <out-prefix> <Thm files>`,
 `scratch/stmt_closure.py` (same, statements only). Not frozen, not sealed.
+
+`scratch/flt18.py` (from a session scratchpad, 2026-12-17) checks that the 18 FLT inputs are proved sorry-free upstream (they use
+4,040 of FLT's 29,511 theorems), as the session reported; it needs a checkout of FLT to run and was not rerun.

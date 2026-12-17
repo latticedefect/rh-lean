@@ -90,3 +90,5 @@ of the search. It is a concrete term, but not one that can be evaluated: at `δ 
 The effective abc is in openai/math at d8a83e95 (main on 15 Dec 2026); `docs/383.md` ties it to the paper *The abc
 conjecture* (dated December 11, 2026). When the effective part first appeared upstream was not checked. It has not been
 refereed.
+
+From a session scratchpad, 2026-12-17: `classify.py` and `lake_cone_eff.py` are the port tools.

@@ -1,0 +1,65 @@
+item	kind	what it is	verdict	repo path or target	basis
+INDEX.before	copy	copy of compute/INDEX.md before regeneration	staging	compute/INDEX.md	byte-identical to compute/INDEX.md
+LoadAll.lean	lean	imports all 132 moved modules together (do they load with the tree modules)	check	-	import-only check; msg1: "all 132 load together"
+apply.py	python	script computing this session's lines in the shared files (Vendor.lean, STATE.md, backlog, intake_modules.tsv, graph) from a base, for the private-index commits	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, scripts/intake_modules.tsv	edits to shared files, committed
+apply2.py	python	script computing this session's lines in the shared files (Vendor.lean, STATE.md, backlog, intake_modules.tsv, graph) from a base, for the private-index commits	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, scripts/intake_modules.tsv	edits to shared files, committed
+apply3.py	python	script computing this session's lines in the shared files (Vendor.lean, STATE.md, backlog, intake_modules.tsv, graph) from a base, for the private-index commits	staging	Vendor.lean, dag/STATE.md, dag/backlog.tsv, scripts/intake_modules.tsv	edits to shared files, committed
+branch1	text	branch name or commit hash of a sync	staging	-	git bookkeeping
+branch2	text	branch name or commit hash of a sync	staging	-	git bookkeeping
+build.log	log	log of the chunk build loop: one line per module built	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	build log, 118 ok, no failure
+build2.log	log	log of the frontier builds of the 14 batch-2 targets	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	build log, 111 ok, every target built
+build_q2.sh	shell	builds each batch-2 target's unbuilt frontier one module at a time	staging	-	build driver
+build_qi5.sh	shell	builds the moved QiLevelFive chunks one at a time	staging	-	build driver
+commit2	text	branch name or commit hash of a sync	staging	-	git bookkeeping
+find83.py	python	lists intake_modules.tsv rows whose source is not yet moved into Vendor (83)	staging	intake/raw/plans_move_2026-12-16/BLOCKED.tsv	helper; result is the move (MOVED.tsv) and what stayed (BLOCKED.tsv)
+graph_build.py	python	compiles the moved modules for the map, as scripts/intake_graph.py build does	staging	scripts/intake_graph.py	one-off driver of the repo script
+graph_merge.py	python	merges the moved modules' rows into dag/intake_graph.jsonl	staging	dag/intake_graph.jsonl	one-off merge; scripts/intake_graph.py regenerates the file
+hash	text	branch name or commit hash of a sync	staging	-	git bookkeeping
+he	text	declaration-name list of a moved module (clash check before the move)	staging	-	name list; the modules are in the tree
+index.move	git index	private git index file for the move and unit-68 commits	staging	-	git index; the commits are on main (PRs #138, #139)
+index.pr1	git index	private git index file for the move and unit-68 commits	staging	-	git index; the commits are on main (PRs #138, #139)
+index.pr2	git index	private git index file for the move and unit-68 commits	staging	-	git index; the commits are on main (PRs #138, #139)
+job.tsv	tsv	the 14 batch-2 modules to move (module, intake path)	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	list; all moved
+jsonl_base	text	base copy of dag/intake_graph.jsonl	staging	dag/intake_graph.jsonl	blob is in the repo object store (a committed or staged version)
+logs/	folder	239 lake build logs, one per module built during the move	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	build logs; all end "Build completed successfully"
+missing.tsv	tsv	the 83 intake modules not yet in the tree (find83.py output)	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv; intake/raw/plans_move_2026-12-16/BLOCKED.tsv	list; moved or recorded as blocked
+moved_chunks.txt	text	the QiLevelFive chunk files moved	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	list
+moves2.tsv	tsv	batch-2 moves (intake path, tree path)	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	list; all in the tree
+msg1.txt	text	commit message (msg1: the 132-module intake move; msg2: unit 68 RH.QiWire)	staging	-	commit message; the commits are on main
+msg2.txt	text	commit message (msg1: the 132-module intake move; msg2: unit 68 RH.QiWire)	staging	-	commit message; the commits are on main
+nb.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov01.ConnectLeeyang.XiHub.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov07.AxiommathStacks.PositiveExponentialSums.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov07.WeilDeligne.ESWeilFromWeilKummer.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov07.WeilDeligne.RamanujanFromDeligne.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov07.WeilDeligne.RamanujanFromPointCount.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov07.WeilDeligne.RankinFromDeligne.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov07.WeilPositivity.WeilStepEnd.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov10.WireWeil.WireWeil.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov11.HurwitzWilson.HurwitzWilson.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov11.YangmillsYm.Kolmogorov.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov11.YangmillsYm.Nonnegative.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov11.YmPositivity.WeilKernel.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov12.WeilEichlerStacks.WireStacks.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_Vendor.Whole.Nov16.BlowupReader.WardBase.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nb_all.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+nobuild.txt	text	output of lake build --no-build (the unbuilt frontier of a target)	staging	-	build log, no result; every target later built (build2.log)
+oldbase/	folder	empty folder	staging	-	empty
+out/	folder	staged shared files for commit 1 (Vendor.lean, STATE.md, backlog, viewer.py, intake graph and modules) and 12 NOTES.md	staging	the same paths	the 12 NOTES.md and intake_graph/intake_modules are byte-identical to the repo; the rest are staged versions of shared files
+out3/	folder	staged shared files for the unit-68 commit (Solutions/Theorems/Vendor roots, STATE, backlog, nodes, transfer, viewer, blueprint content.tex)	staging	the same paths	8 of 9 byte-identical to the repo; STATE.md is a staged version
+outfiles.txt	text	list of the staged output files	staging	-	list
+pfp	text	declaration-name list of a moved module (clash check before the move)	staging	-	name list; the modules are in the tree
+pr1.md	markdown	PR text or its path lists (pr1: the intake move, pr2: unit 68)	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	PR message and file lists; every move in pr1_moves.tsv is a file in the tree
+pr1_changed.txt	text	PR text or its path lists (pr1: the intake move, pr2: unit 68)	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	PR message and file lists; every move in pr1_moves.tsv is a file in the tree
+pr1_changed_all.txt	text	PR text or its path lists (pr1: the intake move, pr2: unit 68)	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	PR message and file lists; every move in pr1_moves.tsv is a file in the tree
+pr1_moves.tsv	tsv	PR text or its path lists (pr1: the intake move, pr2: unit 68)	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	PR message and file lists; every move in pr1_moves.tsv is a file in the tree
+pr1_paths.txt	text	PR text or its path lists (pr1: the intake move, pr2: unit 68)	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	PR message and file lists; every move in pr1_moves.tsv is a file in the tree
+pr2.md	markdown	PR text or its path lists (pr1: the intake move, pr2: unit 68)	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	PR message and file lists; every move in pr1_moves.tsv is a file in the tree
+pr2_paths.txt	text	PR text or its path lists (pr1: the intake move, pr2: unit 68)	staging	intake/raw/plans_move_2026-12-16/MOVED.tsv	PR message and file lists; every move in pr1_moves.tsv is a file in the tree
+qnames.py	python	lists qualified declaration names of new files and their clashes with the tree	staging	-	clash-check helper
+targets2.txt	text	the batch-2 build targets	staging	-	list
+vendor_files.txt	text	list of the Vendor modules	staging	Vendor.lean	regenerable list
+vendor_imports.txt	text	the import lines of Vendor.lean	staging	Vendor.lean	regenerable list
+wb	text	declaration-name list of a moved module (clash check before the move)	staging	-	name list; the modules are in the tree
+wse	text	declaration-name list of a moved module (clash check before the move)	staging	-	name list; the modules are in the tree
+xih	text	declaration-name list of a moved module (clash check before the move)	staging	-	name list; the modules are in the tree
