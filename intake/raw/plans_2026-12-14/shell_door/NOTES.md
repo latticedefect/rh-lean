@@ -68,3 +68,22 @@ condition at four primes. So `Mend` becomes:
 No door yet takes `RH.ShellDoor` into `fabric_rank16`. That needs the existence input stated in the record's terms: the
 representations agreeing with a given `ρ` over `ℚ(ζ₅₀₄₀)` are the twists `ρ ⊗ galChar χ`, which is Schur's lemma for an
 absolutely irreducible `ρ`. So `dag/backlog.tsv` says `no route`.
+
+## Check (2026-12-17)
+
+`Check.lean`, run with `lake env lean`, output in `check.out`. It reads off the Lean what was reported on 2026-12-17
+from other sessions' commits:
+- `RH.ShellInertia.shellInertia_two`, `_three`, `_five`, `_seven` prove `ShellInertia` outright, on standard axioms.
+- `RH.FamilyNodes.twists_of_agree5040` says: two continuous representations with equal traces on `ker cyc`, the first
+  with `ρ(ker cyc)` spanning all matrices, differ by a conjugation and a twist `galChar χ`, `χ` mod 5040.
+  `conj_of_agree5040_shells` adds: if both are unramified at 2, 3, 5, 7, they are conjugate. Both are on standard
+  axioms.
+- `RH.DedekindLine.alpoge_erh : Alpoge.ExtendedRiemannHypothesis.Statement`, on standard axioms.
+
+Non-vacuity: `sign_three_ramified` applies the door with `ρ` the trivial 1-dimensional representation. It proves that
+the sign character of `ℚ(√-3)` is ramified at 3, which needs an inertia element at 3 that moves `√-3`. It is on standard
+axioms, so `IsInertiaAt` and `UnramifiedAt` are not empty definitions.
+
+Not checked in Lean: the claim in `../../plans_2026-12-15/family_nodes/NOTES.md` that `UnitaryTransfer` is
+mis-normalized. It is on paper there; the record has no hermitian genus to test it on.
+
