@@ -3649,6 +3649,9 @@ import Solutions.S_RH_QiLift_log_two_bounds
 import Solutions.S_RH_QiLift_photonK_closed
 import Solutions.S_RH_QiLift_photonK_four
 import Solutions.S_RH_QiLift_sqrt_two_lt
+import Solutions.S_RH_QiWire_pfLevelK_five
+import Solutions.S_RH_QiWire_qk5_nonneg
+import Solutions.S_RH_QiWire_riemannHypothesis_of_pfLevelK_ge_six
 import Solutions.S_RH_RHCurves_bolzaCount2_11
 import Solutions.S_RH_RHCurves_bolzaCount2_13
 import Solutions.S_RH_RHCurves_bolzaCount2_3

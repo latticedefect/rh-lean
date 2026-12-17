@@ -29,6 +29,7 @@ import Vendor.Dec13.Rank16Reduction
 import Vendor.Dec13.TieOut
 import Vendor.Dec13.TieOutTactic
 import Vendor.Dec13.TieOutWiden
+import Vendor.Dec17.QiWire
 import Vendor.FLT.Definitions.Def_AlgebraicCurve_BaseChangeGalois
 import Vendor.FLT.Definitions.Def_AlgebraicCurve_Correspondence
 import Vendor.FLT.Definitions.Def_AlgebraicCurve_DivisorClassGroup
