@@ -1,0 +1,6 @@
+import OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.CriticalStrip
+open OAI.NumberTheory.ExtendedRiemannHypothesis
+#check @heckeCriticalStrip_of_criticalLine
+#check @artinCriticalStrip_of_criticalLine
+#print axioms heckeCriticalStrip_of_criticalLine
+#print axioms artinCriticalStrip_of_criticalLine

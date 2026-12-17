@@ -1,0 +1,7 @@
+intake/raw/plans_2026-10-31/cfsg/Dickson.lean:875:12: warning: Ambiguous namespace `MatrixGroups`: it is interpreted as `_root_.CFSG.BenderSuzuki.MatrixGroups` because this `open` occurs inside `namespace CFSG.BenderSuzuki.MatrixGroups`, while `_root_.MatrixGroups` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.CFSG.BenderSuzuki.MatrixGroups`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+intake/raw/plans_2026-10-31/cfsg/Dickson.lean:16349:0: warning: Definition `specialProjImage_dickson` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+lake env lean --root=intake/raw/plans_2026-10-31/cfsg -o $O/Dickson.olean -i   268.91s user 22.34s system 201% cpu 2:24.33 total
