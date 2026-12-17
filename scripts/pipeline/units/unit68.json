@@ -1,0 +1,47 @@
+{
+ "unit": "unit68",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-12-16 ('Yes, wire it'): unit 68 files the Q(i) ladder at levels 5 and 6 into the DAG: PFLevelK 5 from the level-5 certificate in the tree (Vendor.Whole.Nov12.QiLevelFive.Cover5), its spectral side through RH.QiLevelFive.pfLevelK_five_iff, and the level-6 door through RH.QiChain.riemannHypothesis_of_pfLevelK_ge_four with WeilCriterionK and levels 4 and 5 discharged.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Dec17.QiWire",
+   "file": "plans_2026-12-17/qi_wire/QiWire.lean",
+   "plan": "intake/raw/plans_2026-12-17/qi_wire/QiWire.lean",
+   "plan_commit": "d8efcb22f",
+   "section": "(whole file; commit d8efcb22f, the Q(i) ladder at levels 5 and 6 in the DAG)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {},
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Dec17.QiWire",
+   "src": "RH.QiWire.pfLevelK_five",
+   "rh": "RH.QiWire.pfLevelK_five",
+   "id": "RH_QiWire_pfLevelK_five"
+  },
+  {
+   "module": "Plans.Dec17.QiWire",
+   "src": "RH.QiWire.qk5_nonneg",
+   "rh": "RH.QiWire.qk5_nonneg",
+   "id": "RH_QiWire_qk5_nonneg"
+  },
+  {
+   "module": "Plans.Dec17.QiWire",
+   "src": "RH.QiWire.riemannHypothesis_of_pfLevelK_ge_six",
+   "rh": "RH.QiWire.riemannHypothesis_of_pfLevelK_ge_six",
+   "id": "RH_QiWire_riemannHypothesis_of_pfLevelK_ge_six"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {},
+ "imported_nodes": {}
+}

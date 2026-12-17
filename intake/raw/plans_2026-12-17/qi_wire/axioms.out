@@ -1,0 +1,6 @@
+'RH.QiWire.pfLevelK_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QiWire.qk5_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QiWire.riemannHypothesis_of_pfLevelK_ge_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+P2M_TYPE_EQ RH.QiWire.pfLevelK_five P2MW.S_RH_QiWire_pfLevelK_five.solution
+P2M_TYPE_EQ RH.QiWire.qk5_nonneg P2MW.S_RH_QiWire_qk5_nonneg.solution
+P2M_TYPE_EQ RH.QiWire.riemannHypothesis_of_pfLevelK_ge_six P2MW.S_RH_QiWire_riemannHypothesis_of_pfLevelK_ge_six.solution

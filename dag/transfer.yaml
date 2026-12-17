@@ -34541,3 +34541,15 @@ transfers:
     node: def:Def_U67_Intertwiner
     stage: verified
     note: "unit67 Def bundle (Tom 2026-12-13: 'lets start wrapping up and getting everything commited and into the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit67; removed from Vendor.Dec12.Intertwiner by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-12-17/qi_wire/QiWire.lean@d8efcb22f (whole file; commit d8efcb22f, the Q(i) ladder at levels 5 and 6 in the DAG) (intake copy intake/raw/plans_2026-12-17/qi_wire/QiWire.lean) :: RH.QiWire.pfLevelK_five"
+    node: RH_QiWire_pfLevelK_five
+    stage: verified
+    note: "unit68 node (Tom 2026-12-16: 'Yes, wire it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit68): `theorem solution : type_of% @RH.QiWire.pfLevelK_five_vendored`, compiled once in module Vendor.Dec17.QiWire; lake build ok"
+  - source: "intake/raw/plans_2026-12-17/qi_wire/QiWire.lean@d8efcb22f (whole file; commit d8efcb22f, the Q(i) ladder at levels 5 and 6 in the DAG) (intake copy intake/raw/plans_2026-12-17/qi_wire/QiWire.lean) :: RH.QiWire.qk5_nonneg"
+    node: RH_QiWire_qk5_nonneg
+    stage: verified
+    note: "unit68 node (Tom 2026-12-16: 'Yes, wire it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit68): `theorem solution : type_of% @RH.QiWire.qk5_nonneg_vendored`, compiled once in module Vendor.Dec17.QiWire; lake build ok"
+  - source: "intake/raw/plans_2026-12-17/qi_wire/QiWire.lean@d8efcb22f (whole file; commit d8efcb22f, the Q(i) ladder at levels 5 and 6 in the DAG) (intake copy intake/raw/plans_2026-12-17/qi_wire/QiWire.lean) :: RH.QiWire.riemannHypothesis_of_pfLevelK_ge_six"
+    node: RH_QiWire_riemannHypothesis_of_pfLevelK_ge_six
+    stage: verified
+    note: "unit68 node (Tom 2026-12-16: 'Yes, wire it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit68): `theorem solution : type_of% @RH.QiWire.riemannHypothesis_of_pfLevelK_ge_six_vendored`, compiled once in module Vendor.Dec17.QiWire; lake build ok"

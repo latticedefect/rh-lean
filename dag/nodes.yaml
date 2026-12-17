@@ -45168,3 +45168,27 @@ nodes:
     source: "intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean (whole file; commit 5319d6615, plans 2026-12-12/glued genus: SignChoice) :: RH.GluedGenus.sign_choice_pair @ 5319d6615 (intake copy intake/raw/plans_2026-12-12/glued_genus/SignChoice.lean; unit67)"
     receipts: []
     blueprint: thm:rh-gluedgenus-sign-choice-pair
+  - id: RH_QiWire_pfLevelK_five
+    name: RH.QiWire.pfLevelK_five
+    tier: Theorem
+    statement: >-
+      Lean statement: `: PFLevelK 5`.
+    source: "intake/raw/plans_2026-12-17/qi_wire/QiWire.lean (whole file; commit d8efcb22f, the Q(i) ladder at levels 5 and 6 in the DAG) :: RH.QiWire.pfLevelK_five @ d8efcb22f (intake copy intake/raw/plans_2026-12-17/qi_wire/QiWire.lean; unit68)"
+    receipts: []
+    blueprint: thm:rh-qiwire-pflevelk-five
+  - id: RH_QiWire_qk5_nonneg
+    name: RH.QiWire.qk5_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `: ∀ g : ℝ → ℝ, IsWindow 5 g → poleMoment g = 0 → 0 ≤ RH.QiLevelFive.QK5 g`.
+    source: "intake/raw/plans_2026-12-17/qi_wire/QiWire.lean (whole file; commit d8efcb22f, the Q(i) ladder at levels 5 and 6 in the DAG) :: RH.QiWire.qk5_nonneg @ d8efcb22f (intake copy intake/raw/plans_2026-12-17/qi_wire/QiWire.lean; unit68)"
+    receipts: []
+    blueprint: thm:rh-qiwire-qk5-nonneg
+  - id: RH_QiWire_riemannHypothesis_of_pfLevelK_ge_six
+    name: RH.QiWire.riemannHypothesis_of_pfLevelK_ge_six
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hPF : ∀ n : ℕ, 6 ≤ n → PFLevelK n) : _root_.RiemannHypothesis`.
+    source: "intake/raw/plans_2026-12-17/qi_wire/QiWire.lean (whole file; commit d8efcb22f, the Q(i) ladder at levels 5 and 6 in the DAG) :: RH.QiWire.riemannHypothesis_of_pfLevelK_ge_six @ d8efcb22f (intake copy intake/raw/plans_2026-12-17/qi_wire/QiWire.lean; unit68)"
+    receipts: []
+    blueprint: thm:rh-qiwire-riemannhypothesis-of-pflevelk-ge-six
