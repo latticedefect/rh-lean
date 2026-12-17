@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec16.OctavianLift.OctavianLift
+import Vendor.Whole.Dec16.OctavianLift.HurwitzLine
 
 #print axioms RH.OctavianLift.gMul_toVec
 #print axioms RH.OctavianLift.gMat_transpose_mul
@@ -26,3 +27,32 @@ import Vendor.Whole.Dec16.OctavianLift.OctavianLift
 #print axioms RH.OctavianLift.octInfMod_not_balanced
 #print axioms RH.OctavianLift.gMul_ofQuat
 #print axioms RH.OctavianLift.oct_lift_two
+#print axioms RH.OctavianLift.ofQuatH_mul
+#print axioms RH.OctavianLift.ofQuatH_oneI
+#print axioms RH.OctavianLift.fromCoords_hqCoords
+#print axioms RH.OctavianLift.mod_two_line
+#print axioms RH.OctavianLift.fromCoords_toVec
+#print axioms RH.OctavianLift.hq_of_fromCoords
+#print axioms RH.OctavianLift.lineHom_injective
+#print axioms RH.OctavianLift.sum_sq_lineHom
+#print axioms RH.OctavianLift.realEmb_H
+#print axioms RH.OctavianLift.lineHom_realEmb_hq
+#print axioms RH.OctavianLift.lineHom_realEmb_oneIQ_hq
+#print axioms RH.OctavianLift.octReal_eq_sum
+#print axioms RH.OctavianLift.mem_octLat_iff
+#print axioms RH.OctavianLift.gMul_fromCoords_toVec
+#print axioms RH.OctavianLift.mem_imgLat_iff
+#print axioms RH.OctavianLift.span_vHurwitz
+#print axioms RH.OctavianLift.toH_hurwitzEmbed_mem
+#print axioms RH.OctavianLift.oneIQ_mul_mem
+#print axioms RH.OctavianLift.line_mem_octLat_iff
+#print axioms RH.OctavianLift.line_mem_imgLat_iff
+#print axioms RH.OctavianLift.nrd_oneIQ
+#print axioms RH.OctavianLift.oneIQ_mul_vHurwitz_mem
+#print axioms RH.OctavianLift.det_coordMatrix_vHurwitz
+#print axioms RH.OctavianLift.isCdInf_hurMod
+#print axioms RH.OctavianLift.octInfMod_restrict
+#print axioms RH.OctavianLift.nrd_oneIQ_mul_vHurwitz
+#print axioms RH.OctavianLift.span_gamma_eq
+#print axioms RH.OctavianLift.hurMod_eq_of_gamma
+#print axioms RH.OctavianLift.oct_restrict_two
