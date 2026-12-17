@@ -1,0 +1,31 @@
+RH.ShellInertia.shellInertia_three : ShellInertia 3
+@RH.FamilyNodes.twists_of_agree5040 : ∀ {n ℓ : ℕ} [inst : Fact (Nat.Prime ℓ)],
+  0 < n →
+    ∀ (ρ ρ' : Field.absoluteGaloisGroup ℚ →* GL (Fin n) (PadicAlgCl ℓ)),
+      Submodule.span (PadicAlgCl ℓ) (Set.range fun κ => ↑(ρ ↑κ)) = ⊤ →
+        (∀ (σ : Field.absoluteGaloisGroup ℚ), cyc σ = 1 → (↑(ρ' σ)).trace = (↑(ρ σ)).trace) →
+          ∃ χ P, ∀ (σ : Field.absoluteGaloisGroup ℚ), ρ' σ = P * (twist ρ (galChar χ)) σ * P⁻¹
+@RH.FamilyNodes.conj_of_agree5040_shells : ∀ {n ℓ : ℕ} [inst : Fact (Nat.Prime ℓ)],
+  0 < n →
+    ∀ (ρ ρ' : Field.absoluteGaloisGroup ℚ →* GL (Fin n) (PadicAlgCl ℓ)),
+      Submodule.span (PadicAlgCl ℓ) (Set.range fun κ => ↑(ρ ↑κ)) = ⊤ →
+        (∀ (σ : Field.absoluteGaloisGroup ℚ), cyc σ = 1 → (↑(ρ' σ)).trace = (↑(ρ σ)).trace) →
+          ShellInertia 2 →
+            ShellInertia 3 →
+              ShellInertia 5 →
+                ShellInertia 7 →
+                  (∀ p ∈ {2, 3, 5, 7}, UnramifiedAt ρ p) →
+                    (∀ p ∈ {2, 3, 5, 7}, UnramifiedAt ρ' p) →
+                      ∃ P, ∀ (σ : Field.absoluteGaloisGroup ℚ), ρ' σ = P * ρ σ * P⁻¹
+RH.DedekindLine.alpoge_erh : Alpoge.ExtendedRiemannHypothesis.Statement
+'RH.ShellInertia.shellInertia_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShellInertia.shellInertia_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShellInertia.shellInertia_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShellInertia.shellInertia_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShellInertia.twist_eq_of_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyNodes.twists_of_agree5040' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyNodes.conj_of_agree5040_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyNodes.deligneDeltaShells_iff_mend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindLine.alpoge_erh' depends on axioms: [propext, Classical.choice, Quot.sound]
+sign_three_ramified : ∀ (ℓ : ℕ) [inst : Fact (Nat.Prime ℓ)], ¬UnramifiedAt (twist 1 (signChar ℓ ⋯)) 3
+'sign_three_ramified' depends on axioms: [propext, Classical.choice, Quot.sound]
