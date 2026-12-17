@@ -1,0 +1,34 @@
+import Vendor.Whole.Dec17.GaussianLadder.GaussianLadder
+
+#print axioms RH.GaussianLadder.gaussM_le
+#print axioms RH.GaussianLadder.relIndex_gaussM
+#print axioms RH.GaussianLadder.gaussLat'_le
+#print axioms RH.GaussianLadder.relIndex_gaussLat'
+#print axioms RH.GaussianLadder.covolume_gaussLat'
+#print axioms RH.GaussianLadder.gaussInfTwo_down_up
+#print axioms RH.GaussianLadder.gaussInfTwo_balancedInf
+#print axioms RH.GaussianLadder.gaussInfTwo_not_balanced
+#print axioms RH.GaussianLadder.planeHom_injective
+#print axioms RH.GaussianLadder.mem_hurLat_iff
+#print axioms RH.GaussianLadder.mem_hurLat'_iff
+#print axioms RH.GaussianLadder.mem_gaussLat_iff
+#print axioms RH.GaussianLadder.mem_gaussLat'_iff
+#print axioms RH.GaussianLadder.plane_mem_hurLat_iff
+#print axioms RH.GaussianLadder.plane_mem_hurLat'_iff
+#print axioms RH.GaussianLadder.gaussInfTwo_restrict_hur
+#print axioms RH.GaussianLadder.gaussInfTwo_restrict_oct
+#print axioms RH.GaussianLadder.cd_ladder_two
+#print axioms RH.GaussianLadder.primeComb_add_primeCombChi
+#print axioms RH.GaussianLadder.weilFormK_eq
+#print axioms RH.GaussianLadder.pfLevelK_iff
+#print axioms RH.GaussianLadder.chi4_eq
+#print axioms RH.GaussianLadder.gaussVM_prime
+#print axioms RH.GaussianLadder.gaussVM_eigen
+#print axioms RH.GaussianLadder.gaussVM_pow_frob
+#print axioms RH.GaussianLadder.gaussVM_one
+#print axioms RH.GaussianLadder.gaussVM_two
+#print axioms RH.GaussianLadder.gaussVM_three
+#print axioms RH.GaussianLadder.gaussVM_four
+#print axioms RH.GaussianLadder.gaussVM_five
+#print axioms RH.GaussianLadder.gaussVM_small
+#print axioms RH.GaussianLadder.primeCombK_four
