@@ -3465,6 +3465,7 @@ import Vendor.Whole.Dec15.ShellInertia.ShellInertia
 import Vendor.Whole.Dec16.DedekindLine.DedekindLine
 import Vendor.Whole.Dec16.OctavianLift.OctavianLift
 import Vendor.Whole.Dec16.ShtukaRH.ShtukaRH
+import Vendor.Whole.Dec16.WilsonHecke.WilsonHecke
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition
