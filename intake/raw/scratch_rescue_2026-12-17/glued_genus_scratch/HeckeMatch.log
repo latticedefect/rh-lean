@@ -1,0 +1,27 @@
+intake/raw/plans_2026-11-07/weil_positivity/HeckeMatch.lean:715:8: warning: declaration uses `sorry`
+intake/raw/plans_2026-11-07/weil_positivity/HeckeMatch.lean:728:8: warning: declaration uses `sorry`
+'HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeckeMatch.ssHeckeMatrixC_eq_of_geom_of_quat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.quatCosetMatch_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.quatCosetMatch_of_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.primeHeckeSet_subset_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.mem_stab_of_primeHeckeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.ofFiniteIdele_mul_mul_eq_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.exists_comp_eq_of_dualPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.natCard_addSubgroup_eq_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.isAddCyclic_map_and_natCard_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.heckeIncidenceEquiv'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.classSet_mk_mul_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.star_image_smul_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.finiteIdeleStabilizer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.mem_finiteAdeleBox_inf_conj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.mem_finiteIdeleStabilizer_iff_of_isOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.mem_of_coprime_smul_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeckeMatch.exists_primeHeckeSet_injective_cosets' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'HeckeMatch.geomFibreCount' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

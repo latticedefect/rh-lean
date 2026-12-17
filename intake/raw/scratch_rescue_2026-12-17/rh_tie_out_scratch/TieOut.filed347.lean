@@ -1,0 +1,2737 @@
+import TieOutTactic
+import Theorems.Thm_GoldenIcosian_chi5_eq_neg_one_iff
+import Theorems.Thm_GoldenIcosian_chi5_eq_one_iff
+import Theorems.Thm_GoldenIcosian_chi5_nat_eq_neg_one_iff
+import Theorems.Thm_GoldenIcosian_chi5_nat_eq_one_iff
+import Theorems.Thm_GoldenIcosian_five_double_root
+import Theorems.Thm_GoldenIcosian_root_iff_sq5
+import Theorems.Thm_RH_AttackCurves_closed_iff_trace_bound
+import Theorems.Thm_RH_BerryKeating_Modular_axisPt_mem_fd_iff
+import Theorems.Thm_RH_BerryKeating_Modular_stabilizer_I_eq_pow
+import Theorems.Thm_RH_BerryKeating_Modular_stabilizer_rho_eq_pow
+import Theorems.Thm_RH_BerryKeating_Operator_riemannHypothesis_of_berryKeating
+import Theorems.Thm_RH_BerryKeating_Theta_riemannZeta_eq_zero_iff_mellin_periodizedReg
+import Theorems.Thm_RH_BerryKeating_eigen_unitary_iff
+import Theorems.Thm_RH_Bet_IR_nonneg_iff_local
+import Theorems.Thm_RH_Bet_S3_iff_pfAt
+import Theorems.Thm_RH_Bet_pfAt_iff_full
+import Theorems.Thm_RH_Bet_photonFree_iff_S3
+import Theorems.Thm_RH_BrandtProbe_brandt_rows_zeroFree_iff
+import Theorems.Thm_RH_BrandtSites_rh_of_brandtCert_ferromagnets
+import Theorems.Thm_RH_BrandtSites_rh_of_brandtCert_ferromagnets_vitali
+import Theorems.Thm_RH_BrandtSites_rh_of_brandtCert_sites
+import Theorems.Thm_RH_BrandtSites_rh_of_brandtCert_sites_vitali
+import Theorems.Thm_RH_BrandtTower_mem_K
+import Theorems.Thm_RH_BrandtTower_mem_K_toE
+import Theorems.Thm_RH_Bridge_KappaRH_mem_zerosΞf
+import Theorems.Thm_RH_Bridge_KappaRH_mem_zerosΞf_iff
+import Theorems.Thm_RH_CMStrip_StripLevel_mem_zerosIn_iff
+import Theorems.Thm_RH_CMStrip_strip_zeroFree_iff
+import Theorems.Thm_RH_CMStrip_strip_zeroFree_iff_at
+import Theorems.Thm_RH_CascadeBridge_D16Rung_mellin_P16reg_eq_zero_iff_zeta
+import Theorems.Thm_RH_CascadeBridge_rh_of_cascadeBridge
+import Theorems.Thm_RH_Collab_Mellin_LSeriesSummable_twist
+import Theorems.Thm_RH_Collab_Mellin_riemannHypothesis_of_twisted_bound
+import Theorems.Thm_RH_Companion_companionUnitary_imp_leaf
+import Theorems.Thm_RH_Companion_companionUnitary_imp_mathlibRH
+import Theorems.Thm_RH_Companion_companionUnitary_imp_thesisRH
+import Theorems.Thm_RH_ConnectLeeYang_leaf_of_leeYang_stages
+import Theorems.Thm_RH_ConnectLeeYang_rh_iff_realRooted_approximants
+import Theorems.Thm_RH_ConnectLeeYang_rh_of_deBruijn_sequence
+import Theorems.Thm_RH_ConnectLeeYang_rh_of_leeYang_approximants
+import Theorems.Thm_RH_ConnectLeeYang_rh_of_realRooted_polynomials
+import Theorems.Thm_RH_ConnectLeeYang_rh_of_siteProd_approximants
+import Theorems.Thm_RH_ConnectLeeYang_riemannHypothesis_of_evenSector'
+import Theorems.Thm_RH_ConnectLeeYang_widen_core_iff_riemannHypothesis
+import Theorems.Thm_RH_ConnectRuelle_ramanujan_iff_site
+import Theorems.Thm_RH_ConnectRuelle_rh_of_leeYang_ising_approximants
+import Theorems.Thm_RH_ConnectRuelle_rh_of_leeYang_ising_diagonal
+import Theorems.Thm_RH_ConnectRuelle_rh_of_primon_stages
+import Theorems.Thm_RH_ConnectRuelle_rh_of_xiIsLeeYangLimit
+import Theorems.Thm_RH_ConnectWeil_pfSpan_iff_index_le_one
+import Theorems.Thm_RH_ConnectWeil_pfSpan_iff_pfMat
+import Theorems.Thm_RH_ConnectWeil_posSpan_iff_pfMat_of_R_eq_all
+import Theorems.Thm_RH_ConnectWeil_riemannHypothesis_of_matrices
+import Theorems.Thm_RH_ConnectWeil_widenCore_iff_allSpans_all
+import Theorems.Thm_RH_Connect_BrandtGolden_frob_minus_space
+import Theorems.Thm_RH_Connect_E8Arithmetic_coprime_mod_thirty
+import Theorems.Thm_RH_Connect_E8Arithmetic_coxE8_eigenvalue_iff
+import Theorems.Thm_RH_Connect_E8Arithmetic_h4_class_iff_five_dvd
+import Theorems.Thm_RH_Connect_E8Arithmetic_h4_iff
+import Theorems.Thm_RH_Connect_E8Fold_mem_roots_iff
+import Theorems.Thm_RH_Connect_OrderLadder_exists_order_five_iff_golden_root
+import Theorems.Thm_RH_Connect_OrderLadder_exists_order_five_zmod_iff
+import Theorems.Thm_RH_Connect_OrderLadder_five_dvd_sq_sub_one_iff
+import Theorems.Thm_RH_Connect_OrderLadder_golden_root_iff_isSquare_five
+import Theorems.Thm_RH_Connect_OrderLadder_golden_root_iff_mod_thirty
+import Theorems.Thm_RH_Connect_OrderLadder_golden_root_zmod_iff
+import Theorems.Thm_RH_Connect_OrderLadder_isSquare_five_iff_mod_five
+import Theorems.Thm_RH_Connect_OrderLadder_isSquare_natCast_zmod5
+import Theorems.Thm_RH_Connect_OrderLadder_matrix_nonScalar_iff
+import Theorems.Thm_RH_Connect_OrderLadder_sl2_pow_five_iff
+import Theorems.Thm_RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_critical_null_vector
+import Theorems.Thm_RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_euler_lagrange_null_vector
+import Theorems.Thm_RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_null_vector_ge_three
+import Theorems.Thm_RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_route1_skeleton
+import Theorems.Thm_RH_Connections_NullWindow_riemannHypothesis_of_no_null_vector
+import Theorems.Thm_RH_Connections_WidenShell_posAt_succ_iff_crossBound
+import Theorems.Thm_RH_Connections_WidenShell_posAt_succ_iff_crossBound_of_shell
+import Theorems.Thm_RH_Connections_WidenShell_riemannHypothesis_of_crossBound
+import Theorems.Thm_RH_Connections_Wire_riemannHypothesis_of_mixed_steps
+import Theorems.Thm_RH_Connections_Wire_riemannHypothesis_of_regularizedL_ne_zero
+import Theorems.Thm_RH_Connections_Wire_riemannHypothesis_of_regularizedL_ne_zero_renormalized
+import Theorems.Thm_RH_Connections_Wire_riemannHypothesis_of_rungMap_two
+import Theorems.Thm_RH_Connections_Wire_riemannHypothesis_of_xiZeros_re_le
+import Theorems.Thm_RH_Connections_Wire_widen_core_iff_allLevels
+import Theorems.Thm_RH_Connections_Wire_widen_core_iff_curveTowerLimit
+import Theorems.Thm_RH_Connections_Wire_widen_core_iff_lambdaT_le_zero
+import Theorems.Thm_RH_Connections_Wire_widen_core_iff_li_nonneg
+import Theorems.Thm_RH_Connections_Wire_widen_core_iff_rungDefinite_all
+import Theorems.Thm_RH_Connections_Wire_widen_core_iff_rungMap_all
+import Theorems.Thm_RH_Connections_Wire_widen_core_iff_thesisRH
+import Theorems.Thm_RH_Connections_Wire_widen_core_iff_weilHodgeIndex
+import Theorems.Thm_RH_Connections_allLevels_iff_rh
+import Theorems.Thm_RH_Connections_curveTowerLimit_iff_rh
+import Theorems.Thm_RH_Connections_lambdaT_le_zero_iff_rh
+import Theorems.Thm_RH_Connections_li_nonneg_iff_rh
+import Theorems.Thm_RH_Connections_photonTower_iff_zeroFree
+import Theorems.Thm_RH_Connections_rungDefinite_all_iff_rh
+import Theorems.Thm_RH_Connections_rungMap_all_iff_rh
+import Theorems.Thm_RH_Connections_rungMap_iff_zeroFree
+import Theorems.Thm_RH_Connections_thesisRH_iff_rh
+import Theorems.Thm_RH_Counting_B_rh_iff_floor_ge_flips
+import Theorems.Thm_RH_Counting_C_zeta_critical_zero_iff
+import Theorems.Thm_RH_Counting_C_zeta_critical_zero_iff_hardyZ
+import Theorems.Thm_RH_Counting_D_rh_iff_count
+import Theorems.Thm_RH_Counting_D_rh_iff_strip
+import Theorems.Thm_RH_DLadderMap_copies_centered_iff
+import Theorems.Thm_RH_DLadder_Four_mellin_P4reg_eq_zero_iff_zeta
+import Theorems.Thm_RH_DLadder_Low_mellin_P2reg_eq_zero_iff_zeta
+import Theorems.Thm_RH_DLadder_mellin_P8reg_eq_zero_iff_zeta
+import Theorems.Thm_RH_DeepRH_zeta_ne_zero_of_primeSum
+import Theorems.Thm_RH_DeepRH_zeta_pole_corrected_door
+import Theorems.Thm_RH_DimensionCollapse_d2Lines_iff
+import Theorems.Thm_RH_DimensionCollapse_e8Lines_iff_d4Lines
+import Theorems.Thm_RH_DimensionCollapse_rh_iff_d4Lines
+import Theorems.Thm_RH_DimensionCollapse_rh_iff_e8Lines
+import Theorems.Thm_RH_DimensionCollapse_rh_of_strip
+import Theorems.Thm_RH_DoorCascade_rh_of_curveTowerLimit
+import Theorems.Thm_RH_DoorDeBruijn_LiXi_riemannHypothesis_of_li_poly_lower
+import Theorems.Thm_RH_DoorDeBruijn_LiXi_riemannHypothesis_of_li_subexp_lower
+import Theorems.Thm_RH_DoorDeBruijn_LiXi_thesisRH_iff_li_poly_lower
+import Theorems.Thm_RH_DoorDeBruijn_LiXi_thesisRH_iff_li_subexp_lower
+import Theorems.Thm_RH_DoorDeBruijn_LiXi_thesisRH_of_li_poly_lower
+import Theorems.Thm_RH_DoorDeBruijn_LiXi_thesisRH_of_li_subexp_lower
+import Theorems.Thm_RH_DoorDeBruijn_Li_one_lt_norm_wOf_iff
+import Theorems.Thm_RH_E8Absorption_mellin_P8reg_eq_zero_iff
+import Theorems.Thm_RH_E8Hodge_photonFree_iff_hodgeHyp
+import Theorems.Thm_RH_EisChain_riemannHypothesis_of_Leta0_ne_zero
+import Theorems.Thm_RH_EisChain_riemannHypothesis_of_pfLevelE
+import Theorems.Thm_RH_EisChain_riemannHypothesis_of_pfLevelE_ge_three
+import Theorems.Thm_RH_EisChain_thesisRH_of_pfLevelE
+import Theorems.Thm_RH_EisensteinPoint_ladder_rungDefinite_iff
+import Theorems.Thm_RH_EisensteinPoint_rh_iff_eisenstein_points
+import Theorems.Thm_RH_EisensteinPoint_rungDefinite_iff_eisL
+import Theorems.Thm_RH_FLTLaws_mem_conj_iff
+import Theorems.Thm_RH_FLTLaws_mem_stab_iff
+import Theorems.Thm_RH_Flips_pdOn_path_iff
+import Theorems.Thm_RH_Flips_pfMat_iff_psdOn
+import Theorems.Thm_RH_FoldOrbits_foldStep_iff_noSplit
+import Theorems.Thm_RH_FoldOrbits_foldStep_iff_rh
+import Theorems.Thm_RH_FoldOrbits_levelOne_L_zero_iff
+import Theorems.Thm_RH_FoldOrbits_levelOne_L_zero_symm
+import Theorems.Thm_RH_FoldOrbits_levelOne_Λ_zero_iff
+import Theorems.Thm_RH_FoldOrbits_mem_rungOrbit
+import Theorems.Thm_RH_FoldOrbits_midpoint_mem_orbitLines_iff
+import Theorems.Thm_RH_FoldOrbits_noSplit_iff_rh
+import Theorems.Thm_RH_FoldOrbits_onAxes_iff
+import Theorems.Thm_RH_FoldOrbits_orbitDefinite_iff_not_mem_badRungs
+import Theorems.Thm_RH_FoldOrbits_orbitFoldStep_iff_foldStep
+import Theorems.Thm_RH_FoldOrbits_orbitLines_nodup_iff
+import Theorems.Thm_RH_FoldOrbits_rh_iff_no_badRung
+import Theorems.Thm_RH_FoldOrbits_rh_iff_strip
+import Theorems.Thm_RH_FoldOrbits_rh_of_foldStep
+import Theorems.Thm_RH_FoldOrbits_rh_of_rungDefinite
+import Theorems.Thm_RH_FoldOrbits_rungDefinite_gt_four_iff
+import Theorems.Thm_RH_FoldOrbits_rungDefinite_iff
+import Theorems.Thm_RH_FoldOrbits_rungDefinite_iff_completed
+import Theorems.Thm_RH_FoldOrbits_rungDefinite_iff_orbitDefinite
+import Theorems.Thm_RH_FoldOrbits_rungOrbit_meets_midpoint_iff
+import Theorems.Thm_RH_FoldOrbits_rungRefl_fixed_iff
+import Theorems.Thm_RH_FoldOrbits_threeAxes_merge_iff
+import Theorems.Thm_RH_FoldOrbits_zeta_ne_zero_of_re_nonpos
+import Theorems.Thm_RH_FoldOrbits_zeta_ne_zero_of_rh
+import Theorems.Thm_RH_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_abscissa
+import Theorems.Thm_RH_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_foldStepAt
+import Theorems.Thm_RH_FoldStepChase_above_iff_zeroFree
+import Theorems.Thm_RH_FoldStepChase_foldStepAt_four_iff_quasiRH
+import Theorems.Thm_RH_FoldStepChase_foldStepAt_four_iff_uniform
+import Theorems.Thm_RH_FoldStepChase_foldStepAt_iff_abscissa
+import Theorems.Thm_RH_FoldStepChase_foldStep_iff_abscissa
+import Theorems.Thm_RH_FoldStepChase_foldStep_iff_forall_at
+import Theorems.Thm_RH_FoldStepChase_foldStep_upTo_iff
+import Theorems.Thm_RH_FoldStepChase_rh_iff_abscissa
+import Theorems.Thm_RH_FoldStepChase_rungDefinite_iff_forall_upTo
+import Theorems.Thm_RH_FoldStepChase_rungs_definite_iff_zeroFree
+import Theorems.Thm_RH_FoldStepChase_zeta_mirror_ne
+import Theorems.Thm_RH_GoldenFold_zeta_ne_zero_of_linearGoldenFold
+import Theorems.Thm_RH_Golden_chi5_ne_one
+import Theorems.Thm_RH_Golden_goldenRH
+import Theorems.Thm_RH_Golden_goldenRH_iff
+import Theorems.Thm_RH_Golden_zeta_ne_zero_of_goldenRH
+import Theorems.Thm_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_H_zero_eq_zero_iff
+import Theorems.Thm_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_realRooted_iff_stripAt_zero
+import Theorems.Thm_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_H_zero_eq_zero_iff
+import Theorems.Thm_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_chain_ends_at_rh
+import Theorems.Thm_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_realRooted_iff_hasOnlyRealZeros
+import Theorems.Thm_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_realRooted_iff_stripAt_zero
+import Theorems.Thm_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_realRooted_zero_iff_rh
+import Theorems.Thm_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_rh_of_lambdaT_le_zero
+import Theorems.Thm_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_stripRadius_pos_iff
+import Theorems.Thm_RH_Hammer_JensenClosed_RH_Jensen_hyperbolic_two_iff_turan
+import Theorems.Thm_RH_Hammer_JensenClosed_RH_Jensen_quadratic_realRoots_iff
+import Theorems.Thm_RH_Hammer_JensenClosed_RH_Jensen_rh_of_jensen_hyperbolic
+import Theorems.Thm_RH_Hammer_JensenClosed_RH_Jensen_γ_turan_iff_b
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_riemannHypothesis_of_magic2
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_riemannHypothesis_of_magicE
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_riemannHypothesis_of_magicP
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_riemannHypothesis_of_magicP_hodge
+import Theorems.Thm_RH_Hammer_WidenHammer_widen_iff_dilation
+import Theorems.Thm_RH_Hammer_WidenTwo_widenCore_two_iff
+import Theorems.Thm_RH_Helicity_rh_iff_no_antiAligned
+import Theorems.Thm_RH_HodgeRealisation_rh_iff_nonempty_hodgeRealisation
+import Theorems.Thm_RH_HodgeRealisation_rh_of_hodgeRealisation
+import Theorems.Thm_RH_Hodge_hodgeHyp_iff_index_le_one
+import Theorems.Thm_RH_Hodge_pfMat_iff_hodgeHyp
+import Theorems.Thm_RH_Hodge_pfSpan_iff_hodgeHyp
+import Theorems.Thm_RH_Hodge_weil_hodgeHyp_iff_index_le_one
+import Theorems.Thm_RH_HornWick_Cusp_edge_iff
+import Theorems.Thm_RH_HornWick_Cusp_lt_edge_iff
+import Theorems.Thm_RH_HornWick_Ladder_chebA_eq_zero_iff
+import Theorems.Thm_RH_HornWick_Ladder_rung_two
+import Theorems.Thm_RH_HornWick_rh_of_door
+import Theorems.Thm_RH_HornWick_rh_of_shedIsWeil
+import Theorems.Thm_RH_Horn_hornLimit_iff_hypConverges
+import Theorems.Thm_RH_Horn_hornPositivity_iff_zeta_form
+import Theorems.Thm_RH_Horn_rh_of_hornLimit
+import Theorems.Thm_RH_Hub_leaf_iff_mathlibRH
+import Theorems.Thm_RH_Hub_leaf_iff_photonFree
+import Theorems.Thm_RH_Hub_leaf_iff_selfAdjoint
+import Theorems.Thm_RH_Hub_leaf_iff_stability
+import Theorems.Thm_RH_Hub_leaf_iff_thesisRH
+import Theorems.Thm_RH_Hub_mathlibRH_imp_thesisRH
+import Theorems.Thm_RH_Hurwitz_riemannHypothesis_of_zeroFree_limit
+import Theorems.Thm_RH_KerrModeMap_omega_real_iff
+import Theorems.Thm_RH_LPMargin_margin_single_nonneg_iff
+import Theorems.Thm_RH_LaxMilgram_norm_realisation_of_coercive
+import Theorems.Thm_RH_LeeYangHurwitz_riemannHypothesis_of_leeYang_stages
+import Theorems.Thm_RH_LevelThree_Band_Wire_riemannHypothesis_of_pfLevel_ge_four
+import Theorems.Thm_RH_LevinsonStep_cross_iff_sectors
+import Theorems.Thm_RH_LevinsonStep_riemannHypothesis_of_cross
+import Theorems.Thm_RH_LevinsonStep_statPos_iff_cross
+import Theorems.Thm_RH_LevinsonStep_statPos_iff_sectors
+import Theorems.Thm_RH_LevinsonStep_statPos_succ_iff_cross
+import Theorems.Thm_RH_LineCount_mem_boxZeros
+import Theorems.Thm_RH_LineCount_riemannHypothesis_iff_count
+import Theorems.Thm_RH_LineCount_riemannHypothesis_iff_poisson
+import Theorems.Thm_RH_NaturalHodgeWiring_riemannHypothesis_of_windowRealisation_tower
+import Theorems.Thm_RH_NaturalHodgeWiring_windowRealisation_tower
+import Theorems.Thm_RH_NaturalHodge_NatData_hodgeHyp_iff_split
+import Theorems.Thm_RH_NaturalHodge_natural_iff_even_odd
+import Theorems.Thm_RH_NaturalHodge_oddDiag_iff
+import Theorems.Thm_RH_NaturalHodge_oddLinear_iff
+import Theorems.Thm_RH_NaturalHodge_rh_of_natural
+import Theorems.Thm_RH_NaturalHodge_rh_of_natural_even
+import Theorems.Thm_RH_NaturalOfMeasure_riemannHypothesis_of_density
+import Theorems.Thm_RH_NaturalOfMeasure_riemannHypothesis_of_measure
+import Theorems.Thm_RH_OneSided_riemannHypothesis_of_oneSided_mertens
+import Theorems.Thm_RH_OneSided_riemannHypothesis_of_oneSided_of_rel
+import Theorems.Thm_RH_OneSided_riemannHypothesis_of_oneSided_riesz
+import Theorems.Thm_RH_OneSided_riemannHypothesis_of_oneSided_sharp
+import Theorems.Thm_RH_OneSided_zeta_ne_zero_of_oneSided_dilAvg
+import Theorems.Thm_RH_OneSided_zeta_ne_zero_of_oneSided_dilAvgP
+import Theorems.Thm_RH_OneSided_zeta_ne_zero_of_oneSided_exponent
+import Theorems.Thm_RH_OneSided_zeta_ne_zero_of_oneSided_mertens_exponent
+import Theorems.Thm_RH_P2M_ConnesGreen_mathlib_RH_iff_all_full_covariance_bounds
+import Theorems.Thm_RH_P2M_ConnesGreen_weilPositive_iff_all_full_covariance_bounds
+import Theorems.Thm_RH_P2M_ConnesRZFrontier_weilPositive_iff_mathlib_RH
+import Theorems.Thm_RH_P2M_riemannZeta_neg_odd_ne_zero
+import Theorems.Thm_RH_Paths_Casimir_rh_iff_casimir_floor
+import Theorems.Thm_RH_Paths_FirstFailure_rh_of_allLevels
+import Theorems.Thm_RH_Paths_Scattering_LaxPhillips_rh_iff_LP_decay
+import Theorems.Thm_RH_Paths_Scattering_LaxPhillips_rh_iff_LP_vertical
+import Theorems.Thm_RH_Paths_Scattering_casimir_parabola_iff
+import Theorems.Thm_RH_Paths_Scattering_isPole_phi_iff
+import Theorems.Thm_RH_Paths_Scattering_phi_mul_one_sub_iff
+import Theorems.Thm_RH_Paths_Scattering_rh_iff_casimir_parabola
+import Theorems.Thm_RH_Paths_Scattering_rh_iff_resonances_quarter
+import Theorems.Thm_RH_Paths_Scattering_rh_iff_resonances_re_le_quarter
+import Theorems.Thm_RH_Paths_Scattering_rh_iff_zeta_two_mul
+import Theorems.Thm_RH_Paths_Shedding_leaf_iff_shed
+import Theorems.Thm_RH_Paths_Shedding_zeta_eq_zero_iff_shed
+import Theorems.Thm_RH_Paths_SpecZ_Examples_specGraph_iff
+import Theorems.Thm_RH_Paths_WeightDynamic_eisenstein_offset_zero_iff
+import Theorems.Thm_RH_Paths_WeilHodge_rh_iff_weilHodgeIndex
+import Theorems.Thm_RH_Paths_WeilHodge_weilHodgeIndex_iff_photonFree
+import Theorems.Thm_RH_PencilGaps_Wire_riemannHypothesis_of_eichlerGram_sectors_no_harch
+import Theorems.Thm_RH_PencilGaps_evenSectorPositive_iff_exists_eichlerGram
+import Theorems.Thm_RH_PencilGaps_oddSectorPositive_iff_exists_eichlerGram
+import Theorems.Thm_RH_PencilGaps_riemannHypothesis_of_eichlerGram_sectors
+import Theorems.Thm_RH_PencilGaps_windowPositive_iff_exists_eichlerGram
+import Theorems.Thm_RH_PhotonRenorm_riemannHypothesis_of_renormalized
+import Theorems.Thm_RH_PhotonRow_heckeEig_eq_photon_iff
+import Theorems.Thm_RH_PhotonSector_riemannHypothesis_of_photonTower
+import Theorems.Thm_RH_Plans_DedekindGaussian_riemannHypothesis_of_dedekindGaussian_ne_zero
+import Theorems.Thm_RH_PrimePath_copies_merge_iff
+import Theorems.Thm_RH_PrimePath_first_copy_summable_iff
+import Theorems.Thm_RH_PrimePath_summable_vonMangoldt_rpow_iff
+import Theorems.Thm_RH_QiChain_riemannHypothesis_of_pfLevelK
+import Theorems.Thm_RH_QiChain_riemannHypothesis_of_pfLevelK_ge_four
+import Theorems.Thm_RH_QiChain_thesisRH_of_pfLevelK
+import Theorems.Thm_RH_QiLevelFive_pfLevelK_five_iff
+import Theorems.Thm_RH_QiLevelFour_pfLevelK_four_iff
+import Theorems.Thm_RH_RHCurves_psl_mk_eq_one
+import Theorems.Thm_RH_RiemannRochAttack_exists_weilRR_iff_rh
+import Theorems.Thm_RH_RiemannRochAttack_h1_nonneg_iff_rh
+import Theorems.Thm_RH_RiemannRochAttack_nonempty_weilRRQ_iff_pfAt
+import Theorems.Thm_RH_RiemannRochAttack_rh_of_weilRR
+import Theorems.Thm_RH_RiemannRochAttack_rh_of_weilRRQ
+import Theorems.Thm_RH_RiemannRochAttack_rr_any_eff_iff_rh
+import Theorems.Thm_RH_RiemannRochAttack_rr_bot_iff
+import Theorems.Thm_RH_RiemannRochAttack_weilRRQ_iff_rh
+import Theorems.Thm_RH_RungRoute_riemannHypothesis_of_rungMaps
+import Theorems.Thm_RH_Sections_riemannHypothesis_of_approx
+import Theorems.Thm_RH_Sections_riemannHypothesis_of_approx_xi
+import Theorems.Thm_RH_Sections_riemannHypothesis_of_dist_xi
+import Theorems.Thm_RH_Sections_riemannHypothesis_of_grass_completions
+import Theorems.Thm_RH_Sections_riemannHypothesis_of_loop_completions
+import Theorems.Thm_RH_Sections_zeta_ne_zero_of_approx
+import Theorems.Thm_RH_Sections_zeta_ne_zero_of_close
+import Theorems.Thm_RH_Sections_zeta_ne_zero_of_grass_close
+import Theorems.Thm_RH_Sections_zeta_ne_zero_of_section_close_xi
+import Theorems.Thm_RH_SheetSwap_sigma_fixed_iff
+import Theorems.Thm_RH_Shot_heckePoly_eq_zero_iff
+import Theorems.Thm_RH_Shot_hpos_iff_onLine
+import Theorems.Thm_RH_Shot_mul_one_sub_im_eq_zero_iff
+import Theorems.Thm_RH_Shot_rh_of_selfAdjoint
+import Theorems.Thm_RH_Shot_riemannZeta_ne_zero_of_real
+import Theorems.Thm_RH_Shot_zeta_ne_zero_of_HSP
+import Theorems.Thm_RH_Shot_zeta_ne_zero_of_eulerProduct_converges
+import Theorems.Thm_RH_Shot_zeta_ne_zero_of_goldenEulerProduct
+import Theorems.Thm_RH_Shot_zeta_ne_zero_of_hilbertPolya
+import Theorems.Thm_RH_Shot_zeta_ne_zero_of_selfAdjoint
+import Theorems.Thm_RH_Shot_zeta_ne_zero_of_selfAdjoint_of_noRealZero
+import Theorems.Thm_RH_Shot_zeta_ne_zero_of_tower
+import Theorems.Thm_RH_Shot_zeta_ne_zero_of_transport
+import Theorems.Thm_RH_Shot_zeta_ne_zero_of_weil_positivity
+import Theorems.Thm_RH_Span_free_representation_iff
+import Theorems.Thm_RH_Span_free_scale_match_iff
+import Theorems.Thm_RH_Stitch_TransferStep_widen_core_ge_three
+import Theorems.Thm_RH_Stitch_TransferStep_widen_core_iff
+import Theorems.Thm_RH_Stitch_riemannHypothesis_of_widen_core
+import Theorems.Thm_RH_SymmetricLevels_riemannHypothesis_of_symmetricLevels
+import Theorems.Thm_RH_Thesis_BanachWiden_riemannHypothesis_of_banach_approx
+import Theorems.Thm_RH_Thesis_BanachWiden_riemannHypothesis_of_fixedPoint_approx
+import Theorems.Thm_RH_Thesis_BanachWiden_riemannHypothesis_of_ricciScaling_approx
+import Theorems.Thm_RH_Thesis_BornHeight_nonempty_construction_iff
+import Theorems.Thm_RH_Thesis_BornHeight_riemannHypothesis_of_construction
+import Theorems.Thm_RH_Thesis_CC_Skel_eps_form_bound
+import Theorems.Thm_RH_Thesis_CC_Skel_sonin_trace_identity
+import Theorems.Thm_RH_Thesis_FLT167_frob167_fixed_iff
+import Theorems.Thm_RH_Thesis_Fib_hcomp_iff_monotone
+import Theorems.Thm_RH_Thesis_Fib_zeta_ne_zero_of_golden_induction
+import Theorems.Thm_RH_Thesis_GraphCasimir_casimir_im_eq_zero_iff
+import Theorems.Thm_RH_Thesis_GraphCasimir_rh_iff_casimir_ge_quarter
+import Theorems.Thm_RH_Thesis_GraphCasimir_rh_iff_casimir_real
+import Theorems.Thm_RH_Thesis_Ihara_ihara_substitution
+import Theorems.Thm_RH_Thesis_MoebiusDoor_rh_of_mertensSqrt
+import Theorems.Thm_RH_Thesis_MoebiusDoor_riemannZeta_ne_zero_of_half_lt_re
+import Theorems.Thm_RH_Thesis_PhotonFree_photonFree_iff_rh
+import Theorems.Thm_RH_Thesis_PhotonFree_zeta_ne_zero_of_photonFree
+import Theorems.Thm_RH_Thesis_PhotonSplit_nonneg_iff_photonFree_and_resolvent
+import Theorems.Thm_RH_Thesis_Polya_rh_of_realRooted_near_zero
+import Theorems.Thm_RH_Thesis_Reflection_reflect_fixed_iff
+import Theorems.Thm_RH_Thesis_Reflection_rh_iff_reflect_fixed
+import Theorems.Thm_RH_Thesis_RicciBrandt167_ricci_fixed_space_167
+import Theorems.Thm_RH_Thesis_Ricci_CMOrders_mem_Lam0
+import Theorems.Thm_RH_Thesis_Ricci_CMOrders_mem_Lam1
+import Theorems.Thm_RH_Thesis_Ricci_FLTAtkinLehner_exists_coordinates
+import Theorems.Thm_RH_Thesis_Ricci_FLTAtkinLehner_mem_leftIdeal
+import Theorems.Thm_RH_Thesis_Ricci_FLTAtkinLehner_tmul_one_mem_finiteAdeleBox_iff
+import Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh
+import Theorems.Thm_RH_Thesis_Throat_zeta_ne_zero_of_throat_gram
+import Theorems.Thm_RH_Thesis_Transfer_zeta_ne_zero_of_base_and_transfer
+import Theorems.Thm_RH_Thesis_Xi_xi_zero_iff
+import Theorems.Thm_RH_Thesis_riemannZeta_ne_zero_of_mem_Ioo
+import Theorems.Thm_RH_TowerLimitRealisation_riemannHypothesis_of_limitWindowRealisation
+import Theorems.Thm_RH_TowerLimitRealisation_riemannHypothesis_of_limitWindowRealisation_wire
+import Theorems.Thm_RH_TowerLimit_Wire_rh_of_brandtSystem_windowMap
+import Theorems.Thm_RH_VitaliLeeYang_leaf_of_leeYang_stages_vitali
+import Theorems.Thm_RH_VitaliLeeYang_rh_of_deBruijn_sequence_vitali
+import Theorems.Thm_RH_VitaliLeeYang_rh_of_leeYang_approximants_vitali
+import Theorems.Thm_RH_VitaliLeeYang_rh_of_leeYang_ising_approximants_vitali
+import Theorems.Thm_RH_VitaliLeeYang_rh_of_leeYang_ising_diagonal_vitali
+import Theorems.Thm_RH_VitaliLeeYang_rh_of_primon_stages_vitali
+import Theorems.Thm_RH_VitaliLeeYang_rh_of_realRooted_polynomials_vitali
+import Theorems.Thm_RH_VitaliLeeYang_rh_of_siteProd_approximants_vitali
+import Theorems.Thm_RH_VitaliLeeYang_riemannHypothesis_of_leeYang_stages_vitali
+import Theorems.Thm_RH_VitaliLeeYang_riemannHypothesis_of_zeroFree_limit_vitali
+import Theorems.Thm_RH_WLevel_rh_of_wCascade
+import Theorems.Thm_RH_WalkAngle_tree_eq_two_sqrt_iff
+import Theorems.Thm_RH_WalkAngle_tree_real_iff
+import Theorems.Thm_RH_WardSpectral_rh_of_spectral
+import Theorems.Thm_RH_WardSpectral_spectral_iff_rh
+import Theorems.Thm_RH_WeilParity_riemannHypothesis_of_sectors
+import Theorems.Thm_RH_Window_leaf_of_thesisRH
+import Theorems.Thm_RH_Window_zeta_ne_zero_of_definite_double
+import Theorems.Thm_RH_Window_zeta_ne_zero_of_golden_fold
+import Theorems.Thm_RH_Window_zeta_ne_zero_of_krein_double
+import Theorems.Thm_RH_Window_zeta_ne_zero_of_photon_double
+import Theorems.Thm_RH_Window_zeta_ne_zero_of_square_plus_nonneg
+import Theorems.Thm_RH_Wire_riemannHypothesis_of_weil_eq_onLine
+import Theorems.Thm_RH_ZQSwitch_MagicMap_Wire_riemannHypothesis_of_poincare_ge_three
+import Theorems.Thm_RH_ZQSwitch_MagicMap_riemannHypothesis_of_poincare
+import Theorems.Thm_RH_ZQSwitch_MagicMap_widen_core_iff_poincare
+import Theorems.Thm_RH_ZQSwitch_OneWindow_base_level_two_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_base_level_two_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_chain_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_deep_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_mathlibRH_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_nondegOn_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfMat_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfMat_option_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfMat_step_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfMat_step_iff_of_neg
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_add_rankOne
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_option_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_option_iff_of_delta_ne
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_option_iff_of_delta_zero
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_step_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_step_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_step_iff_of_neg
+import Theorems.Thm_RH_ZQSwitch_OneWindow_photonFree_data_blind
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posM_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posM_iff_ge_neg_two
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posM_iff_pfm_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posM_iff_pfm_photon
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posM_iff_psd
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posM_step_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posSpan_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posSpan_iff_photon_window
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posSpan_step_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_rh_iff_bddBelow
+import Theorems.Thm_RH_ZQSwitch_OneWindow_rh_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_stability_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_stability_iff_posSpan
+import Theorems.Thm_RH_ZQSwitch_OneWindow_widenCore_iff_energy
+import Theorems.Thm_RH_ZQSwitch_Rung_riemannHypothesis_of_rungMagic
+import Theorems.Thm_RH_ZQSwitch_Witt_no_negPlane_iff
+import Theorems.Thm_RH_generalized_riemann_hypothesis
+import Theorems.Thm_RH_riemann_hypothesis
+import Theorems.Thm_RH_riemann_hypothesis_of_zeta_ne_zero
+import Theorems.Thm_RH_zeta_ne_zero_of_half_lt_re
+import Theorems.Thm_Thermo47_classNumberOne_iff
+import Theorems.Thm_Thermo47_commensurable_iff_rational
+import Theorems.Thm_Thermo47_eunit_iff
+import Theorems.Thm_Thermo47_eunits_mem
+import Theorems.Thm_Thermo47_fib_squares_upto
+import Theorems.Thm_Thermo47_ihara_photon
+import Theorems.Thm_Thermo47_mem_A2shell
+import Theorems.Thm_Thermo47_mem_D3shell
+import Theorems.Thm_Thermo47_mem_box
+import Theorems.Thm_Thermo47_mem_cube
+import Theorems.Thm_Thermo47_mem_sqbox
+import Theorems.Thm_Thermo47_norm_eq_inv_sqrt_iff
+import Theorems.Thm_Thermo47_norm_eq_one_iff
+import Theorems.Thm_Thermo47_photon_gap_int
+import Theorems.Thm_rh_iff_re_logDeriv_xi_nonneg
+import Theorems.Thm_riemannHypothesis_of_all_rungs
+import Theorems.Thm_riemannHypothesis_of_collapseRung_two
+import Theorems.Thm_riemannHypothesis_of_re_logDeriv_xi_nonneg
+import Theorems.Thm_riemannZeta_ne_zero_re_zero
+import Theorems.Thm_rungs_iff_zeroFree
+import Theorems.Thm_sectors_no_harch
+import Vendor.Whole.Nov01.BCGNS
+import Vendor.Whole.Nov01.BCPartition
+import Vendor.Whole.Nov01.BCSpec
+import Vendor.Whole.Nov01.Connect
+import Vendor.Whole.Nov01.KreinGuptaBleuler
+import Vendor.Whole.Nov01.SpecZCohomology
+import Vendor.Whole.Nov03.DoorWiden
+import Vendor.Whole.Nov03.FillDeBruijn
+import Vendor.Whole.Nov03.FillM3M7
+import Vendor.Whole.Nov03.Stitches
+import Vendor.Whole.Nov03.WidenPrime
+import Vendor.Whole.Nov03.check_feeds
+import Vendor.Whole.Nov05.CollapseBridge
+import Vendor.Whole.Nov05.DimCascade
+import Vendor.Whole.Nov05.EFBridge
+import Vendor.Whole.Nov07.GoldenStep
+import Vendor.Whole.Nov07.Gross23
+import Vendor.Whole.Nov07.GrossLattice
+import Vendor.Whole.Nov07.KerrComplexTime
+import Vendor.Whole.Nov07.MaximalLam0
+import Vendor.Whole.Nov07.MonsterFlip
+import Vendor.Whole.Nov08.Divisors
+import Vendor.Whole.Nov08.GoldenResidue
+import Vendor.Whole.Nov08.KnotsPrimes
+import Vendor.Whole.Nov08.Orbits
+import Vendor.Whole.Nov08.PinningLemma
+import Vendor.Whole.Nov08.Superradiance
+import Vendor.Whole.Nov08.ThetaOrbits
+import Vendor.Whole.Nov08.Toeplitz
+import Vendor.Whole.Nov08.ZeroSquares
+import Vendor.Whole.Nov10.WireConnes
+import Vendor.Whole.Nov10.WireKerr
+import Vendor.Whole.Nov11.FiniteMassGap
+import Vendor.Whole.Nov12.CertTower
+import Vendor.Whole.Nov12.CertTowerGap
+import Vendor.Whole.Nov12.GroundStateDoor
+import Vendor.Whole.Nov12.PrimonGasLeeYang
+import Vendor.Whole.Nov12.QiGroundStateDoor
+import Vendor.Whole.Nov12.WeilCriterionKBody
+import Vendor.Whole.Nov13.OddSectorTwo
+import Vendor.Whole.Nov15.Compositions
+import Vendor.Whole.Nov15.FarPairingDoor
+import Vendor.Whole.Nov15.GoldenDoor
+import Vendor.Whole.Nov15.MultiplierCover
+import Vendor.Whole.Nov15.OneSidedFarDoor
+import Vendor.Whole.Nov15.OneSidedWire
+import Vendor.Whole.Nov15.PhotonFreeDoor
+import Vendor.Whole.Nov15.PositivityDoor
+import Vendor.Whole.Nov15.WiringAuto
+import Vendor.Whole.Nov15.WiringPass
+import Vendor.Whole.Nov15.WiringPass2
+import Vendor.Whole.Nov15.WiringPass3
+import Vendor.Whole.Nov15.WiringPass4
+import Vendor.Whole.Nov15.WiringPass5
+import Vendor.Whole.Nov16.Bootstrap
+import Vendor.Whole.Nov16.BrandtSeries
+import Vendor.Whole.Nov16.ECriterion
+import Vendor.Whole.Nov16.GoldenChain
+import Vendor.Whole.Nov16.HawkingPage
+import Vendor.Whole.Nov16.HorizonWindow
+import Vendor.Whole.Nov16.LetterConvergence
+import Vendor.Whole.Nov16.LightCone
+import Vendor.Whole.Nov16.OddSectorThree
+import Vendor.Whole.Nov16.PrimeFixedPoint
+import Vendor.Whole.Nov16.QiCriterion
+import Vendor.Whole.Nov16.RicciHorth
+import Vendor.Whole.Nov16.TouchStep
+import Vendor.Whole.Nov16.TwelveFold
+import Vendor.Whole.Nov16.Winding
+import Vendor.Whole.Nov17.CriticalDuality
+import Vendor.Whole.Nov17.CutOverlap
+import Vendor.Whole.Nov17.EisensteinIndex
+import Vendor.Whole.Nov17.GalerkinRepair
+import Vendor.Whole.Nov17.GhostHost
+import Vendor.Whole.Nov17.GrossKeatingHeight
+import Vendor.Whole.Nov17.GroundStateRepair
+import Vendor.Whole.Nov17.HeckeReality
+import Vendor.Whole.Nov17.LeeYangOpening
+import Vendor.Whole.Nov17.LeechLock
+import Vendor.Whole.Nov17.LocalisedLimit
+import Vendor.Whole.Nov17.MollifiedCut
+import Vendor.Whole.Nov17.PoleWeight
+import Vendor.Whole.Nov17.RealAxisDoor
+import Vendor.Whole.Nov17.SoftLower
+import Vendor.Whole.Nov17.SquareDoor
+import Vendor.Whole.Nov17.WidenCoreAttempt
+import Vendor.Whole.Nov17.ZeroModel
+import Vendor.Whole.Nov18.ApproxGround
+import Vendor.Whole.Nov18.CodeHodge
+import Vendor.Whole.Nov18.GroundStateExists
+import Vendor.Whole.Nov18.JitterbugStates
+import Vendor.Whole.Nov18.KernelOverlap
+import Vendor.Whole.Nov18.OverlapGap
+import Vendor.Whole.Nov18.RamanujanDoor
+import Vendor.Whole.Nov18.Reflection
+import Vendor.Whole.Nov18.SheetIdentity
+import Vendor.Whole.Nov18.TwoSheets
+import Vendor.Whole.Nov19.BoundGivesHeat
+import Vendor.Whole.Nov19.BrandtLatch
+import Vendor.Whole.Nov19.CoinDoor
+import Vendor.Whole.Nov19.HeatRamanujan
+import Vendor.Whole.Nov19.HeatStep
+import Vendor.Whole.Nov19.PinnedLatch
+import Vendor.Whole.Nov19.PinnedReading
+import Vendor.Whole.Nov19.SecondDiffDoor
+import Vendor.Whole.Nov20.AlpoClose
+import Vendor.Whole.Nov20.GzDoor
+import Vendor.Whole.Nov20.StepanovM5
+import Vendor.Whole.Oct30.ZetaPoleDoor
+import Vendor.Whole.Other.V265AtPin
+
+/-!
+# TieOut — the statements the record proves equivalent to RH (or to GRH), each derived from it
+
+For every equivalence `c : ∀ xs, a ↔ b` of the built tree with one side following from `RiemannHypothesis` (or from `RH.AlpoClose.EveryCharacter`, GRH for Dirichlet `L`), the other side, as `RH.TieOut.<c less RH.>`; for every door whose input follows, that input, as `RH.TieOut.Door.<door>.in<i>`; for every open statement that follows, that statement, as `RH.TieOut.Open.<name>`. Each proof is `tie_out` (TieOutTactic): the equivalence and the theorem of this file its other side comes from. Generated by the run of TieOutMeta in TieOutBuilt.lean.
+-/
+
+/-- GRH for Dirichlet `L` (`EveryCharacter`) gives `GoldenRH`: `ζ` has no zero right of the critical line (the trivial
+character of modulus 1) and neither has `L(s, χ₅)` (`χ₅ ≠ 1`). On the proof path it closes the open statement
+`RH.Golden.goldenRH` from the GRH root's statement. -/
+theorem RH.TieOut.Golden.goldenRH_of_everyCharacter (h : RH.AlpoClose.EveryCharacter) : RH.Golden.GoldenRH :=
+  RH.Golden.goldenRH_iff.2 ⟨RH.AlpoClose.leaf_of_everyCharacter h,
+    fun s hs => h 5 RH.Golden.chi5 s hs (Or.inl RH.Golden.chi5_ne_one)⟩
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Bootstrap.Kerr.rh_iff_zeros_in_gap`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Bootstrap.Kerr.rh_iff_zeros_in_gap` to the root's statement. -/
+theorem RH.TieOut.Bootstrap.Kerr.rh_iff_zeros_in_gap (h : RiemannHypothesis) :
+    ∀ (ρ : ℂ),
+      RH.Thesis.IsNontrivialZero ρ →
+        (RH.Bootstrap.Kerr.slitVar ρ).im = 0 ∧
+          Real.exp (-(2 * Real.arsinh 1)) ≤ (RH.Bootstrap.Kerr.slitVar ρ).re ∧
+            (RH.Bootstrap.Kerr.slitVar ρ).re ≤ Real.exp (2 * Real.arsinh 1) := by
+  tie_out RH.Bootstrap.Kerr.rh_iff_zeros_in_gap using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Bootstrap.Winding.rh_iff_winding_bound`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Bootstrap.Winding.rh_iff_winding_bound` to the root's statement. -/
+theorem RH.TieOut.Bootstrap.Winding.rh_iff_winding_bound (h : RiemannHypothesis) :
+    ∀ (ρ : ℂ),
+      RH.Thesis.IsNontrivialZero ρ →
+        ∃ (ℓ : ℝ), 1 < ℓ ∧ ∃ (C : ℝ), ∀ (k : ℕ), ‖((↑ℓ : ℂ) ^ ρ) ^ k + ((↑ℓ : ℂ) ^ (1 - ρ)) ^ k‖ ≤ C * √ℓ ^ k := by
+  tie_out RH.Bootstrap.Winding.rh_iff_winding_bound using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.BoundGivesHeat.rh_iff_ramanujanAt`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.BoundGivesHeat.rh_iff_ramanujanAt` to the root's statement. -/
+theorem RH.TieOut.BoundGivesHeat.rh_iff_ramanujanAt (h : RiemannHypothesis) :
+    ∀ {q : ℕ}, Nat.Prime q → RH.BoundGivesHeat.RamanujanAt q := by
+  tie_out RH.BoundGivesHeat.rh_iff_ramanujanAt using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.BoundGivesHeat.rh_iff_ramanujanBound`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.BoundGivesHeat.rh_iff_ramanujanBound` to the root's statement. -/
+theorem RH.TieOut.BoundGivesHeat.rh_iff_ramanujanBound (h : RiemannHypothesis) :
+    RH.Companion.RamanujanBound := by
+  tie_out RH.BoundGivesHeat.rh_iff_ramanujanBound using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.BrandtSeries.rh_iff_eisEigen_zeros`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.BrandtSeries.rh_iff_eisEigen_zeros` to the root's statement. -/
+theorem RH.TieOut.BrandtSeries.rh_iff_eisEigen_zeros (h : RiemannHypothesis) :
+    ∀ {p : ℕ},
+      Nat.Prime p →
+        ∀ (s : ℂ), 0 < s.re → s.re < 2 → RH.BrandtSeries.eisEigen p s = 0 → s.re = 1 / 2 ∨ s.re = 1 ∨ s.re = 3 / 2 := by
+  tie_out RH.BrandtSeries.rh_iff_eisEigen_zeros using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Bridge.DeBruijn.realRooted_zero_iff_rh`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Bridge.DeBruijn.realRooted_zero_iff_rh` to the root's statement. -/
+theorem RH.TieOut.Bridge.DeBruijn.realRooted_zero_iff_rh (h : RiemannHypothesis) :
+    RH.Thesis.Polya.RealRooted 0 := by
+  tie_out RH.Bridge.DeBruijn.realRooted_zero_iff_rh using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.CoinDoor.rh_iff_coin_pays`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.CoinDoor.rh_iff_coin_pays` to the root's statement. -/
+theorem RH.TieOut.CoinDoor.rh_iff_coin_pays (h : RiemannHypothesis) :
+    ∀ (T : ℝ), 0 ≤ T → (RH.CoinDoor.Owed T).encard ≤ (RH.CoinDoor.Paid T).encard := by
+  tie_out RH.CoinDoor.rh_iff_coin_pays using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.ConnectLeeYang.rh_iff_realRooted_approximants`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.ConnectLeeYang.rh_iff_realRooted_approximants` to the root's statement. -/
+theorem RH.TieOut.ConnectLeeYang.rh_iff_realRooted_approximants (h : RiemannHypothesis) :
+    ∃ (F : ℕ → ℂ → ℂ),
+      (∀ (k : ℕ), Differentiable ℂ (F k)) ∧
+        (∀ (k : ℕ) (z : ℂ), F k z = 0 → z.im = 0) ∧
+          TendstoLocallyUniformly F RH.ConnectLeeYang.xiLine Filter.atTop := by
+  tie_out RH.ConnectLeeYang.rh_iff_realRooted_approximants using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.ConnectLeeYang.widen_core_iff_riemannHypothesis`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.ConnectLeeYang.widen_core_iff_riemannHypothesis` to the root's statement. -/
+theorem RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      2 ≤ n →
+        RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+          ∀ (g : ℝ → ℝ),
+            RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out RH.ConnectLeeYang.widen_core_iff_riemannHypothesis using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Connections.NullWindow.riemannHypothesis_iff_lowerAt_tendsto`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Connections.NullWindow.riemannHypothesis_iff_lowerAt_tendsto` to the root's statement. -/
+theorem RH.TieOut.Connections.NullWindow.riemannHypothesis_iff_lowerAt_tendsto (h : RiemannHypothesis) :
+    ∃ (x : ℕ → ℝ) (m : ℕ → ℝ),
+      Filter.Tendsto x Filter.atTop Filter.atTop ∧
+        Filter.Tendsto m Filter.atTop (nhds 0) ∧ ∀ (k : ℕ), RH.Connections.NullWindow.LowerAt (x k) (m k) := by
+  tie_out RH.Connections.NullWindow.riemannHypothesis_iff_lowerAt_tendsto using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Connections.WidenShell.posAt_succ_iff_crossBound`; its other side comes from `RiemannHypothesis` through `RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis`. On the proof path it ties `RH.Connections.WidenShell.posAt_succ_iff_crossBound` to the root's statement. -/
+theorem RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound (h : RiemannHypothesis) :
+    ∀ {n : ℕ}, 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n := by
+  tie_out RH.Connections.WidenShell.posAt_succ_iff_crossBound using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell`; its other side comes from `RiemannHypothesis` through `RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis`. On the proof path it ties `RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell` to the root's statement. -/
+theorem RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell (h : RiemannHypothesis) :
+    ∀ {n : ℕ},
+      2 ≤ n →
+        RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+          (∀ (e : ℝ → ℝ), RH.Connections.WidenShell.ShellWindow n e → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) e) →
+            RH.Connections.WidenShell.CrossBound n := by
+  tie_out RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Connections.Wire.widen_core_iff_allLevels`; its other side comes from `RiemannHypothesis` through `RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis`. On the proof path it ties `RH.Connections.Wire.widen_core_iff_allLevels` to the root's statement. -/
+theorem RH.TieOut.Connections.Wire.widen_core_iff_allLevels (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 2 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) := by
+  tie_out RH.Connections.Wire.widen_core_iff_allLevels using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Connections.Wire.widen_core_iff_curveTowerLimit`; its other side comes from `RiemannHypothesis` through `RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis`. On the proof path it ties `RH.Connections.Wire.widen_core_iff_curveTowerLimit` to the root's statement. -/
+theorem RH.TieOut.Connections.Wire.widen_core_iff_curveTowerLimit (h : RiemannHypothesis) :
+    RH.DoorCascade.CurveTowerLimit := by
+  tie_out RH.Connections.Wire.widen_core_iff_curveTowerLimit using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Connections.Wire.widen_core_iff_lambdaT_le_zero`; its other side comes from `RiemannHypothesis` through `RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis`. On the proof path it ties `RH.Connections.Wire.widen_core_iff_lambdaT_le_zero` to the root's statement. -/
+theorem RH.TieOut.Connections.Wire.widen_core_iff_lambdaT_le_zero (h : RiemannHypothesis) :
+    RH.Hammer.DeBruijnWired.RH.Plans.FillM13.LambdaT ≤ 0 := by
+  tie_out RH.Connections.Wire.widen_core_iff_lambdaT_le_zero using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Connections.Wire.widen_core_iff_li_nonneg`; its other side comes from `RiemannHypothesis` through `RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis`. On the proof path it ties `RH.Connections.Wire.widen_core_iff_li_nonneg` to the root's statement. -/
+theorem RH.TieOut.Connections.Wire.widen_core_iff_li_nonneg (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 0 ≤ RH.DoorDeBruijn.LiXi.liCoeff n := by
+  tie_out RH.Connections.Wire.widen_core_iff_li_nonneg using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Connections.Wire.widen_core_iff_rungDefinite_all`; its other side comes from `RiemannHypothesis` through `RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis`. On the proof path it ties `RH.Connections.Wire.widen_core_iff_rungDefinite_all` to the root's statement. -/
+theorem RH.TieOut.Connections.Wire.widen_core_iff_rungDefinite_all (h : RiemannHypothesis) :
+    ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D := by
+  tie_out RH.Connections.Wire.widen_core_iff_rungDefinite_all using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Connections.Wire.widen_core_iff_rungMap_all`; its other side comes from `RiemannHypothesis` through `RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis`. On the proof path it ties `RH.Connections.Wire.widen_core_iff_rungMap_all` to the root's statement. -/
+theorem RH.TieOut.Connections.Wire.widen_core_iff_rungMap_all (h : RiemannHypothesis) :
+    ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.RungRoute.RungMap D := by
+  tie_out RH.Connections.Wire.widen_core_iff_rungMap_all using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Connections.Wire.widen_core_iff_thesisRH`; its other side comes from `RiemannHypothesis` through `RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis`. On the proof path it ties `RH.Connections.Wire.widen_core_iff_thesisRH` to the root's statement. -/
+theorem RH.TieOut.Connections.Wire.widen_core_iff_thesisRH (h : RiemannHypothesis) :
+    RH.Thesis.RiemannHypothesis := by
+  tie_out RH.Connections.Wire.widen_core_iff_thesisRH using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Connections.Wire.widen_core_iff_weilHodgeIndex`; its other side comes from `RiemannHypothesis` through `RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis`. On the proof path it ties `RH.Connections.Wire.widen_core_iff_weilHodgeIndex` to the root's statement. -/
+theorem RH.TieOut.Connections.Wire.widen_core_iff_weilHodgeIndex (h : RiemannHypothesis) :
+    RH.Paths.WeilHodge.WeilHodgeIndex := by
+  tie_out RH.Connections.Wire.widen_core_iff_weilHodgeIndex using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four` to the root's statement. -/
+theorem RH.TieOut.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four (h : RiemannHypothesis) :
+    ∀ (D : ℝ), 2 < D → D < 4 → D ∉ RH.FoldOrbits.badRungs := by
+  tie_out RH.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg` to the root's statement. -/
+theorem RH.TieOut.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      2 ≤ n →
+        ∀ (g : ℝ → ℝ),
+          RH.Thesis.IsWindow (↑n : ℝ) g →
+            RH.Thesis.poleMoment g = 0 →
+              0 ≤
+                ((∫ (y : ℝ) in 0..Real.log (↑n : ℝ),
+                      2 * Real.cosh (y / 2) *
+                        (RH.ConnesVSQuad.convStar (fun (w : ℝ) => (↑(g w) : ℂ)) (fun (w : ℝ) => (↑(g w) : ℂ)) y +
+                            RH.ConnesVSQuad.convStar (fun (w : ℝ) => (↑(g w) : ℂ)) (fun (w : ℝ) => (↑(g w) : ℂ))
+                              (-y)).re) +
+                    RH.ConnesVSQuad.archPair (Real.log (↑n : ℝ)) fun (y : ℝ) =>
+                      (RH.ConnesVSQuad.convStar (fun (w : ℝ) => (↑(g w) : ℂ)) (fun (w : ℝ) => (↑(g w) : ℂ)) y +
+                          RH.ConnesVSQuad.convStar (fun (w : ℝ) => (↑(g w) : ℂ)) (fun (w : ℝ) => (↑(g w) : ℂ))
+                            (-y)).re) +
+                  ∑ k ∈ Finset.Icc 1 (Nat.floor (α := ℝ) (↑n : ℝ)),
+                    -HDiv.hDiv (α := ℝ) ((ArithmeticFunction.vonMangoldt : ℕ → ℝ) k : ℝ) √(↑k : ℝ) *
+                      (RH.ConnesVSQuad.convStar (fun (w : ℝ) => (↑(g w) : ℂ)) (fun (w : ℝ) => (↑(g w) : ℂ))
+                            (Real.log (↑k : ℝ)) +
+                          RH.ConnesVSQuad.convStar (fun (w : ℝ) => (↑(g w) : ℂ)) (fun (w : ℝ) => (↑(g w) : ℂ))
+                            (-Real.log (↑k : ℝ))).re := by
+  tie_out RH.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Counting.B.rh_iff_floor_ge_flips`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Counting.B.rh_iff_floor_ge_flips` to the root's statement. -/
+theorem RH.TieOut.Counting.B.rh_iff_floor_ge_flips (h : RiemannHypothesis) :
+    ∀ (x : ℝ),
+      1 < x →
+        ∀ (g : ℝ → ℝ),
+          RH.Thesis.IsWindow x g →
+            RH.Thesis.poleMoment g = 0 → RH.Counting.B.flipTerm x g ≤ RH.Counting.B.floorTerm g := by
+  tie_out RH.Counting.B.rh_iff_floor_ge_flips using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Counting.D.rh_iff_count`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Counting.D.rh_iff_count` to the root's statement. -/
+theorem RH.TieOut.Counting.D.rh_iff_count (h : RiemannHypothesis) :
+    ∀ (T : ℝ), 0 < T → RH.Counting.D.N₀ T = RH.Counting.D.N T := by
+  tie_out RH.Counting.D.rh_iff_count using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.DimensionCollapse.rh_iff_d4Lines`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.DimensionCollapse.rh_iff_d4Lines` to the root's statement. -/
+theorem RH.TieOut.DimensionCollapse.rh_iff_d4Lines (h : RiemannHypothesis) :
+    RH.DimensionCollapse.D4Lines := by
+  tie_out RH.DimensionCollapse.rh_iff_d4Lines using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.DimensionCollapse.rh_iff_e8Lines`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.DimensionCollapse.rh_iff_e8Lines` to the root's statement. -/
+theorem RH.TieOut.DimensionCollapse.rh_iff_e8Lines (h : RiemannHypothesis) :
+    RH.DimensionCollapse.E8Lines := by
+  tie_out RH.DimensionCollapse.rh_iff_e8Lines using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Connections.Wire.widen_core_iff_thesisRH`. On the proof path it ties `RH.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower` to the root's statement. -/
+theorem RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower (h : RiemannHypothesis) :
+    ∃ (C : ℝ) (K : ℕ), ∀ (n : ℕ), -C * ((↑n : ℝ) + 1) ^ K ≤ RH.DoorDeBruijn.LiXi.liCoeff n := by
+  tie_out RH.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Connections.Wire.widen_core_iff_thesisRH`. On the proof path it ties `RH.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower` to the root's statement. -/
+theorem RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower (h : RiemannHypothesis) :
+    ∀ (b : ℝ), 1 < b → ∃ (C : ℝ), ∀ (n : ℕ), -C * b ^ n ≤ RH.DoorDeBruijn.LiXi.liCoeff n := by
+  tie_out RH.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.EFBridge.riemannHypothesis_iff_offLine_zero`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.EFBridge.riemannHypothesis_iff_offLine_zero` to the root's statement. -/
+theorem RH.TieOut.EFBridge.riemannHypothesis_iff_offLine_zero (h : RiemannHypothesis) :
+    ∀ (x : ℝ),
+      1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.EFBridge.offLineSum g = 0 := by
+  tie_out RH.EFBridge.riemannHypothesis_iff_offLine_zero using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.EisensteinPoint.rh_iff_eisenstein_points`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.EisensteinPoint.rh_iff_eisenstein_points` to the root's statement. -/
+theorem RH.TieOut.EisensteinPoint.rh_iff_eisenstein_points (h : RiemannHypothesis) :
+    ∀ (D : ℝ),
+      2 < D → D ≤ 4 → ∀ (t : ℝ), RH.EisensteinPoint.eisL ((↑D : ℂ) / 4) (1 / 2 + (↑t : ℂ) * Complex.I) ≠ 0 := by
+  tie_out RH.EisensteinPoint.rh_iff_eisenstein_points using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.FoldOrbits.foldStep_iff_rh`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.FoldOrbits.foldStep_iff_rh` to the root's statement. -/
+theorem RH.TieOut.FoldOrbits.foldStep_iff_rh (h : RiemannHypothesis) :
+    RH.FoldOrbits.FoldStep := by
+  tie_out RH.FoldOrbits.foldStep_iff_rh using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.FoldOrbits.noSplit_iff_rh`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.FoldOrbits.noSplit_iff_rh` to the root's statement. -/
+theorem RH.TieOut.FoldOrbits.noSplit_iff_rh (h : RiemannHypothesis) :
+    ∀ (D : ℝ), RH.FoldOrbits.NoSplit D := by
+  tie_out RH.FoldOrbits.noSplit_iff_rh using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.FoldOrbits.orbitFoldStep_iff_foldStep`; its other side comes from `RiemannHypothesis` through `RH.TieOut.FoldOrbits.foldStep_iff_rh`. On the proof path it ties `RH.FoldOrbits.orbitFoldStep_iff_foldStep` to the root's statement. -/
+theorem RH.TieOut.FoldOrbits.orbitFoldStep_iff_foldStep (h : RiemannHypothesis) :
+    RH.FoldOrbits.OrbitFoldStep := by
+  tie_out RH.FoldOrbits.orbitFoldStep_iff_foldStep using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.FoldOrbits.rh_iff_no_badRung`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.FoldOrbits.rh_iff_no_badRung` to the root's statement. -/
+theorem RH.TieOut.FoldOrbits.rh_iff_no_badRung (h : RiemannHypothesis) :
+    ∀ (D : ℝ), 2 < D → D ≤ 4 → D ∉ RH.FoldOrbits.badRungs := by
+  tie_out RH.FoldOrbits.rh_iff_no_badRung using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.FoldStepChase.foldStepAt_four_iff_quasiRH`; its other side comes from `RiemannHypothesis` through `RH.TieOut.FoldOrbits.foldStep_iff_rh`. On the proof path it ties `RH.FoldStepChase.foldStepAt_four_iff_quasiRH` to the root's statement. -/
+theorem RH.TieOut.FoldStepChase.foldStepAt_four_iff_quasiRH (h : RiemannHypothesis) :
+    ∃ θ < 1, RH.FoldStepChase.ZeroFreeAbove θ := by
+  tie_out RH.FoldStepChase.foldStepAt_four_iff_quasiRH using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.FoldStepChase.foldStepAt_four_iff_uniform`; its other side comes from `RiemannHypothesis` through `RH.TieOut.FoldOrbits.foldStep_iff_rh`. On the proof path it ties `RH.FoldStepChase.foldStepAt_four_iff_uniform` to the root's statement. -/
+theorem RH.TieOut.FoldStepChase.foldStepAt_four_iff_uniform (h : RiemannHypothesis) :
+    ∃ (ε : ℝ), 0 < ε ∧ ∀ (T D'' : ℝ), 2 < D'' → 4 - ε < D'' → D'' ≤ 4 → RH.FoldStepChase.RungDefiniteUpTo D'' T := by
+  tie_out RH.FoldStepChase.foldStepAt_four_iff_uniform using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.FoldStepChase.foldStepAt_iff_abscissa`; its other side comes from `RiemannHypothesis` through `RH.TieOut.FoldOrbits.foldStep_iff_rh`. On the proof path it ties `RH.FoldStepChase.foldStepAt_iff_abscissa` to the root's statement. -/
+theorem RH.TieOut.FoldStepChase.foldStepAt_iff_abscissa (h : RiemannHypothesis) :
+    ∀ {D : ℝ},
+      2 < D → D ≤ 4 → RH.FoldStepChase.ZeroFreeAbove (D / 4) → ∃ θ < D / 4, RH.FoldStepChase.ZeroFreeAbove θ := by
+  tie_out RH.FoldStepChase.foldStepAt_iff_abscissa using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.FoldStepChase.foldStep_iff_abscissa`; its other side comes from `RiemannHypothesis` through `RH.TieOut.FoldOrbits.foldStep_iff_rh`. On the proof path it ties `RH.FoldStepChase.foldStep_iff_abscissa` to the root's statement. -/
+theorem RH.TieOut.FoldStepChase.foldStep_iff_abscissa (h : RiemannHypothesis) :
+    ∀ (c : ℝ), 1 / 2 < c → c ≤ 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ := by
+  tie_out RH.FoldStepChase.foldStep_iff_abscissa using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.FoldStepChase.rungs_definite_iff_zeroFree`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Connections.Wire.widen_core_iff_rungDefinite_all`. On the proof path it ties `RH.FoldStepChase.rungs_definite_iff_zeroFree` to the root's statement. -/
+theorem RH.TieOut.FoldStepChase.rungs_definite_iff_zeroFree (h : RiemannHypothesis) :
+    ∀ {θ : ℝ}, 1 / 2 ≤ θ → RH.FoldStepChase.ZeroFreeAbove θ := by
+  tie_out RH.FoldStepChase.rungs_definite_iff_zeroFree using @RH.TieOut.Connections.Wire.widen_core_iff_rungDefinite_all h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.GhostParity.rh_iff_ghost_free`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.GhostParity.rh_iff_ghost_free` to the root's statement. -/
+theorem RH.TieOut.GhostParity.rh_iff_ghost_free (h : RiemannHypothesis) :
+    ∀ (s : ℂ), RH.Thesis.IsNontrivialZero s → RH.Thesis.Reflection.reflect s = s := by
+  tie_out RH.GhostParity.rh_iff_ghost_free using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.GrossKeatingHeight.gkSplit_noBorn_iff`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.GrossKeatingHeight.gkSplit_noBorn_iff` to the root's statement. -/
+theorem RH.TieOut.GrossKeatingHeight.gkSplit_noBorn_iff (h : RiemannHypothesis) :
+    ∀ (G : RH.GrossKeatingHeight.GKType) {t₀ : G.Idx},
+      0 < G.eisCoeff t₀ →
+        ∃ (cycles : ℝ → (ℝ → ℝ) → Finset G.Idx) (weight : ℝ → (ℝ → ℝ) → G.Idx → ℝ),
+          (∀ (x : ℝ) (g : ℝ → ℝ) (t : G.Idx), 0 ≤ weight x g t) ∧
+            ∀ (x : ℝ),
+              1 < x →
+                ∀ (g : ℝ → ℝ),
+                  RH.Thesis.IsWindow x g →
+                    RH.Thesis.poleMoment g = 0 →
+                      RH.Thesis.weilForm x g = ∑ t ∈ cycles x g, weight x g t * G.eisCoeff t := by
+  tie_out RH.GrossKeatingHeight.gkSplit_noBorn_iff using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.GrossKeatingHeight.heightHalf_zero_iff`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Connections.Wire.widen_core_iff_weilHodgeIndex`. On the proof path it ties `RH.GrossKeatingHeight.heightHalf_zero_iff` to the root's statement. -/
+theorem RH.TieOut.GrossKeatingHeight.heightHalf_zero_iff (h : RiemannHypothesis) :
+    RH.GrossKeatingHeight.HeightHalf (E := ℝ) fun (x0 : ℝ) (x1 : ℝ → ℝ) => 0 := by
+  tie_out RH.GrossKeatingHeight.heightHalf_zero_iff using @RH.TieOut.Connections.Wire.widen_core_iff_weilHodgeIndex h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.GrossKeatingHeight.nonempty_gkHeight_iff`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.GrossKeatingHeight.nonempty_gkHeight_iff` to the root's statement. -/
+theorem RH.TieOut.GrossKeatingHeight.nonempty_gkHeight_iff (h : RiemannHypothesis) :
+    ∀ (G : RH.GrossKeatingHeight.GKType), Nonempty (RH.GrossKeatingHeight.GKHeight G) := by
+  tie_out RH.GrossKeatingHeight.nonempty_gkHeight_iff using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.HawkingPage.rh_iff_confined_rungs`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.HawkingPage.rh_iff_confined_rungs` to the root's statement. -/
+theorem RH.TieOut.HawkingPage.rh_iff_confined_rungs (h : RiemannHypothesis) :
+    ∀ (D : ℝ), 2 < D → RH.HawkingPage.z (RH.HawkingPage.yRung D) ≤ 1 → RH.FoldOrbits.RungDefinite D := by
+  tie_out RH.HawkingPage.rh_iff_confined_rungs using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.HawkingPage.rh_iff_flips_le_oneLoopFloor`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.HawkingPage.rh_iff_flips_le_oneLoopFloor` to the root's statement. -/
+theorem RH.TieOut.HawkingPage.rh_iff_flips_le_oneLoopFloor (h : RiemannHypothesis) :
+    ∀ (x : ℝ),
+      1 < x →
+        ∀ (g : ℝ → ℝ),
+          RH.Thesis.IsWindow x g →
+            RH.Thesis.poleMoment g = 0 → RH.Counting.B.flipTerm x g ≤ RH.HawkingPage.oneLoopFloor g := by
+  tie_out RH.HawkingPage.rh_iff_flips_le_oneLoopFloor using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.HawkingPage.rh_iff_primeTrace_le_oneLoop`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.HawkingPage.rh_iff_primeTrace_le_oneLoop` to the root's statement. -/
+theorem RH.TieOut.HawkingPage.rh_iff_primeTrace_le_oneLoop (h : RiemannHypothesis) :
+    ∀ (x : ℝ),
+      1 < x →
+        ∀ (g : ℝ → ℝ),
+          RH.Thesis.IsWindow x g →
+            RH.Thesis.poleMoment g = 0 → RH.HawkingPage.primeFlips x g ≤ RH.HawkingPage.oneLoopFloor g := by
+  tie_out RH.HawkingPage.rh_iff_primeTrace_le_oneLoop using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.HawkingPage.rh_iff_pullback_and_exceptional`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.HawkingPage.rh_iff_pullback_and_exceptional` to the root's statement. -/
+theorem RH.TieOut.HawkingPage.rh_iff_pullback_and_exceptional (h : RiemannHypothesis) :
+    (∀ (D : ℝ),
+        2 < D → D < 4 → RH.FoldOrbits.RungDefinite (RH.HawkingPage.dualRung D) → RH.FoldOrbits.RungDefinite D) ∧
+      ∀ (n : ℕ), 1 ≤ n → RH.FoldOrbits.RungDefinite (RH.HawkingPage.dualRung (8 * (↑n : ℝ) + 12)) := by
+  tie_out RH.HawkingPage.rh_iff_pullback_and_exceptional using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.HeatStep.rh_iff_paysHeat`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.HeatStep.rh_iff_paysHeat` to the root's statement. -/
+theorem RH.TieOut.HeatStep.rh_iff_paysHeat (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 4 ≤ n → RH.HeatStep.PaysHeatAt (↑n : ℝ) := by
+  tie_out RH.HeatStep.rh_iff_paysHeat using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Helicity.rh_iff_no_antiAligned`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Helicity.rh_iff_no_antiAligned` to the root's statement. -/
+theorem RH.TieOut.Helicity.rh_iff_no_antiAligned (h : RiemannHypothesis) :
+    ∀ (ρ : ℂ), RH.FoldOrbits.StripZero ρ → 0 ≤ RH.Helicity.helicity ρ := by
+  tie_out RH.Helicity.rh_iff_no_antiAligned using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.HodgeRealisation.rh_iff_nonempty_hodgeRealisation`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.HodgeRealisation.rh_iff_nonempty_hodgeRealisation` to the root's statement. -/
+theorem RH.TieOut.HodgeRealisation.rh_iff_nonempty_hodgeRealisation (h : RiemannHypothesis) :
+    Nonempty RH.HodgeRealisation.HodgeRealisation := by
+  tie_out RH.HodgeRealisation.rh_iff_nonempty_hodgeRealisation using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.HorizonWindow.rh_iff_window_rungs`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.HorizonWindow.rh_iff_window_rungs` to the root's statement. -/
+theorem RH.TieOut.HorizonWindow.rh_iff_window_rungs (h : RiemannHypothesis) :
+    ∀ (D : ℝ),
+      2 * √2 < RH.HorizonWindow.rungTemp D → RH.HorizonWindow.rungTemp D < 3 → RH.FoldOrbits.RungDefinite D := by
+  tie_out RH.HorizonWindow.rh_iff_window_rungs using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.HorizonWindow.rh_iff_zero_horizons_coincide`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.HorizonWindow.rh_iff_zero_horizons_coincide` to the root's statement. -/
+theorem RH.TieOut.HorizonWindow.rh_iff_zero_horizons_coincide (h : RiemannHypothesis) :
+    ∀ (s : ℂ),
+      riemannZeta s = 0 → (¬∃ (n : ℕ), s = -2 * ((↑n : ℂ) + 1)) → s ≠ 1 → ‖(↑2 : ℂ) ^ (-s)‖ = ‖(↑2 : ℂ) ^ (s - 1)‖ := by
+  tie_out RH.HorizonWindow.rh_iff_zero_horizons_coincide using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Hub.leaf_iff_mathlibRH`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Hub.leaf_iff_mathlibRH` to the root's statement. -/
+theorem RH.TieOut.Hub.leaf_iff_mathlibRH (h : RiemannHypothesis) :
+    RH.Hub.Leaf := by
+  tie_out RH.Hub.leaf_iff_mathlibRH using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Hub.leaf_iff_photonFree`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_mathlibRH`. On the proof path it ties `RH.Hub.leaf_iff_photonFree` to the root's statement. -/
+theorem RH.TieOut.Hub.leaf_iff_photonFree (h : RiemannHypothesis) :
+    RH.Thesis.PhotonFree.PhotonFreePositivity := by
+  tie_out RH.Hub.leaf_iff_photonFree using @RH.TieOut.Hub.leaf_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Hub.leaf_iff_selfAdjoint`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_mathlibRH`. On the proof path it ties `RH.Hub.leaf_iff_selfAdjoint` to the root's statement. -/
+theorem RH.TieOut.Hub.leaf_iff_selfAdjoint (h : RiemannHypothesis) :
+    RH.Hub.SelfAdjointFace := by
+  tie_out RH.Hub.leaf_iff_selfAdjoint using @RH.TieOut.Hub.leaf_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Hub.leaf_iff_stability`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_mathlibRH`. On the proof path it ties `RH.Hub.leaf_iff_stability` to the root's statement. -/
+theorem RH.TieOut.Hub.leaf_iff_stability (h : RiemannHypothesis) :
+    RH.Thesis.StabilityHypothesis := by
+  tie_out RH.Hub.leaf_iff_stability using @RH.TieOut.Hub.leaf_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.KerrComplexTime.rh_iff_corner_temperature`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.KerrComplexTime.rh_iff_corner_temperature` to the root's statement. -/
+theorem RH.TieOut.KerrComplexTime.rh_iff_corner_temperature (h : RiemannHypothesis) :
+    ∀ (D : ℝ),
+      2 < D →
+        RH.KerrComplexTime.km (D / 4) (√(D - 1) / 2) / (2 * Real.pi) ≤
+            RH.KerrComplexTime.km (4 / 4) (√(4 - 1) / 2) / (2 * Real.pi) →
+          RH.FoldOrbits.RungDefinite D := by
+  tie_out RH.KerrComplexTime.rh_iff_corner_temperature using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.KerrComplexTime.rh_iff_resonances_inner_horizon`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.KerrComplexTime.rh_iff_resonances_inner_horizon` to the root's statement. -/
+theorem RH.TieOut.KerrComplexTime.rh_iff_resonances_inner_horizon (h : RiemannHypothesis) :
+    ∀ (s : ℂ),
+      0 < s.re →
+        s.re < 1 / 2 →
+          RH.Paths.Scattering.IsPole RH.Paths.Scattering.phi s →
+            (2 * s).re = RH.KerrComplexTime.rm (4 / 4) (√(4 - 1) / 2) := by
+  tie_out RH.KerrComplexTime.rh_iff_resonances_inner_horizon using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.LeechLock.riemannHypothesis_iff_bwLock`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.LeechLock.riemannHypothesis_iff_bwLock` to the root's statement. -/
+theorem RH.TieOut.LeechLock.riemannHypothesis_iff_bwLock (h : RiemannHypothesis) :
+    RH.LeechLock.F16EulerNonvanishing → RH.LeechLock.BWLockOnLine := by
+  tie_out RH.LeechLock.riemannHypothesis_iff_bwLock using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.LeechLock.riemannHypothesis_iff_bwLockSum`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.LeechLock.riemannHypothesis_iff_bwLockSum` to the root's statement. -/
+theorem RH.TieOut.LeechLock.riemannHypothesis_iff_bwLockSum (h : RiemannHypothesis) :
+    RH.LeechLock.BWLockSumOnLine := by
+  tie_out RH.LeechLock.riemannHypothesis_iff_bwLockSum using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.LeechLock.riemannHypothesis_iff_leechLock`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.LeechLock.riemannHypothesis_iff_leechLock` to the root's statement. -/
+theorem RH.TieOut.LeechLock.riemannHypothesis_iff_leechLock (h : RiemannHypothesis) :
+    RH.LeechLock.DeltaEulerNonvanishing → RH.LeechLock.LeechLockOnLine := by
+  tie_out RH.LeechLock.riemannHypothesis_iff_leechLock using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.LeechLock.riemannHypothesis_iff_leechLockSum`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.LeechLock.riemannHypothesis_iff_leechLockSum` to the root's statement. -/
+theorem RH.TieOut.LeechLock.riemannHypothesis_iff_leechLockSum (h : RiemannHypothesis) :
+    RH.LeechLock.LeechLockSumOnLine := by
+  tie_out RH.LeechLock.riemannHypothesis_iff_leechLockSum using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.LeechLock.riemannHypothesis_iff_lock`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.LeechLock.riemannHypothesis_iff_lock` to the root's statement. -/
+theorem RH.TieOut.LeechLock.riemannHypothesis_iff_lock (h : RiemannHypothesis) :
+    ∀ {k : ℕ} (hk : 3 ≤ k),
+      Even k →
+        4 ∣ k →
+          ∀
+            (f :
+              CuspForm
+                (MonoidHom.range (G := Matrix.SpecialLinearGroup (Fin 2) ℤ) (Matrix.SpecialLinearGroup.mapGL ℝ))
+                (↑k : ℤ)),
+            RH.LeechLock.lockConst k ≠ 0 → RH.LeechLock.EulerNonvanishing hk f → RH.LeechLock.LockOnLine hk f := by
+  tie_out RH.LeechLock.riemannHypothesis_iff_lock using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.LeechLock.riemannHypothesis_iff_lockSum`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.LeechLock.riemannHypothesis_iff_lockSum` to the root's statement. -/
+theorem RH.TieOut.LeechLock.riemannHypothesis_iff_lockSum (h : RiemannHypothesis) :
+    ∀ {k : ℕ} (hk : 3 ≤ k),
+      Even k →
+        ∀
+          (f :
+            CuspForm
+              (MonoidHom.range (G := Matrix.SpecialLinearGroup (Fin 2) ℤ) (Matrix.SpecialLinearGroup.mapGL ℝ))
+              (↑k : ℤ)),
+          RH.LeechLock.lockConst k ≠ 0 → RH.LeechLock.LockSumOnLine hk f := by
+  tie_out RH.LeechLock.riemannHypothesis_iff_lockSum using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Letter.rh_iff_pointwise`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Letter.rh_iff_pointwise` to the root's statement. -/
+theorem RH.TieOut.Letter.rh_iff_pointwise (h : RiemannHypothesis) :
+    ∀ s ∈ RH.Letter.halfStrip, ∃ (F : ℂ) (S : ℂ) (M : ℂ), S = riemannZeta s * M ∧ ‖F - S‖ < ‖F‖ := by
+  tie_out RH.Letter.rh_iff_pointwise using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.LightCone.rh_iff_zeros_confined`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.LightCone.rh_iff_zeros_confined` to the root's statement. -/
+theorem RH.TieOut.LightCone.rh_iff_zeros_confined (h : RiemannHypothesis) :
+    ∀ (s : ℂ),
+      riemannZeta s = 0 →
+        (¬∃ (n : ℕ), s = -2 * ((↑n : ℂ) + 1)) →
+          s ≠ 1 → (RH.LightCone.lam 2 s).im = 0 ∧ (RH.LightCone.lam 2 s).re ^ 2 ≤ 4 * 2 := by
+  tie_out RH.LightCone.rh_iff_zeros_confined using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.LineCount.riemannHypothesis_iff_count`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.LineCount.riemannHypothesis_iff_count` to the root's statement. -/
+theorem RH.TieOut.LineCount.riemannHypothesis_iff_count (h : RiemannHypothesis) :
+    ∀ (T : ℝ), RH.LineCount.N₀ T = RH.LineCount.N T := by
+  tie_out RH.LineCount.riemannHypothesis_iff_count using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.OneSided.riemannHypothesis_iff_dilationRamanujan`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.OneSided.riemannHypothesis_iff_dilationRamanujan` to the root's statement. -/
+theorem RH.TieOut.OneSided.riemannHypothesis_iff_dilationRamanujan (h : RiemannHypothesis) :
+    RH.OneSided.DilationRamanujan := by
+  tie_out RH.OneSided.riemannHypothesis_iff_dilationRamanujan using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.OneSided.riemannHypothesis_iff_softLower`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.OneSided.riemannHypothesis_iff_softLower` to the root's statement. -/
+theorem RH.TieOut.OneSided.riemannHypothesis_iff_softLower (h : RiemannHypothesis) :
+    ∀ (e : ℝ), 0 < e → ∃ (C : ℝ), 0 ≤ C ∧ RH.OneSided.SoftLower e C := by
+  tie_out RH.OneSided.riemannHypothesis_iff_softLower using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds` to the root's statement. -/
+theorem RH.TieOut.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds (h : RiemannHypothesis) :
+    ∀ (t : ℝ) (ht : 0 < t),
+      (ConnesGreen.canonicalNegativeSynthesis t ht).comp (σ₁₂ := RingHom.id ℂ)
+          ((ContinuousLinearMap.adjoint :
+              (↥(lp (fun (x3 : ConnesRZFrontier.CriticalZeros) => ℂ) 2) →L[ℂ] ↥(ConnesGreen.Physical t)) →
+                ↥(ConnesGreen.Physical t) →L[ℂ] ↥(lp (fun (x4 : ConnesRZFrontier.CriticalZeros) => ℂ) 2))
+            (ConnesGreen.canonicalNegativeSynthesis t ht)) ≤
+        ConnesGreen.canonicalPositiveCovariance t ht := by
+  tie_out RH.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds`; its other side comes from `RiemannHypothesis` through `RH.TieOut.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds`. On the proof path it ties `RH.P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds` to the root's statement. -/
+theorem RH.TieOut.P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds (h : RiemannHypothesis) :
+    ∀ (g : ℝ → ℂ), ConnesRZ.IsTest g → 0 ≤ (ConnesRZ.weilDistribution (ConnesRZ.conv g (ConnesRZ.starInv g))).re := by
+  tie_out RH.P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds using @RH.TieOut.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Paths.Casimir.rh_iff_casimir_floor`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Paths.Casimir.rh_iff_casimir_floor` to the root's statement. -/
+theorem RH.TieOut.Paths.Casimir.rh_iff_casimir_floor (h : RiemannHypothesis) :
+    ∀ (s : ℂ),
+      riemannZeta s = 0 →
+        (¬∃ (n : ℕ), s = -2 * ((↑n : ℂ) + 1)) →
+          s ≠ 1 → (RH.Thesis.GraphCasimir.casimir s).im = 0 ∧ 1 / 4 ≤ (RH.Thesis.GraphCasimir.casimir s).re := by
+  tie_out RH.Paths.Casimir.rh_iff_casimir_floor using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Paths.Scattering.rh_iff_casimir_parabola`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Paths.Scattering.rh_iff_casimir_parabola` to the root's statement. -/
+theorem RH.TieOut.Paths.Scattering.rh_iff_casimir_parabola (h : RiemannHypothesis) :
+    ∀ (s : ℂ),
+      0 < s.re →
+        s.re < 1 / 2 →
+          RH.Paths.Scattering.IsPole RH.Paths.Scattering.phi s →
+            (RH.Thesis.GraphCasimir.casimir s).re = 3 / 16 + 4 * (RH.Thesis.GraphCasimir.casimir s).im ^ 2 := by
+  tie_out RH.Paths.Scattering.rh_iff_casimir_parabola using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Paths.Scattering.rh_iff_resonances_quarter`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Paths.Scattering.rh_iff_resonances_quarter` to the root's statement. -/
+theorem RH.TieOut.Paths.Scattering.rh_iff_resonances_quarter (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 0 < s.re → s.re < 1 / 2 → RH.Paths.Scattering.IsPole RH.Paths.Scattering.phi s → s.re = 1 / 4 := by
+  tie_out RH.Paths.Scattering.rh_iff_resonances_quarter using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Paths.Scattering.rh_iff_resonances_re_le_quarter`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Paths.Scattering.rh_iff_resonances_re_le_quarter` to the root's statement. -/
+theorem RH.TieOut.Paths.Scattering.rh_iff_resonances_re_le_quarter (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 0 < s.re → s.re < 1 / 2 → RH.Paths.Scattering.IsPole RH.Paths.Scattering.phi s → s.re ≤ 1 / 4 := by
+  tie_out RH.Paths.Scattering.rh_iff_resonances_re_le_quarter using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Paths.Scattering.rh_iff_zeta_two_mul`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Paths.Scattering.rh_iff_zeta_two_mul` to the root's statement. -/
+theorem RH.TieOut.Paths.Scattering.rh_iff_zeta_two_mul (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 0 < s.re → s.re < 1 / 2 → riemannZeta (2 * s) = 0 → s.re = 1 / 4 := by
+  tie_out RH.Paths.Scattering.rh_iff_zeta_two_mul using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Paths.Shedding.leaf_iff_shed`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_mathlibRH`. On the proof path it ties `RH.Paths.Shedding.leaf_iff_shed` to the root's statement. -/
+theorem RH.TieOut.Paths.Shedding.leaf_iff_shed (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → RH.Thesis.GraphCasimir.casimir s * completedRiemannZeta₀ s ≠ 1 := by
+  tie_out RH.Paths.Shedding.leaf_iff_shed using @RH.TieOut.Hub.leaf_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.PinnedLatch.free_pencil_limit_iff_rh`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.PinnedLatch.free_pencil_limit_iff_rh` to the root's statement. -/
+theorem RH.TieOut.PinnedLatch.free_pencil_limit_iff_rh (h : RiemannHypothesis) :
+    ∀ {q : ℕ},
+      Nat.Prime q →
+        ∀ (p : ℕ → ℕ) (B : (k : ℕ) → RH.BrandtTower (p k)),
+          (∀ (k : ℕ), q.Coprime (p k)) →
+            ∀ (u : (k : ℕ) → Fin (B k).H → ℂ),
+              (∀ (k : ℕ), (B k).ip (RH.BrandtTower.photon (B k).H) (u k) = 0) →
+                (∀ (k : ℕ), 0 < ((B k).pen q (u k) (u k)).re) →
+                  ∃ (Φ : (k : ℕ) → ℝ → (ℝ → ℝ) → Fin (B k).H → ℂ),
+                    (∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ),
+                        1 < y →
+                          RH.Thesis.IsWindow y v →
+                            RH.Thesis.poleMoment v = 0 → (B k).ip (RH.BrandtTower.photon (B k).H) (Φ k y v) = 0) ∧
+                      ∀ (y : ℝ) (v : ℝ → ℝ),
+                        1 < y →
+                          RH.Thesis.IsWindow y v →
+                            RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) →
+                              RH.Thesis.poleMoment v = 0 →
+                                Filter.Tendsto (fun (k : ℕ) => ((B k).pen q (Φ k y v) (Φ k y v)).re) Filter.atTop
+                                  (nhds (RH.BrandtLatch.zetaDeficit q y v)) := by
+  tie_out RH.PinnedLatch.free_pencil_limit_iff_rh using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Plans.DoorWiden.pfLevel_iff_all_cuts`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_photonFree`. On the proof path it ties `RH.Plans.DoorWiden.pfLevel_iff_all_cuts` to the root's statement. -/
+theorem RH.TieOut.Plans.DoorWiden.pfLevel_iff_all_cuts (h : RiemannHypothesis) :
+    ∀ {y : ℝ},
+      1 < y →
+        ∀ (x : ℝ),
+          y ≤ x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow y g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm x g := by
+  tie_out RH.Plans.DoorWiden.pfLevel_iff_all_cuts using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Plans.FillM3M7.companionUnitary_iff_mathlibRH`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Plans.FillM3M7.companionUnitary_iff_mathlibRH` to the root's statement. -/
+theorem RH.TieOut.Plans.FillM3M7.companionUnitary_iff_mathlibRH (h : RiemannHypothesis) :
+    RH.Plans.FillM3M7.CompanionUnitary := by
+  tie_out RH.Plans.FillM3M7.companionUnitary_iff_mathlibRH using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Plans.Stitches.leaf_iff_definite_double`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_mathlibRH`. On the proof path it ties `RH.Plans.Stitches.leaf_iff_definite_double` to the root's statement. -/
+theorem RH.TieOut.Plans.Stitches.leaf_iff_definite_double (h : RiemannHypothesis) :
+    ∃ (V : ℝ → (ℝ → ℝ) → ℝ),
+      ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.weilForm x g = ‖V x g‖ ^ 2 := by
+  tie_out RH.Plans.Stitches.leaf_iff_definite_double using @RH.TieOut.Hub.leaf_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Plans.WidenPrime.rh_iff_steps`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Plans.WidenPrime.rh_iff_steps` to the root's statement. -/
+theorem RH.TieOut.Plans.WidenPrime.rh_iff_steps (h : RiemannHypothesis) :
+    (∀ (p k : ℕ), Nat.Prime p → k ≠ 0 → RH.Plans.WidenPrime.PrimeStep p k) ∧
+      ∀ (n : ℕ), 2 ≤ n → ¬IsPrimePow n → RH.Plans.WidenPrime.FreeStep n := by
+  tie_out RH.Plans.WidenPrime.rh_iff_steps using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Plans.WidenPrime.widenCore_iff_pfLevel`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_photonFree`. On the proof path it ties `RH.Plans.WidenPrime.widenCore_iff_pfLevel` to the root's statement. -/
+theorem RH.TieOut.Plans.WidenPrime.widenCore_iff_pfLevel (h : RiemannHypothesis) :
+    ∀ {n : ℕ}, 2 ≤ n → RH.Plans.WidenPrime.WidenCore n := by
+  tie_out RH.Plans.WidenPrime.widenCore_iff_pfLevel using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.RiemannRochAttack.exists_weilRR_iff_rh`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.RiemannRochAttack.exists_weilRR_iff_rh` to the root's statement. -/
+theorem RH.TieOut.RiemannRochAttack.exists_weilRR_iff_rh (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → Nonempty (RH.RiemannRochAttack.WeilRR x) := by
+  tie_out RH.RiemannRochAttack.exists_weilRR_iff_rh using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.RiemannRochAttack.h1_nonneg_iff_rh`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.RiemannRochAttack.h1_nonneg_iff_rh` to the root's statement. -/
+theorem RH.TieOut.RiemannRochAttack.h1_nonneg_iff_rh (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → 0 ≤ RH.RiemannRochAttack.h1W x g := by
+  tie_out RH.RiemannRochAttack.h1_nonneg_iff_rh using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.RiemannRochAttack.rr_any_eff_iff_rh`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.RiemannRochAttack.rr_any_eff_iff_rh` to the root's statement. -/
+theorem RH.TieOut.RiemannRochAttack.rr_any_eff_iff_rh (h : RiemannHypothesis) :
+    ∀ (E : ℝ → (ℝ → ℝ) → Prop),
+      (∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → E x g → 0 < RH.Thesis.poleMoment g) →
+        ∀ (x : ℝ),
+          1 < x →
+            ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → 0 < -RH.Thesis.weilForm x g → E x g ∨ E x fun (w : ℝ) => -g w := by
+  tie_out RH.RiemannRochAttack.rr_any_eff_iff_rh using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.RiemannRochAttack.weilRRQ_iff_rh`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.RiemannRochAttack.weilRRQ_iff_rh` to the root's statement. -/
+theorem RH.TieOut.RiemannRochAttack.weilRRQ_iff_rh (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → Nonempty (RH.RiemannRochAttack.WeilRRQ x) := by
+  tie_out RH.RiemannRochAttack.weilRRQ_iff_rh using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.SecondDiffDoor.rh_iff_secondDiff`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.SecondDiffDoor.rh_iff_secondDiff` to the root's statement. -/
+theorem RH.TieOut.SecondDiffDoor.rh_iff_secondDiff (h : RiemannHypothesis) :
+    ∀ {h : ℝ}, 0 < h → RH.SecondDiffDoor.SecondDiffBounded h := by
+  tie_out RH.SecondDiffDoor.rh_iff_secondDiff using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Stitch.TransferStep.widen_core_iff`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_photonFree`. On the proof path it ties `RH.Stitch.TransferStep.widen_core_iff` to the root's statement. -/
+theorem RH.TieOut.Stitch.TransferStep.widen_core_iff (h : RiemannHypothesis) :
+    ∀ {n : ℕ},
+      2 ≤ n →
+        ∀ (g : ℝ → ℝ),
+          RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out RH.Stitch.TransferStep.widen_core_iff using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Thesis.BornHeight.nonempty_construction_iff`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.Thesis.BornHeight.nonempty_construction_iff` to the root's statement. -/
+theorem RH.TieOut.Thesis.BornHeight.nonempty_construction_iff (h : RiemannHypothesis) :
+    Nonempty RH.Thesis.BornHeight.Construction := by
+  tie_out RH.Thesis.BornHeight.nonempty_construction_iff using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Thesis.GraphCasimir.casimir_im_eq_zero_iff`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Connections.Wire.widen_core_iff_thesisRH`. On the proof path it ties `RH.Thesis.GraphCasimir.casimir_im_eq_zero_iff` to the root's statement. -/
+theorem RH.TieOut.Thesis.GraphCasimir.casimir_im_eq_zero_iff (h : RiemannHypothesis) :
+    ∀ {s : ℂ}, RH.Thesis.IsNontrivialZero s → (RH.Thesis.GraphCasimir.casimir s).im = 0 := by
+  tie_out RH.Thesis.GraphCasimir.casimir_im_eq_zero_iff using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Connections.Wire.widen_core_iff_thesisRH`. On the proof path it ties `RH.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter` to the root's statement. -/
+theorem RH.TieOut.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter (h : RiemannHypothesis) :
+    ∀ (s : ℂ),
+      RH.Thesis.IsNontrivialZero s →
+        (RH.Thesis.GraphCasimir.casimir s).im = 0 ∧ 1 / 4 ≤ (RH.Thesis.GraphCasimir.casimir s).re := by
+  tie_out RH.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.TouchStep.rh_iff_stretch_residual`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.TouchStep.rh_iff_stretch_residual` to the root's statement. -/
+theorem RH.TieOut.TouchStep.rh_iff_stretch_residual (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      2 ≤ n →
+        RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+          ∀ (g : ℝ → ℝ),
+            RH.Thesis.IsWindow ((↑n : ℝ) + 1) g →
+              RH.Thesis.poleMoment g = 0 →
+                0 ≤
+                  RH.TouchStep.stepResidual
+                    (RH.TouchStep.touch ((↑n : ℝ) + 2) / RH.TouchStep.touch ((↑n : ℝ) + 1)) n g := by
+  tie_out RH.TouchStep.rh_iff_stretch_residual using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.TwoSheets.riemannHypothesis_iff_golayLock`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.TwoSheets.riemannHypothesis_iff_golayLock` to the root's statement. -/
+theorem RH.TieOut.TwoSheets.riemannHypothesis_iff_golayLock (h : RiemannHypothesis) :
+    ∀
+      (Θ :
+        ModularForm
+          (MonoidHom.range (G := Matrix.SpecialLinearGroup (Fin 2) ℤ) (Matrix.SpecialLinearGroup.mapGL ℝ)) 12),
+      (∀ (n : ℕ),
+          Eq (α := ℂ)
+            ((PowerSeries.coeff n : PowerSeries ℂ → ℂ) (UpperHalfPlane.qExpansion 1 (⇑Θ : UpperHalfPlane → ℂ)) :
+              ℂ)
+            ((↑(RH.TwoSheets.golayShell n) : ℂ) : ℂ)) →
+        RH.TwoSheets.GolayLockSumOnLine Θ := by
+  tie_out RH.TwoSheets.riemannHypothesis_iff_golayLock using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three` to the root's statement. -/
+theorem RH.TieOut.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three (h : RiemannHypothesis) :
+    ∀ (ρ : ℂ),
+      RH.Thesis.IsNontrivialZero ρ →
+        ((↑2 : ℂ) ^ ρ + (↑2 : ℂ) ^ (1 - ρ)).im = 0 ∧ ((↑3 : ℂ) ^ ρ + (↑3 : ℂ) ^ (1 - ρ)).im = 0 := by
+  tie_out RH.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.WardSpectral.spectral_iff_rh`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Connections.Wire.widen_core_iff_thesisRH`. On the proof path it ties `RH.WardSpectral.spectral_iff_rh` to the root's statement. -/
+theorem RH.TieOut.WardSpectral.spectral_iff_rh (h : RiemannHypothesis) :
+    RH.WardSpectral.SpectralPositivity := by
+  tie_out RH.WardSpectral.spectral_iff_rh using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.WidenCoreAttempt.cofinal_iff_riemannHypothesis`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.WidenCoreAttempt.cofinal_iff_riemannHypothesis` to the root's statement. -/
+theorem RH.TieOut.WidenCoreAttempt.cofinal_iff_riemannHypothesis (h : RiemannHypothesis) :
+    RH.WidenCoreAttempt.PFCofinal := by
+  tie_out RH.WidenCoreAttempt.cofinal_iff_riemannHypothesis using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.ZQSwitch.MagicMap.widen_core_iff_poincare`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Stitch.TransferStep.widen_core_iff`. On the proof path it ties `RH.ZQSwitch.MagicMap.widen_core_iff_poincare` to the root's statement. -/
+theorem RH.TieOut.ZQSwitch.MagicMap.widen_core_iff_poincare (h : RiemannHypothesis) :
+    ∀ {n : ℕ},
+      2 ≤ n →
+        ∀ (g : ℝ → ℝ),
+          RH.Thesis.IsWindow ((↑n : ℝ) + 1) g →
+            RH.Thesis.poleMoment g = 0 →
+              (-RH.ZQSwitch.MagicMap.rungMass n *
+                  @MeasureTheory.integral _ _ _ _ MeasureTheory.MeasureSpace.toMeasurableSpace
+                    MeasureTheory.MeasureSpace.volume fun (w : ℝ) => g w ^ 2) ≤
+                RH.ZQSwitch.MagicMap.nearEnergy (Real.log ((↑n : ℝ) + 1)) g +
+                  RH.Thesis.LevyEnergy.combEnergy (↑n : ℝ) g := by
+  tie_out RH.ZQSwitch.MagicMap.widen_core_iff_poincare using @RH.TieOut.Stitch.TransferStep.widen_core_iff h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.ZQSwitch.OneWindow.mathlibRH_iff_energy`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.ZQSwitch.OneWindow.mathlibRH_iff_energy` to the root's statement. -/
+theorem RH.TieOut.ZQSwitch.OneWindow.mathlibRH_iff_energy (h : RiemannHypothesis) :
+    ∀ (x : ℝ),
+      1 < x →
+        ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ),
+          (∀ (i : Fin N), RH.Thesis.IsWindow x (φ i)) →
+            RH.ConnectWeil.PFMat x φ ∧
+              RH.ZQSwitch.OneWindow.EnergyMargin (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ) := by
+  tie_out RH.ZQSwitch.OneWindow.mathlibRH_iff_energy using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.ZQSwitch.OneWindow.rh_iff_bddBelow`; its other side comes from `RiemannHypothesis`. On the proof path it ties `RH.ZQSwitch.OneWindow.rh_iff_bddBelow` to the root's statement. -/
+theorem RH.TieOut.ZQSwitch.OneWindow.rh_iff_bddBelow (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      2 ≤ n →
+        ∃ (m : ℝ),
+          ∀ (g : ℝ → ℝ),
+            RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out RH.ZQSwitch.OneWindow.rh_iff_bddBelow using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.ZQSwitch.OneWindow.stability_iff_posSpan`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_stability`. On the proof path it ties `RH.ZQSwitch.OneWindow.stability_iff_posSpan` to the root's statement. -/
+theorem RH.TieOut.ZQSwitch.OneWindow.stability_iff_posSpan (h : RiemannHypothesis) :
+    ∀ (x : ℝ),
+      1 < x →
+        ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ), (∀ (i : Fin N), RH.Thesis.IsWindow x (φ i)) → RH.ConnectWeil.PosSpan x φ := by
+  tie_out RH.ZQSwitch.OneWindow.stability_iff_posSpan using @RH.TieOut.Hub.leaf_iff_stability h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `rh_iff_re_logDeriv_xi_nonneg`; its other side comes from `RiemannHypothesis`. On the proof path it ties `rh_iff_re_logDeriv_xi_nonneg` to the root's statement. -/
+theorem RH.TieOut.rh_iff_re_logDeriv_xi_nonneg (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.Xi.xi s ≠ 0 → 0 ≤ (logDeriv RH.Thesis.Xi.xi s).re := by
+  tie_out rh_iff_re_logDeriv_xi_nonneg using h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Bet.photonFree_iff_S3`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_photonFree`. On the proof path it ties `RH.Bet.photonFree_iff_S3` to the root's statement. -/
+theorem RH.TieOut.Bet.photonFree_iff_S3 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → RH.Bet.S3 x (RH.Bet.Tcut x) := by
+  tie_out RH.Bet.photonFree_iff_S3 using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Bootstrap.CriticalDuality.step_iff_critical_approxFar`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_photonFree`. On the proof path it ties `RH.Bootstrap.CriticalDuality.step_iff_critical_approxFar` to the root's statement. -/
+theorem RH.TieOut.Bootstrap.CriticalDuality.step_iff_critical_approxFar (h : RiemannHypothesis) :
+    ∀ {n : ℕ},
+      2 ≤ n →
+        RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+          ∀ (ystar : ℝ),
+            (↑n : ℝ) ≤ ystar →
+              ystar < (↑n : ℝ) + 1 →
+                RH.Connections.NullWindow.PosAt (↑n : ℝ) ystar →
+                  (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n : ℝ) y) →
+                    Nonempty (RH.Bootstrap.NullWire.ApproxFar ystar) := by
+  tie_out RH.Bootstrap.CriticalDuality.step_iff_critical_approxFar using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Bootstrap.CriticalDuality.step_iff_critical_tailDom`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_photonFree`. On the proof path it ties `RH.Bootstrap.CriticalDuality.step_iff_critical_tailDom` to the root's statement. -/
+theorem RH.TieOut.Bootstrap.CriticalDuality.step_iff_critical_tailDom (h : RiemannHypothesis) :
+    ∀ {n : ℕ},
+      2 ≤ n →
+        RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+          ∀ (ystar : ℝ),
+            (↑n : ℝ) ≤ ystar →
+              ystar < (↑n : ℝ) + 1 →
+                RH.Connections.NullWindow.PosAt (↑n : ℝ) ystar →
+                  (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n : ℝ) y) →
+                    RH.Bootstrap.CriticalDuality.TailDom (↑n : ℝ) ystar := by
+  tie_out RH.Bootstrap.CriticalDuality.step_iff_critical_tailDom using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Bootstrap.CriticalDuality.step_iff_no_critical_below`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Hub.leaf_iff_photonFree`. On the proof path it ties `RH.Bootstrap.CriticalDuality.step_iff_no_critical_below` to the root's statement. -/
+theorem RH.TieOut.Bootstrap.CriticalDuality.step_iff_no_critical_below (h : RiemannHypothesis) :
+    ∀ {n : ℕ},
+      2 ≤ n →
+        RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+          ∀ (ystar : ℝ),
+            (↑n : ℝ) ≤ ystar →
+              ystar < (↑n : ℝ) + 1 →
+                RH.Connections.NullWindow.PosAt (↑n : ℝ) ystar →
+                  ¬∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n : ℝ) y := by
+  tie_out RH.Bootstrap.CriticalDuality.step_iff_no_critical_below using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.FoldStepChase.above_iff_zeroFree`; its other side comes from `RiemannHypothesis` through `RH.TieOut.FoldStepChase.rungs_definite_iff_zeroFree`. On the proof path it ties `RH.FoldStepChase.above_iff_zeroFree` to the root's statement. -/
+theorem RH.TieOut.FoldStepChase.above_iff_zeroFree (h : RiemannHypothesis) :
+    ∀ {D : ℝ}, 2 < D → ∀ (D' : ℝ), D < D' → D' ≤ 4 + 1 → RH.FoldOrbits.RungDefinite D' := by
+  tie_out RH.FoldStepChase.above_iff_zeroFree using @RH.TieOut.FoldStepChase.rungs_definite_iff_zeroFree h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Hammer.WidenHammer.widen_iff_dilation`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Stitch.TransferStep.widen_core_iff`. On the proof path it ties `RH.Hammer.WidenHammer.widen_iff_dilation` to the root's statement. -/
+theorem RH.TieOut.Hammer.WidenHammer.widen_iff_dilation (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 2 ≤ n → RH.Hammer.WidenHammer.DilationStep n := by
+  tie_out RH.Hammer.WidenHammer.widen_iff_dilation using @RH.TieOut.Stitch.TransferStep.widen_core_iff h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.Hammer.WidenTwo.widenCore_two_iff`; its other side comes from `RiemannHypothesis` through `RH.TieOut.Stitch.TransferStep.widen_core_iff`. On the proof path it ties `RH.Hammer.WidenTwo.widenCore_two_iff` to the root's statement. -/
+theorem RH.TieOut.Hammer.WidenTwo.widenCore_two_iff (h : RiemannHypothesis) :
+    ∀ (g : ℝ → ℝ),
+      RH.Thesis.IsWindow 3 g →
+        RH.Thesis.poleMoment g = 0 →
+          0 ≤
+            @MeasureTheory.integral _ _ _ _ MeasureTheory.MeasureSpace.toMeasurableSpace
+              (MeasureTheory.Measure.restrict MeasureTheory.MeasureSpace.volume (Set.Ioi 0)) fun (τ : ℝ) =>
+              RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WidenTwo.K2 τ := by
+  tie_out RH.Hammer.WidenTwo.widenCore_two_iff using @RH.TieOut.Stitch.TransferStep.widen_core_iff h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.LeechLock.bwLockSumOnLine_iff`; its other side comes from `RiemannHypothesis` through `RH.TieOut.LeechLock.riemannHypothesis_iff_bwLockSum`. On the proof path it ties `RH.LeechLock.bwLockSumOnLine_iff` to the root's statement. -/
+theorem RH.TieOut.LeechLock.bwLockSumOnLine_iff (h : RiemannHypothesis) :
+    RH.LeechLock.LockSumOnLine
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 3))
+        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 16)) (Eq.refl Bool.true))
+      RH.LeechLock.f16 := by
+  tie_out RH.LeechLock.bwLockSumOnLine_iff using @RH.TieOut.LeechLock.riemannHypothesis_iff_bwLockSum h
+
+/-- `RiemannHypothesis` gives this side of the equivalence `RH.LeechLock.leechLockSumOnLine_iff`; its other side comes from `RiemannHypothesis` through `RH.TieOut.LeechLock.riemannHypothesis_iff_leechLockSum`. On the proof path it ties `RH.LeechLock.leechLockSumOnLine_iff` to the root's statement. -/
+theorem RH.TieOut.LeechLock.leechLockSumOnLine_iff (h : RiemannHypothesis) :
+    RH.LeechLock.LockSumOnLine
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 3))
+        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 12)) (Eq.refl Bool.true))
+      CuspForm.discriminant := by
+  tie_out RH.LeechLock.leechLockSumOnLine_iff using @RH.TieOut.LeechLock.riemannHypothesis_iff_leechLockSum h
+
+/-- `RH.AlpoClose.EveryCharacter` gives the hypothesis `h` of the door `RH.AlpoClose.leaf_of_everyCharacter`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.AlpoClose.leaf_of_everyCharacter.in0 (h : RH.AlpoClose.EveryCharacter) :
+    RH.AlpoClose.EveryCharacter := by
+  tie_out using h
+
+/-- `RH.AlpoClose.EveryCharacter` gives the hypothesis `h` of the door `RH.AlpoClose.riemannHypothesis_of_everyCharacter`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.AlpoClose.riemannHypothesis_of_everyCharacter.in0 (h : RH.AlpoClose.EveryCharacter) :
+    RH.AlpoClose.EveryCharacter := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.Bootstrap.Kerr.riemannHypothesis_of_zeros_in_gap`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Bootstrap.Kerr.riemannHypothesis_of_zeros_in_gap.in0 (h : RiemannHypothesis) :
+    ∀ (ρ : ℂ),
+      RH.Thesis.IsNontrivialZero ρ →
+        (RH.Bootstrap.Kerr.slitVar ρ).im = 0 ∧
+          Real.exp (-(2 * Real.arsinh 1)) ≤ (RH.Bootstrap.Kerr.slitVar ρ).re ∧
+            (RH.Bootstrap.Kerr.slitVar ρ).re ≤ Real.exp (2 * Real.arsinh 1) := by
+  tie_out using @RH.TieOut.Bootstrap.Kerr.rh_iff_zeros_in_gap h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.Bootstrap.Winding.riemannHypothesis_of_winding_bound`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Bootstrap.Winding.riemannHypothesis_of_winding_bound.in0 (h : RiemannHypothesis) :
+    ∀ (ρ : ℂ),
+      RH.Thesis.IsNontrivialZero ρ →
+        ∃ (ℓ : ℝ), 1 < ℓ ∧ ∃ (C : ℝ), ∀ (k : ℕ), ‖((↑ℓ : ℂ) ^ ρ) ^ k + ((↑ℓ : ℂ) ^ (1 - ρ)) ^ k‖ ≤ C * √ℓ ^ k := by
+  tie_out using @RH.TieOut.Bootstrap.Winding.rh_iff_winding_bound h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.BoundGivesHeat.riemannHypothesis_of_ramanujanAt`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.BoundGivesHeat.riemannHypothesis_of_ramanujanAt.in2 (h : RiemannHypothesis) :
+    ∀ {q : ℕ}, Nat.Prime q → RH.BoundGivesHeat.RamanujanAt q := by
+  tie_out using @RH.TieOut.BoundGivesHeat.rh_iff_ramanujanAt h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.BoundGivesHeat.riemannHypothesis_of_ramanujanBound`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.BoundGivesHeat.riemannHypothesis_of_ramanujanBound.in0 (h : RiemannHypothesis) :
+    RH.Companion.RamanujanBound := by
+  tie_out using @RH.TieOut.BoundGivesHeat.rh_iff_ramanujanBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.BoundGivesHeat.zeta_ne_zero_of_ramanujanAt`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.BoundGivesHeat.zeta_ne_zero_of_ramanujanAt.in2 (h : RiemannHypothesis) :
+    ∀ {q : ℕ}, Nat.Prime q → RH.BoundGivesHeat.RamanujanAt q := by
+  tie_out using @RH.TieOut.BoundGivesHeat.rh_iff_ramanujanAt h
+
+/-- `RiemannHypothesis` gives the hypothesis `hlow` of the door `RH.Connections.WidenShell.riemannHypothesis_of_crossBound`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      3 ≤ n →
+        n < 10 ^ 10 →
+          RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+            ∀ (g : ℝ → ℝ),
+              RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `hC` of the door `RH.Connections.WidenShell.riemannHypothesis_of_crossBound`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in1 (h : RiemannHypothesis) :
+    (∀ (n : ℕ),
+        3 ≤ n →
+          n < 10 ^ 10 →
+            RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+              ∀ (g : ℝ → ℝ),
+                RH.Thesis.IsWindow ((↑n : ℝ) + 1) g →
+                  RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g) →
+      ∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n := by
+  tie_out using @RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      4 ≤ n →
+        ∀ (g : ℝ → ℝ),
+          RH.Thesis.IsWindow (↑n : ℝ) g →
+            RH.Thesis.poleMoment g = 0 →
+              0 ≤
+                ((∫ (y : ℝ) in 0..Real.log (↑n : ℝ),
+                      2 * Real.cosh (y / 2) *
+                        (RH.ConnesVSQuad.convStar (fun (w : ℝ) => (↑(g w) : ℂ)) (fun (w : ℝ) => (↑(g w) : ℂ)) y +
+                            RH.ConnesVSQuad.convStar (fun (w : ℝ) => (↑(g w) : ℂ)) (fun (w : ℝ) => (↑(g w) : ℂ))
+                              (-y)).re) +
+                    RH.ConnesVSQuad.archPair (Real.log (↑n : ℝ)) fun (y : ℝ) =>
+                      (RH.ConnesVSQuad.convStar (fun (w : ℝ) => (↑(g w) : ℂ)) (fun (w : ℝ) => (↑(g w) : ℂ)) y +
+                          RH.ConnesVSQuad.convStar (fun (w : ℝ) => (↑(g w) : ℂ)) (fun (w : ℝ) => (↑(g w) : ℂ))
+                            (-y)).re) +
+                  ∑ k ∈ Finset.Icc 1 (Nat.floor (α := ℝ) (↑n : ℝ)),
+                    -HDiv.hDiv (α := ℝ) ((ArithmeticFunction.vonMangoldt : ℕ → ℝ) k : ℝ) √(↑k : ℝ) *
+                      (RH.ConnesVSQuad.convStar (fun (w : ℝ) => (↑(g w) : ℂ)) (fun (w : ℝ) => (↑(g w) : ℂ))
+                            (Real.log (↑k : ℝ)) +
+                          RH.ConnesVSQuad.convStar (fun (w : ℝ) => (↑(g w) : ℂ)) (fun (w : ℝ) => (↑(g w) : ℂ))
+                            (-Real.log (↑k : ℝ))).re := by
+  tie_out using @RH.TieOut.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.DimensionCollapse.rh_of_strip`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.DimensionCollapse.rh_of_strip.in0 (h : RiemannHypothesis) :
+    ∀ (ρ : ℂ), riemannZeta ρ = 0 → 0 < ρ.re → ρ.re < 1 → ρ.re = 1 / 2 := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.DoorCascade.rh_of_curveTowerLimit`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.DoorCascade.rh_of_curveTowerLimit.in0 (h : RiemannHypothesis) :
+    RH.DoorCascade.CurveTowerLimit := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_curveTowerLimit h
+
+/-- `RiemannHypothesis` gives the hypothesis `hC` of the door `RH.DoorDeBruijn.LiXi.riemannHypothesis_of_li_poly_lower`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.DoorDeBruijn.LiXi.riemannHypothesis_of_li_poly_lower.in0 (h : RiemannHypothesis) :
+    ∃ (C : ℝ) (K : ℕ), ∀ (n : ℕ), -C * ((↑n : ℝ) + 1) ^ K ≤ RH.DoorDeBruijn.LiXi.liCoeff n := by
+  tie_out using @RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower h
+
+/-- `RiemannHypothesis` gives the hypothesis `hC` of the door `RH.DoorDeBruijn.LiXi.riemannHypothesis_of_li_subexp_lower`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.DoorDeBruijn.LiXi.riemannHypothesis_of_li_subexp_lower.in0 (h : RiemannHypothesis) :
+    ∀ (b : ℝ), 1 < b → ∃ (C : ℝ), ∀ (n : ℕ), -C * b ^ n ≤ RH.DoorDeBruijn.LiXi.liCoeff n := by
+  tie_out using @RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower h
+
+/-- `RiemannHypothesis` gives the hypothesis `hC` of the door `RH.DoorDeBruijn.LiXi.thesisRH_of_li_poly_lower`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.DoorDeBruijn.LiXi.thesisRH_of_li_poly_lower.in0 (h : RiemannHypothesis) :
+    ∃ (C : ℝ) (K : ℕ), ∀ (n : ℕ), -C * ((↑n : ℝ) + 1) ^ K ≤ RH.DoorDeBruijn.LiXi.liCoeff n := by
+  tie_out using @RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower h
+
+/-- `RiemannHypothesis` gives the hypothesis `hC` of the door `RH.DoorDeBruijn.LiXi.thesisRH_of_li_subexp_lower`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.DoorDeBruijn.LiXi.thesisRH_of_li_subexp_lower.in0 (h : RiemannHypothesis) :
+    ∀ (b : ℝ), 1 < b → ∃ (C : ℝ), ∀ (n : ℕ), -C * b ^ n ≤ RH.DoorDeBruijn.LiXi.liCoeff n := by
+  tie_out using @RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower h
+
+/-- `RiemannHypothesis` gives the hypothesis `hoff` of the door `RH.EFBridge.riemannHypothesis_of_offLine_zero`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.EFBridge.riemannHypothesis_of_offLine_zero.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ),
+      1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.EFBridge.offLineSum g = 0 := by
+  tie_out using @RH.TieOut.EFBridge.riemannHypothesis_iff_offLine_zero h
+
+/-- `RiemannHypothesis` gives the hypothesis `hF` of the door `RH.FoldOrbits.rh_of_foldStep`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.FoldOrbits.rh_of_foldStep.in0 (h : RiemannHypothesis) :
+    RH.FoldOrbits.FoldStep := by
+  tie_out using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.FoldOrbits.rh_of_rungDefinite`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.FoldOrbits.rh_of_rungDefinite.in0 (h : RiemannHypothesis) :
+    ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_rungDefinite_all h
+
+/-- `RiemannHypothesis` gives the hypothesis `hRH` of the door `RH.FoldOrbits.zeta_ne_zero_of_rh`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.FoldOrbits.zeta_ne_zero_of_rh.in0 (h : RiemannHypothesis) :
+    RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `hq` of the door `RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in0 (h : RiemannHypothesis) :
+    ∃ θ < 1, RH.FoldStepChase.ZeroFreeAbove θ := by
+  tie_out using @RH.TieOut.FoldStepChase.foldStepAt_four_iff_quasiRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in1 (h : RiemannHypothesis) :
+    (∃ θ < 1, RH.FoldStepChase.ZeroFreeAbove θ) →
+      ∀ (c : ℝ), 1 / 2 < c → c < 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ := by
+  tie_out using @RH.TieOut.FoldStepChase.foldStep_iff_abscissa h
+
+/-- `RiemannHypothesis` gives the hypothesis `hq` of the door `RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in0 (h : RiemannHypothesis) :
+    ∃ θ < 1, RH.FoldStepChase.ZeroFreeAbove θ := by
+  tie_out using @RH.TieOut.FoldStepChase.foldStepAt_four_iff_quasiRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in1 (h : RiemannHypothesis) :
+    (∃ θ < 1, RH.FoldStepChase.ZeroFreeAbove θ) → ∀ (D : ℝ), 2 < D → D < 4 → RH.FoldStepChase.FoldStepAt D := by
+  tie_out using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives the hypothesis `hne` of the door `RH.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in0 (h : RiemannHypothesis) :
+    ∃ (s : ℝ), RH.Thesis.Polya.RealRooted s := by
+  tie_out using @RH.TieOut.Bridge.DeBruijn.realRooted_zero_iff_rh h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in1 (h : RiemannHypothesis) :
+    (∃ (s : ℝ), RH.Thesis.Polya.RealRooted s) → RH.Hammer.DeBruijnWired.RH.Plans.FillM13.LambdaT ≤ 0 := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_lambdaT_le_zero h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.HawkingPage.riemannHypothesis_of_confined_rungs`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.HawkingPage.riemannHypothesis_of_confined_rungs.in0 (h : RiemannHypothesis) :
+    ∀ (D : ℝ), 2 < D → RH.HawkingPage.z (RH.HawkingPage.yRung D) ≤ 1 → RH.FoldOrbits.RungDefinite D := by
+  tie_out using @RH.TieOut.HawkingPage.rh_iff_confined_rungs h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.HeatStep.riemannHypothesis_of_paysHeat`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.HeatStep.riemannHypothesis_of_paysHeat.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 4 ≤ n → RH.HeatStep.PaysHeatAt (↑n : ℝ) := by
+  tie_out using @RH.TieOut.HeatStep.rh_iff_paysHeat h
+
+/-- `RiemannHypothesis` gives the hypothesis `hb` of the door `RH.Horn.rh_of_hornLimit`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Horn.rh_of_hornLimit.in5 (h : RiemannHypothesis) :
+    ∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Horn.TraceData} {Dc : RH.Horn.TraceData},
+      RH.Horn.HornLimit adm Dn Dc → RH.Horn.PositivityDescends adm Dn Dc → RH.Horn.HornBridge adm Dc := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.Hub.mathlibRH_imp_thesisRH`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Hub.mathlibRH_imp_thesisRH.in0 (h : RiemannHypothesis) :
+    RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners.in0 (h : RiemannHypothesis) :
+    ∀ (D : ℝ),
+      2 < D →
+        RH.KerrComplexTime.km (D / 4) (√(D - 1) / 2) / (2 * Real.pi) ≤
+            RH.KerrComplexTime.km (4 / 4) (√(4 - 1) / 2) / (2 * Real.pi) →
+          RH.FoldOrbits.RungDefinite D := by
+  tie_out using @RH.TieOut.KerrComplexTime.rh_iff_corner_temperature h
+
+/-- `RiemannHypothesis` gives the hypothesis `hlock` of the door `RH.LeechLock.riemannHypothesis_of_leechLock`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.LeechLock.riemannHypothesis_of_leechLock.in1 (h : RiemannHypothesis) :
+    RH.LeechLock.DeltaEulerNonvanishing → RH.LeechLock.LeechLockOnLine := by
+  tie_out using @RH.TieOut.LeechLock.riemannHypothesis_iff_leechLock h
+
+/-- `RiemannHypothesis` gives the hypothesis `hlock` of the door `RH.LeechLock.riemannHypothesis_of_lock`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.LeechLock.riemannHypothesis_of_lock.in7 (h : RiemannHypothesis) :
+    ∀ {k : ℕ} (hk : 3 ≤ k),
+      Even k →
+        4 ∣ k →
+          ∀
+            (f :
+              CuspForm
+                (MonoidHom.range (G := Matrix.SpecialLinearGroup (Fin 2) ℤ) (Matrix.SpecialLinearGroup.mapGL ℝ))
+                (↑k : ℤ)),
+            RH.LeechLock.lockConst k ≠ 0 → RH.LeechLock.EulerNonvanishing hk f → RH.LeechLock.LockOnLine hk f := by
+  tie_out using @RH.TieOut.LeechLock.riemannHypothesis_iff_lock h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 4 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_allLevels h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.OneSided.riemannHypothesis_of_dilationRamanujan`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.OneSided.riemannHypothesis_of_dilationRamanujan.in0 (h : RiemannHypothesis) :
+    RH.OneSided.DilationRamanujan := by
+  tie_out using @RH.TieOut.OneSided.riemannHypothesis_iff_dilationRamanujan h
+
+/-- `RiemannHypothesis` gives the hypothesis `hpos` of the door `RH.OneSided.riemannHypothesis_of_photonFreePos`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.OneSided.riemannHypothesis_of_photonFreePos.in0 (h : RiemannHypothesis) :
+    RH.Thesis.PhotonFree.PhotonFreePositivity := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.OneSided.riemannHypothesis_of_softLower`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.OneSided.riemannHypothesis_of_softLower.in0 (h : RiemannHypothesis) :
+    ∀ (e : ℝ), 0 < e → ∃ (C : ℝ), 0 ≤ C ∧ RH.OneSided.SoftLower e C := by
+  tie_out using @RH.TieOut.OneSided.riemannHypothesis_iff_softLower h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.OneSided.zeta_ne_zero_of_dilationRamanujan`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.OneSided.zeta_ne_zero_of_dilationRamanujan.in0 (h : RiemannHypothesis) :
+    RH.OneSided.DilationRamanujan := by
+  tie_out using @RH.TieOut.OneSided.riemannHypothesis_iff_dilationRamanujan h
+
+/-- `RiemannHypothesis` gives the hypothesis `hpos` of the door `RH.OneSided.zeta_ne_zero_of_photonFreePos`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.OneSided.zeta_ne_zero_of_photonFreePos.in0 (h : RiemannHypothesis) :
+    RH.Thesis.PhotonFree.PhotonFreePositivity := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.Paths.FirstFailure.rh_of_allLevels`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Paths.FirstFailure.rh_of_allLevels.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 2 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_allLevels h
+
+/-- `RiemannHypothesis` gives the hypothesis `hW` of the door `RH.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch.in4 (h : RiemannHypothesis) :
+    ∀ {p q : ℕ} (B : RH.BrandtTower p) (B' : RH.BrandtTower q), RH.WeilParity.WeilCriterion := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `hW` of the door `RH.PencilGaps.riemannHypothesis_of_eichlerGram_sectors`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.PencilGaps.riemannHypothesis_of_eichlerGram_sectors.in4 (h : RiemannHypothesis) :
+    ∀ {p q : ℕ} (B : RH.BrandtTower p) (B' : RH.BrandtTower q), RH.WeilParity.WeilCriterion := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.RungRoute.riemannHypothesis_of_rungMaps`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.RungRoute.riemannHypothesis_of_rungMaps.in0 (h : RiemannHypothesis) :
+    ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.RungRoute.RungMap D := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_rungMap_all h
+
+/-- `RiemannHypothesis` gives the hypothesis `H` of the door `RH.SecondDiffDoor.riemannHypothesis_of_secondDiff`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.SecondDiffDoor.riemannHypothesis_of_secondDiff.in2 (h : RiemannHypothesis) :
+    ∀ {h : ℝ}, 0 < h → RH.SecondDiffDoor.SecondDiffBounded h := by
+  tie_out using @RH.TieOut.SecondDiffDoor.rh_iff_secondDiff h
+
+/-- `RiemannHypothesis` gives the hypothesis `H` of the door `RH.SecondDiffDoor.zeta_ne_zero_of_secondDiff`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.SecondDiffDoor.zeta_ne_zero_of_secondDiff.in2 (h : RiemannHypothesis) :
+    ∀ {h : ℝ}, 0 < h → RH.SecondDiffDoor.SecondDiffBounded h := by
+  tie_out using @RH.TieOut.SecondDiffDoor.rh_iff_secondDiff h
+
+/-- `RiemannHypothesis` gives the hypothesis `hsa` of the door `RH.Shot.rh_of_selfAdjoint`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Shot.rh_of_selfAdjoint.in0 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → (s * (1 - s)).im = 0 := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_selfAdjoint h
+
+/-- `RiemannHypothesis` gives the hypothesis `hsa` of the door `RH.Shot.zeta_ne_zero_of_selfAdjoint`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint.in0 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → (s * (1 - s)).im = 0 := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_selfAdjoint h
+
+/-- `RiemannHypothesis` gives the hypothesis `hsa` of the door `RH.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in0 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → (s * (1 - s)).im = 0 := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_selfAdjoint h
+
+/-- `RiemannHypothesis` gives the hypothesis `hreal` of the door `RH.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in1 (h : RiemannHypothesis) :
+    (∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → (s * (1 - s)).im = 0) →
+      ∀ (σ : ℝ), 1 / 2 < σ → σ < 1 → riemannZeta (↑σ : ℂ) ≠ 0 := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `hcore` of the door `RH.Stitch.riemannHypothesis_of_widen_core`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Stitch.riemannHypothesis_of_widen_core.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      2 ≤ n →
+        RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+          ∀ (g : ℝ → ℝ),
+            RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `hbase` of the door `RH.Thesis.Fib.zeta_ne_zero_of_golden_induction`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Thesis.Fib.zeta_ne_zero_of_golden_induction.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Thesis.PhotonFree.zeta_ne_zero_of_photonFree.in0 (h : RiemannHypothesis) :
+    RH.Thesis.PhotonFree.PhotonFreePositivity := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `hbase` of the door `RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `hstep` of the door `RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in1 (h : RiemannHypothesis) :
+    (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+      ∀ (x : ℝ),
+        2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.WalkAngle.TwoPrimes.riemannHypothesis_of_real_hecke_two_three`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WalkAngle.TwoPrimes.riemannHypothesis_of_real_hecke_two_three.in0 (h : RiemannHypothesis) :
+    ∀ (ρ : ℂ),
+      RH.Thesis.IsNontrivialZero ρ →
+        ((↑2 : ℂ) ^ ρ + (↑2 : ℂ) ^ (1 - ρ)).im = 0 ∧ ((↑3 : ℂ) ^ ρ + (↑3 : ℂ) ^ (1 - ρ)).im = 0 := by
+  tie_out using @RH.TieOut.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.WardSpectral.rh_of_spectral`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WardSpectral.rh_of_spectral.in0 (h : RiemannHypothesis) :
+    RH.WardSpectral.SpectralPositivity := by
+  tie_out using @RH.TieOut.WardSpectral.spectral_iff_rh h
+
+/-- `RiemannHypothesis` gives the hypothesis `hW` of the door `RH.WeilParity.riemannHypothesis_of_sectors`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WeilParity.riemannHypothesis_of_sectors.in0 (h : RiemannHypothesis) :
+    RH.WeilParity.WeilCriterion := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.Window.leaf_of_thesisRH`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.Window.leaf_of_thesisRH.in0 (h : RiemannHypothesis) :
+    RH.Thesis.RiemannHypothesis := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_10`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_10.in0 (h : RiemannHypothesis) :
+    RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_11`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_11.in0 (h : RiemannHypothesis) :
+    RH.FoldOrbits.OrbitFoldStep := by
+  tie_out using @RH.TieOut.FoldOrbits.orbitFoldStep_iff_foldStep h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_110`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_110.in0 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 7 / 8 < s.re → riemannZeta s ≠ 0 := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_112`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_112.in0 (h : RiemannHypothesis) :
+    RH.FoldOrbits.FoldStep := by
+  tie_out using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_116`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_116.in0 (h : RiemannHypothesis) :
+    RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_158`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_158.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_163`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_163.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      3 ≤ n →
+        RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+          ∀ (g : ℝ → ℝ),
+            RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_173`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_173.in5 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ},
+      1 < x₀ →
+        (∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) →
+          ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.RiemannHypothesis := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_174`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_174.in5 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ},
+      1 < x₀ →
+        (∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) →
+          ∀ (s : ℂ), 1 / 2 < s.re → RH.Plans.FillM3M7.CompanionUnitary := by
+  tie_out using @RH.TieOut.Plans.FillM3M7.companionUnitary_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_185`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_185.in5 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ},
+      1 < x₀ →
+        (∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) →
+          ∀ (s : ℂ), 1 / 2 < s.re → Nonempty (RH.RiemannRochAttack.WeilRRQ x₀) := by
+  tie_out using @RH.TieOut.RiemannRochAttack.weilRRQ_iff_rh h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_190`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_190.in7 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ},
+      1 < x₀ →
+        (∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) →
+          ∀ (s : ℂ), 1 / 2 < s.re → 1 < x₀ → x₀ ≤ x₀ → RH.Thesis.Transfer.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_192`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_192.in5 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ},
+      1 < x₀ →
+        (∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) →
+          ∀ (s : ℂ), 1 / 2 < s.re → ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_192`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_192.in6 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ},
+      1 < x₀ →
+        (∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) →
+          ∀ (s : ℂ),
+            1 / 2 < s.re →
+              (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+                ∀ (x : ℝ),
+                  2 ≤ x →
+                    RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_193`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_193.in5 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ},
+      1 < x₀ →
+        (∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) →
+          ∀ (s : ℂ), 1 / 2 < s.re → RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_200`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_200.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_201`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_201.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_202`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_202.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_202`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_202.in5 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ → ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.RiemannHypothesis := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_203`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_203.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_203`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_203.in5 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ → ∀ (s : ℂ), 1 / 2 < s.re → RH.Plans.FillM3M7.CompanionUnitary := by
+  tie_out using @RH.TieOut.Plans.FillM3M7.companionUnitary_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_204`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_204.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_205`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_205.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_208`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_208.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_209`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_209.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_210`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_210.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_211`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_211.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_212`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_212.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_213`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_213.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_214`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_214.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_216`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_216.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_220`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_220.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_222`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_222.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_223`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_223.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_223`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_223.in5 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ},
+      1 < x₀ →
+        RH.Thesis.Fib.PFLevel x₀ →
+          ∀ (s : ℂ), 1 / 2 < s.re → ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_223`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_223.in6 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ},
+      1 < x₀ →
+        RH.Thesis.Fib.PFLevel x₀ →
+          ∀ (s : ℂ),
+            1 / 2 < s.re →
+              (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+                ∀ (x : ℝ),
+                  2 ≤ x →
+                    RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_224`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_224.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_224`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_224.in5 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ → ∀ (s : ℂ), 1 / 2 < s.re → RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_225`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_225.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_226`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_226.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_227`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_227.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_230`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_230.in2 (h : RiemannHypothesis) :
+    ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_232`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_232.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_233`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_233.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_233`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_233.in3 (h : RiemannHypothesis) :
+    (∀ (x : ℝ),
+        2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y) →
+      ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.Transfer.PFLevel 2 := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_allLevels h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_234`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_234.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_235`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_235.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_235`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_235.in3 (h : RiemannHypothesis) :
+    (∀ (x : ℝ),
+        2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y) →
+      ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.RiemannHypothesis := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_236`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_236.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_236`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_236.in3 (h : RiemannHypothesis) :
+    (∀ (x : ℝ),
+        2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y) →
+      ∀ (s : ℂ), 1 / 2 < s.re → RH.Plans.FillM3M7.CompanionUnitary := by
+  tie_out using @RH.TieOut.Plans.FillM3M7.companionUnitary_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_237`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_237.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_238`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_238.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_240`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_240.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_241`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_241.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_242`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_242.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_243`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_243.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_244`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_244.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_245`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_245.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_246`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_246.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_246`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_246.in3 (h : RiemannHypothesis) :
+    (∀ (x : ℝ),
+        2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y) →
+      ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.Fib.PFLevel 2 := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_248`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_248.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_252`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_252.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_254`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_254.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_255`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_255.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_255`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_255.in3 (h : RiemannHypothesis) :
+    (∀ (x : ℝ),
+        2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y) →
+      ∀ (s : ℂ), 1 / 2 < s.re → RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_256`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_256.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_257`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_257.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_258`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_258.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_261`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_261.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_262`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_262.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_263`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_263.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_264`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_264.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_265`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_265.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_265`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_265.in3 (h : RiemannHypothesis) :
+    (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+      ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.RiemannHypothesis := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_266`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_266.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_266`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_266.in3 (h : RiemannHypothesis) :
+    (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+      ∀ (s : ℂ), 1 / 2 < s.re → RH.Plans.FillM3M7.CompanionUnitary := by
+  tie_out using @RH.TieOut.Plans.FillM3M7.companionUnitary_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_267`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_267.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_268`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_268.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_271`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_271.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_272`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_272.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_273`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_273.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_274`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_274.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_275`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_275.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_275`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_275.in3 (h : RiemannHypothesis) :
+    (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+      ∀ (s : ℂ),
+        1 / 2 < s.re →
+          ∀ (n : ℕ),
+            2 ≤ n →
+              RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+                ∀ (g : ℝ → ℝ),
+                  RH.Thesis.IsWindow ((↑n : ℝ) + 1) g →
+                    RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_276`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_276.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_277`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_277.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_279`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_279.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_283`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_283.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_285`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_285.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_286`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_286.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_286`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_286.in3 (h : RiemannHypothesis) :
+    (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) → ∀ (s : ℂ), 1 / 2 < s.re → RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_287`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_287.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_288`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_288.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_289`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_289.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_292`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_292.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_293`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_293.in0 (h : RiemannHypothesis) :
+    RH.DimensionCollapse.E8Lines := by
+  tie_out using @RH.TieOut.DimensionCollapse.rh_iff_e8Lines h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_294`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_294.in0 (h : RiemannHypothesis) :
+    RH.DimensionCollapse.D4Lines := by
+  tie_out using @RH.TieOut.DimensionCollapse.rh_iff_d4Lines h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_297`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_297.in0 (h : RiemannHypothesis) :
+    RH.WeilParity.WeilCriterion := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_298`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_298.in0 (h : RiemannHypothesis) :
+    RH.WeilParity.WeilCriterion := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_306`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_306.in0 (h : RiemannHypothesis) :
+    RH.WeilParity.WeilCriterion := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_316`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_316.in0 (h : RiemannHypothesis) :
+    RH.Thesis.PhotonFree.PhotonFreePositivity := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_316`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_316.in1 (h : RiemannHypothesis) :
+    RH.Thesis.PhotonFree.PhotonFreePositivity → RH.Companion.RamanujanBound := by
+  tie_out using @RH.TieOut.BoundGivesHeat.rh_iff_ramanujanBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_32`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_32.in1 (h : RiemannHypothesis) :
+    (∀ (p k : ℕ), Nat.Prime p → k ≠ 0 → RH.Plans.WidenPrime.PrimeStep p k) → RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_326`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_326.in0 (h : RiemannHypothesis) :
+    ∀ (D : ℝ), 2 < D → D < 4 → RH.FoldStepChase.FoldStepAt D := by
+  tie_out using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_326`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_326.in1 (h : RiemannHypothesis) :
+    (∀ (D : ℝ), 2 < D → D < 4 → RH.FoldStepChase.FoldStepAt D) → RH.FoldStepChase.FoldStepAt 4 := by
+  tie_out using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_330`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_330.in0 (h : RiemannHypothesis) :
+    RH.Thesis.RiemannHypothesis := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_337`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_337.in0 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 2 / 4 < s.re → RH.Thesis.Xi.xi s ≠ 0 → 0 ≤ (logDeriv RH.Thesis.Xi.xi s).re := by
+  tie_out using @RH.TieOut.rh_iff_re_logDeriv_xi_nonneg h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_338`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_338.in0 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 7 / 8 < s.re → riemannZeta s ≠ 0 := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_339`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_339.in0 (h : RiemannHypothesis) :
+    RH.FoldOrbits.FoldStep := by
+  tie_out using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_340`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_340.in7 (h : RiemannHypothesis) :
+    ∀ {θ D : ℝ},
+      1 / 2 ≤ θ →
+        4 * θ < D → D ≤ 4 → ∀ (t : ℝ), 1 / 2 ≤ θ → ∀ (D : ℝ), 4 * θ < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_rungDefinite_all h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_343`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_343.in0 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 1 - 1 / 2 < s.re → RH.Thesis.Xi.xi s ≠ 0 → 0 ≤ (logDeriv RH.Thesis.Xi.xi s).re := by
+  tie_out using @RH.TieOut.rh_iff_re_logDeriv_xi_nonneg h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_348`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_348.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n := by
+  tie_out using @RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_362`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_362.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n := by
+  tie_out using @RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_362`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_362.in1 (h : RiemannHypothesis) :
+    (∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n) →
+      RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_372`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_372.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n := by
+  tie_out using @RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_382`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_382.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n := by
+  tie_out using @RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_382`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_382.in1 (h : RiemannHypothesis) :
+    (∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n) →
+      ∀ (x : ℝ),
+        2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_384`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_384.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n := by
+  tie_out using @RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_386`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_386.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n := by
+  tie_out using @RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_387`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_387.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n := by
+  tie_out using @RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_387`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_387.in1 (h : RiemannHypothesis) :
+    (∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n) →
+      ∀ (n : ℕ),
+        3 ≤ n →
+          RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+            ∀ (g : ℝ → ℝ),
+              RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_390`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_390.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n := by
+  tie_out using @RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_393`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_393.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (↑n : ℝ) → RH.Connections.WidenShell.CrossBound n := by
+  tie_out using @RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_395`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_395.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      3 ≤ n →
+        n < 10 ^ 10 →
+          RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+            ∀ (g : ℝ → ℝ),
+              RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_396`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_396.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      3 ≤ n →
+        n < 10 ^ 10 →
+          RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+            ∀ (g : ℝ → ℝ),
+              RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_397`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_397.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      3 ≤ n →
+        n < 10 ^ 10 →
+          RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+            ∀ (g : ℝ → ℝ),
+              RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_398`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_398.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      3 ≤ n →
+        n < 10 ^ 10 →
+          RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+            ∀ (g : ℝ → ℝ),
+              RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_399`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_399.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      3 ≤ n →
+        n < 10 ^ 10 →
+          RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+            ∀ (g : ℝ → ℝ),
+              RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_402`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_402.in2 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.RiemannHypothesis := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_403`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_403.in2 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 1 / 2 < s.re → RH.Plans.FillM3M7.CompanionUnitary := by
+  tie_out using @RH.TieOut.Plans.FillM3M7.companionUnitary_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_413`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_413.in2 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 1 / 2 < s.re → RH.Paths.WeilHodge.WeilHodgeIndex := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_weilHodgeIndex h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_421`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_421.in2 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 1 / 2 < s.re → ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_421`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_421.in3 (h : RiemannHypothesis) :
+    ∀ (s : ℂ),
+      1 / 2 < s.re →
+        (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+          ∀ (x : ℝ),
+            2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_422`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_422.in2 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 1 / 2 < s.re → RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_426`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_426.in2 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 1 / 2 < s.re → ∀ (x : ℝ), 1 < x → RH.Bet.S3 x (RH.Bet.Tcut x) := by
+  tie_out using @RH.TieOut.Bet.photonFree_iff_S3 h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_427`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_427.in2 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 1 / 2 < s.re → TestE.WeilHodgeIndex := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_weilHodgeIndex h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_437`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_437.in0 (h : RiemannHypothesis) :
+    RH.WeilParity.WeilCriterion := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_453`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_453.in0 (h : RiemannHypothesis) :
+    RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_473`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_473.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_477`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_477.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      3 ≤ n →
+        RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+          ∀ (g : ℝ → ℝ),
+            RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_497`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_497.in0 (h : RiemannHypothesis) :
+    ∀ (c : ℝ), 1 / 2 < c → c < 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ := by
+  tie_out using @RH.TieOut.FoldStepChase.foldStep_iff_abscissa h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_497`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_497.in1 (h : RiemannHypothesis) :
+    (∀ (c : ℝ),
+        1 / 2 < c → c < 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ) →
+      RH.FoldStepChase.FoldStepAt 4 := by
+  tie_out using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_501`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_501.in0 (h : RiemannHypothesis) :
+    OAIZeroFree := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_505`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_505.in4 (h : RiemannHypothesis) :
+    ∀ {p q : ℕ} (B : RH.BrandtTower p) (B' : RH.BrandtTower q), RH.WeilParity.WeilCriterion := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_506`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_506.in4 (h : RiemannHypothesis) :
+    ∀ {p q : ℕ} (B : RH.BrandtTower p) (B' : RH.BrandtTower q), RH.WeilParity.WeilCriterion := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_512`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_512.in0 (h : RiemannHypothesis) :
+    RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_515`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_515.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_517`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_517.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      3 ≤ n →
+        RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+          ∀ (g : ℝ → ℝ),
+            RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_52`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_52.in1 (h : RiemannHypothesis) :
+    (∀ (p k : ℕ), Nat.Prime p → k ≠ 0 → RH.Plans.WidenPrime.PrimeStep p k) →
+      ∀ (x : ℝ),
+        2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_57`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_57.in1 (h : RiemannHypothesis) :
+    (∀ (p k : ℕ), Nat.Prime p → k ≠ 0 → RH.Plans.WidenPrime.PrimeStep p k) →
+      ∀ (n : ℕ),
+        3 ≤ n →
+          RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+            ∀ (g : ℝ → ℝ),
+              RH.Thesis.IsWindow ((↑n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ConnectLeeYang.widen_core_iff_riemannHypothesis h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_65`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_65.in0 (h : RiemannHypothesis) :
+    OAIZeroFree := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_68`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_68.in0 (h : RiemannHypothesis) :
+    RH.Thesis.PhotonFree.PhotonFreePositivity := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_68`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_68.in1 (h : RiemannHypothesis) :
+    RH.Thesis.PhotonFree.PhotonFreePositivity → RH.Companion.RamanujanBound := by
+  tie_out using @RH.TieOut.BoundGivesHeat.rh_iff_ramanujanBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_7`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_7.in0 (h : RiemannHypothesis) :
+    ∀ (c : ℝ), 1 / 2 < c → c ≤ 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ := by
+  tie_out using @RH.TieOut.FoldStepChase.foldStep_iff_abscissa h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_72`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_72.in0 (h : RiemannHypothesis) :
+    RH.Thesis.PhotonFree.PhotonFreePositivity := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_72`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_72.in1 (h : RiemannHypothesis) :
+    RH.Thesis.PhotonFree.PhotonFreePositivity → RH.Companion.RamanujanBound := by
+  tie_out using @RH.TieOut.BoundGivesHeat.rh_iff_ramanujanBound h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_77`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_77.in5 (h : RiemannHypothesis) :
+    ∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Horn.TraceData} {Dc : RH.Horn.TraceData},
+      RH.Horn.HornLimit adm Dn Dc → RH.Horn.PositivityDescends adm Dn Dc → RH.Thesis.RiemannHypothesis := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_thesisRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_78`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_78.in5 (h : RiemannHypothesis) :
+    ∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Horn.TraceData} {Dc : RH.Horn.TraceData},
+      RH.Horn.HornLimit adm Dn Dc → RH.Horn.PositivityDescends adm Dn Dc → RH.Plans.FillM3M7.CompanionUnitary := by
+  tie_out using @RH.TieOut.Plans.FillM3M7.companionUnitary_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_8`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_8.in0 (h : RiemannHypothesis) :
+    ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldStepChase.FoldStepAt D := by
+  tie_out using @RH.TieOut.FoldOrbits.foldStep_iff_rh h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_9`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_9.in0 (h : RiemannHypothesis) :
+    ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldOrbits.NoSplit D := by
+  tie_out using @RH.TieOut.FoldOrbits.noSplit_iff_rh h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_96`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_96.in5 (h : RiemannHypothesis) :
+    ∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Horn.TraceData} {Dc : RH.Horn.TraceData},
+      RH.Horn.HornLimit adm Dn Dc →
+        RH.Horn.PositivityDescends adm Dn Dc → ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_96`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_96.in6 (h : RiemannHypothesis) :
+    ∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Horn.TraceData} {Dc : RH.Horn.TraceData},
+      RH.Horn.HornLimit adm Dn Dc →
+        RH.Horn.PositivityDescends adm Dn Dc →
+          (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+            ∀ (x : ℝ),
+              2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `a` of the door `RH.WiringAuto.door_97`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringAuto.door_97.in5 (h : RiemannHypothesis) :
+    ∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Horn.TraceData} {Dc : RH.Horn.TraceData},
+      RH.Horn.HornLimit adm Dn Dc → RH.Horn.PositivityDescends adm Dn Dc → RiemannHypothesis := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.WiringPass.riemannHypothesis_of_S3`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringPass.riemannHypothesis_of_S3.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 1 < x → RH.Bet.S3 x (RH.Bet.Tcut x) := by
+  tie_out using @RH.TieOut.Bet.photonFree_iff_S3 h
+
+/-- `RiemannHypothesis` gives the hypothesis `hW` of the door `RH.WiringPass.riemannHypothesis_of_certified_gram_sectors`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringPass.riemannHypothesis_of_certified_gram_sectors.in16 (h : RiemannHypothesis) :
+    ∀ {n : ℕ} {c : RH.FillM8.BrandtCert n} {q : ℕ},
+      Nat.Prime q →
+        q ≠ 2 →
+          c.Good q →
+            ∀ (r : RH.FillM8.RamCert n),
+              r.Good c →
+                ∀ {n' : ℕ} {c' : RH.FillM8.BrandtCert n'} {q' : ℕ},
+                  Nat.Prime q' →
+                    q' ≠ 2 → c'.Good q' → ∀ (r' : RH.FillM8.RamCert n'), r'.Good c' → RH.WeilParity.WeilCriterion := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.WiringPass.riemannHypothesis_of_d4Lines_explicit`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringPass.riemannHypothesis_of_d4Lines_explicit.in0 (h : RiemannHypothesis) :
+    RH.DimensionCollapse.D4Lines := by
+  tie_out using @RH.TieOut.DimensionCollapse.rh_iff_d4Lines h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.WiringPass.riemannHypothesis_of_dilationStep`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringPass.riemannHypothesis_of_dilationStep.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ), 2 ≤ n → RH.Hammer.WidenHammer.DilationStep n := by
+  tie_out using @RH.TieOut.Hammer.WidenHammer.widen_iff_dilation h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.WiringPass.riemannHypothesis_of_e8Lines_explicit`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringPass.riemannHypothesis_of_e8Lines_explicit.in0 (h : RiemannHypothesis) :
+    RH.DimensionCollapse.E8Lines := by
+  tie_out using @RH.TieOut.DimensionCollapse.rh_iff_e8Lines h
+
+/-- `RiemannHypothesis` gives the hypothesis `hW` of the door `RH.WiringPass.riemannHypothesis_of_oddLinearRealisation`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringPass.riemannHypothesis_of_oddLinearRealisation.in0 (h : RiemannHypothesis) :
+    RH.WeilParity.WeilCriterion := by
+  tie_out using h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.WiringPass.riemannHypothesis_of_orbitFoldStep`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringPass.riemannHypothesis_of_orbitFoldStep.in0 (h : RiemannHypothesis) :
+    RH.FoldOrbits.OrbitFoldStep := by
+  tie_out using @RH.TieOut.FoldOrbits.orbitFoldStep_iff_foldStep h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `RH.WiringPass.riemannHypothesis_of_real_step`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringPass.riemannHypothesis_of_real_step.in0 (h : RiemannHypothesis) :
+    ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_photonFree h
+
+/-- `RiemannHypothesis` gives the hypothesis `h78` of the door `RH.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in0 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 7 / 8 < s.re → riemannZeta s ≠ 0 := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `hlow` of the door `RH.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in1 (h : RiemannHypothesis) :
+    (∀ (s : ℂ), 7 / 8 < s.re → riemannZeta s ≠ 0) → ∀ (D : ℝ), 2 < D → D ≤ 7 / 2 → RH.FoldOrbits.RungDefinite D := by
+  tie_out using @RH.TieOut.Connections.Wire.widen_core_iff_rungDefinite_all h
+
+/-- `RiemannHypothesis` gives the hypothesis `H` of the door `RH.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      3 ≤ n →
+        RH.Thesis.Transfer.PFLevel (↑n : ℝ) →
+          ∀ (g : ℝ → ℝ),
+            RH.Thesis.IsWindow ((↑n : ℝ) + 1) g →
+              RH.Thesis.poleMoment g = 0 →
+                (-RH.ZQSwitch.MagicMap.rungMass n *
+                    @MeasureTheory.integral _ _ _ _ MeasureTheory.MeasureSpace.toMeasurableSpace
+                      MeasureTheory.MeasureSpace.volume fun (w : ℝ) => g w ^ 2) ≤
+                  RH.ZQSwitch.MagicMap.nearEnergy (Real.log ((↑n : ℝ) + 1)) g +
+                    RH.Thesis.LevyEnergy.combEnergy (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ZQSwitch.MagicMap.widen_core_iff_poincare h
+
+/-- `RiemannHypothesis` gives the hypothesis `H` of the door `RH.ZQSwitch.MagicMap.riemannHypothesis_of_poincare`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.ZQSwitch.MagicMap.riemannHypothesis_of_poincare.in0 (h : RiemannHypothesis) :
+    ∀ (n : ℕ),
+      2 ≤ n →
+        ∀ (g : ℝ → ℝ),
+          RH.Thesis.IsWindow ((↑n : ℝ) + 1) g →
+            RH.Thesis.poleMoment g = 0 →
+              (-RH.ZQSwitch.MagicMap.rungMass n *
+                  @MeasureTheory.integral _ _ _ _ MeasureTheory.MeasureSpace.toMeasurableSpace
+                    MeasureTheory.MeasureSpace.volume fun (w : ℝ) => g w ^ 2) ≤
+                RH.ZQSwitch.MagicMap.nearEnergy (Real.log ((↑n : ℝ) + 1)) g +
+                  RH.Thesis.LevyEnergy.combEnergy (↑n : ℝ) g := by
+  tie_out using @RH.TieOut.ZQSwitch.MagicMap.widen_core_iff_poincare h
+
+/-- `RiemannHypothesis` gives the hypothesis `hzf` of the door `RH.riemann_hypothesis_of_zeta_ne_zero`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.riemann_hypothesis_of_zeta_ne_zero.in0 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s ≠ 0 := by
+  tie_out using @RH.TieOut.Hub.leaf_iff_mathlibRH h
+
+/-- `RiemannHypothesis` gives the hypothesis `h` of the door `riemannHypothesis_of_re_logDeriv_xi_nonneg`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.riemannHypothesis_of_re_logDeriv_xi_nonneg.in0 (h : RiemannHypothesis) :
+    ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.Xi.xi s ≠ 0 → 0 ≤ (logDeriv RH.Thesis.Xi.xi s).re := by
+  tie_out using @RH.TieOut.rh_iff_re_logDeriv_xi_nonneg h
+
+/-- `RiemannHypothesis` gives the hypothesis `hW` of the door `sectors_no_harch`, for the binders before it. On the proof path it ties the door's input to the root's statement. -/
+theorem RH.TieOut.Door.sectors_no_harch.in0 (h : RiemannHypothesis) :
+    RH.WeilParity.WeilCriterion := by
+  tie_out using h
