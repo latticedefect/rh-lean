@@ -250,3 +250,6 @@ unconditional (`#print axioms`: `[propext, Classical.choice, Quot.sound]`, from 
   `Fabric (rank16 nbrOdd)` (through `globalHolonomy_rank16_of_count`).
 - **The node is `Mend`, and it is `DeligneDelta` at the primes `p ≢ 1 (mod 5040)`** (option 4 above): naming it reduces
   little. The other inputs of `fabric_rank16` are the genus's count (`CountCL`, cited) and a `ρ` woven over `ℚ(ζ₅₀₄₀)`.
+
+`grh_port/portfix.py` (from a session scratchpad, 2026-12-17): the text-replace tool that tags each repaired line
+`-- PORT: <reason>`, used about 60 times on the `sphericalCompat_std` cone.

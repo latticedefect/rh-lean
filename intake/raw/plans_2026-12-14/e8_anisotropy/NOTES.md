@@ -16,8 +16,8 @@ four `appendLeft_apply`, `appendRight_apply`, `appendLeft_zero`, `appendRight_ze
 
 ## Source
 
-`new-physics/thesis_final`, read from the read-only copy at
-`/private/tmp/claude-501/s/824713970963/scratchpad/np/thesis_final/`:
+`new-physics/thesis_final`, read from a read-only copy in a session scratchpad
+(`/private/tmp/claude-501/s/824713970963/scratchpad/np/thesis_final/`; the source is the `new-physics` repository):
 - Ch 4 §4.1.4c, `04_substrate/chapter.md` lines 825–852: Venkov's design strengths at the cascade rungs
   (`E8`: 7, `E8 ⊕ E8` and `D16⁺`: 3, Leech: 11), measured by Gegenbauer sums; "isotropy holds through degree 7 with
   first anisotropy at 8".
@@ -102,3 +102,13 @@ Read, not proved:
 - Not wired into a route: no door in `dag/ROUTES.md` applies these theorems yet. Shared files (`Vendor.lean`,
   `dag/STATE.md`, `dag/backlog.tsv`, `scripts/intake_modules.tsv`, `scripts/viewer.py`, `compute/INDEX.md`) were left
   to the parent session.
+
+## The degree-3 fibres (draft v9, in `drafts/`)
+
+`drafts/E8Anisotropy.v9.lean` (from a session scratchpad, 2026-12-17) has 11 theorems the tree module does not:
+- `cands_three_even`, `cands_three_odd`;
+- `e8_fiber_three_{m4,m2,0,2,4,m3,m1,1,3}`.
+
+They split the 6720 norm-6 `E8` vectors by first coordinate: `84/840/1288/840/84` and `448/1344/1344/448`. It compiled
+clean (`drafts/build9.log`). The draft was dropped in v11 only to save memory: the build peaked at 14.3 GB. A module
+over 10 GB is said before it is built (`CLAUDE.md`), so it waits for that before going raw into the tree.

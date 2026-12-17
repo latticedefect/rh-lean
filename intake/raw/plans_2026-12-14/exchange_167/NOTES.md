@@ -93,7 +93,7 @@ the triangular elimination certificates `E2, R2, E3, R3` (14×14 integers) for t
   `q = 3`: **75/166**. Through the self-loops: `½(1 − 21/(83·3))` and `½(1 − 32/(83·4))`.
 * **Mixed value.** `½(1 − Σ π_i²) = 3204/83² ≈ 0.4651` (`3204 = 2²·3²·89`). The two exchanges, `0.4578` and `0.4518`, sit
   below it, as `0.2293` sits below `π_E π_D ≈ 0.2426` at rank 16.
-* **Cusp.** `charpoly B₂ = (x − 3)(x² + x − 1)Q_b(x)` and `charpoly B₃ = (x − 4)(x² + x − 1)Q₃(x)` (PARI, read). At
+* **Cusp.** `charpoly B₂ = (x − 3)(x² + x − 1)Q_b(x)` and `charpoly B₃ = (x − 4)(x² + x − 1)Q₃(x)` (PARI: `a.gp` in this folder). At
   `x = q + 1`: `det(3 − T₂ | cusp) = 11·8217 = 90387 = 3²·11²·83`, `det(4 − T₃ | cusp) = 19·682177 = 12961363 = 19·83·8219`
   (8219 prime). 83 sits once in each, in the orbit-b factor; the golden factor gives 11 and 19.
 * **The thesis's 8217.** `8217 = Q_b(3)` is `det(3 − T₂)` on the 12 orbit-b modes, not on the whole cusp part: on the cusp
@@ -138,3 +138,6 @@ Read, not proved here:
 * The physics readings: chirality as the Wilson–Dirac structure, the matter phonon product. (The thesis's
   `83 = ord(19 mod 167)`, l.5461, is true by PARI's `znorder`; not in Lean.) What is proved is that the chiral entries are
   the reciprocity at the weight-2 and weight-3 classes.
+
+Generators, moved from a session scratchpad on 2026-12-17: `cert.sage` (the certificates of `Exchange167`), `perm.sage`
+(its relabelling), `a.gp` (the PARI charpoly splittings).

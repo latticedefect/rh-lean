@@ -21,7 +21,7 @@ into `axioms.out`: 68 are `[propext, Classical.choice, Quot.sound]`, one (`hecke
   Moore's CM/BPS theorem cited (hep-th/9807087).
 * `DERIVATION_FROM_HARTNOLL_PRIMON_2026-09-07.md` §A.3, lines 105–147: Hartnoll–Yang's charged-boson factor at one prime,
   eqs. (78)–(80), `L^{(p)} = Σ_{m,n} e^{−s(m+n)log p + iθ(m−n)}`.
-* The reader's Sage checks `scratchpad/dig2/blackholes/checks.py` (§1 Cardy vs area, `S = πλα/4`, `S₋ = πλβ/4`,
+* The reader's Sage checks `../thesis_dig/scratch/blackholes/checks.py` (§1 Cardy vs area, `S = πλα/4`, `S₋ = πλβ/4`,
   `S₊S₋ = (2πJ)²`, `S_L`, `S_R`, the photon and edge values, the Plancherel average `⟨λ²⟩ = q + 1`; §6 the critical points
   of `V`; §7 `S/(2πJ) = √q` at the photon) and `checks2.py` (the one-prime charged gas at the photon, `q = 3`). Each of those
   identities is proved here. Not addressed: §7's question whether `e^S` is near an integer, and the other sections (the AdS

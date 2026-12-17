@@ -92,3 +92,17 @@ factors nonzero; at `s = 1`, `g 1` is the residue, nonzero by the class number f
   EffectiveRidout, AbcInequalityRationals, SzpiroConjecture); `verified_of` removes only the `erh` field.
 - Not lifted, not used: `project-zeros` (its functional equation `P/M14008` and Euler-product lemma `w404835`). The
   functional equation would be needed only for zeros with `re s ≤ 0`, which Alpöge's statement does not mention.
+
+## The project-zeros map
+
+`zeros_map.md` is a reading of Alpöge's `project-zeros`: what it proves and how, with [V]/[I] markers. It came from a
+session scratchpad on 2026-12-17, with:
+- its helper's notes, `zeros_map_helper_notes.md`;
+- the scripts behind its cone figures, `ztools/`.
+
+The review (`../../plans_2026-12-17/scratch_audit/review/849481793763.tsv`) notes:
+- One slip in the map: `w404835` is in namespace `v648205.v481545`, not `w883580`.
+- A flag from the helper's notes: `w991270` sets its split-prime set to `∅` before another lemma rebuilds it. Check it
+  before relying on that step.
+
+The map's paths point into Alpöge's sources as they sat in that scratchpad.

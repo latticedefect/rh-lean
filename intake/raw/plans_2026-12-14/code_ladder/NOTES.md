@@ -110,3 +110,5 @@ literals and re-derives, in Sage: all five weight distributions, the four Duursm
 zeros `T = 0.518699`, `0.963951`, `λ = 2.965299`), the `μ`-reductions and Golay's root brackets, the Construction A
 determinants and root counts (240k for `E8^k`, 480 for `d₁₆⁺`, 48 for Golay), the Golay certificate, and the theta map
 to `q^30`.
+
+From a session scratchpad, 2026-12-17: `gen_lean.sage` and `d16.sage` generated the Lean certificates of this folder.

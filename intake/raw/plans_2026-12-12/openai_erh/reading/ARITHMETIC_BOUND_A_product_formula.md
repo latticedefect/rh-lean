@@ -1,6 +1,6 @@
 # ArithmeticBound, subtree A: the product formula for prices
 
-Source: openai/math @ 0a7d702b, read at `/private/tmp/claude-501/s/713670678081/scratchpad/oai_fetch/math/lean/OAI/NumberTheory/`.
+Source: openai/math @ 0a7d702b, read at (a session scratchpad; refetch from openai/math @ 0a7d702b) `/private/tmp/claude-501/s/713670678081/scratchpad/oai_fetch/math/lean/OAI/NumberTheory/`.
 Paths below are relative to that folder: `ERH/` = `ExtendedRiemannHypothesis/`, `Tr/` = `Transcendence/`. Read-only.
 
 ## 1. Definitions and statements

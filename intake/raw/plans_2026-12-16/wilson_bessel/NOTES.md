@@ -43,3 +43,13 @@ coefficients polynomial in `n`; it does not factor. `k3_taylor.py` (`k3_taylor.o
 vanish identically through order `η⁷`; the first nonzero is `4032 n³(n−1)²(n+1)³(n+2)(2n+1)` (order `η⁹`), and the
 next four are positive at n = 2, 3, 4, 10. A proof for all `n` is open; Seth Schultz reports a paper proof of the whole
 chain, not seen here.
+
+## A second route, measured (quick test)
+
+`scratch/explore.py` (from a session scratchpad, 2026-12-17; output `scratch/explore.out`, run with `sage -python`):
+- Setting: `β = 10^{-3} … 10^{4}` (71 values), with `η` chosen so that `cosh η = I₁(2β)/I₂(2β)`.
+- Result: `n ↦ I_n(2β) sinh(nη)/n` is log-concave for `2 ≤ n ≤ 36`, and `r_n/h_n` decreases for `1 ≤ n ≤ 36`. There
+  are no failures.
+
+Since `r₁ = h₁` by the choice of `η`, a decreasing `r_n/h_n` gives `r_n < h_n` for `n ≥ 2`, hence `W_k < H_k` for every
+`k ≥ 2`. That is a route to `WilsonBelowEdgeFromThree` other than the barrier. It is numerical only.

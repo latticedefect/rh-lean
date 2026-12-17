@@ -1,0 +1,24 @@
+== 1. Wilson at beta*(q) vs Hecke class law, normalised character coefficients
+q  beta*    W c1=sech  W c2       H c2=1/(3q)  2D gap/L: Wilson  Hecke=log(3q)
+2 12.9826 0.942809 0.854758 0.166667 0.156937 1.79176
+3 5.45638 0.866025 0.682564 0.111111 0.381899 2.19722
+5 2.78014 0.745356 0.463799 0.0666667 0.768303 2.70805
+7 2.02329 0.661438 0.346177 0.047619 1.06081 3.04452
+11 1.43271 0.552771 0.228358 0.030303 1.47684 3.49651
+13 1.27974 0.515079 0.195027 0.025641 1.63462 3.66356
+== 2. pointwise character expansion sum_j r^j chi_{2j}(t) = (1+r)/(1-2r cos 2t + r^2)
+0.5 0.3 3.94e-31
+0.5 1.1 3.94e-31
+0.5 2.5 1.97e-31
+0.1429 0.3 0.0
+0.1429 1.1 1.97e-31
+0.1429 2.5 -1.97e-31
+== 3. q -> 1 limit of the Hecke law: normalised c_{2j} -> 1/(2j+1) (not 1): never weak coupling
+2.0 ['0.16667', '0.05', '0.017857']
+1.01 ['0.33003', '0.19606', '0.13866']
+1.0001 ['0.3333', '0.19996', '0.14281']
+== 4. class-route rate with the Hecke link law: max(4q/(q+1)^2, (1/(3q))^2)
+2 0.888889 0.0277778 rate = kappa  decayRate=-1/2 log max(rate,1/2)= 0.0588915  log cosh eta= 0.0588915
+3 0.75 0.0123457 rate = kappa  decayRate=-1/2 log max(rate,1/2)= 0.143841  log cosh eta= 0.143841
+5 0.555556 0.00444444 rate = kappa  decayRate=-1/2 log max(rate,1/2)= 0.293893  log cosh eta= 0.293893
+7 0.4375 0.00226757 rate = kappa  decayRate=-1/2 log max(rate,1/2)= 0.346574  log cosh eta= 0.413339

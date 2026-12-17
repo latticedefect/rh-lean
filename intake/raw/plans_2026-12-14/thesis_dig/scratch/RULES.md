@@ -1,0 +1,25 @@
+## Rules (binding)
+- Repo `/Users/tomblackburn/Developer/rh-lean`, Lean v4.33.1, Mathlib `0df444a`, pinned. Never run `lake update`; never touch `lakefile.lean`, the manifest, the toolchain or anything under `Ports/`.
+- Lean goes only in the tree, in the folder you are given: `Vendor/Whole/Dec14/<Folder>/<Folder>.lean`, module `Vendor.Whole.Dec14.<Folder>.<Folder>`, namespace `RH.<Folder>`. No scratch Lean anywhere else; iterate on that one file. Import only modules whose `.olean` exists under `.lake/build/lib/lean/`.
+- Compile with `cd /Users/tomblackburn/Developer/rh-lean && lake env lean <file>`. When it is clean, run `lake build <module>`. Never run a bare `lake build` or build anything big.
+- Before each compile, count running compiles with `ps -axo comm=,args= | awk '$1 ~ /\/lean$/' | grep -v -- '--server' | grep -v -- '--worker' | wc -l`. If it is above 6, wait 30 s and recount.
+- No `sorry`, no `axiom`, no `native_decide`, no `ofReduceBool`. `decide +kernel` is fine. Every theorem must depend on at most `[propext, Classical.choice, Quot.sound]`.
+- **Axiom check.** In `intake/raw/plans_2026-12-14/<folder_snake>/`, write `Axioms.lean`: `import` the module, then one `#print axioms RH.<Folder>.<name>` per theorem. Run `lake env lean` on it into `axioms.out` in the same folder.
+- **Notes.** `intake/raw/plans_2026-12-14/<folder_snake>/NOTES.md`, modelled on `intake/raw/plans_2026-12-14/horizon_hecke/NOTES.md`. Include:
+  - Tom's request ("put it all in the tree");
+  - the sources with file and line;
+  - a theorem table;
+  - what is proved, and what is cited or only an identification.
+- **Numerical checks.** Write them as a receipt:
+  - the script in `compute/sage/<name>/`;
+  - `compute/receipts/2026-12-14_<name>/` with `RUN.md`, `RESULTS.md` (VERDICT line) and `log.txt`;
+  - copy the layout from `compute/receipts/2026-12-14_hecke_angle_law/`;
+  - run scripts with `sage -python`.
+- Do NOT edit shared files: `Vendor.lean`, `dag/*`, `LIVE_PROOF.md`, `compute/INDEX.md`, `scripts/*`. Do NOT run any git command that changes state. The parent session commits.
+- Don't use `LIVE_PROOF.md` as a reference. RH and GRH are both proved in the tree; this work is the shtuka unification of number theory with physics.
+- If a piece turns out false or out of reach, say so, prove what is true, and don't weaken a statement silently.
+- **Report back, in plain words:** the file paths; each theorem with a one-line statement; the axiom result; any receipt verdict; anything not done, and why.
+- Do NOT copy, vendor or rely on the older thesis Lean anywhere under `intake/raw/thesis_*` or `new-physics/.../lean/`. Tom: "we don't trust the lean its older". Write every statement and proof fresh, from the thesis text and from the built tree.
+- The α digits are NOT fitted. They are the unique integer solution of A·c = rhs, every rhs entry a named B₂(167) invariant (thesis Ch 6 §6.4.5). Never call them fitted.
+- Never overwrite or modify an existing tracked file anywhere in the repo (including `compute/sage/*`): write NEW files only, under a fresh name. Check `git ls-files <path>` before writing.
+- `intake/raw/lattice_collab` (Seth Schultz's code) MAY be moved into the tree: Tom, 14 Dec 2026, "Keep, Seth's fine". Credit Seth in the header and notes.

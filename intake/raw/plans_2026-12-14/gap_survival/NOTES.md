@@ -32,8 +32,8 @@ stub points to (`Solutions/S_RH_EsTower_L167_ramanujan_abs.lean`). Same statemen
   1/3`, the Ward factor `1 − 3u = 1 − κ/κ_c`.
 * Chapter 6 §6.1.1 (`06_alpha/chapter.md`) lines 119–165: the Banach map `β ↦ 137 + Tr[B(βI − B)⁻¹] + δ`, the
   interval `[135, 138]`, `σ_k ≤ 15·3^k`, `K = 45/132² = 5/1936`.
-* The reader's notes: `scratchpad/dig2/constants/side_checks.py` (gap survival against the floor `1 − sech η_q`,
-  lepton rapidities) and `scratchpad/dig2/gauge/checks.py`.
+* The reader's notes: `../thesis_dig/scratch/constants/side_checks.py` (gap survival against the floor `1 − sech η_q`,
+  lepton rapidities) and `../thesis_dig/scratch/gauge/checks.py`.
 * The tree: `RH.BoostRotation` (`decay_ratio`, `decay_le_time_dilation`, `gap_ge`, `heckePow`, `heckePow_vacuum`,
   `angle_of_ramanujan`, `cosh_rapidity`, `vacuum_eq`), `RH.HorizonHecke` (`matter_le_hecke`, `hecke_min`,
   `degree_four`, `degree_three`), `RH.Exchange167` (`cuspMat`, `rowsum_two`, `photon_balance_two`, `mass_sum`),

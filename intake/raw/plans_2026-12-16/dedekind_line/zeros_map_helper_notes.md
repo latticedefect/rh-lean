@@ -1,0 +1,21 @@
+# notes (scratch)
+- w746401 N J θ acc (M32970): ∃ J 4-cycle tensor networks t_j (bond dims 2^p,2^p,2^{N-p},2^{N-p}, sign entries, /2^h) + integer Z: |θ·δ(x0,x2)δ(x1,x3) - Σ t_j(x) - Z(x)| ≤ acc. "approx of θ·(crossing identity) mod 1"
+- w026558: ∃δ>0,C: inf. many N, J ≤ 2^{δN} ⇒ no approx with θ=2^{-CN}, acc=2^{-2CN}. LOWER BOUND.
+- w423685 : w026558 by contradiction: ¬w026558 ⇒ (w457423) ¬ w303269 w630478 (no Flat model) ⇒ ¬w219943 w630478 ⇒ (w928156) w499401 [cheap 4-cycle approx of identity in v092584 format] and (w637297) w159696 [cheap Cayley-graph tensor networks for every permutation tensor of F_2^k] ⇒ v211985 False.
+- w219943 O: ∃ F : v412880 (Fin 4) model of O with max(d01+d23, d03+d12) < d02+d13 (violates 4-point/tree condition).
+- Flat (M82827): v412880 on ℝ² with d = Euclidean dist. w303269 O = ∃ Flat model. w039973: closed set of homogeneous Flats + minimal F + "liouville" Diophantine inequality.
+- w026558.w481863: lower bound ⇒ w219943 v233276 (by contradiction via w404808: no non-tree model ⇒ approximations)
+- v827334 (M17294): measured lattice over ℚ (mass 1), Gaussian process F (normal: bivariate Gaussian measure of meets), independence over disjoint supports, permutation-invariance; Δ ...
+- v746865 (M32461): w058570 ℚ + independence + density + ℓ-adic structures pl ℓ ("buildings": X ℓ, base pt o, rel) with product-formula ineq w626813 + reductions res P over \bar F_P.
+- v622112 (M33392): deg on subobjects: ≤0, additive on ⊕, invariant, ≥ -binEntropy(measure) on generators, injective-integer-matrix and cut inequalities w/ Σ log ℓ local terms. Arakelov-degree-like.
+- w339979 C (M69642): 10 props: w461594, box(w292158), w107430, w279483, w801447, goodReduction(w908431), node(w666657), w002778, w246758 (abc-type: coprime a+b=c, linear forms x, y-x, y, cx-ay; log c terms)
+- v052466: prob measure ω on finite set S of primes ≥7, w P ≤ log P/Λ.
+- Field w178017 L (M33057): v166225 L + w809109 + m0 + v602443 bound + core/digits/sys per prime + set w467740 of primes with 𝓞L→\bar F_P maps — in w991270 w467740 := ∅ (vacuous!)
+- v412880 P (M64375): monotone val on rational tensors with legs at points of P: val(0)=0, monotone under restriction, additive under ⊗, push invariance, val(S+T) ≤ max + GHZ cost, 0 if legs co-located; d(p,q)= EPR cost/log2. v974137 O: monotone w.r.t. O-approximate restrictions (w451035). => spatial "asymptotic spectrum" point. Flat = on ℝ² with d = Euclidean.
+- w724855: growth classes; v233276 = all functions; w670384 3 = O(C^3).
+- v810778: F=ZMod 2, w654877 = ℤ[x_i^{±}] (AddMonoidAlgebra ℤ (ℕ→₀ℤ)); w516496 s Φ: Φ = Σ_{aux bits} Π_{≤s} local factors (sum-product formula); w851932 = translation-invariant over F₂^T. card w107230 = 3^8.
+- Analytic chain modules (M83457 etc., M62381, M14558, M56340) do NOT import M91195 (tensor LB), M27339 (Flat→lattice), M62211 (2000 bound): conditional.
+- M62211 (w256290) does not import M91195/M27339: 10 ineqs hold for every A and every degree fn.
+- w991270 sets w467740 := ∅ ; w482337 (M60906) rebuilds w' with same tov166225/w809109/m0 and real split primes (w275523).
+- w525077: m = ⌈√x⌉, error C ℓ^{2c+8}/m, ℓ ≤ D log m ⇒ any δ<1/2.
+- No comments / AI-addressed text in source (grep).

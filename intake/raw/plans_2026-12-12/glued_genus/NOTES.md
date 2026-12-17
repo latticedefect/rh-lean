@@ -599,7 +599,8 @@ the top of its own spin clears the half-integers.
   over CM fields), but only 3 of its 794 files are fetched. Reaching `Δ` from it needs a transfer from `GL₂` over `ℚ` to
   a definite unitary group, which neither tree has.
 - **(b′) OpenAI's `openai/math`** (Tom: "we have the openAI gh"). Read through `gh` at 0a7d702b, which is its `main`.
-  The recursive tree listing is truncated past 53,774 files. Nothing was downloaded, and the reads were stopped by
+  The recursive tree listing is truncated past 53,774 files. Eleven `Modularity` files were downloaded into a session scratchpad (not copied here; see
+  `../../plans_2026-12-17/scratch_audit/review/882523829114.tsv`), and the reads were stopped by
   GitHub's code-search rate limit.
   - `NumberTheory/Transcendence/Modularity` is a modularity development: 2-dimensional representations `GR GQ A`,
     residual reductions, patching, a `Lift` statement (Galois to modular), and `Pat/WeightFinal.lean`, "Attachment in

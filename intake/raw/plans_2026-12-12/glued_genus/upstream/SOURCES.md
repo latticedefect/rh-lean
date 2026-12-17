@@ -36,7 +36,9 @@ Lean v4.34.1, Mathlib `d13f23b7`.
 - `…/Resonance/Secant/Cone.lean`, `Spec.lean`: `coneIntegral` over the upper cone `{P : 0 < P₀ < P₁}` of their price
   plane, `MirrorBudget`, `PulseSaturation`.
 
-Read in the scratchpad and not copied: the paper `preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex`
+Read in a session scratchpad: the paper `preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex`
+(copied on 2026-12-17 to `openai-erh/preprint/main.tex`, sha256 `7231eac3…`, with `paper.pdf`, its README and the
+repository's Apache-2.0 `LICENSE`),
 lines 211–297 (the integer model) and 9530–9560 (Proposition `t:jointcone`, joint saturation in the upper cone); the
 import lines of the 631 files of `ExtendedRiemannHypothesis/` (they import 30-odd modules of
 `OAI.NumberTheory.Transcendence`, a folder of 11,724 files, 97 MB, not fetched).

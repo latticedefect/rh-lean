@@ -76,3 +76,6 @@ target names it, as before.
 ## Not done
 - Their `Challenge.lean` and Comparator were not run here.
 - The files were scanned, not read end to end.
+
+`tools/` (from a session scratchpad, 2026-12-17): `portfix.py` (the `ddx`/`pderiv` repairs, each line tagged `-- PORT:`),
+`addimp.py`, `addshim.py` (one tagged import line each).

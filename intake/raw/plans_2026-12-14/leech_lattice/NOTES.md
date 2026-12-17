@@ -165,3 +165,5 @@ Identifications and citations, not proved:
 * The BS81 uniqueness chain (Golay and Witt uniqueness, `Thm15`, `LeechIsometry`) was not ported, as asked.
 
 Open for the parent session: add the 22 modules to `Vendor.lean` (a shared file, not edited here).
+
+From a session scratchpad, 2026-12-17: `tools/port.py`, `tools/fill.py` and `tools/LeechLattice.tmpl.lean` generated the Leech module.
