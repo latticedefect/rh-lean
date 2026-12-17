@@ -202,6 +202,7 @@ AREA_OF_PREFIX = {
     'RH.HorizonFreeEnergy': 4, 'RH.HeckeGauge': 4,
     'RH.HorizonHecke': 4, 'RH.KerrCFT': 4, 'RH.DoubleCopy': 4, 'RH.FrobeniusCouplings': 4, 'RH.HeckeAngleLaw': 4, 'RH.Exchange167': 4, 'RH.FabricEntropy': 4, 'RH.HeckeLeeYang': 2,
     'RH.GaussianShtuka': 9,
+    'RH.GaussianLadder': 9,
     'RH.AbcEffective': 5, 'OAI.NumberTheory.ABC.Effective': 5,
     'RH.BealBridge': 5, 'OAI.NumberTheory.Beal': 5,
     'RH.TwistLadder': 9,
