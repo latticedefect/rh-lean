@@ -41,3 +41,7 @@ The measure-level statement: the product Haar measure on a finite Hurwitz torus,
 integrals for gauge-invariant observables, the treatment of the in-plane links (fixed by `θ`) by conditioning, and the
 integration against positive-half observables (the submission's `YM/Analysis/MomentPD.lean` `NNKernel.integrated` and
 `YM/Slice/Reflection.lean`). Nothing about a continuum limit or a gap. Not frozen; filed in `dag/backlog.tsv`.
+
+## In the tree (2026-12-16)
+
+`HurwitzWilson.lean` moved raw: `Vendor/Whole/Nov11/HurwitzWilson/HurwitzWilson.lean`, on `Vendor.Whole.Nov11.YangmillsYm.Nonnegative`. Axioms: `Axioms.lean` → `axioms.out`. Record: `intake/raw/plans_move_2026-12-16/` (Tom: "yeah move evreything into the tree all the good stuff is sitting in intake").

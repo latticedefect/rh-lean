@@ -57,5 +57,10 @@ check reads 110 whole-file modules, 2,207 theorems, none outside the standard ax
 `RH.QiCriterion.weilCriterionK` (no input), `riemannHypothesis_of_pfLevelK` (input: `PFLevelK` at every level),
 `riemannHypothesis_of_pfLevelK_ge_four` (input: `PFLevelK n` for `n ≥ 4`); with them the `ζ` doors of the same files
 (`riemannHypothesis_of_statPos`, `riemannHypothesis_of_photonFreePos`, `exists_photonFree_window_neg_of_offLine`, the
-far-pairing door). Held: `QiLevelSix` (it imports `Cover5`, and the level-4 and level-5 certificate chunks that `Cover` and
-`Cover5` import are not modules of the build).
+far-pairing door). `QiLevelSix` (it imports `Cover5`) followed once the level-4 and level-5 certificate chunks that `Cover` and `Cover5`
+import were in the tree: below.
+
+## In the tree (2026-12-16)
+
+`QiLevelSix.lean` is in the tree, raw: `Vendor/Whole/Nov16/QiCriterion/QiLevelSix.lean` (`Vendor.Whole.Nov16.QiCriterion.QiLevelSix`),
+on `Vendor.Whole.Nov12.QiLevelFive.Cover5`. Axioms: `Axioms.lean` → `axioms.out`. Record: `../../plans_move_2026-12-16/`.

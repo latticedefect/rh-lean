@@ -1,0 +1,5 @@
+'test_ramanujan_of_power_sum_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'test_ramanujan_of_rankin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHIntake.PointCount.test_ramanujan_of_pointCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHIntake.WeilKummer.sum_map_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHIntake.WeilKummer.test_ramanujan_of_weil_kummer' depends on axioms: [propext, Classical.choice, Quot.sound]

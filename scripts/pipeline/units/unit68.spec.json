@@ -1,0 +1,24 @@
+{
+ "unit": "unit68",
+ "why": "Tom 2026-12-16 ('Yes, wire it'): unit 68 files the Q(i) ladder at levels 5 and 6 into the DAG: PFLevelK 5 from the level-5 certificate in the tree (Vendor.Whole.Nov12.QiLevelFive.Cover5), its spectral side through RH.QiLevelFive.pfLevelK_five_iff, and the level-6 door through RH.QiChain.riemannHypothesis_of_pfLevelK_ge_four with WeilCriterionK and levels 4 and 5 discharged.",
+ "tom": "Tom 2026-12-16: 'Yes, wire it'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Dec17.QiWire",
+   "file": "plans_2026-12-17/qi_wire/QiWire.lean",
+   "why": "the Q(i) ladder at levels 5 and 6 in the DAG"
+  }
+ ],
+ "namespace_renames": {},
+ "triage": [],
+ "drop": [
+  "IN_DAG",
+  "IN_MATHLIB",
+  "COPY"
+ ],
+ "bundle_prefix": "Def_U68_",
+ "chapter": "c72_unit68_qi_wire",
+ "title": "Unit 68: the Q(i) ladder at levels 5 and 6 (2026-12-17)",
+ "intro": "From intake/raw plans\\_2026-12-17/qi\\_wire: PFLevelK 5 from the level-5 certificate, its spectral side, and the level-6 door with WeilCriterionK and levels 4 and 5 discharged."
+}
