@@ -73,3 +73,7 @@ Hecke prime `ℓ` it asks for:
 `φ` and `HeckeMatch`'s (L4), (G) are not inputs of this door; they stay the inputs of `WireWeil`'s Tate-module doors.
 
 Not frozen; nothing filed by this folder (rows for `dag/backlog.tsv` and `intake/MANIFEST.md` are left to the coordinator).
+
+## In the tree (2026-12-16)
+
+`WireStacks.lean` moved raw: `Vendor/Whole/Nov12/WeilEichlerStacks/WireStacks.lean`, importing the tree's Stacks lemma `Vendor.Whole.Nov07.AxiommathStacks.PositiveExponentialSums`, `Vendor.Whole.Nov12.ZetaCounts` and `Vendor.Whole.Nov07.EichlerFromRamanujan`. Axioms: `Axioms.lean` → `axioms.out`. Record: `intake/raw/plans_move_2026-12-16/` (Tom: "yeah move evreything into the tree all the good stuff is sitting in intake").

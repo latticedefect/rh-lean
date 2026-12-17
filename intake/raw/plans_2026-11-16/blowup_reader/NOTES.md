@@ -94,3 +94,7 @@ is not formalised; the region is cited.
 Numbers (by hand, `η(T)` and the rung `4(1 − η(T))` up to `T`): `T = 10³`: `0.00385`, `3.9846`; `10¹²`: `0.00127`, `3.9949`;
 `10¹⁰⁰`: `0.00026`, `3.9989`. The frontier: below rung 4 by `4η(T)` up to each height, the margin shrinking to `0`; a fixed rung
 below 4 at every height is the sealed `foldStepAt_four_iff_uniform`, the quasi-Riemann hypothesis.
+
+## In the tree (2026-12-16)
+
+`WardBase.lean` moved raw to `Vendor/Whole/Nov16/BlowupReader/WardBase.lean`. Its `partialDet` is `PrimeFixedPoint`'s (`RH.BlowupReader.partialDet`), so its namespace is nested one level, `RH.BlowupReader.WardBase`; the `namespace`, `end` and six `#print axioms` lines carry a `-- MOVE:` mark. Axioms: `Axioms.lean` → `axioms.out`. Record: `intake/raw/plans_move_2026-12-16/` (Tom: "yeah move evreything into the tree all the good stuff is sitting in intake").

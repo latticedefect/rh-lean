@@ -76,3 +76,7 @@ level's own Weil form (2–4 negative squares against at most one). A realisatio
 No open input is discharged: `rh_iff_weilKernel` is Weil's criterion restated, the proved levels are the sealed
 level-three theorem in this language, and the limit door's family of positive kernels is not built. Not frozen; filed in `dag/backlog.tsv`. The E8 / four-dimensional reading of the Brandt side
 (Tom: "we take that to 4d with e8") is not examined here.
+
+## In the tree (2026-12-16)
+
+`WeilKernel.lean` moved raw: `Vendor/Whole/Nov11/YmPositivity/WeilKernel.lean`, on the submission's two modules, now `Vendor.Whole.Nov11.YangmillsYm.Nonnegative` and `.Kolmogorov`. `build_ym_cluster.sh` reads those two from their old paths, so it no longer runs as written. Axioms: `Axioms.lean` → `axioms.out`. Record: `intake/raw/plans_move_2026-12-16/` (Tom: "yeah move evreything into the tree all the good stuff is sitting in intake").

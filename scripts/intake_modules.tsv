@@ -25,8 +25,10 @@ BornFloor	intake/raw/plans_2026-11-11/born_floor/BornFloor.lean
 FourD	intake/raw/plans_2026-11-11/e8_4d/FourD.lean
 IharaKM	intake/raw/plans_2026-11-11/ihara_km/IharaKM.lean
 FiniteMassGap	intake/raw/plans_2026-11-11/ym_dictionary/FiniteMassGap.lean
-WeilKernel	intake/raw/plans_2026-11-11/ym_positivity/WeilKernel.lean	ym
-HurwitzWilson	intake/raw/plans_2026-11-11/hurwitz_wilson/HurwitzWilson.lean	ym
+Vendor.Whole.Nov11.YangmillsYm.Nonnegative	Vendor/Whole/Nov11/YangmillsYm/Nonnegative.lean		.			
+Vendor.Whole.Nov11.YangmillsYm.Kolmogorov	Vendor/Whole/Nov11/YangmillsYm/Kolmogorov.lean		.			
+Vendor.Whole.Nov11.YmPositivity.WeilKernel	Vendor/Whole/Nov11/YmPositivity/WeilKernel.lean		.			
+Vendor.Whole.Nov11.HurwitzWilson.HurwitzWilson	Vendor/Whole/Nov11/HurwitzWilson/HurwitzWilson.lean		.			
 Prop41	intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean			ConnesQuadProp41
 ArchLevy	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean			ConnesQuadArchLevy	Prop41	1-39,50-71,107-599
 Gaps	intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean			ConnesQuadGaps
@@ -68,7 +70,7 @@ HeckeMatch	intake/raw/plans_2026-11-07/weil_positivity/HeckeMatch.lean
 L1	intake/raw/plans_2026-11-07/weil_positivity/L1.lean
 L2	intake/raw/plans_2026-11-07/weil_positivity/L2.lean
 WeilStatement	intake/raw/plans_2026-11-07/weil_positivity/WeilStatement.lean
-WeilStepEnd	intake/raw/plans_2026-11-07/weil_positivity/WeilStepEnd.lean
+Vendor.Whole.Nov07.WeilPositivity.WeilStepEnd	Vendor/Whole/Nov07/WeilPositivity/WeilStepEnd.lean		.			
 GoldenRH	intake/raw/plans_2026-11-07/zq_switch/GoldenRH.lean
 GoldenStep	intake/raw/plans_2026-11-07/zq_switch/GoldenStep.lean
 HyperbolicKappa	intake/raw/plans_2026-11-07/zq_switch/HyperbolicKappa.lean
@@ -76,12 +78,12 @@ MagicMap	intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean
 OneWindow	intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean
 RungMagic	intake/raw/plans_2026-11-07/zq_switch/RungMagic.lean
 SwitchAlgebra	intake/raw/plans_2026-11-07/zq_switch/SwitchAlgebra.lean
-StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.PositiveExponentialSums	intake/raw/axiommath_stacks/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Trace/PositiveExponentialSums.lean		intake/raw/axiommath_stacks
-RamanujanFromDeligne	intake/raw/plans_2026-11-07/weil_deligne/RamanujanFromDeligne.lean
-RankinFromDeligne	intake/raw/plans_2026-11-07/weil_deligne/RankinFromDeligne.lean
-RamanujanFromPointCount	intake/raw/plans_2026-11-07/weil_deligne/RamanujanFromPointCount.lean
+Vendor.Whole.Nov07.AxiommathStacks.PositiveExponentialSums	Vendor/Whole/Nov07/AxiommathStacks/PositiveExponentialSums.lean		.			
+Vendor.Whole.Nov07.WeilDeligne.RamanujanFromDeligne	Vendor/Whole/Nov07/WeilDeligne/RamanujanFromDeligne.lean		.			
+Vendor.Whole.Nov07.WeilDeligne.RankinFromDeligne	Vendor/Whole/Nov07/WeilDeligne/RankinFromDeligne.lean		.			
+Vendor.Whole.Nov07.WeilDeligne.RamanujanFromPointCount	Vendor/Whole/Nov07/WeilDeligne/RamanujanFromPointCount.lean		.			
 ESWeilFromWeil	intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromWeil.lean
-ESWeilFromWeilKummer	intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromWeilKummer.lean
+Vendor.Whole.Nov07.WeilDeligne.ESWeilFromWeilKummer	Vendor/Whole/Nov07/WeilDeligne/ESWeilFromWeilKummer.lean		.			
 ESWeilFromFLT	intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromFLT.lean
 EichlerFromFLTWeil	intake/raw/plans_2026-11-07/weil_deligne/EichlerFromFLTWeil.lean				ESWeilFromFLT
 BrandtHalfFromEmbedding	intake/raw/plans_2026-11-07/weil_deligne/BrandtHalfFromEmbedding.lean				EichlerFromFLTWeil
@@ -95,14 +97,14 @@ WireConnes	intake/raw/plans_2026-11-10/wire_connes/WireConnes.lean
 WireGolden	intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean
 WireKerr	intake/raw/plans_2026-11-10/wire_kerr/WireKerr.lean
 WireRungs	intake/raw/plans_2026-11-10/wire_rungs/WireRungs.lean
-WireWeil	intake/raw/plans_2026-11-10/wire_weil/WireWeil.lean
+Vendor.Whole.Nov10.WireWeil.WireWeil	Vendor/Whole/Nov10/WireWeil/WireWeil.lean		.			
 LevelFive	intake/raw/plans_2026-11-12/qi_level_five/LevelFive.lean
 Lift5	intake/raw/plans_2026-11-12/qi_level_five/Lift5.lean
 CheckComp5	intake/raw/plans_2026-11-12/qi_level_five/CheckComp5.lean
 CheckSound5	intake/raw/plans_2026-11-12/qi_level_five/CheckSound5.lean
 BornPhoton	intake/raw/plans_2026-11-12/born_photon/BornPhoton.lean
 CoverCore5	intake/raw/plans_2026-11-12/qi_level_five/CoverCore5.lean
-Cover5	intake/raw/plans_2026-11-12/qi_level_five/Cover5.lean
+Vendor.Whole.Nov12.QiLevelFive.Cover5	Vendor/Whole/Nov12/QiLevelFive/Cover5.lean		.			
 GroundStateDoor	intake/raw/plans_2026-11-12/ground_state_door/GroundStateDoor.lean
 EisensteinChain	intake/raw/plans_2026-11-12/eisenstein_chain/EisensteinChain.lean
 QiGroundStateDoor	intake/raw/plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean
@@ -115,7 +117,7 @@ ChiZeroFamily	intake/raw/plans_2026-11-12/weil_criterion_k/ChiZeroFamily.lean
 WeilCriterionKBody	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionKBody.lean
 WeilCriterionK	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionK.lean	thesis
 ZetaCounts	intake/raw/plans_2026-11-12/weil_eichler_stacks/ZetaCounts.lean
-WireStacks	intake/raw/plans_2026-11-12/weil_eichler_stacks/WireStacks.lean
+Vendor.Whole.Nov12.WeilEichlerStacks.WireStacks	Vendor/Whole/Nov12/WeilEichlerStacks/WireStacks.lean		.			
 LevinsonStep	intake/raw/plans_2026-11-13/levinson_step/LevinsonStep.lean
 Parity	intake/raw/plans_2026-11-12/door_h3_level_two/Parity.lean
 Fourier	intake/raw/plans_2026-11-12/door_h3_level_two/Fourier.lean
@@ -175,7 +177,7 @@ BCGNS	intake/raw/plans_2026-11-01/bostconnes/BCGNS.lean
 BCPartition	intake/raw/plans_2026-11-01/bostconnes/BCPartition.lean
 BCSpec	intake/raw/plans_2026-11-01/bostconnes/BCSpec.lean
 ArgumentPrinciple	intake/raw/plans_2026-11-01/bridge_port/ArgumentPrinciple.lean
-XiHub	intake/raw/plans_2026-11-01/connect_leeyang/XiHub.lean
+Vendor.Whole.Nov01.ConnectLeeyang.XiHub	Vendor/Whole/Nov01/ConnectLeeyang/XiHub.lean		.			
 Connect	intake/raw/plans_2026-11-01/debruijn/Connect.lean
 DeBruijnLadder	intake/raw/plans_2026-11-01/debruijn/DeBruijnLadder.lean
 Door1	intake/raw/plans_2026-11-01/doors/door1/Door1.lean
@@ -224,7 +226,7 @@ WiringAuto	intake/raw/plans_2026-11-15/wiring_pass/WiringAuto.lean
 ChiL	intake/raw/plans_2026-11-16/qi_criterion/ChiL.lean
 QiDoor	intake/raw/plans_2026-11-16/qi_criterion/QiDoor.lean
 QiCriterion	intake/raw/plans_2026-11-16/qi_criterion/QiCriterion.lean
-QiLevelSix	intake/raw/plans_2026-11-16/qi_criterion/QiLevelSix.lean
+Vendor.Whole.Nov16.QiCriterion.QiLevelSix	Vendor/Whole/Nov16/QiCriterion/QiLevelSix.lean		.			
 ChiGen	intake/raw/plans_2026-11-16/eisenstein_criterion/ChiGen.lean
 ChiNeg3	intake/raw/plans_2026-11-16/eisenstein_criterion/ChiNeg3.lean
 GenDoor	intake/raw/plans_2026-11-16/eisenstein_criterion/GenDoor.lean
@@ -258,7 +260,7 @@ HorizonWindow	intake/raw/plans_2026-11-16/thesis_holonomy/HorizonWindow.lean
 BrandtSeries	intake/raw/plans_2026-11-16/thesis_holonomy/BrandtSeries.lean
 LightCone	intake/raw/plans_2026-11-16/thesis_holonomy/LightCone.lean
 PrimeFixedPoint	intake/raw/plans_2026-11-16/blowup_reader/PrimeFixedPoint.lean
-WardBase	intake/raw/plans_2026-11-16/blowup_reader/WardBase.lean
+Vendor.Whole.Nov16.BlowupReader.WardBase	Vendor/Whole/Nov16/BlowupReader/WardBase.lean		.			
 RealAxisDoor	intake/raw/plans_2026-11-17/real_axis_door/RealAxisDoor.lean
 LocalisedLimit	intake/raw/plans_2026-11-17/real_axis_door/LocalisedLimit.lean
 ZeroSidePolar	intake/raw/plans_2026-11-17/real_axis_door/ZeroSidePolar.lean
@@ -1141,10 +1143,126 @@ Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_36	Vendor/Whole/Nov12/QiLevelFive/QiCh
 Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_37	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_37.lean		.			
 Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_38	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_38.lean		.			
 Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_39	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_39.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_4	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_4.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_40	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_40.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_41	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_41.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_42	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_42.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_43	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_43.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_44	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_44.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_45	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_45.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_46	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_46.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_47	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_47.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_48	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_48.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_49	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_49.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_5	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_5.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_50	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_50.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_51	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_51.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_52	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_52.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_53	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_53.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_54	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_54.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_55	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_55.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_56	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_56.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_57	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_57.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_58	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_58.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_59	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_59.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_6	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_6.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_60	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_60.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_61	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_61.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_62	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_62.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_63	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_63.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_7	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_7.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_8	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_8.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_9	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_0_9.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_0	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_0.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_1	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_1.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_10	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_10.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_11	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_11.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_12	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_12.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_13	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_13.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_14	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_14.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_15	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_15.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_16	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_16.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_17	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_17.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_18	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_18.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_19	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_19.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_2	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_2.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_20	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_20.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_21	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_21.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_22	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_22.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_23	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_23.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_24	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_24.lean		.			
 Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_25	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_25.lean		.			
 Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_26	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_26.lean		.			
 Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_27	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_27.lean		.			
 Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_28	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_28.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_29	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_29.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_3	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_3.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_30	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_30.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_31	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_31.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_32	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_32.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_33	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_33.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_34	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_34.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_35	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_35.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_36	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_36.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_37	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_37.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_38	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_38.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_39	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_39.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_4	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_4.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_40	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_40.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_41	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_41.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_42	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_42.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_43	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_43.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_44	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_44.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_45	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_45.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_46	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_46.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_47	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_47.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_5	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_5.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_6	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_6.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_7	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_7.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_8	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_8.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_1_9	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_1_9.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_0	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_0.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_1	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_1.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_10	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_10.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_11	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_11.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_12	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_12.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_13	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_13.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_14	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_14.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_15	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_15.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_16	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_16.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_17	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_17.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_18	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_18.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_19	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_19.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_2	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_2.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_20	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_20.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_21	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_21.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_22	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_22.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_23	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_23.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_3	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_3.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_4	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_4.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_5	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_5.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_6	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_6.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_7	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_7.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_8	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_8.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_2_9	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_2_9.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_0	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_0.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_1	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_1.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_10	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_10.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_11	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_11.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_12	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_12.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_13	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_13.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_14	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_14.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_15	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_15.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_16	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_16.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_17	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_17.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_18	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_18.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_19	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_19.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_2	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_2.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_20	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_20.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_21	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_21.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_22	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_22.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_23	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_23.lean		.			
+Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_24	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_24.lean		.			
 Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_25	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_25.lean		.			
 Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_26	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_26.lean		.			
 Vendor.Whole.Nov12.QiLevelFive.QiChunk5_3_27	Vendor/Whole/Nov12/QiLevelFive/QiChunk5_3_27.lean		.			

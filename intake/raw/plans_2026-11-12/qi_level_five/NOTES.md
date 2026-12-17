@@ -37,3 +37,11 @@ split prime 5 with weight `2 log 5/√5`, where the gap-absorption step fails (`
 drops from 1.18 to 0.37 (`dedekind_gaussian_ladder`); a level-6 certificate needs its own search.
 
 Not frozen; filed in `dag/backlog.tsv`.
+
+## In the tree (2026-12-16)
+
+The folder's Lean is in the tree, raw (import lines rewritten, a `-- MOVED from` line on top). `Vendor/Whole/Nov12/QiLevelFive/`
+holds `Cover5.lean` (`Vendor.Whole.Nov12.QiLevelFive.Cover5`) and all 166 chunks `QiChunk5_<r>_<c>`: 50 copied on 2026-12-14
+(their copies are still in `chunks/`) and 116 moved on 2026-12-16. `LevelFive`, `Lift5`, `CheckComp5` are in `Vendor/Nov12/`,
+`CheckSound5`, `CoverCore5` in `Vendor/Whole/Nov12/`. Axioms: `Axioms.lean` → `axioms.out` (the 116 chunks and `Cover5`),
+`MOVED_axioms.out` (the other 50). Record: `../../plans_move_2026-12-16/`.

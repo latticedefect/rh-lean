@@ -1,0 +1,70 @@
+folder	file	blocker	detail
+plans_2026-11-12/weil_criterion_k	WeilCriterionK.lean	thesis module import	thesis module `RHWindow.PhotonFree` (`plans_2026-11-12/thesis_unit11_layout/`, `.lake/intake_thesis/`): thesis Lean, not in the tree. `ChiZeroFamily` is in the tree (`Vendor/Nov12/ChiZeroFamily.lean`), and the folder's thesis-free part is in the tree as `Vendor/Whole/Nov12/WeilCriterionKBody.lean`; left out with the thesis Lean (Tom, 14 Dec: "we don't trust the lean its older")
+plans_2026-11-13/levinson_step	LevinsonEquiv.lean	thesis module import	thesis module `RiemannHypothesis.Assembly` (`thesis_unit11_layout`): thesis Lean, not in the tree; `LevinsonStep` is in the tree (`Vendor/Nov13/LevinsonStep.lean`); left out with the thesis Lean (Tom, 14 Dec: "we don't trust the lean its older")
+plans_2026-10-31/connes_consani	Open.lean	sorry	`photonFree_lt_two` (line 23), `band_concentration` (line 44): the file states the statements that are not proved
+plans_2026-11-01/doors/door1	Door1.lean	sorry	`noNegPlane_step` (line 196), `ghost_approx` (line 202)
+plans_2026-11-01/doors/door2	Door2.lean	sorry	`kreinRep_of_rh` (line 343), `photonFree_two_three` (line 354); the 2026-12-14 list had no reason for this file
+plans_2026-11-01/doors/door3	Door3.lean	sorry	`H_zero` (line 386), `realRooted_near_zero` (line 414)
+plans_2026-11-01/doors/door4	Door4.lean	sorry	`rh_of_hankel_moment_posSemidef` (line 394), `mertensSqrt_of_rh` (line 537)
+plans_2026-11-01/doors/ghost	Ghost.lean	sorry	`negExists_level` (line 453)
+plans_2026-11-05/hammer	WidenCoreHammer.lean	sorry	`hole` (line 31), `hole_two` (line 37)
+plans_2026-11-17/hodge_count	GhostHalf.lean	imports a blocked file	`Door1` (2 sorrys); `GhostHalf.out`: 12 theorems printed, none on `sorryAx`
+plans_2026-11-17/hodge_count	FarGhost.lean	imports a blocked file	`GhostHalf`, so `Door1`; `FarGhost.out`: 8 printed, none on `sorryAx`
+plans_2026-11-17/hodge_count	CountLimit.lean	imports a blocked file	`FarGhost`, so `Door1`; `CountLimit.out`: 7 printed, none on `sorryAx`
+plans_2026-11-21/closed_polynomial	ClosedPolynomial.lean	sorry	`hasse_8000` (line 305), `hasse_3375` (line 311); `ClosedPolynomial.out`: 3 of 17 printed on `sorryAx`
+plans_2026-11-21/closed_polynomial	ClosedCerts.lean	imports a blocked file	`ClosedPolynomial` (2 sorrys); `ClosedCerts.out`: 15 printed, none on `sorryAx`
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/BigO.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/Equivs.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/IteratedDerivs.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/TSumDerivWithin.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/SummableLemmas/Basic.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/SummableLemmas/Cotangent.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/SummableLemmas/G2.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/SummableLemmas/QExpansion.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/SummableLemmas/IntPNat.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/Cauchylems.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/LimUnderLemmas.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/TendsToLemmas.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/E2/Basic.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/SlashActionAuxil.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+plans_2026-11-02/sphere_packing_mathinc	port/SpherePacking/ModularForms/E2/Transform.lean	left out: SpherePacking	the Leech port is separate (Vendor.Whole.Dec14.LeechLattice); not checked further
+thesis_final_2026-11-17	16_riemann_hypothesis/lean_rh_final/RHClose/EisensteinFricke.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	lean/Framework/Substrate/SpinlessBootstrap.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	lean/Framework/Substrate/HagedornGibbsBias.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	09_strong_yangmills_qed_precision/review_checks_2026-10-29/sheet_swap_icosian/SheetSwapIcosian.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/FourLevelPackage.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/IntegerMassGapPositivity.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/FoldUnfoldOperator.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/HeckeOperatorsFromFLT.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/CMSZLatticeAtH167.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/BrandtAsCMSZBigraph.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/SpherePackingStubs.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/SpinCountsByDecide.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/VacuumStability.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/StrongResolventContraction.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/KreinMassGap.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/LeeYangProof.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/LeeYangAsano.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/LeeYangClose.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/LeeYangFull.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/LeeYangNSpin.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/LeeYangNSpinFull.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/YangMillsAtLevel167.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/Theorem_YM1.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/Theorem_YM2.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/Theorem_YM3.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/ClayCorollary.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/CascadeAsProjectiveLimit.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/BCSK25SurfaceSumLink.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/Cha21AreaLawComposition.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/CNS25_SigmaModel_FromBrandt.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/Viazovska_E8_Cascade_d8.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/CKMRV_Leech_Cascade_d24.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/BrandtGJBridge.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/NissimDeligneComposition.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/RicciFlowSurgery.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/RicciFlowConvergence.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/YangMillsMeasure.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure/YangMillsExistence.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	15_self_energy_synthesis/lean/YMClosure.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further
+thesis_final_2026-11-17	16_riemann_hypothesis/lean_rh_final/RHClose/EisensteinFrickeDoor.lean	left out: thesis Lean	Tom, 14 Dec: "we don't trust the lean its older"; not checked further

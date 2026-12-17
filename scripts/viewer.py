@@ -241,6 +241,8 @@ AREA_OF_PREFIX = {
     'RH.YMPositivity': 6, 'RH.Thesis.BornHeight': 6, 'RH.GrossKeatingHeight': 6, 'RH.GhostParity': 6,
     # the Yang–Mills transfer-step forms (intake ym_krein_pencil): Krein pencil, Gram area, Wilson metric, trace doubling
     'YangMills': 6,
+    # OpenAI's Yang–Mills submission: positive kernels (YM.Analysis) and their Gram completion (YM.Kernel)
+    'YM': 6,
     # newer ym_gap Lean (intake plans_2026-11-17/ym_gap_newer): class families and their Ramanujan certificates, the
     # supersingular curves at 23 and 167, the golden tree, the quaternion and E8 half-steps, the Hankel criterion, its door
     'YangMills.HalfStepFamily': 4, 'YangMills.GoldenTree': 4, 'YangMills.Ramanujan167': 5, 'YangMills.Level23': 5,
