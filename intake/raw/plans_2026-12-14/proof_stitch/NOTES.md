@@ -15,7 +15,7 @@ The two proofs are both whole in the tree:
 **The receipt.** `compute/receipts/2026-12-14_proof_stitch` (POSITIVE). Generator:
 `compute/sage/proof_stitch/proof_stitch.sage`.
 
-The new-physics repository is not on this machine (`~/Developer` has no `new-physics`). The thesis is linked through what
+The new-physics repository is not under `~/Developer`. A copy of `thesis_final` was in another session's scratchpad (`/private/tmp/claude-501/s/824713970963/scratchpad/np/thesis_final/`, copied 2026-12-14 12:46) and was not read for this map (`../../plans_2026-12-17/scratch_audit/AUDIT.md`). The thesis is linked through what
 the record carries of it:
 - the Kerr picture (`RH.KerrOfRH.KerrPicture`, `Vendor/Whole/Nov20/KerrOfRH`);
 - the rungs and horizons (`RH.OpenAIERH.Tensor` in `DoublingChain`, with `r₋ = ½` on every rung);
