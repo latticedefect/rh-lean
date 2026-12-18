@@ -17,7 +17,7 @@ lines), fetched through the GitHub API. Nothing from it is copied here; line num
 - §4.5.6 (Boyle–Turok): l.9713–9760, l.10020–10060 and l.10160–10194, covering the black mirror, item 4 (the finite
   Krein space), item 5 (the perfect square) and the Ward comparison.
 
-**Quick tests.** `scratch/vesica.lean`, which compiles with `lake env lean`; not filed.
+**Quick tests.** Run first in `scratch/vesica.lean`. They are now theorems of `RH.Vesica`, and the scratch file is gone. Rows marked "not in the Lean" below were proved afterwards where possible (`NOTES.md`, "Proved after the reading").
 
 ## What the chapter says, and where the Lean has it
 

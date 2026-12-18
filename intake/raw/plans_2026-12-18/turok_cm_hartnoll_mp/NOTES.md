@@ -28,7 +28,7 @@ here prints the axioms of its 23 theorems into `axioms.out`: every one is `[prop
 | `mp4_horizon_iff` | `D = 4`: `r² + a² − μr = kerrDelta (μ/2) a r`; for `μ > 0` a positive root iff `4a² ≤ μ²` |
 | `mp5one_horizon_iff` | `D = 5`, one spin: `r² + a² − μ` has a positive root iff `a² < μ` |
 | `mpHigh_exists_unique` | **`D = n + 5 ≥ 6`, one spin, `μ > 0`, every `a`: exactly one `r > 0` with `r² + a² − μ/rⁿ = 0`** (existence by the intermediate value theorem; uniqueness is `myersPerry_at_most_one_horizon`) |
-| `mp5_tempered_iff` | `D = 5`, two spins: `mp5` has no real root iff `(μ − a² − b²)² < 4(ab)²` iff `(|a| − |b|)² < μ < (|a| + |b|)²` |
+| `mp5_tempered_iff` | `D = 5`, two spins: `mp5` has no real root iff `(μ − a² − b²)² < 4(ab)²` iff `(abs a − abs b)² < μ < (abs a + abs b)²` |
 | `turokX_attractor_unit` | `A² ≤ 4`: `turokX (attractor A 1) = A + 2` |
 | `turok_j_zero_corner` | `turokX (attractor 1 1) = 3`, `jTurok 3 = 0`, half the attractor solves the horizon equation of `M = ¼`, `a = ½`, and `M² < a²` |
 | `turok_j1728_corner` | `turokX (attractor 0 1) = 2`, `jTurok 2 = 128`, `jTurok (turokX (−1)) = 1728` |
@@ -39,8 +39,25 @@ here prints the axioms of its 23 theorems into `axioms.out`: every one is `[prop
 The record's six-dimensional orbit entries (`LIVE_PROOF.md`, `mp_orbital_235` and `_v2`; `dag/STATE.md`, the orbit
 line) now carry the ultraspinning caveat, corrected in place.
 
-The Chapter 4 reading (thesis_final, the Hartnoll and Turok work, against the Lean) is `CH4_READING.md`; its quick
-tests are `scratch/vesica.lean`.
+The Chapter 4 reading (thesis_final, the Hartnoll and Turok work, against the Lean) is `CH4_READING.md`.
+
+## Proved after the reading (Tom: "Prove it all", "wire this all up it should all fit")
+
+Five more modules in `Vendor/Whole/Dec18/TurokCmHartnollMp/`, all in `Vendor.lean`, each built as its own target;
+`Axioms.lean` here prints the axioms of all six modules' 94 theorems into `axioms.out`: all standard, no `sorry`.
+
+| Module | What it proves |
+|---|---|
+| `Vesica` (`RH.Vesica`, 17) | `vesica_iff`: `m² − m + 1 = 0 ↔ ‖m‖ = 1 ∧ ‖m − 1‖ = 1`; `σHalf_circle`, `σHalf_σUnit`, `rot_cube`, `rot_fixed_iff`: the wall reflections compose to `τ ↦ 1 − 1/τ`, of order 3, fixed exactly at the roots of `τ² − τ + 1`; Hartnoll–Yang's `β₁, β₂, β₃` (their eq. 3 up to `s = e^τ/√2`): `β₁_eq_β₂_iff` (`x = ½`), `β₂_eq_β₃_iff` (`x² + y² = 1`), `β₁_eq_zero_iff` (`x = 0`), `isotropic_iff` (`(½, √3/2)`), `reflect_half` (`β₁ ↔ β₂`), `reflect_unit` (`β₂ ↔ β₃`); `attractor_isotropic`; `jLegendre_anharmonic`, `anharmonic_fixed`, `orbit_1728`, `fixed_j_zero` |
+| `BrandtCells` (`RH.BrandtCells`, 17) | `cm_cells`, `cm_fingerprints` (cells 0, 11, 12, 14 by loops and mass, `tr B = 4`); `ward`, `mass_left`; `golden_action`, `golden_support`, `golden_eigen`, `goldVec_cm` (the golden pair lives on 4, 6, 7, 8 and vanishes on every CM cell); `frob_cm`; `Hlap_one`, `certL_spec`, `ker_Hsq` (the perfect square `H² = (3 − B)²` has only the constants as kernel, by an integer certificate `L H² = 542322 (83 − 1 massᵀ)`); `golden_frobenius_disc`, `norm_two_iff`, `frobenius_roots`, `cell12_loops` (the `D = −7` cell) |
+| `IcosianCorners` (`RH.IcosianCorners`, 8) | `census` (orders 1, 2, 3, 5 mod ±1 on 2, 30, 40, 48 units), `orders_235`, `pow_exact`, `R_imul`, `R_ipow`, `real_orders` (the same in Mathlib's quaternions), `galois_counts` |
+| `LegendreLambda` (`RH.LegendreLambda`, 24; proofs filled by an Opus agent from my statements, checked here) | `th2, th3, th4, lam` from `jacobiTheta₂`; `th*_axis`; `jacobi_axis` (the tree's `jacobi_theta_identity`); `jacobi` (Jacobi's identity on ℍ, identity theorem); `th*_add_one`, `th3_inv`, `th2_inv`; `th3_ne_zero`, `th4_ne_zero` (`Im τ ≥ ½`); `lam_inv`, `lam_add_one`; `lam_I` (`λ(i) = ½`), `lam_τ₀` (`λ(e^{iπ/3})² − λ + 1 = 0`), `turok_corner_I`, `turok_corner_τ₀` |
+| `CornerSeam` (`RH.CornerSeam`, 5) | the wiring: `corner_j0`, `corner_j1728` (each corner in one statement: λ and Turok's `x`, the vesica, Hartnoll–Yang's isotropy or walls, the CM attractor as twice the complex horizon of an over-extremal hole, `ST` or `S`, the Brandt cell 11 or 0 where the golden sector vanishes); `golden_seam` (the golden pair over-extremal at `q = 2`, zero on the CM cells, discriminant `−7`, `tr(3 − A)² = 27`); `photon_seam` (Ward, `ker H²`, the photon's real horizons); `orders_235` |
+
+**Finding.** Ch 4 (xii)'s "exactly 20 icosian units satisfy `z* = z̄`, the roots of `A₄`" is false in the tree's
+icosian coordinates: `galois_counts` proves 2 (only `±1`), and the Galois conjugation fixes 24 (the binary tetrahedral
+group). FKN's own embedding was not checked; the 20 may hold there. **Not provable here:** the Ollivier–Ricci surgery
+that sheds cells `{0, 11, 12}` is a numerical flow with a threshold; its outcome is not a theorem in this tree.
 
 ## The structure in one paragraph
 
@@ -65,10 +82,10 @@ The strands sample this at different places:
 
 | Strand | Module | What it proves (the ones the joins use) |
 |---|---|---|
-| Kerr / Kerr–CFT / Moore attractor | `RH.FabricEntropy` (`Vendor/Whole/Dec14/FabricEntropy/FabricEntropy.lean`) | `rp_hole` (l.148), `rm_hole` (l.156): with `M = λ/4`, `a = √q/2`, `r₊ = α/2`, `r₋ = β/2`. `frobA_eq_temps` (l.140): `α = √q·2π(T_L + T_R)`. `cardy_eq_area` (l.199): Cardy is `A/4`. `entropy_product` (l.224): `S₊S₋ = (2πJ)²`, i.e. `αβ = q`. `attractor` (l.621) `= (A + i√(4q − A²))/2`. `overExtremal_iff` (l.665): `|M| < a ⟺ A² < 4q`. `complex_horizon` (l.671): `attractor/2` solves `r² − 2Mr + a² = 0`. `moore_overExtremal` (l.759) |
+| Kerr / Kerr–CFT / Moore attractor | `RH.FabricEntropy` (`Vendor/Whole/Dec14/FabricEntropy/FabricEntropy.lean`) | `rp_hole` (l.148), `rm_hole` (l.156): with `M = λ/4`, `a = √q/2`, `r₊ = α/2`, `r₋ = β/2`. `frobA_eq_temps` (l.140): `α = √q·2π(T_L + T_R)`. `cardy_eq_area` (l.199): Cardy is `A/4`. `entropy_product` (l.224): `S₊S₋ = (2πJ)²`, i.e. `αβ = q`. `attractor` (l.621) `= (A + i√(4q − A²))/2`. `overExtremal_iff` (l.665): `abs M < a ⟺ A² < 4q`. `complex_horizon` (l.671): `attractor/2` solves `r² − 2Mr + a² = 0`. `moore_overExtremal` (l.759) |
 | Hartnoll–Yang primon gas | `RH.FabricEntropy` §3, `RH.PrimonAverage`, `RH.HeckeAngleLaw` | `gas_frobenius` (l.448), `gas_matter` (l.454, their eq. (78) at one prime): `Σ α^m β^n ρ^{m+n} = 1/(1 − λρ + qρ²)`. `gas_summable_iff` (l.482), `gas_hole` (l.511): it converges exactly below `ρ = 1/α`. `small_hole_at_hawkingPage` (l.542). `HeckeAngleLaw.plancherel_two_eq_hartnollYang` (l.430): Kesten–McKay is their eq. (88). `PrimonAverage.primonAverage_inside`/`_outside`: their eq. (91) for `qρ² ≤ 1`, its reflection beyond |
 | AdS horizon / free energy | `RH.HorizonFreeEnergy`, `RH.HorizonHecke` | `hasDerivAt_offShell` (l.98), `deriv_offShell_eq_zero_iff` (l.119): the slope of the off-shell free energy is the Hecke factor, zero exactly on the horizons. `offShell_photon` (l.152): a double zero at Hawking–Page. `large_small_holes` (l.587): `ρ_large = 1/β`, `ρ_small = 1/α`. `twoPi_temps_horizon` (l.600) |
-| Myers–Perry, `D = 5`, two spins | `RH.HorizonFreeEnergy` §5 | `mp5` (l.666) `= (x + a²)(x + b²) − μx`. `mp5_eq_hecke` (l.673): `x² − (μ − a² − b²)x + (ab)²`. `ramanujan_iff_extremal` (l.681), `mp5_real_horizons_iff` (l.690): both roots real and ≥ 0 iff `μ ≥ (|a| + |b|)²`. `mp5_extremal` (l.746) |
+| Myers–Perry, `D = 5`, two spins | `RH.HorizonFreeEnergy` §5 | `mp5` (l.666) `= (x + a²)(x + b²) − μx`. `mp5_eq_hecke` (l.673): `x² − (μ − a² − b²)x + (ab)²`. `ramanujan_iff_extremal` (l.681), `mp5_real_horizons_iff` (l.690): both roots real and ≥ 0 iff `μ ≥ (abs a + abs b)²`. `mp5_extremal` (l.746) |
 | Myers–Perry, `D = 2n`, rotation planes | `RH.GluedGenus` (`Vendor/Dec12/MyersPerry.lean`) | `rotationPlanes D = (D − 1)/2` (`Definitions/Def_U64_MyersPerry.lean:27`). `rotationPlanes_two_mul_vendored` (l.46): `= n − 1`. `photon_centre_rotationPlanes_vendored` (l.76): the photon's centre exponent is the plane count. `extremal_meet_and_photon_centre_vendored` (l.110), `extremal_cold_and_photon_centre` (l.133), `touch_only_photon_genus` (l.121) |
 | Myers–Perry, `D ≥ 6`, one spin | `RH.KerrComplexTime` (`Vendor/Whole/Nov07/KerrComplexTime.lean`) | `myersPerry_at_most_one_horizon` (l.265): `r² + a² − μ/rⁿ` has at most one positive root, for every `a` |
 | CM corners | `RH.CMCorners` (`Vendor/Whole/Dec14/CMCorners/CMCorners.lean`) | `elliptic_points` (l.178): every elliptic point of `PSL₂(ℤ)` is `i` or `ρ`. `corner_weights` (l.216). `attractor_I`/`_ρ`/`_one_add_ρ` (l.227–235): the attractor at `(0,1)`, `(−1,1)`, `(1,1)` is `i`, `ρ`, `1 + ρ`. `eichler_term_attractor` (l.817). `trace_formula` (l.769). `eichler_one_eq_class_number_formula` (l.809). `class_number_167` (l.340): `h = 15`. `mirror` (l.838) |

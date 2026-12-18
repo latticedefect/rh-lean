@@ -1,4 +1,9 @@
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeHoles
+import Vendor.Whole.Dec18.TurokCmHartnollMp.Vesica
+import Vendor.Whole.Dec18.TurokCmHartnollMp.BrandtCells
+import Vendor.Whole.Dec18.TurokCmHartnollMp.IcosianCorners
+import Vendor.Whole.Dec18.TurokCmHartnollMp.LegendreLambda
+import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -23,3 +28,74 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeHoles
 #print axioms RH.HeckeHoles.eichler_term_overExtremal
 #print axioms RH.HeckeHoles.gas_below_small_hole
 #print axioms RH.HeckeHoles.igata_past_ring_onset
+#print axioms RH.Vesica.vesica_iff
+#print axioms RH.Vesica.σHalf_circle
+#print axioms RH.Vesica.σHalf_σUnit
+#print axioms RH.Vesica.rot_cube
+#print axioms RH.Vesica.rot_fixed_iff
+#print axioms RH.Vesica.one_add_ρ_vesica
+#print axioms RH.Vesica.β₁_eq_β₂_iff
+#print axioms RH.Vesica.β₂_eq_β₃_iff
+#print axioms RH.Vesica.β₁_eq_zero_iff
+#print axioms RH.Vesica.isotropic_iff
+#print axioms RH.Vesica.reflect_half
+#print axioms RH.Vesica.reflect_unit
+#print axioms RH.Vesica.attractor_isotropic
+#print axioms RH.Vesica.jLegendre_anharmonic
+#print axioms RH.Vesica.anharmonic_fixed
+#print axioms RH.Vesica.orbit_1728
+#print axioms RH.Vesica.fixed_j_zero
+#print axioms RH.BrandtCells.cm_cells
+#print axioms RH.BrandtCells.cm_fingerprints
+#print axioms RH.BrandtCells.ward
+#print axioms RH.BrandtCells.mass_left
+#print axioms RH.BrandtCells.golden_action
+#print axioms RH.BrandtCells.golden_support
+#print axioms RH.BrandtCells.frob_cm
+#print axioms RH.BrandtCells.Breal_mulVec_goldVec
+#print axioms RH.BrandtCells.golden_eigen
+#print axioms RH.BrandtCells.goldVec_cm
+#print axioms RH.BrandtCells.Hlap_one
+#print axioms RH.BrandtCells.certL_spec
+#print axioms RH.BrandtCells.ker_Hsq
+#print axioms RH.BrandtCells.golden_frobenius_disc
+#print axioms RH.BrandtCells.norm_two_iff
+#print axioms RH.BrandtCells.frobenius_roots
+#print axioms RH.BrandtCells.cell12_loops
+#print axioms RH.IcosianCorners.census
+#print axioms RH.IcosianCorners.orders_235
+#print axioms RH.IcosianCorners.pow_exact
+#print axioms RH.IcosianCorners.R_imul
+#print axioms RH.IcosianCorners.R_ipow
+#print axioms RH.IcosianCorners.R_negOne0
+#print axioms RH.IcosianCorners.real_orders
+#print axioms RH.IcosianCorners.galois_counts
+#print axioms RH.LegendreLambda.th3_axis
+#print axioms RH.LegendreLambda.th4_axis
+#print axioms RH.LegendreLambda.th2_axis
+#print axioms RH.LegendreLambda.jacobi_axis
+#print axioms RH.LegendreLambda.differentiableAt_th2
+#print axioms RH.LegendreLambda.jacobi
+#print axioms RH.LegendreLambda.jacobiTheta₂_add_one_right
+#print axioms RH.LegendreLambda.th3_add_one
+#print axioms RH.LegendreLambda.th4_add_one
+#print axioms RH.LegendreLambda.th2_add_one
+#print axioms RH.LegendreLambda.halfPow_ne_zero
+#print axioms RH.LegendreLambda.halfPow_pow_four
+#print axioms RH.LegendreLambda.th3_inv
+#print axioms RH.LegendreLambda.th2_inv
+#print axioms RH.LegendreLambda.th3_ne_zero
+#print axioms RH.LegendreLambda.th4_ne_zero
+#print axioms RH.LegendreLambda.negI_mul_ne_zero
+#print axioms RH.LegendreLambda.lam_inv
+#print axioms RH.LegendreLambda.lam_add_one
+#print axioms RH.LegendreLambda.lam_I
+#print axioms RH.LegendreLambda.lam_τ₀
+#print axioms RH.LegendreLambda.τ₀_eq
+#print axioms RH.LegendreLambda.turok_corner_I
+#print axioms RH.LegendreLambda.turok_corner_τ₀
+#print axioms RH.CornerSeam.corner_j0
+#print axioms RH.CornerSeam.corner_j1728
+#print axioms RH.CornerSeam.golden_seam
+#print axioms RH.CornerSeam.photon_seam
+#print axioms RH.CornerSeam.orders_235
