@@ -3478,6 +3478,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.IcosianCorners
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LegendreLambda
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
+import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Vesica
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS

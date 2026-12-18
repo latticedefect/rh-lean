@@ -74,19 +74,21 @@ The swap appears in three places, each proved:
 
 **What is proved, what is cited, what is identified.**
 - **Proved:** everything in the table rows marked in bold.
-- **Cited:**
-  - that `B = brandt167` is the reduction of `T₂` on the supersingular `j`-invariants mod 167;
-  - that `frob167` is `j ↦ j¹⁶⁷` on them.
+- **Proved afterwards** (`RH.SupersingularJ`, Tom: "Build it"):
+  - `B = brandt167` is the Hecke operator `T₂` on the supersingular `j`-invariants mod 167: `Φ₂(jᵢ, Y)` splits over
+    `𝔽₁₆₇²` with `jₖ` of multiplicity `Bᵢₖ`.
+  - `frob167` is `j ↦ j¹⁶⁷` on them.
 
-  Both are the tree's data. The supersingular `j`-values are not in the Lean, so these two joins are not theorems here.
-  Also cited: that the sheet swap is the half period of `sn` (`RH.CMCorners`' notes).
+  Both were the tree's data until then.
+- **Cited:** that the sheet swap is the half period of `sn` (`RH.CMCorners`' notes).
 - **Identified, not proved:** that Turok's two sheets are the two Frobenius-swapped cells, and that his odd scale factor
   is the golden plane.
 
 ## Not done (resume points)
 
-- The supersingular `j`-invariants mod 167 in `𝔽_{167²}` and `Φ₂` reduced on them, which would make `B = T₂` and
-  `frob167 = (j ↦ j^p)` theorems instead of data.
+- Done: the supersingular `j`-invariants mod 167 (`RH.SupersingularJ`). Still open there: that these fifteen are
+  *all* the supersingular `j`'s (cited: Deuring, `h = 15` in `RH.CMCorners.class_number_167`). Also open: that the
+  matching of cells to `j`'s is unique up to Frobenius (found by search, not in Lean).
 - The CPT paper's displayed equations: the text copy has none. The PDF (arXiv:1803.08928) has not been read.
 - Boyle–Finn–Turok 1803.08930 (the companion), Turok–Boyle's thermodynamic and dimension-zero-scalar papers, and
   Bateman–Turok: not in `thesis_final/Refs`, not read here.

@@ -6,6 +6,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.LegendreLambda
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
+import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -131,3 +132,16 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
 #print axioms RH.SheetSwap.odd_iff_golden
 #print axioms RH.SheetSwap.frob_fixes_cm
 #print axioms RH.SheetSwap.sheet_swap_seam
+#print axioms RH.SupersingularJ.jss_injective
+#print axioms RH.SupersingularJ.jss_cm
+#print axioms RH.SupersingularJ.vieta
+#print axioms RH.SupersingularJ.phi2_cubic
+#print axioms RH.SupersingularJ.phi2_splits
+#print axioms RH.SupersingularJ.rt_mem
+#print axioms RH.SupersingularJ.brandt_eq_T2_mat
+#print axioms RH.SupersingularJ.brandt_eq_T2
+#print axioms RH.SupersingularJ.phi2_root_iff
+#print axioms RH.SupersingularJ.closed
+#print axioms RH.SupersingularJ.frob_pow
+#print axioms RH.SupersingularJ.rational_cells
+#print axioms RH.SupersingularJ.frobenius_seam

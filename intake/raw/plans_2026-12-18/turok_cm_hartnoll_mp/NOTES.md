@@ -84,7 +84,9 @@ The side branches with other corner orders are `ℤ[ω]`, all order 3, and the i
 **Turok's sheet swap** (Tom: "heck/frobius should be the sheet swap turok look at his papers"): `TUROK_READING.md`
 (Boyle–Turok's two-sheeted universe read in full, every equation placed) and `SheetSwap` (`RH.SheetSwap`, 21
 theorems): the swap is the Frobenius pair on his modulus, a `T₂` edge on his time torus, and the Frobenius swap
-on the Brandt cells, odd exactly on the golden plane.
+on the Brandt cells, odd exactly on the golden plane. `SupersingularJ` (`RH.SupersingularJ`, 13 theorems) makes the
+two cited joins theorems: the fifteen supersingular `j`-invariants in `𝔽₁₆₇²`, `Φ₂` splitting by the rows of `B`
+(`B = T₂`), and `j ↦ j¹⁶⁷` as the swap (`frobenius_seam`).
 
 **Finding.** Ch 4 (xii)'s "exactly 20 icosian units satisfy `z* = z̄`, the roots of `A₄`" is false in the tree's
 icosian coordinates: `galois_counts` proves 2 (only `±1`), and the Galois conjugation fixes 24 (the binary tetrahedral
