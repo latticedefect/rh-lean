@@ -3,9 +3,41 @@
 Tom, 2026-12-18: "can you look at the neils turok and CM corner and hartnold and meyers perry work and our rh-lean we've
 made some connections".
 
-A reading of what is already in the tree, read off the Lean, plus one quick Lean test
-(`scratch/turok_attractor.lean`, compiles with `lake env lean`, not filed) and the Myers–Perry paper Tom put in `docs/`
-(`docs/1702.01755v2.pdf`, untracked, left where it is). No new module, no receipt, nothing in `Vendor.lean` changed.
+A reading of what is already in the tree, read off the Lean, and the Myers–Perry paper Tom put in `docs/`
+(`docs/1702.01755v2.pdf`, untracked, left where it is). Then, on Tom's "that's fine proof it and prove the black holes",
+the joins and the black holes proved as one module (next section). No receipt.
+
+## The Lean
+
+In the tree, not here: `Vendor/Whole/Dec18/TurokCmHartnollMp/HeckeHoles.lean`, module
+`Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeHoles`, namespace `RH.HeckeHoles`, in `Vendor.lean`. It imports
+`RH.CMCorners` (and through it `RH.FabricEntropy`), `RH.HorizonFreeEnergy` and `RH.KerrComplexTime`. Pin: rh-lean's
+(Lean v4.33.1, Mathlib `0df444a`). Built with `lake build Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeHoles`; `Axioms.lean`
+here prints the axioms of its 23 theorems into `axioms.out`: every one is `[propext, Classical.choice, Quot.sound]`, no
+`sorry`. The quick test that was in `scratch/turok_attractor.lean` is now §5 of the module and the scratch file is gone.
+
+| Theorem | Statement |
+|---|---|
+| `quad_no_root_iff`, `quad_two_roots_iff`, `quad_double_root_iff` | `x² − λx + q` has no real root, two distinct real roots, one double root exactly as `λ² < 4q`, `> 4q`, `= 4q` |
+| `kerrDelta_hole`, `kerrDelta_hole_eq_zero_iff` | `kerrDelta M a r = r² − 2Mr + a²`; at `M = λ/4`, `a = √q/2` it is `((2r)² − λ(2r) + q)/4`: `r` is a horizon iff `2r` is a Frobenius root |
+| `hole_no_horizon_iff`, `hole_two_horizons_iff`, `hole_extremal_iff` | **the trichotomy**: the hole of `λ` has no real horizon, two, or one double (`Δ = (r − r₀)²`) exactly as `λ² < 4q`, `> 4q`, `= 4q` |
+| `kerrDelta_rp_rm_hole` | the record's `RH.KerrComplexTime.rp`, `rm` of the hole are zeros of `kerrDelta` when `4q ≤ λ²` |
+| `tempered_overExtremal` | `λ = 2√q cos θ`, `sin θ ≠ 0`, `q > 0`: `λ² < 4q`, so no real horizon |
+| `tempered_horizon` | `θ ∈ [0, π]`: `r = √q e^{iθ}/2` solves the horizon equation of `λ = 2√q cos θ`, and `‖r‖ = √q/2 = a` (from `attractor_polar`, `complex_horizon`) |
+| `edge_extremal`, `photon_hole` | at `λ = 2√q`, `Δ = (r − √q/2)²`; at `λ = q + 1` the horizons are `q/2`, `1/2`, extremal iff `q = 1` |
+| `mp4_horizon_iff` | `D = 4`: `r² + a² − μr = kerrDelta (μ/2) a r`; for `μ > 0` a positive root iff `4a² ≤ μ²` |
+| `mp5one_horizon_iff` | `D = 5`, one spin: `r² + a² − μ` has a positive root iff `a² < μ` |
+| `mpHigh_exists_unique` | **`D = n + 5 ≥ 6`, one spin, `μ > 0`, every `a`: exactly one `r > 0` with `r² + a² − μ/rⁿ = 0`** (existence by the intermediate value theorem; uniqueness is `myersPerry_at_most_one_horizon`) |
+| `mp5_tempered_iff` | `D = 5`, two spins: `mp5` has no real root iff `(μ − a² − b²)² < 4(ab)²` iff `(|a| − |b|)² < μ < (|a| + |b|)²` |
+| `turokX_attractor_unit` | `A² ≤ 4`: `turokX (attractor A 1) = A + 2` |
+| `turok_j_zero_corner` | `turokX (attractor 1 1) = 3`, `jTurok 3 = 0`, half the attractor solves the horizon equation of `M = ¼`, `a = ½`, and `M² < a²` |
+| `turok_j1728_corner` | `turokX (attractor 0 1) = 2`, `jTurok 2 = 128`, `jTurok (turokX (−1)) = 1728` |
+| `eichler_term_overExtremal` | `s² < 4n`: half the attractor of `(s, n)` solves the horizon equation of `M = s/4`, `a = √n/2`, and `M² < a²` |
+| `gas_below_small_hole` | `d > 2`, `q = degree d`, `λ > 0`, `4q ≤ λ²`, `ρ ≥ 0`: the gas of `(frobA, frobB)` is summable iff `ρ < 1/frobAlpha`, `hecke d (1/frobAlpha) = λ`, and `1/frobAlpha ≤ 1/√q` (joins `FabricEntropy.frobA` to `HorizonFreeEnergy.frobAlpha` through `frobA_eq_temps`) |
+| `igata_past_ring_onset` | `μ > 0`, `a³ ≥ (15√(2√10 − 5)/4)μ` ⟹ `a³ > 1.572³ μ` |
+
+The record's six-dimensional orbit entries (`LIVE_PROOF.md`, `mp_orbital_235` and `_v2`; `dag/STATE.md`, the orbit
+line) now carry the ultraspinning caveat, corrected in place.
 
 ## The structure in one paragraph
 
@@ -44,12 +76,11 @@ The strands sample this at different places:
 
 1. **Turok's `j = 0` universe is twice the complex horizon of an over-extremal Kerr hole.** Every link is a theorem:
    - `attractor_one_add_ρ`: the attractor of `(A, q) = (1, 1)` is `1 + ρ = e^{iπ/3}`.
-   - `turokX(attractor 1 1) = 3`, quick test `scratch/turok_attractor.lean`, first example; and `jTurok 3 = 0`
-     (`jTurok_values`).
+   - `turokX(attractor 1 1) = 3` and `jTurok 3 = 0` (`RH.HeckeHoles.turok_j_zero_corner`).
    - `complex_horizon` at `A = q = 1`: `(1 + ρ)/2` solves `r² − 2·¼·r + (½)² = 0`.
    - `overExtremal_iff`: `M = ¼ < a = ½`.
 2. **On the unit circle Turok's `x` is the trace plus 2.** For every real `A` with `A² ≤ 4`,
-   `turokX(attractor A 1) = A + 2` (quick test, fourth example). The attractor has `|z| = 1`, so `m + 1/m = z + z̄ = A`.
+   `turokX(attractor A 1) = A + 2` (`RH.HeckeHoles.turokX_attractor_unit`). The attractor has `|z| = 1`, so `m + 1/m = z + z̄ = A`.
    `A` is the `s` of Eichler's `n = 1` term.
 3. **Eichler's trace at 167 is a sum over over-extremal Kerr holes.**
    - Each term `(s, n)` with `s² < 4n` is the attractor of `z² − sz + n` (`eichler_term_attractor`).
@@ -69,8 +100,8 @@ The strands sample this at different places:
 ## What the test and the reading changed
 
 - **The Turok–attractor join holds at the `j = 0` corner only.** At the other corner it fails:
-  - The attractor of `(0, 1)` is `i`, and `turokX i = 2`, `jTurok 2 = 128`, not `1728` (quick test, second and third
-    examples).
+  - The attractor of `(0, 1)` is `i`, and `turokX i = 2`, `jTurok 2 = 128`, not `1728`
+    (`RH.HeckeHoles.turok_j1728_corner`).
   - Turok's `m` is a Legendre modulus `λ(τ)`; the attractor is the point `τ` itself.
   - At `j = 0` the two agree as numbers: `e^{iπ/3}` is the point `1 + ρ ∈ ℍ`, and also a root of `m² − m + 1`, a
     Legendre modulus with `j = 0`.
@@ -118,7 +149,7 @@ The strands sample this at different places:
 - **Where the Hecke dictionary stops.** The horizon function is a quadratic with two roots whose product plays `q` only
   in two cases: `D = 4` (Kerr) and `D = 5` with two spins (in `x = r²`). For one spin in `D ≥ 6`, `rⁿ(r² + a²) = μ` has
   exactly one positive root for every `a`. The Lean has the "at most one" half; "at least one" is the intermediate value
-  theorem and is not in the tree.
+  theorem, now `RH.HeckeHoles.mpHigh_exists_unique`.
 
   So that case has no pair, no edge and no over-extremal side. In the dictionary above, the tempered points live on the
   over-extremal side as complex horizons. In `D ≥ 6` there is no static over-extremal side, and the naked singularity
@@ -126,7 +157,7 @@ The strands sample this at different places:
 
 ## Proved, cited, identified
 
-- **Proved:** every theorem named above, and the four quick-test examples (they use only the tree's theorems; not filed).
+- **Proved:** every theorem named above, and the 23 theorems of `RH.HeckeHoles`.
 - **Cited:**
   - Moore's CM/BPS entropy, the Kerr/CFT temperatures, `c = 12J` and Cardy, as definitions in `RH.FabricEntropy`.
   - Myers–Perry's horizon functions.

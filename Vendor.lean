@@ -3471,6 +3471,7 @@ import Vendor.Whole.Dec16.ShtukaRH.ShtukaRH
 import Vendor.Whole.Dec16.WilsonBessel.WilsonBessel
 import Vendor.Whole.Dec16.WilsonHecke.WilsonHecke
 import Vendor.Whole.Dec17.GaussianLadder.GaussianLadder
+import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeHoles
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition

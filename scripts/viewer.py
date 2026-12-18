@@ -229,6 +229,7 @@ AREA_OF_PREFIX = {
     'RH.ShtukaMassLaw': 9,
     'RH.CodeLadder': 9,
     'RH.CMCorners': 5,
+    'RH.HeckeHoles': 4,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,
