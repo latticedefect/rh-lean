@@ -81,6 +81,11 @@ unit octavians `Ω` (`RH.Connect.Octavians`, doubled coordinates):
 The side branches with other corner orders are `ℤ[ω]`, all order 3, and the icosians, which add order 5
 (`RH.IcosianCorners`).
 
+**Turok's sheet swap** (Tom: "heck/frobius should be the sheet swap turok look at his papers"): `TUROK_READING.md`
+(Boyle–Turok's two-sheeted universe read in full, every equation placed) and `SheetSwap` (`RH.SheetSwap`, 21
+theorems): the swap is the Frobenius pair on his modulus, a `T₂` edge on his time torus, and the Frobenius swap
+on the Brandt cells, odd exactly on the golden plane.
+
 **Finding.** Ch 4 (xii)'s "exactly 20 icosian units satisfy `z* = z̄`, the roots of `A₄`" is false in the tree's
 icosian coordinates: `galois_counts` proves 2 (only `±1`), and the Galois conjugation fixes 24 (the binary tetrahedral
 group). FKN's own embedding was not checked; the 20 may hold there. **Not provable here:** the Ollivier–Ricci surgery
