@@ -39,6 +39,9 @@ here prints the axioms of its 23 theorems into `axioms.out`: every one is `[prop
 The record's six-dimensional orbit entries (`LIVE_PROOF.md`, `mp_orbital_235` and `_v2`; `dag/STATE.md`, the orbit
 line) now carry the ultraspinning caveat, corrected in place.
 
+The Chapter 4 reading (thesis_final, the Hartnoll and Turok work, against the Lean) is `CH4_READING.md`; its quick
+tests are `scratch/vesica.lean`.
+
 ## The structure in one paragraph
 
 Every strand reads one polynomial, the Frobenius/Hecke factor `1 − λρ + qρ² = (1 − αρ)(1 − βρ)`, `α + β = λ`, `αβ = q`,
