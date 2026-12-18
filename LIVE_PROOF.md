@@ -4907,12 +4907,12 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   guard of mine, `∂g_φφ/∂r > 0`, leaves part of the grid unexamined; C4 failed on a reference radius, its spin agreeing with Igata's to 40
   digits). **Found: in six dimensions (one spin, orbit in the plane that does not spin) `log 2, log 3, log 5` are matched exactly eight times on
   stable orbits of black holes with a horizon** (spins `1.80 … 3.36 μ^{1/3}`, from the critical spin `1.6281`); no other dimension 5 to 11 has
-  such stable orbits. Four dimensions re-derived from the metric (the 4.5% and the `1.04025 M` stand). With every axis spinning equally (the
+  such stable orbits (2026-12-18: every one of these holes is past the ring-mode onset `1.572 μ^{1/3}` of the ultraspinning instability, since Igata's `1.6281` is above it, `RH.HeckeHoles.igata_past_ring_onset`; arXiv:1702.01755 evolves one-spin six-dimensional holes at `1.5 … 2.0` to a pinch-off, a naked singularity, so the matches sit on holes that do not persist). Four dimensions re-derived from the metric (the 4.5% and the `1.04025 M` stand). With every axis spinning equally (the
   record's cells), in the part examined: stable orbits only above the extremal spin from `d = 5` up; at `d = 5` the extremal cell is exactly
   the edge (radial frequency zero at every radius); exact matches at `1.028 a_ext` (`d = 5`), `1.285` (`d = 7, 9`), none at 11, 16, 24.
   The "not a black hole" of the entry above is a statement about four dimensions only.
 - MIXED (`mp_orbital_235_v2`, receipt `compute/receipts/2026-11-15_mp_orbital_235_v2/`, registered 55f15aee, script be2ff483; Tom: "Yes, rerun";
-  the map of `mp_orbital_235` with my guard removed; all five controls pass). The eight six-dimensional exact matches stand. **Corrected: the
+  the map of `mp_orbital_235` with my guard removed; all five controls pass). The eight six-dimensional exact matches stand, on holes past the ultraspinning onset (entry above, 2026-12-18). **Corrected: the
   extremal equal-spin cells of even dimension have stable orbits, in a band starting at the horizon** (to `1.71, 1.36, 1.27, 1.19, 1.16` horizon
   radii at `d = 6, 8, 10, 16, 24`; none in odd `d`). **The six-dimensional extremal cell is 0.59% from `log 2, log 3, log 5` on a stable orbit**
   (`ω_α, ω_p, Ω` at `1.2985` horizon radii; exact at `1.00105 a_ext`; four dimensions: 4.5%, `1.04025`). Chance, after the run: 3.5% of random

@@ -1,0 +1,183 @@
+# turok_cm_hartnoll_mp: what joins Turok, the CM corners, Hartnoll and Myers–Perry in the Lean (2026-12-18)
+
+Tom, 2026-12-18: "can you look at the neils turok and CM corner and hartnold and meyers perry work and our rh-lean we've
+made some connections".
+
+A reading of what is already in the tree, read off the Lean, and the Myers–Perry paper Tom put in `docs/`
+(`docs/1702.01755v2.pdf`, untracked, left where it is). Then, on Tom's "that's fine proof it and prove the black holes",
+the joins and the black holes proved as one module (next section). No receipt.
+
+## The Lean
+
+In the tree, not here: `Vendor/Whole/Dec18/TurokCmHartnollMp/HeckeHoles.lean`, module
+`Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeHoles`, namespace `RH.HeckeHoles`, in `Vendor.lean`. It imports
+`RH.CMCorners` (and through it `RH.FabricEntropy`), `RH.HorizonFreeEnergy` and `RH.KerrComplexTime`. Pin: rh-lean's
+(Lean v4.33.1, Mathlib `0df444a`). Built with `lake build Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeHoles`; `Axioms.lean`
+here prints the axioms of its 23 theorems into `axioms.out`: every one is `[propext, Classical.choice, Quot.sound]`, no
+`sorry`. The quick test that was in `scratch/turok_attractor.lean` is now §5 of the module and the scratch file is gone.
+
+| Theorem | Statement |
+|---|---|
+| `quad_no_root_iff`, `quad_two_roots_iff`, `quad_double_root_iff` | `x² − λx + q` has no real root, two distinct real roots, one double root exactly as `λ² < 4q`, `> 4q`, `= 4q` |
+| `kerrDelta_hole`, `kerrDelta_hole_eq_zero_iff` | `kerrDelta M a r = r² − 2Mr + a²`; at `M = λ/4`, `a = √q/2` it is `((2r)² − λ(2r) + q)/4`: `r` is a horizon iff `2r` is a Frobenius root |
+| `hole_no_horizon_iff`, `hole_two_horizons_iff`, `hole_extremal_iff` | **the trichotomy**: the hole of `λ` has no real horizon, two, or one double (`Δ = (r − r₀)²`) exactly as `λ² < 4q`, `> 4q`, `= 4q` |
+| `kerrDelta_rp_rm_hole` | the record's `RH.KerrComplexTime.rp`, `rm` of the hole are zeros of `kerrDelta` when `4q ≤ λ²` |
+| `tempered_overExtremal` | `λ = 2√q cos θ`, `sin θ ≠ 0`, `q > 0`: `λ² < 4q`, so no real horizon |
+| `tempered_horizon` | `θ ∈ [0, π]`: `r = √q e^{iθ}/2` solves the horizon equation of `λ = 2√q cos θ`, and `‖r‖ = √q/2 = a` (from `attractor_polar`, `complex_horizon`) |
+| `edge_extremal`, `photon_hole` | at `λ = 2√q`, `Δ = (r − √q/2)²`; at `λ = q + 1` the horizons are `q/2`, `1/2`, extremal iff `q = 1` |
+| `mp4_horizon_iff` | `D = 4`: `r² + a² − μr = kerrDelta (μ/2) a r`; for `μ > 0` a positive root iff `4a² ≤ μ²` |
+| `mp5one_horizon_iff` | `D = 5`, one spin: `r² + a² − μ` has a positive root iff `a² < μ` |
+| `mpHigh_exists_unique` | **`D = n + 5 ≥ 6`, one spin, `μ > 0`, every `a`: exactly one `r > 0` with `r² + a² − μ/rⁿ = 0`** (existence by the intermediate value theorem; uniqueness is `myersPerry_at_most_one_horizon`) |
+| `mp5_tempered_iff` | `D = 5`, two spins: `mp5` has no real root iff `(μ − a² − b²)² < 4(ab)²` iff `(|a| − |b|)² < μ < (|a| + |b|)²` |
+| `turokX_attractor_unit` | `A² ≤ 4`: `turokX (attractor A 1) = A + 2` |
+| `turok_j_zero_corner` | `turokX (attractor 1 1) = 3`, `jTurok 3 = 0`, half the attractor solves the horizon equation of `M = ¼`, `a = ½`, and `M² < a²` |
+| `turok_j1728_corner` | `turokX (attractor 0 1) = 2`, `jTurok 2 = 128`, `jTurok (turokX (−1)) = 1728` |
+| `eichler_term_overExtremal` | `s² < 4n`: half the attractor of `(s, n)` solves the horizon equation of `M = s/4`, `a = √n/2`, and `M² < a²` |
+| `gas_below_small_hole` | `d > 2`, `q = degree d`, `λ > 0`, `4q ≤ λ²`, `ρ ≥ 0`: the gas of `(frobA, frobB)` is summable iff `ρ < 1/frobAlpha`, `hecke d (1/frobAlpha) = λ`, and `1/frobAlpha ≤ 1/√q` (joins `FabricEntropy.frobA` to `HorizonFreeEnergy.frobAlpha` through `frobA_eq_temps`) |
+| `igata_past_ring_onset` | `μ > 0`, `a³ ≥ (15√(2√10 − 5)/4)μ` ⟹ `a³ > 1.572³ μ` |
+
+The record's six-dimensional orbit entries (`LIVE_PROOF.md`, `mp_orbital_235` and `_v2`; `dag/STATE.md`, the orbit
+line) now carry the ultraspinning caveat, corrected in place.
+
+## The structure in one paragraph
+
+Every strand reads one polynomial, the Frobenius/Hecke factor `1 − λρ + qρ² = (1 − αρ)(1 − βρ)`, `α + β = λ`, `αβ = q`,
+as a pair of horizons. In this reading:
+
+- Real `α, β` with `λ² > 4q` are a sub-extremal hole with two horizons.
+- The edge `λ = 2√q` is the extremal hole.
+- The tempered side `λ² < 4q` is the over-extremal hole, whose complex horizon is the CM/BPS attractor.
+- The photon `λ = q + 1` is Hawking–Page.
+
+The strands sample this at different places:
+
+- **Turok's family and the CM corners** at `q = 1`, the unit circle, corners `i` and `ρ`.
+- **Eichler's trace formula** at `q = n`.
+- **Hartnoll–Yang's primon gas** as the generating function of the pair.
+- **Myers–Perry** in two ways. Five dimensions with two spins is still a Hecke factor (`q = (ab)²`), and in `D = 2n` the
+  rotation-plane count is the photon's centre exponent. One spin in `D ≥ 6` falls outside: one horizon, no pair, no edge.
+  That is exactly the case of the new paper, where the ultraspinning instability ends in a naked singularity.
+
+## The strands, each as the Lean has it
+
+| Strand | Module | What it proves (the ones the joins use) |
+|---|---|---|
+| Kerr / Kerr–CFT / Moore attractor | `RH.FabricEntropy` (`Vendor/Whole/Dec14/FabricEntropy/FabricEntropy.lean`) | `rp_hole` (l.148), `rm_hole` (l.156): with `M = λ/4`, `a = √q/2`, `r₊ = α/2`, `r₋ = β/2`. `frobA_eq_temps` (l.140): `α = √q·2π(T_L + T_R)`. `cardy_eq_area` (l.199): Cardy is `A/4`. `entropy_product` (l.224): `S₊S₋ = (2πJ)²`, i.e. `αβ = q`. `attractor` (l.621) `= (A + i√(4q − A²))/2`. `overExtremal_iff` (l.665): `|M| < a ⟺ A² < 4q`. `complex_horizon` (l.671): `attractor/2` solves `r² − 2Mr + a² = 0`. `moore_overExtremal` (l.759) |
+| Hartnoll–Yang primon gas | `RH.FabricEntropy` §3, `RH.PrimonAverage`, `RH.HeckeAngleLaw` | `gas_frobenius` (l.448), `gas_matter` (l.454, their eq. (78) at one prime): `Σ α^m β^n ρ^{m+n} = 1/(1 − λρ + qρ²)`. `gas_summable_iff` (l.482), `gas_hole` (l.511): it converges exactly below `ρ = 1/α`. `small_hole_at_hawkingPage` (l.542). `HeckeAngleLaw.plancherel_two_eq_hartnollYang` (l.430): Kesten–McKay is their eq. (88). `PrimonAverage.primonAverage_inside`/`_outside`: their eq. (91) for `qρ² ≤ 1`, its reflection beyond |
+| AdS horizon / free energy | `RH.HorizonFreeEnergy`, `RH.HorizonHecke` | `hasDerivAt_offShell` (l.98), `deriv_offShell_eq_zero_iff` (l.119): the slope of the off-shell free energy is the Hecke factor, zero exactly on the horizons. `offShell_photon` (l.152): a double zero at Hawking–Page. `large_small_holes` (l.587): `ρ_large = 1/β`, `ρ_small = 1/α`. `twoPi_temps_horizon` (l.600) |
+| Myers–Perry, `D = 5`, two spins | `RH.HorizonFreeEnergy` §5 | `mp5` (l.666) `= (x + a²)(x + b²) − μx`. `mp5_eq_hecke` (l.673): `x² − (μ − a² − b²)x + (ab)²`. `ramanujan_iff_extremal` (l.681), `mp5_real_horizons_iff` (l.690): both roots real and ≥ 0 iff `μ ≥ (|a| + |b|)²`. `mp5_extremal` (l.746) |
+| Myers–Perry, `D = 2n`, rotation planes | `RH.GluedGenus` (`Vendor/Dec12/MyersPerry.lean`) | `rotationPlanes D = (D − 1)/2` (`Definitions/Def_U64_MyersPerry.lean:27`). `rotationPlanes_two_mul_vendored` (l.46): `= n − 1`. `photon_centre_rotationPlanes_vendored` (l.76): the photon's centre exponent is the plane count. `extremal_meet_and_photon_centre_vendored` (l.110), `extremal_cold_and_photon_centre` (l.133), `touch_only_photon_genus` (l.121) |
+| Myers–Perry, `D ≥ 6`, one spin | `RH.KerrComplexTime` (`Vendor/Whole/Nov07/KerrComplexTime.lean`) | `myersPerry_at_most_one_horizon` (l.265): `r² + a² − μ/rⁿ` has at most one positive root, for every `a` |
+| CM corners | `RH.CMCorners` (`Vendor/Whole/Dec14/CMCorners/CMCorners.lean`) | `elliptic_points` (l.178): every elliptic point of `PSL₂(ℤ)` is `i` or `ρ`. `corner_weights` (l.216). `attractor_I`/`_ρ`/`_one_add_ρ` (l.227–235): the attractor at `(0,1)`, `(−1,1)`, `(1,1)` is `i`, `ρ`, `1 + ρ`. `eichler_term_attractor` (l.817). `trace_formula` (l.769). `eichler_one_eq_class_number_formula` (l.809). `class_number_167` (l.340): `h = 15`. `mirror` (l.838) |
+| Turok's cosmologies | `RH.CMCorners` §3 | `turokX m = (1 + m)²/m` (l.361), `jTurok x = 256(x − 3)³/(x − 4)` (l.367). `turokX_neg_one` (l.517): `m = −1 ↦ x = 0`. `turokX_one_add_ρ` (l.526): `m = e^{iπ/3} ↦ x = 3`. `turokX_eq_nine_halves` (l.535). `jTurok_values` (l.553). Walls: `wall_curvature`, `wall_arc`, `wall_half`, `wall_far` (l.577–612). `jSn_values` (l.650): `sn`'s own torus |
+| Turok letter | `RH.TurokLetter` (`Vendor/Whole/Nov16/TurokLetter/TurokLetter167.lean`) | `inertia_eight_seven` (l.88): `diag(mass)·B` at 167 has inertia `(8, 7)`, split by Frobenius as `(7, 6) + (1, 1)` with the golden plane `(1, 1)`. `golden_trace_H_sq` (l.99): `tr(3 − A)² = 27` |
+
+## Joins that hold, composed from those theorems
+
+1. **Turok's `j = 0` universe is twice the complex horizon of an over-extremal Kerr hole.** Every link is a theorem:
+   - `attractor_one_add_ρ`: the attractor of `(A, q) = (1, 1)` is `1 + ρ = e^{iπ/3}`.
+   - `turokX(attractor 1 1) = 3` and `jTurok 3 = 0` (`RH.HeckeHoles.turok_j_zero_corner`).
+   - `complex_horizon` at `A = q = 1`: `(1 + ρ)/2` solves `r² − 2·¼·r + (½)² = 0`.
+   - `overExtremal_iff`: `M = ¼ < a = ½`.
+2. **On the unit circle Turok's `x` is the trace plus 2.** For every real `A` with `A² ≤ 4`,
+   `turokX(attractor A 1) = A + 2` (`RH.HeckeHoles.turokX_attractor_unit`). The attractor has `|z| = 1`, so `m + 1/m = z + z̄ = A`.
+   `A` is the `s` of Eichler's `n = 1` term.
+3. **Eichler's trace at 167 is a sum over over-extremal Kerr holes.**
+   - Each term `(s, n)` with `s² < 4n` is the attractor of `z² − sz + n` (`eichler_term_attractor`).
+   - That attractor is twice the complex horizon of `M = s/4`, `a = √n/2` (`complex_horizon`), which is over-extremal
+     (`overExtremal_iff`).
+   - At `n = 1` the terms are the two corners, and the sum is the class-number formula, `h = 15`
+     (`eichler_one_eq_class_number_formula`).
+4. **The primon gas, the AdS hole and the Kerr/CFT temperatures are one pair.**
+   - The one-prime gas converges exactly for `ρ < 1/α` (`gas_hole`).
+   - `1/α` is the small AdS hole (`large_small_holes`).
+   - `α = √q·2π(T_L + T_R)` (`frobA_eq_temps`).
+   - The averaged gas has its kink at `qρ² = 1`, i.e. `ρ = 1/√q`. That is where `det` of the transfer form vanishes
+     (`HorizonFreeEnergy.det_transferForm_hecke_eq_zero_iff`), the thesis's `T_min`, the coldest hole.
+5. **Myers–Perry in five dimensions is the same factor**, with `q = (ab)²`, and its edge is extremality
+   (`mp5_eq_hecke`, `ramanujan_iff_extremal`).
+
+## What the test and the reading changed
+
+- **The Turok–attractor join holds at the `j = 0` corner only.** At the other corner it fails:
+  - The attractor of `(0, 1)` is `i`, and `turokX i = 2`, `jTurok 2 = 128`, not `1728`
+    (`RH.HeckeHoles.turok_j1728_corner`).
+  - Turok's `m` is a Legendre modulus `λ(τ)`; the attractor is the point `τ` itself.
+  - At `j = 0` the two agree as numbers: `e^{iπ/3}` is the point `1 + ρ ∈ ℍ`, and also a root of `m² − m + 1`, a
+    Legendre modulus with `j = 0`.
+  - At `j = 1728` they do not: `τ = i`, while the Legendre moduli are `−1, ½, 2` (`turokX_neg_one`,
+    `turokX_eq_nine_halves`).
+  - A join valid at both corners has to go through `λ(τ)`. Mathlib does not have it; `cm_corners/NOTES.md` cites it.
+
+  The thesis's identification of Turok's time modulus with Hartnoll–Yang's space modulus (Ch 4 l.1311–1320) is still
+  untouched in Lean, as `cm_corners/NOTES.md` already says.
+- **"Ramanujan ⟺ extremal" names the real-root side.** `ramanujan_iff_extremal` and `mp5_real_horizons_iff` are the
+  condition `λ ≥ 2√q` for real horizons. The Ramanujan–Petersson bound `|λ| ≤ 2√q`, which holds for every cusp form
+  (Deligne), is the other side:
+  - Every tempered cusp eigenvalue is an over-extremal Kerr hole with complex horizons (`overExtremal_iff`,
+    `complex_horizon`).
+  - The edge is extremal.
+  - Only non-tempered eigenvalues, the photon `q + 1` and Eisenstein, are holes with real horizons.
+
+  The modules agree with each other on this. Only the name in `HorizonFreeEnergy` points the other way; its
+  `NOTES.md` already calls the name an analogy.
+- **The six-dimensional orbit matches are on holes that are ultraspinning-unstable.** Everything below is from
+  Figueras, Kunesch, Lehner, Tunyasuvunakool, arXiv:1702.01755v2 (main text read from the PDF's text; supplement skimmed).
+  - Their eq. (1) is one-spin Myers–Perry in `D = 6`, `Δ = r² + a² − μ/r`. That is `myersPerry_at_most_one_horizon` at
+    `n = 1`, and the case-B metric of `compute/receipts/2026-11-15_mp_orbital_235` (Emparan–Reall (42)–(44), `μ = 1`,
+    horizon `Π = r^ε`, `ε = 1`), in the same units `a/μ^{1/3}`.
+  - The ring-shaped unstable mode sets in at `a/μ^{1/3} = 1.572` and the saturn-shaped one at `1.849` (quoted by the
+    paper). They evolve `1.5 ≤ a/μ^{1/3} ≤ 2.0` (growth rates, Table I, at `1.6 … 2.0`).
+  - The horizon forms rings joined by black membrane, which thins as `Z_AH = α(t_c − t)` with
+    `α = (9.9 ± 0.2)·10⁻³` (eq. (5)). It pinches off in finite asymptotic time: a naked singularity, violating weak
+    cosmic censorship.
+  - They also note that `D ≥ 6` Myers–Perry holes are unstable to non-axisymmetric (bar) modes, from their refs.
+    [23, 40, 41]; this paper gives no thresholds for those.
+
+  Against the record:
+  - Igata's threshold for stable circular orbits in case B is `1.6281`, reproduced to 40 digits in that receipt. That is
+    above `1.572`, so in `D = 6` with one spin, every hole with a stable orbit is already past the ring-mode onset.
+  - The eight exact `log 2, log 3, log 5` matches (`RESULTS.md` there) are at spins `1.798, 1.874, 1.931, 1.932, 2.007,
+    2.126, 2.748, 3.363`.
+  - All eight are past `1.572`, and seven are past `1.849`. Four (`1.798 … 1.932`) are inside the range the paper evolved
+    to pinch-off.
+  - So "matched exactly eight times on stable orbits of black holes with a horizon" (`LIVE_PROOF.md`, the
+    `mp_orbital_235` entry) stays true of the stationary metric, but those holes do not persist: their end point is a
+    naked singularity.
+  - The paper says nothing about the equal-spin or unequal-spin extremal cells of `mp_orbital_235_v2` and `slot_rule`.
+    Those have two spins, and they are not touched here.
+- **Where the Hecke dictionary stops.** The horizon function is a quadratic with two roots whose product plays `q` only
+  in two cases: `D = 4` (Kerr) and `D = 5` with two spins (in `x = r²`). For one spin in `D ≥ 6`, `rⁿ(r² + a²) = μ` has
+  exactly one positive root for every `a`. The Lean has the "at most one" half; "at least one" is the intermediate value
+  theorem, now `RH.HeckeHoles.mpHigh_exists_unique`.
+
+  So that case has no pair, no edge and no over-extremal side. In the dictionary above, the tempered points live on the
+  over-extremal side as complex horizons. In `D ≥ 6` there is no static over-extremal side, and the naked singularity
+  arrives dynamically instead, through the instability of the paper. That last sentence is a reading, not a theorem.
+
+## Proved, cited, identified
+
+- **Proved:** every theorem named above, and the 23 theorems of `RH.HeckeHoles`.
+- **Cited:**
+  - Moore's CM/BPS entropy, the Kerr/CFT temperatures, `c = 12J` and Cardy, as definitions in `RH.FabricEntropy`.
+  - Myers–Perry's horizon functions.
+  - Legendre's `λ` and `λ(iK′/K) = m`.
+  - The paper's numerics: the onsets `1.572` and `1.849`, the end point, `α`.
+  - Igata's critical spin.
+- **Identification only:**
+  - The fabric's hole `M = λ/4`, `a = √q/2`.
+  - "Tempered = over-extremal = naked", as physics.
+  - Turok's time modulus = Hartnoll–Yang's space modulus.
+  - Reading the `D = 6` instability as the missing over-extremal side.
+
+## Not read here (resume points)
+
+- Thesis Ch 4 l.1311–1320 (Turok ↔ Hartnoll–Yang moduli); the thesis is outside this repository.
+- The Turok correspondence itself (`notes/Turok Correspondance/8_letter_to_send.md`); its claims ledger is
+  `plans_2026-11-16/turok_letter/`. `ghost_parity` (Bateman–Turok) was not reread.
+- Hartnoll–Zhiboedov, Blacker–Hartnoll and De Clerck–Hartnoll–Yang: read by earlier sessions (`literature/papers/`), not
+  reread. One point from the last: its 5d billiards are the Bianchi groups over `ℤ[i]` and `ℤ[ω]`. Those are the CM
+  rings of the two corners `i` and `ρ` (`corner_weights`: `|ℤ[i]^×|/2 = 2`, `|ℤ[ω]^×|/2 = 3`). No Lean joins them.
+- arXiv:1702.01755: not read equation by equation. Its eqs. (2)–(4) and (S1)–(S7) are coordinates, the perturbation, the
+  curvature normalisation and the gauge and horizon-finder; none bears on the record. Eq. (1), the onsets, Table I and
+  eq. (5) are the parts used above.
