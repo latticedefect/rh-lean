@@ -3475,6 +3475,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.BrandtCells
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.IcosianCorners
+import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LegendreLambda
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Vesica
 import Vendor.Whole.Nov01.ArgumentPrinciple

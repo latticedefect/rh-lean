@@ -235,6 +235,7 @@ AREA_OF_PREFIX = {
     'RH.IcosianCorners': 9,
     'RH.LegendreLambda': 8,
     'RH.CornerSeam': 10,
+    'RH.LadderSeam': 10,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,

@@ -4,6 +4,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.BrandtCells
 import Vendor.Whole.Dec18.TurokCmHartnollMp.IcosianCorners
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LegendreLambda
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
+import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderSeam
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -99,3 +100,12 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
 #print axioms RH.CornerSeam.golden_seam
 #print axioms RH.CornerSeam.photon_seam
 #print axioms RH.CornerSeam.orders_235
+#print axioms RH.LadderSeam.ladder_counts
+#print axioms RH.LadderSeam.unit_quadratic
+#print axioms RH.LadderSeam.real_parts
+#print axioms RH.LadderSeam.i_corners
+#print axioms RH.LadderSeam.rho_corners
+#print axioms RH.LadderSeam.order_of_real_part
+#print axioms RH.LadderSeam.ladder_census
+#print axioms RH.LadderSeam.unit_hole
+#print axioms RH.LadderSeam.ladder_seam

@@ -92,3 +92,12 @@
 'RH.CornerSeam.golden_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CornerSeam.photon_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CornerSeam.orders_235' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderSeam.ladder_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderSeam.unit_quadratic' depends on axioms: [propext]
+'RH.LadderSeam.real_parts' does not depend on any axioms
+'RH.LadderSeam.i_corners' depends on axioms: [propext]
+'RH.LadderSeam.rho_corners' depends on axioms: [propext]
+'RH.LadderSeam.order_of_real_part' depends on axioms: [propext]
+'RH.LadderSeam.ladder_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderSeam.unit_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderSeam.ladder_seam' depends on axioms: [propext, Classical.choice, Quot.sound]

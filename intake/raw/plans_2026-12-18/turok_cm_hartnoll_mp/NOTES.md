@@ -54,6 +54,33 @@ Five more modules in `Vendor/Whole/Dec18/TurokCmHartnollMp/`, all in `Vendor.lea
 | `LegendreLambda` (`RH.LegendreLambda`, 24; proofs filled by an Opus agent from my statements, checked here) | `th2, th3, th4, lam` from `jacobiTheta₂`; `th*_axis`; `jacobi_axis` (the tree's `jacobi_theta_identity`); `jacobi` (Jacobi's identity on ℍ, identity theorem); `th*_add_one`, `th3_inv`, `th2_inv`; `th3_ne_zero`, `th4_ne_zero` (`Im τ ≥ ½`); `lam_inv`, `lam_add_one`; `lam_I` (`λ(i) = ½`), `lam_τ₀` (`λ(e^{iπ/3})² − λ + 1 = 0`), `turok_corner_I`, `turok_corner_τ₀` |
 | `CornerSeam` (`RH.CornerSeam`, 5) | the wiring: `corner_j0`, `corner_j1728` (each corner in one statement: λ and Turok's `x`, the vesica, Hartnoll–Yang's isotropy or walls, the CM attractor as twice the complex horizon of an over-extremal hole, `ST` or `S`, the Brandt cell 11 or 0 where the golden sector vanishes); `golden_seam` (the golden pair over-extremal at `q = 2`, zero on the CM cells, discriminant `−7`, `tr(3 − A)² = 27`); `photon_seam` (Ward, `ker H²`, the photon's real horizons); `orders_235` |
 
+**Up the doubling ladder** (Tom: "lets use the lean proof and remember dimesions will change we see intergers to
+-gausian intergers, to quat, to octavians"). `LadderSeam` (`RH.LadderSeam`, 9 theorems) works inside the record's 240
+unit octavians `Ω` (`RH.Connect.Octavians`, doubled coordinates):
+- **The rungs.** `ℤ` is the support `x₀` (dimension 1, 2 units), `ℤ[i]` is `{x₀, x₁}` (dimension 2, 4 units), Hurwitz is
+  `x₀` plus the Fano line `{x₁, x₆, x₇}` (dimension 4, 24 units), and the octavians are all of `Ω` (dimension 8,
+  240 units). Each rung is inside the next (`ladder_counts`).
+- **`unit_quadratic`.** All 240 units satisfy `U² = 2Re(U)·U − 1`, and `2Re U ∈ {±2, 0, ±1}` (`real_parts`).
+- **The corner classes.**
+  - `i_corners`: `Re U = 0` exactly when `U² = −1`.
+  - `rho_corners`: `Re U = ½` exactly when `U² = U − 1`, Turok's `m² − m + 1 = 0`; `Re U = −½` exactly when
+    `U² = −U − 1`.
+- **`order_of_real_part`.** The order modulo `±1`, read from the actual powers, is 1, 2, 3 for `Re U = ±1, 0, ±½`.
+- **`ladder_census`.** The corner copies per rung, as (real units, `i`-type, `ρ`-type):
+  - `ℤ`: `(2, 0, 0)`;
+  - `ℤ[i]`: `(2, 2, 0)`;
+  - Hurwitz: `(2, 6, 16)`;
+  - octavians: `(2, 126, 112)`.
+
+  The `i`-corner appears from dimension 2 and the `j = 0` corner from dimension 4.
+- **`unit_hole`.** Each non-real unit, with `λ = 2Re U`, is an over-extremal hole at `q = 1`, and the CM attractor of
+  `(λ, 1)` solves the same quadratic.
+- **`ladder_seam`.** All of the above in one statement, with the seam's corners: the attractors `i` and `τ₀`,
+  `λ(i) = ½`, and Turok's `x = 3`.
+
+The side branches with other corner orders are `ℤ[ω]`, all order 3, and the icosians, which add order 5
+(`RH.IcosianCorners`).
+
 **Finding.** Ch 4 (xii)'s "exactly 20 icosian units satisfy `z* = z̄`, the roots of `A₄`" is false in the tree's
 icosian coordinates: `galois_counts` proves 2 (only `±1`), and the Galois conjugation fixes 24 (the binary tetrahedral
 group). FKN's own embedding was not checked; the 20 may hold there. **Not provable here:** the Ollivier–Ricci surgery
