@@ -124,8 +124,25 @@ octavian units are not `D = 8` holes the way the Hurwitz units are `D = 4` ones.
   extremal (`2p³ = 2√q`).
 - `global_holes`: all of it together with `GlobalHolonomy rank8` and `rotationPlanes 8 = 3`.
 
-Rank 8 carries only the photon, so it has no over-extremal hole. The tempered (over-extremal) eigen-systems start
-at rank 16, where the tree's global holonomy is open.
+Rank 8 carries only the photon, so it has no over-extremal hole.
+
+**Ranks 16, 24, 32** (Tom: "stop giving me that crap it stops are 8, we have 16, 24, and 32"; the earlier "open at
+rank 16" here was wrong, said without checking the tree). `LadderHoles` (`RH.LadderHoles`, 14 theorems):
+- The photon at every rank has its Galois representation with no hypothesis (`RH.ShtukaFamily.hasGaloisRep_photon`).
+- `frob_photon_diagonal`: its Frobenius is `diag(p^e)`.
+- `pairing_ranks`: the involution pairs the slots at ranks 16, 24, 32.
+- `photonCount_pairs`: the photon count is the sum of the pair traces.
+- `pair_sub`, `centre_extremal`, `centres_planes`: the off-centre pairs are sub-extremal and the centre is extremal,
+  at `rotationPlanes n` = 7, 11, 15.
+- Rank 16's full global holonomy is the tree's `globalHolonomy_rank16`, from the nodes `CLSpectrum` (Chenevier–Lannes)
+  and `DeligneDelta`.
+- `tau_hole_iff`: the `τ`-holes `τ(p)·pⁱ` at `q = p^{11+2i}` are over-extremal iff `τ(p)² ≤ 4p¹¹`.
+- `sq_ne_four_pow_eleven`: they are never extremal.
+- `tau_small`, `tau_holes_small`: they are over-extremal at `p = 2, 3, 5, 7, 11`.
+- `ladder_holes`: all of the above in one statement.
+
+Rank 24's holonomy beyond the photon is `RH.ShtukaThree.globalHolonomy_iff`. It holds iff each of the 24 eigen-systems
+has a Galois representation; this module covers only the photon there.
 
 **Finding.** Ch 4 (xii)'s "exactly 20 icosian units satisfy `z* = z̄`, the roots of `A₄`" is false in the tree's
 icosian coordinates: `galois_counts` proves 2 (only `±1`), and the Galois conjugation fixes 24 (the binary tetrahedral

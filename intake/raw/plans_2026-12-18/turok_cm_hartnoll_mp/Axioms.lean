@@ -10,6 +10,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHole
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RungHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlobalHoles
+import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderHoles
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -185,3 +186,17 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.GlobalHoles
 #print axioms RH.GlobalHoles.pair_sub_extremal
 #print axioms RH.GlobalHoles.centre_extremal
 #print axioms RH.GlobalHoles.global_holes
+#print axioms RH.LadderHoles.sqrt_pow_two_mul
+#print axioms RH.LadderHoles.pair_horizons
+#print axioms RH.LadderHoles.pair_sub
+#print axioms RH.LadderHoles.centre_extremal
+#print axioms RH.LadderHoles.frob_photon_diagonal
+#print axioms RH.LadderHoles.pairing_ranks
+#print axioms RH.LadderHoles.expAt_eq
+#print axioms RH.LadderHoles.photonCount_pairs
+#print axioms RH.LadderHoles.centres_planes
+#print axioms RH.LadderHoles.sq_ne_four_pow_eleven
+#print axioms RH.LadderHoles.tau_hole_iff
+#print axioms RH.LadderHoles.tau_small
+#print axioms RH.LadderHoles.tau_holes_small
+#print axioms RH.LadderHoles.ladder_holes
