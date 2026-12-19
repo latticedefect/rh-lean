@@ -8,6 +8,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHole
+import Vendor.Whole.Dec18.TurokCmHartnollMp.RungHoles
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -160,3 +161,16 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHole
 #print axioms RH.ModularHole.golden_hole
 #print axioms RH.ModularHole.integral_elliptic
 #print axioms RH.ModularHole.modular_hole
+#print axioms RH.RungHoles.rung_planes
+#print axioms RH.RungHoles.mp4_eq_hole
+#print axioms RH.RungHoles.hurwitz_unit_kerr
+#print axioms RH.RungHoles.hurwitz_real_extremal
+#print axioms RH.RungHoles.mp8_one_spin
+#print axioms RH.RungHoles.cellQuartic_pos
+#print axioms RH.RungHoles.mp8_extremal
+#print axioms RH.RungHoles.mp8_shift
+#print axioms RH.RungHoles.mp8_over
+#print axioms RH.RungHoles.mp8_ext
+#print axioms RH.RungHoles.mp8_continuous
+#print axioms RH.RungHoles.mp8_sub
+#print axioms RH.RungHoles.rung_holes
