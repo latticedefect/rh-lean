@@ -20,6 +20,16 @@ planes `(k − 2)/2` plus the half `spinAxis 2 = ½` (`spinAxis_half`). At 24 it
   other half, and the exponent of `RH.Rank24Params.blk` is `spinAxis 23` minus that top weight.
 * `Δ₂₃` alone sits at `spinAxis 24 = spinAxis 23 + ½`, half a unit past the rung's top weight `spinAxis 23 = 11`
   (`delta23_half`). `Δ₂₃[2]` sits at `spinAxis 24 + spinAxis 2 = 12`, inside rank 32's `spinAxis 31 = 15`.
+
+**The half and time.** The sheet swap of a hole exchanges its two horizons, `α ↦ q/α`. This is Turok's `m ↔ 1/m` and the
+Frobenius pair. On `α = p^s` it is `s ↦ (k − 1) − s` (`swap_cpow`). Time reversal is `s ↦ s̄`, which flips `Im s` and
+keeps `Re s`. The two agree iff `Re s = spinAxis k` (`reflect_eq_conj_iff`), so on horizons `q/α = ᾱ` iff `α` is on the
+spin axis (`swap_eq_conj_iff`):
+* on the axis, the swap only reverses time;
+* off it (a sub-extremal hole), the swap reflects `Re s` across the axis.
+
+At `k = 2` the axis is `Re = ½`: `1 − s = s̄` iff `Re s = ½`. At `q = 1` (Turok's family), `1/m = m̄` iff `‖m‖ = 1`
+(`turok_swap_conj`).
 -/
 
 set_option autoImplicit false
@@ -153,7 +163,84 @@ theorem delta23_half :
   unfold spinAxis
   norm_num
 
-/-! ## 4. The seam -/
+/-! ## 4. The half and time: the sheet swap reverses time exactly on the spin axis -/
+
+/-- **The sheet swap on `s`**: `p^{(k − 1) − s} = q/p^s` with `q = p^{k−1}`, so exchanging a hole's two horizons is
+`s ↦ (k − 1) − s`. -/
+theorem swap_cpow {p : ℝ} (hp : 0 < p) (k : ℝ) (s : ℂ) :
+    (p : ℂ) ^ (((k - 1 : ℝ) : ℂ) - s) = ((p ^ (k - 1) : ℝ) : ℂ) / (p : ℂ) ^ s := by
+  rw [Complex.cpow_sub _ _ (Complex.ofReal_ne_zero.2 hp.ne'), ← Complex.ofReal_cpow hp.le]
+
+/-- **The swap is time reversal exactly on the spin axis**: `(k − 1) − s = s̄` iff `Re s = spinAxis k`. At `k = 2`:
+`1 − s = s̄` iff `Re s = ½`. -/
+theorem reflect_eq_conj_iff (k : ℝ) (s : ℂ) :
+    ((k - 1 : ℝ) : ℂ) - s = (starRingEnd ℂ) s ↔ s.re = spinAxis k := by
+  unfold spinAxis
+  constructor
+  · intro h
+    have h1 := congrArg Complex.re h
+    simp only [Complex.sub_re, Complex.ofReal_re, Complex.conj_re] at h1
+    linarith
+  · intro h
+    apply Complex.ext
+    · simp only [Complex.sub_re, Complex.ofReal_re, Complex.conj_re]
+      linarith
+    · simp only [Complex.sub_im, Complex.ofReal_im, Complex.conj_im]
+      ring
+
+/-- **On horizons**: for `p > 1` and `α = p^s`, the sheet swap `q/α` is the time-reversed horizon `ᾱ` iff
+`Re s = spinAxis k`. -/
+theorem swap_eq_conj_iff {p k : ℝ} (hp : 1 < p) (s : ℂ) :
+    ((p ^ (k - 1) : ℝ) : ℂ) / (p : ℂ) ^ s = (starRingEnd ℂ) ((p : ℂ) ^ s) ↔ s.re = spinAxis k := by
+  have hp0 : 0 < p := by linarith
+  have hα : (p : ℂ) ^ s ≠ 0 := by
+    rw [Ne, Complex.cpow_eq_zero_iff]
+    exact fun h => (Complex.ofReal_ne_zero.2 hp0.ne') h.1
+  rw [div_eq_iff hα, mul_comm, Complex.mul_conj, Complex.ofReal_inj, Complex.normSq_eq_norm_sq,
+    Complex.norm_cpow_eq_rpow_re_of_pos hp0, ← Real.rpow_natCast, ← Real.rpow_mul hp0.le]
+  have hlog : 0 < Real.log p := Real.log_pos hp
+  unfold spinAxis
+  constructor
+  · intro h
+    have hl := congrArg Real.log h
+    rw [Real.log_rpow hp0, Real.log_rpow hp0] at hl
+    have he : k - 1 = s.re * ((2 : ℕ) : ℝ) := mul_right_cancel₀ hlog.ne' hl
+    push_cast at he
+    linarith
+  · intro h
+    congr 1
+    push_cast
+    linarith
+
+/-- **Turok's sheet swap at `q = 1`**: `1/m = m̄` iff `‖m‖ = 1`, his close-to-flat (over-extremal) universes. -/
+theorem turok_swap_conj {m : ℂ} (hm : m ≠ 0) : 1 / m = (starRingEnd ℂ) m ↔ ‖m‖ = 1 := by
+  rw [div_eq_iff hm, mul_comm, Complex.mul_conj, eq_comm, Complex.ofReal_eq_one, Complex.normSq_eq_norm_sq]
+  constructor
+  · intro h
+    have h0 : 0 ≤ ‖m‖ := norm_nonneg m
+    nlinarith [sq_nonneg (‖m‖ - 1)]
+  · intro h
+    rw [h]
+    norm_num
+
+/-- **The half and time.**
+- The sheet swap exchanging a hole's horizons is `s ↦ (k − 1) − s`.
+- It is time reversal `s ↦ s̄` iff `Re s = spinAxis k`; at `k = 2`, iff `Re s = ½`.
+- On horizons, `q/α = ᾱ` iff `α` is on the spin axis.
+- At `q = 1`, Turok's `1/m = m̄` iff `‖m‖ = 1`. -/
+theorem time_half :
+    (∀ {p : ℝ}, 0 < p → ∀ (k : ℝ) (s : ℂ),
+      (p : ℂ) ^ (((k - 1 : ℝ) : ℂ) - s) = ((p ^ (k - 1) : ℝ) : ℂ) / (p : ℂ) ^ s) ∧
+      (∀ (k : ℝ) (s : ℂ), ((k - 1 : ℝ) : ℂ) - s = (starRingEnd ℂ) s ↔ s.re = spinAxis k) ∧
+      (∀ s : ℂ, ((2 - 1 : ℝ) : ℂ) - s = (starRingEnd ℂ) s ↔ s.re = 1 / 2) ∧
+      (∀ {p k : ℝ}, 1 < p → ∀ s : ℂ,
+        (((p ^ (k - 1) : ℝ) : ℂ) / (p : ℂ) ^ s = (starRingEnd ℂ) ((p : ℂ) ^ s) ↔ s.re = spinAxis k)) ∧
+      (∀ {m : ℂ}, m ≠ 0 → (1 / m = (starRingEnd ℂ) m ↔ ‖m‖ = 1)) :=
+  ⟨fun hp k s => swap_cpow hp k s, reflect_eq_conj_iff,
+    fun s => (reflect_eq_conj_iff 2 s).trans (by rw [(spinAxis_half 2).2.2]),
+    fun hp s => swap_eq_conj_iff hp s, fun hm => turok_swap_conj hm⟩
+
+/-! ## 5. The seam -/
 
 /-- **The spin axis and its half on the holes.**
 - The spin axis of a weight or dimension is `k/2 − ½`, the planes plus ½; at 24 it is `11 + ½`.

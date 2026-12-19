@@ -290,3 +290,8 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
 #print axioms RH.SpinHalf.half_cancel
 #print axioms RH.SpinHalf.delta23_half
 #print axioms RH.SpinHalf.spin_half
+#print axioms RH.SpinHalf.swap_cpow
+#print axioms RH.SpinHalf.reflect_eq_conj_iff
+#print axioms RH.SpinHalf.swap_eq_conj_iff
+#print axioms RH.SpinHalf.turok_swap_conj
+#print axioms RH.SpinHalf.time_half

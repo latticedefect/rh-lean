@@ -225,6 +225,20 @@ on the tree's `RH.FoldOrbits.spinAxis`:
   `Δ₂₃[2]` sits at 12, inside rank 32's 15.
 - `spin_half`: all of the above in one statement.
 
+**The half and time** (Tom: "that half spin is either aligned with time or against it"). Boyle–Turok tie their sheet swap
+to the arrow of time. In the Lean the swap of a hole's two horizons, `α ↦ q/α`, is `s ↦ (k − 1) − s`; this is their
+`m ↔ 1/m` and the Frobenius pair (`RH.SheetSwap`).
+- `swap_cpow`: `p^{(k−1)−s} = q/p^s`.
+- `reflect_eq_conj_iff`: the swap equals time reversal `s ↦ s̄` iff `Re s = spinAxis k`. At `k = 2`, `1 − s = s̄` iff
+  `Re s = ½`.
+- `swap_eq_conj_iff`: on horizons, `q/α = ᾱ` iff `α` is on the spin axis.
+- `turok_swap_conj`: at `q = 1`, `1/m = m̄` iff `‖m‖ = 1`, his close-to-flat universes.
+- `time_half`: all of the above in one statement.
+
+So on the spin axis the swap changes only the sign of `Im s` (aligned with time or against it) and fixes the half.
+Off the axis, the sub-extremal case, it moves `Re s` to its mirror image across the axis. Identified, not proved: that
+the sign of `Im s` is the physical arrow of time.
+
 Not done:
 - The parameters at odd `p`. The tree has no `λᵢ(p)` for odd `p` as Lean data. Table C.3 has `τ_{j,k}(p)` for
   `p ≤ 113`, and Table C.4 has `τ_{j,k}(p²)` for `p ≤ 29`; neither was entered.

@@ -271,3 +271,8 @@
 'RH.SpinHalf.half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinHalf.delta23_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinHalf.spin_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinHalf.swap_cpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinHalf.reflect_eq_conj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinHalf.swap_eq_conj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinHalf.turok_swap_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinHalf.time_half' depends on axioms: [propext, Classical.choice, Quot.sound]
