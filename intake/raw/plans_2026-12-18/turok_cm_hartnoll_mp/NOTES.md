@@ -88,6 +88,18 @@ on the Brandt cells, odd exactly on the golden plane. `SupersingularJ` (`RH.Supe
 two cited joins theorems: the fifteen supersingular `j`-invariants in `𝔽₁₆₇²`, `Φ₂` splitting by the rows of `B`
 (`B = T₂`), and `j ↦ j¹⁶⁷` as the swap (`frobenius_seam`).
 
+**A modular element is a hole** (Tom: "prove the modular element is a hole"). `ModularHole` (`RH.ModularHole`,
+14 theorems) shows that every `g` of determinant 1 is the hole `M = tr(g)/4`, `a = ½`:
+- `charpoly_hole`, `eigen_iff_horizon`: its eigenvalues are twice the horizons.
+- `elliptic_iff`, `parabolic_iff`, `hyperbolic_iff`: elliptic, `|tr| = 2`, hyperbolic are over-extremal, extremal,
+  sub-extremal.
+- `fixed_point_attractor`: an elliptic element's eigenvalue at its fixed point `z₀` is the CM attractor.
+- `S_hole`, `ST_hole`, `T_hole`, `golden_hole`: `S` gives the corner `i`, `ST` the corner `ρ` with eigenvalue
+  `τ₀`, `T` the extremal hole, and the golden element the horizons `φ²/2`, `φ⁻²/2`.
+- `cayley_hamilton`, `integral_elliptic`: `g² = tr(g)·g − 1`, the ladder's unit equation; integral elliptic
+  elements have order 4 or 6.
+- `modular_hole`: all of the above in one statement.
+
 **Finding.** Ch 4 (xii)'s "exactly 20 icosian units satisfy `z* = z̄`, the roots of `A₄`" is false in the tree's
 icosian coordinates: `galois_counts` proves 2 (only `±1`), and the Galois conjugation fixes 24 (the binary tetrahedral
 group). FKN's own embedding was not checked; the 20 may hold there. **Not provable here:** the Ollivier–Ricci surgery
