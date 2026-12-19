@@ -18,8 +18,8 @@ representation `diagCyc ℓ e8Exps`, the diagonal of the cyclotomic powers `χ^e
 * **The extremal centre is the octavian rung's planes.** Its exponent `3 = rotationPlanes 8`, the three planes of the
   `D = 8` hole, whose equal-spin cell is extremal at `a = √5 r₀` (`RH.RungHoles`).
 
-Rank 8 has only the photon: none of its holes is over-extremal. The tempered (over-extremal) eigen-systems start at rank
-16, where the tree's global holonomy is open.
+Rank 8 has only the photon: none of its holes is over-extremal. The photon holes at ranks 16, 24, 32 and the
+over-extremal `τ`-holes of rank 16 are `RH.LadderHoles`.
 -/
 
 namespace RH.GlobalHoles

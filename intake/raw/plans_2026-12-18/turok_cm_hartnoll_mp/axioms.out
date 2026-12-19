@@ -172,3 +172,17 @@
 'RH.GlobalHoles.pair_sub_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GlobalHoles.centre_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GlobalHoles.global_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderHoles.sqrt_pow_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderHoles.pair_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderHoles.pair_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderHoles.centre_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderHoles.frob_photon_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderHoles.pairing_ranks' does not depend on any axioms
+'RH.LadderHoles.expAt_eq' does not depend on any axioms
+'RH.LadderHoles.photonCount_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderHoles.centres_planes' does not depend on any axioms
+'RH.LadderHoles.sq_ne_four_pow_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderHoles.tau_hole_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderHoles.tau_small' depends on axioms: [propext]
+'RH.LadderHoles.tau_holes_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LadderHoles.ladder_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
