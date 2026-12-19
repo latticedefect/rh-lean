@@ -43,9 +43,9 @@ coefficients polynomial in `n`; it does not factor. `k3_taylor.py` (`k3_taylor.o
 vanish identically through order `η⁷`; the first nonzero is `4032 n³(n−1)²(n+1)³(n+2)(2n+1)` (order `η⁹`), and the
 next four are positive at n = 2, 3, 4, 10. A proof for all `n` by this barrier is open. Seth Schultz's paper proof of
 the whole chain (his Wilson-Hecke note, p. 2) takes a different route: an ODE comparison with integrating factor
-`x^{k+1} J₁` and the bounds `m ≤ c U_m'(c)/U_m(c) ≤ m(m+2)/3` on `c ≥ 1`. It was read and checked on 2026-12-18, and
-its recurrence and integrating factor compile in Lean on `bJ`. `plans_2026-12-18/seth_wilson_notes/READING.md` lists what
-a Lean close still needs.
+`x^{k+1} J₁` and the bounds `m ≤ c U_m'(c)/U_m(c) ≤ m(m+2)/3` on `c ≥ 1`. It was read and checked on 2026-12-18 and built
+on 2026-12-19 as `RH.WilsonEdgeODE` (`Vendor/Whole/Dec18/SethWilsonNotes/WilsonEdgeODE.lean`), which proves
+`WilsonBelowEdgeFromThree`; notes in `plans_2026-12-18/seth_wilson_notes/NOTES.md`.
 
 ## A second route, measured (quick test)
 

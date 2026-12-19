@@ -200,7 +200,7 @@ AREA_OF_PREFIX = {
     'RH.GapSurvival': 4,
     'RH.PrimonAverage': 4,
     'RH.HorizonFreeEnergy': 4, 'RH.HeckeGauge': 4,
-    'RH.HorizonHecke': 4, 'RH.KerrCFT': 4, 'RH.DoubleCopy': 4, 'RH.FrobeniusCouplings': 4, 'RH.HeckeAngleLaw': 4, 'RH.Exchange167': 4, 'RH.FabricEntropy': 4, 'RH.HeckeLeeYang': 2,
+    'RH.HorizonHecke': 4, 'RH.KerrCFT': 4, 'RH.DoubleCopy': 4, 'RH.FrobeniusCouplings': 4, 'RH.HeckeAngleLaw': 4, 'RH.WilsonHecke': 4, 'RH.WilsonBessel': 4, 'RH.WilsonEdgeODE': 4, 'RH.Exchange167': 4, 'RH.FabricEntropy': 4, 'RH.HeckeLeeYang': 2,
     'RH.GaussianShtuka': 9,
     'RH.GaussianLadder': 9,
     'RH.AbcEffective': 5, 'OAI.NumberTheory.ABC.Effective': 5,

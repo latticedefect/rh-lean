@@ -311,7 +311,13 @@ Tom, 2026-12-18: "what does it do for us with our YM work". Our YM work has two 
 - Notes' cited files in his branch: copies of `FRONT.md`/`PARITY.md` sit under `scratch/codex/j81-…`, `j85-…` and
   `j90-…`. `TWIST.md`, `EXCircle.lean` and the r36 packet were not found in the truncated listing. None of them was
   read.
-- The Lean close of `WilsonBelowEdgeFromThree`: only the two link tests above. Needs (a)–(e) remain.
+- The Lean close of `WilsonBelowEdgeFromThree`: done on 2026-12-19 as `RH.WilsonEdgeODE` (`NOTES.md`). Needs (a)–(e)
+  were met as follows:
+  - (a) by two-step inductions, not roots;
+  - (b) from `r1_strictMono`;
+  - (c) by writing the edge in `c = 1/m` rather than `η`;
+  - (d) by bounding `|H_k| ≤ k + 1` instead of `W_k`;
+  - (e) by `pos_of_deriv_pos`.
 - Whether `W_k < H_k` is already in the Bessel-ratio literature: not checked.
 - Not checked: the odd-`L` colouring, the Mixed-Obstruction strip table, Wu's and Rebeschini–van Handel's theorems as
   applied.

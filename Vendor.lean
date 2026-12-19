@@ -3471,6 +3471,7 @@ import Vendor.Whole.Dec16.ShtukaRH.ShtukaRH
 import Vendor.Whole.Dec16.WilsonBessel.WilsonBessel
 import Vendor.Whole.Dec16.WilsonHecke.WilsonHecke
 import Vendor.Whole.Dec17.GaussianLadder.GaussianLadder
+import Vendor.Whole.Dec18.SethWilsonNotes.WilsonEdgeODE
 import Vendor.Whole.Dec18.TurokCmHartnollMp.BrandtCells
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlobalHoles

@@ -1,0 +1,37 @@
+import Vendor.Whole.Dec18.SethWilsonNotes.WilsonEdgeODE
+
+#print axioms RH.WilsonEdgeODE.cu_zero
+#print axioms RH.WilsonEdgeODE.cu_one
+#print axioms RH.WilsonEdgeODE.cu_succ_succ
+#print axioms RH.WilsonEdgeODE.cv_zero
+#print axioms RH.WilsonEdgeODE.cv_one
+#print axioms RH.WilsonEdgeODE.cv_succ_succ
+#print axioms RH.WilsonEdgeODE.hasDerivAt_cu
+#print axioms RH.WilsonEdgeODE.cu_cosh
+#print axioms RH.WilsonEdgeODE.cu_ge_one
+#print axioms RH.WilsonEdgeODE.cu_K
+#print axioms RH.WilsonEdgeODE.cv_J
+#print axioms RH.WilsonEdgeODE.cv_V
+#print axioms RH.WilsonEdgeODE.cu_L
+#print axioms RH.WilsonEdgeODE.cu_Q
+#print axioms RH.WilsonEdgeODE.cu_U
+#print axioms RH.WilsonEdgeODE.one_lt_cX
+#print axioms RH.WilsonEdgeODE.mR_eq_inv_cX
+#print axioms RH.WilsonEdgeODE.pX_nonneg
+#print axioms RH.WilsonEdgeODE.hasDerivAt_cX
+#print axioms RH.WilsonEdgeODE.cu_cX_pos
+#print axioms RH.WilsonEdgeODE.hasDerivAt_hX
+#print axioms RH.WilsonEdgeODE.hasDerivAt_phiX
+#print axioms RH.WilsonEdgeODE.gX_nonneg
+#print axioms RH.WilsonEdgeODE.continuous_bJ
+#print axioms RH.WilsonEdgeODE.hX_pos
+#print axioms RH.WilsonEdgeODE.hX_le
+#print axioms RH.WilsonEdgeODE.tendsto_phiX
+#print axioms RH.WilsonEdgeODE.pos_of_deriv_pos
+#print axioms RH.WilsonEdgeODE.phiX_two_pos
+#print axioms RH.WilsonEdgeODE.phiX_pos
+#print axioms RH.WilsonEdgeODE.wilson_lt_hX
+#print axioms RH.WilsonEdgeODE.wilsonBelowEdgeFromThree
+#print axioms RH.WilsonEdgeODE.wilsonBelowEdge
+#print axioms RH.WilsonEdgeODE.wilson_sandwich
+#print axioms RH.WilsonEdgeODE.wilson_lt_edge_couplingStar
