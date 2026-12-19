@@ -70,8 +70,13 @@ copied here.
   - **The Archimedean place** (`gammaR_conj`, `gammaInf_phase`, `hy_infinity`, `selberg_infinity`, `holo_infinity`,
     `adelic_phase`, `delta_adelic`). Their factor at ∞ (eq. 17) splits into the chiralities `Γ_ℝ(s + 1 ± iε)`, and
     conjugation swaps them on `Re s = ½`. So `Γ_∞` is a pure phase there exactly when `ε` is real, which is Selberg's
-    bound at ∞. The glue now covers ∞ together with any finite set of places. The infinite product over all places is
-    not in it.
+    bound at ∞. The glue now covers ∞ together with any finite set of places.
+  - **All places** (`RH.GlueAll`). Their eq. 120 is not an absolutely convergent product.
+    - On the half line, every partial product over `∞` and the primes up to `N` is a phase, and its limit points lie on
+      the unit circle.
+    - For `Re s > 1`, the Euler product over all primes converges, and conjugation swaps the chiralities at every place
+      at once.
+    - The functional equation across the half line (analytic continuation) is cited, not proved.
 
 ## Proved, cited, identified
 

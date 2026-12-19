@@ -19,6 +19,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Glue
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
+import Vendor.Whole.Dec18.TurokCmHartnollMp.GlueAll
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -363,3 +364,14 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 #print axioms RH.Glue.adelic_phase
 #print axioms RH.Glue.delta_adelic
 #print axioms RH.Glue.glue_adelic
+#print axioms RH.GlueAll.partialGlue_phase
+#print axioms RH.GlueAll.limit_phase
+#print axioms RH.GlueAll.cluster_phase
+#print axioms RH.GlueAll.tprod_phase
+#print axioms RH.GlueAll.all_places_phase
+#print axioms RH.GlueAll.summable_prime_cpow
+#print axioms RH.GlueAll.euler_multipliable
+#print axioms RH.GlueAll.conj_factor
+#print axioms RH.GlueAll.euler_chirality
+#print axioms RH.GlueAll.global_time_reversal
+#print axioms RH.GlueAll.glue_all

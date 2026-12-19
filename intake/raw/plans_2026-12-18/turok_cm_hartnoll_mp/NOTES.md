@@ -271,6 +271,19 @@ all) cover the place at ∞.
 - `adelic_phase`, `delta_adelic`: ∞ glued with any finite set of places is a pure phase on the half line. `Δ` is glued
   at `2, 3, 5, 7, 11` and ∞.
 
+**All places** (Tom: "build the infinite product over all places"). Hartnoll–Yang's `∏_ν Γ_ν` (eq. 120) is not an
+absolutely convergent product: `Γ_p` mixes `p^{−s}` with `p^{s−1}`, and no `s` makes both summable. `GlueAll`
+(`RH.GlueAll`, 11 theorems) builds the two products over all places that do exist.
+- `partialGlue_phase`, `limit_phase`, `cluster_phase`: on `Re s = ½`, every partial product `Γ_∞ ∏_{p ≤ N} Γ_p` is a
+  phase. So any limit is a phase, and some subsequence always converges to a point of the unit circle.
+- `tprod_phase`, `all_places_phase`: where the product over all primes converges (Mathlib's unconditional `HasProd`),
+  it and `Γ_∞` times it are phases.
+- `summable_prime_cpow`, `euler_multipliable`, `conj_factor`, `euler_chirality`, `global_time_reversal`: for
+  `Re s > 1`, the Euler product over all primes converges. Conjugation sends the `+` chirality at `s` to the `−`
+  chirality at `s̄` at every place and at ∞ at once.
+
+Not proved: the functional equation that carries `s` to `1 − s` across the half line (the analytic continuation).
+
 Details in `HARTNOLL_READING.md`.
 
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
