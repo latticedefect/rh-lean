@@ -3482,10 +3482,12 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.LegendreLambda
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHole
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHoleZ
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Holes
+import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Params
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RungHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Vesica
+import Vendor.Whole.Dec18.TurokCmHartnollMp.Weight24
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition

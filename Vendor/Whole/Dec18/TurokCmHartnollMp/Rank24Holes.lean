@@ -22,8 +22,8 @@ Each mode's trace is a sum of hole traces:
   exactly when `τ(p) = 0`;
 * the rest are sub-extremal pairs `(p^m, p^{22−m})` and one extremal centre `2p¹¹`.
 
-At `p = 2` every cusp hole and the `Sym²` hole are over-extremal. The other 17 eigen-systems involve the weight-24 forms
-and Siegel forms, which are not in the tree.
+At `p = 2` every cusp hole and the `Sym²` hole are over-extremal. The other 17 eigen-systems are built from the same five
+cusp forms, `Sym² Δ₁₁` and four Siegel forms of genus 2 (`RH.Rank24Params`).
 -/
 
 namespace RH.Rank24Holes

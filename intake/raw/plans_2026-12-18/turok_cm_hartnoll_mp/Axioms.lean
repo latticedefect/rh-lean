@@ -13,6 +13,8 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.GlobalHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Holes
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHoleZ
+import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Params
+import Vendor.Whole.Dec18.TurokCmHartnollMp.Weight24
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -236,3 +238,42 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHoleZ
 #print axioms RH.ModularHoleZ.fixed_point_pos
 #print axioms RH.ModularHoleZ.elliptic_fixed_corner
 #print axioms RH.ModularHoleZ.every_element_is_a_hole
+#print axioms RH.Rank24Params.blk_holes
+#print axioms RH.Rank24Params.triv_holes
+#print axioms RH.Rank24Params.psi_modes
+#print axioms RH.Rank24Params.forms_at_two
+#print axioms RH.Rank24Params.psi_two
+#print axioms RH.Rank24Params.psi_eigen
+#print axioms RH.Rank24Params.charpoly_params
+#print axioms RH.Rank24Params.siegel_split
+#print axioms RH.Rank24Params.pair_over_iff
+#print axioms RH.Rank24Params.twist_iff
+#print axioms RH.Rank24Params.siegelOver_of
+#print axioms RH.Rank24Params.siegel_holes_two
+#print axioms RH.Rank24Params.rank24_params
+#print axioms RH.Weight24.E4_coeff
+#print axioms RH.Weight24.E6_coeff
+#print axioms RH.Weight24.E4_coeffs
+#print axioms RH.Weight24.E6_coeffs
+#print axioms RH.Weight24.mul_coeffs
+#print axioms RH.Weight24.E4sq_coeffs
+#print axioms RH.Weight24.E4cube_coeffs
+#print axioms RH.Weight24.E6sq_coeffs
+#print axioms RH.Weight24.ofMulDiscriminant_coeffs
+#print axioms RH.Weight24.g1_coeffs
+#print axioms RH.Weight24.g2_coeffs
+#print axioms RH.Weight24.eq_of_coeff_one_two
+#print axioms RH.Weight24.qExpansion_comb
+#print axioms RH.Weight24.comb_coeffs
+#print axioms RH.Weight24.eq_comb
+#print axioms RH.Weight24.coeff_four
+#print axioms RH.Weight24.sqrt144169_sq
+#print axioms RH.Weight24.aPlus_aMinus
+#print axioms RH.Weight24.quad_factor
+#print axioms RH.Weight24.hecke_two_iff
+#print axioms RH.Weight24.eigen_exists
+#print axioms RH.Weight24.eigen_unique
+#print axioms RH.Weight24.not_square
+#print axioms RH.Weight24.no_rational_root
+#print axioms RH.Weight24.holes_two
+#print axioms RH.Weight24.weight24
