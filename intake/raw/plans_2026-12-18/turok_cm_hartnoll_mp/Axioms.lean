@@ -7,6 +7,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
+import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHole
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -145,3 +146,17 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
 #print axioms RH.SupersingularJ.frob_pow
 #print axioms RH.SupersingularJ.rational_cells
 #print axioms RH.SupersingularJ.frobenius_seam
+#print axioms RH.ModularHole.cayley_hamilton
+#print axioms RH.ModularHole.charpoly_hole
+#print axioms RH.ModularHole.eigen_iff_horizon
+#print axioms RH.ModularHole.elliptic_iff
+#print axioms RH.ModularHole.parabolic_iff
+#print axioms RH.ModularHole.hyperbolic_iff
+#print axioms RH.ModularHole.fixed_point_attractor
+#print axioms RH.ModularHole.S_hole
+#print axioms RH.ModularHole.ST_hole
+#print axioms RH.ModularHole.T_hole
+#print axioms RH.ModularHole.golden_horizons_gen
+#print axioms RH.ModularHole.golden_hole
+#print axioms RH.ModularHole.integral_elliptic
+#print axioms RH.ModularHole.modular_hole
