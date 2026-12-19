@@ -243,6 +243,7 @@ AREA_OF_PREFIX = {
     'RH.GlobalHoles': 10,
     'RH.LadderHoles': 10,
     'RH.Rank24Holes': 5,
+    'RH.ModularHoleZ': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,
