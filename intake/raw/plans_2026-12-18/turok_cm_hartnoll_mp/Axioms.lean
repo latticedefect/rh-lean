@@ -16,6 +16,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHoleZ
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Params
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Weight24
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
+import Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -295,3 +296,20 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
 #print axioms RH.SpinHalf.swap_eq_conj_iff
 #print axioms RH.SpinHalf.turok_swap_conj
 #print axioms RH.SpinHalf.time_half
+#print axioms RH.SelbergHalf.ladder_axes
+#print axioms RH.SelbergHalf.lap_horizons
+#print axioms RH.SelbergHalf.lap_re
+#print axioms RH.SelbergHalf.lap_im
+#print axioms RH.SelbergHalf.lap_real_iff
+#print axioms RH.SelbergHalf.selberg_iff
+#print axioms RH.SelbergHalf.exceptional_iff
+#print axioms RH.SelbergHalf.lap_hole_iff
+#print axioms RH.SelbergHalf.sheet_time_iff
+#print axioms RH.SelbergHalf.sheet_decay
+#print axioms RH.SelbergHalf.hilbertPolya_half
+#print axioms RH.SelbergHalf.chirality_swap
+#print axioms RH.SelbergHalf.gammaP_phase
+#print axioms RH.SelbergHalf.casimir_eq_lap
+#print axioms RH.SelbergHalf.rh_iff_selberg_zeros
+#print axioms RH.SelbergHalf.zeros_time_reversal
+#print axioms RH.SelbergHalf.selberg_half

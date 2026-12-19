@@ -239,6 +239,17 @@ So on the spin axis the swap changes only the sign of `Im s` (aligned with time 
 Off the axis, the sub-extremal case, it moves `Re s` to its mirror image across the axis. Identified, not proved: that
 the sign of `Im s` is the physical arrow of time.
 
+**Selberg, the glue and Hilbert–Pólya** (Tom: "find a way to the esler selgberg which may be fales and need our trick to
+glue it and then boom hilbert polya"). Hartnoll–Yang's universe near the singularity is Selberg's setting: their
+Wheeler–DeWitt equation is the Laplacian on half the modular domain. `SelbergHalf` (`RH.SelbergHalf`, 17 theorems) and
+the reading `HARTNOLL_READING.md` join it to the holes:
+- the eigenvalue `s(D − 1 − s)` is the hole of mass `spinAxis D`;
+- Selberg's bound is over-extremality, and an exceptional eigenvalue is a sub-extremal hole;
+- the two sheets are time reverses exactly on the spin axis;
+- Hilbert–Pólya plus Selberg's bound puts `s` on the axis;
+- each place is a pure phase on the half line;
+- RH is Selberg's bound at the zeros of `ζ`.
+
 Not done:
 - The parameters at odd `p`. The tree has no `λᵢ(p)` for odd `p` as Lean data. Table C.3 has `τ_{j,k}(p)` for
   `p ≤ 113`, and Table C.4 has `τ_{j,k}(p²)` for `p ≤ 29`; neither was entered.
