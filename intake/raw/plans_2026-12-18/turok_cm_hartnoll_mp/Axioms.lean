@@ -12,6 +12,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.RungHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlobalHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Holes
+import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHoleZ
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -218,3 +219,20 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Holes
 #print axioms RH.Rank24Holes.cusp_holes_two
 #print axioms RH.Rank24Holes.sym2_hole_two
 #print axioms RH.Rank24Holes.rank24_holes
+#print axioms RH.ModularHoleZ.det_entries
+#print axioms RH.ModularHoleZ.realMat_det
+#print axioms RH.ModularHoleZ.realMat_trace
+#print axioms RH.ModularHoleZ.hole
+#print axioms RH.ModularHoleZ.sq_lt_four_iff
+#print axioms RH.ModularHoleZ.sq_eq_four_iff
+#print axioms RH.ModularHoleZ.four_lt_sq_iff
+#print axioms RH.ModularHoleZ.over_iff
+#print axioms RH.ModularHoleZ.ext_iff
+#print axioms RH.ModularHoleZ.sub_iff
+#print axioms RH.ModularHoleZ.cayley
+#print axioms RH.ModularHoleZ.over_finite_order
+#print axioms RH.ModularHoleZ.ext_unipotent
+#print axioms RH.ModularHoleZ.c_ne_zero
+#print axioms RH.ModularHoleZ.fixed_point_pos
+#print axioms RH.ModularHoleZ.elliptic_fixed_corner
+#print axioms RH.ModularHoleZ.every_element_is_a_hole

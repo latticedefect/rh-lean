@@ -164,6 +164,18 @@ forms, which are not in the tree. The modes at odd `p` are eigenvalues of the ge
 and Chenevier–Lannes' parameters (cited). The Galois representations of the weight-16 to 22 forms are
 Deligne's (cited); there is no node for them in the tree.
 
+**All of `SL₂(ℤ)`** (Tom: "prove the modular element is a hole for all of SL2 Z"). `ModularHoleZ`
+(`RH.ModularHoleZ`, 17 theorems) covers every `g : SL(2, ℤ)`:
+- `hole`: its characteristic polynomial is `4` times the horizon function of `M = tr/4`, `a = ½`.
+- `over_iff`, `ext_iff`, `sub_iff`: the hole is over-extremal iff `tr ∈ {0, ±1}`, extremal iff `tr = ±2`, and
+  sub-extremal iff `|tr| ≥ 3`.
+- `over_finite_order`: an over-extremal element has `g² = −1` or `g³ = ∓1`.
+- `ext_unipotent`: an extremal element has `(g ∓ 1)² = 0`.
+- `c_ne_zero`, `fixed_point_pos`: an elliptic element has `c ≠ 0`; for `c > 0` its fixed point in `ℍ` (Mathlib's
+  action) has eigenvalue `cz + d`, the CM attractor of `(tr, 1)`.
+- `elliptic_fixed_corner`: every elliptic element fixes a point of `ℍ` that `SL₂(ℤ)` carries to `i` or `ρ`.
+- `every_element_is_a_hole`: all of the above in one statement.
+
 **Finding.** Ch 4 (xii)'s "exactly 20 icosian units satisfy `z* = z̄`, the roots of `A₄`" is false in the tree's
 icosian coordinates: `galois_counts` proves 2 (only `±1`), and the Galois conjugation fixes 24 (the binary tetrahedral
 group). FKN's own embedding was not checked; the 20 may hold there. **Not provable here:** the Ollivier–Ricci surgery
