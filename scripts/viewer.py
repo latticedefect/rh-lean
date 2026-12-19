@@ -248,6 +248,7 @@ AREA_OF_PREFIX = {
     'RH.Weight24': 5,
     'RH.SpinHalf': 5,
     'RH.SelbergHalf': 5,
+    'RH.Glue': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,

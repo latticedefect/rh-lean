@@ -3476,6 +3476,7 @@ import Vendor.Whole.Dec18.SethWilsonNotes.WilsonLoops
 import Vendor.Whole.Dec18.TurokCmHartnollMp.BrandtCells
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlobalHoles
+import Vendor.Whole.Dec18.TurokCmHartnollMp.Glue
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.IcosianCorners
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderHoles

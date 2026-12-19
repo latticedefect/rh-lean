@@ -50,10 +50,23 @@ copied here.
     general congruence groups.
 - **Hilbert–Pólya is the reality of `λ`.** `λ` real is exactly "on the axis or real" (`lap_real_iff`). Self-adjointness
   gives reality; Selberg's bound removes the real case.
-- **The glue.** At each finite place the local swap is a pure phase on the half line (`gammaP_phase`). Hartnoll–Yang's
-  open problem is the global character that glues the places. In the record, the object that holds every place at once
-  is the glued genus (`RH.GluedGenus`, the shtuka role; `GlobalHolonomy`). That they are the same gluing is identified,
-  not proved.
+- **The glue** (Tom: "Build the glue"; `RH.Glue`, `Vendor/Whole/Dec18/TurokCmHartnollMp/Glue.lean`, 14 theorems,
+  standard axioms). Hartnoll–Yang's open problem is the global character that glues the places (eq. 117).
+  - **No character glues a cusp form** (`gl1_glue`). At `x = p` their local characters multiply to `p^{iε}e^{iθ_p}`.
+    Triviality on `ℚ^×` forces `e^{iθ_p} = p^{−iε}` and `cos θ_p = cos(ε log p)`, the Eisenstein trace that their
+    Dirichlet wall removes. So the glue is not GL₁.
+  - **The genus glues** (`eigen_unique`, `word_mulVec`, `word_perm`). A common eigenvector of a glued genus fixes its
+    eigenvalue at every prime. Every word in the gluing operators acts on it by the product of eigenvalues, in any
+    order. One vector carries every place: a character of the whole Hecke algebra.
+  - **Each place** (`satake`, `glued_chirality`, `glued_phase`). A tempered eigenvalue is a Satake phase `e^{iθ_p}`
+    with the two chiralities, and the glued `Γ` over any finite set of places is a pure phase on `Re s = ½`.
+  - **In the record** (`cusp16_glue`, `glue_reads_tau`, `delta_small`, `rank24_glue`):
+    - rank 16: under `CLSpectrum`, `(405, −286)` reads `τ(p)` at every prime, and glues `2, 3, 5, 7, 11` to a pure
+      phase;
+    - rank 24: under `NiemeierOdd`, each `eₖ` is one glued eigen-system with `ψₖ(2)` at 2.
+  - **Their own waveforms.** Hartnoll–Yang's are level-1 Maaß forms on `SL(2, ℤ)\ℍ`, not on a definite genus. For
+    them, the global object that glues the places is the waveform itself: a GL₂ automorphic form, not a GL₁ character.
+    The genus vector is the same glue on the definite side, proved here for the genus's eigen-systems.
 
 ## Proved, cited, identified
 
@@ -62,7 +75,7 @@ copied here.
   `zeros_time_reversal`).
 - **Identified, not proved:**
   - the sign of `Im s` as the physical arrow of time (Boyle–Turok's two sheets);
-  - Hartnoll–Yang's missing global character as the glued genus;
+  - that Hartnoll–Yang's waveform, rather than a character, is the global object their eq. 117 asks for (the GL₁ obstruction is proved; the GL₂ reading is standard automorphic theory, cited);
   - their WDW operator as a Hilbert–Pólya operator for `ζ` (Hartnoll–Yang realise the zeros of odd Maaß `L`-functions
     as zeros of the wavefunction, not as eigenvalues).
 

@@ -250,6 +250,16 @@ the reading `HARTNOLL_READING.md` join it to the holes:
 - each place is a pure phase on the half line;
 - RH is Selberg's bound at the zeros of `ζ`.
 
+**The glue** (Tom: "Build the glue"). `Glue` (`RH.Glue`, 14 theorems) proves the following.
+- No GL₁ character glues Hartnoll–Yang's places for a cusp form: it would force the Eisenstein trace at every prime.
+- A common eigenvector of a glued genus carries every place: it fixes the eigenvalue at every prime, and every word in
+  the gluing acts on it by the product.
+- Each tempered place is a Satake phase, and the glued `Γ` is a pure phase on the half line.
+- The rank-16 cusp vector reads `τ(p)` at every prime, and glues `2, 3, 5, 7, 11`.
+- Each rank-24 `eₖ` is one glued eigen-system.
+
+Details in `HARTNOLL_READING.md`.
+
 Not done:
 - The parameters at odd `p`. The tree has no `λᵢ(p)` for odd `p` as Lean data. Table C.3 has `τ_{j,k}(p)` for
   `p ≤ 113`, and Table C.4 has `τ_{j,k}(p²)` for `p ≤ 29`; neither was entered.

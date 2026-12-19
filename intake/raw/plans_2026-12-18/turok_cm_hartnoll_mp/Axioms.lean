@@ -17,6 +17,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Params
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Weight24
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf
+import Vendor.Whole.Dec18.TurokCmHartnollMp.Glue
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -313,3 +314,17 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf
 #print axioms RH.SelbergHalf.rh_iff_selberg_zeros
 #print axioms RH.SelbergHalf.zeros_time_reversal
 #print axioms RH.SelbergHalf.selberg_half
+#print axioms RH.Glue.gl1_glue
+#print axioms RH.Glue.eigen_unique
+#print axioms RH.Glue.word_mulVec
+#print axioms RH.Glue.word_perm
+#print axioms RH.Glue.split_cos
+#print axioms RH.Glue.satake
+#print axioms RH.Glue.glued_chirality
+#print axioms RH.Glue.glued_phase
+#print axioms RH.Glue.cusp16_glue
+#print axioms RH.Glue.glue_reads_tau
+#print axioms RH.Glue.delta_glued_phase
+#print axioms RH.Glue.delta_small
+#print axioms RH.Glue.rank24_glue
+#print axioms RH.Glue.glue
