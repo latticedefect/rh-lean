@@ -11,6 +11,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHole
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RungHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlobalHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderHoles
+import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Holes
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -200,3 +201,20 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderHoles
 #print axioms RH.LadderHoles.tau_small
 #print axioms RH.LadderHoles.tau_holes_small
 #print axioms RH.LadderHoles.ladder_holes
+#print axioms RH.Rank24Holes.sq_ne_four_pow_odd
+#print axioms RH.Rank24Holes.cusp_hole_iff
+#print axioms RH.Rank24Holes.sym2_hole_iff
+#print axioms RH.Rank24Holes.sym2_hole_extremal_iff
+#print axioms RH.Rank24Holes.sym2_tau_extremal_iff
+#print axioms RH.Rank24Holes.deltaMode_holes
+#print axioms RH.Rank24Holes.sym2Mode_holes
+#print axioms RH.Rank24Holes.ikeda8_holes
+#print axioms RH.Rank24Holes.ikeda6_holes
+#print axioms RH.Rank24Holes.ikeda4_holes
+#print axioms RH.Rank24Holes.ikeda2_holes
+#print axioms RH.Rank24Holes.modes_at_two
+#print axioms RH.Rank24Holes.modes_in_spectrum
+#print axioms RH.Rank24Holes.ramanujan_at_two
+#print axioms RH.Rank24Holes.cusp_holes_two
+#print axioms RH.Rank24Holes.sym2_hole_two
+#print axioms RH.Rank24Holes.rank24_holes

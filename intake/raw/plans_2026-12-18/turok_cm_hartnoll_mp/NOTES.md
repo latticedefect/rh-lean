@@ -144,6 +144,26 @@ rank 16" here was wrong, said without checking the tree). `LadderHoles` (`RH.Lad
 Rank 24's holonomy beyond the photon is `RH.ShtukaThree.globalHolonomy_iff`. It holds iff each of the 24 eigen-systems
 has a Galois representation; this module covers only the photon there.
 
+**Rank 24 beyond the photon** (Tom: "prove the rank 24 holes beyond the photon"). `Rank24Holes`
+(`RH.Rank24Holes`, 17 theorems) covers the six non-photon eigen-systems that the tree has as explicit modes
+(`RH.Rank24Ladder`):
+- `deltaMode_holes`, `sym2Mode_holes`, `ikeda8/6/4/2_holes`: each mode's trace is a sum of hole traces. The modes
+  are `Δ₁₁[12]`, `Sym² Δ₁₁ ⊕ [21]`, and those of the cusp forms of weight 16, 18, 20, 22.
+- `cusp_hole_iff`, `sq_ne_four_pow_odd`: a cusp hole `a·pⁱ` at `q = p^{w−1+2i}` is over-extremal iff
+  `a² ≤ 4p^{w−1}` (Ramanujan for that form), and never extremal.
+- `sym2_hole_iff`, `sym2_tau_extremal_iff`: the `Sym²` hole is over-extremal iff `0 < τ(p)² < 4p¹¹`, and
+  extremal exactly when `τ(p) = 0`.
+- `modes_at_two`, `modes_in_spectrum`: at `p = 2` the six traces are eigenvalues of the genus's 2-neighbour
+  matrix, at slots 23, 1, 12, 10, 4, 2.
+- `ramanujan_at_two`, `cusp_holes_two`, `sym2_hole_two`: at `p = 2` every cusp hole and the `Sym²` hole are
+  over-extremal.
+- `rank24_holes`: all of the above in one statement.
+
+Not done: the other 17 eigen-systems. They involve the weight-24 forms (Hecke field `ℚ(√144169)`) and Siegel
+forms, which are not in the tree. The modes at odd `p` are eigenvalues of the genus only under `NiemeierOdd`
+and Chenevier–Lannes' parameters (cited). The Galois representations of the weight-16 to 22 forms are
+Deligne's (cited); there is no node for them in the tree.
+
 **Finding.** Ch 4 (xii)'s "exactly 20 icosian units satisfy `z* = z̄`, the roots of `A₄`" is false in the tree's
 icosian coordinates: `galois_counts` proves 2 (only `±1`), and the Galois conjugation fixes 24 (the binary tetrahedral
 group). FKN's own embedding was not checked; the 20 may hold there. **Not provable here:** the Ollivier–Ricci surgery
