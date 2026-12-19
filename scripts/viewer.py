@@ -236,6 +236,8 @@ AREA_OF_PREFIX = {
     'RH.LegendreLambda': 8,
     'RH.CornerSeam': 10,
     'RH.LadderSeam': 10,
+    'RH.SheetSwap': 10,
+    'RH.SupersingularJ': 4,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,

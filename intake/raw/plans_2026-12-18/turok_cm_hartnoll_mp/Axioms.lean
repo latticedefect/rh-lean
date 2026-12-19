@@ -5,6 +5,8 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.IcosianCorners
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LegendreLambda
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderSeam
+import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
+import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -109,3 +111,37 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderSeam
 #print axioms RH.LadderSeam.ladder_census
 #print axioms RH.LadderSeam.unit_hole
 #print axioms RH.LadderSeam.ladder_seam
+#print axioms RH.SheetSwap.turokX_inv
+#print axioms RH.SheetSwap.turok_hecke
+#print axioms RH.SheetSwap.turokX_ratio
+#print axioms RH.SheetSwap.turning_vieta
+#print axioms RH.SheetSwap.turok_eq6
+#print axioms RH.SheetSwap.duality
+#print axioms RH.SheetSwap.sheet_quotient_isogenous
+#print axioms RH.SheetSwap.curves_isogenous
+#print axioms RH.SheetSwap.corner_isogenies
+#print axioms RH.SheetSwap.turning_kerr
+#print axioms RH.SheetSwap.scale_eqs
+#print axioms RH.SheetSwap.close_to_flat_iff
+#print axioms RH.SheetSwap.einstein_static_iff
+#print axioms RH.SheetSwap.far_from_flat_iff
+#print axioms RH.SheetSwap.frob_commutes_mat
+#print axioms RH.SheetSwap.frob_commutes
+#print axioms RH.SheetSwap.frob_involution
+#print axioms RH.SheetSwap.gold_odd
+#print axioms RH.SheetSwap.odd_iff_golden
+#print axioms RH.SheetSwap.frob_fixes_cm
+#print axioms RH.SheetSwap.sheet_swap_seam
+#print axioms RH.SupersingularJ.jss_injective
+#print axioms RH.SupersingularJ.jss_cm
+#print axioms RH.SupersingularJ.vieta
+#print axioms RH.SupersingularJ.phi2_cubic
+#print axioms RH.SupersingularJ.phi2_splits
+#print axioms RH.SupersingularJ.rt_mem
+#print axioms RH.SupersingularJ.brandt_eq_T2_mat
+#print axioms RH.SupersingularJ.brandt_eq_T2
+#print axioms RH.SupersingularJ.phi2_root_iff
+#print axioms RH.SupersingularJ.closed
+#print axioms RH.SupersingularJ.frob_pow
+#print axioms RH.SupersingularJ.rational_cells
+#print axioms RH.SupersingularJ.frobenius_seam
