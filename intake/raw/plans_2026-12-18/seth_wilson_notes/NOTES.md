@@ -58,4 +58,21 @@ Not done:
 - The conjugation average is the definition of composition here. That it is the angle law of `x·u y u⁻¹` (Archimedes
   on S²) and that a planar 2D Wilson loop in axial gauge is such a product (his `Toy2D` with a concrete SU(2) Haar
   measure) are not proved.
-- `RH.IharaKM`'s Wilson loops on the Brandt graph are not joined.
+
+**The Brandt-graph join** (Tom, 2026-12-19: "Brandt-graph join"): `Vendor/Whole/Dec18/SethWilsonNotes/BrandtLoops.lean`,
+`RH.BrandtLoops`, 23 theorems and 1 definition, on `RH.GapSurvival` (`heckeMat`, `heckeSeq`) and `RH.EsTower` (167).
+
+- **The Hecke operators are Wilson-loop characters.** `heckeMat q T k` is `T_{q^k}`. Its recursion is the Chebyshev
+  recursion scaled by `√q`, so on a Satake eigenvector (`λ = 2√q cos θ`) it acts by `q^{k/2} U_k(cos θ)`, the spin-`k/2`
+  character. It acts on the vacuum by `q^{k/2} B_k(η)` and at the edge by `q^{k/2}(k+1)`.
+- **Cusp modes against the 2D Wilson loops.** Every Ramanujan cusp mode is suppressed against the vacuum by at least
+  `H_k`, since `|U_k| ≤ k+1`. That is strictly below the 2D Wilson fundamental area law `W₁(β*)ᵏ`, and the spin-`k/2`
+  Wilson loop `W_k(β*)` is strictly below the edge.
+- **Ihara's cycle weights, per mode.** `(1−αu)(1−βu)` has weight `p_m = αᵐ + βᵐ = a_m − q a_{m−2}`: `qᵐ + 1` on the
+  vacuum and `2q^{m/2} cos mθ` on a Satake mode. So every cusp weight is at most `sech(mη) ≤ W₁(β*)ᵐ` of the vacuum's.
+- **At 167.** Every cusp eigenvector of `B₂(167)` obeys both bounds, by `L167_ramanujan_abs_vendored`. The vacuum rows of
+  `T_{2^k}` sum to `a_k(3)`.
+
+Not done: `RH.IharaKM.trace_W_pow` (the sum of Wilson loops over closed reduced paths) on the Brandt multigraph itself.
+`B₂(167)` carries Eichler weights and is never an `IharaKM.Graph`, so the join is made per mode through Ihara–Bass's
+factor, not through the graph's own `W`.

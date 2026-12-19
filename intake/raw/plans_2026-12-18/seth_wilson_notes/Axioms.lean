@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonEdgeODE
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonLoops
+import Vendor.Whole.Dec18.SethWilsonNotes.BrandtLoops
 
 #print axioms RH.WilsonEdgeODE.cu_zero
 #print axioms RH.WilsonEdgeODE.cu_one
@@ -55,3 +56,26 @@ import Vendor.Whole.Dec18.SethWilsonNotes.WilsonLoops
 #print axioms RH.WilsonLoops.hecke_area_law
 #print axioms RH.WilsonLoops.hecke_fundamental_loop
 #print axioms RH.WilsonLoops.hecke_adjoint_area_law
+#print axioms RH.BrandtLoops.heckeSeq_satake
+#print axioms RH.BrandtLoops.heckeMat_mulVec_eigen
+#print axioms RH.BrandtLoops.two_sqrt_mul_cosh
+#print axioms RH.BrandtLoops.heckeSeq_vacuum
+#print axioms RH.BrandtLoops.heckeSeq_vacuum_pos
+#print axioms RH.BrandtLoops.heckeSeq_edge
+#print axioms RH.BrandtLoops.abs_cu_le
+#print axioms RH.BrandtLoops.abs_heckeSeq_le
+#print axioms RH.BrandtLoops.cusp_over_vacuum
+#print axioms RH.BrandtLoops.edge_over_vacuum
+#print axioms RH.BrandtLoops.cusp_below_wilson
+#print axioms RH.BrandtLoops.wilson_below_edge_brandt
+#print axioms RH.BrandtLoops.ihara_factor
+#print axioms RH.BrandtLoops.ihPow_roots
+#print axioms RH.BrandtLoops.ihPow_eq_hecke
+#print axioms RH.BrandtLoops.ihPow_vacuum
+#print axioms RH.BrandtLoops.ihPow_cos
+#print axioms RH.BrandtLoops.abs_ihPow_le
+#print axioms RH.BrandtLoops.cosh_pow_le
+#print axioms RH.BrandtLoops.ihara_cusp_le_wilson
+#print axioms RH.BrandtLoops.brandt167_vacuum
+#print axioms RH.BrandtLoops.brandt167_cusp
+#print axioms RH.BrandtLoops.brandt167_ihara
