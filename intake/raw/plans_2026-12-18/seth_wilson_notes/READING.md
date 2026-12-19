@@ -245,6 +245,66 @@ What is worth using:
    Its open problem is the mass gap; none of it closes or feeds one of our open statements. Only the catalogue headings
    were read.
 
+## What it does for our Yang–Mills work
+
+Tom, 2026-12-18: "what does it do for us with our YM work". Our YM work has two parts:
+
+- the gauge modules here: `RH.ClassGaugeBridge`, `RH.HeckeAngleLaw`, `RH.HeckeGauge`, `RH.GapSurvival`,
+  `RH.WilsonHecke`, `RH.WilsonBessel`, and `RH.YMDictionary.finite_massGap` on Brandt towers;
+- Tom's `latticedefect/ym_gap` (head `8fa5111551`, 2026-11-28), which reduces OpenAI's `JointExistenceWithGap` to
+  named hypotheses (its `dag/ROUTES.md`, generated 2026-11-27).
+
+**The gauge modules here**
+
+1. **The bridge beyond spin ½.** Once `WilsonBelowEdge` is closed (his p. 2), the one-link Wilson law at the matched
+   coupling `β*(q)` decays strictly faster than the Ramanujan edge at every spin ≥ 1. It is no longer only equal at
+   spin ½ (`wilson_one_eq_edge`). Receipt `2026-12-14_hecke_angle_law` recorded "negative beyond spin ½"; that becomes
+   a theorem with a sign: gauge matter is heavier than edge matter at every higher spin.
+2. **The 2D strip gap.** `RH.HeckeGauge.strip_gap` proves the Hecke weight's strip gap `L log(3q)`, but the Wilson side
+   is a number only ("Wilson at β*(2): 0.157 per plaquette"). That number is `−log W₂(β*(2)) = −log 0.8547577 =
+   0.1569`. Seth's `Toy2D/Gap.lean` proves the 2D Wilson strip gap `−log ĉ₂` per plaquette as a theorem, and
+   `ĉ₂ = decayRatio 2`. With the chain `W₂ < H₂ < W₁²`, the gap at `β*(q)` is bounded below by
+   `−log H₂ = log((4 − r²)/(3r²))`, which is `log(7/6) = 0.1542` at `q = 2`.
+3. **The mass floor is a string tension.** `RH.HeckeGauge.log_cosh_le_mass` gives the class route with the Hecke link
+   law a mass `≥ log cosh η`. Seth's `Toy2D/CentreDecay.lean` proves that the 2D twisted torus's flux free energy
+   decays at `σ = −log ĉ₁`. Since `ĉ₁ = r1 = sech η` at `β*(q)`, this is `σ = log cosh η = log((q+1)/(2√q))`, which is
+   `0.0589` at `q = 2`. So our mass floor equals the 2D Wilson string tension at the matched coupling. Equivalently,
+   `σ = −log(1 − gap floor)` against `RH.GapSurvival.gap_floor_eq`.
+4. **The 4D staple norm `κ`.** `RH.ClassGaugeBridge` leaves open "the 4D link's staple norm `κ ∈ [0, 6]` is dynamical
+   and not computed". In his notes, the conditional law of a 4D link is our class law at field `β_W κ_e`, with
+   `κ_e = s_e = |H_e|` (Wilson-Screening p. 2, Angular-Obstruction p. 5). Two of his bounds bear on it:
+   - `6 − κ_e ≤ Σ_{p ∋ e}(1 − ϕ_p)`;
+   - at large `β` the spatial plaquette deficit per link is `O(min(R, h, β)^{−1/2})` (Weighted-Tail p. 5), uniformly
+     in pins and volume.
+
+   So `κ → 6` in mean as `β_W → ∞`, with a rate. This is a paper estimate and its constant is not explicit. With
+   `κ ≈ 6` the 4D link passes `β*(q)` at `β_W ≈ β*(q)/3` (4.33 at `q = 2`, as the bridge row records for six aligned
+   staples).
+
+**ym_gap**
+
+- **Nothing in the notes discharges a ym_gap hypothesis.** His Track A target (Coherent-Wilson p. 6:
+  `⟨f, (I − T*T) f⟩ ≥ δ‖f‖²`, `T` the conditional expectation onto the next slice) has the same shape as ym_gap's
+  `LatticeBlockContraction` / `ContractsAt` (one step contracts off the vacuum). But it is per lattice step on his
+  pinned slab, with `δ = 2 log(34/15)/(h − 3)`, not at a fixed physical time. Its large-`β` tail is open by his own
+  statement.
+- **What it does give ym_gap: four methods that cannot reach a contraction input at weak coupling.** This bears on
+  `ConstructedLatticeContraction`, `ConstructedBlockContraction` and the block-spin work of 2026-11-27.
+  - Single-link Dobrushin/Wasserstein contraction fails for `β ≥ 4/17` in any link metric, with `ρ → 18`
+    (Wilson-Dobrushin).
+  - Absolute-value two-copy screening fails at every scale (Wilson-Screening p. 6).
+  - A scale-by-scale pairwise contraction cannot start before `k₀ ≥ (1/5) log₂ β` (Angular-Obstruction).
+  - Finite four-partition-function certificates fail uniformly on pinned strips, with `δ_β ≥ cβ` (Mixed-Obstruction).
+  - ym_gap has no hypothesis of the single-link form, so none of its doors is refuted. A door that needs one of these
+    methods should not be built.
+- **Strong coupling.** His `|β| < π/16` volume-uniform bounds repeat what ym_gap already proves at small `β`
+  (`TimeClustering`, `LimitGap`, `SpectralGap`, `StrongArea`). Those are on no route, so this adds nothing toward
+  the terminal.
+- **Twists.** His `Twist/*` (a floor of `4/3` on the twisted action of every hard twist on the `1⁴` torus; a
+  counterexample to a "positivity lock" and its repair under 6D Bochner positivity) is on the same objects as ym_gap's
+  twist inputs (`SheetDoor.FamilyVortexTwistHalves`, `SectorRatio.FamilyTwistDefectGap`, `QuarterTwist`,
+  `SlabTwist`). Only the headers were read. Whether the lock counterexample hits any ym_gap statement: not checked.
+
 ## Not read, not done
 
 - Seth's "companion archive" and evidence files, which several notes cite: not seen.
