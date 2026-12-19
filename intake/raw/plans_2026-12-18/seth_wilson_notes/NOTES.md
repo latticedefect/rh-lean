@@ -97,3 +97,18 @@ same join is stated with no graph:
 The Ramanujan input at every prime level is `RH.FLTRamanujan.Levels.ramanujan_every_level`
 (`intake/raw/plans_2026-11-19/flt_ramanujan/`, intake build). It is not imported here: the theorems take
 `|λ| ≤ 2√q` as a hypothesis.
+
+**The 2D torus** (Tom, 2026-12-19: "2d is in"). ym_gap's `YMGap/TorusTwoD.lean` @ `8fa5111551` was fetched through the
+API, read end to end and moved unchanged to `Vendor/Whole/Dec18/SethWilsonNotes/TorusTwoD.lean`. It compiles at our pin
+with no edits. `Vendor/Whole/Dec18/SethWilsonNotes/WilsonTorus.lean`, `RH.WilsonTorus`, 14 theorems, runs it on the record's
+class laws:
+
+- **The Wilson torus.** Its weights are `a_j = W_j(β)`. The `Weights` axioms come from Seth's chain at every `β > 0`:
+  every positive coupling is matched at spin ½.
+- **Loops.** `Z(n+1)` is the sum over spins of the `(n+1)`-fold Wilson loops, and `k` compressions are the `4ᵏ`-fold
+  composition.
+- **Confinement.** The time defect is at most `2e^{−σ₁(L²−1)} s(1)`, which is `2 sech(η)^{L²−1} s(1)` at `β*(q)`.
+- **The Hecke torus.** The Hecke law gives an SO(3) torus at rate `log 3q`.
+
+Still cited, in ym_gap and here alike: the passage from the lattice measure to Migdal's expansion. The full write-up's
+§8 covers this (`paper/wilson_loops_2026-12-19.md`).

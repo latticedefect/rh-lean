@@ -1,18 +1,19 @@
 # The Wilson loop and the Hecke edge: from one link to the Ramanujan ladder (2026-12-19)
 
 *What was proved on 2026-12-18 and 2026-12-19, starting from Seth Schultz's note "The one-link Wilson ratio lies below the
-matched Hecke edge". This is a record, not a claim about the Riemann Hypothesis or about Yang–Mills. §10 names what is
+matched Hecke edge". This is a record, not a claim about the Riemann Hypothesis or about Yang–Mills. §11 names what is
 not proved.*
 
 Written on 2026-12-19 at `main` @ `b904cce7e` (Lean `v4.33.1`, Mathlib `0df444a`).
 
 **Where the axiom lines come from.** Every theorem quoted from the four new modules has its axiom line in
 `intake/raw/plans_2026-12-18/seth_wilson_notes/axioms.out`, printed by `Axioms.lean` in the same folder. **std** stands for
-the printed line `[propext, Classical.choice, Quot.sound]`, Lean's three standard axioms. All 89 theorems print std. A line
+the printed line `[propext, Classical.choice, Quot.sound]`, Lean's three standard axioms. All 130 theorems print std. A line
 with `sorryAx` would mean the theorem rests on an open statement; none does. The numbers in §5.5 are logarithms of
 values in receipt `compute/receipts/2026-12-14_hecke_angle_law/`, or closed forms.
 
-**The four new modules** are all in `Vendor/Whole/Dec18/SethWilsonNotes/`, and every one is std.
+**The modules** are all in `Vendor/Whole/Dec18/SethWilsonNotes/`, and every one is std. Five are new; `TorusTwoD.lean`
+is ym_gap's, moved into the tree unchanged.
 
 | module | namespace | theorems | what it does |
 |---|---|---|---|
@@ -20,6 +21,8 @@ values in receipt `compute/receipts/2026-12-14_hecke_angle_law/`, or closed form
 | `WilsonLoops.lean` | `RH.WilsonLoops` | 19 | Wilson loops of class laws: the area law and its tensions (§5) |
 | `BrandtLoops.lean` | `RH.BrandtLoops` | 23 | the Brandt graph's Hecke operators and Ihara cycles against the Wilson string (§6) |
 | `TensorLoops.lean` | `RH.TensorLoops` | 12 | the same on the tensor geometry: bands, scales, Kerr rungs (§7) |
+| `TorusTwoD.lean` | `YangMills.TorusTwoD` | 27 | ym_gap's 2D torus @ `8fa5111551`, unchanged (§8) |
+| `WilsonTorus.lean` | `RH.WilsonTorus` | 14 | the 2D torus carried by the Wilson law and the Hecke law (§8) |
 
 ---
 
@@ -47,6 +50,12 @@ values in receipt `compute/receipts/2026-12-14_hecke_angle_law/`, or closed form
     fundamental area law `W₁(β*)ᵏ`.
   - Ihara's cycle weight of a cusp mode at length `m` is at most `sech(mη) ≤ W₁(β*)ᵐ` of the vacuum's.
   - At level 167 this holds for every cusp eigenvector of `B₂(167)`.
+- **The 2D torus** (§8). ym_gap's two-dimensional SU(2) torus, `Z(A) = Σ_j a_j^A`, runs on the one-link Wilson law.
+  - Its weights are `a_j = W_j(β)`, and Seth's chain supplies their axioms at every positive coupling.
+  - Its partition function is the sum over spins of our planar Wilson loops, and each compression composes four
+    plaquettes.
+  - Its time defect falls as `e^{−σ₁(L² − 1)}`, which is `sech(η)^{L² − 1}` at the bridge.
+  - The Hecke law gives an SO(3) torus confined at `log 3q`.
 - **On the tensor geometry** (§7), with no graph:
   - a fundamental band sets the tension, `σ₁ = log cosh(logLength/2)`;
   - the tension is superadditive up the ladder `q, q², q³, …`;
@@ -202,7 +211,7 @@ apply `cos(u − v) − cos(u + v) = 2 sin u sin v`. When `sin α sin β = 0`, t
 For SU(2), the left side is `⟨χ_k(x u y u⁻¹)⟩_u`, with `x` of angle `α`, `y` of angle `β` and `u` Haar. The reason is
 Archimedes' theorem: `cos γ = cos α cos β − t sin α sin β` with `t` uniform on `[−1, 1]`. The formula is the classical
 `∫ χ(x u y u⁻¹) du = χ(x)χ(y)/dim`. In the Lean, the conjugation average `conjAvg` is the definition, and the link to
-Haar measure is not proved (§10).
+Haar measure is not proved (§11).
 
 ### 5.2 Class laws compose, and the ratio multiplies
 
@@ -214,7 +223,7 @@ conjugation average (`ClassLaw.conv`):
 The spin ratio `ratio L k = E_L[χ_k]/(k + 1)` is multiplicative, `ratio (L⋆M) k = ratio L k · ratio M k`
 (`ratio_conv`, `:180`). So the `(n + 1)`-fold composition has ratio `ratioⁿ⁺¹` (`ratio_pow`, `:214`). This is the area
 law. In 2D lattice gauge theory after axial gauge fixing, a planar Wilson loop is the ordered product of the independent
-plaquette variables it encloses. That step is physics input, not Lean (§10).
+plaquette variables it encloses. ym_gap's 2D torus takes the same step as its definition (§8, §11).
 
 ### 5.3 The Wilson law
 
@@ -350,7 +359,53 @@ rungs of `RH.OpenAIERH.Tensor`), with no graph.
 
 ---
 
-## 8. How the pieces fit
+## 8. Theorem E: the 2D torus
+
+**The model** (`YangMills.TorusTwoD`, ym_gap `YMGap/TorusTwoD.lean` @ `8fa5111551`). It was moved into the tree
+unchanged as `TorusTwoD.lean`; it compiles at our pin with no edits, and its 27 theorems are std. It is two-dimensional
+SU(2) lattice gauge theory on an `L × T` torus. The partition function is Migdal's character expansion
+`Z(A) = Σ_j a_j^A`, with weights `a₀ = 1`, `0 ≤ a_j ≤ q < 1` for `j ≥ 1`, and `Σ a_j < ∞` (`Weights`). ym_gap cites the
+expansion rather than proving it.
+
+On any such weights ym_gap proves:
+- `Z = 1 + s` and `s(A) ≤ q^{A−1} s(1)`;
+- the chessboard `Z(2A) ≤ Z(A)²`;
+- exact space–time exchange;
+- a vacuum term tending to `0`;
+- the time defect at the torus's own period, `P(L) ≤ 2 q^{L²−1} s(1)`, a rate in the area;
+- exact compression `a_j ↦ a_j⁴`, with `P` of the compressed torus at side `L` equal to `P` at side `2L`;
+- heat-kernel weights `e^{−(c/4)n(n+2)}`, whose rate is the first eigenvalue of the Laplacian on `S³`.
+
+**Theorem E** (`RH.WilsonTorus`, `WilsonTorus.lean`, 14 theorems).
+
+- **Every positive coupling is matched** (`matched`, `:63`): `W₁(β) = sech η` for some `η > 0`, since `cosh` is onto
+  `(1, ∞)` (`exists_cosh_eq`). So Seth's chain gives `W_j ≤ W₁ʲ` at every `β > 0` (`wilson_le_pow`, `:80`).
+- **The Wilson torus** (`wilsonWeights`, `:92`). The weights `a_j = W_j(β)`, `q = W₁(β)` satisfy `Weights`:
+  - `W₀ = 1`;
+  - `W_j > 0`;
+  - `W_{j+1} ≤ W₁ < 1`;
+  - summability, by comparison with `W₁ʲ`.
+
+  For the Wilson action these are exactly Migdal's weights, since `a_j = c_j/(d_j c₀)` is `⟨χ_j⟩/(j + 1)` under the
+  one-link law.
+- **The torus is a sum of Wilson loops** (`wilson_Z_eq_loops`, `:108`): `Z(n + 1) = Σ_j ratio_j` of the `(n + 1)`-fold
+  composition of §5.
+- **Compression is composition** (`wilson_compress_a`, `wilson_compressN_a`, `:114–127`). After `k` compressions the
+  weights are the ratios of the `4ᵏ`-fold composition. ym_gap's compression door in 2D is our area law.
+- **Confinement at the string tension** (`wilson_torus_P_le`, `:134`): `P(L) ≤ 2 e^{−σ₁(β)(L² − 1)} s(1)`. At the bridge
+  coupling (`wilson_torus_P_couplingStar`, `:146`) this is `2 sech(η)^{L² − 1} s(1)`. The rate per unit area is
+  `σ₁(β*(q)) = log cosh η`, the class route's mass floor of §3.
+- **The Hecke torus** (`heckeWeights`, `hecke_torus_P_le`, `hecke_Z_eq_loops`, `:163–216`). The Hecke angle law gives
+  weights `e^{−jη}/(j + 1)` at even `j` and `0` at odd `j`: an SO(3) torus with `q = 1/(3q)`. Its time defect falls at
+  `log 3q` per unit area, the rate of `RH.HeckeGauge.strip_gap`.
+
+**Reading (not in Lean).** The heat-kernel weights are Casimir weights, `n(n + 2)`. The Wilson weights at weak coupling
+expand as `1 − k(k + 2)η²/6` (§5.5), so to leading order the Wilson torus near the bridge is the heat-kernel torus with
+`c/4 = η²/6`. They differ from `η⁴` on, with the sign fixed by Theorem A.
+
+---
+
+## 9. How the pieces fit
 
     Seth's Wilson-Hecke note, p. 2 (ODE comparison)
         │  rebuilt on bJ, cu, cv, r1_strictMono, gW_pos
@@ -368,6 +423,11 @@ rungs of `RH.OpenAIERH.Tensor`), with no graph.
     RH.TensorLoops ── horizons GM/AM;  band tension;  superadditive up the ladder;
                       length-m cycle = one plaquette at β*(qᵐ);  OpenAI's regular scales
 
+    YangMills.TorusTwoD (ym_gap) ── Z(A) = Σ a_jᴬ;  P(L) ≤ 2 q^{L²−1} s(1);  compression a_j ↦ a_j⁴
+        ▲
+    RH.WilsonTorus ── a_j = W_j(β) (axioms from the chain);  Z = Σ Wilson loops;  compression = 4 plaquettes;
+                      P(L) ≤ 2 e^{−σ₁(L²−1)} s(1), sech(η)^{L²−1} at β*;  Hecke torus at log 3q
+
 The tree theorems used and not proved here:
 
 | theorem | location |
@@ -384,7 +444,7 @@ The tree theorems used and not proved here:
 
 ---
 
-## 9. Why it matters for the aim
+## 10. Why it matters for the aim
 
 Three ladders appear here: the SU(2) characters `χ_k`, the Hecke operators `T_{q^k}`, and Ihara's closed cycles.
 These modules put them on one scale. All three are governed by one rapidity `η = ½ log q` and one number
@@ -399,15 +459,17 @@ Hecke, Ihara and tensor objects, filed as joins in `dag/backlog.tsv`.
 
 ---
 
-## 10. What is not proved
+## 11. What is not proved
 
 1. **The conjugation average is a definition.** That `½∫₋₁¹ f(cos α cos β − t sin α sin β) dt` is the angle law of
    `x u y u⁻¹` for Haar `u` (Archimedes on the 2-sphere) is not in Lean. The tree has no Haar measure on SU(2) matrices.
-2. **The 2D lattice step.** That a planar Wilson loop of 2D SU(2) lattice gauge theory in axial gauge is the ordered
-   product of independent plaquette variables is not in Lean. Seth's branch states the 2D cylinder gap and twist decay
-   with a concrete SU(2) Haar measure (`YMCentre/Toy2D/Gap.lean`, `CentreDecay.lean`, a 37-module closure). Their
-   headers mark them pending review; only those headers were read here, and none of it was built. That closure is not
-   ported, and by the standing rule it would be rebuilt on our objects, not imported.
+2. **The 2D lattice step.** The 2D torus is in the tree (ym_gap's `TorusTwoD`, §8), and the Wilson and Hecke laws
+   carry it. What neither file proves is the passage from the lattice measure to Migdal's expansion. ym_gap cites it;
+   here the conjugation average is the definition. That passage is what makes a planar loop in axial gauge the
+   product of independent plaquettes. Seth's branch states the 2D cylinder gap and twist decay with a concrete SU(2)
+   Haar measure (`YMCentre/Toy2D/Gap.lean`, `CentreDecay.lean`, a 37-module closure). Their headers mark them pending
+   review; only those headers were read here, and none of it was built. That closure is the place the expansion could
+   be rebuilt on our objects.
 3. **The cycle expansion on the Brandt graph itself.** The Ihara join is made per mode, through the factor
    `1 − λu + qu²`. `RH.IharaKM.trace_W_pow_vendored` is not applied to the Brandt multigraph: `B₂(167)` carries Eichler
    weights and has never been made an `IharaKM.Graph`. Going from `extended_ihara_regular_vendored` to a product over
@@ -426,7 +488,7 @@ Hecke, Ihara and tensor objects, filed as joins in `dag/backlog.tsv`.
 
 ---
 
-## 11. Provenance
+## 12. Provenance
 
 - **Seth's notes.** Eight distinct PDFs of 15 December 2026 (a ninth file was a byte-identical duplicate). They are in
   `intake/raw/plans_2026-12-18/seth_wilson_notes/pdf/`. `READING.md` lists every numbered equation with its status, and
@@ -435,7 +497,7 @@ Hecke, Ihara and tensor objects, filed as joins in `dag/backlog.tsv`.
   - The other seven are his 4D SU(2) Yang–Mills programme. They give small-coupling bounds (`|β| < π/16`), obstructions
     to four proof methods at large `β`, and an open large-`β` tail.
 - **His repository.** `seth-schultz/lattice-collab` was read through the GitHub API, not cloned.
-  - `yang-mills` @ `a85548f47b` (15 Dec) is on our pin, and its 2D pieces are as in §10.2.
+  - `yang-mills` @ `a85548f47b` (15 Dec) is on our pin, and its 2D pieces are as in §11.2.
   - `seth-gh-2026-10-31` @ `52a8527966` (21 Nov, V320, "model world") has, by its own review, nothing about zeta or RH.
   - Files read are in `ym_branch_a85548f47b/`.
 - **Commits.**
@@ -443,6 +505,8 @@ Hecke, Ihara and tensor objects, filed as joins in `dag/backlog.tsv`.
   - `a44c8f3be`: `RH.WilsonLoops`.
   - `0208aa306`: `RH.BrandtLoops`.
   - `b904cce7e`: `RH.TensorLoops`.
+  - `18c989c74`: this write-up.
+  - The commit after it adds §8: ym_gap's `TorusTwoD` moved in and `RH.WilsonTorus`.
 - **Filed in.** `dag/STATE.md` (rows `plans_2026-12-18/seth_wilson_notes/`, `plans_2026-12-16/wilson_bessel/`,
   `plans_2026-12-16/wilson_hecke/`, `plans_2026-12-14/hecke_angle_law/`, `plans_2026-12-14/tensor_physics/`) and
   `dag/backlog.tsv` (one row per module).
@@ -508,3 +572,15 @@ Hecke, Ihara and tensor objects, filed as joins in `dag/backlog.tsv`.
 | 71, 76, 82 | `wilson_one_pow_scale`, `wilson_scale_le_pow`, `tension_scale_ge` | the ladder `qᵐ` |
 | 93 | `ihara_cusp_le_scale` | length-`m` cycle `≤` one plaquette at `β*(qᵐ)` |
 | 105–135 | `Scale.one_lt_m`, `one_lt_q`, `one_le_u`, `ihara_cusp_le_scale_wilson`, `tension_scale` | OpenAI's regular scales |
+
+**`RH.WilsonTorus`** (`WilsonTorus.lean`), on ym_gap's `YangMills.TorusTwoD` (`TorusTwoD.lean`, 27 theorems, unchanged)
+
+| line | theorem | statement |
+|---|---|---|
+| 49, 63 | `exists_cosh_eq`, `matched` | `cosh` onto `(1, ∞)`; every `β > 0` is matched at spin ½ |
+| 80 | `wilson_le_pow` | `W_j ≤ W₁ʲ` at every `β > 0` |
+| 92 | `wilsonWeights` | Migdal's weights `a_j = W_j(β)` (a definition) |
+| 108 | `wilson_Z_eq_loops` | `Z(n + 1) = Σ_j` ratio of the `(n + 1)`-fold composition |
+| 114, 127 | `wilson_compress_a`, `wilson_compressN_a` | `k` compressions are the `4ᵏ`-fold composition |
+| 134, 146 | `wilson_torus_P_le`, `wilson_torus_P_couplingStar` | `P(L) ≤ 2e^{−σ₁(L²−1)}s(1)`; `2 sech(η)^{L²−1}s(1)` at `β*` |
+| 163–216 | `heckeWeights`, `hecke_torus_P_le`, `hecke_Z_eq_loops` | the Hecke SO(3) torus, rate `log 3q` |

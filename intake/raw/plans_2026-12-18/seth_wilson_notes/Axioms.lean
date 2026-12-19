@@ -2,6 +2,8 @@ import Vendor.Whole.Dec18.SethWilsonNotes.WilsonEdgeODE
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonLoops
 import Vendor.Whole.Dec18.SethWilsonNotes.BrandtLoops
 import Vendor.Whole.Dec18.SethWilsonNotes.TensorLoops
+import Vendor.Whole.Dec18.SethWilsonNotes.TorusTwoD
+import Vendor.Whole.Dec18.SethWilsonNotes.WilsonTorus
 
 #print axioms RH.WilsonEdgeODE.cu_zero
 #print axioms RH.WilsonEdgeODE.cu_one
@@ -92,3 +94,44 @@ import Vendor.Whole.Dec18.SethWilsonNotes.TensorLoops
 #print axioms RH.TensorLoops.Scale.one_le_u
 #print axioms RH.TensorLoops.ihara_cusp_le_scale_wilson
 #print axioms RH.TensorLoops.tension_scale
+#print axioms YangMills.TorusTwoD.Weights.q_nonneg
+#print axioms YangMills.TorusTwoD.Weights.a_le_one
+#print axioms YangMills.TorusTwoD.Weights.summable_pow
+#print axioms YangMills.TorusTwoD.Weights.summable_succ_pow
+#print axioms YangMills.TorusTwoD.Weights.s_nonneg
+#print axioms YangMills.TorusTwoD.Weights.Z_eq
+#print axioms YangMills.TorusTwoD.Weights.one_le_Z
+#print axioms YangMills.TorusTwoD.Weights.Z_pos
+#print axioms YangMills.TorusTwoD.Weights.s_le
+#print axioms YangMills.TorusTwoD.Weights.s_two_mul_le
+#print axioms YangMills.TorusTwoD.Weights.chess
+#print axioms YangMills.TorusTwoD.Weights.swap
+#print axioms YangMills.TorusTwoD.Weights.vacuum_top
+#print axioms YangMills.TorusTwoD.Weights.log_Z_nonneg
+#print axioms YangMills.TorusTwoD.Weights.log_Z_le
+#print axioms YangMills.TorusTwoD.Weights.two_log_sub
+#print axioms YangMills.TorusTwoD.Weights.vac_nonneg
+#print axioms YangMills.TorusTwoD.Weights.vac_le
+#print axioms YangMills.TorusTwoD.Weights.vac_tendsto
+#print axioms YangMills.TorusTwoD.Weights.P_nonneg
+#print axioms YangMills.TorusTwoD.Weights.P_le
+#print axioms YangMills.TorusTwoD.Weights.P_rate
+#print axioms YangMills.TorusTwoD.Weights.Z_compress
+#print axioms YangMills.TorusTwoD.Weights.P_compress
+#print axioms YangMills.TorusTwoD.Weights.P_compressN
+#print axioms YangMills.TorusTwoD.Weights.q_compressN
+#print axioms YangMills.TorusTwoD.heat_P_le
+#print axioms RH.WilsonTorus.exists_cosh_eq
+#print axioms RH.WilsonTorus.matched
+#print axioms RH.WilsonTorus.couplingStar_pos
+#print axioms RH.WilsonTorus.decayRatio_zero_eq
+#print axioms RH.WilsonTorus.wilson_le_pow
+#print axioms RH.WilsonTorus.wilson_Z_eq_loops
+#print axioms RH.WilsonTorus.wilson_compress_a
+#print axioms RH.WilsonTorus.compressN_a
+#print axioms RH.WilsonTorus.wilson_compressN_a
+#print axioms RH.WilsonTorus.wilson_torus_P_le
+#print axioms RH.WilsonTorus.wilson_torus_P_couplingStar
+#print axioms RH.WilsonTorus.exp_neg_rapidity_mul
+#print axioms RH.WilsonTorus.hecke_torus_P_le
+#print axioms RH.WilsonTorus.hecke_Z_eq_loops
