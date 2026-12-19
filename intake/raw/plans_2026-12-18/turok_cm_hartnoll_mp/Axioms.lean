@@ -18,6 +18,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.Weight24
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Glue
+import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -328,3 +329,24 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.Glue
 #print axioms RH.Glue.delta_small
 #print axioms RH.Glue.rank24_glue
 #print axioms RH.Glue.glue
+#print axioms RH.CodeZeta.bin_eq_choose
+#print axioms RH.CodeZeta.series_inverse
+#print axioms RH.CodeZeta.hamming_duursma
+#print axioms RH.CodeZeta.hamming_functional
+#print axioms RH.CodeZeta.hamming_rh
+#print axioms RH.CodeZeta.hamming_hole
+#print axioms RH.CodeZeta.golay_duursma
+#print axioms RH.CodeZeta.pz_eq_list
+#print axioms RH.CodeZeta.golay_functional
+#print axioms RH.CodeZeta.pz_eq_q13
+#print axioms RH.CodeZeta.q13R_continuous
+#print axioms RH.CodeZeta.root_of_sign
+#print axioms RH.CodeZeta.five_traces
+#print axioms RH.CodeZeta.qPoly_eval
+#print axioms RH.CodeZeta.qPoly_monic
+#print axioms RH.CodeZeta.qPoly_natDegree
+#print axioms RH.CodeZeta.q13_factor
+#print axioms RH.CodeZeta.golay_factor
+#print axioms RH.CodeZeta.golay_rh
+#print axioms RH.CodeZeta.golay_holes
+#print axioms RH.CodeZeta.code_zeta

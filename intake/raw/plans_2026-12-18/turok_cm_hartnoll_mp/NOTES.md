@@ -260,6 +260,25 @@ the reading `HARTNOLL_READING.md` join it to the holes:
 
 Details in `HARTNOLL_READING.md`.
 
+**The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
+Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;
+the two are 2-neighbours, so the twist is the gluing at 2). Codes carry their own zeta (Duursma), with a functional
+equation from self-duality. `CodeZeta` (`RH.CodeZeta`, 21 theorems) proves the following.
+- `cf`, `duursma`, `series_inverse`: Duursma's defining relation in coefficient form. The `T^{n−d}` coefficient of
+  `P(T)/((1 − T)(1 − 2T))·(xT + y(1 − T))ⁿ` is `W − xⁿ`.
+- `hamming_duursma`, `golay_duursma`: Hamming `P = (1 + 2T + 2T²)/5` and Golay `P = (13 + 78T + ⋯ + 416T¹⁰)/12597`
+  satisfy it. The kernel checks this against the record's codeword counts (`hamA`, `golayA` count
+  `TwoSheets.qr7Words`, `golayWords`).
+- `hamming_functional`, `golay_functional`: `P(T) = 2^g T^{2g} P(1/(2T))`, `g = 1, 5`.
+- `hamming_rh`, `hamming_hole`: every zero has `‖T‖² = ½`. In `α = 1/T`, Hamming's zeta is the hole `α² + 2α + 2` at
+  `q = 2`, over-extremal, with horizons `−1 ± i`: the Gaussian prime over 2.
+- `five_traces`, `q13_factor`, `golay_factor`, `golay_rh`, `golay_holes`: `12597·P = 13 ∏ (1 − aᵢT + 2T²)` with five
+  real `aᵢ`, `aᵢ² < 8` (found by the intermediate value theorem in `(−2.8, 0.9)`). So every zero has `‖T‖² = ½` and
+  every hole is over-extremal at `q = 2`.
+
+Writing `T = 2^{−s}`, `‖T‖² = ½` is `Re s = ½`: both codes satisfy their Riemann hypothesis, with the same half as the
+forms.
+
 Not done:
 - The parameters at odd `p`. The tree has no `λᵢ(p)` for odd `p` as Lean data. Table C.3 has `τ_{j,k}(p)` for
   `p ≤ 113`, and Table C.4 has `τ_{j,k}(p²)` for `p ≤ 29`; neither was entered.
