@@ -258,6 +258,19 @@ the reading `HARTNOLL_READING.md` join it to the holes:
 - The rank-16 cusp vector reads `τ(p)` at every prime, and glues `2, 3, 5, 7, 11`.
 - Each rank-24 `eₖ` is one glued eigen-system.
 
+**The Archimedean place** (Tom: "build the Archimedean place into the glue"). Thirteen more theorems in `Glue` (27 in
+all) cover the place at ∞.
+- `gammaR`, `gammaR_conj`, `gammaInf_phase`: at ∞ the factor splits into two chiralities `Γ_ℝ(s + μ)`. Conjugation turns
+  the `μ` chirality at `s` into the `μ̄` chirality at `1 − s` on `Re s = ½`, so `Γ_∞ = Γ_ℝ(s + μ)/Γ_ℝ(1 − s + μ̄)` is a
+  pure phase there.
+- `hy_infinity`, `selberg_infinity`: Hartnoll–Yang's `μ = 1 ± iε` is such a pair exactly when `ε` is real. For
+  `Δ = ½ + iε` that is Selberg's bound `Δ(1 − Δ) > ¼`: temperedness at ∞ is Selberg. The chiralities at ∞ are
+  `e^{±iετ}`, the two time directions.
+- `holo_infinity`: a weight-`k` form's factor `Γ_ℂ(s + spinAxis k)` has the spin axis as its parameter and is always a
+  phase.
+- `adelic_phase`, `delta_adelic`: ∞ glued with any finite set of places is a pure phase on the half line. `Δ` is glued
+  at `2, 3, 5, 7, 11` and ∞.
+
 Details in `HARTNOLL_READING.md`.
 
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in

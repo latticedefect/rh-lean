@@ -200,7 +200,7 @@ AREA_OF_PREFIX = {
     'RH.GapSurvival': 4,
     'RH.PrimonAverage': 4,
     'RH.HorizonFreeEnergy': 4, 'RH.HeckeGauge': 4,
-    'RH.HorizonHecke': 4, 'RH.KerrCFT': 4, 'RH.DoubleCopy': 4, 'RH.FrobeniusCouplings': 4, 'RH.HeckeAngleLaw': 4, 'RH.WilsonHecke': 4, 'RH.WilsonBessel': 4, 'RH.WilsonEdgeODE': 4, 'RH.WilsonLoops': 4, 'RH.BrandtLoops': 4, 'RH.TensorLoops': 4, 'RH.Exchange167': 4, 'RH.FabricEntropy': 4, 'RH.HeckeLeeYang': 2,
+    'RH.HorizonHecke': 4, 'RH.KerrCFT': 4, 'RH.DoubleCopy': 4, 'RH.FrobeniusCouplings': 4, 'RH.HeckeAngleLaw': 4, 'RH.WilsonHecke': 4, 'RH.WilsonBessel': 4, 'RH.WilsonEdgeODE': 4, 'RH.WilsonLoops': 4, 'RH.BrandtLoops': 4, 'RH.TensorLoops': 4, 'RH.WilsonTorus': 4, 'RH.Exchange167': 4, 'RH.FabricEntropy': 4, 'RH.HeckeLeeYang': 2,
     'RH.GaussianShtuka': 9,
     'RH.GaussianLadder': 9,
     'RH.AbcEffective': 5, 'OAI.NumberTheory.ABC.Effective': 5,
@@ -266,7 +266,7 @@ AREA_OF_PREFIX = {
     'YM': 6,
     # newer ym_gap Lean (intake plans_2026-11-17/ym_gap_newer): class families and their Ramanujan certificates, the
     # supersingular curves at 23 and 167, the golden tree, the quaternion and E8 half-steps, the Hankel criterion, its door
-    'YangMills.HalfStepFamily': 4, 'YangMills.GoldenTree': 4, 'YangMills.Ramanujan167': 5, 'YangMills.Level23': 5,
+    'YangMills.HalfStepFamily': 4, 'YangMills.TorusTwoD': 4, 'YangMills.GoldenTree': 4, 'YangMills.Ramanujan167': 5, 'YangMills.Level23': 5,
     'YangMills.Flip167': 5, 'YangMills.Level167': 5, 'YangMills.HalfBlock': 9, 'YangMills.E8Block': 9,
     'BrandtBridge.HankelGap': 3, 'RH.YMGapNewer': 10,
     # special functions

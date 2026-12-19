@@ -67,6 +67,11 @@ copied here.
   - **Their own waveforms.** Hartnoll–Yang's are level-1 Maaß forms on `SL(2, ℤ)\ℍ`, not on a definite genus. For
     them, the global object that glues the places is the waveform itself: a GL₂ automorphic form, not a GL₁ character.
     The genus vector is the same glue on the definite side, proved here for the genus's eigen-systems.
+  - **The Archimedean place** (`gammaR_conj`, `gammaInf_phase`, `hy_infinity`, `selberg_infinity`, `holo_infinity`,
+    `adelic_phase`, `delta_adelic`). Their factor at ∞ (eq. 17) splits into the chiralities `Γ_ℝ(s + 1 ± iε)`, and
+    conjugation swaps them on `Re s = ½`. So `Γ_∞` is a pure phase there exactly when `ε` is real, which is Selberg's
+    bound at ∞. The glue now covers ∞ together with any finite set of places. The infinite product over all places is
+    not in it.
 
 ## Proved, cited, identified
 
