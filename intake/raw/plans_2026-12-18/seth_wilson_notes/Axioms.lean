@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonEdgeODE
+import Vendor.Whole.Dec18.SethWilsonNotes.WilsonLoops
 
 #print axioms RH.WilsonEdgeODE.cu_zero
 #print axioms RH.WilsonEdgeODE.cu_one
@@ -35,3 +36,22 @@ import Vendor.Whole.Dec18.SethWilsonNotes.WilsonEdgeODE
 #print axioms RH.WilsonEdgeODE.wilsonBelowEdge
 #print axioms RH.WilsonEdgeODE.wilson_sandwich
 #print axioms RH.WilsonEdgeODE.wilson_lt_edge_couplingStar
+#print axioms RH.WilsonLoops.su2Char_eq_cu
+#print axioms RH.WilsonLoops.cu_cos_mul_sin
+#print axioms RH.WilsonLoops.cu_neg
+#print axioms RH.WilsonLoops.cu_at_one
+#print axioms RH.WilsonLoops.continuous_cu
+#print axioms RH.WilsonLoops.conjAvg_const_mul
+#print axioms RH.WilsonLoops.conjAvg_arg_mem
+#print axioms RH.WilsonLoops.conjAvg_cu
+#print axioms RH.WilsonLoops.ClassLaw.ratio_conv
+#print axioms RH.WilsonLoops.ClassLaw.ratio_pow
+#print axioms RH.WilsonLoops.wilsonLaw_ratio
+#print axioms RH.WilsonLoops.wilson_area_law
+#print axioms RH.WilsonLoops.wilson_area_law_exp
+#print axioms RH.WilsonLoops.tension_one_couplingStar
+#print axioms RH.WilsonLoops.tension_between
+#print axioms RH.WilsonLoops.heckeLaw_ratio
+#print axioms RH.WilsonLoops.hecke_area_law
+#print axioms RH.WilsonLoops.hecke_fundamental_loop
+#print axioms RH.WilsonLoops.hecke_adjoint_area_law

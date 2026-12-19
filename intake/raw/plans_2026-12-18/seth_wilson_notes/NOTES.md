@@ -37,3 +37,25 @@ How Seth's route was built, and where it departs from his page 2:
   (`hasDerivAt_phiX`), and `G_n ≥ 0` (`gX_nonneg`). `Φ₂ > 0` is `gW_pos` (`phiX_two_pos`). `Φ_k → 0` at `0⁺`
   (`tendsto_phiX`), so a positive derivative makes `Φ_k > 0` (`pos_of_deriv_pos`, `phiX_pos`). Only `m' ≥ 0` is
   needed, because strictness comes from `Φ₂ > 0`.
+
+**Wilson loops** (Tom, 2026-12-19: "okay there is something here if we pull and connect wilson loops to the physics adn
+the math"): `Vendor/Whole/Dec18/SethWilsonNotes/WilsonLoops.lean`, `RH.WilsonLoops`, 19 theorems, 7 definitions and
+1 structure. Axioms are in the same `axioms.out`.
+
+His 2D pieces were rebuilt on our objects; his tree was not imported. Everything goes through the SU(2) character
+product formula on the class angle, `½∫₋₁¹ U_k(cos α cos β − t sin α sin β) dt = U_k(cos α)U_k(cos β)/(k+1)`
+(`conjAvg_cu`). Its proof substitutes `t ↦ γ`, uses `U_k(cos γ) sin γ = sin((k+1)γ)`, and integrates the sine. It
+makes the spin ratio of a composed class law multiplicative, hence the area law.
+
+- **Wilson.** The `(n+1)`-fold composition of the one-link law has ratio `W_k(β)^{n+1}`, with tension `σ_k = −log W_k`.
+- **At `β*(q)`.** `σ₁ = log((q+1)/(2√q))`, the trivial eigenvalue over the Ramanujan bound.
+- **At every matched coupling.** `kσ₁ < −log H_k < σ_k`.
+- **The Hecke angle law.** Its fundamental loops vanish (it is centre-blind), and its adjoint loops decay at `log(3q)`
+  per plaquette, which is `RH.HeckeGauge.strip_gap`'s tension.
+
+Not done:
+
+- The conjugation average is the definition of composition here. That it is the angle law of `x·u y u⁻¹` (Archimedes
+  on S²) and that a planar 2D Wilson loop in axial gauge is such a product (his `Toy2D` with a concrete SU(2) Haar
+  measure) are not proved.
+- `RH.IharaKM`'s Wilson loops on the Brandt graph are not joined.
