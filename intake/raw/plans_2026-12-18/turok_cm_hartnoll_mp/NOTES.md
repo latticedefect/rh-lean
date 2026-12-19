@@ -207,6 +207,24 @@ satisfy the Hecke relation.
 
 On the ladder `Δ₂₃[2]` (weights `±12, ±11`) fits rank 32, not rank 24.
 
+**The half** (Tom: "24 = n-1/2", "it sthe number of spin axis and there is always a 0.5", "k or d its dimension"). The
+`±23/2` above is not a defect: it is the spin axis of 24, `23/2 = 12 − ½ = 11 + ½`. A weight `k` and a dimension `D`
+have the same spin axis `(k − 1)/2`, the planes plus `½`. `SpinHalf` (`RH.SpinHalf`, 12 theorems) joins it to the holes,
+on the tree's `RH.FoldOrbits.spinAxis`:
+- `spinAxis_half`, `spinAxis_24`, `always_half`: `spinAxis k = k/2 − ½ = (k − 2)/2 + spinAxis 2`. At 24 it is
+  `11 + ½`. For even `k` it is always an integer plus `½`.
+- `root_norm_sq`, `zero_on_axis`: an over-extremal hole's complex horizons have `‖α‖² = q`. So with
+  `q = p^{k−1}`, every `s` with `p^s = α` has `Re s = spinAxis k`, and `Re s − (k − 2)/2 = ½`. Removing the planes
+  leaves the line `Re = ½`.
+- `weight24_on_axis`, `cusp_on_axis`: at `p = 2` the weight-24 eigenforms' local zeros are on `Re s = 11 + ½`. Those
+  of `Δ₁₁ … Δ₂₁` are on `Re s = spinAxis 12, 16, 18, 20, 22`.
+- `block_top`, `half_cancel`: a block `Δ_w[d]` has top weight `spinAxis (w + 1) + spinAxis d`. The form and the
+  even `[d]` each carry a `½`, and the two make an integer. `Rank24Params.blk`'s exponent is `spinAxis 23` minus the
+  top weight.
+- `delta23_half`: `Δ₂₃` sits at `spinAxis 24 = spinAxis 23 + ½`, exactly half a unit past rank 24's top weight 11.
+  `Δ₂₃[2]` sits at 12, inside rank 32's 15.
+- `spin_half`: all of the above in one statement.
+
 Not done:
 - The parameters at odd `p`. The tree has no `λᵢ(p)` for odd `p` as Lean data. Table C.3 has `τ_{j,k}(p)` for
   `p ≤ 113`, and Table C.4 has `τ_{j,k}(p²)` for `p ≤ 29`; neither was entered.

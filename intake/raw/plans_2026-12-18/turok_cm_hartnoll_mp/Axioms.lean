@@ -15,6 +15,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Holes
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHoleZ
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Params
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Weight24
+import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -277,3 +278,15 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.Weight24
 #print axioms RH.Weight24.no_rational_root
 #print axioms RH.Weight24.holes_two
 #print axioms RH.Weight24.weight24
+#print axioms RH.SpinHalf.spinAxis_half
+#print axioms RH.SpinHalf.spinAxis_24
+#print axioms RH.SpinHalf.always_half
+#print axioms RH.SpinHalf.root_norm_sq
+#print axioms RH.SpinHalf.zero_on_axis
+#print axioms RH.SpinHalf.two_rpow
+#print axioms RH.SpinHalf.weight24_on_axis
+#print axioms RH.SpinHalf.cusp_on_axis
+#print axioms RH.SpinHalf.block_top
+#print axioms RH.SpinHalf.half_cancel
+#print axioms RH.SpinHalf.delta23_half
+#print axioms RH.SpinHalf.spin_half

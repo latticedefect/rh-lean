@@ -246,6 +246,7 @@ AREA_OF_PREFIX = {
     'RH.ModularHoleZ': 5,
     'RH.Rank24Params': 5,
     'RH.Weight24': 5,
+    'RH.SpinHalf': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,

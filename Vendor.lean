@@ -3485,6 +3485,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Holes
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Params
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RungHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
+import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Vesica
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Weight24
