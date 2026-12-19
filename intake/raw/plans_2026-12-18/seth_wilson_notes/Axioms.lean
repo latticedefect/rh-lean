@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonEdgeODE
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonLoops
 import Vendor.Whole.Dec18.SethWilsonNotes.BrandtLoops
+import Vendor.Whole.Dec18.SethWilsonNotes.TensorLoops
 
 #print axioms RH.WilsonEdgeODE.cu_zero
 #print axioms RH.WilsonEdgeODE.cu_one
@@ -79,3 +80,15 @@ import Vendor.Whole.Dec18.SethWilsonNotes.BrandtLoops
 #print axioms RH.BrandtLoops.brandt167_vacuum
 #print axioms RH.BrandtLoops.brandt167_cusp
 #print axioms RH.BrandtLoops.brandt167_ihara
+#print axioms RH.TensorLoops.wilson_one_couplingStar
+#print axioms RH.TensorLoops.wilson_one_horizons
+#print axioms RH.TensorLoops.tension_band
+#print axioms RH.TensorLoops.wilson_one_pow_scale
+#print axioms RH.TensorLoops.wilson_scale_le_pow
+#print axioms RH.TensorLoops.tension_scale_ge
+#print axioms RH.TensorLoops.ihara_cusp_le_scale
+#print axioms RH.TensorLoops.Scale.one_lt_m
+#print axioms RH.TensorLoops.Scale.one_lt_q
+#print axioms RH.TensorLoops.Scale.one_le_u
+#print axioms RH.TensorLoops.ihara_cusp_le_scale_wilson
+#print axioms RH.TensorLoops.tension_scale

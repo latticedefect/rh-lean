@@ -3472,6 +3472,7 @@ import Vendor.Whole.Dec16.WilsonBessel.WilsonBessel
 import Vendor.Whole.Dec16.WilsonHecke.WilsonHecke
 import Vendor.Whole.Dec17.GaussianLadder.GaussianLadder
 import Vendor.Whole.Dec18.SethWilsonNotes.BrandtLoops
+import Vendor.Whole.Dec18.SethWilsonNotes.TensorLoops
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonEdgeODE
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonLoops
 import Vendor.Whole.Dec18.TurokCmHartnollMp.BrandtCells

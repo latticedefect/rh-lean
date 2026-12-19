@@ -76,3 +76,22 @@ Not done:
 Not done: `RH.IharaKM.trace_W_pow` (the sum of Wilson loops over closed reduced paths) on the Brandt multigraph itself.
 `B₂(167)` carries Eichler weights and is never an `IharaKM.Graph`, so the join is made per mode through Ihara–Bass's
 factor, not through the graph's own `W`.
+
+**On the tensor geometry** (Tom, 2026-12-19: "brantdt isn't as general with have the tensor geometry"):
+`Vendor/Whole/Dec18/SethWilsonNotes/TensorLoops.lean`, `RH.TensorLoops`, 12 theorems, on `RH.TensorPhysics` and OpenAI's
+`Primes.Band`, `Primes.Scale` and the Kerr rungs.
+
+`RH.BrandtLoops` needs of a Hecke matrix only `|λ| ≤ 2√q`, so `B₂(167)` was one instance, not the setting. Here the
+same join is stated with no graph:
+
+- **Horizons.** The bridge ratio `W₁(β*(q)) = sech η` is `2√(r₊r₋)/(r₊ + r₋)`, the geometric over the arithmetic mean
+  of the Kerr horizons of rung `q + 1`.
+- **Band.** A fundamental band sets the tension, `σ₁ = log cosh(logLength/2)`.
+- **Up the ladder.** At the scale `qᵐ` the ratio is `sech(mη) ≤ W₁(β*(q))ᵐ`, so the tension is superadditive in rungs.
+- **Cycles are plaquettes.** For every Ramanujan mode at `q`, a length-`m` Ihara cycle weighs at most one plaquette at
+  the bridge coupling of `qᵐ`. On OpenAI's regular scale `m = q^u`, a length-`u` cycle is at most one plaquette at
+  `β*(m)`, with tension `log cosh(uη)`.
+
+The Ramanujan input at every prime level is `RH.FLTRamanujan.Levels.ramanujan_every_level`
+(`intake/raw/plans_2026-11-19/flt_ramanujan/`, intake build). It is not imported here: the theorems take
+`|λ| ≤ 2√q` as a hypothesis.
