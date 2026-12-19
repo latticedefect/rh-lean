@@ -100,6 +100,33 @@ two cited joins theorems: the fifteen supersingular `j`-invariants in `𝔽₁�
   elements have order 4 or 6.
 - `modular_hole`: all of the above in one statement.
 
+**The rung dimensions and the Myers–Perry holes** (Tom: "wire the rung dimensions to the Myers–Perry holes").
+`RungHoles` (`RH.RungHoles`, 13 theorems):
+- `rung_planes`: the rungs `D = 1, 2, 4, 8` spin in `0, 0, 1, 3` planes.
+- `hurwitz_unit_kerr`, `hurwitz_real_extremal`: on the Hurwitz rung (`D = 4`) every non-real unit is an
+  over-extremal Kerr hole `μ = Re U`, `a = ½`, and `±1` are extremal.
+- `mp8_one_spin`: on the octavian rung (`D = 8`) one spin has exactly one horizon for every spin.
+- `mp8_extremal`, `mp8_over`, `mp8_ext`, `mp8_sub`: the three-plane equal-spin cell has the trichotomy at
+  `a = √5 r₀`, `μ = 216 r₀⁵`; its horizon function there is `(r − r₀)²` times a positive quartic.
+- `rung_holes`: all of the above in one statement.
+
+The units' quadratic `X² − λX + 1` is the `D = 4` horizon function. The `D = 8` cell's is cubic in `r²`, so the
+octavian units are not `D = 8` holes the way the Hurwitz units are `D = 4` ones.
+
+**Global holonomy as a family of holes** (Tom: "Build the join"). `GlobalHoles` (`RH.GlobalHoles`, 10 theorems):
+- `frob_e8_diagonal`: at a Frobenius at `p ≠ ℓ` the rank-8 representation (`diagCyc ℓ e8Exps`, the tree's proof
+  of `GlobalHolonomy rank8`) is `diag(p^e)`, `e ∈ {0, …, 6, 3}`.
+- `pairing_dual`, `pairing_product`: the involution `e ↦ 6 − e` pairs the eigenvalues, each pair multiplying to
+  `p⁶`.
+- `pair_horizons`, `spin_eq`: the four pairs are holes at `q = p⁶`, spin `p³/2`, horizons `p^k/2` and `p^{6−k}/2`.
+- `e8Neighbours_eq_pairs`: the global trace `e8Neighbours p` is their sum.
+- `pair_sub_extremal`, `centre_extremal`: `k = 0, 1, 2` are sub-extremal, and the photon centre `k = 3` is
+  extremal (`2p³ = 2√q`).
+- `global_holes`: all of it together with `GlobalHolonomy rank8` and `rotationPlanes 8 = 3`.
+
+Rank 8 carries only the photon, so it has no over-extremal hole. The tempered (over-extremal) eigen-systems start
+at rank 16, where the tree's global holonomy is open.
+
 **Finding.** Ch 4 (xii)'s "exactly 20 icosian units satisfy `z* = z̄`, the roots of `A₄`" is false in the tree's
 icosian coordinates: `galois_counts` proves 2 (only `±1`), and the Galois conjugation fixes 24 (the binary tetrahedral
 group). FKN's own embedding was not checked; the 20 may hold there. **Not provable here:** the Ollivier–Ricci surgery
