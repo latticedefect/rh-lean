@@ -350,3 +350,16 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 #print axioms RH.CodeZeta.golay_rh
 #print axioms RH.CodeZeta.golay_holes
 #print axioms RH.CodeZeta.code_zeta
+#print axioms RH.Glue.conj_pos_cpow
+#print axioms RH.Glue.gammaR_conj
+#print axioms RH.Glue.gammaC_conj
+#print axioms RH.Glue.gammaR_ne_zero
+#print axioms RH.Glue.gammaC_ne_zero
+#print axioms RH.Glue.one_sub_eq_conj
+#print axioms RH.Glue.gammaInf_phase
+#print axioms RH.Glue.hy_infinity
+#print axioms RH.Glue.selberg_infinity
+#print axioms RH.Glue.holo_infinity
+#print axioms RH.Glue.adelic_phase
+#print axioms RH.Glue.delta_adelic
+#print axioms RH.Glue.glue_adelic
