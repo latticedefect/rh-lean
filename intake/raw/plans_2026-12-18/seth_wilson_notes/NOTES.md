@@ -3,6 +3,8 @@
 Tom, 2026-12-18: "read these notes from seth.. is it already proved or what can we learn", "we have his repo anything
 worth useing?", "so just look at recent branches".
 
+- `paper/wilson_loops_2026-12-19.md` (repository root): the full write-up of what was proved from these notes, from
+  the open half of the chain to the tensor geometry, with every statement's Lean name and what is not proved.
 - `READING.md`: the reading. It has the verdict, every equation of the eight notes accounted for, his proof of the open
   Wilson-Hecke half mapped onto `RH.WilsonBessel` (with two Lean link tests that compile), and what his two live
   branches hold for us.
