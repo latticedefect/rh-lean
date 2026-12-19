@@ -250,6 +250,7 @@ AREA_OF_PREFIX = {
     'RH.SelbergHalf': 5,
     'RH.Glue': 5,
     'RH.CodeZeta': 5,
+    'RH.GlueAll': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,
