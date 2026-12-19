@@ -41,8 +41,11 @@ at least 0.2. `k3_barrier_poly.py`: times its positive denominators, the last is
 `T = e^{nη}`, `t = e^{η}`, i.e. a sum of eleven `sinh(kη)` (`k ∈ {1, 3, 5, 2n−3, …, 2n+5, 4n−1, 4n+1, 4n+3}`) with
 coefficients polynomial in `n`; it does not factor. `k3_taylor.py` (`k3_taylor.out`): its Taylor coefficients in `η`
 vanish identically through order `η⁷`; the first nonzero is `4032 n³(n−1)²(n+1)³(n+2)(2n+1)` (order `η⁹`), and the
-next four are positive at n = 2, 3, 4, 10. A proof for all `n` is open; Seth Schultz reports a paper proof of the whole
-chain, not seen here.
+next four are positive at n = 2, 3, 4, 10. A proof for all `n` by this barrier is open. Seth Schultz's paper proof of
+the whole chain (his Wilson-Hecke note, p. 2) takes a different route: an ODE comparison with integrating factor
+`x^{k+1} J₁` and the bounds `m ≤ c U_m'(c)/U_m(c) ≤ m(m+2)/3` on `c ≥ 1`. It was read and checked on 2026-12-18 and built
+on 2026-12-19 as `RH.WilsonEdgeODE` (`Vendor/Whole/Dec18/SethWilsonNotes/WilsonEdgeODE.lean`), which proves
+`WilsonBelowEdgeFromThree`; notes in `plans_2026-12-18/seth_wilson_notes/NOTES.md`.
 
 ## A second route, measured (quick test)
 

@@ -13,6 +13,12 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.GlobalHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Holes
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHoleZ
+import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Params
+import Vendor.Whole.Dec18.TurokCmHartnollMp.Weight24
+import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
+import Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf
+import Vendor.Whole.Dec18.TurokCmHartnollMp.Glue
+import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -236,3 +242,111 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHoleZ
 #print axioms RH.ModularHoleZ.fixed_point_pos
 #print axioms RH.ModularHoleZ.elliptic_fixed_corner
 #print axioms RH.ModularHoleZ.every_element_is_a_hole
+#print axioms RH.Rank24Params.blk_holes
+#print axioms RH.Rank24Params.triv_holes
+#print axioms RH.Rank24Params.psi_modes
+#print axioms RH.Rank24Params.forms_at_two
+#print axioms RH.Rank24Params.psi_two
+#print axioms RH.Rank24Params.psi_eigen
+#print axioms RH.Rank24Params.charpoly_params
+#print axioms RH.Rank24Params.siegel_split
+#print axioms RH.Rank24Params.pair_over_iff
+#print axioms RH.Rank24Params.twist_iff
+#print axioms RH.Rank24Params.siegelOver_of
+#print axioms RH.Rank24Params.siegel_holes_two
+#print axioms RH.Rank24Params.rank24_params
+#print axioms RH.Weight24.E4_coeff
+#print axioms RH.Weight24.E6_coeff
+#print axioms RH.Weight24.E4_coeffs
+#print axioms RH.Weight24.E6_coeffs
+#print axioms RH.Weight24.mul_coeffs
+#print axioms RH.Weight24.E4sq_coeffs
+#print axioms RH.Weight24.E4cube_coeffs
+#print axioms RH.Weight24.E6sq_coeffs
+#print axioms RH.Weight24.ofMulDiscriminant_coeffs
+#print axioms RH.Weight24.g1_coeffs
+#print axioms RH.Weight24.g2_coeffs
+#print axioms RH.Weight24.eq_of_coeff_one_two
+#print axioms RH.Weight24.qExpansion_comb
+#print axioms RH.Weight24.comb_coeffs
+#print axioms RH.Weight24.eq_comb
+#print axioms RH.Weight24.coeff_four
+#print axioms RH.Weight24.sqrt144169_sq
+#print axioms RH.Weight24.aPlus_aMinus
+#print axioms RH.Weight24.quad_factor
+#print axioms RH.Weight24.hecke_two_iff
+#print axioms RH.Weight24.eigen_exists
+#print axioms RH.Weight24.eigen_unique
+#print axioms RH.Weight24.not_square
+#print axioms RH.Weight24.no_rational_root
+#print axioms RH.Weight24.holes_two
+#print axioms RH.Weight24.weight24
+#print axioms RH.SpinHalf.spinAxis_half
+#print axioms RH.SpinHalf.spinAxis_24
+#print axioms RH.SpinHalf.always_half
+#print axioms RH.SpinHalf.root_norm_sq
+#print axioms RH.SpinHalf.zero_on_axis
+#print axioms RH.SpinHalf.two_rpow
+#print axioms RH.SpinHalf.weight24_on_axis
+#print axioms RH.SpinHalf.cusp_on_axis
+#print axioms RH.SpinHalf.block_top
+#print axioms RH.SpinHalf.half_cancel
+#print axioms RH.SpinHalf.delta23_half
+#print axioms RH.SpinHalf.spin_half
+#print axioms RH.SpinHalf.swap_cpow
+#print axioms RH.SpinHalf.reflect_eq_conj_iff
+#print axioms RH.SpinHalf.swap_eq_conj_iff
+#print axioms RH.SpinHalf.turok_swap_conj
+#print axioms RH.SpinHalf.time_half
+#print axioms RH.SelbergHalf.ladder_axes
+#print axioms RH.SelbergHalf.lap_horizons
+#print axioms RH.SelbergHalf.lap_re
+#print axioms RH.SelbergHalf.lap_im
+#print axioms RH.SelbergHalf.lap_real_iff
+#print axioms RH.SelbergHalf.selberg_iff
+#print axioms RH.SelbergHalf.exceptional_iff
+#print axioms RH.SelbergHalf.lap_hole_iff
+#print axioms RH.SelbergHalf.sheet_time_iff
+#print axioms RH.SelbergHalf.sheet_decay
+#print axioms RH.SelbergHalf.hilbertPolya_half
+#print axioms RH.SelbergHalf.chirality_swap
+#print axioms RH.SelbergHalf.gammaP_phase
+#print axioms RH.SelbergHalf.casimir_eq_lap
+#print axioms RH.SelbergHalf.rh_iff_selberg_zeros
+#print axioms RH.SelbergHalf.zeros_time_reversal
+#print axioms RH.SelbergHalf.selberg_half
+#print axioms RH.Glue.gl1_glue
+#print axioms RH.Glue.eigen_unique
+#print axioms RH.Glue.word_mulVec
+#print axioms RH.Glue.word_perm
+#print axioms RH.Glue.split_cos
+#print axioms RH.Glue.satake
+#print axioms RH.Glue.glued_chirality
+#print axioms RH.Glue.glued_phase
+#print axioms RH.Glue.cusp16_glue
+#print axioms RH.Glue.glue_reads_tau
+#print axioms RH.Glue.delta_glued_phase
+#print axioms RH.Glue.delta_small
+#print axioms RH.Glue.rank24_glue
+#print axioms RH.Glue.glue
+#print axioms RH.CodeZeta.bin_eq_choose
+#print axioms RH.CodeZeta.series_inverse
+#print axioms RH.CodeZeta.hamming_duursma
+#print axioms RH.CodeZeta.hamming_functional
+#print axioms RH.CodeZeta.hamming_rh
+#print axioms RH.CodeZeta.hamming_hole
+#print axioms RH.CodeZeta.golay_duursma
+#print axioms RH.CodeZeta.pz_eq_list
+#print axioms RH.CodeZeta.golay_functional
+#print axioms RH.CodeZeta.pz_eq_q13
+#print axioms RH.CodeZeta.q13R_continuous
+#print axioms RH.CodeZeta.root_of_sign
+#print axioms RH.CodeZeta.five_traces
+#print axioms RH.CodeZeta.qPoly_eval
+#print axioms RH.CodeZeta.qPoly_monic
+#print axioms RH.CodeZeta.qPoly_natDegree
+#print axioms RH.CodeZeta.q13_factor
+#print axioms RH.CodeZeta.golay_factor
+#print axioms RH.CodeZeta.golay_rh
+#print axioms RH.CodeZeta.golay_holes
+#print axioms RH.CodeZeta.code_zeta

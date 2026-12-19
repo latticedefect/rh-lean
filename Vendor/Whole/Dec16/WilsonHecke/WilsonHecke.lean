@@ -231,8 +231,8 @@ theorem edge_lt_wilson_one_pow {q : ℝ} (hq : 1 < q) {k : ℕ} (hk : 2 ≤ k) :
   rw [edge_ratio (by linarith) k]
   exact edge_lt_decayRatio_one_pow (rapidity_pos hq) (couplingStar_spec hq).2 hk
 
-/-- **Open, stated not proved**: the Wilson ratio is positive and below the Hecke edge at every spin past ½, at every
-coupling matched at spin ½ (Seth Schultz's other half; classically on `I_{k+1}(2β)/I₁(2β)`). -/
+/-- **The Wilson ratio below the edge**: the Wilson ratio is positive and below the Hecke edge at every spin past ½, at
+every coupling matched at spin ½ (Seth Schultz's other half; classically on `I_{k+1}(2β)/I₁(2β)`). -/
 def WilsonBelowEdge : Prop :=
   ∀ β η : ℝ, 0 < β → 0 < η → r1 β = 1 / cosh η → ∀ k : ℕ, 2 ≤ k →
     0 < decayRatio k β ∧ decayRatio k β < heckeEdge k η

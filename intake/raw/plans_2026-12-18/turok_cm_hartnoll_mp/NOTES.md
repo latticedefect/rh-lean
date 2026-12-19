@@ -159,10 +159,131 @@ has a Galois representation; this module covers only the photon there.
   over-extremal.
 - `rank24_holes`: all of the above in one statement.
 
-Not done: the other 17 eigen-systems. They involve the weight-24 forms (Hecke field `ℚ(√144169)`) and Siegel
-forms, which are not in the tree. The modes at odd `p` are eigenvalues of the genus only under `NiemeierOdd`
-and Chenevier–Lannes' parameters (cited). The Galois representations of the weight-16 to 22 forms are
-Deligne's (cited); there is no node for them in the tree.
+The modes at odd `p` are eigenvalues of the genus only under `NiemeierOdd` and Chenevier–Lannes' parameters (cited).
+The Galois representations of the weight-16 to 22 forms are Deligne's (cited); there is no node for them in the tree.
+
+**The other 17** (Tom: "prove the other 17 rank 24 holes", then "Do both"). Chenevier–Lannes (arXiv:1409.7616) was
+read for this. Theorem E and Table C.5 give the 24 standard parameters with Nebe–Venkov's `λᵢ`. Corollary IX.1.14 gives
+the Siegel forms' `τ_{j,k}(2) = 0, −1680, 1344, −240`, and Remark IX.1.15 gives `τ_{j,k}(4) = 409600, −700160, 348160,
+4276480`. IX.(1.3) gives their degree-4 Hecke polynomial.
+
+Correction: the 17 do not involve the weight-24 forms, as an earlier version of this note said. `Δ₂₃` has weights `±23/2`, which are not
+integers, so it is no block of an `O₂₄` parameter. The 17 are built from `Δ₁₁, Δ₁₅, Δ₁₇, Δ₁₉, Δ₂₁` (all in the tree),
+`Sym² Δ₁₁` and four Siegel forms `Δ₁₉,₇, Δ₂₁,₅, Δ₂₁,₉, Δ₂₁,₁₃`. Thirteen use only forms the tree has from Mathlib;
+four use one Siegel form each.
+
+`Rank24Params` (`RH.Rank24Params`, 13 theorems):
+- `blk`, `psi`: a block `π[d]` with eigenvalue `t` and weight `w` adds `t·pᵉ[d]_p`, `e = 11 − (w + d − 1)/2`. The 24
+  parameters are the sums, at every `p`.
+- `psi_modes`: seven of them are the photon and the six modes of `RH.Rank24Ladder`.
+- `forms_at_two`: `τ(2)` and `a_w(2)` are the `q²`-coefficients of Mathlib's forms.
+- `psi_two`, `psi_eigen`, `charpoly_params`: at `p = 2` the 24 parameters are Nebe–Venkov's 24 eigenvalues, in
+  order. So the 2-neighbour matrix's characteristic polynomial is `∏ (X − ψᵢ(2))`: the parameters are its whole
+  spectrum.
+- `blk_holes`, `triv_holes`: every block is a sum of hole traces. `[2m + 1]` is the centre `p¹¹` plus `m`
+  sub-extremal pairs.
+- `siegel_split`, `pair_over_iff`, `twist_iff`, `siegelOver_of`: a Siegel form's quartic
+  `t⁴ − λt³ + μt² − λqt + q²` is the product of two Hecke quadratics, with `a + b = λ` and `ab = μ − 2q`. Both
+  holes are over-extremal iff `(4q + ab)² > 4q(a + b)²` and `a² + b² < 8q`.
+- `siegel_holes_two`: at `p = 2` all eight Siegel holes are over-extremal. The `a, b` are irrational: the
+  discriminants 5013504, 12554496, 15667200, 25272576 are not squares.
+- `rank24_params`: all of the above in one statement.
+
+Together with `RH.Rank24Holes`, every non-trivial hole of all 24 eigen-systems at `p = 2` is over-extremal.
+
+`Weight24` (`RH.Weight24`, 26 theorems): the weight-24 pair from Mathlib, with nothing cited except that eigenforms
+satisfy the Hecke relation.
+- `E4_coeffs`, `E6_coeffs`, `E4sq_coeffs`, `E4cube_coeffs`, `E6sq_coeffs`, `g1_coeffs`, `g2_coeffs`:
+  `ΔE₄³ = q + 696q² + 162252q³ + 12831808q⁴` and `ΔE₆² = q − 1032q² + 245196q³ + 10965568q⁴`.
+- `eq_of_coeff_one_two`: by Mathlib's Sturm bound, a weight-24 cusp form is fixed by its `a(1)` and `a(2)`.
+- `eq_comb`: these two forms span `S₂₄`.
+- `coeff_four`: `a(4) = 1080·a(2) + 12080128·a(1)` on all of `S₂₄`.
+- `hecke_two_iff`, `eigen_exists`, `eigen_unique`: a normalised form satisfies `a(4) = a(2)² − 2²³` iff
+  `a(2) = 540 ± 12√144169`. Both forms exist, and each is fixed by its `a(2)`.
+- `no_rational_root`: no rational `a(2)` satisfies the relation, so the Hecke field is `ℚ(√144169)`.
+- `holes_two`: both are over-extremal holes at `q = 2²³` (Ramanujan at 2). This follows from `a₊ + a₋ = 1080` and
+  `a₊a₋ = −20468736` by `pair_over_iff`.
+- `weight24`: all of the above in one statement.
+
+On the ladder `Δ₂₃[2]` (weights `±12, ±11`) fits rank 32, not rank 24.
+
+**The half** (Tom: "24 = n-1/2", "it sthe number of spin axis and there is always a 0.5", "k or d its dimension"). The
+`±23/2` above is not a defect: it is the spin axis of 24, `23/2 = 12 − ½ = 11 + ½`. A weight `k` and a dimension `D`
+have the same spin axis `(k − 1)/2`, the planes plus `½`. `SpinHalf` (`RH.SpinHalf`, 12 theorems) joins it to the holes,
+on the tree's `RH.FoldOrbits.spinAxis`:
+- `spinAxis_half`, `spinAxis_24`, `always_half`: `spinAxis k = k/2 − ½ = (k − 2)/2 + spinAxis 2`. At 24 it is
+  `11 + ½`. For even `k` it is always an integer plus `½`.
+- `root_norm_sq`, `zero_on_axis`: an over-extremal hole's complex horizons have `‖α‖² = q`. So with
+  `q = p^{k−1}`, every `s` with `p^s = α` has `Re s = spinAxis k`, and `Re s − (k − 2)/2 = ½`. Removing the planes
+  leaves the line `Re = ½`.
+- `weight24_on_axis`, `cusp_on_axis`: at `p = 2` the weight-24 eigenforms' local zeros are on `Re s = 11 + ½`. Those
+  of `Δ₁₁ … Δ₂₁` are on `Re s = spinAxis 12, 16, 18, 20, 22`.
+- `block_top`, `half_cancel`: a block `Δ_w[d]` has top weight `spinAxis (w + 1) + spinAxis d`. The form and the
+  even `[d]` each carry a `½`, and the two make an integer. `Rank24Params.blk`'s exponent is `spinAxis 23` minus the
+  top weight.
+- `delta23_half`: `Δ₂₃` sits at `spinAxis 24 = spinAxis 23 + ½`, exactly half a unit past rank 24's top weight 11.
+  `Δ₂₃[2]` sits at 12, inside rank 32's 15.
+- `spin_half`: all of the above in one statement.
+
+**The half and time** (Tom: "that half spin is either aligned with time or against it"). Boyle–Turok tie their sheet swap
+to the arrow of time. In the Lean the swap of a hole's two horizons, `α ↦ q/α`, is `s ↦ (k − 1) − s`; this is their
+`m ↔ 1/m` and the Frobenius pair (`RH.SheetSwap`).
+- `swap_cpow`: `p^{(k−1)−s} = q/p^s`.
+- `reflect_eq_conj_iff`: the swap equals time reversal `s ↦ s̄` iff `Re s = spinAxis k`. At `k = 2`, `1 − s = s̄` iff
+  `Re s = ½`.
+- `swap_eq_conj_iff`: on horizons, `q/α = ᾱ` iff `α` is on the spin axis.
+- `turok_swap_conj`: at `q = 1`, `1/m = m̄` iff `‖m‖ = 1`, his close-to-flat universes.
+- `time_half`: all of the above in one statement.
+
+So on the spin axis the swap changes only the sign of `Im s` (aligned with time or against it) and fixes the half.
+Off the axis, the sub-extremal case, it moves `Re s` to its mirror image across the axis. Identified, not proved: that
+the sign of `Im s` is the physical arrow of time.
+
+**Selberg, the glue and Hilbert–Pólya** (Tom: "find a way to the esler selgberg which may be fales and need our trick to
+glue it and then boom hilbert polya"). Hartnoll–Yang's universe near the singularity is Selberg's setting: their
+Wheeler–DeWitt equation is the Laplacian on half the modular domain. `SelbergHalf` (`RH.SelbergHalf`, 17 theorems) and
+the reading `HARTNOLL_READING.md` join it to the holes:
+- the eigenvalue `s(D − 1 − s)` is the hole of mass `spinAxis D`;
+- Selberg's bound is over-extremality, and an exceptional eigenvalue is a sub-extremal hole;
+- the two sheets are time reverses exactly on the spin axis;
+- Hilbert–Pólya plus Selberg's bound puts `s` on the axis;
+- each place is a pure phase on the half line;
+- RH is Selberg's bound at the zeros of `ζ`.
+
+**The glue** (Tom: "Build the glue"). `Glue` (`RH.Glue`, 14 theorems) proves the following.
+- No GL₁ character glues Hartnoll–Yang's places for a cusp form: it would force the Eisenstein trace at every prime.
+- A common eigenvector of a glued genus carries every place: it fixes the eigenvalue at every prime, and every word in
+  the gluing acts on it by the product.
+- Each tempered place is a Satake phase, and the glued `Γ` is a pure phase on the half line.
+- The rank-16 cusp vector reads `τ(p)` at every prime, and glues `2, 3, 5, 7, 11`.
+- Each rank-24 `eₖ` is one glued eigen-system.
+
+Details in `HARTNOLL_READING.md`.
+
+**The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
+Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;
+the two are 2-neighbours, so the twist is the gluing at 2). Codes carry their own zeta (Duursma), with a functional
+equation from self-duality. `CodeZeta` (`RH.CodeZeta`, 21 theorems) proves the following.
+- `cf`, `duursma`, `series_inverse`: Duursma's defining relation in coefficient form. The `T^{n−d}` coefficient of
+  `P(T)/((1 − T)(1 − 2T))·(xT + y(1 − T))ⁿ` is `W − xⁿ`.
+- `hamming_duursma`, `golay_duursma`: Hamming `P = (1 + 2T + 2T²)/5` and Golay `P = (13 + 78T + ⋯ + 416T¹⁰)/12597`
+  satisfy it. The kernel checks this against the record's codeword counts (`hamA`, `golayA` count
+  `TwoSheets.qr7Words`, `golayWords`).
+- `hamming_functional`, `golay_functional`: `P(T) = 2^g T^{2g} P(1/(2T))`, `g = 1, 5`.
+- `hamming_rh`, `hamming_hole`: every zero has `‖T‖² = ½`. In `α = 1/T`, Hamming's zeta is the hole `α² + 2α + 2` at
+  `q = 2`, over-extremal, with horizons `−1 ± i`: the Gaussian prime over 2.
+- `five_traces`, `q13_factor`, `golay_factor`, `golay_rh`, `golay_holes`: `12597·P = 13 ∏ (1 − aᵢT + 2T²)` with five
+  real `aᵢ`, `aᵢ² < 8` (found by the intermediate value theorem in `(−2.8, 0.9)`). So every zero has `‖T‖² = ½` and
+  every hole is over-extremal at `q = 2`.
+
+Writing `T = 2^{−s}`, `‖T‖² = ½` is `Re s = ½`: both codes satisfy their Riemann hypothesis, with the same half as the
+forms.
+
+Not done:
+- The parameters at odd `p`. The tree has no `λᵢ(p)` for odd `p` as Lean data. Table C.3 has `τ_{j,k}(p)` for
+  `p ≤ 113`, and Table C.4 has `τ_{j,k}(p²)` for `p ≤ 29`; neither was entered.
+- Weissauer's Ramanujan bound for the Siegel forms at every `p` (cited by Chenevier–Lannes). It is checked here at
+  `p = 2` only.
 
 **All of `SL₂(ℤ)`** (Tom: "prove the modular element is a hole for all of SL2 Z"). `ModularHoleZ`
 (`RH.ModularHoleZ`, 17 theorems) covers every `g : SL(2, ℤ)`:

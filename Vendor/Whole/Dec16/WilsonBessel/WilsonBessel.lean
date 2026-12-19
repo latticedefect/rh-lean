@@ -491,7 +491,7 @@ theorem sandwich_two {β η : ℝ} (hβ : 0 < β) (hη : 0 < η) (hr : r1 β = 1
 
 /-! ## What is left of the open half -/
 
-/-- **Open**: `W_k < H_k` from spin 3/2 on (`k ≥ 3`). -/
+/-- **From spin 3/2 on**: `W_k < H_k` for `k ≥ 3`, at every coupling matched at spin ½. -/
 def WilsonBelowEdgeFromThree : Prop :=
   ∀ β η : ℝ, 0 < β → 0 < η → r1 β = 1 / cosh η → ∀ k : ℕ, 3 ≤ k → decayRatio k β < heckeEdge k η
 

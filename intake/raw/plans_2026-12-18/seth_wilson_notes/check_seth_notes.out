@@ -1,0 +1,66 @@
+== Wilson-Hecke (the note aimed at rh-lean) ==
+OK   p.1 E_x U_k(z)/(k+1) = I_{k+1}/I_1 (class integral vs Bessel): max abs diff 5.74e-42
+     p.1 table, q | x | x/2 | W_2 | H_2 | (H_2-W_2)/H_2  (note: q=2 row 12.982570, 0.8547577, 0.8571429, 0.28%)
+     2 | 25.965139 | 12.9825695 | 0.85475771 | 0.85714286 | 0.2783%
+     3 | 10.9127627 | 5.45638135 | 0.68256419 | 0.69230769 | 1.407%
+     5 | 5.56027785 | 2.78013892 | 0.46379946 | 0.48387097 | 4.148%
+     7 | 4.04658452 | 2.02329226 | 0.34617668 | 0.36842105 | 6.038%
+OK   p.1 claim 0 < W_k < H_k < r^k, k=2..30, x=1e-3..1e4: 0 failures; tightest (x,k)=('1.0e+4', 2) rel gap 2.0e-8
+OK   p.2 eq (1) W_k' = W_{k-1} - a_k W_k: max rel err 1.24e-34
+OK   p.2 eq (1) r' = 1 - r^2 - 3r/x (tree: RH.WilsonBessel.hasDerivAt_mR): max abs err 2.44e-41
+OK   p.2 r' > 0 at every x: min r' 1.5e-8 (x = 1e4 end)
+OK   M_k: exp(int_0^x r) = 2 I_1(x)/x, so M_k = 2 x^{k+1} I_1(x): max abs err 1.93e-34
+OK   p.2 eq (2) m <= D_m(c) <= m(m+2)/3, m=0..30, c-1=1e-5..1e3: min(D-m) 0.0, max(D-m(m+2)/3) 0.0
+OK   p.2 H_k'/H_k = D_k(c) r'/r: max rel err 2.49e-34
+OK   p.2 H_{k-1}/H_k = c + (c^2-1) D_{k-1}/((k+1)c): max abs err 1.32e-36
+OK   p.2 (H_k' + a_k H_k - H_{k-1})/H_k >= 2(k-1)r'/(3r): min (lhs - bound) 1.0e-8
+     p.3 eta^4 coefficient, k | (W_k-H_k)/eta^4 at x=1e6 | -k(k+2)(k-1)(k+3)/180
+     2 | -0.22222056 | -0.22222222
+     3 | -0.99998767 | -1.0
+     4 | -2.7999481 | -2.8
+     6 | -11.999579 | -12.0
+OK   p.3 Var z = r', Var v_i = r/x (exact): max abs err 1.72e-41
+OK   p.3 chain 0 < Var z < (1-r^2)^2/(4-r^2) < (1-r^2)/(4-r^2) < r/x, and gW>0 <=> W_2<H_2: 0 failures
+
+== Wilson-Dobrushin ==
+     beta | r(beta)=I2/I1 | 12 r | 18 r | 3 beta | 4.5 beta   (note: 0.25 -> 0.06234 0.748 1.122 0.750 1.125)
+     0.25 | 0.062338 | 0.7481 | 1.122 | 0.75 | 1.125
+     0.5 | 0.12372 | 1.485 | 2.227 | 1.5 | 2.25
+     1.0 | 0.24019 | 2.882 | 4.323 | 3.0 | 4.5
+     2.0 | 0.43313 | 5.198 | 7.796 | 6.0 | 9.0
+     4.0 | 0.65805 | 7.897 | 11.84 | 12.0 | 18.0
+     8.0 | 0.81925 | 9.831 | 14.75 | 24.0 | 36.0
+OK   p.1 r(beta) > beta/(4+beta): min margin 6.25e-8
+OK   p.3 3r = beta(1 - m2) and 4m2 - 1 < 3r: max abs err 8.27e-38
+OK   p.3 thresholds 12 b/(4+b) = 1 at b = 4/11, 18 b/(4+b) = 1 at b = 4/17: 1.0, 1.0
+
+== Signed-Wilson ==
+OK   p.2 E g = 0, E zg = E b = 3r/t, tE zb = 4m2-1, E g^2 = 6 - 15r/t: max abs err 9.18e-41
+OK   p.2 r^2/Var z <= (t^2/9) E g^2 and r >= t/(4+t): 0 failures
+OK   p.2 eq (2) B_beta = 1 + T^2(2T+3)/(3(T+4)) <= 1 + 24 beta^2, T = 6 beta: max(B - 1 - 24b^2) -1.5e-5
+OK   p.5 gamma_beta = 3/((4+6b)(3+12b)) <= Var z, r/t for t <= 6b: 0 failures
+OK   p.2 XOR four-coloring, L=4: distinct at each vertex, four on each spatial plaquette: 0 bad
+OK   p.6 E0[T^n(1-T)]/E0 T^n = 3/(2n+6); (2/3)(1/2)E p = 8/(9 pi): max err 2.87e-42; 0.2829421211 vs 0.2829421211
+OK   p.6 row sum 18 * 8|b|/(9 pi) = 16|b|/pi: 5.09295817894 vs 5.09295817894
+
+== Wilson-Screening ==
+OK   p.2 r0'(t) = Var_t z <= E_t(1-z)^2 <= 15/(4t^2): max violation -1.88e-12
+OK   p.2 0 <= 4[r0(6b) - r0(bs)] <= 5(6-s)/(6b), s in [3,6]: max violation 0.0
+OK   p.3 sup_p p(1-p)D^2/(p dy + (1-p) dz) = D^2/(sqrt dy + sqrt dz)^2: max abs diff (grid in p) 1.39e-8
+
+== Angular-Obstruction ==
+OK   p.2 f(u) - f(t) - d sin t >= d^2/10, 0<=t<=1/8, 0<=u<=pi: min ratio 0.1776 (needs >= 0.1)
+OK   p.5 1 - r0(t) <= 3/(2t) for all t > 0: max violation -3.75e-9
+OK   p.4 16 - F^2 <= 8(4 - F) for |F| <= 4: (4-F)(4+F) <= 8(4-F) iff F <= 4
+
+== Weighted-Tail ==
+OK   p.9 E prod U_i^{2d_i} = prod(2d_i-1)!!/prod_{j<d}(4+2j) (vs Dirichlet(1/2^4)): max err 1.79e-43
+OK   p.9 (11/10)(256/255)^2 < 9/8 < e^{1/8}: 1.1086444 < 1.125 < 1.1331485
+OK   p.9 2^-(n+1) e^{2B} <= 1/(256m), n = 3B + ceil(log2 256m): B = 1..19, m = 1, 7, 100, 1e6
+OK   p.8 32(u+2)^3 2^{-u/72} < 1/4 at u = 4096: 1.65e-5
+
+== Mixed-Obstruction ==
+OK   p.4 period-ten w: w_{-n} = w_n, w_{n+5} = -w_n: 
+OK   p.4 |d_n| <= 1, |h_n| <= 2/sqrt 3: max |d| 1.0, max |h| 0.885888 (2/sqrt3 = 1.1547)
+OK   p.4 both paths g_ni = +-a + b w_n are unit and have step loss D_n = 0: max |D_n| 9.18e-41
+OK   p.7 32(u+2)^3 2^{-u/144} < 1/4 at u = 8192: 0.0001319
