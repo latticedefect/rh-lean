@@ -9,6 +9,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHole
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RungHoles
+import Vendor.Whole.Dec18.TurokCmHartnollMp.GlobalHoles
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -174,3 +175,13 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.RungHoles
 #print axioms RH.RungHoles.mp8_continuous
 #print axioms RH.RungHoles.mp8_sub
 #print axioms RH.RungHoles.rung_holes
+#print axioms RH.GlobalHoles.frob_e8_diagonal
+#print axioms RH.GlobalHoles.e8Exps_values
+#print axioms RH.GlobalHoles.pairing_dual
+#print axioms RH.GlobalHoles.pairing_product
+#print axioms RH.GlobalHoles.e8Neighbours_eq_pairs
+#print axioms RH.GlobalHoles.pair_horizons
+#print axioms RH.GlobalHoles.spin_eq
+#print axioms RH.GlobalHoles.pair_sub_extremal
+#print axioms RH.GlobalHoles.centre_extremal
+#print axioms RH.GlobalHoles.global_holes

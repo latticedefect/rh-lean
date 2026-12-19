@@ -113,6 +113,20 @@ two cited joins theorems: the fifteen supersingular `j`-invariants in `𝔽₁�
 The units' quadratic `X² − λX + 1` is the `D = 4` horizon function. The `D = 8` cell's is cubic in `r²`, so the
 octavian units are not `D = 8` holes the way the Hurwitz units are `D = 4` ones.
 
+**Global holonomy as a family of holes** (Tom: "Build the join"). `GlobalHoles` (`RH.GlobalHoles`, 10 theorems):
+- `frob_e8_diagonal`: at a Frobenius at `p ≠ ℓ` the rank-8 representation (`diagCyc ℓ e8Exps`, the tree's proof
+  of `GlobalHolonomy rank8`) is `diag(p^e)`, `e ∈ {0, …, 6, 3}`.
+- `pairing_dual`, `pairing_product`: the involution `e ↦ 6 − e` pairs the eigenvalues, each pair multiplying to
+  `p⁶`.
+- `pair_horizons`, `spin_eq`: the four pairs are holes at `q = p⁶`, spin `p³/2`, horizons `p^k/2` and `p^{6−k}/2`.
+- `e8Neighbours_eq_pairs`: the global trace `e8Neighbours p` is their sum.
+- `pair_sub_extremal`, `centre_extremal`: `k = 0, 1, 2` are sub-extremal, and the photon centre `k = 3` is
+  extremal (`2p³ = 2√q`).
+- `global_holes`: all of it together with `GlobalHolonomy rank8` and `rotationPlanes 8 = 3`.
+
+Rank 8 carries only the photon, so it has no over-extremal hole. The tempered (over-extremal) eigen-systems start
+at rank 16, where the tree's global holonomy is open.
+
 **Finding.** Ch 4 (xii)'s "exactly 20 icosian units satisfy `z* = z̄`, the roots of `A₄`" is false in the tree's
 icosian coordinates: `galois_counts` proves 2 (only `±1`), and the Galois conjugation fixes 24 (the binary tetrahedral
 group). FKN's own embedding was not checked; the 20 may hold there. **Not provable here:** the Ollivier–Ricci surgery
